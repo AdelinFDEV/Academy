@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
@@ -10,7 +11,7 @@ import GuideSpotlightCards from "@/components/GuideSpotlightCards";
 import GuideFlipCards from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import Anotacion from "@/components/cuaderno/Anotacion";
 import Postit from "@/components/cuaderno/Postit";
@@ -171,18 +172,10 @@ export default async function FiscalidadCriptoEspanaPage() {
 
       <SiteNav user={!!user} isPremium={isPremium} userName={user ? userName : undefined} isAdmin={isAdmin} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECTIONS.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECTIONS} />
 
       {/* Hero */}
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía completa · AdelinBTC Academy · 2026</div>
         <h1 className="gbc-hero-title">
           Fiscalidad cripto en España<br />
           <span className="gbc-hero-gold">Todo lo que Hacienda espera de ti.</span>
@@ -202,12 +195,6 @@ export default async function FiscalidadCriptoEspanaPage() {
           cualquier plataforma europea. La pregunta ya no es si lo van a saber: es si lo que declaras
           cuadra con lo que ellos ya tienen.
         </p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">8 secciones abiertas</span>
-          <span className="gbc-pill">Normativa 2026</span>
-          <span className="gbc-pill">Ejemplos con cifras</span>
-          <span className="gbc-pill">Simulador y quiz</span>
-        </div>
         <GuideHeroStats stats={HERO_STATS} />
       </header>
 
@@ -293,7 +280,7 @@ export default async function FiscalidadCriptoEspanaPage() {
             <p>
               Aquí está el 80% de los errores de la fiscalidad cripto, y casi todos vienen de la misma
               confusión: creer que el
-              impuesto se activa al recibir euros en el banco. No es así. Lo que grava el IRPF es la
+              impuesto se activa al recibir euros en el banco. No es así. Lo que grava el IRPF es la{" "}
               <strong> <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>alteración en la composición de tu patrimonio</Anotacion></strong> que pone de manifiesto una
               ganancia o una pérdida. <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>El euro es solo la unidad de medida, no el desencadenante.</Anotacion>
             </p>
@@ -736,7 +723,7 @@ export default async function FiscalidadCriptoEspanaPage() {
               <div className="postit-titulo">La regla de recompra: para cripto es un año, no dos meses</div>
               <div className="postit-cuerpo">
                 <p>
-                  Circula mucha desinformación con esto. La famosa <strong><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} animar={false}>«regla de los dos meses»</Anotacion></strong>
+                  Circula mucha desinformación con esto. La famosa <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} animar={false}>«regla de los dos meses»</Anotacion></strong>{" "}
                   está pensada para <em>valores admitidos a negociación</em> —acciones cotizadas— y las
                   criptomonedas no lo son. A ellas se les aplica la regla general del{" "}
                   <strong>artículo 33.5.e) de la Ley del IRPF</strong>: si vendes con pérdidas y{" "}
@@ -846,28 +833,13 @@ export default async function FiscalidadCriptoEspanaPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Demuestra lo que sabes — 5 preguntas, badge en juego</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>
-              Necesitas <strong>5/5</strong> respuestas correctas para desbloquear el badge{" "}
-              <strong className="gbc-logro">Cuentas Claras</strong>. No son preguntas de
-              memoria: son los cinco matices donde más gente se deja dinero. Puedes releer cualquier
-              sección antes de responder.
-            </p>
-          </div>
+          <h2 className="sr-only">Demuestra lo que sabes — 5 preguntas, badge en juego</h2>
           {isRegistered ? <GuideFiscalQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      {/* ── Interacciones ── */}
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions
               guideSlug={SLUG}
               initialLikes={initialLikes}
               initialLiked={initialLiked}
@@ -875,9 +847,7 @@ export default async function FiscalidadCriptoEspanaPage() {
               initialShares={initialShares}
               isLoggedIn={isRegistered}
             />
-          </div>
-        </div>
-      </section>
+      </GuiaFinal>
 
 
       <Footer />

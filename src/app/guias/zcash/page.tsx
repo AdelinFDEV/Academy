@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -86,17 +87,9 @@ export default async function ZcashPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel intermedio · 13 min</div>
         <h1 className="gbc-hero-title">
           Qué es Zcash (ZEC)<br />
           <span className="gbc-hero-gold">la privacidad que eliges tú</span>
@@ -109,11 +102,6 @@ export default async function ZcashPage() {
           legal en España; comprarla en exchanges europeos puede complicarse desde julio de 2027.
         </p>
         <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos de red: ZecStats, a 14-11-2026</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Los cuatro tipos de pago, a la vista</span>
-          <span className="gbc-pill">El fallo de Orchard, explicado</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -130,12 +118,12 @@ export default async function ZcashPage() {
             <p>
               Si te preguntas qué es Zcash frente a Monero, la diferencia cabe en una palabra: <strong><Anotacion tipo="circle" junta>opcional</Anotacion></strong>.
               En la <Link href="/guias/monero">guía de Monero</Link> verás que allí todo pago es privado y no se
-              puede desactivar. En Zcash conviven dos mundos en la misma
+              puede desactivar. En Zcash conviven dos mundos en la misma{" "}
               <Termino slug="blockchain"> blockchain</Termino>: <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>direcciones transparentes, que lo enseñan todo, y
               direcciones blindadas, que lo ocultan</Anotacion>.
             </p>
             <p>
-              La pieza que lo hace posible es una técnica matemática llamada
+              La pieza que lo hace posible es una técnica matemática llamada{" "}
               <Termino slug="prueba-de-conocimiento-cero"> prueba de conocimiento cero</Termino>. Sale de un
               artículo académico de 2014, Zerocash, firmado por investigadores de varias universidades. La red
               arrancó el 28 de octubre de 2016, impulsada por Zooko Wilcox.
@@ -190,7 +178,7 @@ export default async function ZcashPage() {
               <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>privacidad la da mover el dinero <strong>dentro</strong> del fondo blindado, no entrar y salir.</Anotacion>
             </p>
             <p>
-              Hay una puerta que abres tú. Cada dirección blindada tiene su
+              Hay una puerta que abres tú. Cada dirección blindada tiene su{" "}
               <Termino slug="clave-de-visualizacion"> clave de visualización</Termino>: <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>quien la tenga puede ver
               tus operaciones, pero no gastar</Anotacion>. Sirve para enseñarle tus cuentas a un asesor o a una auditoría sin
               hacerlas públicas para todos.
@@ -214,7 +202,7 @@ export default async function ZcashPage() {
               antes». La red lo comprueba sin ver la cantidad ni las direcciones.
             </p>
             <p>
-              La variante que usa se llama zk-SNARK: pruebas cortas que la red verifica en milisegundos. Las primeras tenían un precio. Para crearlas hacía falta una
+              La variante que usa se llama zk-SNARK: pruebas cortas que la red verifica en milisegundos. Las primeras tenían un precio. Para crearlas hacía falta una{" "}
               <Termino slug="configuracion-de-confianza"> configuración de confianza</Termino>: una ceremonia que
               fabrica unos parámetros y debe destruir después las claves usadas para hacerlos.
             </p>
@@ -333,7 +321,7 @@ export default async function ZcashPage() {
           <p className="gbc-fuente">Fuente: ZecStats, 14 de noviembre de 2026. Ironwood guarda el 85 % de lo blindado.</p>
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
-              Te afecta por una razón sencilla: en privacidad, te escondes entre los demás. Ese grupo se llama
+              Te afecta por una razón sencilla: en privacidad, te escondes entre los demás. Ese grupo se llama{" "}
               <Termino slug="conjunto-de-anonimato"> conjunto de anonimato</Termino>, y <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>cuanto más grande, mejor</Anotacion>.
               Si casi nadie blinda, los pocos que lo hacen destacan, y es más fácil relacionar lo que entra con lo
               que sale.
@@ -365,7 +353,7 @@ export default async function ZcashPage() {
           <h2 className="gbc-title">Cuántos ZEC habrá: 21 millones, halvings y el reparto del bloque</h2>
           <div className="gbc-body">
             <p>
-              En lo económico, Zcash copia a Bitcoin más de lo que parece. Usa
+              En lo económico, Zcash copia a Bitcoin más de lo que parece. Usa{" "}
               <Termino slug="prueba-de-trabajo"> prueba de trabajo</Termino>, con un algoritmo llamado Equihash,
               tiene un tope de 21 millones y reduce su emisión a la mitad cada cuatro años, con su
               propio <Termino slug="halving">halving</Termino>. La diferencia está en quién cobra cada bloque.
@@ -429,7 +417,7 @@ export default async function ZcashPage() {
             <p>
               <Anotacion tipo="underline" color="var(--menta)" grosor={2} retraso={200}>Sí: tener ZEC en una cartera propia y enviarlo es legal.</Anotacion> El
               Reglamento (UE) 2024/1624 prohíbe, <Anotacion tipo="circle" retraso={600}>desde el 10 de julio de 2027</Anotacion>, que exchanges y custodios de la UE
-              operen con monedas que refuerzan el anonimato; la <Link href="/guias/monero">guía de Monero</Link>
+              operen con monedas que refuerzan el anonimato; la <Link href="/guias/monero">guía de Monero</Link>{" "}
               explica la norma entera.
             </p>
             <p>
@@ -475,7 +463,7 @@ export default async function ZcashPage() {
               <p>Si un día tienes que justificar de dónde salen unos ZEC que pasaron por el fondo blindado, tu
               prueba es la clave de visualización: enseña tus movimientos sin dar acceso al dinero. Lo que sí
               tienes que apuntar tú es el precio en euros de cada cambio de ZEC por otra cosa. Cómo se calcula la
-              ganancia lo explica la guía de
+              ganancia lo explica la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.</p>
             </div>
           </Postit>
@@ -520,25 +508,14 @@ export default async function ZcashPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba si has entendido qué es Zcash</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas con casos prácticos sobre qué es Zcash y cómo se usa. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Prueba Silenciosa</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba si has entendido qué es Zcash</h2>
           {d.isRegistered ? <GuideZcashQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

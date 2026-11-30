@@ -1,7 +1,8 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import { HERRAMIENTAS } from "@/lib/herramientas";
 import { PREMIUM_PRICE_EUR, precioEur } from "@/lib/stripe";
+import "./guia-anuncio.css";
 
 /**
  * El anuncio de las guías: la llamada a una de las piezas de pago, colocada
@@ -32,8 +33,6 @@ type Imagen = "diario" | "portfolio" | "cursos" | "premium";
 type Ficha = {
   etiqueta: string;
   titulo: string;
-  texto: string;
-  puntos: string[];
   boton: string;
   /** Página pública que lo explica: adonde va quien aún no lo tiene. */
   destino: string;
@@ -53,12 +52,6 @@ const FICHAS: Record<ProductoAnuncio, Ficha> = {
   diario: {
     etiqueta: "Diario de Trading",
     titulo: "Lleva la cuenta de tus operaciones sin una sola fórmula",
-    texto: "Apuntas cada operación en un minuto. El Diario calcula tus cifras por ti.",
-    puntos: [
-      "Win rate, múltiplos de R y curva de capital, calculados solos",
-      "Avisos de riesgo alto, revancha y stops movidos",
-      "Un objetivo cada lunes, según lo que más te cueste",
-    ],
     boton: "Ver el Diario por dentro",
     botonDentro: "Abrir mi diario",
     imagen: "diario",
@@ -67,12 +60,6 @@ const FICHAS: Record<ProductoAnuncio, Ficha> = {
   portfolio: {
     etiqueta: "Portfolio Adelin",
     titulo: "Mira qué compro yo este ciclo, y a qué precio",
-    texto: "Mi cartera real en spot, publicada entera: cada compra con su precio de entrada y lo que lleva hoy.",
-    puntos: [
-      "Cada posición con su precio de entrada",
-      "Rentabilidad con precios en vivo",
-      "También las posiciones que van en pérdidas",
-    ],
     boton: "Ver mi cartera real",
     botonDentro: "Abrir el Portfolio",
     imagen: "portfolio",
@@ -81,12 +68,6 @@ const FICHAS: Record<ProductoAnuncio, Ficha> = {
   cursos: {
     etiqueta: "Cursos con certificado",
     titulo: "Aprende esto paso a paso, con examen y certificado",
-    texto: "Los cursos de la academia van por módulos, con examen en cada uno y certificado al terminar.",
-    puntos: [
-      "Lecciones cortas con ejercicios dentro",
-      "Examen por módulo y examen final",
-      "Certificado con tu nombre y tu nota",
-    ],
     boton: "Ver todos los cursos",
     botonDentro: "Seguir con mis cursos",
     imagen: "cursos",
@@ -100,12 +81,6 @@ const FICHAS: Record<ProductoAnuncio, Ficha> = {
   "curso-fiscalidad": {
     etiqueta: "Curso de fiscalidad cripto",
     titulo: "De esta guía a tu declaración, paso a paso",
-    texto: "El curso de fiscalidad de criptomonedas en España: 7 módulos y 24 lecciones, de la primera compra a la Renta Web.",
-    puntos: [
-      "Un año de operaciones calculado con FIFO, de principio a fin",
-      "Staking, airdrops, DeFi, NFT y pérdidas, cada uno en su base",
-      "Qué hacer si Hacienda te escribe, y certificado al terminar",
-    ],
     boton: "Ver el curso de fiscalidad",
     destino: "/cursos/fiscalidad-cripto-espana",
     dentro: "/aula/fiscalidad-cripto-espana",
@@ -115,12 +90,6 @@ const FICHAS: Record<ProductoAnuncio, Ficha> = {
   premium: {
     etiqueta: "AdelinBTC Premium",
     titulo: "Todo lo de la academia, en una sola suscripción",
-    texto: "Las guías son gratis y lo seguirán siendo. Premium añade las herramientas y la formación completa.",
-    puntos: [
-      "Diario de Trading",
-      "Portfolio Adelin, mi cartera real",
-      "Todos los cursos, con certificado",
-    ],
     boton: "Ver qué incluye Premium",
     destino: "/premium",
     imagen: "premium",
@@ -128,18 +97,19 @@ const FICHAS: Record<ProductoAnuncio, Ficha> = {
 };
 
 /**
- * La imagen de cada anuncio: una ilustración por pieza, en
- * `public/anuncios/<producto>.webp` (800 × 598, generadas por el admin el
- * 13-11-2026). No llevan texto ni cifras a propósito: el titular lo pone el
- * anuncio, y una cifra dibujada sería una promesa de rentabilidad.
- *
- * Para cambiar una, se sustituye el archivo con el mismo nombre y tamaño.
+ * La imagen de cada anuncio: una PEGATINA del cuaderno por pieza (fondo
+ * transparente, borde blanco troquelado), en
+ * `public/anuncios/<imagen>-pegatina.webp`. Pedidas con el prompt base de
+ * ESTILO.md el 30-11-2026; sustituyen a las fotos del diseño antiguo. No
+ * llevan texto ni cifras: el titular lo pone el anuncio, y una cifra dibujada
+ * sería una promesa de rentabilidad. Para cambiar una, se sube con OTRO
+ * nombre (el navegador guarda la anterior por nombre) y se cambia aquí.
  */
 function Figura({ imagen }: { imagen: Imagen }) {
   return (
     <div className="gan-figura" aria-hidden="true">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/anuncios/${imagen}.webp`} alt="" width={800} height={598} loading="lazy" decoding="async" />
+      <img src={`/anuncios/${imagen}-pegatina.webp`} alt="" width={480} height={480} loading="lazy" decoding="async" />
     </div>
   );
 }
@@ -147,20 +117,28 @@ function Figura({ imagen }: { imagen: Imagen }) {
 /**
  * El color de cada pieza (ESTILO.md, «Cada sección, su color»): el Diario es
  * azul, el Portfolio menta, los cursos lila y Premium el naranja de la marca.
- * Lo llevan el icono, el círculo suave de detrás y la etiqueta; el botón es
- * siempre la tecla naranja, la acción principal del bloque.
+ * El anuncio entero va en el pastel de su color, para que no se confunda con
+ * la hoja blanca de la guía; el botón es siempre la tecla naranja.
  */
 // Sobre menta, cielo y amarillo el texto va en tinta; sobre los demás, en blanco.
 const TINTA_ENCIMA = new Set(["menta", "cielo", "amarillo"]);
 
-const COLOR: Record<ProductoAnuncio, { color: string; inicial: string }> = {
-  diario: { color: "azul", inicial: "D" },
-  portfolio: { color: "menta", inicial: "P" },
-  cursos: { color: "lila", inicial: "C" },
-  "curso-fiscalidad": { color: "lila", inicial: "F" },
-  premium: { color: "naranja", inicial: "A" },
+const COLOR: Record<ProductoAnuncio, string> = {
+  diario: "azul",
+  portfolio: "menta",
+  cursos: "lila",
+  "curso-fiscalidad": "lila",
+  premium: "naranja",
 };
 
+/**
+ * Rehecho el 30-11-2026 (pedido por el admin: «no pueden ser tan anchos, más
+ * directos»). Una franja estrecha, centrada (como mucho 760 px), en el pastel
+ * de su pieza: la pegatina a la izquierda, saliéndose un poco del borde; el
+ * nombre de la pieza, el titular y el precio en medio; y la tecla naranja.
+ * Sin párrafo ni lista de ventajas: eso lo cuenta la ficha a la que lleva.
+ * «tarjeta» (al final) solo es un poco más grande que «compacto».
+ */
 export default function GuiaAnuncio({
   producto,
   estado,
@@ -168,7 +146,7 @@ export default function GuiaAnuncio({
 }: {
   producto: ProductoAnuncio;
   estado: EstadoLector;
-  /** «compacto»: a media guía. «tarjeta»: el grande, al final, antes del quiz. */
+  /** «compacto»: a media guía. «tarjeta»: al final, antes del quiz. */
   variante?: "tarjeta" | "compacto";
 }) {
   const f = FICHAS[producto];
@@ -179,42 +157,25 @@ export default function GuiaAnuncio({
 
   const href = esPremium && f.dentro ? f.dentro : f.destino;
   const boton = esPremium && f.botonDentro ? f.botonDentro : f.boton;
-  const nota = esPremium ? "Incluido en tu Premium" : `Con Premium · ${precioEur(PREMIUM_PRICE_EUR)}/mes · sin permanencia`;
-  const compacto = variante === "compacto";
+  const nota = esPremium ? "Incluido en tu Premium" : `Premium · ${precioEur(PREMIUM_PRICE_EUR)}/mes · sin permanencia`;
+  const color = COLOR[producto];
 
-  // Tarjeta de producto del sistema (disenos/sistema.html, «Tarjetas de
-  // producto»): papel con canto, un círculo suave de su color detrás, el
-  // icono-tecla y, aquí, la ilustración pegada como una foto en el cuaderno.
-  const { color, inicial } = COLOR[producto];
   return (
     <aside
-      className={`gan gan--${producto}${compacto ? " gan--compacto" : ""}`}
+      className={`gan gan--${producto} gan--${variante}`}
       aria-label={f.etiqueta}
       style={{ "--c": `var(--${color})`, "--o": `var(--${color}-o)`, "--s": `var(--${color}-s)`, "--t": TINTA_ENCIMA.has(color) ? "var(--tinta)" : "#fff" } as React.CSSProperties}
     >
       <div className="gan-tarjeta">
         <Figura imagen={f.imagen} />
         <div className="gan-cuerpo">
-          <div className="gan-cabeza">
-            <span className="gan-ic" aria-hidden="true">{inicial}</span>
-            <span className="gan-etiqueta">{f.etiqueta}</span>
-          </div>
+          <span className="gan-etiqueta">{f.etiqueta}</span>
           <p className="gan-titulo">{f.titulo}</p>
-          <p className="gan-texto">{f.texto}</p>
-          {!compacto && (
-            <ul className="gan-puntos">
-              {f.puntos.map((p) => (
-                <li key={p}><span className="gan-check" aria-hidden="true"><Check size={14} strokeWidth={3.4} /></span>{p}</li>
-              ))}
-            </ul>
-          )}
-          <div className="gan-accion">
-            <Tecla href={href} color="naranja" tamano={compacto ? "normal" : "grande"} className="gan-boton">
-              {boton} <ArrowRight size={18} strokeWidth={2.8} aria-hidden="true" />
-            </Tecla>
-            <span className="gan-nota">{nota}</span>
-          </div>
+          <span className="gan-nota">{nota}</span>
         </div>
+        <Tecla href={href} color="naranja" className="gan-boton">
+          {boton} <ArrowRight size={18} strokeWidth={2.8} aria-hidden="true" />
+        </Tecla>
       </div>
     </aside>
   );

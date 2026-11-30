@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -70,17 +71,9 @@ export default async function StellarPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel básico · 12 min</div>
         <h1 className="gbc-hero-title">
           Qué es Stellar (XLM)<br />
           <span className="gbc-hero-gold">y en qué se diferencia de XRP</span>
@@ -93,11 +86,6 @@ export default async function StellarPage() {
           de céntimo y tarda unos cinco segundos.
         </p>
         <p className="gbc-revisado">Revisada el <strong>13 de noviembre de 2026</strong> · Parámetros de la red: documentación de Stellar</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Calculadora de la reserva</span>
-          <span className="gbc-pill">Stellar frente a XRP</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -112,7 +100,7 @@ export default async function StellarPage() {
               Madrid a Manila sea tan rápido y tan barato como enviar un correo.
             </p>
             <p>
-              La fundó en 2014 Jed McCaleb, que venía de crear Ripple, la empresa detrás de
+              La fundó en 2014 Jed McCaleb, que venía de crear Ripple, la empresa detrás de{" "}
               <Link href="/guias/xrp"> XRP</Link>. Se marchó por desacuerdos y montó un proyecto con el mismo
               objetivo y otra filosofía. Detrás no hay una empresa con accionistas, sino una fundación sin
               ánimo de lucro: <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>la Stellar Development Foundation</Anotacion>.
@@ -171,7 +159,7 @@ export default async function StellarPage() {
               registro exige dejar una pequeña fianza en XLM.
             </p>
             <p>
-              La unidad se llama reserva base y vale <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} retraso={300} junta>0,5 XLM</Anotacion>. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={900}>Una cuenta necesita dos, es decir, 1 XLM.</Anotacion> Cada
+              La unidad se llama reserva base y vale <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} retraso={300} junta>0,5 XLM</Anotacion>. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={900}>Una cuenta necesita dos, es decir, 1 XLM.</Anotacion> Cada{" "}
               <Termino slug="linea-de-confianza">línea de confianza</Termino>, cada orden de compraventa abierta y cada firmante añadido cuesta una más.
               Calcula lo que retendría la tuya:
             </p>
@@ -203,9 +191,9 @@ export default async function StellarPage() {
           <h2 className="gbc-title">Cómo funciona Stellar: sin minería y sin staking</h2>
           <div className="gbc-body">
             <p>
-              En Stellar no hay <Termino slug="minero">mineros</Termino> que gasten electricidad, como en la
+              En Stellar no hay <Termino slug="minero">mineros</Termino> que gasten electricidad, como en la{" "}
               <Termino slug="prueba-de-trabajo"> prueba de trabajo</Termino>. Tampoco hay monedas bloqueadas
-              como fianza, como en la
+              como fianza, como en la{" "}
               <Termino slug="prueba-de-participacion"> prueba de participación</Termino>. Usa un sistema
               propio, el <Termino slug="mecanismo-de-consenso">Protocolo de Consenso de Stellar</Termino>, que funciona con confianza declarada.
             </p>
@@ -223,9 +211,9 @@ export default async function StellarPage() {
             </ul>
             </Llave>
             <p>
-              Desde febrero de 2024, Stellar admite además
+              Desde febrero de 2024, Stellar admite además{" "}
               <Termino slug="smart-contract"> contratos inteligentes</Termino>, con una plataforma llamada
-              Soroban. Llegó tarde frente a otras redes, y su ecosistema de
+              Soroban. Llegó tarde frente a otras redes, y su ecosistema de{" "}
               <Termino slug="defi"> finanzas descentralizadas</Termino> es pequeño en comparación.
             </p>
           </div>
@@ -338,7 +326,7 @@ export default async function StellarPage() {
             <p>
               Sobre Hacienda no hay nada particular: vender XLM o cambiarlo por otro activo tributa como con
               cualquier criptomoneda. <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>La reserva bloqueada no cuenta como venta, porque no sale de tu cuenta.</Anotacion>{" "}
-              El detalle, en la guía de
+              El detalle, en la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>
           </div>
@@ -352,25 +340,14 @@ export default async function StellarPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Stellar</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Línea de Confianza</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Stellar</h2>
           {d.isRegistered ? <GuideStellarQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

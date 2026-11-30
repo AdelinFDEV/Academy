@@ -31,57 +31,6 @@
 
 .gbc-wrap ::selection { background: var(--amarillo); color: var(--tinta); }
 
-/* ══ Índice: una tira de chips ═══════════════════════════════════════════ */
-.gbc-wrap .gbc-index {
-  padding: 18px 24px 4px;
-  background: transparent;
-  border: 0;
-}
-
-.gbc-wrap .gbc-index-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  max-width: var(--ancho-guia);
-  margin: 0 auto;
-  padding: 10px 12px;
-  border-radius: 20px;
-  background: var(--papel);
-  box-shadow: 0 5px 0 var(--gris-o);
-}
-
-.gbc-wrap .gbc-index-lbl {
-  margin: 0 6px 0 4px;
-  font-family: var(--letra-mano);
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--cielo-o);
-  transform: rotate(-3deg);
-}
-
-.gbc-wrap .gbc-index-link {
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: var(--fondo);
-  font-size: 13.5px;
-  font-weight: 800;
-  color: var(--tinta-2);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease, transform 0.25s var(--muelle);
-}
-
-.gbc-wrap .gbc-index-link:hover {
-  background: var(--cielo-s);
-  color: var(--cielo-o);
-  transform: translateY(-2px);
-}
-
-.gbc-wrap .gbc-index-link:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
-
 /* ══ Hero ═════════════════════════════════════════════════════════════════
    A la izquierda, como en la portada: la nota a mano, el titular con su
    línea de rotulador y la respuesta escrita en una hoja de cuaderno. */
@@ -91,20 +40,6 @@
   padding: clamp(36px, 6vw, 64px) max(24px, calc((100% - var(--ancho-guia)) / 2 + 24px)) clamp(36px, 5vw, 56px);
   background: transparent;
   text-align: left;
-}
-
-.gbc-wrap .gbc-hero-ey {
-  display: inline-block;
-  margin-bottom: 12px;
-  font-family: var(--letra-mano);
-  font-size: clamp(22px, 2.6vw, 27px);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--cielo-o);
-  transform: rotate(-2deg);
-  transform-origin: left center;
 }
 
 .gbc-wrap .gbc-hero-title {
@@ -183,26 +118,6 @@
 }
 
 .gbc-wrap .gbc-revisado strong { font-weight: 900; color: var(--tinta); }
-
-.gbc-wrap .gbc-hero-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 8px;
-  margin: 22px 0 0;
-}
-
-.gbc-wrap .gbc-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 12px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--cielo-s);
-  font-size: 13px;
-  font-weight: 900;
-  color: var(--cielo-o);
-}
 
 /* Cifras del hero (GuideHeroStats): fichas de papel con la cifra en Fraunces. */
 .gbc-wrap .gbc-hero-stats {
@@ -850,7 +765,8 @@
    El componente es compartido y no se toca: aquí se viste de aviso de riesgo
    amarillo (sistema.html, «Avisos»), el mismo en todas las guías. */
 .gbc-wrap .disclaimer {
-  max-width: 800px;
+  /* A todo el ancho de la hoja, como el texto (30-11-2026, pedido por el admin). */
+  max-width: none;
   margin: 32px 0 0;
   padding: clamp(18px, 3vw, 24px) clamp(18px, 3vw, 26px);
   border: 3px solid var(--amarillo);
@@ -879,7 +795,7 @@
   color: #5c4600;
 }
 
-.gbc-wrap .disclaimer-body p { font-size: 15px; font-weight: 600; color: #6b5200; }
+.gbc-wrap .disclaimer-body p { max-width: none; font-size: 15px; font-weight: 600; color: #6b5200; }
 .gbc-wrap .disclaimer-body strong { color: #4d3b00; }
 .gbc-wrap .disclaimer-body a,
 .gbc-wrap .disclaimer-foot a { color: #4d3b00; font-weight: 800; }
@@ -957,8 +873,6 @@
 .gbc-wrap .qz-premio-req { font-size: 14px; font-weight: 700; color: #6b5200; }
 .gbc-wrap .qz-premio-req strong { font-weight: 900; color: var(--tinta); }
 
-/* El nombre del logro en la entradilla del quiz (page.tsx de cada guía). */
-.gbc-wrap .gbc-logro { font-weight: 900; color: var(--cielo-o); }
 
 /* La hoja de la pregunta. */
 .gbc-wrap .qz-hoja {
@@ -1141,29 +1055,6 @@
 
 .gbc-wrap .qz-accion { margin-top: 18px; }
 
-.gbc-wrap .qz-teclado {
-  margin: 6px 0 0;
-  font-family: var(--letra-mano);
-  font-size: 20px;
-  color: var(--tinta-2);
-  text-align: center;
-}
-
-.gbc-wrap .qz-teclado kbd {
-  display: inline-block;
-  min-width: 22px;
-  padding: 0 5px;
-  border-radius: 6px;
-  background: var(--fondo);
-  box-shadow: 0 2px 0 var(--gris-o);
-  font: 900 12px/20px var(--letra-texto);
-  text-align: center;
-  color: var(--tinta-2);
-}
-
-/* En pantallas táctiles no hay teclado físico que anunciar. */
-@media (hover: none) { .gbc-wrap .qz-teclado { display: none; } }
-
 /* El resultado. */
 .gbc-wrap .qz-resultado {
   position: relative;
@@ -1182,55 +1073,7 @@
 .gbc-wrap .qz-anillo-n { font-family: var(--letra-titular); font-size: 38px; font-weight: 800; fill: var(--tinta); }
 .gbc-wrap .qz-anillo-de { font-size: 13px; font-weight: 800; fill: var(--tinta-2); }
 
-.gbc-wrap .qz-resultado-ic {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  margin: 6px 0 12px;
-  border-radius: 20px;
-  background: var(--cielo);
-  box-shadow: 0 5px 0 var(--cielo-o);
-  color: var(--tinta);
-}
-
-.gbc-wrap .qz-resultado.is-perfecto .qz-resultado-ic { background: var(--amarillo); box-shadow: 0 5px 0 var(--amarillo-o); color: var(--tinta); }
-
-.gbc-wrap .qz-resultado-t {
-  margin-bottom: 8px;
-  font-family: var(--letra-titular);
-  font-size: 28px;
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--tinta);
-}
-
-.gbc-wrap .qz-resultado-d {
-  max-width: 420px;
-  font-size: 15.5px;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--tinta-2);
-}
-
 /* El logro ganado: una pegatina (sistema.html, «Pegatinas»). */
-.gbc-wrap .qz-pegatina {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 10px 18px;
-  border: 4px solid var(--papel);
-  border-radius: 999px;
-  background: var(--amarillo);
-  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.35);
-  font-size: 14px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--tinta);
-}
-
-.gbc-wrap .qz-repetir { margin-top: 22px; }
-
 /* ── Sin cuenta (GuideQuizCuenta): la hoja con la pegatina y la tecla ── */
 .gbc-wrap .qzc {
   position: relative;
@@ -1340,140 +1183,6 @@
   text-underline-offset: 3px;
 }
 
-/* ══ Guías relacionadas (GuiasRelacionadas): mazos cielo, como en la portada ══ */
-.gbc-wrap .gbc-rel-title {
-  margin: 0 0 34px;
-  font-family: var(--letra-titular);
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--tinta);
-}
-
-.gbc-wrap .gbc-rel-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 30px 26px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gbc-wrap .gbc-rel-grid > li { display: flex; }
-
-.gbc-wrap .gbc-rel-card {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  isolation: isolate;
-  border: 0;
-  background: none;
-  color: inherit;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.gbc-wrap .gbc-rel-hoja {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 22px;
-  box-shadow: 0 5px 0 var(--gris-o);
-  transition: transform 0.4s var(--muelle);
-}
-
-.gbc-wrap .gbc-rel-hoja--1 { background: var(--cielo-s); transform: rotate(-3.5deg); }
-.gbc-wrap .gbc-rel-hoja--2 { background: var(--cielo); box-shadow: 0 5px 0 var(--cielo-o); transform: rotate(2deg); }
-
-.gbc-wrap .gbc-rel-top {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  height: 100%;
-  padding: 22px 22px 20px;
-  border-radius: 22px;
-  background: var(--papel);
-  box-shadow: 0 5px 0 var(--gris-o), 0 24px 40px -30px rgba(29, 27, 51, 0.5);
-  transition: transform 0.4s var(--muelle);
-}
-
-@media (hover: hover) {
-  .gbc-wrap .gbc-rel-card:hover .gbc-rel-top { transform: translateY(-10px) rotate(-1.5deg); }
-  .gbc-wrap .gbc-rel-card:hover .gbc-rel-hoja--1 { transform: translateX(-6px) rotate(-6deg); }
-  .gbc-wrap .gbc-rel-card:hover .gbc-rel-hoja--2 { transform: translateX(6px) rotate(4.5deg); }
-}
-
-.gbc-wrap .gbc-rel-card:focus-visible { outline: none; }
-.gbc-wrap .gbc-rel-card:focus-visible .gbc-rel-top { outline: 3px solid var(--azul); outline-offset: 4px; transform: translateY(-10px) rotate(-1.5deg); }
-
-.gbc-wrap .gbc-rel-meta {
-  align-self: flex-start;
-  padding: 5px 10px;
-  border-radius: 10px;
-  background: var(--cielo-s);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  text-transform: none;
-  color: var(--cielo-o);
-}
-
-.gbc-wrap .gbc-rel-name {
-  font-family: var(--letra-titular);
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.2;
-  color: var(--tinta);
-}
-
-.gbc-wrap .gbc-rel-desc {
-  display: -webkit-box;
-  overflow: hidden;
-  font-size: 14.5px;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--tinta-2);
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-}
-
-.gbc-wrap .gbc-rel-cta {
-  margin-top: auto;
-  padding-top: 4px;
-  font-family: var(--letra-mano);
-  font-size: 23px;
-  font-weight: 700;
-  color: var(--cielo-o);
-}
-
-/* ══ «¿Te ha resultado útil?» (GuideInteractions) ════════════════════════ */
-.gbc-wrap .gbc-interactions-section { padding: 36px 0 44px; }
-
-.gbc-wrap .gbc-interactions-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 24px;
-  padding: 18px 22px 10px;
-  border-radius: 24px;
-  background: var(--papel);
-  box-shadow: 0 5px 0 var(--gris-o);
-}
-
-.gbc-wrap .gbc-interactions-label {
-  flex-shrink: 0;
-  margin-bottom: 8px;
-  font-family: var(--letra-mano);
-  font-size: 25px;
-  font-weight: 700;
-  color: var(--tinta);
-}
-
-.gbc-wrap .gi-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-.gbc-wrap .gi-tecla { text-transform: none; letter-spacing: 0.01em; }
-
 /* ══ Aviso de borrador: solo lo ve el admin (GuideBreadcrumbJsonLd) ══════ */
 .gbc-wrap .gbc-borrador {
   margin: 0;
@@ -1488,170 +1197,6 @@
 
 .gbc-wrap .gbc-borrador a { color: var(--azul-o); font-weight: 900; text-decoration: underline; }
 
-/* ══ Anuncio de una pieza de pago (GuiaAnuncio) ══════════════════════════
-   La tarjeta de producto del sistema (sistema.html, «Tarjetas de producto»):
-   papel con canto, círculo suave de su color detrás, icono en su color y la
-   ilustración pegada como una foto. Dos por guía: «compacto» a media lectura
-   y la tarjeta entera al final. --c, --o y --s los pone el componente. */
-.gan { max-width: 1100px; margin: 0 auto; padding: 8px 24px 56px; }
-
-.gan-tarjeta {
-  position: relative;
-  display: grid;
-  grid-template-columns: 360px minmax(0, 1fr);
-  gap: 36px;
-  align-items: center;
-  overflow: hidden;
-  padding: 28px 34px 26px 28px;
-  border-radius: 32px;
-  background: var(--papel);
-  box-shadow: 0 7px 0 var(--gris-o), 0 34px 50px -36px rgba(29, 27, 51, 0.5);
-  color: var(--tinta);
-  font-family: var(--letra-texto);
-}
-
-.gan-tarjeta::before {
-  content: "";
-  position: absolute;
-  top: -70px;
-  right: -60px;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: var(--s);
-}
-
-/* La ilustración: una foto pegada en la hoja, un poco torcida. */
-.gan-figura {
-  position: relative;
-  aspect-ratio: 800 / 598;
-  overflow: hidden;
-  border: 8px solid var(--papel);
-  border-radius: 22px;
-  background: var(--s);
-  box-shadow: 0 6px 0 var(--gris-o), 0 20px 30px -22px rgba(29, 27, 51, 0.6);
-  transform: rotate(-2deg);
-  transition: transform 0.45s var(--muelle, cubic-bezier(0.34, 1.56, 0.64, 1));
-}
-
-.gan-figura img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-@media (hover: hover) {
-  .gan-tarjeta:hover .gan-figura { transform: rotate(0.5deg) translateY(-4px) scale(1.02); }
-}
-
-.gan-cuerpo { position: relative; }
-
-.gan-cabeza { display: flex; align-items: center; gap: 12px; }
-
-.gan-ic {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 15px;
-  background: var(--c);
-  box-shadow: 0 4px 0 var(--o);
-  font-family: var(--letra-titular);
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--t, #fff);
-}
-
-.gan-etiqueta {
-  display: inline-block;
-  padding: 5px 11px;
-  border-radius: 10px;
-  background: var(--s);
-  font-size: 12.5px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--o);
-}
-
-.gan-titulo {
-  margin: 16px 0 8px;
-  font-family: var(--letra-titular);
-  font-size: clamp(1.5rem, 2.8vw, 1.95rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: var(--tinta);
-  text-wrap: balance;
-}
-
-.gan-texto {
-  max-width: 600px;
-  margin: 0;
-  font-size: 16.5px;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--tinta-2);
-}
-
-.gan-puntos {
-  display: grid;
-  gap: 9px;
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--tinta);
-}
-
-.gan-puntos li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.45; }
-
-.gan-check {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  margin-top: 1px;
-  border-radius: 8px;
-  background: var(--menta);
-  box-shadow: 0 2px 0 var(--menta-o);
-  color: var(--tinta);
-}
-
-.gan-accion {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-  margin-top: 24px;
-}
-
-/* El precio, siempre a la vista: un chip. */
-.gan-nota {
-  padding: 6px 11px;
-  border-radius: 10px;
-  background: var(--fondo);
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--tinta-2);
-}
-
-/* El de media guía: misma pieza, más baja y sin la lista. */
-.gan--compacto { padding-bottom: 44px; }
-.gan--compacto .gan-tarjeta { grid-template-columns: 250px minmax(0, 1fr); gap: 30px; padding: 22px 28px 20px 22px; border-radius: 28px; }
-.gan--compacto .gan-tarjeta::before { width: 190px; height: 190px; }
-.gan--compacto .gan-ic { width: 40px; height: 40px; border-radius: 13px; font-size: 19px; }
-.gan--compacto .gan-titulo { margin-top: 12px; font-size: clamp(1.3rem, 2.4vw, 1.55rem); }
-.gan--compacto .gan-texto { font-size: 15.5px; }
-.gan--compacto .gan-accion { margin-top: 16px; }
-
-@media (max-width: 820px) {
-  .gan-tarjeta,
-  .gan--compacto .gan-tarjeta { grid-template-columns: 1fr; gap: 22px; padding: 20px 20px 18px; }
-  .gan-figura { max-width: 420px; }
-  /* El de media guía no se come la pantalla del móvil a mitad de lectura. */
-  .gan--compacto .gan-figura { max-width: 260px; }
-  .gan-accion .tecla { width: 100%; white-space: normal; text-align: center; }
-}
 
 /* ══ El deslizador: uno solo para todas las guías ════════════════════════
    El <input type="range"> mide 44px de alto (lo que pide el dedo) y es
@@ -1756,32 +1301,7 @@
   .gbc-wrap .tecla--icono.tecla--peq { width: 44px; height: 44px; }
 }
 
-@media (max-width: 900px) {
-  .gbc-wrap .gbc-rel-grid { grid-template-columns: 1fr; max-width: 520px; }
-}
-
 @media (max-width: 768px) {
-  .gbc-wrap .gbc-index { padding: 12px 0 0; }
-  .gbc-wrap .gbc-index-inner {
-    flex-wrap: nowrap;
-    margin: 0 16px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 12px;
-    scrollbar-width: none;
-  }
-  .gbc-wrap .gbc-index-inner::-webkit-scrollbar { display: none; }
-  .gbc-wrap .gbc-index-lbl { flex: none; }
-  .gbc-wrap .gbc-index-link {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    min-height: 44px;
-    padding-inline: 14px;
-    scroll-snap-align: start;
-  }
   .gbc-wrap .gbc-hero { padding-inline: 16px; }
   .gbc-wrap .gbc-gc { padding: 0 16px; }
   .gbc-wrap .gbc-body { font-size: 16.5px; }
@@ -1801,7 +1321,6 @@
   .gbc-wrap .qz-premio-ic { width: 52px; height: 52px; }
   .gbc-wrap .qz-premio-nombre { font-size: 19px; }
   .gbc-wrap .qz-opcion.tecla { gap: 12px; padding: 12px 14px; font-size: 15px; }
-  .gbc-wrap .gbc-interactions-wrap { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
 
 @media (max-width: 480px) {
@@ -1812,17 +1331,12 @@
   .gbc-wrap .gbc-box { padding: 16px; }
   .gbc-wrap .gfc-mesa { grid-template-columns: 1fr; }
   .gbc-wrap .qz-letra { width: 30px; height: 30px; }
-  .gan { padding-inline: 16px; }
 }
 
 /* ══ Reducir movimiento: todo quieto, nada se pierde ═════════════════════ */
 @media (prefers-reduced-motion: reduce) {
-  .gbc-wrap .gbc-index-link,
   .gbc-wrap .gsc-tarjeta,
-  .gbc-wrap .gbc-rel-hoja,
-  .gbc-wrap .gbc-rel-top,
-  .gbc-wrap .qz-puntos li,
-  .gan-figura { transition: none; }
+  .gbc-wrap .qz-puntos li { transition: none; }
   .gbc-wrap .gfc,
   .gbc-wrap .gfc-mano,
   .gbc-wrap .qz-opcion.tecla,
@@ -1834,9 +1348,1310 @@
   .gbc-wrap input[type="range"]::-moz-range-thumb { transition: none; }
   .gbc-wrap input[type="range"]:active::-webkit-slider-thumb { transform: none; }
   .gbc-wrap input[type="range"]:active::-moz-range-thumb { transform: none; }
-  .gbc-wrap .gsc-tarjeta:hover,
-  .gbc-wrap .gbc-rel-card:hover .gbc-rel-top,
-  .gbc-wrap .gbc-rel-card:hover .gbc-rel-hoja--1,
-  .gbc-wrap .gbc-rel-card:hover .gbc-rel-hoja--2,
-  .gan-tarjeta:hover .gan-figura { transform: none; }
+  .gbc-wrap .gsc-tarjeta:hover { transform: none; }
+}
+
+/* ══ El artículo, en UN documento (30-11-2026, pedido por el admin: «la mayor
+   parte del texto parece escrito directo sobre el fondo, no tiene
+   estructura») ═════════════════════════════════════════════════════════════
+   Las secciones seguidas forman una sola hoja de papel blanca, larga y
+   centrada, con un contorno fino: arriba redondeada, abajo con su canto, y
+   dentro cada sección separada de la anterior por una línea a trazos. Si
+   entre dos secciones va un anuncio (GuiaAnuncio), la hoja se corta ahí y
+   sigue después, como dos páginas del mismo documento. El índice, la
+   portada de arriba y los comentarios del final se quedan sobre el fondo.
+   Solo CSS: vale para todas las guías sin tocarlas. */
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) {
+  --hoja-borde: color-mix(in srgb, var(--azul) 12%, var(--gris));
+  --hoja-pad: clamp(22px, 4.5vw, 60px);
+  position: relative;
+  max-width: var(--ancho-guia);
+  margin: 0 auto;
+  padding: clamp(36px, 5vw, 56px) 0;
+  border-top: 0;
+  background: var(--papel);
+  box-shadow: inset 2px 0 0 var(--hoja-borde), inset -2px 0 0 var(--hoja-borde);
+}
+
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) > .gbc-gc {
+  max-width: none;
+  padding: 0 var(--hoja-pad);
+}
+
+/* La línea a trazos que separa una sección de la anterior, dentro de la hoja. */
+.gbc-wrap .gbc-section:not(.gbc-interactions-section)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--hoja-pad);
+  right: var(--hoja-pad);
+  border-top: 2px dashed var(--gris);
+}
+
+/* El principio de la hoja (la primera sección tras la portada o tras un anuncio). */
+.gbc-wrap :not(.gbc-section) + .gbc-section:not(.gbc-interactions-section) {
+  margin-top: clamp(20px, 3vw, 32px);
+  border-radius: 28px 28px 0 0;
+  box-shadow:
+    inset 2px 0 0 var(--hoja-borde),
+    inset -2px 0 0 var(--hoja-borde),
+    inset 0 2px 0 var(--hoja-borde);
+}
+.gbc-wrap :not(.gbc-section) + .gbc-section:not(.gbc-interactions-section)::before { display: none; }
+
+/* El final de la hoja (antes de un anuncio, de las guías relacionadas…). */
+.gbc-wrap .gbc-section:not(.gbc-interactions-section):not(:has(+ .gbc-section:not(.gbc-interactions-section))) {
+  margin-bottom: clamp(26px, 3.5vw, 40px);
+  border-radius: 0 0 28px 28px;
+  box-shadow:
+    inset 2px 0 0 var(--hoja-borde),
+    inset -2px 0 0 var(--hoja-borde),
+    inset 0 -2px 0 var(--hoja-borde),
+    0 6px 0 var(--gris-o),
+    0 30px 50px -36px rgba(29, 27, 51, 0.45);
+}
+
+/* Una sección sola entre dos anuncios: hoja completa. */
+.gbc-wrap :not(.gbc-section) + .gbc-section:not(.gbc-interactions-section):not(:has(+ .gbc-section:not(.gbc-interactions-section))) {
+  border-radius: 28px;
+  box-shadow:
+    inset 0 0 0 2px var(--hoja-borde),
+    0 6px 0 var(--gris-o),
+    0 30px 50px -36px rgba(29, 27, 51, 0.45);
+}
+
+@media (max-width: 1148px) {
+  .gbc-wrap .gbc-section:not(.gbc-interactions-section) { margin-inline: 16px; }
+}
+
+@media (max-width: 768px) {
+  .gbc-wrap .gbc-section:not(.gbc-interactions-section) { --hoja-pad: 18px; margin-inline: 10px; padding-block: 30px; }
+  .gbc-wrap :not(.gbc-section) + .gbc-section:not(.gbc-interactions-section) { border-radius: 20px 20px 0 0; }
+  .gbc-wrap .gbc-section:not(.gbc-interactions-section):not(:has(+ .gbc-section:not(.gbc-interactions-section))) { border-radius: 0 0 20px 20px; }
+  .gbc-wrap :not(.gbc-section) + .gbc-section:not(.gbc-interactions-section):not(:has(+ .gbc-section:not(.gbc-interactions-section))) { border-radius: 20px; }
+}
+
+/* El texto, a todo el ancho de la hoja (30-11-2026, pedido por el admin:
+   «como el pósit amarillo»). Antes se cortaba a 760 px y dejaba media hoja
+   vacía a la derecha. */
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body { max-width: none; }
+
+/* ══ La portada del documento (30-11-2026, pedido por el admin: «mejora la
+   parte alta») ════════════════════════════════════════════════════════════
+   La parte alta pasa a ser la PRIMERA PÁGINA del mismo documento que las
+   secciones: una hoja blanca redondeada arriba, con un círculo cielo en la
+   esquina, que sigue sin corte en la primera sección. Dentro:
+     · (el antetítulo a mano se quitó el mismo día: el nivel, los minutos y
+       el logro van en el índice, GuiaIndice);
+     · el titular con su rotulador;
+     · la respuesta en su hoja rayada, a todo el ancho y sin torcer;
+     · al pie, tras una línea a trazos, la fecha de revisión como texto (las
+       pastillas azules de debajo se quitaron el mismo día, pedido del admin). */
+.gbc-wrap .gbc-hero {
+  --hoja-borde: color-mix(in srgb, var(--azul) 12%, var(--gris));
+  --hoja-pad: clamp(22px, 4.5vw, 60px);
+  max-width: var(--ancho-guia);
+  margin: clamp(20px, 3vw, 32px) auto 0;
+  padding: clamp(32px, 5vw, 54px) var(--hoja-pad) clamp(30px, 4vw, 44px);
+  border-radius: 28px 28px 0 0;
+  background:
+    radial-gradient(circle at 100% 0, color-mix(in srgb, var(--cielo) 16%, transparent) 0 170px, transparent 171px),
+    radial-gradient(circle at 100% 0, color-mix(in srgb, var(--amarillo) 22%, transparent) 0 70px, transparent 71px),
+    var(--papel);
+  box-shadow:
+    inset 2px 0 0 var(--hoja-borde),
+    inset -2px 0 0 var(--hoja-borde),
+    inset 0 2px 0 var(--hoja-borde);
+}
+
+.gbc-wrap .gbc-hero-title { max-width: none; margin-bottom: 26px; }
+
+.gbc-wrap .gbc-hero .gbc-respuesta {
+  max-width: none;
+  transform: none;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cielo) 22%, var(--papel)), 0 5px 0 color-mix(in srgb, var(--cielo) 30%, var(--gris-o));
+}
+
+/* El pie de la portada: la revisión, como texto. */
+.gbc-wrap .gbc-hero .gbc-revisado {
+  display: flex;
+  margin: 28px 0 0;
+  padding: 18px 0 0;
+  border-top: 2px dashed var(--gris);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 13.5px;
+}
+
+/* La primera sección sigue la hoja de la portada, sin corte. */
+.gbc-wrap .gbc-hero + .gbc-section:not(.gbc-interactions-section) {
+  margin-top: 0;
+  border-radius: 0;
+  box-shadow: inset 2px 0 0 var(--hoja-borde), inset -2px 0 0 var(--hoja-borde);
+}
+.gbc-wrap .gbc-hero + .gbc-section:not(.gbc-interactions-section)::before { display: block; }
+
+@media (max-width: 1148px) {
+  .gbc-wrap .gbc-hero { margin-inline: 16px; }
+}
+
+@media (max-width: 768px) {
+  .gbc-wrap .gbc-hero { --hoja-pad: 18px; margin: 14px 10px 0; padding-block: 28px 26px; border-radius: 20px 20px 0 0; }
+  .gbc-wrap .gbc-hero .gbc-revisado { margin-top: 22px; padding-top: 14px; font-size: 12.5px; }
+}
+
+/* Una sola línea a trazos entre la portada y la primera sección (30-11-2026:
+   había dos, con mucho aire entre ellas). La fecha de revisión va justo bajo
+   la respuesta, sin línea propia; la que separa es la de la sección. */
+.gbc-wrap .gbc-hero { padding-bottom: clamp(22px, 3vw, 30px); }
+.gbc-wrap .gbc-hero .gbc-revisado { margin-top: 18px; padding-top: 0; border-top: 0; }
+@media (max-width: 768px) {
+  .gbc-wrap .gbc-hero { padding-bottom: 20px; }
+  .gbc-wrap .gbc-hero .gbc-revisado { margin-top: 14px; }
+}
+
+/* La respuesta, que se distinga de la portada blanca (30-11-2026, pedido por
+   el admin: «la hoja no se distingue mucho del fondo»). Es papel de libreta
+   amarillo claro, no blanco: renglones cielo, margen coral, un borde de su
+   color y un canto más marcado, un pelo ladeada como una hoja pegada. */
+.gbc-wrap .gbc-hero .gbc-respuesta {
+  --papel-libreta: color-mix(in srgb, var(--amarillo) 13%, var(--papel));
+  background:
+    linear-gradient(90deg, transparent 36px, var(--coral) 36px, var(--coral) 37.5px, transparent 37.5px),
+    repeating-linear-gradient(transparent 0, transparent calc(var(--renglon) - 2px), color-mix(in srgb, var(--cielo) 30%, transparent) calc(var(--renglon) - 2px), color-mix(in srgb, var(--cielo) 30%, transparent) var(--renglon)) 0 calc(var(--renglon) * 0.55 - 2px) / 100% 100% no-repeat,
+    var(--papel-libreta);
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--amarillo) 55%, var(--papel)),
+    0 6px 0 color-mix(in srgb, var(--amarillo) 55%, var(--amarillo-o)),
+    0 22px 34px -22px rgba(29, 27, 51, 0.4);
+  transform: rotate(-0.5deg);
+}
+
+@media (max-width: 768px) {
+  .gbc-wrap .gbc-hero .gbc-respuesta {
+    background:
+      linear-gradient(90deg, transparent 24px, var(--coral) 24px, var(--coral) 25.5px, transparent 25.5px),
+      repeating-linear-gradient(transparent 0, transparent calc(var(--renglon) - 2px), color-mix(in srgb, var(--cielo) 30%, transparent) calc(var(--renglon) - 2px), color-mix(in srgb, var(--cielo) 30%, transparent) var(--renglon)) 0 calc(var(--renglon) * 0.55 - 2px) / 100% 100% no-repeat,
+      var(--papel-libreta);
+  }
+}
+
+/* ══ Personalidad dentro de cada sección (30-11-2026, pedido por el admin:
+   «las secciones se ven planas; una pieza gráfica que dé aspecto y
+   personalidad a cada párrafo») ═════════════════════════════════════════════
+   Solo CSS, para todas las guías:
+     · el antetítulo, en una pestaña cielo con su puntito, y bajo el título un
+       trazo de rotulador amarillo corto;
+     · el texto corre junto a un MARGEN DE CUADERNO: una línea cielo a la
+       izquierda y, en cada párrafo, su marca (una bolita) a la altura de su
+       primera línea, alternando cielo, lila, menta y naranja;
+     · el primer párrafo de la sección, la entradilla, algo más grande;
+     · los subtítulos (h3) llevan una teclita de color delante;
+     · las listas son fichas: cada punto, una tarjetita suave con su flecha
+       (o su número, en las numeradas) en una teclita.
+   Solo afecta a los párrafos y listas sueltos del texto (hijos directos de
+   .gbc-body y sin clase propia): pósits, tablas y piezas no se tocan. */
+
+/* La cabecera de la sección. */
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-ey {
+  display: inline-flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 2px 14px 4px 10px;
+  border-radius: 999px;
+  background: var(--cielo-s);
+  font-size: 21px;
+}
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-ey::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cielo);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cielo) 25%, transparent);
+}
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-title::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 6px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: var(--amarillo);
+  transform: rotate(-1.5deg);
+}
+
+/* El margen de cuaderno. */
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body {
+  position: relative;
+  padding-left: 30px;
+}
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body::before {
+  content: "";
+  position: absolute;
+  top: 0.4em;
+  bottom: 0.4em;
+  left: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--cielo) 45%, var(--papel)) 0 8px, transparent 8px 14px);
+}
+
+/* La marca de cada párrafo, sobre el margen. */
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > p:not([class]) { position: relative; }
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > p:not([class])::before {
+  --m: var(--cielo);
+  content: "";
+  position: absolute;
+  top: calc(0.9em - 7px);
+  left: -31px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 3.5px var(--m), 0 0 0 3px var(--papel);
+}
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > p:not([class]):nth-of-type(4n + 2)::before { --m: var(--lila); }
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > p:not([class]):nth-of-type(4n + 3)::before { --m: var(--menta); }
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > p:not([class]):nth-of-type(4n + 4)::before { --m: var(--naranja); }
+
+/* La entradilla: el primer párrafo de la sección. */
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-title + .gbc-body > p:first-child:not([class]) {
+  font-size: 1.08em;
+  font-weight: 600;
+  color: var(--tinta);
+}
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-title + .gbc-body > p:first-child:not([class])::before {
+  background: var(--m);
+  box-shadow: 0 0 0 3px var(--papel), 0 0 0 5px color-mix(in srgb, var(--m) 35%, transparent);
+}
+
+/* Los subtítulos, con su teclita. */
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > .gbc-sub {
+  position: relative;
+}
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > .gbc-sub::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 8px);
+  left: -31px;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--lila);
+  box-shadow: 0 3px 0 var(--lila-o), 0 0 0 4px var(--papel);
+  transform: rotate(-8deg);
+}
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > .gbc-sub { margin-left: 0; padding-left: 0; }
+
+/* Las listas, en fichas. */
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > ul:not([class]),
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > ol:not([class]) {
+  counter-reset: gbc-li;
+  gap: 8px;
+  padding-left: 0;
+  list-style: none;
+}
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > ul:not([class]) > li,
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > ol:not([class]) > li {
+  counter-increment: gbc-li;
+  position: relative;
+  padding: 10px 16px 10px 50px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--cielo) 7%, var(--papel));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--cielo) 22%, var(--papel));
+}
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > ul:not([class]) > li::before,
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > ol:not([class]) > li::before {
+  content: "→";
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--cielo);
+  color: #fff;
+  font-family: var(--letra-titular);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 2px 0 var(--cielo-o);
+}
+.gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > ol:not([class]) > li::before {
+  content: counter(gbc-li);
+  background: var(--lila);
+  box-shadow: 0 2px 0 var(--lila-o);
+}
+
+@media (max-width: 768px) {
+  .gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-ey { font-size: 19px; }
+  .gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body { padding-left: 22px; }
+  .gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body::before { left: 3px; }
+  .gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > p:not([class])::before { left: -24px; width: 12px; height: 12px; top: calc(0.9em - 6px); }
+  .gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > .gbc-sub::before { left: -24px; top: calc(50% - 6.5px); width: 13px; height: 13px; }
+  .gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > ul:not([class]) > li,
+  .gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > ol:not([class]) > li { padding: 9px 12px 9px 44px; }
+  .gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > ul:not([class]) > li::before,
+  .gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-body > ol:not([class]) > li::before { left: 10px; width: 24px; height: 24px; }
+}
+
+/* La respuesta: canto más fino y sin sombra difusa debajo, y la fecha de
+   revisión más separada (30-11-2026, pedido por el admin). */
+.gbc-wrap .gbc-hero .gbc-respuesta {
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--amarillo) 55%, var(--papel)),
+    0 3px 0 color-mix(in srgb, var(--amarillo) 70%, var(--amarillo-o));
+}
+.gbc-wrap .gbc-hero .gbc-revisado { margin-top: 26px; }
+@media (max-width: 768px) {
+  .gbc-wrap .gbc-hero .gbc-revisado { margin-top: 20px; }
+}
+
+/* ══ Los ejercicios prácticos (Practica.tsx, 30-11-2026) ═══════════════════
+   Pedido por el admin: «que tengan un estilo único y no se camuflen con el
+   fondo». Una MESA DE TRABAJO: papel cuadriculado lila suave, borde y canto
+   lila, y una pestaña arriba con su teclita, «Ejercicio práctico» a mano y el
+   nombre. Lo de dentro va en blanco para que resalte sobre la cuadrícula.
+   Común a todas las guías. */
+.gbc-wrap .gbc-practica {
+  position: relative;
+  margin: 34px 0 8px;
+  padding: 0 22px 22px;
+  border-radius: 26px;
+  background:
+    linear-gradient(color-mix(in srgb, var(--lila) 14%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, color-mix(in srgb, var(--lila) 14%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    color-mix(in srgb, var(--lila) 9%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--lila) 38%, var(--papel)),
+    0 6px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o));
+  color: var(--tinta);
+}
+
+/* La pestaña, montada sobre el borde de arriba. */
+.gbc-wrap .gbc-practica-cab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: -16px 0 18px;
+  padding: 7px 16px 7px 7px;
+  border-radius: 16px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lila) 45%, var(--papel)), 0 4px 0 color-mix(in srgb, var(--lila) 55%, var(--gris-o));
+  transform: rotate(-1deg);
+}
+
+.gbc-wrap .gbc-practica-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--lila);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 3px 0 var(--lila-o);
+  transform: rotate(-6deg);
+}
+
+.gbc-wrap .gbc-practica-tit { display: grid; gap: 0; }
+.gbc-wrap .gbc-practica-tit small {
+  font-family: var(--letra-mano);
+  font-size: 17px;
+  line-height: 1;
+  color: var(--lila-o);
+}
+.gbc-wrap .gbc-practica-tit b {
+  font-family: var(--letra-titular);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--tinta);
+}
+
+.gbc-wrap .gbc-practica-cuerpo { display: grid; gap: 16px; }
+
+/* El texto suelto dentro de la práctica (una nota al pie), sobre su papel. */
+.gbc-wrap .gbc-practica-cuerpo p { position: static; }
+.gbc-wrap .gbc-practica-cuerpo p::before { content: none; }
+
+@media (max-width: 768px) {
+  .gbc-wrap .gbc-practica { margin-top: 30px; padding: 0 12px 14px; border-radius: 20px; }
+  .gbc-wrap .gbc-practica-cab { margin-bottom: 14px; }
+  .gbc-wrap .gbc-practica-ic { width: 32px; height: 32px; }
+}
+
+/* ══ El quiz, rehecho (30-11-2026, pedido por el admin: «céntralo, mejóralo
+   por completo, cámbiale todo el fondo, su logro real y mejores
+   animaciones») ═══════════════════════════════════════════════════════════
+   · El apartado del quiz cambia de fondo entero: lila (el color de «lo que
+     entra en el quiz»), con una cuadrícula de puntos, dentro de la misma
+     hoja de la guía. Todo centrado: rótulo, título, entradilla y quiz.
+   · Arriba, el logro real (la medalla de la pestaña Logros) con su candado.
+   · La pregunta, en una hoja blanca con borde y canto lila.
+   · Animaciones: las respuestas entran en cascada; la elegida da un saltito;
+     la correcta rebota con un destello menta; la fallada tiembla; los
+     puntitos de arriba hacen «pop» al llenarse. */
+
+/* El quiz, centrado. */
+.gbc-wrap .qz,
+.gbc-wrap .qzc,
+.gbc-wrap .qz-resultado { max-width: 680px; margin: 26px auto 0; text-align: left; }
+
+/* El logro en juego: su medalla real con su candado. */
+.gbc-wrap .qz-premio {
+  gap: 16px;
+  margin-bottom: 22px;
+  padding: 12px 20px 12px 12px;
+  border-radius: 22px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lila) 35%, var(--papel)), 0 4px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o));
+}
+.gbc-wrap .qz-premio-ic {
+  width: 64px;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: rotate(-6deg);
+}
+.gbc-wrap .qz-premio-ic .mdl { width: 64px; }
+.gbc-wrap .qz-premio-candado { right: -4px; bottom: 4px; }
+.gbc-wrap .qz-premio-ey { color: var(--lila-o); font-size: 11px; }
+.gbc-wrap .qz-premio-nombre { font-size: 21px; }
+.gbc-wrap .qz-premio-req { font-size: 13.5px; font-weight: 700; color: var(--tinta-2); }
+
+/* La hoja de la pregunta. */
+.gbc-wrap .qz-hoja {
+  border-radius: 26px;
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--lila) 30%, var(--papel)),
+    0 6px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o)),
+    0 30px 50px -34px rgba(29, 27, 51, 0.4);
+}
+.gbc-wrap .qz-cuenta { color: var(--lila-o); }
+.gbc-wrap .qz-barra { height: 12px; background: var(--lila-s); }
+.gbc-wrap .qz-barra i { min-width: 12px; background: var(--lila); }
+.gbc-wrap .qz-puntos li.is-actual { background: var(--lila); }
+
+/* Las respuestas: más aire y su letra en lila. */
+.gbc-wrap .qz-opciones { gap: 8px; }
+.gbc-wrap .qz-opcion.tecla { border-radius: 16px; }
+.gbc-wrap .qz-opcion.tecla.is-sel { --c: var(--lila-s); --o: var(--lila); }
+.gbc-wrap .qz-opcion.is-sel .qz-letra { background: var(--lila); color: #fff; box-shadow: 0 3px 0 var(--lila-o); }
+
+/* El botón de confirmar / seguir, ancho y centrado. */
+.gbc-wrap .qz-accion { margin-top: 22px; }
+
+/* El resultado: la medalla real, grande, salta al ganarla. */
+.gbc-wrap .qz-resultado {
+  border-radius: 26px;
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--lila) 30%, var(--papel)),
+    0 6px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o));
+  text-align: center;
+}
+.gbc-wrap .qz-resultado-medalla { width: 120px; margin: 4px auto 0; }
+
+/* La medalla del aviso sin cuenta. */
+.gbc-wrap .qzc-pegatina { background: none; border: 0; box-shadow: none; width: 84px; height: auto; }
+.gbc-wrap .qzc-pegatina .mdl { width: 84px; }
+
+/* ── Las animaciones ── */
+@media (prefers-reduced-motion: no-preference) {
+  .gbc-wrap .qz-opcion.tecla { animation: qz-entra2 0.5s var(--muelle) backwards; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
+  .gbc-wrap .qz-opcion.tecla.is-sel { animation: qz-elige 0.35s var(--muelle); }
+  .gbc-wrap .qz-opcion.is-ok { animation: qz-bien2 0.6s var(--muelle); }
+  .gbc-wrap .qz-opcion.is-mal { animation: qz-mal2 0.45s ease; }
+  .gbc-wrap .qz-opcion.is-ok .qz-marca { animation: qz-marca 0.45s 0.1s var(--muelle) backwards; }
+  .gbc-wrap .qz-puntos li.is-bien,
+  .gbc-wrap .qz-puntos li.is-mal { animation: qz-punto 0.45s var(--muelle); }
+  .gbc-wrap .qz-premio-ic .mdl { animation: qz-flota 4s ease-in-out infinite; }
+}
+@keyframes qz-entra2 {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+}
+@keyframes qz-elige {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.025) rotate(-0.4deg); }
+  100% { transform: scale(1); }
+}
+@keyframes qz-bien2 {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--menta) 60%, transparent); }
+  40% { transform: scale(1.03); }
+  100% { transform: scale(1); box-shadow: 0 0 0 14px color-mix(in srgb, var(--menta) 0%, transparent); }
+}
+@keyframes qz-mal2 {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(2px); }
+}
+@keyframes qz-marca { from { transform: scale(0) rotate(-40deg); } }
+@keyframes qz-punto {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+@keyframes qz-flota {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (max-width: 768px) {
+  .gbc-wrap .qz-premio { padding: 10px 14px 10px 10px; gap: 12px; }
+  .gbc-wrap .qz-premio-ic,
+  .gbc-wrap .qz-premio-ic .mdl { width: 52px; }
+  .gbc-wrap .qz-premio-nombre { font-size: 18px; }
+  .gbc-wrap .qz-resultado-medalla { width: 100px; }
+}
+
+/* ══ El quiz entero en una pantalla, sin scroll (30-11-2026, pedido por el
+   admin: «el alumno tiene que deslizar para leer las correcciones») ════════
+   En escritorio la hoja se parte en dos columnas: a la izquierda la
+   pregunta y, debajo, la corrección cuando sale; a la derecha las cuatro
+   respuestas. El quiz se ensancha para dejarles sitio y todo se compacta un
+   poco (premio, barra, respuestas). En el móvil sigue en una columna. */
+@media (min-width: 900px) {
+  .gbc-wrap .qz,
+  .gbc-wrap .qz-resultado { max-width: 980px; }
+
+  .gbc-wrap .qz-premio { max-width: 620px; margin: 0 auto 16px; padding: 8px 18px 8px 10px; }
+  .gbc-wrap .qz-premio-ic,
+  .gbc-wrap .qz-premio-ic .mdl { width: 52px; }
+  .gbc-wrap .qz-premio-nombre { font-size: 18px; }
+
+  .gbc-wrap .qz-hoja { padding: 20px 24px 20px; }
+  .gbc-wrap .qz-cabeza { margin-bottom: 8px; }
+  .gbc-wrap .qz-barra { height: 10px; margin-bottom: 18px; }
+
+  .gbc-wrap .qz-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      "pregunta opciones"
+      "explica  opciones";
+    grid-template-rows: auto 1fr;
+    column-gap: 26px;
+    align-items: start;
+  }
+  .gbc-wrap .qz-cuerpo > .qz-pregunta { grid-area: pregunta; margin: 0 0 14px; font-size: clamp(1.2rem, 1.9vw, 1.45rem); }
+  .gbc-wrap .qz-cuerpo > .qz-opciones { grid-area: opciones; gap: 7px; }
+  .gbc-wrap .qz-cuerpo > .qz-explica { grid-area: explica; margin-top: 0; }
+
+  .gbc-wrap .qz-opcion.tecla { padding: 11px 14px; font-size: 15px; line-height: 1.35; }
+  .gbc-wrap .qz-letra { width: 30px; height: 30px; font-size: 13px; }
+  .gbc-wrap .qz-explica { padding: 14px 16px; font-size: 14.5px; line-height: 1.5; }
+
+  .gbc-wrap .qz-accion { margin-top: 16px; }
+}
+
+/* ══ El final del quiz, rehecho (30-11-2026: «mejora el diseño de la parte
+   final del logro») ═════════════════════════════════════════════════════════
+   Una tarjeta horizontal en vez de cinco piezas apiladas. A la izquierda,
+   la medalla grande con rayos de luz cielo que giran despacio detrás (o el
+   anillo de la nota, si no salió perfecto). A la derecha: «¡Logro
+   desbloqueado!» a mano, el nombre del logro en grande, la frase, la nota en
+   una pastilla menta y las teclas (ver mis logros, y repetir en discreto). */
+.gbc-wrap .qz-resultado.qz-final {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px 34px;
+  padding: 28px 34px;
+  text-align: left;
+}
+.gbc-wrap .qz-resultado.qz-final.is-perfecto {
+  background:
+    radial-gradient(circle at 18% 50%, color-mix(in srgb, var(--cielo) 18%, transparent) 0 150px, transparent 151px),
+    var(--papel);
+}
+
+.gbc-wrap .qz-final-figura {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 190px;
+  aspect-ratio: 1;
+}
+.gbc-wrap .qz-final-figura .qz-resultado-medalla { position: relative; z-index: 1; width: 132px; margin: 0; }
+.gbc-wrap .qz-final-rayos {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--cielo) 30%, transparent) 0deg 10deg, transparent 10deg 24deg);
+  -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 25%, transparent 70%);
+}
+
+.gbc-wrap .qz-final-texto { display: grid; justify-items: start; gap: 8px; min-width: 0; }
+.gbc-wrap .qz-final-ey {
+  padding: 2px 12px 4px;
+  border-radius: 999px;
+  background: var(--cielo-s);
+  font-family: var(--letra-mano);
+  font-size: 20px;
+  line-height: 1.1;
+  color: var(--cielo-o);
+}
+.gbc-wrap .qz-resultado:not(.is-perfecto) .qz-final-ey { background: var(--lila-s); color: var(--lila-o); }
+.gbc-wrap .qz-final-t {
+  margin: 0;
+  font-family: var(--letra-titular);
+  font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+}
+
+.gbc-wrap .qz-final-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 6px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gbc-wrap .qz-final-rayos { animation: qz-rayos 40s linear infinite, qz-rayos-entra 0.8s ease-out both; }
+}
+@keyframes qz-rayos { to { transform: rotate(360deg); } }
+@keyframes qz-rayos-entra { from { opacity: 0; scale: 0.5; } }
+
+@media (max-width: 700px) {
+  .gbc-wrap .qz-resultado.qz-final { grid-template-columns: 1fr; justify-items: center; padding: 22px 18px; text-align: center; }
+  .gbc-wrap .qz-final-figura { width: 150px; }
+  .gbc-wrap .qz-final-figura .qz-resultado-medalla { width: 108px; }
+  .gbc-wrap .qz-final-texto { justify-items: center; }
+  .gbc-wrap .qz-final-acciones { justify-content: center; }
+}
+
+/* ══ El final de la guía (GuiaFinal, 30-11-2026: «rediséñalo de cero y
+   ponlo justo después del quiz») ════════════════════════════════════════════
+   Dos últimas secciones de la misma hoja:
+     · el cierre, «¿Te ha resultado útil?»: una tarjeta naranja suave con su
+       teclita de corazón, la pregunta grande, una línea y los tres botones,
+       cada uno ya teñido de su color (coral, menta y cielo);
+     · las recomendadas: el apartado entero en cielo con puntos y, dentro,
+       una tarjeta por guía con su portada, su nivel con barritas, sus
+       minutos, el título y la llamada. */
+
+/* El cierre. */
+.gbc-wrap .gbc-cierre { padding-block: clamp(28px, 4vw, 40px); }
+.gbc-wrap .gbc-cierre-tarjeta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 22px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 18px 22px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--naranja) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--naranja) 32%, var(--papel)), 0 5px 0 color-mix(in srgb, var(--naranja) 40%, var(--gris-o));
+}
+.gbc-wrap .gbc-cierre-ic {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--naranja);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 4px 0 var(--naranja-o);
+  transform: rotate(-6deg);
+}
+.gbc-wrap .gbc-cierre-texto { display: grid; gap: 2px; min-width: 0; }
+.gbc-wrap .gbc-cierre-t { margin: 0; font-family: var(--letra-titular); font-size: 1.3rem; font-weight: 800; line-height: 1.15; color: var(--tinta); }
+.gbc-wrap .gbc-cierre-d { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+.gbc-wrap .gbc-cierre-texto p::before { content: none; }
+
+/* Los tres botones, teñidos de su color aunque no estén pulsados. */
+.gbc-wrap .gi-fila { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.gbc-wrap .gi-tecla.tecla {
+  --h: 3px;
+  gap: 7px;
+  height: 42px;
+  min-height: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.gbc-wrap .gi-tecla.tecla--blanca { --c: var(--papel); --o: var(--gris-o); --t: var(--tinta); box-shadow: inset 0 0 0 2px var(--gris), 0 var(--h) 0 var(--gris-o); }
+.gbc-wrap .gi-fila > .gi-tecla:nth-of-type(1).tecla--blanca { color: var(--coral-o); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--coral) 40%, var(--papel)), 0 var(--h) 0 color-mix(in srgb, var(--coral) 45%, var(--gris-o)); }
+.gbc-wrap .gi-fila > .gi-tecla:nth-of-type(2).tecla--blanca { color: var(--menta-o); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--menta) 40%, var(--papel)), 0 var(--h) 0 color-mix(in srgb, var(--menta) 45%, var(--gris-o)); }
+.gbc-wrap .gi-fila > .gi-tecla:nth-of-type(3).tecla--blanca { color: var(--cielo-o); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cielo) 45%, var(--papel)), 0 var(--h) 0 color-mix(in srgb, var(--cielo) 50%, var(--gris-o)); }
+
+/* Las recomendadas: el apartado en cielo con puntos. */
+.gbc-wrap .gbc-section.gbc-rel {
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--cielo) 26%, transparent) 1.5px, transparent 2px) 0 0 / 22px 22px,
+    color-mix(in srgb, var(--cielo) 8%, var(--papel));
+}
+.gbc-wrap .gbc-rel-title {
+  margin: 0 0 22px;
+  font-family: var(--letra-titular);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+}
+
+.gbc-wrap .grl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gbc-wrap .grl > li { display: flex; }
+
+.gbc-wrap .grl-tarjeta {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cielo) 30%, var(--papel)), 0 5px 0 color-mix(in srgb, var(--cielo) 45%, var(--gris-o));
+  color: var(--tinta);
+  text-decoration: none;
+  transition: transform 0.3s var(--muelle), box-shadow 0.2s ease;
+}
+
+.gbc-wrap .grl-portada {
+  display: block;
+  aspect-ratio: 16 / 9;
+  margin: 8px 8px 0;
+  overflow: hidden;
+  border-radius: 15px;
+  background: var(--cielo-s);
+}
+.gbc-wrap .grl-portada img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.gbc-wrap .grl-portada-vacia { display: grid; place-items: center; width: 100%; height: 100%; font-family: var(--letra-titular); font-size: 1.4rem; font-weight: 800; color: #fff; }
+
+.gbc-wrap .grl-cuerpo { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 14px 16px 16px; }
+
+.gbc-wrap .grl-datos { display: flex; flex-wrap: wrap; gap: 6px; }
+.gbc-wrap .grl-nivel,
+.gbc-wrap .grl-tiempo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.gbc-wrap .grl-nivel { background: var(--lila-s); color: var(--lila-o); }
+.gbc-wrap .grl-tiempo { background: var(--cielo-s); color: var(--cielo-o); }
+.gbc-wrap .grl-barras { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+.gbc-wrap .grl-barras i { width: 3px; border-radius: 2px; background: color-mix(in srgb, var(--lila) 35%, var(--papel)); }
+.gbc-wrap .grl-barras i:nth-child(1) { height: 4px; }
+.gbc-wrap .grl-barras i:nth-child(2) { height: 7px; }
+.gbc-wrap .grl-barras i:nth-child(3) { height: 11px; }
+.gbc-wrap .grl-nivel.n-1 .grl-barras i:nth-child(-n + 1),
+.gbc-wrap .grl-nivel.n-2 .grl-barras i:nth-child(-n + 2),
+.gbc-wrap .grl-nivel.n-3 .grl-barras i:nth-child(-n + 3) { background: var(--lila); }
+
+.gbc-wrap .grl-nombre { font-family: var(--letra-titular); font-size: 1.1rem; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+.gbc-wrap .grl-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--tinta-2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.gbc-wrap .grl-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--cielo);
+  color: var(--tinta);
+  font-size: 13.5px;
+  font-weight: 900;
+  box-shadow: 0 3px 0 var(--cielo-o);
+}
+
+@media (hover: hover) {
+  .gbc-wrap .grl-tarjeta:hover { transform: translateY(-4px) rotate(-0.6deg); box-shadow: inset 0 0 0 2px var(--cielo), 0 8px 0 color-mix(in srgb, var(--cielo) 55%, var(--gris-o)); }
+  .gbc-wrap .grl-tarjeta:hover .grl-portada img { transform: scale(1.05); }
+}
+.gbc-wrap .grl-tarjeta:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .gbc-wrap .grl { grid-template-columns: 1fr; max-width: 520px; }
+  .gbc-wrap .gbc-cierre-tarjeta { grid-template-columns: auto minmax(0, 1fr); }
+  .gbc-wrap .gbc-cierre-botones { grid-column: 1 / -1; }
+  .gbc-wrap .gi-fila { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gbc-wrap .grl-tarjeta, .gbc-wrap .grl-portada img { transition: none; }
+}
+
+/* ══ La parte de arriba del quiz, rehecha (30-11-2026: «mucho más peso al
+   icono del logro, grande a la izquierda») ═════════════════════════════════
+   Una franja ancha: a la izquierda la medalla real en grande, con un halo
+   cielo y rayos que giran despacio detrás y su candado; a la derecha, «El
+   logro de esta guía», el nombre en grande, lo que pide y una casilla por
+   pregunta que se marca al responder (menta acertada, coral fallada, lila la
+   de ahora). Los puntitos de la hoja, que repetían eso, se quitan. */
+.gbc-wrap .qz .qz-premio {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 28px;
+  max-width: none;
+  margin: 0 0 20px;
+  padding: 18px 28px 18px 18px;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 108px 50%, color-mix(in srgb, var(--cielo) 20%, transparent) 0 92px, transparent 93px),
+    var(--papel);
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--lila) 32%, var(--papel)),
+    0 6px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o));
+}
+
+.gbc-wrap .qz .qz-premio-ic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 180px;
+  height: 180px;
+  transform: none;
+}
+.gbc-wrap .qz .qz-premio-ic .mdl { position: relative; z-index: 1; width: 128px; }
+.gbc-wrap .qz-premio-rayos {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--cielo) 32%, transparent) 0deg 10deg, transparent 10deg 24deg);
+  -webkit-mask-image: radial-gradient(circle, #000 28%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 28%, transparent 70%);
+}
+.gbc-wrap .qz .qz-premio-candado {
+  z-index: 2;
+  right: 28px;
+  bottom: 28px;
+  width: 34px;
+  height: 34px;
+  border-width: 4px;
+}
+
+.gbc-wrap .qz .qz-premio-cuerpo { display: grid; gap: 6px; }
+.gbc-wrap .qz .qz-premio-ey { font-size: 12px; letter-spacing: 0.08em; color: var(--lila-o); }
+.gbc-wrap .qz .qz-premio-nombre { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.05; letter-spacing: -0.02em; }
+.gbc-wrap .qz .qz-premio-req { font-size: 15px; }
+
+.gbc-wrap .qz-premio-casillas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.gbc-wrap .qz-premio-casillas i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--fondo);
+  box-shadow: inset 0 0 0 2px var(--gris);
+  font-family: var(--letra-titular);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 800;
+  color: var(--tinta-3);
+  transition: background-color 0.2s ease, transform 0.35s var(--muelle);
+}
+.gbc-wrap .qz-premio-casillas i.is-actual { background: var(--papel); box-shadow: inset 0 0 0 2.5px var(--lila), 0 3px 0 var(--lila-o); color: var(--lila-o); transform: translateY(-2px); }
+.gbc-wrap .qz-premio-casillas i.is-bien { background: var(--menta); box-shadow: 0 3px 0 var(--menta-o); color: #0c3a27; }
+.gbc-wrap .qz-premio-casillas i.is-mal { background: var(--coral); box-shadow: 0 3px 0 var(--coral-o); color: #fff; }
+
+/* Los puntitos de la hoja ya están en la franja de arriba. */
+.gbc-wrap .qz-cabeza .qz-puntos { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gbc-wrap .qz-premio-rayos { animation: qz-rayos 40s linear infinite; }
+  .gbc-wrap .qz-premio-casillas i.is-bien,
+  .gbc-wrap .qz-premio-casillas i.is-mal { animation: qz-punto 0.45s var(--muelle); }
+  .gbc-wrap .qz .qz-premio-ic .mdl { animation: qz-flota 4s ease-in-out infinite; }
+}
+
+@media (max-width: 700px) {
+  .gbc-wrap .qz .qz-premio { grid-template-columns: 112px minmax(0, 1fr); gap: 10px 14px; padding: 12px 14px 12px 8px; background: radial-gradient(circle at 64px 50%, color-mix(in srgb, var(--cielo) 20%, transparent) 0 58px, transparent 59px), var(--papel); }
+  .gbc-wrap .qz .qz-premio-ic { width: 112px; height: 112px; }
+  .gbc-wrap .qz .qz-premio-ic .mdl { width: 84px; }
+  .gbc-wrap .qz .qz-premio-candado { right: 14px; bottom: 14px; width: 28px; height: 28px; }
+  .gbc-wrap .qz .qz-premio-nombre { font-size: 1.35rem; }
+  .gbc-wrap .qz .qz-premio-req { font-size: 13px; }
+  .gbc-wrap .qz-premio-casillas i { width: 28px; height: 28px; font-size: 12px; }
+}
+
+/* Mientras el quiz pregunta si ya tenías el logro (unas décimas): una hoja
+   vacía del tamaño del quiz que respira, para que no salte la página. */
+.gbc-wrap .qz-cargando {
+  min-height: 420px;
+  border-radius: 26px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lila) 25%, var(--papel));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gbc-wrap .qz-cargando { animation: qz-respira 1.2s ease-in-out infinite; }
+}
+@keyframes qz-respira { 50% { opacity: 0.55; } }
+
+/* Ya completado: la «Quiz completado» en menta. */
+.gbc-wrap .qz-resultado.is-ya-hecho .qz-final-ey { background: var(--menta-s); color: var(--menta-o); }
+
+/* ══ El final del quiz, otra vez rehecho (30-11-2026: «no destacas el nombre
+   del logro, el texto es plano, mejora los botones, y todo en la hoja blanca
+   de la guía») ════════════════════════════════════════════════════════════
+   El apartado del quiz ya no cambia de fondo: va en la hoja blanca como las
+   demás secciones (se quitó el lila con puntos). La tarjeta del logro:
+     · el nombre del logro, protagonista: grande, con el rotulador amarillo
+       del titular de la guía y un pelo ladeado;
+     · debajo, una línea a mano en cielo, sin párrafo;
+     · dos sellos: la nota en menta y la fecha en lila, como tampones;
+     · dos teclas-píldora: «Ver mis logros» lila con su icono en un círculo
+       blanco, y «Repetir el quiz» blanca con borde. */
+.gbc-wrap .qz-final-t { margin: 2px 0 0; }
+.gbc-wrap .qz-final-nombre {
+  display: inline;
+  padding: 0 0.14em;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.15;
+  background: linear-gradient(transparent 58%, var(--amarillo) 58% 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.gbc-wrap .qz-final-mano {
+  margin: 2px 0 0;
+  font-family: var(--letra-mano);
+  font-size: clamp(20px, 2.4vw, 24px);
+  line-height: 1.2;
+  color: var(--cielo-o);
+  transform: rotate(-1deg);
+}
+.gbc-wrap .qz-resultado:not(.is-perfecto) .qz-final-mano { font-family: var(--letra-texto); font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--tinta-2); transform: none; }
+
+.gbc-wrap .qz-final-sellos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.gbc-wrap .qz-final-sello {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 2px dashed currentColor;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.gbc-wrap .qz-final-sello.is-nota { background: var(--menta-s); color: var(--menta-o); transform: rotate(-2deg); }
+.gbc-wrap .qz-final-sello.is-fecha { background: var(--lila-s); color: var(--lila-o); transform: rotate(1.5deg); }
+
+/* Las teclas-píldora. */
+.gbc-wrap .qz-final-acciones { gap: 10px; margin-top: 10px; }
+.gbc-wrap .qz-pildora {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px var(--gris), 0 3px 0 var(--gris-o);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--tinta);
+  text-decoration: none;
+  cursor: var(--puntero-mano, pointer);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.gbc-wrap .qz-pildora.is-principal {
+  padding: 0 6px 0 20px;
+  background: var(--lila);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), 0 4px 0 var(--lila-o), 0 12px 20px -12px color-mix(in srgb, var(--lila) 70%, transparent);
+}
+.gbc-wrap .qz-pildora-ic {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--papel);
+  color: var(--lila-o);
+  transition: transform 0.25s var(--muelle);
+}
+@media (hover: hover) {
+  .gbc-wrap .qz-pildora:hover { transform: translateY(-2px); }
+  .gbc-wrap .qz-pildora.is-principal:hover .qz-pildora-ic { transform: rotate(-12deg) scale(1.08); }
+}
+.gbc-wrap .qz-pildora:active { transform: translateY(2px); }
+.gbc-wrap .qz-pildora:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+/* En la hoja blanca, la tarjeta del final con su borde lila y un halo cielo. */
+.gbc-wrap .qz-resultado.qz-final.is-perfecto {
+  background:
+    radial-gradient(circle at 120px 50%, color-mix(in srgb, var(--cielo) 16%, transparent) 0 130px, transparent 131px),
+    color-mix(in srgb, var(--lila) 4%, var(--papel));
+}
+
+@media (max-width: 700px) {
+  .gbc-wrap .qz-final-sellos,
+  .gbc-wrap .qz-final-acciones { justify-content: center; }
+  .gbc-wrap .qz-pildora { height: 44px; font-size: 14px; }
+  .gbc-wrap .qz-resultado.qz-final.is-perfecto { background: radial-gradient(circle at 50% 90px, color-mix(in srgb, var(--cielo) 16%, transparent) 0 110px, transparent 111px), color-mix(in srgb, var(--lila) 4%, var(--papel)); }
+}
+
+/* ══ El quiz, UNA sola pieza de color (30-11-2026, el admin: «júntalo en la
+   misma pieza, dale otro color pastel que no sea blanco igual que el
+   fondo») ═══════════════════════════════════════════════════════════════════
+   El logro y la pregunta forman una sola tarjeta lila pastel, con su borde y
+   su canto; entre los dos, una línea a trazos. Por dentro nada lleva tarjeta
+   propia: las respuestas, en blanco, son lo que resalta sobre el lila. El
+   final del quiz y la espera mientras carga, en el mismo lila. */
+.gbc-wrap .qz {
+  padding: 0;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--lila) 13%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--lila) 40%, var(--papel)),
+    0 6px 0 color-mix(in srgb, var(--lila) 50%, var(--gris-o)),
+    0 30px 50px -34px rgba(29, 27, 51, 0.4);
+}
+
+/* El logro: arriba, sin tarjeta propia. */
+.gbc-wrap .qz .qz-premio {
+  margin: 0;
+  padding: 18px 28px 16px 18px;
+  border-radius: 28px 28px 0 0;
+  background: radial-gradient(circle at 108px 50%, color-mix(in srgb, var(--cielo) 26%, transparent) 0 92px, transparent 93px);
+  box-shadow: none;
+}
+
+/* La pregunta: debajo, sin tarjeta propia, tras la línea a trazos. */
+.gbc-wrap .qz .qz-hoja {
+  margin: 0 22px;
+  padding: 18px 0 22px;
+  border-top: 2px dashed color-mix(in srgb, var(--lila) 45%, var(--papel));
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.gbc-wrap .qz .qz-barra { background: color-mix(in srgb, var(--lila) 22%, var(--papel)); }
+
+/* Las respuestas apagadas siguen en blanco sobre el lila. */
+.gbc-wrap .qz .qz-opcion.tecla.is-apagada { --c: color-mix(in srgb, var(--papel) 70%, transparent); }
+
+/* El final y la espera, en el mismo lila. */
+.gbc-wrap .qz-resultado.qz-final,
+.gbc-wrap .qz-resultado.qz-final.is-perfecto,
+.gbc-wrap .qz-cargando {
+  background:
+    radial-gradient(circle at 120px 50%, color-mix(in srgb, var(--cielo) 22%, transparent) 0 130px, transparent 131px),
+    color-mix(in srgb, var(--lila) 13%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--lila) 40%, var(--papel)),
+    0 6px 0 color-mix(in srgb, var(--lila) 50%, var(--gris-o));
+}
+.gbc-wrap .qz-cargando { background: color-mix(in srgb, var(--lila) 13%, var(--papel)); }
+
+@media (max-width: 700px) {
+  .gbc-wrap .qz .qz-premio { padding: 12px 14px 12px 8px; background: radial-gradient(circle at 64px 50%, color-mix(in srgb, var(--cielo) 26%, transparent) 0 58px, transparent 59px); }
+  .gbc-wrap .qz .qz-hoja { margin: 0 14px; padding: 14px 0 16px; }
+  .gbc-wrap .qz-resultado.qz-final,
+  .gbc-wrap .qz-resultado.qz-final.is-perfecto { background: radial-gradient(circle at 50% 90px, color-mix(in srgb, var(--cielo) 22%, transparent) 0 110px, transparent 111px), color-mix(in srgb, var(--lila) 13%, var(--papel)); }
+}
+
+/* La medalla del quiz sin el círculo de detrás y con el destello más visible
+   (30-11-2026, pedido por el admin): fuera el halo redondo; los rayos, más
+   largos y con más color, alternando cielo y amarillo, giran detrás. Igual en
+   el final del quiz. */
+.gbc-wrap .qz .qz-premio,
+.gbc-wrap .qz-resultado.qz-final,
+.gbc-wrap .qz-resultado.qz-final.is-perfecto {
+  background: color-mix(in srgb, var(--lila) 13%, var(--papel));
+}
+.gbc-wrap .qz .qz-premio { background: none; }
+@media (max-width: 700px) {
+  .gbc-wrap .qz .qz-premio { background: none; }
+  .gbc-wrap .qz-resultado.qz-final,
+  .gbc-wrap .qz-resultado.qz-final.is-perfecto { background: color-mix(in srgb, var(--lila) 13%, var(--papel)); }
+}
+
+.gbc-wrap .qz-premio-rayos,
+.gbc-wrap .qz-final-rayos {
+  inset: -14px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--cielo) 65%, transparent) 0deg 8deg,
+    transparent 8deg 15deg,
+    color-mix(in srgb, var(--amarillo) 75%, transparent) 15deg 23deg,
+    transparent 23deg 30deg
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 34%, transparent 72%);
+  mask-image: radial-gradient(circle, #000 34%, transparent 72%);
+}
+
+/* ══ El quiz, un poco más compacto (30-11-2026, pedido por el admin: «que
+   entre en todas las pantallas sin scroll») ═══════════════════════════════
+   Medalla, nombre, casillas, pregunta, respuestas y corrección, todo un
+   pelo más bajo; y en pantallas poco altas (portátiles), un escalón más. */
+@media (min-width: 900px) {
+  .gbc-wrap .qz .qz-premio { grid-template-columns: 140px minmax(0, 1fr); gap: 8px 22px; padding: 12px 24px 10px 14px; }
+  .gbc-wrap .qz .qz-premio-ic { width: 140px; height: 140px; }
+  .gbc-wrap .qz .qz-premio-ic .mdl { width: 100px; }
+  .gbc-wrap .qz .qz-premio-candado { right: 20px; bottom: 20px; width: 30px; height: 30px; }
+  .gbc-wrap .qz .qz-premio-cuerpo { gap: 4px; }
+  .gbc-wrap .qz .qz-premio-nombre { font-size: clamp(1.5rem, 2.8vw, 2rem); }
+  .gbc-wrap .qz .qz-premio-req { font-size: 14px; }
+  .gbc-wrap .qz-premio-casillas { margin-top: 4px; }
+  .gbc-wrap .qz-premio-casillas i { width: 30px; height: 30px; border-radius: 9px; }
+
+  .gbc-wrap .qz .qz-hoja { padding: 14px 0 18px; }
+  .gbc-wrap .qz-cabeza { margin-bottom: 6px; }
+  .gbc-wrap .qz-barra { height: 8px; margin-bottom: 14px; }
+  .gbc-wrap .qz-cuerpo > .qz-pregunta { margin-bottom: 10px; font-size: clamp(1.15rem, 1.7vw, 1.35rem); }
+  .gbc-wrap .qz-cuerpo > .qz-opciones { gap: 6px; }
+  .gbc-wrap .qz-opcion.tecla { padding: 9px 13px; font-size: 14.5px; }
+  .gbc-wrap .qz-letra { width: 28px; height: 28px; }
+  .gbc-wrap .qz-explica { gap: 10px; padding: 11px 14px; font-size: 14px; }
+  .gbc-wrap .qz-explica-ic { width: 32px; height: 32px; }
+  .gbc-wrap .qz-accion { margin-top: 12px; }
+  .gbc-wrap .qz-accion .tecla { min-height: 0; height: 48px; }
+
+  .gbc-wrap .qz-resultado.qz-final { padding: 20px 28px; }
+  .gbc-wrap .qz-final-figura { width: 160px; }
+  .gbc-wrap .qz-final-figura .qz-resultado-medalla { width: 112px; }
+}
+
+/* Pantallas poco altas: un escalón más. */
+@media (min-width: 900px) and (max-height: 820px) {
+  .gbc-wrap .qz .qz-premio { grid-template-columns: 112px minmax(0, 1fr); padding-block: 8px 6px; }
+  .gbc-wrap .qz .qz-premio-ic { width: 112px; height: 112px; }
+  .gbc-wrap .qz .qz-premio-ic .mdl { width: 82px; }
+  .gbc-wrap .qz .qz-premio-candado { right: 14px; bottom: 14px; width: 26px; height: 26px; }
+  .gbc-wrap .qz .qz-premio-nombre { font-size: 1.45rem; }
+  .gbc-wrap .qz .qz-premio-req { display: none; }
+  .gbc-wrap .qz-premio-casillas i { width: 26px; height: 26px; font-size: 12px; }
+  .gbc-wrap .qz-cuerpo > .qz-pregunta { font-size: 1.12rem; }
+  .gbc-wrap .qz-opcion.tecla { padding: 7px 12px; font-size: 14px; }
+  .gbc-wrap .qz-explica { padding: 9px 12px; font-size: 13.5px; line-height: 1.45; }
+  .gbc-wrap .qz-accion .tecla { height: 44px; }
+}
+
+/* Móvil: también algo más apretado. */
+@media (max-width: 700px) {
+  .gbc-wrap .qz-pregunta { margin-bottom: 12px; font-size: 1.15rem; }
+  .gbc-wrap .qz-opciones { gap: 6px; }
+  .gbc-wrap .qz-opcion.tecla { padding: 9px 12px; font-size: 14px; }
+  .gbc-wrap .qz-explica { padding: 11px 12px; font-size: 13.5px; }
+  .gbc-wrap .qz-barra { height: 8px; margin-bottom: 14px; }
+}
+
+/* La medalla del quiz, saliéndose de la tarjeta (30-11-2026, pedido por el
+   admin: «como las pegatinas de los anuncios»): medalla y rayos montan sobre
+   la esquina de arriba a la izquierda y asoman por fuera del borde lila,
+   ladeados, para dar profundidad. La tarjeta deja aire arriba para ellos. */
+.gbc-wrap .qz { margin-top: 64px; overflow: visible; }
+.gbc-wrap .qz .qz-premio { position: relative; }
+.gbc-wrap .qz .qz-premio-ic {
+  z-index: 2;
+  margin: -62px 0 -14px -40px;
+  transform: rotate(-8deg);
+}
+.gbc-wrap .qz .qz-premio-ic .mdl { filter: drop-shadow(0 10px 10px rgba(29, 27, 51, 0.25)); }
+
+@media (min-width: 900px) and (max-height: 820px) {
+  .gbc-wrap .qz { margin-top: 52px; }
+  .gbc-wrap .qz .qz-premio-ic { margin: -48px 0 -10px -30px; }
+}
+@media (max-width: 700px) {
+  .gbc-wrap .qz { margin-top: 48px; }
+  .gbc-wrap .qz .qz-premio-ic { margin: -44px 0 -8px -20px; }
+}
+
+/* Más grande (30-11-2026, pedido por el admin), sin hacer más alta la
+   tarjeta: la medalla crece hacia fuera, por encima del borde. */
+.gbc-wrap .qz { margin-top: 92px; }
+.gbc-wrap .qz .qz-premio { grid-template-columns: 170px minmax(0, 1fr); }
+.gbc-wrap .qz .qz-premio-ic { width: 200px; height: 200px; margin: -100px -30px -30px -54px; }
+.gbc-wrap .qz .qz-premio-ic .mdl { width: 140px; }
+.gbc-wrap .qz .qz-premio-candado { right: 38px; bottom: 38px; width: 36px; height: 36px; }
+
+@media (min-width: 900px) and (max-height: 820px) {
+  .gbc-wrap .qz { margin-top: 78px; }
+  .gbc-wrap .qz .qz-premio { grid-template-columns: 140px minmax(0, 1fr); }
+  .gbc-wrap .qz .qz-premio-ic { width: 168px; height: 168px; margin: -84px -28px -22px -44px; }
+  .gbc-wrap .qz .qz-premio-ic .mdl { width: 118px; }
+  .gbc-wrap .qz .qz-premio-candado { right: 30px; bottom: 30px; width: 32px; height: 32px; }
+}
+@media (max-width: 700px) {
+  .gbc-wrap .qz { margin-top: 64px; }
+  .gbc-wrap .qz .qz-premio { grid-template-columns: 112px minmax(0, 1fr); }
+  .gbc-wrap .qz .qz-premio-ic { width: 140px; height: 140px; margin: -66px -20px -14px -30px; }
+  .gbc-wrap .qz .qz-premio-ic .mdl { width: 100px; }
+  .gbc-wrap .qz .qz-premio-candado { right: 22px; bottom: 22px; width: 28px; height: 28px; }
+}
+
+/* ══ El cierre en el móvil, compacto (30-11-2026, pedido por el admin) ═════
+   La teclita del corazón pequeña junto a la pregunta (sin la línea de
+   debajo) y los tres botones en UNA fila de tres, iguales, con el icono
+   arriba y la palabra o la cifra debajo. */
+@media (max-width: 700px) {
+  .gbc-wrap .gbc-cierre { padding-block: 22px; }
+  .gbc-wrap .gbc-cierre-tarjeta {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+  .gbc-wrap .gbc-cierre-ic { width: 38px; height: 38px; border-radius: 12px; }
+  .gbc-wrap .gbc-cierre-ic svg { width: 18px; height: 18px; }
+  .gbc-wrap .gbc-cierre-t { font-size: 1.08rem; }
+  .gbc-wrap .gbc-cierre-d { display: none; }
+  .gbc-wrap .gbc-cierre-botones { grid-column: 1 / -1; }
+
+  .gbc-wrap .gi-fila { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .gbc-wrap .gi-tecla.tecla {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+    height: 58px;
+    padding: 0 4px;
+    border-radius: 14px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .gbc-wrap .gi-tecla.tecla svg { width: 18px; height: 18px; }
+}
+
+/* La pregunta, centrada en su columna (30-11-2026, pedido por el admin):
+   a la altura de las respuestas; con la corrección, la corrección baja al
+   pie de la columna y la pregunta queda centrada en lo que queda arriba. */
+@media (min-width: 900px) {
+  .gbc-wrap .qz-cuerpo {
+    grid-template-rows: 1fr auto;
+    align-items: stretch;
+  }
+  .gbc-wrap .qz-cuerpo > .qz-pregunta { align-self: center; margin: 0; padding: 6px 0 10px; }
+  .gbc-wrap .qz-cuerpo > .qz-explica { align-self: end; }
+  .gbc-wrap .qz-cuerpo > .qz-opciones { align-self: center; }
 }

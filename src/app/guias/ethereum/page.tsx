@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -74,17 +75,9 @@ export default async function EthereumPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel básico · 14 min</div>
         <h1 className="gbc-hero-title">
           Qué es Ethereum<br />
           <span className="gbc-hero-gold">y cómo funciona, sin jerga</span>
@@ -97,11 +90,6 @@ export default async function EthereumPage() {
           se protege la red.
         </p>
         <p className="gbc-revisado">Revisada el <strong>13 de noviembre de 2026</strong> · Fechas y datos técnicos: ethereum.org</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Calculadora de gas</span>
-          <span className="gbc-pill">Ethereum frente a Bitcoin</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 · Qué es ── */}
@@ -116,7 +104,7 @@ export default async function EthereumPage() {
               diferencia está en lo que se puede apuntar en él.
             </p>
             <p>
-              En Bitcoin se apuntan pagos: «Ana envía 0,1 a Luis». En Ethereum se apuntan también
+              En Bitcoin se apuntan pagos: «Ana envía 0,1 a Luis». En Ethereum se apuntan también{" "}
               <strong> <Anotacion tipo="circle" junta>programas</Anotacion></strong>, y la red los ejecuta. Por eso se le suele llamar <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={500}>«el ordenador mundial»</Anotacion>:
               un ordenador lento y caro comparado con el tuyo, pero que nadie puede apagar ni trampear.
             </p>
@@ -221,7 +209,7 @@ export default async function EthereumPage() {
           <div className="gbc-body" style={{ marginTop: 26 }}>
             <p>
               Fíjate en lo que dice la tabla: la misma operación cuesta <strong><Anotacion tipo="circle" junta>treinta veces más</Anotacion></strong> con la
-              red llena que con la red vacía. Por eso en Ethereum importa cuándo operas, y por eso existen las
+              red llena que con la red vacía. Por eso en Ethereum importa cuándo operas, y por eso existen las{" "}
               <Termino slug="capa-2">capas 2</Termino> que verás más abajo.
             </p>
             <p>
@@ -240,7 +228,7 @@ export default async function EthereumPage() {
           <h2 className="gbc-title">Del minado al staking: cómo se protege Ethereum</h2>
           <div className="gbc-body">
             <p>
-              Hasta 2022, Ethereum se validaba con minería, la misma
+              Hasta 2022, Ethereum se validaba con minería, la misma{" "}
               <Termino slug="prueba-de-trabajo"> prueba de trabajo</Termino> de Bitcoin: ordenadores gastando
               electricidad para ganarse el derecho a escribir el siguiente bloque. El 15 de septiembre de 2022, en
               una actualización llamada <strong><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta>The Merge</Anotacion></strong>, la red cambió de sistema sin detenerse.
@@ -253,7 +241,7 @@ export default async function EthereumPage() {
               la red en torno a un 99,95 %.
             </p>
             <p>
-              Montar un validador propio pide 32 ETH y un ordenador encendido siempre. Para el resto existe el
+              Montar un validador propio pide 32 ETH y un ordenador encendido siempre. Para el resto existe el{" "}
               <Termino slug="staking"> staking</Termino> <Termino slug="delegacion">delegado</Termino>: dejas tu ETH a un servicio que lo junta con el
               de otros y reparte lo que gana, quedándose una comisión.
             </p>
@@ -350,25 +338,25 @@ export default async function EthereumPage() {
           <div className="eth-errores">
             <div className="eth-error">
               <span className="eth-error-n"><SimboloEstudio tipo="aro" color="coral" className="eth-error-aro" semilla={21} animar={false} />1</span>
-              <h3><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1}>Enviar por la red equivocada</Anotacion></h3>
-              <p>La misma dirección sirve en Ethereum y en sus capas 2, así que es fácil retirar de un
+              <h3><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1}>Enviar por la red equivocada</Anotacion></h3>
+              <p>La misma dirección sirve en Ethereum y en sus capas 2, así que es fácil retirar de un{" "}
               <Termino slug="exchange"> exchange</Termino> por una red y esperar el dinero en otra. <SimboloEstudio tipo="check" color="menta" className="eth-error-check" animar={false} />Antes de
               enviar, comprueba que la red de salida y la de llegada son la misma, y manda primero una cantidad
               pequeña de prueba.</p>
             </div>
             <div className="eth-error">
               <span className="eth-error-n"><SimboloEstudio tipo="aro" color="coral" className="eth-error-aro" semilla={22} animar={false} />2</span>
-              <h3><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} retraso={250}>Quedarse sin ETH para el gas</Anotacion></h3>
+              <h3><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={250}>Quedarse sin ETH para el gas</Anotacion></h3>
               <p><Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>Las comisiones se pagan siempre en ETH, también cuando lo que mueves es otra moneda.</Anotacion> Quien
               tiene 500 USDC en su <Termino slug="wallet">cartera</Termino> y cero ETH no puede moverlos. <SimboloEstudio tipo="check" color="menta" className="eth-error-check" semilla={4} animar={false} />Deja
               siempre un poco de ETH para pagar la salida.</p>
             </div>
             <div className="eth-error">
               <span className="eth-error-n"><SimboloEstudio tipo="aro" color="coral" className="eth-error-aro" semilla={23} animar={false} />3</span>
-              <h3><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} retraso={500}>Dar permisos sin límite</Anotacion></h3>
+              <h3><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={500}>Dar permisos sin límite</Anotacion></h3>
               <p>Para usar una aplicación, primero le das permiso para mover tus tokens. Muchas piden permiso
               ilimitado, y ese permiso sigue vivo cuando ya no la usas. Si la aplicación resulta ser una estafa
-              o la atacan, pueden vaciarte esa moneda. <SimboloEstudio tipo="flecha" color="azul" className="eth-error-check" giro={-30} semilla={6} animar={false} />Es lo que explica la ficha de la
+              o la atacan, pueden vaciarte esa moneda. <SimboloEstudio tipo="flecha" color="azul" className="eth-error-check" giro={-30} semilla={6} animar={false} />Es lo que explica la ficha de la{" "}
               <Termino slug="aprobacion-de-token"> aprobación de tokens</Termino>.</p>
             </div>
           </div>
@@ -391,7 +379,7 @@ export default async function EthereumPage() {
               <li><strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Lo que rinde el staking se declara al recibirlo.</Anotacion></strong> Según el criterio de la Dirección General de Tributos (consulta V1766-22), es un rendimiento del capital mobiliario, valorado en euros el día que lo cobras.</li>
             </ul>
             <p>
-              El detalle, con los tramos y el método de cálculo, está en la guía de
+              El detalle, con los tramos y el método de cálculo, está en la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>
           </div>
@@ -422,25 +410,14 @@ export default async function EthereumPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Ethereum</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Ordenador Mundial</strong>. Puedes releer cualquier sección antes de responder.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Ethereum</h2>
           {d.isRegistered ? <GuideEthereumQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

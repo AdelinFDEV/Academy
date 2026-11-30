@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Calculator } from "lucide-react";
+import Practica from "@/components/guias/Practica";
 
 /**
  * Lo que cuesta usar Solana, con los dos conceptos del texto: la comisión base
@@ -22,8 +24,8 @@ export default function GuideSolanaCostes() {
   const depositos = monedas * DEPOSITO;
 
   return (
+    <Practica titulo="Calculadora de costes" icono={<Calculator size={18} strokeWidth={2.4} />}>
     <div className="sol-costes">
-      <p className="sol-costes-titulo">Calculadora de costes</p>
 
       <div className="sol-costes-campos">
         <label htmlFor="sol-ops">
@@ -57,5 +59,6 @@ export default function GuideSolanaCostes() {
         SOL son los depósitos: uno por cada moneda distinta. El precio es un ejemplo: pon el de hoy.
       </p>
     </div>
+    </Practica>
   );
 }

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -95,17 +96,9 @@ export default async function NearPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel intermedio · 13 min</div>
         <h1 className="gbc-hero-title">
           Qué es NEAR Protocol (NEAR)<br />
           <span className="gbc-hero-gold">y en qué se diferencia de las demás redes</span>
@@ -118,11 +111,6 @@ export default async function NearPage() {
           NEAR, paga las comisiones, respalda los datos que guardas y se usa para el staking.
         </p>
         <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos leídos en la propia red ese día</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Calculadora del almacenamiento</span>
-          <span className="gbc-pill">El staking, descontando la inflación</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -133,7 +121,7 @@ export default async function NearPage() {
           <div className="gbc-body">
             <p>
               NEAR Protocol es una <Termino slug="blockchain">blockchain</Termino> de capa 1: una red propia, con
-              sus propios <Termino slug="validador">validadores</Termino>, sobre la que se ejecutan
+              sus propios <Termino slug="validador">validadores</Termino>, sobre la que se ejecutan{" "}
               <Termino slug="smart-contract"> contratos inteligentes</Termino>. Compite en la misma liga que
               Ethereum o Solana, pero ha puesto el foco en otra cosa: <Anotacion tipo="underline" color="var(--azul)" retraso={300}>que quien la usa no tenga que entender
               direcciones, redes ni comisiones</Anotacion>.
@@ -193,7 +181,7 @@ export default async function NearPage() {
             </p>
             <h3 className="gbc-sub">Una cuenta, varias llaves</h3>
             <p>
-              La otra diferencia está dentro. En casi todas las redes, una cuenta es una
+              La otra diferencia está dentro. En casi todas las redes, una cuenta es una{" "}
               <Termino slug="clave-privada"> clave privada</Termino>: quien la tiene, lo puede todo. En NEAR una
               cuenta puede tener varias claves, y cada una con sus permisos.
             </p>
@@ -215,7 +203,7 @@ export default async function NearPage() {
             <div className="postit-titulo">El error típico con los nombres</div>
             <div className="postit-cuerpo">
               <p>Un nombre legible también se puede imitar. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>«lucia.near» y «luc1a.near» son cuentas distintas</Anotacion>, y la
-              segunda puede ser de un estafador. Es la versión con nombres del
+              segunda puede ser de un estafador. Es la versión con nombres del{" "}
               <Termino slug="envenenamiento-de-direcciones"> envenenamiento de direcciones</Termino>. Copia el
               nombre de un sitio de confianza, compruébalo letra a letra y, si es la primera vez, envía antes una
               cantidad pequeña.</p>
@@ -269,7 +257,7 @@ export default async function NearPage() {
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
               Es la misma meta que persiguen las otras grandes redes por caminos opuestos.
-              <Link href="/guias/ethereum"> Ethereum</Link> deja su red principal lenta y manda el tráfico a
+              <Link href="/guias/ethereum"> Ethereum</Link> deja su red principal lenta y manda el tráfico a{" "}
               <Termino slug="capa-2"> capas 2</Termino> construidas encima.
               <Link href="/guias/solana"> Solana</Link> lo hace todo en una sola fila con máquinas muy potentes.
               {" "}<Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>NEAR reparte el trabajo dentro de la propia red, y eso le permite crecer añadiendo fragmentos.</Anotacion>
@@ -354,7 +342,7 @@ export default async function NearPage() {
             <div className="postit-cuerpo">
               <p>Con comisiones de una centésima de céntimo, lo que se quema es poco frente a lo que se crea. La
               prueba está en la cuenta: la red arrancó en 2020 con 1.000 millones de NEAR y en noviembre de 2026
-              tenía 1.311,7 millones. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>La <Termino slug="quema-de-tokens">quema</Termino> frena la
+              tenía 1.311,7 millones. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>La <Termino slug="quema-de-tokens">quema</Termino> frena la{" "}
               <Termino slug="inflacion"> inflación</Termino>, no la anula.</Anotacion></p>
             </div>
           </Postit>
@@ -375,8 +363,8 @@ export default async function NearPage() {
           <div className="gbc-body">
             <p>
               NEAR Protocol se valida con <Termino slug="prueba-de-participacion">prueba de participación</Termino>. Los
-              validadores bloquean NEAR como garantía y cobran por producir bloques. Tú puedes hacer
-              <Termino slug="staking"> staking</Termino> sin montar nada: eliges un validador y le haces una
+              validadores bloquean NEAR como garantía y cobran por producir bloques. Tú puedes hacer{" "}
+              <Termino slug="staking"> staking</Termino> sin montar nada: eliges un validador y le haces una{" "}
               <Termino slug="delegacion"> delegación</Termino> de tus NEAR. Él se queda una comisión, que fija
               cada uno, y te reparte el resto.
             </p>
@@ -441,7 +429,7 @@ export default async function NearPage() {
             <h3 className="gbc-sub">Lo que cuesta salir</h3>
             <p>
               A diferencia de <Link href="/guias/cardano">Cardano</Link>, donde tus monedas no se mueven nunca de
-              tu cartera, en NEAR quedan bloqueadas mientras las tienes en staking. Al retirarlas esperas cuatro
+              tu cartera, en NEAR quedan bloqueadas mientras las tienes en staking. Al retirarlas esperas cuatro{" "}
               <Termino slug="epoca"> épocas</Termino>. Cada época son 43.200 bloques, unas 6,8 horas al ritmo
               actual. Como la cuenta empieza al cerrar la época en curso, la espera va de unas 27 a unas 34 horas.
               {" "}<Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Durante ese tiempo no cobras ni puedes vender.</Anotacion>
@@ -480,7 +468,7 @@ export default async function NearPage() {
             </p>
             <p>
               Encima funcionan los <strong>NEAR Intents</strong>. Dices qué quieres, por ejemplo cambiar bitcoin
-              por USDC en otra red, y unos intermediarios compiten por hacerlo. No eliges
+              por USDC en otra red, y unos intermediarios compiten por hacerlo. No eliges{" "}
               <Termino slug="bridge"> puente</Termino> ni red. En junio de 2026 el sistema anunció haber superado
               los 20.000 millones de dólares de volumen acumulado, según la propia red.
             </p>
@@ -520,7 +508,7 @@ export default async function NearPage() {
               <li><strong>Lo bloqueado por almacenamiento no es una venta.</strong> El NEAR no sale de tu cuenta ni lo cambias por nada; solo deja de poder moverse.</li>
             </ul>
             <p>
-              El método de cálculo, los tramos y la forma de presentarlo están en la guía de
+              El método de cálculo, los tramos y la forma de presentarlo están en la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>
           </div>
@@ -552,25 +540,14 @@ export default async function NearPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de NEAR Protocol</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Nombre Propio</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de NEAR Protocol</h2>
           {d.isRegistered ? <GuideNearQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

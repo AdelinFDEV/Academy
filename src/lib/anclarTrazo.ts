@@ -255,3 +255,17 @@ export function prepararTrazo(el: HTMLElement, anotacion: RoughAnnotation, o: Op
     },
   };
 }
+
+/**
+ * Si algún contenedor de la palabra está girado o transformado (un pósit, una
+ * tarjeta ladeada), hasta la página. rough-notation mide sin el giro y el
+ * trazo se desplaza; para un subrayado, quien llama usa entonces el de la
+ * propia letra (`anotacion--subraya`, cuaderno/anotacion.css). 30-11-2026.
+ */
+export function dentroDeGiro(el: HTMLElement): boolean {
+  for (let n = el.parentElement; n && n !== document.body; n = n.parentElement) {
+    const t = getComputedStyle(n).transform;
+    if (t && t !== "none") return true;
+  }
+  return false;
+}

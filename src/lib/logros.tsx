@@ -4,6 +4,8 @@ import {
   Flame, Zap, Gem, Trophy,
   ListChecks, ShieldCheck, NotebookPen, Hourglass, CalendarCheck, TrendingUp, RefreshCw, GraduationCap, type LucideIcon,
   CalendarRange, Anchor, Crosshair, Footprints, Scale, Wind, Sun, Sigma, Mountain, CalendarDays,
+  Calculator, Globe, Timer, Link as LinkIcon, Fuel, TicketCheck, Mail, Handshake, EyeOff, AtSign, GitFork, Coins,
+  Dices, ArrowLeftRight, ScanEye, Package, Repeat2, MessagesSquare, Umbrella, BrainCircuit, Triangle, HeartPulse, FileCheck,
 } from "lucide-react";
 import { GUIDES, TODAS_LAS_GUIAS, type GuideMeta } from "@/lib/guides";
 import { MILESTONES, milestoneBadgeId } from "@/components/trading/tjStats";
@@ -197,6 +199,34 @@ const GUIDE_BADGE_ICON_BY_SLUG: Record<string, (size: number) => React.ReactNode
   "hyperliquid": (size) => <HyperliquidBadgeIcon size={size} />,
   "xrp": (size) => <XrpBadgeIcon size={size} />,
   "como-hacer-un-diario-de-trading": (size) => <DiarioGuiaBadgeIcon size={size} />,
+  // El resto, con un icono de lucide que diga lo que dice su nombre (30-11-2026,
+  // pedido por el admin: «los iconos de los logros siempre deben tener sentido»;
+  // antes caían todos en el trofeo genérico). Una guía nueva tiene que añadir aquí
+  // el suyo.
+  "fiscalidad-cripto-espana": (size) => <Calculator size={size} aria-hidden="true" />, // Cuentas Claras
+  "ethereum": (size) => <Globe size={size} aria-hidden="true" />,                    // Ordenador Mundial
+  "solana": (size) => <Timer size={size} aria-hidden="true" />,                      // A Contrarreloj
+  "cardano": (size) => <Hourglass size={size} aria-hidden="true" />,                 // Delegador Paciente
+  "chainlink": (size) => <LinkIcon size={size} aria-hidden="true" />,               // Mensajero Fiable
+  "bnb": (size) => <Fuel size={size} aria-hidden="true" />,                          // Combustible de la Casa
+  "tron": (size) => <TicketCheck size={size} aria-hidden="true" />,                  // Peaje Pagado
+  "monero": (size) => <Mail size={size} aria-hidden="true" />,                       // Sobre Cerrado
+  "stellar": (size) => <Handshake size={size} aria-hidden="true" />,                 // Línea de Confianza
+  "zcash": (size) => <EyeOff size={size} aria-hidden="true" />,                      // Prueba Silenciosa
+  "near": (size) => <AtSign size={size} aria-hidden="true" />,                       // Nombre Propio
+  "bitcoin-cash": (size) => <GitFork size={size} aria-hidden="true" />,              // Rama Partida
+  "litecoin": (size) => <Coins size={size} aria-hidden="true" />,                    // Plata Digital
+  "avalanche": (size) => <Dices size={size} aria-hidden="true" />,                   // Veinte al Azar
+  "uniswap": (size) => <ArrowLeftRight size={size} aria-hidden="true" />,            // Producto Constante
+  "canton": (size) => <ScanEye size={size} aria-hidden="true" />,                    // Vista Reservada
+  "sui": (size) => <Package size={size} aria-hidden="true" />,                       // Objeto Propio
+  "toncoin": (size) => <Repeat2 size={size} aria-hidden="true" />,                   // Vuelta al Gram
+  "hedera": (size) => <MessagesSquare size={size} aria-hidden="true" />,             // Rumor Ordenado
+  "rain": (size) => <Umbrella size={size} aria-hidden="true" />,                     // Paraguas Abierto
+  "bittensor": (size) => <BrainCircuit size={size} aria-hidden="true" />,            // Mente Distribuida
+  "ethena": (size) => <Triangle size={size} aria-hidden="true" />,                   // Delta Cero
+  "aave": (size) => <HeartPulse size={size} aria-hidden="true" />,                   // Lejos del Uno (el factor de salud)
+  "quant": (size) => <FileCheck size={size} aria-hidden="true" />,                   // Licencia en Regla
 };
 
 function DiarioGuiaBadgeIcon({ size = 24 }: { size?: number }) {

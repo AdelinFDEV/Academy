@@ -2,10 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import confetti from "canvas-confetti";
-import { BookOpen, Check, RotateCcw, Trophy, X } from "lucide-react";
+import { Check, RotateCcw, Trophy, X } from "lucide-react";
 import { saveGuideBadge } from "@/lib/guideBadge";
 import { sonar } from "@/lib/sonidos";
 import Tecla from "@/components/cuaderno/Tecla";
+import Medalla from "@/components/cuaderno/Medalla";
+import { GUIDE_BADGE_DEFS_TODAS } from "@/lib/logros";
 
 /**
  * El motor del quiz de una guía, común a todas (13-11-2026).
@@ -46,7 +48,7 @@ const TEXTOS: TextosQuiz = {
   perfecto: (badge, total) =>
     `Has conseguido el logro «${badge}» con ${total}/${total} respuestas correctas. Ya está en tu panel de Logros.`,
   incompleto: (score, total) =>
-    `Obtuviste ${score}/${total}. Necesitas las ${total} correctas para desbloquear el badge. Puedes repasar la guía e intentarlo de nuevo.`,
+    `Obtuviste ${score}/${total}. Necesitas las ${total} correctas para desbloquear el logro. Puedes repasar la guía e intentarlo de nuevo.`,
 };
 
 const LETRAS = ["A", "B", "C", "D", "E", "F"];
@@ -128,10 +130,30 @@ export default function GuideQuizBase({ slug, badgeId, badgeName, preguntas, tex
   const [confirmed, setConfirmed] = useState(false);
   const [answers, setAnswers] = useState<boolean[]>([]);
   const [done, setDone] = useState(false);
+  /*
+   * ¿Ya tenía el logro? (30-11-2026, pedido por el admin: quien ya hizo el
+   * quiz tiene que verlo siempre completado, no empezar de cero). Se pregunta
+   * al cargar; mientras llega la respuesta, una hoja en blanco que respira.
+   * `null` = aún no se sabe. «Repetir» lo vuelve a abrir sin quitarle nada.
+   */
+  const [yaHecho, setYaHecho] = useState<{ desde: string | null } | false | null>(null);
+  const [repitiendo, setRepitiendo] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    fetch(`/api/guide-badge?badge_id=${encodeURIComponent(badgeId)}`)
+      .then((r) => (r.ok ? (r.json() as Promise<{ tiene?: boolean; desde?: string | null }>) : null))
+      .then((d) => { if (vivo) setYaHecho(d?.tiene ? { desde: d.desde ?? null } : false); })
+      .catch(() => { if (vivo) setYaHecho(false); });
+    return () => { vivo = false; };
+  }, [badgeId]);
   /** La opción que se acaba de pulsar con el teclado físico: se hunde un instante. */
   const [pulsada, setPulsada] = useState<number | null>(null);
   const raiz = useRef<HTMLDivElement>(null);
   const quieto = useReducedMotion() ?? false;
+  // El logro real de la guía, el mismo que sale en la pestaña Logros: su
+  // medalla en cielo (el color de las guías) con su icono propio.
+  const logro = GUIDE_BADGE_DEFS_TODAS.find((b) => b.id === badgeId);
+  const iconoLogro = logro?.bigIcon ?? <Trophy size={48} aria-hidden="true" />;
 
   const q = QUESTIONS[current];
   const score = answers.filter(Boolean).length;
@@ -212,45 +234,82 @@ export default function GuideQuizBase({ slug, badgeId, badgeName, preguntas, tex
     return () => window.removeEventListener("keydown", alPulsar);
   });
 
+  // Mientras se pregunta si ya lo tenía: la hoja vacía, respirando.
+  if (yaHecho === null && !done) {
+    return <div className="qz qz-cargando" aria-busy="true" aria-label="Cargando el quiz" />;
+  }
+
+  /*
+   * La tarjeta del logro ganado (rehecha el 30-11-2026: «no destacas el nombre
+   * del logro, el texto es plano, mejora los botones»). La medalla con sus
+   * rayos a la izquierda; a la derecha, el rótulo, el NOMBRE del logro en
+   * grande con su rotulador amarillo, una línea a mano, dos sellos (la nota
+   * y la fecha) y dos teclas-píldora. La usan el quiz recién ganado y el que
+   * ya estaba hecho de antes.
+   */
+  const tarjetaLogro = (rotulo: string, aMano: string, fecha: string | null, animar: boolean) => (
+    <div className={`qz-resultado qz-final is-perfecto${animar ? "" : " is-ya-hecho"}`}>
+      <div className="qz-final-figura">
+        <span className="qz-final-rayos" aria-hidden="true" />
+        <Medalla icono={iconoLogro} tono="cielo" especial tam="grande" recien={animar && !quieto} className="qz-resultado-medalla" />
+      </div>
+      <div className="qz-final-texto">
+        <span className="qz-final-ey">{rotulo}</span>
+        <p className="qz-final-t"><span className="qz-final-nombre">{badgeName}</span></p>
+        <p className="qz-final-mano">{aMano}</p>
+        <div className="qz-final-sellos">
+          <span className="qz-final-sello is-nota"><Check size={14} strokeWidth={3.2} aria-hidden="true" /> {TOTAL} de {TOTAL} correctas</span>
+          {fecha && <span className="qz-final-sello is-fecha">Ganado el {fecha}</span>}
+        </div>
+        <div className="qz-final-acciones">
+          <a href="/dashboard/logros" className="qz-pildora is-principal">
+            Ver mis logros
+            <span className="qz-pildora-ic" aria-hidden="true"><Trophy size={15} strokeWidth={2.6} /></span>
+          </a>
+          <button type="button" className="qz-pildora" onClick={() => { sonar("tecla"); reset(); setRepitiendo(true); }}>
+            <RotateCcw size={15} strokeWidth={2.6} aria-hidden="true" /> Repetir el quiz
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  // Ya lo tenía: el quiz completado, con su medalla y la fecha.
+  if (yaHecho && !done && !repitiendo) {
+    const fecha = yaHecho.desde
+      ? new Date(yaHecho.desde).toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" })
+      : null;
+    return tarjetaLogro("Quiz completado", "Este logro ya es tuyo, y lo será siempre.", fecha, false);
+  }
+
   if (done) {
     const perfect = score === TOTAL;
+    if (perfect) {
+      const hoy = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" });
+      return tarjetaLogro("¡Logro desbloqueado!", "¡Lo has clavado! Ya está en tu pestaña de Logros.", hoy, true);
+    }
+    // Sin el pleno: el anillo con la nota y la tecla para volver a intentarlo.
     return (
       <motion.div
-        className={`qz-resultado${perfect ? " is-perfecto" : ""}`}
+        className="qz-resultado qz-final"
         initial={quieto ? false : { opacity: 0, y: 24, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 18 }}
       >
-        <ScoreRing score={score} total={TOTAL} quieto={quieto} />
-        <motion.div
-          initial={quieto ? false : { scale: 0, rotate: -20 }}
-          animate={{ scale: 1, rotate: perfect ? 8 : -4 }}
-          transition={{ type: "spring", stiffness: 300, damping: 12, delay: 0.3 }}
-          className="qz-resultado-ic"
-          aria-hidden="true"
-        >
-          {perfect ? <Trophy size={34} strokeWidth={2.2} /> : <BookOpen size={34} strokeWidth={2.2} />}
-        </motion.div>
-        <div className="qz-resultado-t">
-          {perfect ? "¡Badge desbloqueado!" : `${score}/${TOTAL} correctas`}
+        <div className="qz-final-figura">
+          <ScoreRing score={score} total={TOTAL} quieto={quieto} />
         </div>
-        <div className="qz-resultado-d">
-          {perfect ? T.perfecto(badgeName, TOTAL) : T.incompleto(score, TOTAL)}
+        <div className="qz-final-texto">
+          <span className="qz-final-ey">Casi lo tienes</span>
+          <p className="qz-final-t">{score} de {TOTAL} correctas</p>
+          <p className="qz-final-mano">{T.incompleto(score, TOTAL)}</p>
+          <div className="qz-final-acciones">
+            <button type="button" className="qz-pildora is-principal" onClick={() => { sonar("tecla"); reset(); }}>
+              Intentarlo de nuevo
+              <span className="qz-pildora-ic" aria-hidden="true"><RotateCcw size={15} strokeWidth={2.6} /></span>
+            </button>
+          </div>
         </div>
-        {perfect && (
-          <motion.span
-            className="qz-pegatina"
-            initial={quieto ? false : { opacity: 0, scale: 0.4, rotate: -30 }}
-            animate={{ opacity: 1, scale: 1, rotate: -6 }}
-            transition={{ type: "spring", stiffness: 280, damping: 11, delay: 0.6 }}
-          >
-            {badgeName}
-          </motion.span>
-        )}
-        <Tecla color={perfect ? "blanca" : "naranja"} onClick={reset} className="qz-repetir">
-          <RotateCcw size={16} strokeWidth={2.6} aria-hidden="true" />
-          {perfect ? "Repetir quiz" : "Intentarlo de nuevo"}
-        </Tecla>
       </motion.div>
     );
   }
@@ -259,18 +318,29 @@ export default function GuideQuizBase({ slug, badgeId, badgeName, preguntas, tex
 
   return (
     <div className="qz" ref={raiz}>
-      {/* El logro que se juega: una pegatina con candado */}
+      {/* El logro que se juega (rehecho el 30-11-2026: «mucho más peso al
+          icono, grande a la izquierda»). La medalla real, grande, con rayos
+          que giran detrás y su candado; a la derecha, su nombre en grande, lo
+          que pide y una casilla por pregunta que se va marcando al responder. */}
       <div className="qz-premio">
         <span className="qz-premio-ic" aria-hidden="true">
-          <Trophy size={26} strokeWidth={2.2} />
+          <span className="qz-premio-rayos" />
+          <Medalla icono={iconoLogro} tono="cielo" especial tam="grande" className="qz-premio-medalla" />
           <span className="qz-premio-candado">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" strokeWidth="2.8"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" strokeWidth="2.8"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round"/></svg>
           </span>
         </span>
         <span className="qz-premio-cuerpo">
-          <span className="qz-premio-ey">Badge exclusivo en juego</span>
+          <span className="qz-premio-ey">El logro de esta guía</span>
           <span className="qz-premio-nombre">{badgeName}</span>
-          <span className="qz-premio-req">Responde <strong>{TOTAL} de {TOTAL}</strong> preguntas correctamente para desbloquearlo</span>
+          <span className="qz-premio-req">Acierta las <strong>{TOTAL}</strong> preguntas y es tuyo para siempre.</span>
+          <span className="qz-premio-casillas" aria-label={`${score} de ${TOTAL} acertadas`}>
+            {QUESTIONS.map((_, i) => (
+              <i key={i} className={i < answers.length ? (answers[i] ? "is-bien" : "is-mal") : i === current ? "is-actual" : ""}>
+                {i < answers.length ? (answers[i] ? <Check size={13} strokeWidth={3.4} /> : <X size={13} strokeWidth={3.4} />) : i + 1}
+              </i>
+            ))}
+          </span>
         </span>
       </div>
 
@@ -300,6 +370,7 @@ export default function GuideQuizBase({ slug, badgeId, badgeName, preguntas, tex
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={current}
+            className="qz-cuerpo"
             initial={quieto ? false : { opacity: 0, x: 36 }}
             animate={{ opacity: 1, x: 0 }}
             exit={quieto ? { opacity: 0 } : { opacity: 0, x: -36 }}
@@ -373,9 +444,6 @@ export default function GuideQuizBase({ slug, badgeId, badgeName, preguntas, tex
               {current + 1 >= TOTAL ? "Ver resultado" : "Siguiente pregunta"}
             </Tecla>
           )}
-          <p className="qz-teclado" aria-hidden="true">
-            también con el teclado: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> e <kbd>Intro</kbd>
-          </p>
         </div>
       </div>
     </div>

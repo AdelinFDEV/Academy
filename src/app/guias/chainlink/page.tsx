@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -70,17 +71,9 @@ export default async function ChainlinkPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel intermedio · 12 min</div>
         <h1 className="gbc-hero-title">
           Qué es Chainlink (LINK)<br />
           <span className="gbc-hero-gold">explicado con un solo ejemplo</span>
@@ -89,15 +82,10 @@ export default async function ChainlinkPage() {
           <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
           <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Chainlink es la red que le dice a las blockchains lo que pasa fuera de ellas.</Anotacion></strong> <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={1300}>Una
           blockchain no puede consultar el precio de nada ni ningún otro dato del mundo</Anotacion>: alguien tiene que
-          traérselo. Chainlink lo hace con muchos operadores independientes que se vigilan entre sí, y
+          traérselo. Chainlink lo hace con muchos operadores independientes que se vigilan entre sí, y{" "}
           <strong> LINK</strong> es la moneda con la que se les paga.
         </p>
         <p className="gbc-revisado">Revisada el <strong>13 de noviembre de 2026</strong> · Datos técnicos: documentación de Chainlink</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Intenta engañar a la red</span>
-          <span className="gbc-pill">Un fallo real, contado</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -107,7 +95,7 @@ export default async function ChainlinkPage() {
           <h2 className="gbc-title">Qué es Chainlink y por qué no es una blockchain</h2>
           <div className="gbc-body">
             <p>
-              Lo primero que hay que deshacer es un malentendido. Bitcoin, Ethereum o Solana son
+              Lo primero que hay que deshacer es un malentendido. Bitcoin, Ethereum o Solana son{" "}
               <Termino slug="blockchain"> blockchains</Termino>: redes con su propio registro. <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta retraso={300}>Chainlink no.</Anotacion> Es un
               servicio que trabaja <strong>para</strong> ellas.
             </p>
@@ -140,9 +128,9 @@ export default async function ChainlinkPage() {
               y eso es imposible si cada uno consulta internet por su cuenta.
             </p>
             <p>
-              Sigamos un ejemplo durante toda la guía. Dejas 1 ether como
+              Sigamos un ejemplo durante toda la guía. Dejas 1 ether como{" "}
               <Termino slug="colateral"> garantía</Termino> y pides prestados 2.000 dólares. El contrato tiene una
-              regla: si tu ether pasa a valer menos de 2.500, lo vende para devolver el préstamo. Eso es una
+              regla: si tu ether pasa a valer menos de 2.500, lo vende para devolver el préstamo. Eso es una{" "}
               <Termino slug="liquidacion"> liquidación</Termino>.
             </p>
             <p>
@@ -276,7 +264,7 @@ export default async function ChainlinkPage() {
               La tercera fila es la importante. El staking que existe hoy es una primera versión: no asegura
               todos los servicios de Chainlink, sino uno solo. Y como la parte pública está llena, <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>comprar LINK
               no significa poder ponerlo a rendir</Anotacion>. Si declaras en España y sí consigues entrar, lo que cobres
-              tributa al recibirlo, como explica la guía de
+              tributa al recibirlo, como explica la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad cripto</Link>.
             </p>
           </div>
@@ -317,19 +305,19 @@ export default async function ChainlinkPage() {
           <h2 className="gbc-title">Tres ideas equivocadas sobre Chainlink</h2>
           <div className="link-ideas">
             <div>
-              <p className="link-idea-mal"><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1}>«Si Chainlink se usa mucho, LINK tiene que subir»</Anotacion></p>
+              <p className="link-idea-mal"><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1}>«Si Chainlink se usa mucho, LINK tiene que subir»</Anotacion></p>
               <p>El uso de la red y el precio del token son cosas distintas. Las aplicaciones pueden pagar con
               otras monedas, y parte del servicio se ha dado durante años subvencionado. <SimboloEstudio tipo="check" color="menta" className="link-idea-check" animar={false} />Que una tecnología
               triunfe no garantiza nada sobre su moneda.</p>
             </div>
             <div>
-              <p className="link-idea-mal"><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} retraso={250}>«Chainlink es descentralizado, así que no depende de nadie»</Anotacion></p>
+              <p className="link-idea-mal"><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={250}>«Chainlink es descentralizado, así que no depende de nadie»</Anotacion></p>
               <p>Los operadores de cada servicio no se apuntan libremente: se seleccionan. Y los cambios en la
               configuración los aprueba un grupo reducido de firmantes. <SimboloEstudio tipo="check" color="menta" className="link-idea-check" semilla={4} animar={false} />Es mucho más robusto que un solo
               servidor, pero no es una red abierta como Bitcoin.</p>
             </div>
             <div>
-              <p className="link-idea-mal"><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} retraso={500}>«Con el staking, si el oráculo falla me compensan»</Anotacion></p>
+              <p className="link-idea-mal"><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={500}>«Con el staking, si el oráculo falla me compensan»</Anotacion></p>
               <p><SimboloEstudio tipo="check" color="menta" className="link-idea-check" semilla={6} animar={false} />El staking cubre hoy un único precio. Si usas una aplicación que depende de cualquier otro dato
               y ese dato falla, no hay fianza que responda por ti.</p>
             </div>
@@ -365,25 +353,14 @@ export default async function ChainlinkPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Chainlink</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Mensajero Fiable</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Chainlink</h2>
           {d.isRegistered ? <GuideChainlinkQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

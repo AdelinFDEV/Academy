@@ -1,0 +1,718 @@
+/*
+ * El índice de las guías y el progreso de lectura (GuiaIndice.tsx, prefijo
+ * gix-). Estilo «Cuaderno de estudio»: una hoja de papel con el camino de
+ * apartados (nodos numerados unidos por una línea), y una tecla flotante con
+ * el anillo de lo leído que abre el índice en una ventana. Común a todas las
+ * guías: cambiar algo aquí lo cambia en todas.
+ */
+
+.gix {
+  padding: 18px 24px 0;
+}
+
+.gix-hoja {
+  max-width: var(--ancho-guia, 1100px);
+  margin: 0 auto;
+  padding: 16px 22px 18px;
+  border-radius: 24px;
+  background: var(--papel);
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--azul) 12%, var(--gris)),
+    0 5px 0 var(--gris-o);
+}
+
+/* La cabecera: «Índice» a mano, cuántos apartados y cuánto llevas. */
+.gix-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-bottom: 14px;
+}
+
+.gix-titulo {
+  padding: 0 4px 2px;
+  font-family: var(--letra-mano);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--cielo-o);
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--amarillo) 70%, transparent) 62% 90%, transparent 90%);
+}
+
+.gix-progreso {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--tinta-2);
+}
+.gix-progreso b { font-family: var(--letra-titular); font-size: 14px; font-weight: 800; color: var(--cielo-o); }
+
+.gix-barra {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--cielo-s);
+}
+.gix-barra i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cielo);
+  transition: width 0.3s ease;
+}
+
+/* El camino: un nodo por apartado, unidos por una línea, el nombre debajo. */
+.gix-camino {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(84px, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gix-camino li { position: relative; min-width: 0; }
+
+/* El tramo de línea que llega a cada nodo desde el anterior. */
+.gix-camino li + li::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: calc(50% + 20px);
+  width: calc(100% - 40px);
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gris);
+}
+.gix-camino li.is-leido + li::before { background: var(--cielo); }
+
+.gix-camino a {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 0 4px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--tinta-2);
+}
+
+.gix-nodo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--fondo);
+  box-shadow: inset 0 0 0 2px var(--gris), 0 3px 0 var(--gris-o);
+  font-family: var(--letra-titular);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--tinta-3);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.3s var(--muelle, ease);
+}
+
+.gix-nombre {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* Leído: el nodo, cielo relleno con su ✓. */
+.gix li.is-leido .gix-nodo,
+.gix-lista li.is-leido .gix-nodo {
+  background: var(--cielo);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--cielo-o);
+}
+.gix-camino li.is-leido .gix-nombre { color: var(--tinta-3); }
+
+/* El que estás leyendo: papel, con su aro azul y un pelo ladeado. */
+.gix li.is-actual .gix-nodo,
+.gix-lista li.is-actual .gix-nodo {
+  background: var(--papel);
+  color: var(--azul-o);
+  box-shadow: inset 0 0 0 2.5px var(--azul), 0 3px 0 var(--azul-o);
+  transform: rotate(-6deg);
+}
+.gix-camino li.is-actual .gix-nombre { color: var(--tinta); }
+
+/* El quiz: el final del camino, en amarillo. */
+.gix li.is-quiz:not(.is-leido) .gix-nodo,
+.gix-lista li.is-quiz:not(.is-leido) .gix-nodo {
+  background: var(--amarillo-s);
+  color: var(--amarillo-o);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--amarillo) 60%, var(--papel)), 0 3px 0 color-mix(in srgb, var(--amarillo) 70%, var(--amarillo-o));
+}
+
+@media (hover: hover) {
+  .gix-camino a:hover .gix-nodo { transform: translateY(-2px) rotate(-6deg); }
+  .gix-camino a:hover .gix-nombre { color: var(--cielo-o); }
+}
+.gix-camino a:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 10px; }
+
+/* ── La tecla flotante ── */
+.gix-tecla {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--papel);
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--cielo) 35%, var(--gris)),
+    0 4px 0 color-mix(in srgb, var(--cielo) 45%, var(--gris-o)),
+    0 18px 30px -14px rgba(29, 27, 51, 0.45);
+  color: var(--tinta);
+  cursor: var(--puntero-mano, pointer);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(18px) scale(0.9);
+  transition: opacity 0.25s ease, transform 0.35s var(--muelle, ease);
+}
+.gix-tecla.is-visible { opacity: 1; pointer-events: auto; transform: none; }
+.gix-tecla:active { transform: translateY(2px); }
+
+.gix-anillo { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); transform: rotate(-90deg); }
+.gix-anillo-fondo { fill: none; stroke: var(--cielo-s); stroke-width: 5; }
+.gix-anillo-lleno { fill: none; stroke: var(--cielo); stroke-width: 5; stroke-linecap: round; transition: stroke-dasharray 0.3s ease; }
+
+.gix-tecla-pct {
+  position: relative;
+  font-family: var(--letra-titular);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+}
+.gix-tecla-pct small { font-size: 0.65em; color: var(--tinta-3); }
+
+.gix-tecla-ic {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: var(--cielo);
+  color: #fff;
+  box-shadow: 0 2px 0 var(--cielo-o);
+  transform: rotate(-8deg);
+}
+
+/* ── La ventana con el índice entero ── */
+.gix-velo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(29, 27, 51, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: gix-velo 0.2s ease-out;
+}
+@keyframes gix-velo { from { opacity: 0; } }
+
+.gix-ventana {
+  display: grid;
+  gap: 14px;
+  width: min(440px, 100%);
+  max-height: calc(100svh - 32px);
+  overflow-y: auto;
+  padding: 20px 20px 18px;
+  border-radius: 26px;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--letra-texto);
+  box-shadow: 0 8px 0 var(--gris-o), 0 40px 80px -30px rgba(29, 27, 51, 0.6);
+  animation: gix-ventana 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overscroll-behavior: contain;
+}
+@keyframes gix-ventana { from { opacity: 0; transform: translateY(20px) scale(0.96); } }
+
+.gix-ventana-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.gix-ventana-cab > div { display: grid; gap: 2px; }
+.gix-ventana-etq { font-size: 11px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-3); }
+.gix-ventana-cab h2 { margin: 0; font-family: var(--letra-titular); font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+
+.gix-cerrar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--fondo);
+  color: var(--tinta-2);
+  box-shadow: inset 0 0 0 1.5px var(--gris);
+  cursor: var(--puntero-mano, pointer);
+}
+
+.gix-barra--grande { width: 100%; height: 10px; }
+
+.gix-lista { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.gix-lista a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--tinta);
+}
+.gix-lista .gix-nodo { width: 30px; height: 30px; border-radius: 10px; font-size: 11.5px; }
+.gix-lista .gix-nombre { font-size: 14.5px; text-align: left; }
+.gix-lista li.is-leido .gix-nombre { color: var(--tinta-3); }
+.gix-lista li.is-actual a { background: var(--azul-s); }
+.gix-aqui {
+  margin-left: auto;
+  font-family: var(--letra-mano);
+  font-size: 17px;
+  line-height: 1;
+  color: var(--azul-o);
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .gix-lista a:hover { background: var(--fondo); }
+  .gix-lista li.is-actual a:hover { background: var(--azul-s); }
+}
+
+/* ── Móvil: el camino se desliza de lado ── */
+@media (max-width: 768px) {
+  .gix { padding: 12px 10px 0; }
+  .gix-hoja { padding: 12px 12px 14px; border-radius: 20px; }
+  .gix-cab { gap: 4px 10px; margin-bottom: 12px; }
+  .gix-titulo { font-size: 24px; }
+  .gix-progreso { margin-left: 0; width: 100%; }
+  .gix-barra { flex: 1; width: auto; }
+  .gix-camino {
+    grid-auto-columns: 86px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .gix-camino::-webkit-scrollbar { display: none; }
+  .gix-camino li { scroll-snap-align: start; }
+  .gix-nombre { font-size: 11.5px; }
+  .gix-tecla { width: 56px; height: 56px; border-radius: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gix-nodo, .gix-barra i, .gix-anillo-lleno, .gix-tecla, .gix-velo, .gix-ventana { transition: none; animation: none; }
+}
+
+/* ══ La tarjeta de cierre de cada apartado (rehecha el 30-11-2026) ══════════
+   Pedido por el admin: «mejora el botón Lo he leído». Es una tarjeta cielo
+   suave al final del apartado, con borde a trazos:
+     · a la izquierda, el número del apartado en una teclita grande (al
+       confirmarlo, pasa a un ✓ en menta);
+     · en medio, «Apartado 03 de 9», el nombre y una fila de puntitos, uno
+       por apartado: los leídos rellenos y este, marcado;
+     · a la derecha, la tecla «Lo he leído» (cielo, con su canto y una
+       casilla que se marca de un trazo). Hecho, cambia por «Sigue» hacia el
+       siguiente apartado, y debajo un «Desmarcar» discreto.
+   Al confirmar: la tarjeta pasa a menta, se estampa un sello «¡Leído!» de
+   tinta coral, ladeado, en la esquina, y saltan diez chispas. */
+.gix-marca-sitio { margin-top: 34px; }
+
+.gix-marca {
+  --c: var(--cielo);
+  --c-o: var(--cielo-o);
+  --c-s: var(--cielo-s);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 18px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--c) 9%, var(--papel));
+  outline: 2px dashed color-mix(in srgb, var(--c) 45%, var(--gris));
+  outline-offset: -2px;
+  transition: background-color 0.3s ease, outline-color 0.3s ease;
+}
+.gix-marca.is-hecha { --c: var(--menta); --c-o: var(--menta-o); --c-s: var(--menta-s); outline-style: solid; }
+
+/* El número, en una teclita grande. */
+.gix-marca-num {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 45%, var(--gris)), 0 4px 0 color-mix(in srgb, var(--c) 50%, var(--gris-o));
+  font-family: var(--letra-titular);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--c-o);
+  transform: rotate(-5deg);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.gix-marca.is-hecha .gix-marca-num { background: var(--menta); color: #0c3a27; box-shadow: 0 4px 0 var(--menta-o); }
+
+.gix-marca-info { display: grid; gap: 4px; min-width: 0; }
+.gix-marca-etq { font-size: 10.5px; font-weight: 900; letter-spacing: 0.07em; text-transform: uppercase; color: color-mix(in srgb, var(--c-o) 75%, var(--tinta-3)); }
+.gix-marca-nombre { font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.15; color: var(--tinta); overflow-wrap: anywhere; }
+
+/* Los puntitos: un apartado cada uno. */
+.gix-marca-puntos { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.gix-marca-puntos i {
+  width: 14px;
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gris) 80%, var(--papel));
+  transition: background-color 0.3s ease, width 0.3s ease;
+}
+.gix-marca-puntos i.is-leido { background: var(--cielo); }
+.gix-marca-puntos i.is-este { width: 22px; box-shadow: 0 0 0 1.5px var(--c-o); }
+.gix-marca.is-hecha .gix-marca-puntos i.is-este { background: var(--menta); }
+
+/* Las acciones. */
+.gix-marca-acciones { display: grid; justify-items: end; gap: 4px; }
+
+.gix-marca-tecla,
+.gix-marca-sigue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 18px 0 8px;
+  border: 0;
+  border-radius: 15px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: var(--puntero-mano, pointer);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.gix-marca-tecla {
+  background: var(--cielo);
+  color: var(--tinta);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 5px 0 var(--cielo-o), 0 12px 20px -12px color-mix(in srgb, var(--cielo) 80%, transparent);
+}
+.gix-marca-tecla:active { transform: translateY(4px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 1px 0 var(--cielo-o); }
+
+.gix-marca-caja {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cielo-o) 40%, var(--papel));
+}
+.gix-marca-caja svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--cielo-o);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  transition: stroke-dashoffset 0.3s ease;
+}
+@media (hover: hover) {
+  .gix-marca-tecla:hover .gix-marca-caja svg { stroke-dashoffset: 11; }
+}
+
+/* «Sigue»: hacia el siguiente apartado. */
+.gix-marca-sigue {
+  padding: 0 14px 0 16px;
+  background: var(--azul);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), 0 5px 0 var(--azul-o);
+  animation: gix-entra 0.45s 0.3s var(--muelle, ease) both;
+}
+.gix-marca-sigue small { max-width: 160px; overflow: hidden; font-size: 12.5px; font-weight: 700; opacity: 0.85; text-overflow: ellipsis; }
+.gix-marca-sigue:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--azul-o); }
+
+.gix-marca-deshacer {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--tinta-3);
+  cursor: var(--puntero-mano, pointer);
+}
+@media (hover: hover) {
+  .gix-marca-deshacer:hover { color: var(--tinta-2); text-decoration: underline; }
+}
+
+.gix-marca-tecla:focus-visible,
+.gix-marca-sigue:focus-visible,
+.gix-marca-deshacer:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+/* El sello «¡Leído!»: tinta coral, ladeado, en la esquina de arriba. */
+.gix-sello {
+  position: absolute;
+  top: -16px;
+  right: 22px;
+  padding: 4px 12px 5px;
+  border: 3px solid var(--coral);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--papel) 85%, transparent);
+  color: var(--coral-o);
+  font-family: var(--letra-titular);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--coral) 25%, transparent);
+  opacity: 0;
+  transform: rotate(-10deg) scale(0.6);
+  pointer-events: none;
+}
+.gix-marca.is-hecha .gix-sello { opacity: 1; transform: rotate(-10deg); }
+
+/* Las chispas, desde el centro del número. */
+.gix-marca-chispas { position: absolute; top: 44px; left: 46px; width: 0; height: 0; pointer-events: none; }
+.gix-marca-chispas i {
+  --a: calc(var(--i) * 36deg);
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  background: var(--amarillo);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+}
+.gix-marca-chispas i:nth-child(3n) { background: var(--menta); }
+.gix-marca-chispas i:nth-child(3n + 1) { background: var(--cielo); }
+
+/* La animación, solo al confirmar (is-recien) y sin «reducir movimiento». */
+@media (prefers-reduced-motion: no-preference) {
+  .gix-marca.is-recien { animation: gix-salto 0.5s var(--muelle, ease); }
+  .gix-marca.is-recien .gix-marca-num { animation: gix-num 0.6s var(--muelle, ease); }
+  .gix-marca.is-recien .gix-sello { animation: gix-sello 0.5s 0.15s cubic-bezier(0.5, 0, 0.75, 0) both; }
+  .gix-marca.is-recien .gix-marca-chispas i { animation: gix-chispa 0.8s 0.1s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+  .gix-camino li.is-leido .gix-nodo { animation: gix-nodo 0.5s var(--muelle, ease); }
+}
+@keyframes gix-salto {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+@keyframes gix-num {
+  0% { transform: scale(0.6) rotate(-40deg); }
+  60% { transform: scale(1.2) rotate(6deg); }
+  100% { transform: rotate(-5deg); }
+}
+@keyframes gix-sello {
+  0% { opacity: 0; transform: rotate(-24deg) scale(2.6); }
+  70% { opacity: 1; transform: rotate(-8deg) scale(0.9); }
+  100% { opacity: 1; transform: rotate(-10deg) scale(1); }
+}
+@keyframes gix-chispa {
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(0.4); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-58px) scale(1.1); }
+}
+@keyframes gix-nodo {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@keyframes gix-entra { from { opacity: 0; transform: translateX(-8px); } }
+
+@media (max-width: 768px) {
+  .gix-marca-sitio { margin-top: 26px; }
+  .gix-marca {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 14px 12px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+  .gix-marca-num { width: 46px; height: 46px; border-radius: 14px; font-size: 1.15rem; }
+  .gix-marca-nombre { font-size: 1.05rem; }
+  .gix-marca-acciones { grid-column: 1 / -1; justify-items: stretch; }
+  .gix-marca-tecla, .gix-marca-sigue { justify-content: center; height: 46px; }
+  .gix-marca-chispas { top: 37px; left: 37px; }
+  .gix-sello { right: 14px; font-size: 13px; }
+}
+
+/* ══ «Te quedaste en…»: el aviso para seguir donde lo dejaste ══════════════ */
+.gix-seguir {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 310;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(460px, calc(100% - 32px));
+  padding: 10px 10px 10px 16px;
+  border-radius: 18px;
+  background: var(--tinta);
+  color: #fff;
+  box-shadow: 0 6px 0 #08070f, 0 24px 40px -16px rgba(29, 27, 51, 0.55);
+  transform: translateX(-50%);
+  animation: gix-seguir 0.45s var(--muelle, ease) both;
+}
+@keyframes gix-seguir { from { opacity: 0; transform: translate(-50%, 24px); } }
+
+.gix-seguir-txt { display: grid; gap: 1px; flex: 1; min-width: 0; }
+.gix-seguir-txt small { font-family: var(--letra-mano); font-size: 17px; line-height: 1; color: var(--amarillo); }
+.gix-seguir-txt b { overflow: hidden; font-size: 15px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+
+.gix-seguir-ir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--amarillo);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 0 3px 0 var(--amarillo-o);
+  cursor: var(--puntero-mano, pointer);
+}
+.gix-seguir-ir:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--amarillo-o); }
+
+.gix-seguir-cerrar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: var(--puntero-mano, pointer);
+}
+
+@media (max-width: 768px) {
+  .gix-seguir { bottom: max(84px, env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gix-marca-sigue, .gix-seguir { animation: none; }
+  .gix-marca-caja, .gix-marca-tecla { transition: none; }
+}
+
+/* ══ Los datos de la guía, en la cabecera del índice (30-11-2026) ══════════
+   Pedido por el admin: el antetítulo a mano («Guía de criptomonedas · Nivel
+   intermedio · 13 min») era feo y esos datos importan. Ahora son fichas de
+   color junto a «Índice»: el nivel con sus tres barritas (llenas según
+   básico, intermedio o avanzado), el tiempo, los apartados y el logro que se
+   gana con el quiz. Salen de src/lib/guides.ts. */
+.gix-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gix-dato {
+  --c: var(--azul);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 11px 0 9px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 11%, var(--papel));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 30%, var(--papel)), 0 2px 0 color-mix(in srgb, var(--c) 35%, var(--papel));
+  font-size: 12.5px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--c) 40%, var(--tinta-2));
+  white-space: nowrap;
+}
+.gix-dato b { font-weight: 900; color: var(--tinta); }
+.gix-dato > svg { flex: none; color: color-mix(in srgb, var(--c) 80%, var(--tinta)); }
+
+.gix-dato.is-nivel { --c: var(--lila); }
+.gix-dato.is-tiempo { --c: var(--cielo); }
+.gix-dato.is-apartados { --c: var(--azul); }
+.gix-dato.is-logro { --c: var(--amarillo); }
+.gix-dato.is-logro b { color: color-mix(in srgb, var(--amarillo-o) 80%, var(--tinta)); }
+
+/* Las tres barritas del nivel, de menor a mayor. */
+.gix-dato-nivel { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
+.gix-dato-nivel i { width: 4px; border-radius: 2px; background: color-mix(in srgb, var(--c) 30%, var(--papel)); }
+.gix-dato-nivel i:nth-child(1) { height: 5px; }
+.gix-dato-nivel i:nth-child(2) { height: 9px; }
+.gix-dato-nivel i:nth-child(3) { height: 13px; }
+.gix-dato.n-1 .gix-dato-nivel i:nth-child(-n + 1),
+.gix-dato.n-2 .gix-dato-nivel i:nth-child(-n + 2),
+.gix-dato.n-3 .gix-dato-nivel i:nth-child(-n + 3) { background: var(--c); }
+
+/* «Índice» y sus datos a la izquierda; el progreso, a la derecha. */
+.gix-cab { gap: 10px 14px; }
+.gix-cab .gix-progreso { margin-left: auto; }
+
+@media (max-width: 768px) {
+  .gix-datos { order: 3; width: 100%; gap: 5px; }
+  .gix-dato { height: 27px; padding: 0 9px 0 8px; font-size: 11.5px; }
+  .gix-cab .gix-progreso { order: 2; }
+}
+
+/* Los datos: rótulo pequeño y cifra (30-11-2026). En el ordenador, en línea
+   («Nivel intermedio»); en el móvil, una rejilla de 2 × 2 de fichas iguales,
+   con el icono en su teclita, el rótulo arriba en pequeño y el dato debajo. */
+.gix-dato-txt { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; }
+.gix-dato-txt small { font-size: inherit; font-weight: 700; }
+
+@media (max-width: 768px) {
+  .gix-datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .gix-dato {
+    height: auto;
+    gap: 9px;
+    padding: 7px 10px 7px 7px;
+    border-radius: 12px;
+  }
+  .gix-dato > svg,
+  .gix-dato-nivel {
+    box-sizing: content-box;
+    flex: none;
+    width: 14px;
+    height: 14px;
+    padding: 6px;
+    border-radius: 9px;
+    background: var(--papel);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 35%, var(--papel));
+  }
+  .gix-dato-nivel { width: auto; height: 13px; padding: 6.5px 7px; }
+  .gix-dato-txt { display: grid; gap: 0; }
+  .gix-dato-txt small {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--c) 55%, var(--tinta-3));
+  }
+  .gix-dato-txt b { overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+  .gix-dato.is-nivel .gix-dato-txt b::first-letter { text-transform: uppercase; }
+}

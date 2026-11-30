@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -106,17 +107,9 @@ export default async function RainPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel intermedio · 13 min</div>
         <h1 className="gbc-hero-title">
           Qué es Rain crypto (RAIN)<br />
           <span className="gbc-hero-gold">y qué riesgos tiene</span>
@@ -129,11 +122,6 @@ export default async function RainPage() {
           400 veces lo depositado en el protocolo</Anotacion>. Y cotiza <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>un 81 % por debajo de su máximo de agosto</Anotacion>.
         </p>
         <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos de mercado: CoinGecko y DefiLlama</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Medidor de proporciones</span>
-          <span className="gbc-pill">Qué dice la DGOJ</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -150,10 +138,10 @@ export default async function RainPage() {
             </p>
             <p>
               Rain es la infraestructura para montar esos mercados sin pedir permiso a nadie. Cualquiera puede crear
-              uno, sobre cualquier tema y en cualquier idioma, y otros pueden apostar en él. Todo se ejecuta con
-              <Termino slug="smart-contract"> contratos inteligentes</Termino> en Arbitrum, una
+              uno, sobre cualquier tema y en cualquier idioma, y otros pueden apostar en él. Todo se ejecuta con{" "}
+              <Termino slug="smart-contract"> contratos inteligentes</Termino> en Arbitrum, una{" "}
               <Termino slug="capa-2"> capa 2</Termino> de <Link href="/guias/ethereum">Ethereum</Link> donde las
-              operaciones cuestan céntimos. Se apuesta sobre todo con
+              operaciones cuestan céntimos. Se apuesta sobre todo con{" "}
               <Termino slug="stablecoin"> stablecoins</Termino> como USDT.
             </p>
             <p>
@@ -222,7 +210,7 @@ export default async function RainPage() {
             </p>
             <p>
               Con el símbolo pasa lo mismo: hay otros tokens que también se abrevian RAIN en otras redes. El único
-              de este proyecto es el contrato de Arbitrum que termina en <Anotacion tipo="circle" junta retraso={500}><span className="rain-mono">…099d</span></Anotacion>. <SimboloEstudio tipo="check" color="menta" className="rain-check" animar={false} />Antes de comprar en un exchange o en una
+              de este proyecto es el contrato de Arbitrum que termina en <Anotacion tipo="circle" junta retraso={500}><span className="rain-mono">…099d</span></Anotacion>. <SimboloEstudio tipo="check" color="menta" className="rain-check" animar={false} />Antes de comprar en un exchange o en una{" "}
               <Termino slug="dex"> DEX</Termino>, <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>compara la dirección completa con la de la tabla anterior</Anotacion>.
             </p>
           </div>
@@ -314,9 +302,9 @@ export default async function RainPage() {
               Aquí conviene leer despacio, porque los documentos del proyecto no dicen lo mismo. Hay cuatro piezas.
             </p>
             <p>
-              <strong>Gobernanza.</strong> RAIN servirá para votar las decisiones del protocolo a través de una
+              <strong>Gobernanza.</strong> RAIN servirá para votar las decisiones del protocolo a través de una{" "}
               <Termino slug="dao"> DAO</Termino>. El libro blanco de marzo de 2026 decía que esa DAO aún no estaba
-              activa y que, hasta entonces, la fundación controla los parámetros y las mejoras con una cartera
+              activa y que, hasta entonces, la fundación controla los parámetros y las mejoras con una cartera{" "}
               <Termino slug="multifirma"> multifirma</Termino>. La primera votación de los titulares se celebró el
               29 de julio de 2026, y en ella se abstuvieron la fundación y el equipo.
             </p>
@@ -358,7 +346,7 @@ export default async function RainPage() {
             <p>
               Suma lo que gestiona el proyecto o reparte a su criterio: marketing y desarrollo, reserva, ecosistema,
               liquidez y equipo llegan <Anotacion tipo="circle" junta animar={false}>al 80 %</Anotacion>. Las ventas a inversores suman el 10 %. El token se repartió primero
-              en Gems Launchpad, en una <Termino slug="ido">venta pública inicial (IDO)</Termino>. Esas
+              en Gems Launchpad, en una <Termino slug="ido">venta pública inicial (IDO)</Termino>. Esas{" "}
               <Termino slug="tokenomics"> tokenomics</Termino> no son raras en proyectos jóvenes, pero significan que
               el precio depende mucho de cuándo y cómo se liberen los tokens del proyecto.
             </p>
@@ -373,7 +361,7 @@ export default async function RainPage() {
           <h2 className="gbc-title">Las cifras de Rain, puestas una al lado de otra</h2>
           <div className="gbc-body">
             <p>
-              Cada cifra de Rain, por separado, suena bien. Puesto 35 por
+              Cada cifra de Rain, por separado, suena bien. Puesto 35 por{" "}
               <Termino slug="market-cap"> capitalización</Termino>, miles de millones de dólares, cotiza en más de
               diez exchanges. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El problema aparece al compararlas entre sí.</Anotacion>
             </p>
@@ -488,7 +476,7 @@ export default async function RainPage() {
               hemos encontrado una explicación pública del proyecto. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Lo que sí pesa es lo que queda por llegar.</Anotacion> Tokenomist
               calcula que se ha desbloqueado el 68,3 % de la oferta máxima, unos 786.000 millones, y que
               el calendario se extiende hasta 2027. La diferencia con CoinGecko, unos 72.000 millones, son tokens ya
-              desbloqueados que no figuran como circulantes. Es el riesgo típico de la
+              desbloqueados que no figuran como circulantes. Es el riesgo típico de la{" "}
               <Termino slug="liberacion-de-tokens"> liberación de tokens</Termino>: más oferta disponible sin que
               crezca la demanda.
             </p>
@@ -578,12 +566,12 @@ export default async function RainPage() {
               <li>
                 <strong>Concentración.</strong> Enlivex tiene el 11 % de lo que circula y una opción sobre casi una
                 cuarta parte de la oferta máxima. El emisor se reserva 157.000 millones de RAIN. <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>Una venta grande de cualquiera de
-                los dos movería el precio.</Anotacion> Es la definición de una
+                los dos movería el precio.</Anotacion> Es la definición de una{" "}
                 <Termino slug="whale"> ballena</Termino>.
               </li>
               <li>
                 <strong>Liberaciones pendientes.</strong> Queda un 37,5 % de la oferta total por circular, con un
-                calendario que llega a 2027 y que no se publica completo. <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Revisa el
+                calendario que llega a 2027 y que no se publica completo. <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Revisa el{" "}
                 <Termino slug="vesting"> vesting</Termino> antes de cada compra.</Anotacion>
               </li>
               <li>
@@ -594,7 +582,7 @@ export default async function RainPage() {
               </li>
               <li>
                 <strong>El contrato ya cambió una vez.</strong> El libro blanco dice que el contrato del token no es
-                actualizable. Hoy es así, con un matiz que no cuenta. En Arbiscan, el token es un
+                actualizable. Hoy es así, con un matiz que no cuenta. En Arbiscan, el token es un{" "}
                 <Termino slug="contrato-actualizable"> contrato actualizable</Termino> y su lógica se sustituyó el 4
                 de noviembre de 2025. La versión vigente bloquea cualquier cambio posterior. La de antes, la que
                 auditó Hacken en agosto de 2025, daba a un propietario único poder para actualizarlo, cambiar el
@@ -602,7 +590,7 @@ export default async function RainPage() {
                 propietario sigue pudiendo crear tokens: cada día, el 10 % de lo quemado desde la última vez.
               </li>
               <li>
-                <strong>Auditorías por partes.</strong> La primera
+                <strong>Auditorías por partes.</strong> La primera{" "}
                 <Termino slug="auditoria-de-seguridad"> auditoría</Termino> de Hacken cubría solo el token. La del
                 protocolo de apuestas llegó después: el libro blanco la daba por «en curso» en marzo de 2026, y Hacken
                 publicó en junio la de su versión 2. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Una auditoría reduce el riesgo, no lo elimina.</Anotacion> Un fallo en esos
@@ -622,7 +610,7 @@ export default async function RainPage() {
                 miles de millones, eso obliga a comprobar cada dato en la fuente.
               </li>
               <li>
-                <strong>El precio.</strong> Ha subido casi nueve veces y caído un 81 % en catorce meses. Esa
+                <strong>El precio.</strong> Ha subido casi nueve veces y caído un 81 % en catorce meses. Esa{" "}
                 <Termino slug="volatilidad"> volatilidad</Termino> es la norma, no la excepción.
               </li>
             </ul>
@@ -637,25 +625,14 @@ export default async function RainPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Rain</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Paraguas Abierto</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Rain</h2>
           {d.isRegistered ? <GuideRainQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

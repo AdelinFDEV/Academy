@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Lock, Trophy } from "lucide-react";
 import { getGuide } from "@/lib/guides";
 import Tecla from "@/components/cuaderno/Tecla";
+import Medalla from "@/components/cuaderno/Medalla";
+import { GUIDE_BADGE_DEFS_TODAS } from "@/lib/logros";
 
 /**
  * Lo que ve en el quiz quien no tiene cuenta.
@@ -17,11 +19,13 @@ import Tecla from "@/components/cuaderno/Tecla";
 export default function GuideQuizCuenta({ slug }: { slug: string }) {
   const guia = getGuide(slug);
   const vuelta = encodeURIComponent(`/guias/${slug}`);
+  // El logro real de la guía, el de la pestaña Logros (30-11-2026).
+  const logro = guia ? GUIDE_BADGE_DEFS_TODAS.find((b) => b.id === guia.badgeId) : undefined;
 
   return (
     <div className="qzc">
       <span className="qzc-pegatina" aria-hidden="true">
-        <Trophy size={30} strokeWidth={2.2} />
+        <Medalla icono={logro?.bigIcon ?? <Trophy size={48} aria-hidden="true" />} tono="cielo" especial className="qzc-medalla" />
         <span className="qzc-candado"><Lock size={13} strokeWidth={3} /></span>
       </span>
       <div className="qzc-cuerpo">

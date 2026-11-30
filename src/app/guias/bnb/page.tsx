@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -80,17 +81,9 @@ export default async function BnbPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel básico · 13 min</div>
         <h1 className="gbc-hero-title">
           Qué es BNB<br />
           <span className="gbc-hero-gold">y para qué sirve sin Binance</span>
@@ -103,11 +96,6 @@ export default async function BnbPage() {
           primera mitad.
         </p>
         <p className="gbc-revisado">Revisada el <strong>13 de noviembre de 2026</strong> · Cifras de quemas: avisos trimestrales de BNB Chain</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Las quemas de 2026, una a una</span>
-          <span className="gbc-pill">Qué cambia en España</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -121,14 +109,14 @@ export default async function BnbPage() {
               es casual: la empresa lleva años intentando que la moneda no dependa de ella.
             </p>
             <p>
-              <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Nació en julio de 2017 como un vale de descuento.</Anotacion> Quien pagaba las comisiones del
+              <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Nació en julio de 2017 como un vale de descuento.</Anotacion> Quien pagaba las comisiones del{" "}
               <Termino slug="exchange"> exchange</Termino> con BNB pagaba menos. Para financiarse, Binance creó 200
               millones de monedas y vendió la mitad al público. No había red propia, ni aplicaciones, ni nada
               más detrás.
             </p>
             <p>
-              Hoy es otra cosa. Es una de las cinco criptomonedas más grandes por
-              <Termino slug="market-cap"> capitalización</Termino>, tiene su propia
+              Hoy es otra cosa. Es una de las cinco criptomonedas más grandes por{" "}
+              <Termino slug="market-cap"> capitalización</Termino>, tiene su propia{" "}
               <Termino slug="blockchain"> blockchain</Termino> y sobre ella funcionan miles de aplicaciones. Pero
               sigue cargando con su origen: <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>buena parte de su valor depende de cómo le vaya a una sola empresa</Anotacion>.
             </p>
@@ -187,7 +175,7 @@ export default async function BnbPage() {
           <div className="gbc-body">
             <p>
               BNB no se mina ni se crea. Al revés: <Anotacion tipo="circle" junta retraso={200}>se destruye</Anotacion>. Cada tres meses, una cantidad de monedas se
-              envía a una dirección de la que nadie puede sacarlas. A eso se le llama
+              envía a una dirección de la que nadie puede sacarlas. A eso se le llama{" "}
               <Termino slug="quema-de-tokens"> quema</Termino>, y el objetivo declarado es bajar de los 200 millones
               iniciales a 100 millones.
             </p>
@@ -226,7 +214,7 @@ export default async function BnbPage() {
             <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" retraso={300} />
             <div className="postit-titulo">Quemar no es regalar dinero</div>
             <div className="postit-cuerpo">
-              <p>Que haya menos monedas solo sube el precio si la demanda se mantiene. <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>Una quema reduce la
+              <p>Que haya menos monedas solo sube el precio si la demanda se mantiene. <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>Una quema reduce la{" "}
               <Termino slug="oferta-circulante"> oferta</Termino>; no crea compradores.</Anotacion> Y cuando se llegue a
               100 millones, las quemas trimestrales se acaban.</p>
             </div>
@@ -245,7 +233,7 @@ export default async function BnbPage() {
           <div className="gbc-body">
             <p>
               BNB Chain es una copia adaptada de <Link href="/guias/ethereum">Ethereum</Link>. Usa las mismas
-              direcciones, las mismas carteras y el mismo tipo de
+              direcciones, las mismas carteras y el mismo tipo de{" "}
               <Termino slug="smart-contract"> contratos inteligentes</Termino>. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>La diferencia está en quién la
               mantiene.</Anotacion>
             </p>
@@ -342,19 +330,19 @@ export default async function BnbPage() {
           <h2 className="gbc-title">Los tres errores que más dinero cuestan con BNB</h2>
           <div className="gbc-body">
             <p>
-              <strong><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1}>Enviarla por la red equivocada.</Anotacion></strong> Como BNB Chain usa las mismas direcciones que
+              <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1}>Enviarla por la red equivocada.</Anotacion></strong> Como BNB Chain usa las mismas direcciones que
               Ethereum, un envío a la red que no es llega a una dirección que parece la tuya. Las monedas no se
               pierden si la cartera es tuya, pero recuperarlas exige saber lo que haces. Si el destino es un
               exchange que no admite esa red, pueden perderse del todo. <SimboloEstudio tipo="check" color="menta" className="bnb-check" animar={false} />Comprueba siempre la red antes de
               enviar.
             </p>
             <p>
-              <strong><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} retraso={250}>Quedarte sin BNB para el gas.</Anotacion></strong> <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>En BNB Chain, toda operación se paga en BNB.</Anotacion> Puedes
+              <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={250}>Quedarte sin BNB para el gas.</Anotacion></strong> <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>En BNB Chain, toda operación se paga en BNB.</Anotacion> Puedes
               tener mil dólares en una <Termino slug="stablecoin">stablecoin</Termino> y no poder moverlos por no
               tener unos céntimos de BNB. <SimboloEstudio tipo="check" color="menta" className="bnb-check" semilla={4} animar={false} />Deja siempre un poco.
             </p>
             <p>
-              <strong><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} retraso={500}>Fiarte de una moneda porque «está en BNB Chain».</Anotacion></strong> Crear una moneda en esta red
+              <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={500}>Fiarte de una moneda porque «está en BNB Chain».</Anotacion></strong> Crear una moneda en esta red
               cuesta céntimos. Por eso es el terreno favorito de los proyectos que nacen para vaciar el bolsillo
               de quien entra: los <Termino slug="pump-and-dump">inflados y abandonados</Termino>. Que algo
               funcione sobre BNB Chain no dice nada de quién lo ha creado.
@@ -378,7 +366,7 @@ export default async function BnbPage() {
             </ul>
             <p>
               Sobre Hacienda no hay nada especial. Vender BNB, cambiarla por otra moneda o usarla para pagar
-              tributa igual que con cualquier otra, como explica la guía de
+              tributa igual que con cualquier otra, como explica la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>. <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Las
               quemas no te afectan: no recibes ni pierdes nada.</Anotacion>
             </p>
@@ -393,25 +381,14 @@ export default async function BnbPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de BNB</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Combustible de la Casa</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de BNB</h2>
           {d.isRegistered ? <GuideBnbQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

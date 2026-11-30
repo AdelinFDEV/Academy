@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -82,17 +83,9 @@ export default async function UniswapPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel intermedio · 13 min</div>
         <h1 className="gbc-hero-title">
           Qué es Uniswap (UNI)<br />
           <span className="gbc-hero-gold">y cómo funciona por dentro</span>
@@ -107,11 +100,6 @@ export default async function UniswapPage() {
           de 2025, parte de las comisiones se usa para <Termino slug="quema-de-tokens">quemarlo</Termino>.
         </p>
         <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos de DefiLlama y de la gobernanza de Uniswap</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">La fórmula x · y = k, con números</span>
-          <span className="gbc-pill">Calculadora de pérdida impermanente</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -261,7 +249,7 @@ export default async function UniswapPage() {
             <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
             <div className="postit-titulo">El error típico</div>
             <div className="postit-cuerpo">
-              <p><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} animar={false}>Subir la tolerancia «porque la operación no entra».</Anotacion> Si un cambio falla con un 0,5 %, casi siempre
+              <p><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} animar={false}>Subir la tolerancia «porque la operación no entra».</Anotacion> Si un cambio falla con un 0,5 %, casi siempre
               es porque el fondo es pequeño o el token es raro, y subirla al 10 % solo hace que salga caro. Antes de
               tocarla, mira el impacto en el precio: si pasa del 1 %, el problema es el tamaño de tu orden frente
               al fondo.</p>
@@ -533,25 +521,14 @@ export default async function UniswapPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Uniswap</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Producto Constante</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Uniswap</h2>
           {d.isRegistered ? <GuideUniswapQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

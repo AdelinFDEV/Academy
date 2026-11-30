@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import { createClient } from "@/lib/supabase/server";
 import Footer from "@/components/Footer";
@@ -9,7 +10,7 @@ import GuideSpotlightCards from "@/components/GuideSpotlightCards";
 import GuideFlipCards from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import Anotacion from "@/components/cuaderno/Anotacion";
 import Postit from "@/components/cuaderno/Postit";
@@ -164,18 +165,10 @@ export default async function HyperliquidPage() {
 
       <SiteNav user={!!user} isPremium={isPremium} userName={user ? userName : undefined} isAdmin={isAdmin} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECTIONS.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECTIONS} />
 
       {/* Hero */}
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · AdelinBTC Academy · 2026</div>
         <h1 className="gbc-hero-title">
           ¿Qué es Hyperliquid?<br />
           <span className="gbc-hero-gold">El exchange de perpetuos que vive on-chain.</span>
@@ -187,12 +180,6 @@ export default async function HyperliquidPage() {
           dentro de una blockchain</Anotacion>. Esto es qué es, cómo lo consigue y por qué se ha convertido en uno de
           los proyectos más comentados del sector.
         </p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">8 secciones</span>
-          <span className="gbc-pill">Simulador de order book</span>
-          <span className="gbc-pill">Glosario interactivo</span>
-          <span className="gbc-pill">Quiz + Badge</span>
-        </div>
         <GuideHeroStats stats={HERO_STATS} />
       </header>
 
@@ -205,7 +192,7 @@ export default async function HyperliquidPage() {
             <p>
               Los <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}><strong>contratos perpetuos</strong></Anotacion> son el producto más operado de todo el mercado cripto:
               derivados que permiten apostar al alza o a la baja del precio de una moneda, con apalancamiento y
-              sin fecha de caducidad. Casi todo ese volumen se movía en <strong>exchanges centralizados</strong>
+              sin fecha de caducidad. Casi todo ese volumen se movía en <strong>exchanges centralizados</strong>{" "}
               como Binance: rápidos y cómodos, pero con dos problemas de fondo. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Tú no controlas tus fondos —los
               custodia la empresa— y no ves lo que pasa por dentro.</Anotacion> El colapso de FTX en 2022 recordó a todo el
               mundo lo que puede salir mal cuando confías tu dinero a una caja negra.
@@ -232,7 +219,7 @@ export default async function HyperliquidPage() {
               <SimboloEstudio tipo="estrella" margen semilla={7} retraso={200} />
               Esa es la tesis de Hyperliquid. En lugar de conformarse con un AMM, decidió construir lo más
               difícil: un <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={500}>libro de órdenes completo funcionando 100% on-chain</Anotacion></strong>. Y para que eso
-              fuera posible sin ahogarse, no lo montó sobre Ethereum ni otra red existente, sino sobre una
+              fuera posible sin ahogarse, no lo montó sobre Ethereum ni otra red existente, sino sobre una{" "}
               <strong> blockchain propia</strong> diseñada desde cero para una sola cosa: aguantar el ritmo
               frenético de un exchange de trading.
             </p>
@@ -248,10 +235,10 @@ export default async function HyperliquidPage() {
           <div className="gbc-body">
             <p>
               Para entender Hyperliquid hay que entender primero qué es un <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}><strong>libro de órdenes</strong></Anotacion>.
-              No hay una fórmula que invente el precio: hay dos columnas, las órdenes de <strong>compra</strong>
+              No hay una fórmula que invente el precio: hay dos columnas, las órdenes de <strong>compra</strong>{" "}
               (bids) y las de <strong>venta</strong> (asks) a cada nivel de precio. Cuando lanzas una orden a
               mercado, esta se va cruzando con las contrapartidas reales que hay en el libro. Si tu orden es
-              grande, se «come» varios niveles y <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>acabas pagando un precio medio peor</Anotacion>: eso es el
+              grande, se «come» varios niveles y <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>acabas pagando un precio medio peor</Anotacion>: eso es el{" "}
               <strong> slippage</strong>. Pruébalo tú mismo:
             </p>
           </div>
@@ -264,7 +251,7 @@ export default async function HyperliquidPage() {
             <p>
               La proeza técnica de Hyperliquid es mantener ese libro —con miles de órdenes cambiando por
               segundo— <strong><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta retraso={200}>entero on-chain</Anotacion></strong>, sin que ninguna empresa lo gestione en secreto. Lo
-              logra con su propia blockchain, la <strong>L1 de Hyperliquid</strong>, cuyo consenso
+              logra con su propia blockchain, la <strong>L1 de Hyperliquid</strong>, cuyo consenso{" "}
               <strong> HyperBFT</strong> confirma las operaciones con una latencia bajísima. El resultado se
               siente como un exchange centralizado —rápido, con órdenes límite, apalancamiento— pero <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={500}>tú nunca
               pierdes la custodia y cada operación es verificable.</Anotacion>
@@ -295,7 +282,7 @@ export default async function HyperliquidPage() {
           <div className="gbc-body">
             <p>
               Hyperliquid pasó de proyecto de nicho a nombre propio del sector en muy poco tiempo. El punto
-              de inflexión fue el <strong>29 de noviembre de 2024</strong>: el lanzamiento de su token
+              de inflexión fue el <strong>29 de noviembre de 2024</strong>: el lanzamiento de su token{" "}
               <strong> HYPE</strong> con un airdrop que repartió una gran parte del suministro entre los
               usuarios que habían operado en la plataforma. Fue uno de los airdrops más comentados de la
               historia reciente, tanto por su tamaño como por una decisión poco habitual: <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>el proyecto no
@@ -360,14 +347,14 @@ export default async function HyperliquidPage() {
           <h2 className="gbc-title">El token HYPE: comisiones, buybacks y gobernanza</h2>
           <div className="gbc-body">
             <p>
-              HYPE es el token nativo del ecosistema y <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>cumple varias funciones a la vez</Anotacion>. Es el
-              <strong> gas</strong> que se paga por usar las aplicaciones de HyperEVM, se puede
+              HYPE es el token nativo del ecosistema y <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>cumple varias funciones a la vez</Anotacion>. Es el{" "}
+              <strong> gas</strong> que se paga por usar las aplicaciones de HyperEVM, se puede{" "}
               <strong> stakear</strong> para participar en la seguridad de la red, y está pensado como pieza
               central de la gobernanza del protocolo.
             </p>
             <p>
               Pero lo que más atención ha recibido es su relación con las <strong>comisiones</strong>. El
-              enorme volumen de trading de Hyperliquid genera muchos ingresos, y una parte se destina a
+              enorme volumen de trading de Hyperliquid genera muchos ingresos, y una parte se destina a{" "}
               <strong> recomprar HYPE en el mercado</strong> a través del llamado <em>Assistance Fund</em>.
               La idea es que, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>cuanto más se usa el exchange, más presión de compra recibe el token</Anotacion>, atando su
               valor a la actividad real de la plataforma.
@@ -425,23 +412,13 @@ export default async function HyperliquidPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Demuestra lo que sabes — 5 preguntas, badge en juego</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Necesitas <strong>5/5</strong> respuestas correctas para desbloquear el badge <strong className="gbc-logro">Maestro del Libro de Órdenes</strong>. Sin prisa — puedes releer cualquier sección antes de responder.</p>
-          </div>
+          <h2 className="sr-only">Demuestra lo que sabes — 5 preguntas, badge en juego</h2>
           {isRegistered ? <GuideHyperliquidQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      {/* ── Interacciones ── */}
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions
               guideSlug={SLUG}
               initialLikes={initialLikes}
               initialLiked={initialLiked}
@@ -449,9 +426,7 @@ export default async function HyperliquidPage() {
               initialShares={initialShares}
               isLoggedIn={isRegistered}
             />
-          </div>
-        </div>
-      </section>
+      </GuiaFinal>
 
 
       <Footer />

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -70,17 +71,9 @@ export default async function BittensorPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel intermedio · 13 min</div>
         <h1 className="gbc-hero-title">
           Qué es Bittensor (TAO)<br />
           <span className="gbc-hero-gold">y quién se lleva lo que emite cada día</span>
@@ -90,15 +83,10 @@ export default async function BittensorPage() {
           <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Bittensor es una red que paga en TAO, su criptomoneda, a quien aporta inteligencia artificial
           útil.</Anotacion></strong> Se divide en <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={1300}>más de cien subredes</Anotacion>, cada una con una tarea: responder a un chat, entrenar
           un modelo, alquilar potencia de cálculo. Unos participantes hacen el trabajo, otros lo puntúan, y la red
-          reparte entre ellos <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} animar={false} junta>unos 3.600 TAO</Anotacion> nuevos al día. Como Bitcoin, tiene un tope de 21 millones y
+          reparte entre ellos <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} animar={false} junta>unos 3.600 TAO</Anotacion> nuevos al día. Como Bitcoin, tiene un tope de 21 millones y{" "}
           <Termino slug="halving"> halvings</Termino>.
         </p>
         <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos de red y precio a noviembre de 2026</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Calculadora del reparto diario</span>
-          <span className="gbc-pill">Emisión frente a ingresos reales</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -114,9 +102,9 @@ export default async function BittensorPage() {
               nadie.
             </p>
             <p>
-              El pago no sale de un cliente que contrata, sino de la propia red. Cada 12 segundos, la
+              El pago no sale de un cliente que contrata, sino de la propia red. Cada 12 segundos, la{" "}
               <Termino slug="blockchain"> blockchain</Termino> de Bittensor crea TAO nuevo y lo reparte entre quienes
-              han hecho el trabajo más valioso. Es la misma idea que paga a un
+              han hecho el trabajo más valioso. Es la misma idea que paga a un{" "}
               <Termino slug="minero"> minero</Termino> de <Termino slug="bitcoin">Bitcoin</Termino>, con una
               diferencia de fondo. En Bitcoin se paga por gastar energía en un cálculo inútil; <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>en Bittensor, por
               producir algo que otro participante considera útil</Anotacion>.
@@ -133,8 +121,8 @@ export default async function BittensorPage() {
             <div className="postit-titulo">En qué se parece a Render, y en qué no</div>
             <div className="postit-cuerpo">
               <p>
-                Las dos se meten en el saco de «cripto e IA», pero cobran de forma opuesta. En la red de
-                <Link href="/guias/render"> Render</Link> un cliente encarga un trabajo concreto, lo paga y los
+                Las dos se meten en el saco de «cripto e IA», pero cobran de forma opuesta. En la red de{" "}
+                <Link href="/guias/render"> Render</Link> un cliente encarga un trabajo concreto, lo paga y los{" "}
                 <Termino slug="nodo"> nodos</Termino> que lo hacen cobran por él. En Bittensor <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>la mayor parte del pago no viene de clientes: viene de la
                 emisión de la red</Anotacion>. Esa diferencia explica casi todo lo bueno y lo malo que leerás abajo.
               </p>
@@ -176,7 +164,7 @@ export default async function BittensorPage() {
             <p>
               <SimboloEstudio tipo="estrella" margen semilla={7} animar={false} />
               La pieza que lo une todo se llama <Anotacion tipo="circle" junta>Yuma</Anotacion>. Es el <Termino slug="mecanismo-de-consenso">mecanismo de
-              consenso</Termino> de cada subred, y funciona como un tribunal de jueces. Cada
+              consenso</Termino> de cada subred, y funciona como un tribunal de jueces. Cada{" "}
               <Termino slug="validador"> validador</Termino> puntúa a los mineros. <Anotacion tipo="underline" color="var(--lila)" retraso={500}>Yuma junta esas notas, dando más
               peso a los validadores con más TAO detrás</Anotacion>, y recorta las que se apartan mucho de la mayoría. Así, un
               validador que puntúe a su amigo por encima de lo que opinan los demás no consigue nada.
@@ -252,8 +240,8 @@ export default async function BittensorPage() {
               febrero de 2025 y le dio esa decisión al mercado.
             </p>
             <p>
-              Desde entonces, cada subred tiene <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={300}>su propio token, llamado alfa</Anotacion>, y un
-              <Termino slug="liquidity-pool"> fondo de liquidez</Termino> que lo cruza con TAO. Funciona como un
+              Desde entonces, cada subred tiene <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={300}>su propio token, llamado alfa</Anotacion>, y un{" "}
+              <Termino slug="liquidity-pool"> fondo de liquidez</Termino> que lo cruza con TAO. Funciona como un{" "}
               <Termino slug="amm"> AMM</Termino>: si entra TAO, el alfa sube de precio; si sale, baja. Cada token
               alfa tiene, como TAO, un tope de 21 millones y su propia curva de halvings.
             </p>
@@ -327,7 +315,7 @@ export default async function BittensorPage() {
             </p>
             <p>
               En la práctica, de momento, apenas se nota. El 14 de noviembre de 2026 se habían emitido 11.727.000
-              TAO, según la propia cadena. Desde el halving, la
+              TAO, según la propia cadena. Desde el halving, la{" "}
               <Termino slug="oferta-circulante"> oferta circulante</Termino> ha crecido algo más de 3.600 TAO al día
               de media. A ese ritmo, faltan 4 millones para el segundo umbral: unos 1.100 días. De ahí sale el «hacia
               finales de 2029 o 2030», que se retrasará si el reciclaje crece.
@@ -440,8 +428,8 @@ export default async function BittensorPage() {
             </p>
             <p>
               Con decenas de recompensas al día, llevar la cuenta a mano es imposible. Exploradores como Taostats
-              permiten descargar tu historial; guárdalo cada año. El método para ordenar compras y ventas, el
-              <Termino slug="fifo"> FIFO</Termino>, y los tramos que pagarás están en la guía de
+              permiten descargar tu historial; guárdalo cada año. El método para ordenar compras y ventas, el{" "}
+              <Termino slug="fifo"> FIFO</Termino>, y los tramos que pagarás están en la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>
           </div>
@@ -499,25 +487,14 @@ export default async function BittensorPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Bittensor</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Mente Distribuida</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Bittensor</h2>
           {d.isRegistered ? <GuideBittensorQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

@@ -1,10 +1,12 @@
+import { PowerOff, Scale } from "lucide-react";
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -64,6 +66,10 @@ const CAIDAS = [
   { fecha: "25 feb 2023", horas: "19 h", causa: "Un bloque anormalmente grande saturó el sistema que reparte los bloques entre validadores." },
   { fecha: "6 feb 2024", horas: "5 h", causa: "Un fallo en la parte que carga los programas dejó a los validadores en bucle." },
 ];
+/** Las horas de una parada, como número («4,5 h» → 4,5). */
+const horasDe = (h: string) => Number(h.replace(" h", "").replace(",", "."));
+const HORAS_MAX = Math.max(...CAIDAS.map((c) => horasDe(c.horas)));
+const HORAS_TOTALES = CAIDAS.reduce((s, c) => s + horasDe(c.horas), 0);
 
 export default async function SolanaPage() {
   const d = await datosDeGuia(SLUG);
@@ -73,17 +79,9 @@ export default async function SolanaPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel intermedio · 13 min</div>
         <h1 className="gbc-hero-title">
           Qué es Solana<br />
           <span className="gbc-hero-gold">y qué ha pagado por ser tan rápida</span>
@@ -96,11 +94,6 @@ export default async function SolanaPage() {
           varias veces</Anotacion>. Su moneda es <strong>SOL</strong>.
         </p>
         <p className="gbc-revisado">Revisada el <strong>13 de noviembre de 2026</strong> · Datos técnicos: solana.com e informes de incidencias de la red</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Las 6 caídas, una a una</span>
-          <span className="gbc-pill">Calculadora de costes</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -142,7 +135,7 @@ export default async function SolanaPage() {
             <h3 className="gbc-sub">Un reloj que todos comparten</h3>
             <p>
               En la mayoría de las redes, los ordenadores gastan tiempo en ponerse de acuerdo sobre el orden de
-              las operaciones: cuál llegó antes y cuál después. Solana les da un reloj común, llamado
+              las operaciones: cuál llegó antes y cuál después. Solana les da un reloj común, llamado{" "}
               <strong> <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta retraso={200}>prueba de historia</Anotacion></strong>. Es una cuenta que solo se puede hacer paso a paso, así que{" "}
               <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>cada operación queda sellada con el momento exacto en que entró</Anotacion>. Con el orden ya resuelto, no hay
               que discutirlo.
@@ -186,7 +179,7 @@ export default async function SolanaPage() {
             </p>
             <p>
               Lo que casi nadie te cuenta es el <strong><Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>depósito</Anotacion></strong>. La primera vez que recibes una moneda
-              nueva, Solana te abre una pequeña cuenta para guardarla y te retiene unos
+              nueva, Solana te abre una pequeña cuenta para guardarla y te retiene unos{" "}
               <strong> 0,002 SOL</strong> como fianza por el espacio que ocupa. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>No es una comisión: lo recuperas
               si cierras esa cuenta.</Anotacion> Pero si entras con el SOL justo, esa fianza es lo que te deja a medias.
             </p>
@@ -216,14 +209,36 @@ export default async function SolanaPage() {
             <p>Solana ha tenido <Anotacion tipo="circle" junta retraso={600}>seis paradas completas</Anotacion>. Estas son, con lo que duraron:</p>
           </div>
 
-          <div className="sol-caidas">
-            {CAIDAS.map((c) => (
-              <div key={c.fecha} className="sol-caida">
-                <span className="sol-caida-fecha">{c.fecha}</span>
-                <span className="sol-caida-horas">{c.horas}</span>
-                <span className="sol-caida-causa">{c.causa}</span>
+          {/* El registro de paradas (30-11-2026, rehecho: antes eran filas
+              blancas que se camuflaban con la hoja). Panel coral con el total,
+              una línea de tiempo con el año en cada nodo y, en cada parada,
+              una barra que compara lo que duró con la más larga. */}
+          <div className="sol-paradas">
+            <div className="sol-paradas-cab">
+              <span className="sol-paradas-ic" aria-hidden="true"><PowerOff size={20} strokeWidth={2.6} /></span>
+              <div>
+                <small>Registro de paradas</small>
+                <b>{CAIDAS.length} paradas · {HORAS_TOTALES.toLocaleString("es-ES")} h sin funcionar</b>
               </div>
-            ))}
+            </div>
+            <ol className="sol-paradas-lista">
+              {CAIDAS.map((c) => {
+                const h = horasDe(c.horas);
+                return (
+                  <li key={c.fecha} className="sol-parada">
+                    <span className="sol-parada-nodo" aria-hidden="true">{c.fecha.slice(-4)}</span>
+                    <div className="sol-parada-tarjeta">
+                      <div className="sol-parada-top">
+                        <span className="sol-parada-fecha">{c.fecha}</span>
+                        <span className="sol-parada-horas">{c.horas}</span>
+                      </div>
+                      <p className="sol-parada-causa">{c.causa}</p>
+                      <span className="sol-parada-barra" aria-hidden="true"><i style={{ width: `${(h / HORAS_MAX) * 100}%` }} /></span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
           <p className="gbc-fuente">
             Duración aproximada de cada parada completa, según los informes de incidencias publicados por Solana.
@@ -238,7 +253,7 @@ export default async function SolanaPage() {
             </p>
             <p>
               Parte de la mejora viene de no depender de un solo programa. Durante años, todos los validadores
-              usaban el mismo: un fallo en él tumbaba la red entera. Desde diciembre de 2025 existe un segundo,
+              usaban el mismo: un fallo en él tumbaba la red entera. Desde diciembre de 2025 existe un segundo,{" "}
               <strong> Firedancer</strong>, escrito desde cero por otro equipo.
             </p>
           </div>
@@ -261,7 +276,7 @@ export default async function SolanaPage() {
             </p>
             <p>
               La pega es lo que cuesta ser validador. La documentación de Solana pide un servidor con 256 GB de
-              memoria o más y una conexión muy rápida: <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={200}>un equipo profesional, no el ordenador de casa</Anotacion>. Un <Termino slug="nodo">nodo</Termino>
+              memoria o más y una conexión muy rápida: <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={200}>un equipo profesional, no el ordenador de casa</Anotacion>. Un <Termino slug="nodo">nodo</Termino>{" "}
               de Bitcoin, en cambio, funciona en un miniordenador doméstico.
             </p>
             <p>
@@ -281,8 +296,8 @@ export default async function SolanaPage() {
           <h2 className="gbc-title">Para qué sirve SOL y cuánto rinde su staking</h2>
           <div className="gbc-body">
             <p>
-              SOL se usa para tres cosas: pagar las comisiones, cubrir los depósitos de las cuentas y hacer
-              <Termino slug="staking"> staking</Termino>. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>No tiene un máximo de monedas.</Anotacion> La red crea SOL nuevo
+              SOL se usa para tres cosas: pagar las comisiones, cubrir los depósitos de las cuentas y hacer{" "}
+              <Termino slug="staking">staking</Termino>. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>No tiene un máximo de monedas.</Anotacion> La red crea SOL nuevo
               cada año para pagar a los validadores, con una <Termino slug="inflacion">inflación</Termino> que
               empezó en el 8 % y baja un 15 % cada año, hasta quedarse en el 1,5 %.
             </p>
@@ -292,12 +307,42 @@ export default async function SolanaPage() {
               2026).
             </p>
           </div>
+          {/* La cuenta del staking (30-11-2026, rehecha: antes eran tres
+              fichas sueltas). Un panel con su cabecera, la operación en una
+              línea y tres barras a la misma escala: lo que paga el staking,
+              cuánto de eso es solo SOL nuevo y lo que queda de verdad. */}
           <div className="sol-cuenta">
-            <div><span>Lo que paga el staking</span><strong>≈ 5,3 %</strong></div>
-            <div className="sol-cuenta-op">−</div>
-            <div><span>SOL nuevo que se crea</span><strong>≈ 3,7 %</strong></div>
-            <div className="sol-cuenta-op">=</div>
-            <div className="es-resultado"><span>Lo que ganas de verdad</span><strong><Anotacion tipo="circle" junta retraso={300}>≈ 1,6 %</Anotacion></strong></div>
+            <div className="sol-cuenta-cab">
+              <span className="sol-cuenta-ic" aria-hidden="true"><Scale size={20} strokeWidth={2.6} /></span>
+              <div>
+                <small>La cuenta que casi nunca se enseña</small>
+                <b>Lo que rinde el staking, de verdad</b>
+              </div>
+            </div>
+            <p className="sol-cuenta-op" aria-label="5,3 % menos 3,7 % igual a 1,6 %">
+              <span className="es-paga">≈ 5,3 %</span>
+              <i aria-hidden="true">−</i>
+              <span className="es-nuevo">≈ 3,7 %</span>
+              <i aria-hidden="true">=</i>
+              <span className="es-real">≈ 1,6 %</span>
+            </p>
+            <ul className="sol-cuenta-barras">
+              <li className="es-paga">
+                <span className="sol-cuenta-nombre">Lo que paga el staking</span>
+                <span className="sol-cuenta-barra" aria-hidden="true"><i style={{ width: "100%" }} /></span>
+                <strong>≈ 5,3 %</strong>
+              </li>
+              <li className="es-nuevo">
+                <span className="sol-cuenta-nombre">De eso, SOL nuevo que se crea</span>
+                <span className="sol-cuenta-barra" aria-hidden="true"><i style={{ width: `${(3.7 / 5.3) * 100}%` }} /></span>
+                <strong>≈ 3,7 %</strong>
+              </li>
+              <li className="es-real">
+                <span className="sol-cuenta-nombre">Lo que ganas de verdad</span>
+                <span className="sol-cuenta-barra" aria-hidden="true"><i style={{ width: `${(1.6 / 5.3) * 100}%` }} /></span>
+                <strong><Anotacion tipo="circle" junta retraso={300}>≈ 1,6 %</Anotacion></strong>
+              </li>
+            </ul>
           </div>
           <div className="gbc-body" style={{ marginTop: 22 }}>
             <p>
@@ -350,21 +395,21 @@ export default async function SolanaPage() {
           <div className="gbc-body">
             <ul>
               <li>
-                <strong><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1}>Tratar una memecoin como una inversión.</Anotacion></strong> En Solana, lanzar una moneda cuesta
+                <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1}>Tratar una memecoin como una inversión.</Anotacion></strong> En Solana, lanzar una moneda cuesta
                 minutos y céntimos. La inmensa mayoría sube, quien la creó vende y se queda en nada: es el
                 mecanismo de un <Termino slug="pump-and-dump">pump and dump</Termino>.
               </li>
               <li>
-                <strong><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} retraso={250}>Firmar sin leer.</Anotacion></strong> Como todo es rápido y barato, se firma sin mirar. Una web
-                falsa que imita a una conocida puede pedirte una firma que le da el control de tus monedas. Es
+                <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={250}>Firmar sin leer.</Anotacion></strong> Como todo es rápido y barato, se firma sin mirar. Una web
+                falsa que imita a una conocida puede pedirte una firma que le da el control de tus monedas. Es{" "}
                 <Termino slug="phishing"> phishing</Termino>, y es el robo más frecuente.
               </li>
               <li>
-                <strong><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} retraso={500}>Entrar con el SOL justo.</Anotacion></strong> Entre comisiones y depósitos de cuentas, quien llega
+                <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={500}>Entrar con el SOL justo.</Anotacion></strong> Entre comisiones y depósitos de cuentas, quien llega
                 con lo exacto se queda sin poder mover nada. <SimboloEstudio tipo="check" color="menta" className="sol-check" animar={false} />Deja siempre un pequeño margen.
               </li>
               <li>
-                <strong><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} animar={false}>Creer que barato es lo mismo que seguro.</Anotacion></strong> Que una operación cueste un céntimo no
+                <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} animar={false}>Creer que barato es lo mismo que seguro.</Anotacion></strong> Que una operación cueste un céntimo no
                 dice nada de la aplicación en la que la haces.
               </li>
             </ul>
@@ -396,25 +441,14 @@ export default async function SolanaPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Solana</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">A Contrarreloj</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Solana</h2>
           {d.isRegistered ? <GuideSolanaQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

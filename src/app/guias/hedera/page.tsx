@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -105,17 +106,9 @@ export default async function HederaPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel intermedio · 13 min</div>
         <h1 className="gbc-hero-title">
           Qué es Hedera (HBAR)<br />
           <span className="gbc-hero-gold">y por qué no es una blockchain</span>
@@ -129,11 +122,6 @@ export default async function HederaPage() {
           deciden y validan.
         </p>
         <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos: nodo espejo de Hedera y CoinGecko, misma fecha</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">El hashgraph, con un ejemplo</span>
-          <span className="gbc-pill">Calculadora de comisiones</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -273,7 +261,7 @@ export default async function HederaPage() {
             <p>
               ¿Es eso descentralización? <Anotacion tipo="circle" retraso={300} junta>A medias.</Anotacion> A favor: los que <Termino slug="validador">validan</Termino> son organizaciones conocidas, de países
               y sectores distintos, que responden con su nombre. En contra: son 30, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>ninguno puede entrar sin
-              invitación y el mismo grupo que valida fija los precios</Anotacion>. Si te suena, es porque
+              invitación y el mismo grupo que valida fija los precios</Anotacion>. Si te suena, es porque{" "}
               <Link href="/guias/canton"> Canton Network</Link> también se gobierna con grandes instituciones. La
               diferencia es que en Hedera cualquiera puede leer todas las operaciones; en Canton, no.
             </p>
@@ -417,7 +405,7 @@ export default async function HederaPage() {
           <div className="gbc-body">
             <p>
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Todos los HBAR que habrá se crearon al lanzar la red: 50.000 millones.</Anotacion> No hay minería ni emisión
-              nueva. Lo que sí hay es una tesorería que los va soltando, y eso es lo que mueve la
+              nueva. Lo que sí hay es una tesorería que los va soltando, y eso es lo que mueve la{" "}
               <Termino slug="oferta-circulante"> oferta circulante</Termino>.
             </p>
             <p>
@@ -444,7 +432,7 @@ export default async function HederaPage() {
             <p>
               Mira ahora el calendario. La <Termino slug="liberacion-de-tokens">liberación</Termino> dio un salto a
               principios de 2025, del 76,51 % al 84,45 % en un trimestre. Después fue lenta: 85,56 % al cerrar 2025
-              y 87,71 % al cerrar septiembre de 2026. Y para el final del cuarto trimestre el mismo informe prevé el
+              y 87,71 % al cerrar septiembre de 2026. Y para el final del cuarto trimestre el mismo informe prevé el{" "}
               <strong> <Anotacion tipo="circle" relleno={[4, 8]} animar={false} junta>95,74 %</Anotacion></strong>, es decir, 47.871 millones.
             </p>
             <p>
@@ -472,7 +460,7 @@ export default async function HederaPage() {
               <SimboloEstudio tipo="estrella" margen semilla={12} />
               El <Termino slug="staking">staking</Termino> en Hedera es el más sencillo de las redes grandes. Eliges
               un nodo desde tu cartera y toda tu cuenta queda vinculada a él. Los HBAR no salen de tu cuenta: <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={400}>puedes
-              venderlos o moverlos cuando quieras</Anotacion>. No hay periodo de bloqueo ni
+              venderlos o moverlos cuando quieras</Anotacion>. No hay periodo de bloqueo ni{" "}
               <Termino slug="slashing"> slashing</Termino>, el castigo que otras redes aplican si el nodo falla.
             </p>
             <p>Tres reglas del programa, tal como las fija su propuesta técnica (HIP-406):</p>
@@ -497,7 +485,7 @@ export default async function HederaPage() {
             </p>
             <p>
               Con números: 10.000 HBAR en staking todo un año, en un nodo sin tope superado, darían unos 182 HBAR. A
-              0,0582 dólares, unos 10,6 dólares. Y si mañana más gente se suma al staking, esa cifra baja. Es una
+              0,0582 dólares, unos 10,6 dólares. Y si mañana más gente se suma al staking, esa cifra baja. Es una{" "}
               <Termino slug="delegacion"> delegación</Termino> cómoda, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>pero no un tipo de interés garantizado</Anotacion>.
             </p>
           </div>
@@ -516,9 +504,9 @@ export default async function HederaPage() {
           <div className="gbc-body">
             <p>
               Tienes dos opciones. Dejarlos en un <Termino slug="exchange">exchange</Termino>, que los custodia por
-              ti, o guardarlos tú en una cuenta propia de Hedera: es la
+              ti, o guardarlos tú en una cuenta propia de Hedera: es la{" "}
               <Termino slug="autocustodia"> autocustodia</Termino>. Hay carteras de la red que se instalan en el
-              navegador o el móvil, y carteras físicas compatibles, que son una
+              navegador o el móvil, y carteras físicas compatibles, que son una{" "}
               <Termino slug="cold-wallet"> cold wallet</Termino>. Si usas un exchange, comprueba en la web de la CNMV
               que está autorizado bajo <Termino slug="mica">MiCA</Termino>.
             </p>
@@ -545,7 +533,7 @@ export default async function HederaPage() {
             <p>
               Desde 2026 los exchanges de la UE informan a Hacienda de tus operaciones por la directiva DAC8. Si
               tienes más de 50.000 euros en criptomonedas custodiadas fuera de España a 31 de diciembre, toca el
-              modelo 721. El método completo está en la guía de
+              modelo 721. El método completo está en la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>
           </div>
@@ -578,25 +566,14 @@ export default async function HederaPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Hedera</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Rumor Ordenado</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Hedera</h2>
           {d.isRegistered ? <GuideHederaQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

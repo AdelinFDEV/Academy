@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -78,17 +79,9 @@ export default async function QuantPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel intermedio · 13 min</div>
         <h1 className="gbc-hero-title">
           Qué es Quant (QNT)<br />
           <span className="gbc-hero-gold">y qué tiene que ver su token con los bancos</span>
@@ -102,11 +95,6 @@ export default async function QuantPage() {
           <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={1300}>Pero ninguno de esos acuerdos dice que tengan que comprar QNT.</Anotacion>
         </p>
         <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos de mercado: CoinGecko</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Cada acuerdo, con su estado real</span>
-          <span className="gbc-pill">Simulador de licencias</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -124,7 +112,7 @@ export default async function QuantPage() {
               <li><strong>El token.</strong> QNT, un <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}><Termino slug="erc-20">token ERC-20</Termino> que vive en Ethereum</Anotacion>. No tiene una <Termino slug="blockchain">blockchain</Termino> propia de la que sea la moneda principal.</li>
             </ul>
             <p>
-              Ese orden importa. Quant no es una red abierta que se sostiene con su moneda, como
+              Ese orden importa. Quant no es una red abierta que se sostiene con su moneda, como{" "}
               <Link href="/guias/ethereum"> Ethereum</Link>. Es una compañía con clientes, contratos y patentes, que
               además emitió un token en 2018. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Lo que le va bien a la empresa no tiene por qué irle bien al token.</Anotacion>{" "}
               El resto de la guía explica por qué.
@@ -156,7 +144,7 @@ export default async function QuantPage() {
               reales en Reino Unido.
             </p>
             <p>
-              Desde el 2 de junio de 2026, Quant tiene además su propia red, Fusion. Es un
+              Desde el 2 de junio de 2026, Quant tiene además su propia red, Fusion. Es un{" "}
               <Termino slug="rollup"> rollup</Termino>: agrupa operaciones y deja su resumen anotado en otras
               cadenas. Quant asegura que enlaza 74 blockchains, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>una cifra que solo publica la empresa</Anotacion>. Y es la
               propia Quant Network Ltd la que hace de <Termino slug="secuenciador">secuenciador</Termino>:
@@ -183,7 +171,7 @@ export default async function QuantPage() {
           <h2 className="gbc-title">Por qué Quant es un proyecto cerrado, y qué significa para ti</h2>
           <div className="gbc-body">
             <p>
-              En Bitcoin o en Ethereum cualquiera puede leer el código, copiarlo y montar un
+              En Bitcoin o en Ethereum cualquiera puede leer el código, copiarlo y montar un{" "}
               <Termino slug="nodo"> nodo</Termino>. En Quant, no. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>El núcleo de Overledger es software propiedad de
               la empresa.</Anotacion> Lo que publica en su cuenta pública de GitHub son sobre todo kits para conectarse,
               tutoriales y herramientas, no el motor. <Anotacion tipo="circle" junta retraso={900}>No es <Termino slug="codigo-abierto">código abierto</Termino></Anotacion>.
@@ -263,7 +251,7 @@ export default async function QuantPage() {
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>El caso más sólido es el británico.</Anotacion> Barclays, HSBC UK, Lloyds, Monzo, Nationwide, NatWest y
               Santander forman la iniciativa GBTD, y la plataforma la ha desarrollado Quant. En septiembre de 2026
               cerraron sus primeras operaciones con clientes: dos cambios de hipoteca y un pago entre particulares
-              que se liberó al entregarse el producto. El dinero era un
+              que se liberó al entregarse el producto. El dinero era un{" "}
               <Termino slug="token-de-deposito"> token de depósito</Termino>: una libra del banco, en formato digital.
             </p>
             <p>
@@ -334,12 +322,12 @@ export default async function QuantPage() {
             <p>
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Hay 14.612.493 QNT y no se crearán más.</Anotacion> Salieron de una <Termino slug="ico">ICO</Termino> en abril de
               2018: se vendieron 9,96 millones de tokens por 11 millones de dólares, a un precio efectivo de unos
-              1,10 dólares. Los 9,55 millones que no se vendieron se destruyeron el 14 de septiembre de 2018, una
+              1,10 dólares. Los 9,55 millones que no se vendieron se destruyeron el 14 de septiembre de 2018, una{" "}
               <Termino slug="quema-de-tokens"> quema de tokens</Termino>.
             </p>
             <p>
               <SimboloEstudio tipo="exclamacion" color="coral" margen semilla={9} animar={false} />
-              Hay un detalle que confunde a mucha gente. Si miras el <Termino slug="smart-contract">contrato inteligente</Termino> de QNT en un
+              Hay un detalle que confunde a mucha gente. Si miras el <Termino slug="smart-contract">contrato inteligente</Termino> de QNT en un{" "}
               <Termino slug="explorador-de-bloques"> explorador de bloques</Termino>, verás <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>un máximo de 45,47
               millones</Anotacion>. Es un resto del diseño original, anterior a la quema. Los tokens quemados siguen
               apuntados a la dirección del propio contrato, donde nadie puede moverlos.
@@ -368,7 +356,7 @@ export default async function QuantPage() {
               ¿Está concentrada? Sin contar el contrato, las 14 mayores direcciones suman unos 4,4 millones de
               QNT, cerca del 30 % de la oferta. Dos de ellas tienen 600.000 cada una, un 4 %, y no llevan nombre
               público. Al menos otra es de un <Termino slug="exchange">exchange</Termino>: una dirección de Binance con 200.000, que guarda monedas
-              de muchos clientes. Así que no equivalen necesariamente a 14 dueños. Aun así, unos pocos
+              de muchos clientes. Así que no equivalen necesariamente a 14 dueños. Aun así, unos pocos{" "}
               <Termino slug="whale"> grandes tenedores</Termino> pueden mover el precio.
             </p>
             <p>
@@ -411,7 +399,7 @@ export default async function QuantPage() {
             <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
             <div className="postit-titulo">El error típico con Quant</div>
             <div className="postit-cuerpo">
-              <p><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} animar={false}>Comprar QNT después de un titular del tipo «un gran banco elige a Quant».</Anotacion> El 24 de septiembre de
+              <p><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} animar={false}>Comprar QNT después de un titular del tipo «un gran banco elige a Quant».</Anotacion> El 24 de septiembre de
               2026 se anunciaron a la vez la red de la Clearing House y las primeras operaciones del piloto
               británico. Ese día QNT abrió en unos 71 dólares; cuatro días después rozaba los 287: se había
               multiplicado por cuatro. El 14 de noviembre estaba en 152, poco más de la mitad que en el pico
@@ -449,25 +437,14 @@ export default async function QuantPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Quant</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Licencia en Regla</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Quant</h2>
           {d.isRegistered ? <GuideQuantQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

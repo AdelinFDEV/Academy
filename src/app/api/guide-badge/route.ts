@@ -36,3 +36,28 @@ export async function POST(req: Request) {
 
   return NextResponse.json({ success: true, alreadyHad: false });
 }
+
+/**
+ * ¿Tiene ya este logro de guía? (30-11-2026). Lo pregunta el quiz al cargar
+ * (`GuideQuizBase`): quien ya lo consiguió ve el quiz como completado, con la
+ * fecha, en vez de empezar de cero. Sin sesión, `tiene: false`.
+ */
+export async function GET(req: Request) {
+  const badge_id = new URL(req.url).searchParams.get("badge_id") ?? "";
+  if (!VALID_GUIDE_BADGES.has(badge_id)) {
+    return NextResponse.json({ error: "Invalid badge" }, { status: 400 });
+  }
+
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ tiene: false });
+
+  const { data } = await supabase
+    .from("user_badges")
+    .select("unlocked_at")
+    .eq("user_id", user.id)
+    .eq("badge_id", badge_id)
+    .maybeSingle();
+
+  return NextResponse.json({ tiene: !!data, desde: data?.unlocked_at ?? null });
+}

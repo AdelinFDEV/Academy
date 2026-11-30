@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import { createClient } from "@/lib/supabase/server";
@@ -10,7 +11,7 @@ import GuideSpotlightCards from "@/components/GuideSpotlightCards";
 import GuideFlipCards from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuideVideoEmbed from "@/components/GuideVideoEmbed";
 import Anotacion from "@/components/cuaderno/Anotacion";
@@ -166,18 +167,10 @@ export default async function RenderPage() {
 
       <SiteNav user={!!user} isPremium={isPremium} userName={user ? userName : undefined} isAdmin={isAdmin} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECTIONS.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECTIONS} />
 
       {/* Hero */}
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · AdelinBTC Academy · 2026</div>
         <h1 className="gbc-hero-title">
           ¿Qué es Render?<br />
           <span className="gbc-hero-gold">La cripto que alquila la potencia de tu GPU.</span>
@@ -188,12 +181,6 @@ export default async function RenderPage() {
           cosas: quien necesita potencia de renderizado y quien tiene una GPU ociosa.</Anotacion> Esto es Render,
           cómo funciona y por qué se ha convertido en la estrella del sector DePIN.
         </p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">8 secciones</span>
-          <span className="gbc-pill">Simulador de red</span>
-          <span className="gbc-pill">Tokenomics interactivo</span>
-          <span className="gbc-pill">Quiz + Badge</span>
-        </div>
         <GuideHeroStats stats={HERO_STATS} />
       </header>
 
@@ -205,7 +192,7 @@ export default async function RenderPage() {
           <div className="gbc-body">
             <p>
               Detrás de cada plano de una película de animación, de cada efecto visual imposible y de
-              cada anuncio en 3D fotorrealista hay un proceso invisible y brutalmente exigente: el
+              cada anuncio en 3D fotorrealista hay un proceso invisible y brutalmente exigente: el{" "}
               <strong> renderizado</strong>. <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Es el cálculo que convierte un modelo 3D en una imagen final</Anotacion>,
               simulando cómo la luz rebota en cada superficie. Una sola imagen compleja puede tardar horas
               en calcularse, y una película tiene decenas de miles de fotogramas.
@@ -231,7 +218,7 @@ export default async function RenderPage() {
             <p>
               <SimboloEstudio tipo="estrella" margen semilla={7} retraso={200} />
               De esa idea nació Render Network. Su creador, <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}><strong>Jules Urbach</strong></Anotacion>, no es un recién llegado: lleva décadas en el mundo del
-              renderizado. Es el fundador de <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta retraso={500}><strong>OTOY</strong></Anotacion>, la empresa detrás de
+              renderizado. Es el fundador de <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta retraso={500}><strong>OTOY</strong></Anotacion>, la empresa detrás de{" "}
               <strong>OctaneRender</strong>, uno de los motores de render por GPU más usados de la industria. Es su apuesta por descentralizar
               esa potencia: en lugar de granjas
               propiedad de unos pocos, un mercado abierto donde cualquiera con una buena GPU puede ofrecer su
@@ -249,7 +236,7 @@ export default async function RenderPage() {
           <div className="gbc-body">
             <p>
               <Anotacion tipo="bracket" lados="left" color="var(--azul)" relleno={[2, 6, 2, 6]} iteraciones={1}>
-                El funcionamiento tiene tres protagonistas. Por un lado, el <strong>artista o estudio</strong>
+                El funcionamiento tiene tres protagonistas. Por un lado, el <strong>artista o estudio</strong>{" "}
                 que necesita renderizar y sube su trabajo a la red. Por otro, los <strong>node operators</strong>:
                 personas que conectan su GPU ociosa para hacer ese trabajo a cambio de tokens RENDER. Y en el
                 medio, la <strong>propia red</strong>, que reparte las tareas, verifica los resultados y liquida
@@ -270,7 +257,7 @@ export default async function RenderPage() {
             <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" retraso={300} />
             <div className="postit-titulo">La pieza de confianza: Proof of Render</div>
             <div className="postit-cuerpo">
-              <p>¿Cómo sabe la red que un nodo ha hecho bien su trabajo antes de pagarle? Mediante el
+              <p>¿Cómo sabe la red que un nodo ha hecho bien su trabajo antes de pagarle? Mediante el{" "}
               <em> Proof of Render</em>: <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>un sistema de verificación y reputación que comprueba que el resultado
               es correcto</Anotacion> y penaliza a quien intente cobrar por trabajo defectuoso o falso. Sin este mecanismo,
               nadie confiaría su render —ni su dinero— a un desconocido al otro lado de internet.</p>
@@ -292,7 +279,7 @@ export default async function RenderPage() {
               micropagos entre artistas y nodos.
             </p>
             <p>
-              La respuesta llegó a finales de <strong>2023</strong>: <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>la comunidad aprobó migrar la red a
+              La respuesta llegó a finales de <strong>2023</strong>: <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>la comunidad aprobó migrar la red a{" "}
               <strong> <Link href="/guias/solana">Solana</Link></strong></Anotacion>, una blockchain mucho más rápida y barata, y aprovechó para renombrar
               el token de <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta animar={false}><strong>RNDR a RENDER</strong></Anotacion>. Desde entonces, el proyecto ha surfeado la
               narrativa que lo cambió todo en 2024: la unión de <strong><Anotacion tipo="circle" junta retraso={600}>IA y DePIN</Anotacion></strong>. Las mismas GPUs
@@ -313,7 +300,7 @@ export default async function RenderPage() {
             <div className="postit-titulo">Gobernanza por propuestas: las RNP</div>
             <div className="postit-cuerpo">
               <p>Los grandes cambios de Render —incluida la migración a Solana o su modelo económico— no
-              los decide una sola empresa a puerta cerrada, sino que se discuten y votan como
+              los decide una sola empresa a puerta cerrada, sino que se discuten y votan como{" "}
               <em> Render Network Proposals</em> (RNP), al estilo de otras comunidades cripto. Es el intento
               del proyecto de gobernarse de forma cada vez más descentralizada, aunque, como veremos en los
               riesgos, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>el peso de OTOY sigue siendo grande</Anotacion>.</p>
@@ -363,7 +350,7 @@ export default async function RenderPage() {
             </p>
             <p>
               <SimboloEstudio tipo="flecha" color="azul" margen giro={-10} semilla={12} animar={false} />
-              La idea es sencilla: <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>cuando un artista paga un trabajo, esos tokens se <strong>queman</strong></Anotacion>
+              La idea es sencilla: <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>cuando un artista paga un trabajo, esos tokens se <strong>queman</strong></Anotacion>{" "}
               (burn) — desaparecen de circulación. A la vez, <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>la red <strong>emite</strong></Anotacion> (mint) tokens
               nuevos para pagar a los nodos que hicieron el trabajo. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={500}>Si se quema más de lo que se emite, la
               oferta baja (deflacionario)</Anotacion>; si se emite más de lo que se quema, sube (inflacionario). Prueba
@@ -431,23 +418,13 @@ export default async function RenderPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Demuestra lo que sabes — 5 preguntas, badge en juego</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Necesitas <strong>5/5</strong> respuestas correctas para desbloquear el badge <strong className="gbc-logro">Nodo Verificado</strong>. Sin prisa — puedes releer cualquier sección antes de responder.</p>
-          </div>
+          <h2 className="sr-only">Demuestra lo que sabes — 5 preguntas, badge en juego</h2>
           {isRegistered ? <GuideRenderQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      {/* ── Interacciones ── */}
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions
               guideSlug={SLUG}
               initialLikes={initialLikes}
               initialLiked={initialLiked}
@@ -455,9 +432,7 @@ export default async function RenderPage() {
               initialShares={initialShares}
               isLoggedIn={isRegistered}
             />
-          </div>
-        </div>
-      </section>
+      </GuiaFinal>
 
 
       <Footer />

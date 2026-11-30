@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import { createClient } from "@/lib/supabase/server";
 import Footer from "@/components/Footer";
@@ -9,7 +10,7 @@ import GuideSpotlightCards from "@/components/GuideSpotlightCards";
 import GuideFlipCards from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import Anotacion from "@/components/cuaderno/Anotacion";
 import Postit from "@/components/cuaderno/Postit";
@@ -164,18 +165,10 @@ export default async function XrpPage() {
 
       <SiteNav user={!!user} isPremium={isPremium} userName={user ? userName : undefined} isAdmin={isAdmin} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECTIONS.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECTIONS} />
 
       {/* Hero */}
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · AdelinBTC Academy · 2026</div>
         <h1 className="gbc-hero-title">
           ¿Qué es XRP y Ripple?<br />
           <span className="gbc-hero-gold">El activo puente para mover dinero por el mundo.</span>
@@ -187,12 +180,6 @@ export default async function XrpPage() {
           qué se pasó años enfrentado a la SEC. Esta guía avanzada lo aclara todo, hasta el mecanismo de
           consenso que lo hace funcionar sin minería.
         </p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">8 secciones</span>
-          <span className="gbc-pill">Simulador de consenso</span>
-          <span className="gbc-pill">Glosario interactivo</span>
-          <span className="gbc-pill">Quiz + Badge</span>
-        </div>
         <GuideHeroStats stats={HERO_STATS} />
       </header>
 
@@ -212,9 +199,9 @@ export default async function XrpPage() {
             </p>
             <p>
               <SimboloEstudio tipo="estrella" margen semilla={7} retraso={200} />
-              Aquí es donde conviene separar tres conceptos que casi todo el mundo mezcla. <Anotacion tipo="bracket" lados="left" color="var(--lila)" relleno={[2, 6, 2, 6]} iteraciones={1}><strong>Ripple</strong>
+              Aquí es donde conviene separar tres conceptos que casi todo el mundo mezcla. <Anotacion tipo="bracket" lados="left" color="var(--lila)" relleno={[2, 6, 2, 6]} iteraciones={1}><strong>Ripple</strong>{" "}
               es una <em>empresa</em> (antes Ripple Labs) que vende soluciones de pago a instituciones
-              financieras. <strong>XRP</strong> es un <em>activo digital</em>. Y el <strong>XRP Ledger (XRPL)</strong>
+              financieras. <strong>XRP</strong> es un <em>activo digital</em>. Y el <strong>XRP Ledger (XRPL)</strong>{" "}
               es la <em>blockchain</em> pública y descentralizada donde vive XRP. Ripple usa XRP y el XRPL en sus
               productos, pero <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>la red seguiría existiendo aunque Ripple desapareciera</Anotacion>.</Anotacion>
             </p>
@@ -297,7 +284,7 @@ export default async function XrpPage() {
           <h2 className="gbc-title">XRP en 2026: la larga sombra del caso SEC</h2>
           <div className="gbc-body">
             <p>
-              No se puede entender XRP sin su batalla legal. A finales de <strong>2020</strong>, la
+              No se puede entender XRP sin su batalla legal. A finales de <strong>2020</strong>, la{" "}
               <strong> SEC</strong> (el regulador de valores de EE. UU.) demandó a Ripple alegando que había
               vendido XRP como un <strong><Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>valor no registrado</Anotacion></strong> (una <em>security</em>). La noticia
               hundió el precio y provocó que varios exchanges estadounidenses suspendieran XRP.
@@ -364,7 +351,7 @@ export default async function XrpPage() {
           <h2 className="gbc-title">Tokenomics: 100.000 millones preminados y el escrow</h2>
           <div className="gbc-body">
             <p>
-              A diferencia de Bitcoin, XRP <strong><Anotacion tipo="circle" junta retraso={200}>no se mina</Anotacion></strong>: los <strong>100.000 millones</strong>
+              A diferencia de Bitcoin, XRP <strong><Anotacion tipo="circle" junta retraso={200}>no se mina</Anotacion></strong>: los <strong>100.000 millones</strong>{" "}
               de XRP se crearon de golpe al inicio, en 2012. Una gran parte se entregó a la empresa Ripple
               para financiar el desarrollo y la adopción del ecosistema. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={500}>Esto es, a la vez, su mayor
               eficiencia y su mayor polémica.</Anotacion>
@@ -373,7 +360,7 @@ export default async function XrpPage() {
               Para dar previsibilidad y calmar el miedo a que Ripple vendiera todo de golpe, en 2017 la
               empresa bloqueó la mayor parte de su XRP en un <strong><Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>escrow</Anotacion></strong> dentro del propio XRPL.{" "}
               <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>El mecanismo libera un tramo cada mes</Anotacion>; lo que no se usa se vuelve a bloquear. Así el mercado
-              sabe, más o menos, cuánto XRP puede entrar en circulación. Además, como cada transacción
+              sabe, más o menos, cuánto XRP puede entrar en circulación. Además, como cada transacción{" "}
               <strong> quema</strong> una fracción de XRP, la oferta total desciende muy lentamente con el
               tiempo.
             </p>
@@ -429,23 +416,13 @@ export default async function XrpPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Demuestra lo que sabes — 5 preguntas, badge en juego</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Necesitas <strong>5/5</strong> respuestas correctas para desbloquear el badge <strong className="gbc-logro">Validador de Confianza</strong>. Sin prisa — puedes releer cualquier sección antes de responder.</p>
-          </div>
+          <h2 className="sr-only">Demuestra lo que sabes — 5 preguntas, badge en juego</h2>
           {isRegistered ? <GuideXrpQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      {/* ── Interacciones ── */}
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions
               guideSlug={SLUG}
               initialLikes={initialLikes}
               initialLiked={initialLiked}
@@ -453,9 +430,7 @@ export default async function XrpPage() {
               initialShares={initialShares}
               isLoggedIn={isRegistered}
             />
-          </div>
-        </div>
-      </section>
+      </GuiaFinal>
 
 
       <Footer />

@@ -17,17 +17,13 @@ interface Props {
 
 export default function GuideInteractions({
   guideSlug,
-  initialLikes,
   initialLiked,
   initialSaved,
-  initialShares,
   isLoggedIn,
 }: Props) {
   const router = useRouter();
-  const [likes, setLikes]           = useState(initialLikes);
   const [liked, setLiked]           = useState(initialLiked);
   const [saved, setSaved]           = useState(initialSaved);
-  const [shares, setShares]         = useState(initialShares);
   const [shareLabel, setShareLabel] = useState<string | null>(null);
   const [liking, setLiking]         = useState(false);
   const [saving, setSaving]         = useState(false);
@@ -38,7 +34,6 @@ export default function GuideInteractions({
     setLiking(true);
     const next = !liked;
     setLiked(next);
-    setLikes((c) => c + (next ? 1 : -1));
     try {
       const res = await fetch("/api/guide-likes", {
         method: "POST",
@@ -46,10 +41,9 @@ export default function GuideInteractions({
         body: JSON.stringify({ guide_slug: guideSlug }),
       });
       const data = await res.json();
-      if (typeof data.count === "number") { setLikes(data.count); setLiked(data.liked); }
+      if (typeof data.liked === "boolean") setLiked(data.liked);
     } catch {
       setLiked(!next);
-      setLikes((c) => c + (next ? -1 : 1));
       sonar("error");
     }
     setLiking(false);
@@ -93,7 +87,6 @@ export default function GuideInteractions({
     }
 
     if (ok) {
-      setShares((c) => c + 1);
       setShareLabel("¡Copiado!");
       fetch("/api/guide-shares", {
         method: "POST",
@@ -118,7 +111,7 @@ export default function GuideInteractions({
         aria-label={liked ? "Quitar me gusta" : "Me gusta"}
       >
         <Heart size={17} fill={liked ? "currentColor" : "none"} strokeWidth={liked ? 0 : 2.4} aria-hidden="true" />
-        <span>{likes > 0 ? likes : "Me gusta"}</span>
+        <span>Me gusta</span>
       </Tecla>
 
       <Tecla
@@ -144,7 +137,7 @@ export default function GuideInteractions({
         aria-label="Compartir guía"
       >
         <Share2 size={17} strokeWidth={2.4} aria-hidden="true" />
-        <span>{shareLabel ?? (shares > 0 ? `Compartir · ${shares}` : "Compartir")}</span>
+        <span>{shareLabel ?? "Compartir"}</span>
       </Tecla>
     </div>
   );

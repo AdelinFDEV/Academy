@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -91,17 +92,9 @@ export default async function CantonPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel intermedio · 13 min</div>
         <h1 className="gbc-hero-title">
           Qué es Canton Network (CC)<br />
           <span className="gbc-hero-gold">la blockchain que usan los bancos</span>
@@ -115,11 +108,6 @@ export default async function CantonPage() {
           exchanges, pero no te da acceso a lo que hacen los bancos dentro.
         </p>
         <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos de mercado: CoinGecko, misma fecha</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Quién ve qué, operación a operación</span>
-          <span className="gbc-pill">Simulador de emisión de CC</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -129,13 +117,13 @@ export default async function CantonPage() {
           <h2 className="gbc-title">Qué es Canton Network, en pocas palabras</h2>
           <div className="gbc-body">
             <p>
-              Canton Network es una <Termino slug="capa-1">red de capa 1</Termino>: una
+              Canton Network es una <Termino slug="capa-1">red de capa 1</Termino>: una{" "}
               <Termino slug="blockchain"> blockchain</Termino> con sus propias reglas y su propia moneda. La
               diferencia está en para quién se hizo. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>No nació para que cualquiera mueva criptomonedas, sino para
               que un banco, una gestora y un custodio compartan operaciones sin enseñárselas al resto.</Anotacion>
             </p>
             <p>
-              En <Termino slug="bitcoin">Bitcoin</Termino> o en Ethereum todos los
+              En <Termino slug="bitcoin">Bitcoin</Termino> o en Ethereum todos los{" "}
               <Termino slug="nodo"> nodos</Termino> guardan una copia de todo. Para un banco eso es
               inaceptable: sus clientes, sus precios y sus posiciones serían públicos. Canton Network resuelve
               ese problema al revés. <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={300}>Cada participante guarda solo sus contratos</Anotacion>, y la red se limita a garantizar
@@ -144,7 +132,7 @@ export default async function CantonPage() {
             <p>
               La desarrolló Digital Asset, una empresa de Nueva York fundada en 2015, que la presentó en mayo de
               2023. Desde el 1 de julio de 2024 funciona su capa común, el Global Synchronizer, junto con su
-              moneda nativa, Canton Coin. A 14 de noviembre de 2026, Canton Coin ocupa el <strong>puesto 26</strong> por
+              moneda nativa, Canton Coin. A 14 de noviembre de 2026, Canton Coin ocupa el <strong>puesto 26</strong> por{" "}
               <Termino slug="market-cap">capitalización</Termino> en CoinGecko, con el símbolo <strong>CC</strong>.
             </p>
           </div>
@@ -158,7 +146,7 @@ export default async function CantonPage() {
           <h2 className="gbc-title">Cómo funciona Canton: cada participante solo ve sus contratos</h2>
           <div className="gbc-body">
             <p>
-              Los contratos de Canton se escriben en <Termino slug="daml">Daml</Termino>, un lenguaje de
+              Los contratos de Canton se escriben en <Termino slug="daml">Daml</Termino>, un lenguaje de{" "}
               <Termino slug="smart-contract"> contratos inteligentes</Termino> creado por Digital Asset. Su rasgo
               principal es que cada contrato declara quién lo firma, quién puede ejecutarlo y quién puede verlo.
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>La privacidad no se añade después: va escrita en el propio contrato.</Anotacion>
@@ -218,8 +206,8 @@ export default async function CantonPage() {
               cierra</Anotacion>.
             </p>
             <p>
-              El Global Synchronizer es el sincronizador público y compartido de la red. Lo operan los
-              <strong> <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>super validadores</Anotacion></strong>: organizaciones que funcionan como
+              El Global Synchronizer es el sincronizador público y compartido de la red. Lo operan los{" "}
+              <strong> <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>super validadores</Anotacion></strong>: organizaciones que funcionan como{" "}
               <Termino slug="validador"> validadores</Termino> y, además, mantienen esta capa común. Deciden por
               mayorías de unos dos tercios. Con ese voto fijan casi todo: quién entra como super validador, las
               comisiones y hasta la curva de emisión de la moneda.
@@ -283,7 +271,7 @@ export default async function CantonPage() {
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
               Lee esa tabla con cuidado. Casi todo lo que hacen estas entidades ocurre en contratos privados
-              entre ellas, y <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>casi nunca exige que tengan Canton Coin</Anotacion>. Que JPMorgan lleve su
+              entre ellas, y <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>casi nunca exige que tengan Canton Coin</Anotacion>. Que JPMorgan lleve su{" "}
               <Termino slug="token-de-deposito"> token de depósito</Termino> a Canton dice mucho de la red. De
               la demanda de CC dice bastante menos, y lo verás en la sección de la moneda.
             </p>
@@ -349,7 +337,7 @@ export default async function CantonPage() {
               El mecanismo se llama equilibrio de quema y acuñación. Quien usa la red paga el tráfico con CC, y
               esas monedas se destruyen: es una <Termino slug="quema-de-tokens">quema de tokens</Termino>. A la
               vez, cada diez minutos se acuñan monedas nuevas para super validadores, validadores y aplicaciones,
-              en proporción a lo que han aportado. Si se quema más de lo que se crea, la
+              en proporción a lo que han aportado. Si se quema más de lo que se crea, la{" "}
               <Termino slug="oferta-circulante"> oferta</Termino> baja; si no, sube.
             </p>
             <p>
@@ -412,7 +400,7 @@ export default async function CantonPage() {
             </p>
             <p>
               Ese documento lleva una advertencia que debes leer: <Anotacion tipo="underline" color="var(--coral)" retraso={500}>ninguna autoridad europea lo ha aprobado</Anotacion>. MiCA
-              exige publicarlo, no que un supervisor dé por buena la moneda. Comprueba además que el
+              exige publicarlo, no que un supervisor dé por buena la moneda. Comprueba además que el{" "}
               <Termino slug="exchange"> exchange</Termino> que uses está autorizado en la UE: ESMA mantiene el
               registro público de proveedores autorizados bajo MiCA.
             </p>
@@ -482,25 +470,14 @@ export default async function CantonPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Canton Network</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Vista Reservada</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Canton Network</h2>
           {d.isRegistered ? <GuideCantonQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import { createClient } from "@/lib/supabase/server";
@@ -10,7 +11,7 @@ import GuideSpotlightCards from "@/components/GuideSpotlightCards";
 import GuideFlipCards from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuideVideoEmbed from "@/components/GuideVideoEmbed";
 import Anotacion from "@/components/cuaderno/Anotacion";
@@ -166,18 +167,10 @@ export default async function WorldcoinPage() {
 
       <SiteNav user={!!user} isPremium={isPremium} userName={user ? userName : undefined} isAdmin={isAdmin} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECTIONS.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECTIONS} />
 
       {/* Hero */}
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · AdelinBTC Academy · 2026</div>
         <h1 className="gbc-hero-title">
           ¿Qué es Worldcoin?<br />
           <span className="gbc-hero-gold">La cripto que te paga por escanear tu iris.</span>
@@ -188,12 +181,6 @@ export default async function WorldcoinPage() {
           tu iris y te regala criptomoneda a cambio</Anotacion>. Esto es Worldcoin — cómo funciona, y por qué
           medio mundo lo está investigando.
         </p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">8 secciones</span>
-          <span className="gbc-pill">Simulador del Orb</span>
-          <span className="gbc-pill">Quiz + Badge</span>
-          <span className="gbc-pill">Vídeo</span>
-        </div>
         <GuideHeroStats stats={HERO_STATS} />
       </header>
 
@@ -228,7 +215,7 @@ export default async function WorldcoinPage() {
 
           <div className="gbc-body" style={{ marginTop: 28 }}>
             <p>
-              El proyecto se presentó públicamente en 2021 y lanzó su token en julio de 2023. En 2025, la compañía renombró el ecosistema de <strong>Worldcoin</strong> a
+              El proyecto se presentó públicamente en 2021 y lanzó su token en julio de 2023. En 2025, la compañía renombró el ecosistema de <strong>Worldcoin</strong> a{" "}
               <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}><strong>World</strong></Anotacion>. Quería dejar claro que el proyecto es mucho más que un token: es una
               identidad digital (World ID), una app (World App) y su propia red blockchain (World Chain). El token sigue llamándose <Anotacion tipo="circle" junta animar={false}>WLD</Anotacion>.
             </p>
@@ -260,7 +247,7 @@ export default async function WorldcoinPage() {
             <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" retraso={300} />
             <div className="postit-titulo">La pieza clave: pruebas de conocimiento cero</div>
             <div className="postit-cuerpo">
-              <p>Cuando usas World ID para verificarte en una app, no le envías tu iris ni tu hash — le envías una
+              <p>Cuando usas World ID para verificarte en una app, no le envías tu iris ni tu hash — le envías una{" "}
               <em> prueba matemática</em> <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>de que posees un World ID válido y único, sin revelar cuál</Anotacion>. Es como
               demostrar que tienes carné de conducir sin enseñar el carné: la app solo aprende «sí, es un
               humano único verificado», nada más.</p>
@@ -422,23 +409,13 @@ export default async function WorldcoinPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Demuestra lo que sabes — 5 preguntas, badge en juego</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Necesitas <strong>5/5</strong> respuestas correctas para desbloquear el badge <strong className="gbc-logro">Prueba de Humanidad</strong>. Sin prisa — puedes releer cualquier sección antes de responder.</p>
-          </div>
+          <h2 className="sr-only">Demuestra lo que sabes — 5 preguntas, badge en juego</h2>
           {isRegistered ? <GuideWorldQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      {/* ── Interacciones ── */}
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions
               guideSlug={SLUG}
               initialLikes={initialLikes}
               initialLiked={initialLiked}
@@ -446,9 +423,7 @@ export default async function WorldcoinPage() {
               initialShares={initialShares}
               isLoggedIn={isRegistered}
             />
-          </div>
-        </div>
-      </section>
+      </GuiaFinal>
 
 
       <Footer />

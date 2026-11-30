@@ -5,3 +5,36 @@
    dos no se entiende. */
 .anotacion--junta { white-space: nowrap; }
 
+
+/* El subrayado dentro de algo girado (Anotacion.tsx · dentroDeGiro): el de la
+   propia letra, del color y grosor del trazo, bien separado del texto. */
+.anotacion--subraya {
+  text-decoration-line: underline;
+  text-decoration-color: var(--anot-color, var(--coral));
+  text-decoration-thickness: var(--anot-grosor, 2.5px);
+  text-underline-offset: 0.28em;
+  text-decoration-skip-ink: auto;
+}
+
+/* Un error o una mala práctica (Anotacion `error`, 30-11-2026): en lugar del
+   tachado, que se quitó de toda la web porque complicaba la lectura, el texto
+   se lee limpio con su subrayado coral a mano y, delante, una ✗ pequeña en un
+   circulito coral suave. */
+.anotacion--error::before {
+  content: "✕";
+  display: inline-grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.3em;
+  border-radius: 50%;
+  background: var(--coral-s);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--coral) 55%, transparent);
+  color: var(--coral-o);
+  font-family: var(--letra-texto);
+  font-size: 0.72em;
+  font-weight: 900;
+  line-height: 1;
+  vertical-align: 0.12em;
+  text-decoration: none;
+}

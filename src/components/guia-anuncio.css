@@ -1,0 +1,256 @@
+/*
+ * El anuncio de las guías (GuiaAnuncio.tsx, prefijo gan-). Rehecho el
+ * 30-11-2026: «no pueden ser tan anchos, más directos». Una franja estrecha
+ * y centrada, en el pastel de su pieza (--c, --o y --s los pone el
+ * componente), con su pegatina a la izquierda saliéndose un poco del borde,
+ * el nombre de la pieza, el titular, el precio y la tecla naranja.
+ */
+
+.gan {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 28px) 24px clamp(30px, 4vw, 44px);
+}
+
+.gan-tarjeta {
+  position: relative;
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px 16px 16px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--c) 14%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--papel)),
+    0 5px 0 color-mix(in srgb, var(--c) 50%, var(--gris-o));
+  color: var(--tinta);
+}
+
+/* La imagen: una pegatina sin marco, saliéndose un poco por arriba y ladeada. */
+.gan-figura {
+  align-self: center;
+  width: 116px;
+  aspect-ratio: 1;
+  transform: rotate(-5deg);
+  transition: transform 0.35s var(--muelle, ease);
+}
+.gan-figura { margin: -26px 0 -10px -4px; }
+.gan-figura img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 0; box-shadow: none; filter: drop-shadow(0 6px 6px rgba(29, 27, 51, 0.18)); }
+
+@media (hover: hover) {
+  .gan-tarjeta:hover .gan-figura { transform: rotate(2deg) scale(1.04); }
+}
+
+.gan-cuerpo { display: grid; gap: 4px; min-width: 0; }
+
+.gan-etiqueta {
+  justify-self: start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--t);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.gan-titulo {
+  margin: 2px 0 0;
+  font-family: var(--letra-titular);
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--tinta);
+  text-wrap: balance;
+}
+
+.gan-nota {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--o) 55%, var(--tinta-2));
+}
+
+.gan .tecla.gan-boton { white-space: nowrap; }
+
+/* El del final, un poco más grande. */
+.gan--tarjeta .gan-tarjeta { padding: 20px 22px 20px 18px; gap: 22px; grid-template-columns: 136px minmax(0, 1fr) auto; }
+.gan--tarjeta .gan-figura { width: 136px; }
+.gan--tarjeta .gan-titulo { font-size: clamp(1.2rem, 2.2vw, 1.45rem); }
+
+/* Estrecho: el botón baja a su fila, a todo lo ancho. */
+@media (max-width: 720px) {
+  .gan { padding-inline: 12px; }
+  .gan-tarjeta,
+  .gan--tarjeta .gan-tarjeta {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 12px 14px;
+    padding: 14px;
+    border-radius: 20px;
+  }
+  .gan-figura,
+  .gan--tarjeta .gan-figura { width: 84px; }
+  .gan-figura,
+  .gan--tarjeta .gan-figura { margin: -20px 0 -6px -4px; }
+  .gan-titulo,
+  .gan--tarjeta .gan-titulo { font-size: 1.05rem; }
+  .gan .tecla.gan-boton { grid-column: 1 / -1; width: 100%; justify-content: center; white-space: normal; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gan-figura { transition: none; }
+  .gan-tarjeta:hover .gan-figura { transform: rotate(-5deg); }
+}
+
+/* ══ El anuncio, DENTRO del documento (30-11-2026, pedido por el admin:
+   «muchísimo hueco, no queda nada bien») ═════════════════════════════════
+   Antes cortaba la hoja de la guía en dos y entre el final de una, el
+   anuncio y el principio de la otra quedaba un vacío enorme. Ahora el
+   anuncio ES un trozo de la misma hoja: papel blanco con los mismos bordes a
+   los lados, y dentro su tarjeta de color, centrada. La sección de antes y la
+   de después siguen la hoja sin cortes (sus reglas, aquí abajo: pesan más que
+   las del documento de guias.css a propósito). */
+.gbc-wrap .gan.gan {
+  --hoja-borde: color-mix(in srgb, var(--azul) 12%, var(--gris));
+  max-width: var(--ancho-guia, 1100px);
+  margin: 0 auto;
+  padding: 6px clamp(22px, 4.5vw, 60px) clamp(26px, 3.5vw, 36px);
+  background: var(--papel);
+  box-shadow: inset 2px 0 0 var(--hoja-borde), inset -2px 0 0 var(--hoja-borde);
+}
+.gbc-wrap .gan.gan .gan-tarjeta { max-width: 860px; margin: 0 auto; }
+
+/* La sección de antes: sin final de hoja. */
+.gbc-wrap .gbc-section.gbc-section:not(.gbc-interactions-section):has(+ .gan.gan) {
+  margin-bottom: 0;
+  border-radius: 0;
+  box-shadow: inset 2px 0 0 var(--hoja-borde), inset -2px 0 0 var(--hoja-borde);
+}
+
+/* La de después: sin principio de hoja, con su línea a trazos. */
+.gbc-wrap .gan.gan + .gbc-section.gbc-section:not(.gbc-interactions-section) {
+  margin-top: 0;
+  border-radius: 0;
+  box-shadow: inset 2px 0 0 var(--hoja-borde), inset -2px 0 0 var(--hoja-borde);
+}
+.gbc-wrap .gan.gan + .gbc-section.gbc-section:not(.gbc-interactions-section)::before { display: block; }
+
+/* Si la de después es también la última de la hoja, su final. */
+.gbc-wrap .gan.gan + .gbc-section.gbc-section:not(.gbc-interactions-section):not(:has(+ .gbc-section:not(.gbc-interactions-section))):not(:has(+ .gan)) {
+  margin-bottom: clamp(26px, 3.5vw, 40px);
+  border-radius: 0 0 28px 28px;
+  box-shadow:
+    inset 2px 0 0 var(--hoja-borde),
+    inset -2px 0 0 var(--hoja-borde),
+    inset 0 -2px 0 var(--hoja-borde),
+    0 6px 0 var(--gris-o),
+    0 30px 50px -36px rgba(29, 27, 51, 0.45);
+}
+
+/* Y si detrás del anuncio no viene una sección, el anuncio cierra la hoja. */
+.gbc-wrap .gan.gan:not(:has(+ .gbc-section)) {
+  margin-bottom: clamp(26px, 3.5vw, 40px);
+  border-radius: 0 0 28px 28px;
+  box-shadow:
+    inset 2px 0 0 var(--hoja-borde),
+    inset -2px 0 0 var(--hoja-borde),
+    inset 0 -2px 0 var(--hoja-borde),
+    0 6px 0 var(--gris-o);
+}
+
+/* Dentro de la tarjeta, el titular con más sitio. */
+.gan-tarjeta { grid-template-columns: 100px minmax(0, 1fr) auto; }
+.gan-figura { width: 100px; }
+.gan--tarjeta .gan-tarjeta { grid-template-columns: 116px minmax(0, 1fr) auto; }
+.gan--tarjeta .gan-figura { width: 116px; }
+
+@media (max-width: 1148px) {
+  .gbc-wrap .gan.gan { margin-inline: 16px; }
+}
+@media (max-width: 768px) {
+  .gbc-wrap .gan.gan { margin-inline: 10px; padding: 4px 12px 22px; }
+}
+@media (max-width: 720px) {
+  .gan-tarjeta,
+  .gan--tarjeta .gan-tarjeta { grid-template-columns: 84px minmax(0, 1fr); }
+  .gan-figura,
+  .gan--tarjeta .gan-figura { width: 84px; }
+}
+
+/* ══ El botón, rehecho (30-11-2026: «mejora los botones completamente») ═════
+   Ya no es la tecla naranja de mayúsculas con canto grueso: es una píldora
+   del color fuerte de la pieza (lila los cursos, menta el Portfolio, azul el
+   Diario, naranja Premium), en minúscula de frase, con un canto fino de su
+   tono y la flecha en un circulito blanco que se adelanta al pasar. */
+.gan .tecla.gan-boton {
+  --h: 4px;
+  /* Los colores, los del anuncio (la tecla trae los suyos, naranja). */
+  --c: inherit;
+  --o: inherit;
+  --t: inherit;
+  gap: 12px;
+  height: 50px;
+  min-height: 0;
+  padding: 0 7px 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--t);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    0 var(--h) 0 var(--o),
+    0 12px 20px -12px color-mix(in srgb, var(--c) 70%, transparent);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.gan .tecla.gan-boton svg {
+  box-sizing: content-box;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--papel);
+  color: var(--o);
+  transition: transform 0.25s var(--muelle, ease);
+}
+@media (hover: hover) {
+  .gan .tecla.gan-boton:hover { transform: translateY(-2px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 6px 0 var(--o), 0 16px 24px -12px color-mix(in srgb, var(--c) 75%, transparent); }
+  .gan .tecla.gan-boton:hover svg { transform: translateX(3px); }
+}
+.gan .tecla.gan-boton:active { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 1px 0 var(--o); }
+
+/* ══ La pegatina, saliéndose de la tarjeta (efecto profundidad) ═══════════
+   Más grande que su hueco y montada sobre el borde de arriba a la izquierda:
+   asoma por fuera del recuadro del anuncio, como pegada encima. */
+.gan-tarjeta { padding-left: 14px; }
+.gan .gan-figura {
+  position: relative;
+  z-index: 1;
+  width: 150px;
+  margin: -58px -14px -30px -44px;
+  transform: rotate(-8deg);
+}
+.gan .gan-figura img { filter: drop-shadow(0 10px 10px rgba(29, 27, 51, 0.22)); }
+.gan--tarjeta .gan-figura { width: 170px; margin: -66px -14px -34px -50px; }
+@media (hover: hover) {
+  .gan-tarjeta:hover .gan-figura { transform: rotate(-2deg) scale(1.05) translateY(-4px); }
+}
+
+@media (max-width: 720px) {
+  .gan .tecla.gan-boton { height: 48px; justify-content: space-between; padding-left: 20px; }
+  .gan .gan-figura,
+  .gan--tarjeta .gan-figura { width: 112px; margin: -42px -8px -14px -26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gan .tecla.gan-boton, .gan .tecla.gan-boton svg { transition: none; }
+  .gan-tarjeta:hover .gan-figura { transform: rotate(-8deg); }
+}
+
+/* Aire arriba para la pegatina que asoma. */
+.gbc-wrap .gan.gan { padding-top: 40px; }
+@media (max-width: 720px) { .gbc-wrap .gan.gan { padding-top: 34px; } }

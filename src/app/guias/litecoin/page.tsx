@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -75,17 +76,9 @@ export default async function LitecoinPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel básico · 12 min</div>
         <h1 className="gbc-hero-title">
           Qué es Litecoin (LTC)<br />
           <span className="gbc-hero-gold">y cuánto tarda y cuesta un pago de verdad</span>
@@ -97,11 +90,6 @@ export default async function LitecoinPage() {
           y en España se compra, se guarda y se declara como cualquier otra.
         </p>
         <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos de red: Blockchair, 14-11-2026</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Calculadora de un pago</span>
-          <span className="gbc-pill">Calendario de halvings</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -112,7 +100,7 @@ export default async function LitecoinPage() {
           <div className="gbc-body">
             <p>
               Si te preguntas qué es Litecoin, la respuesta corta es esta: el <Termino slug="bitcoin">Bitcoin</Termino> de
-              2011 con tres piezas cambiadas para que pagar fuera más ágil. Es una red independiente, con su propia
+              2011 con tres piezas cambiadas para que pagar fuera más ágil. Es una red independiente, con su propia{" "}
               <Termino slug="blockchain"> blockchain</Termino>, sus propios <Termino slug="minero">mineros</Termino> y su propia moneda, el LTC.
             </p>
             <p>
@@ -191,7 +179,7 @@ export default async function LitecoinPage() {
             <p>
               Casi todas las explicaciones se quedan en «2,5 minutos por bloque». <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Eso no es lo que tarda un pago.</Anotacion>{" "}
               Un pago se da por bueno cuando lleva varias <Termino slug="confirmacion">confirmaciones</Termino>, es
-              decir, cuando se han añadido varios bloques encima del suyo. Cuántas, lo decide quien cobra: un
+              decir, cuando se han añadido varios bloques encima del suyo. Cuántas, lo decide quien cobra: un{" "}
               <Termino slug="exchange"> exchange</Termino>, una tienda o tú.
             </p>
             <p>
@@ -265,13 +253,13 @@ export default async function LitecoinPage() {
             </p>
             <p>
               <Anotacion tipo="circle" junta animar={false}>Esa idea no duró.</Anotacion> Hacia 2014 llegaron las máquinas <Termino slug="asic">ASIC</Termino> para Scrypt,
-              mucho más eficientes que cualquier tarjeta gráfica. <Anotacion tipo="underline" color="var(--coral)" retraso={300}>Hoy minar Litecoin en casa no sale a cuenta</Anotacion>: el
+              mucho más eficientes que cualquier tarjeta gráfica. <Anotacion tipo="underline" color="var(--coral)" retraso={300}>Hoy minar Litecoin en casa no sale a cuenta</Anotacion>: el{" "}
               <Termino slug="hash-rate"> hash rate</Termino> de la red rondaba los 2,7 PH/s (unos 2,7 mil billones
               de cálculos por segundo) el 14 de noviembre de 2026, según Blockchair. Casi todo sale de granjas
               profesionales.
             </p>
             <p>
-              Desde septiembre de 2014, Dogecoin admite la
+              Desde septiembre de 2014, Dogecoin admite la{" "}
               <Termino slug="mineria-fusionada"> minería fusionada</Termino> con Litecoin. Como las dos usan Scrypt, <Anotacion tipo="underline" color="var(--azul)" retraso={300}>un minero puede asegurar las dos redes con el mismo trabajo y cobrar el premio de ambas</Anotacion>.
             </p>
           </div>
@@ -332,12 +320,12 @@ export default async function LitecoinPage() {
           </p>
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
-              Hoy se crean 6,25 LTC por bloque, unos 3.600 al día. Sobre los 77,8 millones que ya existen, es una
+              Hoy se crean 6,25 LTC por bloque, unos 3.600 al día. Sobre los 77,8 millones que ya existen, es una{" "}
               <Termino slug="inflacion"> inflación</Termino> del <Anotacion tipo="circle" junta animar={false}>1,7 %</Anotacion> al año, el doble que la de Bitcoin. Tras el
               halving de 2027 bajará a algo menos del 0,9 %.
             </p>
             <p>
-              <Anotacion tipo="underline" color="var(--coral)" retraso={300}>Lo que no hace un halving es garantizar que el precio suba.</Anotacion> LTC marcó su
+              <Anotacion tipo="underline" color="var(--coral)" retraso={300}>Lo que no hace un halving es garantizar que el precio suba.</Anotacion> LTC marcó su{" "}
               <Termino slug="ath"> máximo histórico</Termino> en unos 410 dólares en mayo de 2021, según
               CoinGecko. Después llegó el halving de 2023, y en noviembre de 2026 cotiza por debajo de los 50.
               {" "}<Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Menos emisión solo empuja el precio si la demanda se mantiene.</Anotacion>
@@ -364,7 +352,7 @@ export default async function LitecoinPage() {
               <p>
                 <Termino slug="segwit">SegWit</Termino> separa las firmas del resto de la operación y libera espacio
                 en el bloque. Litecoin lo activó el 10 de mayo de 2017; Bitcoin, en agosto. Esa misma pelea por el
-                tamaño de los bloques acabó partiendo Bitcoin en dos ese verano, la historia que cuenta la guía de
+                tamaño de los bloques acabó partiendo Bitcoin en dos ese verano, la historia que cuenta la guía de{" "}
                 <Link href="/guias/bitcoin-cash"> Bitcoin Cash</Link>.
               </p>
             </li>
@@ -372,8 +360,8 @@ export default async function LitecoinPage() {
               <span className="ltc-hitos-fecha">Mayo de 2017</span>
               <strong>Primer pago por Lightning en la red principal</strong>
               <p>
-                Con SegWit activo, un desarrollador de Blockstream envió un pago por
-                <Termino slug="lightning-network"> Lightning Network</Termino>, una
+                Con SegWit activo, un desarrollador de Blockstream envió un pago por{" "}
+                <Termino slug="lightning-network"> Lightning Network</Termino>, una{" "}
                 <Termino slug="capa-2"> capa 2</Termino> que mueve pagos fuera de la cadena y solo apunta el
                 resultado. Fue sobre Litecoin, meses antes de que funcionara en Bitcoin.
               </p>
@@ -456,7 +444,7 @@ export default async function LitecoinPage() {
             <p>
               Ese último punto choca con la idea de Litecoin como dinero para el día a día. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Cada pago con LTC es una
               operación que, en teoría, tendrías que calcular y declarar.</Anotacion> Si lo usas para pagar, guarda fecha, cantidad
-              y valor en euros de cada movimiento. El método completo está en la guía de
+              y valor en euros de cada movimiento. El método completo está en la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>
             <p>
@@ -493,25 +481,14 @@ export default async function LitecoinPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Litecoin</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Plata Digital</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Litecoin</h2>
           {d.isRegistered ? <GuideLitecoinQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

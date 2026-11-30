@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -83,17 +84,9 @@ export default async function MoneroPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel intermedio · 13 min</div>
         <h1 className="gbc-hero-title">
           Qué es Monero (XMR)<br />
           <span className="gbc-hero-gold">y qué hay de cierto en lo que se dice</span>
@@ -106,11 +99,6 @@ export default async function MoneroPage() {
           y en julio de 2027 lo será más.
         </p>
         <p className="gbc-revisado">Revisada el <strong>13 de noviembre de 2026</strong> · Marco legal: Reglamento (UE) 2024/1624</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Bitcoin frente a Monero, a la vista</span>
-          <span className="gbc-pill">Siete afirmaciones, con veredicto</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -120,14 +108,14 @@ export default async function MoneroPage() {
           <h2 className="gbc-title">Qué es Monero y qué problema resuelve</h2>
           <div className="gbc-body">
             <p>
-              <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>Mucha gente cree que Bitcoin es anónimo.</Anotacion> No lo es. Su
+              <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>Mucha gente cree que Bitcoin es anónimo.</Anotacion> No lo es. Su{" "}
               <Termino slug="blockchain"> blockchain</Termino> es <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={900}>un libro abierto</Anotacion>: cualquiera puede consultar
               todas las operaciones de la historia, con su origen, su destino y su importe. Lo único que no
               aparece es tu nombre, y eso dura hasta que alguien une una dirección contigo.
             </p>
             <p>
               Pasa más de lo que parece. Le das tu dirección a alguien para que te pague, y esa persona puede
-              ver cuánto tienes y qué haces con ello. Si compraste en un
+              ver cuánto tienes y qué haces con ello. Si compraste en un{" "}
               <Termino slug="exchange"> exchange</Termino> con tu DNI, el exchange sabe adónde fue cada moneda que
               retiraste.
             </p>
@@ -148,7 +136,7 @@ export default async function MoneroPage() {
           <div className="gbc-body">
             <p>
               La forma más rápida de entenderlo es mirar la misma operación en las dos redes. Ana le paga a
-              Luis. Un tercero, que no conoce a ninguno, consulta el
+              Luis. Un tercero, que no conoce a ninguno, consulta el{" "}
               <Termino slug="explorador-de-bloques"> explorador de bloques</Termino>. Cambia de red y mira qué
               encuentra:
             </p>
@@ -283,7 +271,7 @@ export default async function MoneroPage() {
           <h2 className="gbc-title">Cómo se crea XMR: minería para todos y emisión sin fin</h2>
           <div className="gbc-body">
             <p>
-              Monero usa <Termino slug="prueba-de-trabajo">prueba de trabajo</Termino>, como Bitcoin: los
+              Monero usa <Termino slug="prueba-de-trabajo">prueba de trabajo</Termino>, como Bitcoin: los{" "}
               <Termino slug="minero">mineros</Termino> compiten con cálculo y quien acierta añade el bloque. Sale uno cada dos minutos. Las
               diferencias están en dos decisiones de diseño.
             </p>
@@ -308,7 +296,7 @@ export default async function MoneroPage() {
             <p>
               Lo de minar con cualquier ordenador también tiene su cruz. Como no hacen falta máquinas caras,
               la potencia de la red es modesta, y alquilarla o reunirla no es imposible. Es lo que explica el
-              episodio de 2025: <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>la seguridad de una red así depende de que nadie junte más de la mitad del
+              episodio de 2025: <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>la seguridad de una red así depende de que nadie junte más de la mitad del{" "}
               <Termino slug="hash-rate"> hash rate</Termino></Anotacion>.
             </p>
           </div>
@@ -322,7 +310,7 @@ export default async function MoneroPage() {
           <h2 className="gbc-title">Monero y Hacienda: el error de pensar que no cuenta</h2>
           <div className="gbc-body">
             <p>
-              El error más caro con Monero no es técnico. <Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} retraso={300}>Es creer que, como no se ve, no se declara.</Anotacion> La ley no
+              El error más caro con Monero no es técnico. <Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={300}>Es creer que, como no se ve, no se declara.</Anotacion> La ley no
               distingue entre monedas públicas y privadas: <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={900}>una ganancia al vender tributa igual con XMR que con
               cualquier otra.</Anotacion>
             </p>
@@ -344,7 +332,7 @@ export default async function MoneroPage() {
             <div className="postit-cuerpo">
               <p><Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Justificante de cada compra y cada venta, con fecha y valor en euros.</Anotacion> Y las claves de
               visualización de tus carteras, que permiten probar lo recibido si te lo piden. El método de
-              cálculo está en la guía de
+              cálculo está en la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.</p>
             </div>
           </Postit>
@@ -376,25 +364,14 @@ export default async function MoneroPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Monero</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Sobre Cerrado</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Monero</h2>
           {d.isRegistered ? <GuideMoneroQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -105,17 +106,9 @@ export default async function AvalanchePage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel intermedio · 13 min</div>
         <h1 className="gbc-hero-title">
           Qué es Avalanche (AVAX), la criptomoneda<br />
           <span className="gbc-hero-gold">y la red de tres cadenas que hay detrás</span>
@@ -129,11 +122,6 @@ export default async function AvalanchePage() {
           bloquea en staking para proteger la red.
         </p>
         <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos leídos en la propia red ese día</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Calculadora del staking, ya con Helicon</span>
-          <span className="gbc-pill">Qué cadena elegir al enviar AVAX</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -143,7 +131,7 @@ export default async function AvalanchePage() {
           <h2 className="gbc-title">Qué es Avalanche y quién está detrás</h2>
           <div className="gbc-body">
             <p>
-              Si has buscado «qué es Avalanche» pensando en criptomonedas, es esto: una
+              Si has buscado «qué es Avalanche» pensando en criptomonedas, es esto: una{" "}
               <Termino slug="blockchain"> blockchain</Termino> de <Termino slug="capa-1">primera capa</Termino>, con
               red y <Termino slug="validador">validadores</Termino> propios, sobre la que se ejecutan <Termino slug="smart-contract">contratos inteligentes</Termino>. Su moneda se llama AVAX.
               No tiene relación con el grupo de música, el coche ni las avalanchas de nieve.
@@ -215,7 +203,7 @@ export default async function AvalanchePage() {
               lugar de esperar a que alguien aprendiera un lenguaje nuevo.
             </p>
             <p>
-              <Anotacion tipo="underline" color="var(--coral)" animar={false}>Ser compatible no significa ser parte de Ethereum.</Anotacion> Avalanche no es una
+              <Anotacion tipo="underline" color="var(--coral)" animar={false}>Ser compatible no significa ser parte de Ethereum.</Anotacion> Avalanche no es una{" "}
               <Termino slug="capa-2"> capa 2</Termino>: no apunta nada en Ethereum ni toma prestada su seguridad. Tus
               ETH no aparecen en Avalanche, y un USDC de Avalanche no es el mismo que uno de Ethereum aunque tu
               cartera use la misma dirección en las dos.
@@ -250,7 +238,7 @@ export default async function AvalanchePage() {
             <p>
               Toda blockchain necesita un <Termino slug="mecanismo-de-consenso">mecanismo de consenso</Termino>: una
               forma de que miles de ordenadores que no se fían entre sí acuerden qué ha pasado.
-              <Termino slug="bitcoin"> Bitcoin</Termino> lo resuelve con
+              <Termino slug="bitcoin"> Bitcoin</Termino> lo resuelve con{" "}
               <Termino slug="prueba-de-trabajo"> minería</Termino>. La mayoría de redes de <Termino slug="prueba-de-participacion">prueba de participación</Termino>{" "}
               lo resuelven con rondas de votación en las que participa todo el conjunto de validadores. Avalanche hace otra cosa: <Anotacion tipo="circle" junta retraso={200}>muestreo
               aleatorio</Anotacion>.
@@ -278,14 +266,14 @@ export default async function AvalanchePage() {
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <h3 className="gbc-sub">Qué significa «definitivo» y por qué importa</h3>
             <p>
-              Cuando Avalanche acepta un bloque, <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>no hay vuelta atrás</Anotacion>: eso es la
+              Cuando Avalanche acepta un bloque, <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>no hay vuelta atrás</Anotacion>: eso es la{" "}
               <Termino slug="finalidad"> finalidad</Termino>. La documentación habla de en torno a un segundo. En
               Bitcoin se suele esperar una hora, seis bloques, para darlo por seguro. En Ethereum la finalidad formal
               llega a los dos ciclos de votación, unos 13 minutos.
             </p>
             <p>
               Para ti se traduce en algo práctico. Un exchange que acepta depósitos en Avalanche puede abonarlos casi
-              al momento, y una aplicación no tiene que esperar varias
+              al momento, y una aplicación no tiene que esperar varias{" "}
               <Termino slug="confirmacion"> confirmaciones</Termino> antes de dar por buena una
               operación.
             </p>
@@ -324,12 +312,12 @@ export default async function AvalanchePage() {
             </p>
             <p>
               La actualización Etna, presentada como Avalanche9000, lo cambió el 16 de diciembre de 2024. Desde
-              entonces, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>los validadores de una L1 no tienen que bloquear los 2.000 AVAX ni validar la red primaria.</Anotacion>
+              entonces, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>los validadores de una L1 no tienen que bloquear los 2.000 AVAX ni validar la red primaria.</Anotacion>{" "}
               Pagan una cuota continua a la P-Chain, que empezó en torno a 1,33 AVAX al mes por validador. Con el mismo
               cambio, la comisión mínima de la C-Chain bajó casi un 96 %.
             </p>
             <p>
-              Las L1 se comunican entre sí y con la C-Chain mediante un sistema de mensajes propio de Avalanche, sin
+              Las L1 se comunican entre sí y con la C-Chain mediante un sistema de mensajes propio de Avalanche, sin{" "}
               <Termino slug="bridge"> puentes</Termino> de terceros. Es la diferencia con montar una red totalmente
               aparte: la empresa tiene su cadena, pero no se queda aislada.
             </p>
@@ -422,7 +410,7 @@ export default async function AvalanchePage() {
             </p>
             <h3 className="gbc-sub">La quema</h3>
             <p>
-              <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Toda comisión que pagas en AVAX en la red primaria se destruye</Anotacion>: no va a ningún validador. Es una
+              <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Toda comisión que pagas en AVAX en la red primaria se destruye</Anotacion>: no va a ningún validador. Es una{" "}
               <Termino slug="quema-de-tokens"> quema de tokens</Termino> total, no parcial como en Ethereum. El
               contador de la P-Chain no descuenta lo quemado, y por eso CoinGecko daba ese día una oferta total de
               471,4 millones: unos 5 millones menos que lo emitido.
@@ -444,7 +432,7 @@ export default async function AvalanchePage() {
 
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
-              La cuenta es clara: <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>la quema existe, pero hoy no frena casi nada</Anotacion>, y AVAX sigue teniendo
+              La cuenta es clara: <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>la quema existe, pero hoy no frena casi nada</Anotacion>, y AVAX sigue teniendo{" "}
               <Termino slug="inflacion"> inflación</Termino>: cada trimestre hay más en circulación. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={700}>Lo que limita la
               emisión es el tope de 720 millones, no la quema.</Anotacion> Para que la balanza se diera la vuelta, la red tendría que cobrar
               decenas de veces más comisiones que ahora.
@@ -466,7 +454,7 @@ export default async function AvalanchePage() {
           <div className="gbc-body">
             <p>
               Hacer staking en Avalanche es bloquear AVAX en la P-Chain durante un
-              plazo fijo. Hay dos maneras: montar tu propio validador o hacer una
+              plazo fijo. Hay dos maneras: montar tu propio validador o hacer una{" "}
               <Termino slug="delegacion"> delegación</Termino> en el de otro, que se queda una comisión. La
               actualización Helicon, activada el 22 de septiembre de 2026, cambió varias reglas que casi ninguna guía
               en español recoge todavía.
@@ -561,7 +549,7 @@ export default async function AvalanchePage() {
             <p>
               Si compras AVAX, hazlo en un proveedor autorizado bajo <Termino slug="mica">MiCA</Termino>, el reglamento
               europeo de criptoactivos: la CNMV publica cuáles pueden operar en España. El método de cálculo, los
-              tramos y la forma de presentarlo están en la guía de
+              tramos y la forma de presentarlo están en la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>
           </div>
@@ -594,25 +582,14 @@ export default async function AvalanchePage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Avalanche</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Veinte al Azar</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Avalanche</h2>
           {d.isRegistered ? <GuideAvalancheQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

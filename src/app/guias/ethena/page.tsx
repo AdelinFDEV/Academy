@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -72,17 +73,9 @@ export default async function EthenaPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel intermedio · 13 min</div>
         <h1 className="gbc-hero-title">
           Qué es Ethena (ENA)<br />
           <span className="gbc-hero-gold">y cómo sostiene USDe su dólar sin tener dólares</span>
@@ -97,11 +90,6 @@ export default async function EthenaPage() {
           tiene un emisor autorizado y Ethena no te ofrece el depósito que cobra ese rendimiento.
         </p>
         <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos del panel de transparencia de Ethena y de DefiLlama</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Simulador de la cobertura</span>
-          <span className="gbc-pill">El respaldo real, con porcentajes</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -112,13 +100,13 @@ export default async function EthenaPage() {
           <div className="gbc-body">
             <p>
               Ethena es un proyecto de <Termino slug="defi">finanzas descentralizadas</Termino> que fabrica
-              dólares digitales. Su producto se llama USDe. Como cualquier
+              dólares digitales. Su producto se llama USDe. Como cualquier{" "}
               <Termino slug="stablecoin"> stablecoin</Termino>, aspira a valer siempre 1 dólar. La diferencia está
               en qué hay detrás.
             </p>
             <p>
               USDT o USDC guardan dólares, o deuda pública, en cuentas de bancos y gestoras. Ethena no. Guarda
-              criptomonedas y las protege de su propia caída con una posición en
+              criptomonedas y las protege de su propia caída con una posición en{" "}
               <Termino slug="futuros"> futuros</Termino>. Por eso Ethena prefiere llamarlo <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={300}>«dólar sintético»</Anotacion>: su
               valor no sale de un depósito, sale de una operación financiera.
             </p>
@@ -156,8 +144,8 @@ export default async function EthenaPage() {
               </Anotacion>
             </p>
             <p>
-              Ethena compra ETH o BTC al <Termino slug="spot">contado</Termino> y abre una
-              <Termino slug="long-short"> posición corta</Termino> del mismo tamaño en un
+              Ethena compra ETH o BTC al <Termino slug="spot">contado</Termino> y abre una{" "}
+              <Termino slug="long-short"> posición corta</Termino> del mismo tamaño en un{" "}
               <Termino slug="contrato-perpetuo"> contrato perpetuo</Termino>, un futuro sin fecha de vencimiento.
               Míralo con números. Alguien entrega 3.000 dólares en otra stablecoin para acuñar USDe (crear monedas
               nuevas a cambio de ese depósito), y ETH vale 3.000 dólares:
@@ -227,7 +215,7 @@ export default async function EthenaPage() {
           <h2 className="gbc-title">De dónde sale el rendimiento de Ethena, y qué pasa si el funding es negativo</h2>
           <div className="gbc-body">
             <p>
-              El rendimiento de Ethena tiene tres fuentes. La principal es el
+              El rendimiento de Ethena tiene tres fuentes. La principal es el{" "}
               <Termino slug="funding-rate"> funding rate</Termino>: <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>el pago periódico entre quienes apuestan al alza
               y quienes apuestan a la baja en los perpetuos</Anotacion>. Cuando el mercado es optimista, los largos pagan a los
               cortos. Y Ethena está en el lado corto.
@@ -360,12 +348,12 @@ export default async function EthenaPage() {
             <p>
               En otros mercados, como Curve, apenas se apartó del dólar. <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>El respaldo siguió por encima de lo
               emitido y los canjes funcionaron</Anotacion>, según Ethena y el análisis de 21Shares. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El fallo estaba en
-              Binance</Anotacion>: valoraba USDe con su propio
+              Binance</Anotacion>: valoraba USDe con su propio{" "}
               <Termino slug="libro-de-ordenes"> libro de órdenes</Termino>, y no con un precio de referencia externo
               (un <Termino slug="oraculo">oráculo</Termino>). Y ese libro se quedó sin compradores.
             </p>
             <p>
-              Ahí está la lección. Mucha gente tenía USDe como garantía para operar con
+              Ahí está la lección. Mucha gente tenía USDe como garantía para operar con{" "}
               <Termino slug="apalancamiento"> apalancamiento</Termino> en Binance. Al hundirse el precio en pantalla,{" "}
               <Anotacion tipo="underline" color="var(--coral)" animar={false}>su garantía «valía» un 35 % menos y sus posiciones se liquidaron</Anotacion>. Binance compensó después a los
               afectados, pero el daño ya estaba hecho.
@@ -376,7 +364,7 @@ export default async function EthenaPage() {
             <div className="postit-titulo">El error típico</div>
             <div className="postit-cuerpo">
               <p>
-                <Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} retraso={600}>Pensar que «está respaldado» significa «no puede caer».</Anotacion> Un <Termino slug="depeg">depeg</Termino>
+                <Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={600}>Pensar que «está respaldado» significa «no puede caer».</Anotacion> Un <Termino slug="depeg">depeg</Termino>
                 {" "}puede ocurrir en un mercado concreto aunque el respaldo esté intacto, y dura lo justo para
                 liquidarte. Si usas una stablecoin como garantía de una operación apalancada, el riesgo no es la
                 moneda: es cómo la valora tu exchange en el peor minuto.
@@ -479,7 +467,7 @@ export default async function EthenaPage() {
               lo trató como una stablecoin sujeta a MiCA y ya no hay emisor autorizado en la UE que lo respalde. Si
               es así, un exchange autorizado con MiCA no debería dejarte comprar USDe ni aumentar lo que tienes.
               Durante el periodo de salida, solo puede ayudarte a venderlo, convertirlo, retirarlo o seguir
-              guardándolo. Fuera de esos exchanges, en una
+              guardándolo. Fuera de esos exchanges, en una{" "}
               <Termino slug="wallet"> cartera</Termino> propia, puedes seguir teniéndolo. Lo haces <Anotacion tipo="underline" color="var(--coral)" retraso={300}>sin las
               protecciones de MiCA y sin un emisor al que reclamar en Europa</Anotacion>.
             </p>
@@ -493,7 +481,7 @@ export default async function EthenaPage() {
               declara</Anotacion>, con su ganancia o su pérdida en euros. Además, aunque valga 1 dólar, el euro también se
               mueve: puedes ganar o perder solo por el tipo de cambio. Hacienda no se ha pronunciado en concreto
               sobre sUSDe, así que guarda cada depósito y cada retirada con su fecha y su valor en euros. El
-              método está en la guía de
+              método está en la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>
           </div>
@@ -530,30 +518,14 @@ export default async function EthenaPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Ethena</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>
-              Cinco preguntas. Con las cinco acertadas desbloqueas el logro{" "}
-              <strong className="gbc-logro">Delta Cero</strong>. Si quieres ir más allá de Ethena, el
-              curso <Link href="/cursos/defi-y-stablecoins">DeFi y stablecoins</Link> compara cómo se sostienen
-              las distintas monedas estables.
-            </p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Ethena</h2>
           {d.isRegistered ? <GuideEthenaQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

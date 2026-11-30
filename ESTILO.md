@@ -138,7 +138,7 @@ fondo**: lo importante marcado, lo demás limpio. La referencia es `src/app/guia
   | rotulador (`highlight`) | amarillo | la idea clave |
   | rodear (`circle`) | naranja | lo que no te puedes saltar |
   | subrayado a boli (`underline`) | azul | un concepto |
-  | subrayado o tachado | coral | un error típico o un riesgo |
+  | subrayado (`underline` con `error`: una ✕ delante) | coral | un error típico o un riesgo. **Nunca tachado**: se quitó de toda la web el 30-11-2026 porque complicaba la lectura |
   | subrayado, corchete o check | menta | lo que está bien, la conclusión |
   | recuadro o subrayado | lila | lo que entra en el quiz o el examen |
   | corchete al margen (`bracket`) | el que toque | un párrafo que lo resume |
@@ -167,7 +167,7 @@ metas otra que haga lo mismo.** Cualquier componente que las use es de cliente (
 
 | Librería | Para qué, y solo para eso | Notas |
 |---|---|---|
-| `rough-notation` | Los gestos de rotulador y boli sobre el texto: subrayado (`underline`), marcador (`highlight`), rodear (`circle`), recuadro (`box`), tachado (`strike-through`), con su animación al aparecer | La forma de la I. Anotar **al entrar en pantalla** (IntersectionObserver), una vez. Con «reducir movimiento», `animate: false`. El `.fluor` de CSS sigue valiendo para titulares fijos que no necesitan animarse |
+| `rough-notation` | Los gestos de rotulador y boli sobre el texto: subrayado (`underline`), marcador (`highlight`), rodear (`circle`), recuadro (`box`), con su animación al aparecer. **Sin tachado** (`strike-through`): retirado el 30-11-2026; para un error, `underline` coral con `error` | La forma de la I. Anotar **al entrar en pantalla** (IntersectionObserver), una vez. Con «reducir movimiento», `animate: false`. El `.fluor` de CSS sigue valiendo para titulares fijos que no necesitan animarse |
 | `roughjs` | Dibujar formas «a mano» en SVG o canvas: flechas, cajas, el trazo del camino de los cursos, gráficas esbozadas en guías | Fijar `seed` para que el dibujo no cambie en cada render (y no haya desajuste de hidratación: dibujar en `useEffect`) |
 | `framer-motion` (ya estaba) | Tarjetas que giran, la barra de progreso que se llena, los nodos del camino, transiciones entre pasos | Ya lo usa la barra de navegación (`layoutId`) |
 | `canvas-confetti` (ya estaba) | La celebración: aprobar un examen, terminar una guía, conseguir un logro | Solo en momentos ganados, nunca de adorno. Respeta «reducir movimiento» (`disableForReducedMotion: true`) |
@@ -243,6 +243,8 @@ dibujante. Lo pidió el admin el 17-11-2026: «para siempre respetar el mismo ar
 
 **Pegatinas aprobadas**, que son el modelo a imitar:
 
+- `public/anuncios/*-pegatina.webp` (30-11-2026): las cuatro de los anuncios de las guías (cuaderno
+  graduado, cerdito con su cartera, caja regalo de Premium y cuaderno con velas).
 - `public/cuaderno/cohete-pegatina.webp`: un cohete kawaii que despega entre estrellas, junto a «Mejora
   como trader» en el menú del móvil (`MenuGarabatos.tsx`, `.mm-cohete`).
 
@@ -250,7 +252,7 @@ dibujante. Lo pidió el admin el 17-11-2026: «para siempre respetar el mismo ar
 
 ```
 Crea una pegatina ilustrada, [FORMATO: p. ej. «horizontal y alargada (proporción 3:1)» o «cuadrada»],
-con FONDO TRANSPARENTE (PNG con canal alfa), sin ningún texto, letras ni números.
+sobre un FONDO VERDE CROMA LISO (#00FF00), uniforme de borde a borde, sin sombras, degradados ni texturas en el fondo (se recorta después), sin ningún texto, letras ni números.
 
 ESCENA: [qué pasa, quién sale y qué hace, con el gesto y la expresión de cada uno. Siempre en clave de
 dibujo animado: tierna y con humor, nunca violenta ni que dé miedo].
@@ -271,12 +273,16 @@ COMPOSICIÓN: el dibujo ocupa casi todo el lienzo, con aire mínimo alrededor de
 clara y legible incluso a tamaño muy pequeño (se verá a unos [TAMAÑO EN LA WEB] px), así que evita
 detalles finos, fondos, suelos, paisajes o elementos sueltos fuera del borde blanco de la pegatina.
 
-NO incluir: texto, logotipos, fondo de color, marco rectangular, estilo 3D, fotorrealismo, degradados
-ni brillos.
+NO incluir: texto, logotipos, otro fondo que no sea el verde croma liso, un damero de «transparencia»
+pintado, marco rectangular, estilo 3D, fotorrealismo, degradados ni brillos. Nada de color verde croma
+dentro de la pegatina.
 ```
 
 **Al subirla a la web:**
 
+- **Fondo verde croma, siempre** (decidido el 30-11-2026): los generadores no saben dar un PNG
+  transparente de verdad y pintan un damero gris dentro de la imagen, que no se puede quitar limpio. Con
+  el verde croma liso, el fondo se recorta sin tocar el borde blanco de la pegatina.
 - El original que entrega el admin se deja donde lo deje. En la web se usa una **copia ligera**:
   recortada (`sharp().trim()`), a unas **3 veces el tamaño en pantalla** y en **webp**, en
   `public/cuaderno/<nombre>-pegatina.webp`.
@@ -295,7 +301,7 @@ en el móvil).
 
 ## 🔴 Las tres reglas de todo trazo (18-11-2026)
 
-Pedidas por el admin para **toda la web**: subrayados, círculos, corchetes, recuadros, tachados y
+Pedidas por el admin para **toda la web**: subrayados, círculos, corchetes, recuadros y
 símbolos dibujados. Las tres se cumplen en un solo sitio, `prepararTrazo` (`src/lib/anclarTrazo.ts`),
 que es lo único que llaman `Anotacion` y `MarcasEstudio` después de `annotate()`.
 
@@ -337,7 +343,7 @@ inglés, completos y desde cero**, con estas plantillas (solo cambian la escena 
 | Imagen | Dónde se ve | Formato | Archivo |
 |---|---|---|---|
 | Portada grande | `/cursos` (recortada a 20:8, con etiquetas arriba a la izquierda) y la ficha del curso | Apaisada 5:2, fondo de cuaderno en el color del curso, dibujo en la mitad derecha | `public/cursos/<slug>/portada-cuaderno.webp` (1600 px) |
-| Pegatina | El cuadrado de su ficha en la portada de la web (`CursosHome.tsx`) | Cuadrada 1:1, **fondo transparente**, borde blanco troquelado | `public/cursos/<slug>/pegatina.webp` (330 px) |
+| Pegatina | El cuadrado de su ficha en la portada de la web (`CursosHome.tsx`) | Cuadrada 1:1, **fondo verde croma liso** (se recorta al subirla), borde blanco troquelado | `public/cursos/<slug>/pegatina.webp` (330 px) |
 
 Cómo se convierten y se dan de alta: [`CURSOS.md`](./CURSOS.md) § «Lo único que se hace a mano».
 

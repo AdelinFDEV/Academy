@@ -239,7 +239,7 @@ function checkGuideCss() {
 //
 //   · su `alternates.canonical` (punto 4 del plan),
 //   · su `<GuideBreadcrumbJsonLd>` (punto 6): el Article y las migas,
-//   · su `<GuiasRelacionadas>`, a la vista sin sesión: sin él la guía no recibe más
+//   · su `<GuiaFinal>` (que incluye `<GuiasRelacionadas>`), a la vista sin sesión: sin él la guía no recibe más
 //     enlace interno que el de `/guias`, y Google la trata como periférica,
 //   · y su alta en el array `GUIDES`, sin la cual **es invisible para Google**
 //     porque el sitemap recorre ese array y no la carpeta.
@@ -269,8 +269,10 @@ function checkGuiasSeo() {
     if (!src.includes("<GuideBreadcrumbJsonLd")) {
       problemas.push("falta <GuideBreadcrumbJsonLd slug={SLUG} />");
     }
-    if (!src.includes("<GuiasRelacionadas")) {
-      problemas.push("falta <GuiasRelacionadas slug={SLUG} />, antes de las interacciones");
+    // Desde el 30-11-2026 las recomendadas van dentro de <GuiaFinal> (que pinta
+    // el cierre y <GuiasRelacionadas>), justo tras el quiz.
+    if (!src.includes("<GuiaFinal") && !src.includes("<GuiasRelacionadas")) {
+      problemas.push("falta <GuiaFinal slug={SLUG}> (cierre y guías relacionadas), justo después del quiz");
     }
     if (!registradas.has(entry)) {
       problemas.push("no está en el array GUIDES de src/lib/guides.ts, así que no entra en el sitemap");
@@ -291,7 +293,7 @@ function checkGuiasSeo() {
   }
   problems.push([
     "guías",
-    "Cada guía necesita su canónica, su <GuideBreadcrumbJsonLd>, su <GuiasRelacionadas> y su entrada en GUIDES. Detalle en /admin/guias-instrucciones.",
+    "Cada guía necesita su canónica, su <GuideBreadcrumbJsonLd>, su <GuiaFinal> (con las relacionadas) y su entrada en GUIDES. Detalle en /admin/guias-instrucciones.",
   ]);
 }
 

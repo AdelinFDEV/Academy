@@ -27,7 +27,9 @@
 .postit--naranja { --p-fondo: var(--naranja-s); --p-o: var(--naranja-o); }
 .postit--azul { --p-fondo: var(--azul-s); --p-o: var(--azul-o); }
 
-/* La cinta: una tira translúcida, torcida al revés que el pósit. */
+/* La cinta: una tira translúcida DE COLOR (el tono fuerte del pósit, con
+   rayitas), torcida al revés que el pósit. Nunca blanca: sobre el papel claro
+   no se veía (pedido por el admin el 30-11-2026, y van tres veces). */
 .postit::before {
   content: "";
   position: absolute;
@@ -37,8 +39,10 @@
   height: 26px;
   margin-left: -48px;
   border-radius: 3px;
-  background: color-mix(in srgb, var(--papel) 62%, transparent);
-  box-shadow: 0 1px 2px rgba(29, 27, 51, 0.12);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, rgba(255, 255, 255, 0.25) 7px 9px),
+    color-mix(in srgb, var(--p-o) 38%, transparent);
+  box-shadow: 0 1px 3px rgba(29, 27, 51, 0.18), inset 0 0 0 1px color-mix(in srgb, var(--p-o) 45%, transparent);
   transform: rotate(calc(var(--postit-giro, -1.5deg) * -2));
 }
 

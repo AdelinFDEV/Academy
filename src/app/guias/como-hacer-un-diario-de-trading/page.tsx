@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import Footer from "@/components/Footer";
@@ -7,7 +8,7 @@ import GuideHeroStats from "@/components/GuideHeroStats";
 import GuideFlipCards from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
 import Anotacion from "@/components/cuaderno/Anotacion";
@@ -228,18 +229,10 @@ export default async function DiarioTradingGuidePage() {
 
       <SiteNav user={!!user} isPremium={isPremium} userName={user ? userName : undefined} isAdmin={isAdmin} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECTIONS.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECTIONS} />
 
       {/* Hero */}
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de trading · AdelinBTC Academy · 2026</div>
         <h1 className="gbc-hero-title">
           Cómo hacer un diario de trading<br />
           <span className="gbc-hero-gold">Qué apuntar, qué cifras mirar y cómo revisarlo.</span>
@@ -250,12 +243,6 @@ export default async function DiarioTradingGuidePage() {
           método gana dinero, cómo apuntar las emociones y la rutina para revisarlo. Sirve igual con un cuaderno,
           con un Excel o con una herramienta.
         </p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">8 secciones</span>
-          <span className="gbc-pill">Calculadora de R y esperanza</span>
-          <span className="gbc-pill">Glosario interactivo</span>
-          <span className="gbc-pill">Quiz + Badge</span>
-        </div>
         <GuideHeroStats stats={HERO_STATS} />
         <GuiaDiarioCta variante="aviso" estado={lector} precio={precio} />
       </header>
@@ -594,11 +581,7 @@ export default async function DiarioTradingGuidePage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Demuestra lo que sabes — 5 preguntas, badge en juego</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Comprueba si ya sabes cómo hacer un diario de trading. Necesitas <strong>5/5</strong> respuestas correctas para desbloquear el badge <strong className="gbc-logro">Bitácora al Día</strong>. Sin prisa — puedes releer cualquier sección antes de responder.</p>
-          </div>
+          <h2 className="sr-only">Demuestra lo que sabes — 5 preguntas, badge en juego</h2>
           {isRegistered ? <GuideDiarioQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
@@ -610,14 +593,8 @@ export default async function DiarioTradingGuidePage() {
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      {/* ── Interacciones ── */}
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions
               guideSlug={SLUG}
               initialLikes={initialLikes}
               initialLiked={initialLiked}
@@ -625,9 +602,7 @@ export default async function DiarioTradingGuidePage() {
               initialShares={initialShares}
               isLoggedIn={isRegistered}
             />
-          </div>
-        </div>
-      </section>
+      </GuiaFinal>
 
       <Footer />
     </div>

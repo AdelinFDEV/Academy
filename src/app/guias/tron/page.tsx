@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -64,17 +65,9 @@ export default async function TronPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel básico · 12 min</div>
         <h1 className="gbc-hero-title">
           Qué es TRON (TRX)<br />
           <span className="gbc-hero-gold">la red por la que viaja el USDT</span>
@@ -87,11 +80,6 @@ export default async function TronPage() {
           TRON.
         </p>
         <p className="gbc-revisado">Revisada el <strong>13 de noviembre de 2026</strong> · Parámetros de la red: documentación de TRON</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">El recibo de un envío, desglosado</span>
-          <span className="gbc-pill">Calculadora de coste</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -107,12 +95,12 @@ export default async function TronPage() {
             </p>
             <p>
               Aquello no cuajó. Lo que sí cuajó fue otra cosa, bastante menos romántica. TRON resultó ser una
-              red rápida, con comisiones bajas y compatible con las herramientas de
+              red rápida, con comisiones bajas y compatible con las herramientas de{" "}
               <Link href="/guias/ethereum"> Ethereum</Link>. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Justo lo que necesitaba quien solo quería enviar
               dólares digitales de un sitio a otro.</Anotacion>
             </p>
             <p>
-              Por eso esta guía no empieza por la tecnología. Empieza por el uso real, que es uno: <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>mover
+              Por eso esta guía no empieza por la tecnología. Empieza por el uso real, que es uno: <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>mover{" "}
               <Termino slug="stablecoin"> stablecoins</Termino></Anotacion>. Vamos a seguir un caso durante toda la guía.
               Tienes 500 USDT y quieres enviárselos a alguien.
             </p>
@@ -263,11 +251,11 @@ export default async function TronPage() {
             <p>
               En TRON no hay <Termino slug="minero">mineros</Termino>. Los bloques los producen, por turnos, <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta retraso={200}>27 participantes</Anotacion> llamados
               superrepresentantes. Se eligen con los votos de quienes tienen TRX bloqueados, y la lista se
-              revisa cada seis horas. Es una variante de la
+              revisa cada seis horas. Es una variante de la{" "}
               <Termino slug="prueba-de-participacion"> prueba de participación</Termino>.
             </p>
             <p>
-              Veintisiete son muy pocos. En Ethereum hay cientos de miles de
+              Veintisiete son muy pocos. En Ethereum hay cientos de miles de{" "}
               <Termino slug="validador"> validadores</Termino>. Con 27 la red va rápida y los cambios se aprueban
               en días, como la rebaja de la energía. A cambio, <Anotacion tipo="underline" color="var(--coral)" retraso={300}>basta con que se pongan de acuerdo 19 para
               decidir cualquier cosa</Anotacion>.
@@ -315,7 +303,7 @@ export default async function TronPage() {
               congelado puedes ser tú.</Anotacion>
             </p>
             <p>
-              <strong>La segunda: en la Unión Europea ya no se vende en los <Termino slug="exchange">exchanges</Termino>.</strong> La norma <Termino slug="mica">MiCA</Termino>
+              <strong>La segunda: en la Unión Europea ya no se vende en los <Termino slug="exchange">exchanges</Termino>.</strong> La norma <Termino slug="mica">MiCA</Termino>{" "}
               exige una licencia europea a quien emite una stablecoin, y Tether no la ha pedido. Por eso los
               exchanges autorizados en la UE retiraron el USDT de su oferta para clientes europeos a comienzos
               de 2025. Tenerlo en tu <Termino slug="wallet">cartera</Termino> no está prohibido; <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>lo difícil es
@@ -340,24 +328,24 @@ export default async function TronPage() {
           <h2 className="gbc-title">Los cuatro errores más caros al usar TRON</h2>
           <ol className="tron-errores">
             <li>
-              <strong><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1}>Tener USDT y cero TRX.</Anotacion></strong>
+              <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1}>Tener USDT y cero TRX.</Anotacion></strong>
               <p>Es el más frecuente. Recibes USDT en una cartera nueva y no puedes moverlos, porque la
               comisión se paga en TRX y no tienes. <SimboloEstudio tipo="check" color="menta" className="tron-error-check" semilla={4} animar={false} />Necesitas que alguien te envíe unos pocos TRX antes.</p>
             </li>
             <li>
-              <strong><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} retraso={250}>Equivocarte de red.</Anotacion></strong>
+              <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={250}>Equivocarte de red.</Anotacion></strong>
               <p>Las direcciones de TRON empiezan por T. Las de Ethereum, por 0x. Un exchange que espera USDT
               por una red no lo ve si llega por otra. <SimboloEstudio tipo="check" color="menta" className="tron-error-check" semilla={6} animar={false} />Elige la red en el origen y en el destino, y comprueba
               que coinciden.</p>
             </li>
             <li>
-              <strong><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} animar={false}>Copiar la dirección del historial.</Anotacion></strong>
+              <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} animar={false}>Copiar la dirección del historial.</Anotacion></strong>
               <p>Hay estafadores que te envían cantidades mínimas desde una dirección que se parece a una que
               usas. Es el <Termino slug="envenenamiento-de-direcciones">envenenamiento de direcciones</Termino>, y
               TRON es su terreno preferido. <SimboloEstudio tipo="check" color="menta" className="tron-error-check" semilla={8} animar={false} />Copia siempre la dirección de su origen, nunca del historial.</p>
             </li>
             <li>
-              <strong><Anotacion tipo="strike-through" color="var(--coral)" iteraciones={1} animar={false}>No hacer un envío de prueba.</Anotacion></strong>
+              <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} animar={false}>No hacer un envío de prueba.</Anotacion></strong>
               <p>Como el coste es fijo, enviar primero 5 USDT cuesta lo mismo que enviar 5.000. Es el seguro
               más barato que existe contra los tres errores anteriores.</p>
             </li>
@@ -381,7 +369,7 @@ export default async function TronPage() {
             <p>
               En cuanto a Hacienda, cambiar euros por USDT, USDT por TRX o cualquiera de ellos por otra moneda
               es una operación que tributa. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>También lo es cada vez que se queman TRX para pagar una comisión,
-              aunque el importe sea mínimo.</Anotacion> El detalle está en la guía de
+              aunque el importe sea mínimo.</Anotacion> El detalle está en la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>
           </div>
@@ -395,25 +383,14 @@ export default async function TronPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de TRON</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Peaje Pagado</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de TRON</h2>
           {d.isRegistered ? <GuideTronQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>

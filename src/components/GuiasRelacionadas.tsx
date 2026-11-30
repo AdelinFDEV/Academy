@@ -1,8 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight, Clock } from "lucide-react";
 import type { GuideMeta } from "@/lib/guides";
 import { guiasVisiblesRecientes } from "@/lib/guiasVisibles";
 
 const CUANTAS = 3;
+const NIVEL = { "básico": 1, "intermedio": 2, "avanzado": 3 } as const;
 
 /**
  * Las guías que se le proponen al terminar otra: primero las que comparten
@@ -30,26 +33,38 @@ export default async function GuiasRelacionadas({ slug }: { slug: string }) {
   const elegidas = [...resto.filter(comparte), ...resto.filter((g) => !comparte(g))].slice(0, CUANTAS);
   if (elegidas.length === 0) return null;
 
-  // Cada guía, un mazo pequeño de color cielo, como en la portada
-  // (estilo «Cuaderno de estudio»; CSS en guias.css, bloque «Relacionadas»).
+  // Rehecho el 30-11-2026 (pedido por el admin: «muy soso y no se distingue
+  // del fondo»). El bloque entero cambia de fondo (cielo con puntos, dentro
+  // de la hoja) y cada guía es una tarjeta con su portada arriba, su nivel con
+  // barritas y sus minutos, el título y la llamada. CSS en guias.css, bloque
+  // «Relacionadas».
   return (
     <nav className="gbc-section gbc-rel" aria-label="Guías relacionadas">
       <div className="gbc-gc">
         <p className="gbc-ey">Sigue aprendiendo</p>
         <p className="gbc-rel-title">Otras guías que te pueden interesar</p>
-        <ul className="gbc-rel-grid">
+        <ul className="grl">
           {elegidas.map((g) => (
             <li key={g.slug}>
-              <Link href={`/guias/${g.slug}`} className="gbc-rel-card">
-                <span className="gbc-rel-hoja gbc-rel-hoja--1" aria-hidden="true" />
-                <span className="gbc-rel-hoja gbc-rel-hoja--2" aria-hidden="true" />
-                <span className="gbc-rel-top">
-                  <span className="gbc-rel-meta">
-                    {g.difficulty.charAt(0).toUpperCase() + g.difficulty.slice(1)} · {g.readTime}
+              <Link href={`/guias/${g.slug}`} className="grl-tarjeta">
+                <span className="grl-portada" aria-hidden="true">
+                  {g.portada ? (
+                    <Image src={g.portada} alt="" width={640} height={360} sizes="(max-width: 900px) 100vw, 340px" />
+                  ) : (
+                    <span className="grl-portada-vacia" style={{ background: g.color }}>{g.shortTitle}</span>
+                  )}
+                </span>
+                <span className="grl-cuerpo">
+                  <span className="grl-datos">
+                    <span className={`grl-nivel n-${NIVEL[g.difficulty]}`}>
+                      <span className="grl-barras" aria-hidden="true"><i /><i /><i /></span>
+                      {g.difficulty.charAt(0).toUpperCase() + g.difficulty.slice(1)}
+                    </span>
+                    <span className="grl-tiempo"><Clock size={13} strokeWidth={2.6} aria-hidden="true" /> {g.readTime}</span>
                   </span>
-                  <span className="gbc-rel-name">{g.title}</span>
-                  <span className="gbc-rel-desc">{g.description}</span>
-                  <span className="gbc-rel-cta">Leer la guía →</span>
+                  <span className="grl-nombre">{g.title}</span>
+                  <span className="grl-desc">{g.description}</span>
+                  <span className="grl-cta">Leer la guía <ArrowRight size={15} strokeWidth={2.8} aria-hidden="true" /></span>
                 </span>
               </Link>
             </li>

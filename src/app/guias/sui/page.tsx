@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
-import GuiasRelacionadas from "@/components/GuiasRelacionadas";
+import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -91,17 +92,9 @@ export default async function SuiPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <nav className="gbc-index" aria-label="Índice de la guía">
-        <div className="gbc-index-inner">
-          <span className="gbc-index-lbl">Índice</span>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="gbc-index-link">{s.label}</a>
-          ))}
-        </div>
-      </nav>
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
-        <div className="gbc-hero-ey">Guía de criptomonedas · Nivel intermedio · 13 min</div>
         <h1 className="gbc-hero-title">
           Qué es Sui (SUI)<br />
           <span className="gbc-hero-gold">la criptomoneda que salió del proyecto de Meta</span>
@@ -114,11 +107,6 @@ export default async function SuiPage() {
           sin esperar turno, en menos de un segundo.
         </p>
         <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos leídos en la propia red ese día</p>
-        <div className="gbc-hero-pills">
-          <span className="gbc-pill">Calculadora de comisiones y devoluciones</span>
-          <span className="gbc-pill">Desbloqueos hasta 2030</span>
-          <span className="gbc-pill">Quiz con logro</span>
-        </div>
       </header>
 
       {/* ── 1 ── */}
@@ -128,10 +116,10 @@ export default async function SuiPage() {
           <h2 className="gbc-title">Qué es Sui y quién está detrás</h2>
           <div className="gbc-body">
             <p>
-              Sui es una <Termino slug="blockchain">blockchain</Termino> de
-              <Termino slug="capa-1"> capa 1</Termino>: una red propia, con sus propios
-              <Termino slug="validador"> validadores</Termino>, sobre la que se ejecutan
-              <Termino slug="smart-contract"> contratos inteligentes</Termino>. Esos validadores se eligen por
+              Sui es una <Termino slug="blockchain">blockchain</Termino> de{" "}
+              <Termino slug="capa-1"> capa 1</Termino>: una red propia, con sus propios{" "}
+              <Termino slug="validador"> validadores</Termino>, sobre la que se ejecutan{" "}
+              <Termino slug="smart-contract"> contratos inteligentes</Termino>. Esos validadores se eligen por{" "}
               <Termino slug="prueba-de-participacion"> prueba de participación</Termino>: pesan más cuantos más SUI
               les confían los usuarios. Compite con Ethereum, Solana o Avalanche por alojar aplicaciones de
               finanzas, juegos y pagos.
@@ -149,9 +137,9 @@ export default async function SuiPage() {
             </p>
             <p>
               A 14 de noviembre de 2026 había en circulación 4.139 millones de SUI, de un máximo de 10.000 millones,
-              y cada uno cotizaba a 0,69 euros según CoinGecko. Su
+              y cada uno cotizaba a 0,69 euros según CoinGecko. Su{" "}
               <Termino slug="market-cap"> capitalización</Termino> rondaba los 2.860 millones de euros, en el puesto
-              28 del mercado. El precio estaba <Anotacion tipo="circle" junta retraso={300}>un 86 %</Anotacion> por debajo de su
+              28 del mercado. El precio estaba <Anotacion tipo="circle" junta retraso={300}>un 86 %</Anotacion> por debajo de su{" "}
               <Termino slug="ath"> máximo histórico</Termino> de 5,35 dólares, del 4 de enero de 2025.
             </p>
           </div>
@@ -173,7 +161,7 @@ export default async function SuiPage() {
               Sui guarda <strong><Anotacion tipo="circle" junta>objetos</Anotacion></strong>. Cada moneda, cada <Termino slug="nft">NFT</Termino>, cada entrada a un concierto es una pieza
               con su propio identificador, su dueño y su versión. Si tienes 50 SUI, tienes uno o varios objetos
               moneda que suman 50, y son tuyos en el sentido más literal: la red sabe que te pertenecen sin
-              consultar ninguna lista ajena. Es lo que se conoce como
+              consultar ninguna lista ajena. Es lo que se conoce como{" "}
               <Termino slug="modelo-de-objetos"> modelo de objetos</Termino>.
             </p>
             <p>Hay tres clases principales de objetos, y la diferencia importa porque decide cómo de rápido va cada operación:</p>
@@ -266,7 +254,7 @@ export default async function SuiPage() {
               esperar turno</Anotacion>, pero ya no son un circuito aparte.
             </p>
             <p>
-              El resultado, según la documentación oficial, es una
+              El resultado, según la documentación oficial, es una{" "}
               <Termino slug="finalidad"> finalidad</Termino> de entre <Anotacion tipo="circle" junta retraso={200}>400 y 700 milisegundos</Anotacion>: lo que tarda una
               operación en ser definitiva. <Link href="/guias/solana">Solana</Link> persigue la misma velocidad por
               otro camino, con una sola fila muy rápida y máquinas muy potentes. Aquí se consigue sacando de la fila
@@ -365,12 +353,12 @@ export default async function SuiPage() {
           <div className="gbc-body">
             <p>
               Sí. La función se llama zkLogin y permite tener una dirección de Sui
-              con tu cuenta de Google, Apple, Facebook o Twitch, sin apuntar una
+              con tu cuenta de Google, Apple, Facebook o Twitch, sin apuntar una{" "}
               <Termino slug="seed-phrase"> frase semilla</Termino>. Entras en una aplicación como entrarías en
               cualquier web, y detrás hay una cartera de verdad.
             </p>
             <p>
-              Funciona en tres piezas. Google firma un justificante de que eres tú. Una
+              Funciona en tres piezas. Google firma un justificante de que eres tú. Una{" "}
               <Termino slug="prueba-de-conocimiento-cero"> prueba de conocimiento cero</Termino> demuestra a la red
               que ese justificante es válido sin enseñarle tu correo. Y un número secreto, la «sal», separa tu cuenta
               de Google de tu dirección, para que nadie pueda unir una con otra.
@@ -415,7 +403,7 @@ export default async function SuiPage() {
             <p>
               Lo que vino después es lo que hace famoso el caso. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={500}>En pocas horas, los validadores se pusieron de
               acuerdo para ignorar las operaciones de las dos direcciones del atacante.</Anotacion> Unos 162 millones quedaron
-              congelados dentro de la red. Otros 56 millones ya habían salido hacia Ethereum por un
+              congelados dentro de la red. Otros 56 millones ya habían salido hacia Ethereum por un{" "}
               <Termino slug="bridge"> puente</Termino>.
             </p>
           </div>
@@ -496,7 +484,7 @@ export default async function SuiPage() {
             <p>
               Tres cosas se leen en esa tabla. En mayo de 2024 la circulación casi se duplicó en un solo mes: se
               acabó el primer año de bloqueo de varios grupos. Desde junio de 2026 el ritmo bajó a la mitad, de unos
-              52 millones al mes a unos 23. Y en 2030 seguirá sin circular más de la mitad de los SUI: el
+              52 millones al mes a unos 23. Y en 2030 seguirá sin circular más de la mitad de los SUI: el{" "}
               <Termino slug="vesting"> vesting</Termino> de la reserva va mucho más allá.
             </p>
             <p>
@@ -509,7 +497,7 @@ export default async function SuiPage() {
           <div className="gbc-body" style={{ marginTop: 8 }}>
             <h3 className="gbc-sub">Lo que rinde el staking, frente a lo que crece la oferta</h3>
             <p>
-              Aquí no hace falta montar nada para hacer staking: haces una
+              Aquí no hace falta montar nada para hacer staking: haces una{" "}
               <Termino slug="delegacion"> delegación</Termino> a un validador desde tu cartera. Empiezas a cobrar en
               la siguiente <Termino slug="epoca">época</Termino>, que dura 24 horas, y puedes retirarte cuando
               quieras. <Anotacion tipo="underline" color="var(--menta)" animar={false}>Sui no recorta el capital de quien delega si el validador falla</Anotacion>: como mucho, pierdes las
@@ -578,9 +566,9 @@ export default async function SuiPage() {
               <li><strong>Entrar con zkLogin no cambia nada.</strong> La dirección sigue siendo tuya, y lo que hagas con ella se declara igual.</li>
             </ul>
             <p>
-              Para comprar, usa un <Termino slug="exchange">exchange</Termino> autorizado en la Unión Europea bajo
+              Para comprar, usa un <Termino slug="exchange">exchange</Termino> autorizado en la Unión Europea bajo{" "}
               <Termino slug="mica"> MiCA</Termino>; la CNMV publica los que pueden operar en España. El método de
-              cálculo, los tramos y la forma de presentarlo están en la guía de
+              cálculo, los tramos y la forma de presentarlo están en la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>
           </div>
@@ -612,25 +600,14 @@ export default async function SuiPage() {
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Quiz final</div>
-          <h2 className="gbc-title">Comprueba lo que sabes de Sui</h2>
-          <div className="gbc-body" style={{ marginBottom: 32 }}>
-            <p>Cinco preguntas. Con las cinco acertadas desbloqueas el logro <strong className="gbc-logro">Objeto Propio</strong>.</p>
-          </div>
+          <h2 className="sr-only">Comprueba lo que sabes de Sui</h2>
           {d.isRegistered ? <GuideSuiQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
-      <GuiasRelacionadas slug={SLUG} />
-
-      <section className="gbc-section gbc-interactions-section">
-        <div className="gbc-gc">
-          <div className="gbc-interactions-wrap">
-            <p className="gbc-interactions-label">¿Te ha resultado útil esta guía?</p>
-            <GuideInteractions {...d.interacciones} />
-          </div>
-        </div>
-      </section>
+      <GuiaFinal slug={SLUG}>
+        <GuideInteractions {...d.interacciones} />
+      </GuiaFinal>
 
       <Footer />
     </div>
