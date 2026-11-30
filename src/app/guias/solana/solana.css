@@ -110,7 +110,7 @@
   height: 30px;
   border-radius: 999px;
   background: var(--coral);
-  color: #fff;
+  color: var(--tinta);
   font-family: var(--letra-titular);
   font-size: 13px;
   font-weight: 800;

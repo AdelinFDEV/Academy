@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { annotate } from "rough-notation";
 import type { BracketType, RoughAnnotationType, RoughPadding } from "rough-notation/lib/model";
 import { alVerse } from "@/lib/alVerse";
-import { dentroDeGiro, prepararTrazo } from "@/lib/anclarTrazo";
+import { CLASE_EN_GIRO, dentroDeGiro, prepararTrazo } from "@/lib/anclarTrazo";
 import "./anotacion.css";
 
 /**
@@ -103,12 +103,15 @@ export default function Anotacion({
     // cruzando las letras, como un tachado (30-11-2026, el admin lo vio en un
     // pósit). Ahí el subrayado pasa a ser el de la propia letra
     // (text-decoration), que sigue al texto exacto y nunca lo tacha.
-    if (tipo === "underline" && dentroDeGiro(el)) {
-      el.classList.add("anotacion--subraya");
+    // Lo mismo con el marcador y el recuadro (30-11-2026: un marcador amarillo
+    // cruzaba un pósit en XRP): cada gesto tiene su versión en CSS.
+    if (dentroDeGiro(el)) {
+      const plan = CLASE_EN_GIRO[tipo];
+      el.classList.add(plan);
       el.style.setProperty("--anot-color", real);
       el.style.setProperty("--anot-grosor", `${Math.max(2, grosor - 0.5)}px`);
       return () => {
-        el.classList.remove("anotacion--subraya");
+        el.classList.remove(plan);
         el.style.removeProperty("--anot-color");
         el.style.removeProperty("--anot-grosor");
       };

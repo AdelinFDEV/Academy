@@ -117,10 +117,10 @@ export default async function SuiPage() {
           <div className="gbc-body">
             <p>
               Sui es una <Termino slug="blockchain">blockchain</Termino> de{" "}
-              <Termino slug="capa-1"> capa 1</Termino>: una red propia, con sus propios{" "}
-              <Termino slug="validador"> validadores</Termino>, sobre la que se ejecutan{" "}
-              <Termino slug="smart-contract"> contratos inteligentes</Termino>. Esos validadores se eligen por{" "}
-              <Termino slug="prueba-de-participacion"> prueba de participación</Termino>: pesan más cuantos más SUI
+              <Termino slug="capa-1">capa 1</Termino>: una red propia, con sus propios{" "}
+              <Termino slug="validador">validadores</Termino>, sobre la que se ejecutan{" "}
+              <Termino slug="smart-contract">contratos inteligentes</Termino>. Esos validadores se eligen por{" "}
+              <Termino slug="prueba-de-participacion">prueba de participación</Termino>: pesan más cuantos más SUI
               les confían los usuarios. Compite con Ethereum, Solana o Avalanche por alojar aplicaciones de
               finanzas, juegos y pagos.
             </p>
@@ -138,9 +138,9 @@ export default async function SuiPage() {
             <p>
               A 14 de noviembre de 2026 había en circulación 4.139 millones de SUI, de un máximo de 10.000 millones,
               y cada uno cotizaba a 0,69 euros según CoinGecko. Su{" "}
-              <Termino slug="market-cap"> capitalización</Termino> rondaba los 2.860 millones de euros, en el puesto
+              <Termino slug="market-cap">capitalización</Termino> rondaba los 2.860 millones de euros, en el puesto
               28 del mercado. El precio estaba <Anotacion tipo="circle" junta retraso={300}>un 86 %</Anotacion> por debajo de su{" "}
-              <Termino slug="ath"> máximo histórico</Termino> de 5,35 dólares, del 4 de enero de 2025.
+              <Termino slug="ath">máximo histórico</Termino> de 5,35 dólares, del 4 de enero de 2025.
             </p>
           </div>
         </div>
@@ -162,7 +162,7 @@ export default async function SuiPage() {
               con su propio identificador, su dueño y su versión. Si tienes 50 SUI, tienes uno o varios objetos
               moneda que suman 50, y son tuyos en el sentido más literal: la red sabe que te pertenecen sin
               consultar ninguna lista ajena. Es lo que se conoce como{" "}
-              <Termino slug="modelo-de-objetos"> modelo de objetos</Termino>.
+              <Termino slug="modelo-de-objetos">modelo de objetos</Termino>.
             </p>
             <p>Hay tres clases principales de objetos, y la diferencia importa porque decide cómo de rápido va cada operación:</p>
           </div>
@@ -255,7 +255,7 @@ export default async function SuiPage() {
             </p>
             <p>
               El resultado, según la documentación oficial, es una{" "}
-              <Termino slug="finalidad"> finalidad</Termino> de entre <Anotacion tipo="circle" junta retraso={200}>400 y 700 milisegundos</Anotacion>: lo que tarda una
+              <Termino slug="finalidad">finalidad</Termino> de entre <Anotacion tipo="circle" junta retraso={200}>400 y 700 milisegundos</Anotacion>: lo que tarda una
               operación en ser definitiva. <Link href="/guias/solana">Solana</Link> persigue la misma velocidad por
               otro camino, con una sola fila muy rápida y máquinas muy potentes. Aquí se consigue sacando de la fila
               todo lo que no necesita estar en ella.
@@ -354,12 +354,12 @@ export default async function SuiPage() {
             <p>
               Sí. La función se llama zkLogin y permite tener una dirección de Sui
               con tu cuenta de Google, Apple, Facebook o Twitch, sin apuntar una{" "}
-              <Termino slug="seed-phrase"> frase semilla</Termino>. Entras en una aplicación como entrarías en
+              <Termino slug="seed-phrase">frase semilla</Termino>. Entras en una aplicación como entrarías en
               cualquier web, y detrás hay una cartera de verdad.
             </p>
             <p>
               Funciona en tres piezas. Google firma un justificante de que eres tú. Una{" "}
-              <Termino slug="prueba-de-conocimiento-cero"> prueba de conocimiento cero</Termino> demuestra a la red
+              <Termino slug="prueba-de-conocimiento-cero">prueba de conocimiento cero</Termino> demuestra a la red
               que ese justificante es válido sin enseñarle tu correo. Y un número secreto, la «sal», separa tu cuenta
               de Google de tu dirección, para que nadie pueda unir una con otra.
             </p>
@@ -404,7 +404,7 @@ export default async function SuiPage() {
               Lo que vino después es lo que hace famoso el caso. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={500}>En pocas horas, los validadores se pusieron de
               acuerdo para ignorar las operaciones de las dos direcciones del atacante.</Anotacion> Unos 162 millones quedaron
               congelados dentro de la red. Otros 56 millones ya habían salido hacia Ethereum por un{" "}
-              <Termino slug="bridge"> puente</Termino>.
+              <Termino slug="bridge">puente</Termino>.
             </p>
           </div>
 
@@ -485,7 +485,7 @@ export default async function SuiPage() {
               Tres cosas se leen en esa tabla. En mayo de 2024 la circulación casi se duplicó en un solo mes: se
               acabó el primer año de bloqueo de varios grupos. Desde junio de 2026 el ritmo bajó a la mitad, de unos
               52 millones al mes a unos 23. Y en 2030 seguirá sin circular más de la mitad de los SUI: el{" "}
-              <Termino slug="vesting"> vesting</Termino> de la reserva va mucho más allá.
+              <Termino slug="vesting">vesting</Termino> de la reserva va mucho más allá.
             </p>
             <p>
               <Anotacion tipo="bracket" lados="left" color="var(--azul)" relleno={[2, 6, 2, 6]} iteraciones={1}>Por eso importa distinguir la capitalización del <Termino slug="fdv">FDV</Termino>, el valor si todos
@@ -498,7 +498,7 @@ export default async function SuiPage() {
             <h3 className="gbc-sub">Lo que rinde el staking, frente a lo que crece la oferta</h3>
             <p>
               Aquí no hace falta montar nada para hacer staking: haces una{" "}
-              <Termino slug="delegacion"> delegación</Termino> a un validador desde tu cartera. Empiezas a cobrar en
+              <Termino slug="delegacion">delegación</Termino> a un validador desde tu cartera. Empiezas a cobrar en
               la siguiente <Termino slug="epoca">época</Termino>, que dura 24 horas, y puedes retirarte cuando
               quieras. <Anotacion tipo="underline" color="var(--menta)" animar={false}>Sui no recorta el capital de quien delega si el validador falla</Anotacion>: como mucho, pierdes las
               recompensas de esa época.
@@ -567,7 +567,7 @@ export default async function SuiPage() {
             </ul>
             <p>
               Para comprar, usa un <Termino slug="exchange">exchange</Termino> autorizado en la Unión Europea bajo{" "}
-              <Termino slug="mica"> MiCA</Termino>; la CNMV publica los que pueden operar en España. El método de
+              <Termino slug="mica">MiCA</Termino>; la CNMV publica los que pueden operar en España. El método de
               cálculo, los tramos y la forma de presentarlo están en la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>

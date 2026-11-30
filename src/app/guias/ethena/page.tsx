@@ -101,13 +101,13 @@ export default async function EthenaPage() {
             <p>
               Ethena es un proyecto de <Termino slug="defi">finanzas descentralizadas</Termino> que fabrica
               dólares digitales. Su producto se llama USDe. Como cualquier{" "}
-              <Termino slug="stablecoin"> stablecoin</Termino>, aspira a valer siempre 1 dólar. La diferencia está
+              <Termino slug="stablecoin">stablecoin</Termino>, aspira a valer siempre 1 dólar. La diferencia está
               en qué hay detrás.
             </p>
             <p>
               USDT o USDC guardan dólares, o deuda pública, en cuentas de bancos y gestoras. Ethena no. Guarda
               criptomonedas y las protege de su propia caída con una posición en{" "}
-              <Termino slug="futuros"> futuros</Termino>. Por eso Ethena prefiere llamarlo <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={300}>«dólar sintético»</Anotacion>: su
+              <Termino slug="futuros">futuros</Termino>. Por eso Ethena prefiere llamarlo <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={300}>«dólar sintético»</Anotacion>: su
               valor no sale de un depósito, sale de una operación financiera.
             </p>
             <p>
@@ -145,8 +145,8 @@ export default async function EthenaPage() {
             </p>
             <p>
               Ethena compra ETH o BTC al <Termino slug="spot">contado</Termino> y abre una{" "}
-              <Termino slug="long-short"> posición corta</Termino> del mismo tamaño en un{" "}
-              <Termino slug="contrato-perpetuo"> contrato perpetuo</Termino>, un futuro sin fecha de vencimiento.
+              <Termino slug="long-short">posición corta</Termino> del mismo tamaño en un{" "}
+              <Termino slug="contrato-perpetuo">contrato perpetuo</Termino>, un futuro sin fecha de vencimiento.
               Míralo con números. Alguien entrega 3.000 dólares en otra stablecoin para acuñar USDe (crear monedas
               nuevas a cambio de ese depósito), y ETH vale 3.000 dólares:
             </p>
@@ -216,7 +216,7 @@ export default async function EthenaPage() {
           <div className="gbc-body">
             <p>
               El rendimiento de Ethena tiene tres fuentes. La principal es el{" "}
-              <Termino slug="funding-rate"> funding rate</Termino>: <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>el pago periódico entre quienes apuestan al alza
+              <Termino slug="funding-rate">funding rate</Termino>: <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>el pago periódico entre quienes apuestan al alza
               y quienes apuestan a la baja en los perpetuos</Anotacion>. Cuando el mercado es optimista, los largos pagan a los
               cortos. Y Ethena está en el lado corto.
             </p>
@@ -349,12 +349,12 @@ export default async function EthenaPage() {
               En otros mercados, como Curve, apenas se apartó del dólar. <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>El respaldo siguió por encima de lo
               emitido y los canjes funcionaron</Anotacion>, según Ethena y el análisis de 21Shares. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El fallo estaba en
               Binance</Anotacion>: valoraba USDe con su propio{" "}
-              <Termino slug="libro-de-ordenes"> libro de órdenes</Termino>, y no con un precio de referencia externo
+              <Termino slug="libro-de-ordenes">libro de órdenes</Termino>, y no con un precio de referencia externo
               (un <Termino slug="oraculo">oráculo</Termino>). Y ese libro se quedó sin compradores.
             </p>
             <p>
               Ahí está la lección. Mucha gente tenía USDe como garantía para operar con{" "}
-              <Termino slug="apalancamiento"> apalancamiento</Termino> en Binance. Al hundirse el precio en pantalla,{" "}
+              <Termino slug="apalancamiento">apalancamiento</Termino> en Binance. Al hundirse el precio en pantalla,{" "}
               <Anotacion tipo="underline" color="var(--coral)" animar={false}>su garantía «valía» un 35 % menos y sus posiciones se liquidaron</Anotacion>. Binance compensó después a los
               afectados, pero el daño ya estaba hecho.
             </p>
@@ -468,7 +468,7 @@ export default async function EthenaPage() {
               es así, un exchange autorizado con MiCA no debería dejarte comprar USDe ni aumentar lo que tienes.
               Durante el periodo de salida, solo puede ayudarte a venderlo, convertirlo, retirarlo o seguir
               guardándolo. Fuera de esos exchanges, en una{" "}
-              <Termino slug="wallet"> cartera</Termino> propia, puedes seguir teniéndolo. Lo haces <Anotacion tipo="underline" color="var(--coral)" retraso={300}>sin las
+              <Termino slug="wallet">cartera</Termino> propia, puedes seguir teniéndolo. Lo haces <Anotacion tipo="underline" color="var(--coral)" retraso={300}>sin las
               protecciones de MiCA y sin un emisor al que reclamar en Europa</Anotacion>.
             </p>
             <p>

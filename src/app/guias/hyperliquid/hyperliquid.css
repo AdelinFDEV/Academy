@@ -247,3 +247,10 @@
    margen) está en guias.css, «Marcas de estudio». Aquí solo el ancho de los
    pósits que se quedan en su sitio: el del texto, no el de la página. */
 .hl-nota { max-width: 760px; }
+
+/* Nada blanco sobre blanco (30-11-2026, revisión de las guías publicadas): las
+   piezas propias, en el pastel de su papel, con borde y canto de su color. */
+.hl-ob {
+  background: color-mix(in srgb, var(--lila) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lila) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o));
+}

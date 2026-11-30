@@ -176,7 +176,7 @@
   color: var(--tinta-2);
 }
 .fisc-lot-tag--part { background: var(--papel); color: var(--naranja-o); box-shadow: 0 2px 0 var(--naranja-o); }
-.fisc-lot-tag--full { background: var(--naranja); color: #fff; box-shadow: 0 2px 0 var(--naranja-o); }
+.fisc-lot-tag--full { background: var(--naranja); color: var(--tinta); box-shadow: 0 2px 0 var(--naranja-o); }
 .fisc-lot-main { font-size: 15px; font-weight: 700; color: var(--tinta-2); }
 .fisc-lot-main strong { font-family: var(--letra-titular); font-size: 17px; font-weight: 800; color: var(--tinta); font-variant-numeric: tabular-nums; }
 .fisc-lot-used { margin-top: 6px; font-size: 13px; font-weight: 800; color: var(--naranja-o); font-variant-numeric: tabular-nums; }
@@ -211,8 +211,8 @@
 }
 /* La ganancia o la pérdida es una cifra con signo: verde o rojo de cifras */
 .fisc-result-row--total strong { font-family: var(--letra-titular); font-size: 22px; }
-.fisc-result-row--total.is-gain strong { color: var(--sube); }
-.fisc-result-row--total.is-loss strong { color: var(--baja); }
+.fisc-result-row--total.is-gain strong { color: color-mix(in srgb, var(--sube) 72%, var(--tinta)); }
+.fisc-result-row--total.is-loss strong { color: color-mix(in srgb, var(--baja) 80%, var(--tinta)); }
 
 /* «Ojo»: el contrafactual que no está permitido */
 .fisc-counter {
@@ -588,4 +588,31 @@
     position: sticky;
     left: 0;
   }
+}
+
+/* Nada blanco sobre blanco (30-11-2026, revisión de las guías publicadas): las
+   piezas propias, en el pastel de su papel, con borde y canto de su color. */
+.fisc-table {
+  background: color-mix(in srgb, var(--cielo) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cielo) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--cielo) 45%, var(--gris-o));
+}
+.fisc-fifo-fig {
+  background: color-mix(in srgb, var(--amarillo) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--amarillo) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--amarillo) 45%, var(--gris-o));
+}
+.fisc-sim, .fisc-calc {
+  background: color-mix(in srgb, var(--lila) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lila) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o));
+}
+.fisc-721 {
+  background: color-mix(in srgb, var(--coral) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--coral) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--coral) 45%, var(--gris-o));
+}
+.fisc-step {
+  background: color-mix(in srgb, var(--menta) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--menta) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--menta) 45%, var(--gris-o));
+}
+.fisc-cal-item {
+  background: color-mix(in srgb, var(--amarillo) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--amarillo) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--amarillo) 45%, var(--gris-o));
 }

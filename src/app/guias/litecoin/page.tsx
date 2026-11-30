@@ -101,7 +101,7 @@ export default async function LitecoinPage() {
             <p>
               Si te preguntas qué es Litecoin, la respuesta corta es esta: el <Termino slug="bitcoin">Bitcoin</Termino> de
               2011 con tres piezas cambiadas para que pagar fuera más ágil. Es una red independiente, con su propia{" "}
-              <Termino slug="blockchain"> blockchain</Termino>, sus propios <Termino slug="minero">mineros</Termino> y su propia moneda, el LTC.
+              <Termino slug="blockchain">blockchain</Termino>, sus propios <Termino slug="minero">mineros</Termino> y su propia moneda, el LTC.
             </p>
             <p>
               La creó Charlie Lee, entonces ingeniero de Google, en octubre de 2011. Tomó el código abierto de Bitcoin
@@ -180,7 +180,7 @@ export default async function LitecoinPage() {
               Casi todas las explicaciones se quedan en «2,5 minutos por bloque». <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Eso no es lo que tarda un pago.</Anotacion>{" "}
               Un pago se da por bueno cuando lleva varias <Termino slug="confirmacion">confirmaciones</Termino>, es
               decir, cuando se han añadido varios bloques encima del suyo. Cuántas, lo decide quien cobra: un{" "}
-              <Termino slug="exchange"> exchange</Termino>, una tienda o tú.
+              <Termino slug="exchange">exchange</Termino>, una tienda o tú.
             </p>
             <p>
               Hay un segundo detalle. <Anotacion tipo="underline" color="var(--lila)" retraso={300}>Los bloques no llegan como un reloj, sino al azar: 2,5 minutos es la media.</Anotacion> A
@@ -254,13 +254,13 @@ export default async function LitecoinPage() {
             <p>
               <Anotacion tipo="circle" junta animar={false}>Esa idea no duró.</Anotacion> Hacia 2014 llegaron las máquinas <Termino slug="asic">ASIC</Termino> para Scrypt,
               mucho más eficientes que cualquier tarjeta gráfica. <Anotacion tipo="underline" color="var(--coral)" retraso={300}>Hoy minar Litecoin en casa no sale a cuenta</Anotacion>: el{" "}
-              <Termino slug="hash-rate"> hash rate</Termino> de la red rondaba los 2,7 PH/s (unos 2,7 mil billones
+              <Termino slug="hash-rate">hash rate</Termino> de la red rondaba los 2,7 PH/s (unos 2,7 mil billones
               de cálculos por segundo) el 14 de noviembre de 2026, según Blockchair. Casi todo sale de granjas
               profesionales.
             </p>
             <p>
               Desde septiembre de 2014, Dogecoin admite la{" "}
-              <Termino slug="mineria-fusionada"> minería fusionada</Termino> con Litecoin. Como las dos usan Scrypt, <Anotacion tipo="underline" color="var(--azul)" retraso={300}>un minero puede asegurar las dos redes con el mismo trabajo y cobrar el premio de ambas</Anotacion>.
+              <Termino slug="mineria-fusionada">minería fusionada</Termino> con Litecoin. Como las dos usan Scrypt, <Anotacion tipo="underline" color="var(--azul)" retraso={300}>un minero puede asegurar las dos redes con el mismo trabajo y cobrar el premio de ambas</Anotacion>.
             </p>
           </div>
           <div className="ltc-fusion">
@@ -321,12 +321,12 @@ export default async function LitecoinPage() {
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
               Hoy se crean 6,25 LTC por bloque, unos 3.600 al día. Sobre los 77,8 millones que ya existen, es una{" "}
-              <Termino slug="inflacion"> inflación</Termino> del <Anotacion tipo="circle" junta animar={false}>1,7 %</Anotacion> al año, el doble que la de Bitcoin. Tras el
+              <Termino slug="inflacion">inflación</Termino> del <Anotacion tipo="circle" junta animar={false}>1,7 %</Anotacion> al año, el doble que la de Bitcoin. Tras el
               halving de 2027 bajará a algo menos del 0,9 %.
             </p>
             <p>
               <Anotacion tipo="underline" color="var(--coral)" retraso={300}>Lo que no hace un halving es garantizar que el precio suba.</Anotacion> LTC marcó su{" "}
-              <Termino slug="ath"> máximo histórico</Termino> en unos 410 dólares en mayo de 2021, según
+              <Termino slug="ath">máximo histórico</Termino> en unos 410 dólares en mayo de 2021, según
               CoinGecko. Después llegó el halving de 2023, y en noviembre de 2026 cotiza por debajo de los 50.
               {" "}<Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Menos emisión solo empuja el precio si la demanda se mantiene.</Anotacion>
             </p>
@@ -361,8 +361,8 @@ export default async function LitecoinPage() {
               <strong>Primer pago por Lightning en la red principal</strong>
               <p>
                 Con SegWit activo, un desarrollador de Blockstream envió un pago por{" "}
-                <Termino slug="lightning-network"> Lightning Network</Termino>, una{" "}
-                <Termino slug="capa-2"> capa 2</Termino> que mueve pagos fuera de la cadena y solo apunta el
+                <Termino slug="lightning-network">Lightning Network</Termino>, una{" "}
+                <Termino slug="capa-2">capa 2</Termino> que mueve pagos fuera de la cadena y solo apunta el
                 resultado. Fue sobre Litecoin, meses antes de que funcionara en Bitcoin.
               </p>
             </li>

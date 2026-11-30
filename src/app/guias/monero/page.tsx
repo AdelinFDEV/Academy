@@ -109,14 +109,14 @@ export default async function MoneroPage() {
           <div className="gbc-body">
             <p>
               <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>Mucha gente cree que Bitcoin es anónimo.</Anotacion> No lo es. Su{" "}
-              <Termino slug="blockchain"> blockchain</Termino> es <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={900}>un libro abierto</Anotacion>: cualquiera puede consultar
+              <Termino slug="blockchain">blockchain</Termino> es <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={900}>un libro abierto</Anotacion>: cualquiera puede consultar
               todas las operaciones de la historia, con su origen, su destino y su importe. Lo único que no
               aparece es tu nombre, y eso dura hasta que alguien une una dirección contigo.
             </p>
             <p>
               Pasa más de lo que parece. Le das tu dirección a alguien para que te pague, y esa persona puede
               ver cuánto tienes y qué haces con ello. Si compraste en un{" "}
-              <Termino slug="exchange"> exchange</Termino> con tu DNI, el exchange sabe adónde fue cada moneda que
+              <Termino slug="exchange">exchange</Termino> con tu DNI, el exchange sabe adónde fue cada moneda que
               retiraste.
             </p>
             <p>
@@ -137,7 +137,7 @@ export default async function MoneroPage() {
             <p>
               La forma más rápida de entenderlo es mirar la misma operación en las dos redes. Ana le paga a
               Luis. Un tercero, que no conoce a ninguno, consulta el{" "}
-              <Termino slug="explorador-de-bloques"> explorador de bloques</Termino>. Cambia de red y mira qué
+              <Termino slug="explorador-de-bloques">explorador de bloques</Termino>. Cambia de red y mira qué
               encuentra:
             </p>
           </div>
@@ -297,7 +297,7 @@ export default async function MoneroPage() {
               Lo de minar con cualquier ordenador también tiene su cruz. Como no hacen falta máquinas caras,
               la potencia de la red es modesta, y alquilarla o reunirla no es imposible. Es lo que explica el
               episodio de 2025: <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>la seguridad de una red así depende de que nadie junte más de la mitad del{" "}
-              <Termino slug="hash-rate"> hash rate</Termino></Anotacion>.
+              <Termino slug="hash-rate">hash rate</Termino></Anotacion>.
             </p>
           </div>
         </div>

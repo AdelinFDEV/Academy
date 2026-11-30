@@ -8,7 +8,7 @@ import SiteNav from "@/components/SiteNav";
 import GuideHeroStats from "@/components/GuideHeroStats";
 import GuideAnimatedStat from "@/components/GuideAnimatedStat";
 import GuideSpotlightCards from "@/components/GuideSpotlightCards";
-import GuideFlipCards from "@/components/GuideFlipCards";
+import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
@@ -93,42 +93,42 @@ const RENTAS = [
   },
 ];
 
-const ERROR_CARDS = [
+const ERROR_CARDS: TarjetaGiro[] = [
   {
-    title: "«Como no he sacado euros, no declaro»",
-    frontText: "El error más caro de todos...",
-    backText1: "Cambiar BTC por ETH, comprar un NFT con ETH o pagar algo con cripto son transmisiones: afloran ganancia o pérdida aunque nunca toques tu banco.",
-    backText2: "Hacienda no grava «sacar dinero», grava la alteración patrimonial. El euro es solo la unidad en la que se mide.",
+    titulo: "«Como no he sacado euros, no declaro»",
+    frente: "El error más caro de todos",
+    idea: "**Cambiar una cripto por otra** también tributa.",
+    puntos: ["Comprar un NFT o **pagar con cripto**, también.", "Hacienda grava la **ganancia**, no sacar dinero al banco."],
   },
   {
-    title: "«Uso el precio medio de mis compras»",
-    frontText: "Cómodo, intuitivo y equivocado...",
-    backText1: "El precio medio ponderado no está permitido para particulares en el IRPF español: el método obligatorio es FIFO.",
-    backText2: "Usar el medio suele infravalorar la ganancia en carteras antiguas, y es exactamente el tipo de desviación que salta al cruzar datos.",
+    titulo: "«Uso el precio medio de mis compras»",
+    frente: "Cómodo, intuitivo y equivocado",
+    idea: "El método obligatorio en España es **FIFO**.",
+    puntos: ["El **precio medio** no vale para particulares.", "Suele dar menos ganancia y **salta al cruzar datos**."],
   },
   {
-    title: "«El exchange ya informa, no hago nada»",
-    frontText: "Confundir informar con declarar...",
-    backText1: "Que tu exchange presente los modelos 172 y 173 no sustituye a tu declaración: son obligaciones distintas y de sujetos distintos.",
-    backText2: "Al contrario: lo que informa el exchange es precisamente con lo que Hacienda va a contrastar tu renta.",
+    titulo: "«El exchange ya informa, no hago nada»",
+    frente: "Confundir informar con declarar",
+    idea: "Que informe tu exchange **no te libra de declarar**.",
+    puntos: ["Los **modelos 172 y 173** son obligación suya.", "Hacienda los usa para **contrastar tu renta**."],
   },
   {
-    title: "«Mis cripto están en cold wallet, no existo»",
-    frontText: "Media verdad peligrosa...",
-    backText1: "Cierto que la autocustodia queda fuera del modelo 721, porque no hay un tercero que custodie tus claves.",
-    backText2: "Pero las ganancias cuando vendas tributan exactamente igual, y si superas los umbrales sigues teniendo que declarar Patrimonio.",
+    titulo: "«Mis cripto están en cold wallet, no existo»",
+    frente: "Media verdad peligrosa",
+    idea: "Las ganancias al vender **tributan igual**.",
+    puntos: ["La autocustodia sí queda **fuera del modelo 721**.", "Si superas los umbrales, **Patrimonio sigue contando**."],
   },
   {
-    title: "«Compenso las pérdidas contra mi sueldo»",
-    frontText: "Los compartimentos no se mezclan...",
-    backText1: "Las pérdidas de la base del ahorro no bajan lo que pagas por tu nómina: son bases separadas con reglas propias.",
-    backText2: "Solo puedes compensarlas con ganancias de la misma base y, con límite del 25%, contra rendimientos del capital mobiliario positivos.",
+    titulo: "«Compenso las pérdidas contra mi sueldo»",
+    frente: "Los compartimentos no se mezclan",
+    idea: "Las pérdidas cripto **no bajan el IRPF de tu nómina**.",
+    puntos: ["Solo compensan **ganancias del ahorro**.", "Y hasta un **25 %** de rendimientos del capital."],
   },
   {
-    title: "«Perdí los registros, ya lo arreglaré»",
-    frontText: "El coste de no tener el histórico...",
-    backText1: "Sin valor de adquisición documentado, justificar el coste ante una comprobación se vuelve muy difícil — y la carga de la prueba es tuya.",
-    backText2: "Exporta el histórico completo de cada plataforma cada año, aunque no vayas a declarar nada: los exchanges cierran, y con ellos tus datos.",
+    titulo: "«Perdí los registros, ya lo arreglaré»",
+    frente: "El coste de no tener el histórico",
+    idea: "Sin pruebas del precio de compra, **la carga es tuya**.",
+    puntos: ["Justificarlo ante Hacienda se vuelve **muy difícil**.", "**Exporta el histórico cada año**: los exchanges cierran."],
   },
 ];
 
@@ -218,7 +218,7 @@ export default async function FiscalidadCriptoEspanaPage() {
       {/* ── SECCIÓN 1 ── FREE */}
       <section id="hacienda-lo-sabe" className="gbc-section">
         <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Sección 1 <span className="gbc-free-pill">Gratis</span></div>
+          <div className="gbc-ey">Sección 1</div>
           <h2 className="gbc-title">Se acabó la opacidad: Hacienda ya tiene tus datos</h2>
           <div className="gbc-body">
             <p>
@@ -274,7 +274,7 @@ export default async function FiscalidadCriptoEspanaPage() {
       {/* ── SECCIÓN 2 ── FREE */}
       <section id="que-tributa" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Sección 2 <span className="gbc-free-pill">Gratis</span></div>
+          <div className="gbc-ey">Sección 2</div>
           <h2 className="gbc-title">Qué tributa y qué no en la fiscalidad cripto</h2>
           <div className="gbc-body">
             <p>
@@ -806,9 +806,9 @@ export default async function FiscalidadCriptoEspanaPage() {
 
           <div className="gbc-fc-section" style={{ padding: 0, marginTop: 32 }}>
             <h3 className="gbc-title" style={{ fontSize: 20, marginTop: 8 }}>
-              Los seis errores más caros — haz clic en cada tarjeta
+              Los seis errores más caros
             </h3>
-            <GuideFlipCards cards={ERROR_CARDS} />
+            <GuideFlipCards cards={ERROR_CARDS} tipo="riesgo" />
           </div>
 
           <Postit color="menta" giro={-1}>

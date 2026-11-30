@@ -96,7 +96,7 @@ export default async function ChainlinkPage() {
           <div className="gbc-body">
             <p>
               Lo primero que hay que deshacer es un malentendido. Bitcoin, Ethereum o Solana son{" "}
-              <Termino slug="blockchain"> blockchains</Termino>: redes con su propio registro. <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta retraso={300}>Chainlink no.</Anotacion> Es un
+              <Termino slug="blockchain">blockchains</Termino>: redes con su propio registro. <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta retraso={300}>Chainlink no.</Anotacion> Es un
               servicio que trabaja <strong>para</strong> ellas.
             </p>
             <p>
@@ -129,9 +129,9 @@ export default async function ChainlinkPage() {
             </p>
             <p>
               Sigamos un ejemplo durante toda la guía. Dejas 1 ether como{" "}
-              <Termino slug="colateral"> garantía</Termino> y pides prestados 2.000 dólares. El contrato tiene una
+              <Termino slug="colateral">garantía</Termino> y pides prestados 2.000 dólares. El contrato tiene una
               regla: si tu ether pasa a valer menos de 2.500, lo vende para devolver el préstamo. Eso es una{" "}
-              <Termino slug="liquidacion"> liquidación</Termino>.
+              <Termino slug="liquidacion">liquidación</Termino>.
             </p>
             <p>
               La pregunta es evidente: <strong>¿cómo sabe el contrato cuánto vale el ether?</strong> Alguien tiene

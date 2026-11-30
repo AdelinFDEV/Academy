@@ -265,7 +265,28 @@ export function prepararTrazo(el: HTMLElement, anotacion: RoughAnnotation, o: Op
 export function dentroDeGiro(el: HTMLElement): boolean {
   for (let n = el.parentElement; n && n !== document.body; n = n.parentElement) {
     const t = getComputedStyle(n).transform;
-    if (t && t !== "none") return true;
+    if (!t || t === "none") continue;
+    // Solo cuenta un giro de verdad (el 2.º valor de la matriz): un ancestro
+    // solo desplazado (translate) no descoloca el trazo.
+    const m = t.match(/matrix(3d)?\(([^)]+)\)/);
+    if (!m) return true;
+    const v = m[2].split(",").map(Number);
+    if (Math.abs(v[1]) > 0.0005) return true;
   }
   return false;
 }
+
+/**
+ * La versión en CSS de cada gesto, para cuando el trazo va dentro de algo
+ * girado (dentroDeGiro): subrayado de la letra, marcador de fondo, recuadro o
+ * círculo con borde, corchete con borde izquierdo. CSS en cuaderno/anotacion.css.
+ */
+export const CLASE_EN_GIRO: Record<RoughAnnotationType, string> = {
+  underline: "anotacion--subraya",
+  highlight: "anotacion--marca",
+  box: "anotacion--recuadra",
+  circle: "anotacion--rodea",
+  bracket: "anotacion--corchete",
+  "strike-through": "anotacion--subraya",
+  "crossed-off": "anotacion--subraya",
+};

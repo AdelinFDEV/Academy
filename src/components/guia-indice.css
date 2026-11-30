@@ -158,60 +158,121 @@
 }
 .gix-camino a:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 10px; }
 
-/* ── La tecla flotante ── */
+/* ── La tecla flotante ── (rediseñada el 30-11-2026: el 100 % no cabía)
+   Una pegatina redonda en el pastel de su etapa (--tc): cielo al empezar,
+   naranja pasada la mitad, menta al terminar. El anillo va en tramos, uno
+   por apartado; el número, con su % debajo. */
 .gix-tecla {
+  --tc: var(--cielo);
   position: fixed;
   right: max(18px, env(safe-area-inset-right));
   bottom: max(18px, env(safe-area-inset-bottom));
   z-index: 300;
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: 70px;
+  height: 70px;
   padding: 0;
   border: 0;
-  border-radius: 20px;
-  background: var(--papel);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.95), transparent 58%),
+    color-mix(in srgb, var(--tc) 16%, var(--papel));
   box-shadow:
-    inset 0 0 0 2px color-mix(in srgb, var(--cielo) 35%, var(--gris)),
-    0 4px 0 color-mix(in srgb, var(--cielo) 45%, var(--gris-o)),
-    0 18px 30px -14px rgba(29, 27, 51, 0.45);
+    0 0 0 4px var(--papel),
+    0 0 0 6px color-mix(in srgb, var(--tc) 40%, var(--papel)),
+    0 6px 0 4px color-mix(in srgb, var(--tc) 55%, var(--gris-o)),
+    0 22px 30px -12px rgba(29, 27, 51, 0.45);
   color: var(--tinta);
   cursor: var(--puntero-mano, pointer);
   opacity: 0;
   pointer-events: none;
-  transform: translateY(18px) scale(0.9);
-  transition: opacity 0.25s ease, transform 0.35s var(--muelle, ease);
+  transform: translateY(18px) scale(0.85);
+  transition: opacity 0.25s ease, transform 0.4s var(--muelle, ease), background 0.4s ease, box-shadow 0.4s ease;
 }
+.gix-tecla.is-mitad { --tc: var(--naranja); }
+.gix-tecla.is-hecha { --tc: var(--menta); }
 .gix-tecla.is-visible { opacity: 1; pointer-events: auto; transform: none; }
-.gix-tecla:active { transform: translateY(2px); }
+@media (hover: hover) {
+  .gix-tecla.is-visible:hover { transform: translateY(-3px) rotate(-6deg); }
+}
+.gix-tecla:active { transform: translateY(3px); }
+.gix-tecla:focus-visible { outline: 3px solid var(--azul); outline-offset: 6px; }
 
-.gix-anillo { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); transform: rotate(-90deg); }
-.gix-anillo-fondo { fill: none; stroke: var(--cielo-s); stroke-width: 5; }
-.gix-anillo-lleno { fill: none; stroke: var(--cielo); stroke-width: 5; stroke-linecap: round; transition: stroke-dasharray 0.3s ease; }
+.gix-anillo { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); transform: rotate(-90deg); overflow: visible; }
+.gix-anillo-tramo {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tc) 22%, var(--papel));
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  transition: stroke 0.35s ease, stroke-width 0.35s var(--muelle, ease);
+}
+.gix-anillo-tramo.is-leido { stroke: color-mix(in srgb, var(--tc) 82%, var(--tinta)); stroke-width: 5.5; }
 
 .gix-tecla-pct {
   position: relative;
-  font-family: var(--letra-titular);
-  font-size: 15px;
-  font-weight: 800;
+  display: grid;
+  justify-items: center;
   line-height: 1;
 }
-.gix-tecla-pct small { font-size: 0.65em; color: var(--tinta-3); }
+.gix-tecla-pct b {
+  font-family: var(--letra-titular);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.gix-tecla-pct small {
+  margin-top: 1px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--tc) 70%, var(--tinta));
+}
+
+/* Terminada: la estrella, que entra con un salto y un destello. */
+.gix-tecla-hecho {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--amarillo);
+  box-shadow: 0 3px 0 var(--amarillo-o);
+  color: var(--tinta);
+  animation: gix-estrella 0.7s var(--muelle, ease) both;
+}
+.gix-tecla-hecho svg { fill: var(--papel); }
+.gix-tecla-hecho::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(color-mix(in srgb, var(--amarillo) 70%, transparent) 0 8deg, transparent 8deg 30deg);
+  -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%);
+  mask: radial-gradient(circle, transparent 52%, #000 54%);
+  animation: gix-destello 6s linear infinite;
+  z-index: -1;
+}
+@keyframes gix-estrella { 0% { transform: scale(0) rotate(-120deg); } 70% { transform: scale(1.18) rotate(10deg); } 100% { transform: none; } }
+@keyframes gix-destello { to { transform: rotate(360deg); } }
 
 .gix-tecla-ic {
   position: absolute;
-  top: -8px;
-  left: -8px;
+  top: -6px;
+  left: -6px;
   display: grid;
   place-items: center;
   width: 26px;
   height: 26px;
-  border-radius: 9px;
-  background: var(--cielo);
+  border: 2.5px solid var(--papel);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tc) 85%, var(--tinta));
   color: #fff;
-  box-shadow: 0 2px 0 var(--cielo-o);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--tc) 55%, var(--gris-o));
   transform: rotate(-8deg);
+  transition: background 0.35s ease;
 }
 
 /* ── La ventana con el índice entero ── */
@@ -312,11 +373,13 @@
   .gix-camino::-webkit-scrollbar { display: none; }
   .gix-camino li { scroll-snap-align: start; }
   .gix-nombre { font-size: 11.5px; }
-  .gix-tecla { width: 56px; height: 56px; border-radius: 18px; }
+  .gix-tecla { width: 62px; height: 62px; }
+  .gix-tecla-pct b { font-size: 17px; }
+  .gix-tecla-hecho { width: 34px; height: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gix-nodo, .gix-barra i, .gix-anillo-lleno, .gix-tecla, .gix-velo, .gix-ventana { transition: none; animation: none; }
+  .gix-nodo, .gix-barra i, .gix-anillo-tramo, .gix-tecla-hecho, .gix-tecla-hecho::after, .gix-tecla, .gix-velo, .gix-ventana { transition: none; animation: none; }
 }
 
 /* ══ La tarjeta de cierre de cada apartado (rehecha el 30-11-2026) ══════════

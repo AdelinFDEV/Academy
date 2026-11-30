@@ -21,7 +21,7 @@ export default function Postit({
   children,
   color = "amarillo",
   giro = -1.5,
-  cinta = true,
+  chincheta = false,
   className,
   style,
   ...resto
@@ -30,10 +30,11 @@ export default function Postit({
   color?: ColorCuaderno;
   /** Grados de giro. Entre -3 y 3: más, y cuesta leerlo. */
   giro?: number;
-  /** La tira de cinta que lo sujeta, arriba. */
-  cinta?: boolean;
+  /** Sujeto con una chincheta en vez de con celo. Nunca va sin nada: todo
+   *  pósit lleva celo o chincheta (pedido por el admin el 30-11-2026). */
+  chincheta?: boolean;
 } & HTMLAttributes<HTMLDivElement>) {
-  const clases = ["postit", `postit--${color}`, cinta ? "" : "postit--sin-cinta", className ?? ""].filter(Boolean).join(" ");
+  const clases = ["postit", `postit--${color}`, chincheta ? "postit--chincheta" : "", className ?? ""].filter(Boolean).join(" ");
   return (
     <div className={clases} style={{ ...style, "--postit-giro": `${giro}deg` } as CSSProperties} {...resto}>
       {children}

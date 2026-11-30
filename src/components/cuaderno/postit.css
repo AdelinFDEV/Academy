@@ -46,7 +46,19 @@
   transform: rotate(calc(var(--postit-giro, -1.5deg) * -2));
 }
 
-.postit--sin-cinta::before { display: none; }
+/* 🔴 Todo pósit va sujeto: con celo (lo normal) o con chincheta. Nunca suelto
+   (pedido por el admin el 30-11-2026). La chincheta, roja con su brillo y su
+   sombra, sustituye a la cinta. La misma se usa en las citas de las guías. */
+.postit--chincheta::before {
+  top: -11px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fff 0 14%, color-mix(in srgb, var(--coral) 75%, #fff) 22%, var(--coral) 52%, var(--coral-o) 100%);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--coral-o) 70%, var(--tinta)), 3px 6px 6px -2px rgba(29, 27, 51, 0.35);
+  transform: none;
+}
 
 .postit-titulo {
   margin: 0 0 8px;

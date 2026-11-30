@@ -402,7 +402,7 @@ export default async function SolanaPage() {
               <li>
                 <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={250}>Firmar sin leer.</Anotacion></strong> Como todo es rápido y barato, se firma sin mirar. Una web
                 falsa que imita a una conocida puede pedirte una firma que le da el control de tus monedas. Es{" "}
-                <Termino slug="phishing"> phishing</Termino>, y es el robo más frecuente.
+                <Termino slug="phishing">phishing</Termino>, y es el robo más frecuente.
               </li>
               <li>
                 <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={500}>Entrar con el SOL justo.</Anotacion></strong> Entre comisiones y depósitos de cuentas, quien llega

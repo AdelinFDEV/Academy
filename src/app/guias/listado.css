@@ -98,7 +98,6 @@
 .gl-chip--lila,
 .gl-chip--avanzado { background: var(--lila-s); color: var(--lila-o); }
 .gl-chip--amarillo { background: var(--amarillo-s); color: #7a5d00; }
-.gl-chip--gratis { background: var(--menta-s); color: var(--menta-o); }
 
 /* ── El buscador (GuideSearch.tsx), vestido de campo del cuaderno ──
    Su diseño base está en globals.css; aquí, papel con borde gordo y

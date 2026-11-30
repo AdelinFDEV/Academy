@@ -110,14 +110,14 @@ export default async function BnbPage() {
             </p>
             <p>
               <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Nació en julio de 2017 como un vale de descuento.</Anotacion> Quien pagaba las comisiones del{" "}
-              <Termino slug="exchange"> exchange</Termino> con BNB pagaba menos. Para financiarse, Binance creó 200
+              <Termino slug="exchange">exchange</Termino> con BNB pagaba menos. Para financiarse, Binance creó 200
               millones de monedas y vendió la mitad al público. No había red propia, ni aplicaciones, ni nada
               más detrás.
             </p>
             <p>
               Hoy es otra cosa. Es una de las cinco criptomonedas más grandes por{" "}
-              <Termino slug="market-cap"> capitalización</Termino>, tiene su propia{" "}
-              <Termino slug="blockchain"> blockchain</Termino> y sobre ella funcionan miles de aplicaciones. Pero
+              <Termino slug="market-cap">capitalización</Termino>, tiene su propia{" "}
+              <Termino slug="blockchain">blockchain</Termino> y sobre ella funcionan miles de aplicaciones. Pero
               sigue cargando con su origen: <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>buena parte de su valor depende de cómo le vaya a una sola empresa</Anotacion>.
             </p>
           </div>
@@ -176,7 +176,7 @@ export default async function BnbPage() {
             <p>
               BNB no se mina ni se crea. Al revés: <Anotacion tipo="circle" junta retraso={200}>se destruye</Anotacion>. Cada tres meses, una cantidad de monedas se
               envía a una dirección de la que nadie puede sacarlas. A eso se le llama{" "}
-              <Termino slug="quema-de-tokens"> quema</Termino>, y el objetivo declarado es bajar de los 200 millones
+              <Termino slug="quema-de-tokens">quema</Termino>, y el objetivo declarado es bajar de los 200 millones
               iniciales a 100 millones.
             </p>
             <p>
@@ -215,7 +215,7 @@ export default async function BnbPage() {
             <div className="postit-titulo">Quemar no es regalar dinero</div>
             <div className="postit-cuerpo">
               <p>Que haya menos monedas solo sube el precio si la demanda se mantiene. <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>Una quema reduce la{" "}
-              <Termino slug="oferta-circulante"> oferta</Termino>; no crea compradores.</Anotacion> Y cuando se llegue a
+              <Termino slug="oferta-circulante">oferta</Termino>; no crea compradores.</Anotacion> Y cuando se llegue a
               100 millones, las quemas trimestrales se acaban.</p>
             </div>
           </Postit>
@@ -234,7 +234,7 @@ export default async function BnbPage() {
             <p>
               BNB Chain es una copia adaptada de <Link href="/guias/ethereum">Ethereum</Link>. Usa las mismas
               direcciones, las mismas carteras y el mismo tipo de{" "}
-              <Termino slug="smart-contract"> contratos inteligentes</Termino>. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>La diferencia está en quién la
+              <Termino slug="smart-contract">contratos inteligentes</Termino>. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>La diferencia está en quién la
               mantiene.</Anotacion>
             </p>
             <p>

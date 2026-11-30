@@ -15,50 +15,12 @@
 
 .gbc-tl-desc { font-size: 15px; font-weight: 600; color: var(--tinta-2); line-height: 1.6; }
 
-/* ── Tarjetas de estudio que giran (GuideFlashcards.tsx) ── */
-.gbc-fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; margin-top: 22px; }
-
-.gbc-fc-outer { perspective: 1000px; }
-
-.gbc-wrap .gbc-fc { display: grid; width: 100%; cursor: var(--puntero-mano, pointer); border: none; background: transparent; padding: 0 0 6px; user-select: none; font: inherit; text-align: left; color: inherit; -webkit-tap-highlight-color: transparent; }
-
-/* El giro, el ladeo con el ratón y el hundido al pulsar: giro.css (useGiro.ts). */
-
-.gbc-wrap .gbc-fc:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; border-radius: 22px; }
-
-.gbc-fc-front, .gbc-fc-back { grid-area: 1/1; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; min-height: 150px; box-sizing: border-box; }
-
-.gbc-fc-front { background: var(--papel); box-shadow: 0 6px 0 var(--gris-o); }
-
-/* El dorso en cielo suave: la definición es un párrafo y en blanco sobre cielo no se leería. */
-.gbc-fc-back { background: var(--cielo-s); box-shadow: 0 6px 0 var(--cielo); transform: rotateY(180deg); }
-
-.gbc-fc-term { font-family: var(--letra-titular); font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; color: var(--tinta); flex-shrink: 0; }
-
-.gbc-fc-def { font-size: 14px; font-weight: 700; color: var(--tinta); line-height: 1.55; flex: 1; }
-
-.gbc-fc-hint { font-family: var(--letra-mano); font-size: 20px; font-weight: 600; line-height: 1.1; color: var(--cielo-o); flex-shrink: 0; }
-
 @media (max-width: 768px) {
   .gbc-tl-yr { width: 42px; font-size: 12px; }
 }
 
 @media (max-width: 640px) {
-  .gbc-fc-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .gbc-fc-front, .gbc-fc-back { padding: 14px; min-height: 0; border-radius: 18px; }
-  .gbc-fc-term { font-size: 17px; }
-  .gbc-fc-def { font-size: 13.5px; line-height: 1.5; }
-  .gbc-fc-hint { font-size: 17px; }
   .gbc-tl-item { gap: 10px; }
-}
-
-/* En el móvil, una tarjeta por fila: a dos columnas la definición quedaba en
-   letra de 12 px y en renglones de tres palabras. */
-@media (max-width: 480px) {
-  .gbc-fc-grid { grid-template-columns: 1fr; }
-  .gbc-fc-front, .gbc-fc-back { padding: 16px 18px; }
-  .gbc-fc-term { font-size: 19px; }
-  .gbc-fc-def { font-size: 15px; line-height: 1.55; }
 }
 
 /* ── Gráficas SVG (GuideCharts.tsx, GuideDefiChart.tsx). El marco es el común .gbc-chart-wrap ── */
@@ -304,4 +266,15 @@
   .bcq-candado, .bcq-relleno { transition: none; }
   .bcq-temblando { animation: none; }
   .bcq-matriz { display: none; }
+}
+
+/* Nada blanco sobre blanco (30-11-2026, revisión de las guías publicadas): las
+   piezas propias, en el pastel de su papel, con borde y canto de su color. */
+.bc-mine {
+  background: color-mix(in srgb, var(--lila) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lila) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o));
+}
+.bcq {
+  background: color-mix(in srgb, var(--lila) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lila) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o));
 }

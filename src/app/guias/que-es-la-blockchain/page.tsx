@@ -6,7 +6,6 @@ import { createClient } from "@/lib/supabase/server";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideHeroStats from "@/components/GuideHeroStats";
-import GuideFlashcards from "./GuideFlashcards";
 import GuideCharts from "./GuideCharts";
 import GuideQuiz from "./GuideQuiz";
 import GuideMineBlock from "./GuideMineBlock";
@@ -15,7 +14,7 @@ import GuideQuantumGame from "@/components/GuideQuantumGame";
 import GuideAnimatedStat from "@/components/GuideAnimatedStat";
 import GuideSpotlightCards from "@/components/GuideSpotlightCards";
 import GuideInteractions from "@/components/GuideInteractions";
-import GuideFlipCards from "@/components/GuideFlipCards";
+import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -36,30 +35,81 @@ export const metadata: Metadata = {
   },
 };
 
-const BLOCK_FLOW_CARDS = [
+const GLOSARIO_CARDS: TarjetaGiro[] = [
   {
-    title: "1. La transacción",
-    frontText: "Alice quiere enviar 0.5 BTC a Bob. Firma la transacción con su clave privada...",
-    backText1: "Es una prueba matemática de que ella autoriza el movimiento sin revelar la clave.",
-    backText2: "La transacción se emite a la red de miles de nodos que la validan: ¿Tiene Alice saldo suficiente? ¿La firma es válida?",
+    titulo: "Blockchain",
+    frente: "¿Qué es, en una línea?",
+    idea: "Un **registro compartido** de bloques encadenados.",
+    puntos: ["Cada bloque va unido al anterior con **criptografía**.", "**Nadie** lo controla en solitario."],
   },
   {
-    title: "2. El bloque",
-    frontText: "Las transacciones válidas se agrupan en un bloque...",
-    backText1: "El bloque incluye: versión, hash del bloque anterior, árbol Merkle, marca de tiempo y nonce.",
-    backText2: "El hash del bloque es la huella digital. Si cambias una coma, el hash cambia por completo.",
+    titulo: "Hash",
+    frente: "La huella digital de un dato",
+    idea: "Convierte cualquier dato en una **cadena de longitud fija**.",
+    puntos: ["Cambia **un solo byte** y el hash cambia entero.", "Así se detecta **cualquier alteración**."],
   },
   {
-    title: "3. El consenso",
-    frontText: "La red debe ponerse de acuerdo sobre cuál es el siguiente bloque verdadero...",
-    backText1: "Proof of Work (Bitcoin): Los mineros compiten resolviendo un puzzle matemático. El primero lo añade.",
-    backText2: "Proof of Stake (Ethereum): Validadores depositan ETH como garantía. Seleccionados aleatoriamente.",
+    titulo: "Nodo",
+    frente: "Cada ordenador de la red",
+    idea: "Un participante que **guarda una copia** de la blockchain.",
+    puntos: ["Comprueba que las transacciones **son válidas**.", "Cuantos más nodos, **más difícil de tumbar**."],
   },
   {
-    title: "4. La inmutabilidad",
-    frontText: "Una vez en la cadena, ¿se puede alterar el registro?",
-    backText1: "Si un atacante quisiera alterar el bloque 700.000, tendría que recalcular ese y todos los posteriores.",
-    backText2: "En Bitcoin, eso requiere más del 51% del hashrate global. Coste: miles de millones de dólares en hardware y luz.",
+    titulo: "Consenso",
+    frente: "¿Quién decide qué es verdad?",
+    idea: "Cómo la red **se pone de acuerdo** sin un árbitro.",
+    puntos: ["Todos acaban con **el mismo registro**.", "Las dos vías más usadas: **trabajo** y **participación**."],
+  },
+  {
+    titulo: "Proof of Work",
+    frente: "Competir con potencia de cálculo",
+    idea: "Para añadir un bloque hay que **resolver un acertijo** costoso.",
+    puntos: ["Gasta **mucha electricidad**: eso lo protege.", "Es el sistema de **Bitcoin**."],
+  },
+  {
+    titulo: "Smart Contract",
+    frente: "Un programa que se cumple solo",
+    idea: "Código en la blockchain que **se ejecuta solo**.",
+    puntos: ["Sus condiciones **no se pueden cambiar** una vez publicado.", "Si el código tiene un fallo, **el fallo también se cumple**."],
+  },
+  {
+    titulo: "Wallet",
+    frente: "Dónde «guardas» tus criptos",
+    idea: "Un programa que **gestiona tus claves** y firma por ti.",
+    puntos: ["**No guarda monedas**: guarda las claves.", "Quien tiene la clave, **tiene el dinero**."],
+  },
+  {
+    titulo: "DeFi",
+    frente: "Finanzas sin banco",
+    idea: "**Finanzas descentralizadas**: préstamos, cambios y ahorro sin bancos.",
+    puntos: ["Funciona con **contratos inteligentes**.", "Sin intermediario, pero también **sin a quién reclamar**."],
+  },
+];
+
+const BLOCK_FLOW_CARDS: TarjetaGiro[] = [
+  {
+    titulo: "La transacción",
+    frente: "Alice envía 0,5 BTC a Bob",
+    idea: "Alice **firma** el envío con su **clave privada**.",
+    puntos: ["La firma prueba que lo autoriza **sin revelar la clave**.", "Los nodos comprueban **saldo y firma**."],
+  },
+  {
+    titulo: "El bloque",
+    frente: "Las transacciones se agrupan",
+    idea: "Las válidas se meten en un **bloque** con su huella.",
+    puntos: ["Lleva el **hash del bloque anterior**: así se encadenan.", "Si cambias **una coma**, la huella cambia entera."],
+  },
+  {
+    titulo: "El consenso",
+    frente: "¿Cuál es el bloque bueno?",
+    idea: "La red **se pone de acuerdo** en el siguiente bloque.",
+    puntos: ["**Prueba de trabajo**: los mineros compiten con cálculo.", "**Prueba de participación**: validadores con dinero en garantía."],
+  },
+  {
+    titulo: "La inmutabilidad",
+    frente: "¿Se puede cambiar el pasado?",
+    idea: "Alterar un bloque obliga a **rehacer todos los siguientes**.",
+    puntos: ["En Bitcoin haría falta **más del 51 %** de la potencia.", "Costaría **miles de millones** en máquinas y luz."],
   },
 ];
 
@@ -166,7 +216,7 @@ export default async function QueEsLaBlockchainPage() {
       {/* ── SECTION 1: ORIGEN ── FREE */}
       <section id="origen" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Sección 1 <span className="gbc-free-pill">Gratis</span></div>
+          <div className="gbc-ey">Sección 1</div>
           <h2 className="gbc-title">El origen: un problema de confianza de 5.000 años</h2>
           <div className="gbc-body">
             <p>
@@ -212,7 +262,7 @@ export default async function QueEsLaBlockchainPage() {
       {/* ── SECTION 2: CÓMO FUNCIONA ── FREE */}
       <section id="como-funciona" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Sección 2 <span className="gbc-free-pill">Gratis</span></div>
+          <div className="gbc-ey">Sección 2</div>
           <h2 className="gbc-title">Cómo funciona: bloques, hashes y consenso</h2>
           <div className="gbc-body">
             <p>
@@ -221,7 +271,7 @@ export default async function QueEsLaBlockchainPage() {
             </p>
           </div>
 
-          <GuideFlipCards cards={BLOCK_FLOW_CARDS} />
+          <GuideFlipCards cards={BLOCK_FLOW_CARDS} tipo="paso" />
 
           <Postit color="amarillo" giro={-1.5}>
             <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" semilla={4} animar={false} />
@@ -301,8 +351,8 @@ export default async function QueEsLaBlockchainPage() {
       <section id="flashcards" className="gbc-fc-section">
         <div className="gbc-gc">
           <div className="gbc-ey">Flashcards</div>
-          <h2 className="gbc-title">Terminos clave — haz click para ver la definición</h2>
-          <GuideFlashcards />
+          <h2 className="gbc-title">Términos clave</h2>
+          <GuideFlipCards cards={GLOSARIO_CARDS} />
         </div>
       </section>
 

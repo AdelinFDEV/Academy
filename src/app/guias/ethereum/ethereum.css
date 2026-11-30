@@ -6,8 +6,8 @@
 .eth-formula strong { font-weight: 900; }
 
 /* ── Calculadora de gas ── */
-.eth-gas { margin-top: 24px; padding: 26px; border-radius: 26px; background: var(--papel); box-shadow: 0 6px 0 var(--gris-o); color: var(--tinta); }
-.eth-gas-titulo { display: inline-block; margin: 0 0 18px; padding: 6px 12px; border-radius: 10px; background: var(--cielo-s); font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cielo-o); }
+/* El marco (mesa de trabajo) es el común de las prácticas: Practica.tsx (30-11-2026). */
+.eth-gas { color: var(--tinta); }
 
 /* Las tres operaciones son un segmentado de teclas pequeñas: la elegida en cielo,
    las otras blancas (aria-pressed).
@@ -43,7 +43,8 @@
 
 /* ── Los tres errores (coral = fallo) ── */
 .eth-errores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
-.eth-error { position: relative; padding: 22px 20px 20px; border-radius: 20px; background: var(--papel); box-shadow: 0 5px 0 var(--gris-o); color: var(--tinta); }
+/* Errores caros: coral suave, el color de lo que sale mal (30-11-2026: blancas, se camuflaban con la hoja). */
+.eth-error { position: relative; padding: 22px 20px 20px; border-radius: 20px; background: color-mix(in srgb, var(--coral) 9%, var(--papel)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--coral) 30%, var(--papel)), 0 5px 0 color-mix(in srgb, var(--coral) 40%, var(--gris-o)); color: var(--tinta); }
 .eth-error-n { position: relative; display: grid; place-items: center; width: 40px; height: 40px; font-family: var(--letra-titular); font-size: 22px; font-weight: 800; line-height: 1; color: var(--coral-o); }
 .eth-error h3 { margin: 16px 0 8px; font-family: var(--letra-titular); font-size: 20px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
 .eth-error p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.65; color: var(--tinta-2); }

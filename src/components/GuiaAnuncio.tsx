@@ -120,8 +120,8 @@ function Figura({ imagen }: { imagen: Imagen }) {
  * El anuncio entero va en el pastel de su color, para que no se confunda con
  * la hoja blanca de la guía; el botón es siempre la tecla naranja.
  */
-// Sobre menta, cielo y amarillo el texto va en tinta; sobre los demás, en blanco.
-const TINTA_ENCIMA = new Set(["menta", "cielo", "amarillo"]);
+// Sobre menta, cielo, amarillo y naranja el texto va en tinta (naranja, 30-11-2026: en blanco no se leía); sobre los demás, en blanco.
+const TINTA_ENCIMA = new Set(["menta", "cielo", "amarillo", "naranja"]);
 
 const COLOR: Record<ProductoAnuncio, string> = {
   diario: "azul",

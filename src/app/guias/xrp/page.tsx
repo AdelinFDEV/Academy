@@ -7,7 +7,7 @@ import SiteNav from "@/components/SiteNav";
 import GuideHeroStats from "@/components/GuideHeroStats";
 import GuideAnimatedStat from "@/components/GuideAnimatedStat";
 import GuideSpotlightCards from "@/components/GuideSpotlightCards";
-import GuideFlipCards from "@/components/GuideFlipCards";
+import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
@@ -59,69 +59,69 @@ const USES = [
   { icon: "⚡", title: "Micropagos y DEX nativo", desc: "El XRPL tiene un exchange descentralizado integrado desde su diseño y comisiones minúsculas, lo que lo hace apto para micropagos e intercambios directos entre activos.", ex: "DEX on-ledger, micropagos" },
 ];
 
-const GLOSSARY_CARDS = [
+const GLOSSARY_CARDS: TarjetaGiro[] = [
   {
-    title: "XRP Ledger (XRPL)",
-    frontText: "La blockchain donde vive XRP...",
-    backText1: "Una blockchain pública, descentralizada y de código abierto, lanzada en 2012, diseñada para pagos: rápida, barata y con muy bajo consumo energético.",
-    backText2: "Existe con independencia de la empresa Ripple: cualquiera puede ejecutar un validador o construir sobre ella.",
+    titulo: "XRP Ledger (XRPL)",
+    frente: "¿Dónde vive XRP?",
+    idea: "Una blockchain **pública** pensada para **pagos rápidos y baratos**.",
+    puntos: ["Funciona desde **2012** y gasta muy poca energía.", "Es **independiente de Ripple**: cualquiera puede validar o construir en ella."],
   },
   {
-    title: "RPCA (consenso)",
-    frontText: "Cómo se ponen de acuerdo sin minar...",
-    backText1: "El Ripple Protocol Consensus Algorithm: en lugar de prueba de trabajo, un conjunto de validadores propone y compara versiones del ledger hasta que coinciden.",
-    backText2: "Cuando una supermayoría (en torno al 80%) está de acuerdo, el ledger se cierra. Por eso confirma en segundos y gasta poquísima energía.",
+    titulo: "RPCA (consenso)",
+    frente: "¿Cómo se ponen de acuerdo sin minar?",
+    idea: "Los validadores **comparan versiones** del registro hasta coincidir.",
+    puntos: ["Con un **80 % de acuerdo**, el registro se cierra.", "Por eso confirma **en segundos** y casi sin gastar luz."],
   },
   {
-    title: "UNL (Unique Node List)",
-    frontText: "En quién confía cada nodo...",
-    backText1: "La lista de validadores en los que un nodo concreto confía para llegar a consenso. Cada operador elige su UNL.",
-    backText2: "Si las UNL de la red se solapan lo suficiente, todos convergen en el mismo ledger. La composición de estas listas es clave en el debate sobre la descentralización.",
+    titulo: "UNL (Unique Node List)",
+    frente: "¿En quién confía cada nodo?",
+    idea: "La **lista de validadores** en los que confía un nodo.",
+    puntos: ["Cada operador **elige la suya**.", "Cómo se reparten estas listas es la clave del debate sobre la **descentralización**."],
   },
   {
-    title: "Validador",
-    frontText: "Quien mantiene la red honesta...",
-    backText1: "Un servidor que participa en el consenso proponiendo y confirmando transacciones. No cobra recompensa de bloque como un minero.",
-    backText2: "Los ejecutan universidades, empresas, exchanges e individuos. Su independencia es lo que sostiene la confianza en el XRPL.",
+    titulo: "Validador",
+    frente: "¿Quién mantiene la red honesta?",
+    idea: "Un servidor que **propone y confirma** las transacciones.",
+    puntos: ["A diferencia de un minero, **no cobra** recompensa por bloque.", "Los llevan **universidades, empresas y particulares**."],
   },
   {
-    title: "Escrow",
-    frontText: "El candado sobre el XRP de Ripple...",
-    backText1: "Un mecanismo del propio XRPL que bloquea XRP y solo lo libera según reglas de tiempo. Ripple metió gran parte de su XRP en escrow.",
-    backText2: "Cada mes se libera un tramo y lo no usado se vuelve a bloquear. Da previsibilidad a la oferta, pero también evidencia cuánto XRP controla Ripple.",
+    titulo: "Escrow",
+    frente: "El candado sobre el XRP de Ripple",
+    idea: "Un mecanismo que **bloquea XRP** y lo suelta por fechas.",
+    puntos: ["Cada mes se libera un tramo; **lo que no se usa, vuelve** al candado.", "Da previsibilidad, pero muestra **cuánto XRP controla Ripple**."],
   },
   {
-    title: "Moneda puente (bridge)",
-    frontText: "El papel de XRP en un pago...",
-    backText1: "XRP se usa como activo intermedio: dólar → XRP → euro, por ejemplo. Se mueve en segundos y evita mantener saldos prefinanciados en cada divisa.",
-    backText2: "Es la base del On-Demand Liquidity (ODL): liquidez justo cuando se necesita, sin capital inmovilizado por el mundo.",
+    titulo: "Moneda puente (bridge)",
+    frente: "¿Qué papel juega XRP en un pago?",
+    idea: "Hace de **intermediario**: dólar → XRP → euro, en segundos.",
+    puntos: ["Evita tener **dinero parado** en cada divisa.", "Es la base de **On-Demand Liquidity (ODL)**."],
   },
 ];
 
-const RISK_CARDS = [
+const RISK_CARDS: TarjetaGiro[] = [
   {
-    title: "Centralización e influencia de Ripple",
-    frontText: "El punto más criticado...",
-    backText1: "Ripple ha poseído una porción enorme del suministro de XRP y durante años tuvo mucho peso en la lista de validadores recomendada por defecto.",
-    backText2: "Aunque el consenso lo ejecutan validadores independientes, esa concentración choca con el ideal de una red sin actores dominantes.",
+    titulo: "Centralización e influencia de Ripple",
+    frente: "El punto más criticado",
+    idea: "Una sola empresa **pesa demasiado** en XRP.",
+    puntos: ["Ripple ha tenido **gran parte del suministro**.", "Y durante años, mucho peso en la **lista de validadores por defecto**."],
   },
   {
-    title: "Dependencia del escrow y las ventas",
-    frontText: "Una oferta que gotea desde arriba...",
-    backText1: "Cada mes se libera XRP desde el escrow de Ripple. Las ventas de la empresa han sido señaladas como presión vendedora sobre el precio.",
-    backText2: "La salud del ecosistema ha estado muy ligada a las decisiones de una sola compañía, algo atípico frente a criptos más difusas.",
+    titulo: "Dependencia del escrow y las ventas",
+    frente: "Una oferta que gotea desde arriba",
+    idea: "Las ventas de Ripple pueden **presionar el precio**.",
+    puntos: ["Cada mes sale XRP **del escrow**.", "El ecosistema depende de las **decisiones de una compañía**."],
   },
   {
-    title: "Incertidumbre regulatoria",
-    frontText: "Tras la SEC, no todo está cerrado...",
-    backText1: "El fallo de 2023 fue una victoria parcial, pero el estatus legal de los criptoactivos sigue evolucionando en EE. UU. y otras jurisdicciones.",
-    backText2: "Cambios regulatorios futuros pueden afectar cómo se usa, cotiza o lista XRP, especialmente por su fuerte enfoque en instituciones financieras.",
+    titulo: "Incertidumbre regulatoria",
+    frente: "Tras la SEC, no todo está cerrado",
+    idea: "El fallo de 2023 fue una **victoria solo parcial**.",
+    puntos: ["Las leyes cripto **siguen cambiando** en EE. UU. y fuera.", "Un cambio puede afectar a **cómo se usa o cotiza** XRP."],
   },
   {
-    title: "Competencia en su propio terreno",
-    frontText: "Los pagos globales están en disputa...",
-    backText1: "Las stablecoins (USDT, USDC), las mejoras de SWIFT, otras blockchains de pagos y las CBDCs compiten por el mismo problema que XRP quiere resolver.",
-    backText2: "Que XRP mantenga su propuesta de valor como moneda puente depende de conseguir adopción real frente a alternativas que avanzan rápido.",
+    titulo: "Competencia en su propio terreno",
+    frente: "Los pagos globales están en disputa",
+    idea: "Otros quieren **resolver el mismo problema**.",
+    puntos: ["Stablecoins, **SWIFT renovado**, otras blockchains y monedas de bancos centrales.", "XRP necesita **adopción real** para no quedarse atrás."],
   },
 ];
 
@@ -186,7 +186,7 @@ export default async function XrpPage() {
       {/* ── SECCIÓN 1: EL PROBLEMA ── FREE */}
       <section id="problema" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Sección 1 <span className="gbc-free-pill">Gratis</span></div>
+          <div className="gbc-ey">Sección 1</div>
           <h2 className="gbc-title">El problema: mover dinero entre países es lento y caro</h2>
           <div className="gbc-body">
             <p>
@@ -229,7 +229,7 @@ export default async function XrpPage() {
       {/* ── SECCIÓN 2: CÓMO FUNCIONA ── FREE */}
       <section id="como-funciona" className="gbc-section">
         <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Sección 2 <span className="gbc-free-pill">Gratis</span></div>
+          <div className="gbc-ey">Sección 2</div>
           <h2 className="gbc-title">Cómo funciona: consenso sin minería</h2>
           <div className="gbc-body">
             <p>
@@ -339,7 +339,7 @@ export default async function XrpPage() {
       <section id="glosario" className="gbc-fc-section">
         <div className="gbc-gc">
           <div className="gbc-ey">Glosario</div>
-          <h2 className="gbc-title">Términos clave — haz clic para ver la definición</h2>
+          <h2 className="gbc-title">Términos clave</h2>
           <GuideFlipCards cards={GLOSSARY_CARDS} />
         </div>
       </section>
@@ -392,8 +392,8 @@ export default async function XrpPage() {
           </div>
 
           <div className="gbc-fc-section" style={{ padding: 0 }}>
-            <h3 className="gbc-title" style={{ fontSize: 20, marginTop: 8 }}>Radar de riesgos — haz clic en cada tarjeta</h3>
-            <GuideFlipCards cards={RISK_CARDS} />
+            <h3 className="gbc-title" style={{ fontSize: 20, marginTop: 8 }}>Radar de riesgos</h3>
+            <GuideFlipCards cards={RISK_CARDS} tipo="riesgo" />
           </div>
 
           <Postit color="coral" giro={1.5} className="xrp-nota">

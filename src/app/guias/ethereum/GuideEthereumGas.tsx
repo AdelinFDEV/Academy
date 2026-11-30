@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Tecla from "@/components/cuaderno/Tecla";
+import { Fuel } from "lucide-react";
+import Practica from "@/components/guias/Practica";
 
 /**
  * Calculadora de gas de la guía de Ethereum. La cuenta es la del texto:
@@ -33,8 +35,8 @@ export default function GuideEthereumGas() {
   const enEuros = enEth * limpiar(precio, 1_000_000);
 
   return (
+    <Practica titulo="Calculadora de comisiones" icono={<Fuel size={18} strokeWidth={2.4} />}>
     <div className="eth-gas">
-      <p className="eth-gas-titulo">Calculadora de comisiones</p>
 
       <div className="eth-gas-ops" role="group" aria-label="Operación">
         {OPERACIONES.map((o) => (
@@ -71,5 +73,6 @@ export default function GuideEthereumGas() {
         Los dos precios son de ejemplo: cámbialos por los de hoy. El gas de «token» y de «cambiar» es orientativo.
       </p>
     </div>
+    </Practica>
   );
 }

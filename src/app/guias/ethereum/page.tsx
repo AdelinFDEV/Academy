@@ -229,7 +229,7 @@ export default async function EthereumPage() {
           <div className="gbc-body">
             <p>
               Hasta 2022, Ethereum se validaba con minería, la misma{" "}
-              <Termino slug="prueba-de-trabajo"> prueba de trabajo</Termino> de Bitcoin: ordenadores gastando
+              <Termino slug="prueba-de-trabajo">prueba de trabajo</Termino> de Bitcoin: ordenadores gastando
               electricidad para ganarse el derecho a escribir el siguiente bloque. El 15 de septiembre de 2022, en
               una actualización llamada <strong><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta>The Merge</Anotacion></strong>, la red cambió de sistema sin detenerse.
             </p>
@@ -242,7 +242,7 @@ export default async function EthereumPage() {
             </p>
             <p>
               Montar un validador propio pide 32 ETH y un ordenador encendido siempre. Para el resto existe el{" "}
-              <Termino slug="staking"> staking</Termino> <Termino slug="delegacion">delegado</Termino>: dejas tu ETH a un servicio que lo junta con el
+              <Termino slug="staking">staking</Termino> <Termino slug="delegacion">delegado</Termino>: dejas tu ETH a un servicio que lo junta con el
               de otros y reparte lo que gana, quedándose una comisión.
             </p>
           </div>
@@ -340,7 +340,7 @@ export default async function EthereumPage() {
               <span className="eth-error-n"><SimboloEstudio tipo="aro" color="coral" className="eth-error-aro" semilla={21} animar={false} />1</span>
               <h3><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1}>Enviar por la red equivocada</Anotacion></h3>
               <p>La misma dirección sirve en Ethereum y en sus capas 2, así que es fácil retirar de un{" "}
-              <Termino slug="exchange"> exchange</Termino> por una red y esperar el dinero en otra. <SimboloEstudio tipo="check" color="menta" className="eth-error-check" animar={false} />Antes de
+              <Termino slug="exchange">exchange</Termino> por una red y esperar el dinero en otra. <SimboloEstudio tipo="check" color="menta" className="eth-error-check" animar={false} />Antes de
               enviar, comprueba que la red de salida y la de llegada son la misma, y manda primero una cantidad
               pequeña de prueba.</p>
             </div>
@@ -357,7 +357,7 @@ export default async function EthereumPage() {
               <p>Para usar una aplicación, primero le das permiso para mover tus tokens. Muchas piden permiso
               ilimitado, y ese permiso sigue vivo cuando ya no la usas. Si la aplicación resulta ser una estafa
               o la atacan, pueden vaciarte esa moneda. <SimboloEstudio tipo="flecha" color="azul" className="eth-error-check" giro={-30} semilla={6} animar={false} />Es lo que explica la ficha de la{" "}
-              <Termino slug="aprobacion-de-token"> aprobación de tokens</Termino>.</p>
+              <Termino slug="aprobacion-de-token">aprobación de tokens</Termino>.</p>
             </div>
           </div>
         </div>

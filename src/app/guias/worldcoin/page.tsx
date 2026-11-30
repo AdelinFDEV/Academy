@@ -8,7 +8,7 @@ import SiteNav from "@/components/SiteNav";
 import GuideHeroStats from "@/components/GuideHeroStats";
 import GuideAnimatedStat from "@/components/GuideAnimatedStat";
 import GuideSpotlightCards from "@/components/GuideSpotlightCards";
-import GuideFlipCards from "@/components/GuideFlipCards";
+import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
@@ -61,69 +61,69 @@ const USES = [
   { icon: "🤖", title: "Distinguir humano de IA", desc: "En la era de los deepfakes y los agentes de IA, World ID certifica que hay una persona real detrás de una cuenta o publicación.", ex: "Redes sociales, foros" },
 ];
 
-const GLOSSARY_CARDS = [
+const GLOSSARY_CARDS: TarjetaGiro[] = [
   {
-    title: "El Orb",
-    frontText: "El dispositivo esférico que escanea tu iris para verificarte...",
-    backText1: "Un aparato biométrico del tamaño de un balón que fotografía el patrón único de tu iris con cámaras infrarrojas.",
-    backText2: "Convierte esa imagen en un código matemático (hash) y, según Tools for Humanity, borra la imagen original tras procesarla.",
+    titulo: "El Orb",
+    frente: "La esfera que escanea tu iris",
+    idea: "Un aparato que **fotografía tu iris** para verificarte.",
+    puntos: ["Convierte la imagen en un **código matemático** (hash).", "Según Tools for Humanity, **borra la foto** tras procesarla."],
   },
   {
-    title: "World ID",
-    frontText: "Tu pasaporte de \"humano único\" en internet...",
-    backText1: "Una credencial criptográfica que certifica que eres una persona real y que no te has verificado dos veces.",
-    backText2: "No contiene tu nombre ni tus datos — solo prueba el hecho de que eres un humano único, mediante pruebas de conocimiento cero.",
+    titulo: "World ID",
+    frente: "Tu pasaporte de «humano único»",
+    idea: "Una credencial que prueba que eres **una persona real**.",
+    puntos: ["Y que **no te has verificado dos veces**.", "**No lleva tu nombre**: usa pruebas de conocimiento cero."],
   },
   {
-    title: "Proof of Personhood",
-    frontText: "El problema que Worldcoin intenta resolver...",
-    backText1: "Cómo demostrar en internet que eres una persona real y no un bot, un script o una IA, sin depender de un DNI centralizado.",
-    backText2: "Es el equivalente digital de mostrar tu cara — pero verificable matemáticamente y sin intermediarios.",
+    titulo: "Proof of Personhood",
+    frente: "El problema que quiere resolver",
+    idea: "Demostrar en internet que **no eres un bot**.",
+    puntos: ["Sin depender de un **DNI centralizado**.", "Como enseñar la cara, pero **verificable con matemáticas**."],
   },
   {
-    title: "Sybil attack",
-    frontText: "El ataque que Worldcoin quiere hacer imposible...",
-    backText1: "Cuando una sola persona crea miles de identidades falsas para acaparar votos, airdrops o recursos que deberían repartirse entre muchos.",
-    backText2: "World ID lo bloquea porque cada iris humano solo puede generar un World ID válido.",
+    titulo: "Sybil attack",
+    frente: "El ataque que quiere hacer imposible",
+    idea: "Una persona crea **miles de identidades falsas**.",
+    puntos: ["Para acaparar **votos, airdrops o recursos**.", "Con World ID, **cada iris da un solo ID**."],
   },
   {
-    title: "Tools for Humanity",
-    frontText: "La empresa detrás de Worldcoin...",
-    backText1: "Fundada en 2019 por Sam Altman (CEO de OpenAI), Alex Blania y Max Novendstern.",
-    backText2: "Ha recaudado más de $250M de fondos como a16z, Bain Capital Crypto y Khosla Ventures.",
+    titulo: "Tools for Humanity",
+    frente: "La empresa detrás de Worldcoin",
+    idea: "Fundada en **2019** por **Sam Altman** y otros dos socios.",
+    puntos: ["Altman es el CEO de **OpenAI**.", "Ha recaudado **más de 250 millones** de dólares."],
   },
   {
-    title: "World Chain",
-    frontText: "Dónde vive el token WLD...",
-    backText1: "Una Layer 2 de Ethereum construida sobre OP Stack (la tecnología de Optimism), dentro de la Superchain.",
-    backText2: "Prioriza las transacciones de usuarios verificados con World ID frente al tráfico de bots.",
+    titulo: "World Chain",
+    frente: "Dónde vive el token WLD",
+    idea: "Una **capa 2 de Ethereum** hecha con OP Stack.",
+    puntos: ["Forma parte de la **Superchain** de Optimism.", "**Da prioridad** a los usuarios verificados frente a los bots."],
   },
 ];
 
-const COUNTRY_CARDS = [
+const COUNTRY_CARDS: TarjetaGiro[] = [
   {
-    title: "🇰🇪 Kenia",
-    frontText: "El primer país en frenar a Worldcoin, en agosto de 2023...",
-    backText1: "El gobierno suspendió el registro de Orbs por preocupaciones sobre seguridad de datos y por las largas colas de gente pobre buscando cobrar la recompensa.",
-    backText2: "Se reanudó parcialmente en 2024 bajo condiciones más estrictas de supervisión.",
+    titulo: "🇰🇪 Kenia",
+    frente: "El primero en frenarlo, en 2023",
+    idea: "Suspendió los Orbs por **seguridad de los datos**.",
+    puntos: ["Preocupaban las **colas de gente pobre** por la recompensa.", "Se reanudó en 2024 **con más control**."],
   },
   {
-    title: "🇪🇸 España",
-    frontText: "La Agencia de Protección de Datos actuó en marzo de 2024...",
-    backText1: "La AEPD ordenó una medida cautelar urgente para detener el procesamiento de datos biométricos, citando riesgo para menores y falta de consentimiento informado claro.",
-    backText2: "La prohibición temporal fue recurrida y parcialmente revisada por tribunales españoles meses después.",
+    titulo: "🇪🇸 España",
+    frente: "La AEPD actuó en marzo de 2024",
+    idea: "Paró el uso de **datos biométricos** de forma urgente.",
+    puntos: ["Por riesgo para **menores** y consentimiento poco claro.", "La medida se **recurrió** ante los tribunales."],
   },
   {
-    title: "🇭🇰 Hong Kong",
-    frontText: "Prohibición directa por parte del regulador de privacidad...",
-    backText1: "La Oficina del Comisionado de Privacidad declaró la recogida de datos biométricos \"excesiva\" e innecesaria para el fin declarado.",
-    backText2: "Ordenó a Worldcoin cesar operaciones y borrar los datos ya recogidos de residentes de Hong Kong.",
+    titulo: "🇭🇰 Hong Kong",
+    frente: "Prohibición directa",
+    idea: "El regulador vio la recogida de iris **excesiva**.",
+    puntos: ["Ordenó **cesar operaciones**.", "Y **borrar los datos** de los residentes."],
   },
   {
-    title: "🇵🇹 Portugal / 🇫🇷 Francia",
-    frontText: "Investigaciones abiertas por las autoridades de protección de datos...",
-    backText1: "Portugal impuso restricciones temporales al procesamiento de datos de menores. La CNIL francesa cuestionó la legalidad del consentimiento y la compensación económica por datos biométricos.",
-    backText2: "Ambos casos reflejan la misma tensión: ¿es válido \"pagar\" a alguien por sus datos biométricos más sensibles?",
+    titulo: "🇵🇹 Portugal / 🇫🇷 Francia",
+    frente: "Investigaciones abiertas",
+    idea: "Ambos cuestionan **pagar a cambio del iris**.",
+    puntos: ["Portugal limitó los datos de **menores**.", "Francia duda de que ese **consentimiento sea válido**."],
   },
 ];
 
@@ -187,7 +187,7 @@ export default async function WorldcoinPage() {
       {/* ── SECCIÓN 1: ORIGEN ── FREE */}
       <section id="origen" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Sección 1 <span className="gbc-free-pill">Gratis</span></div>
+          <div className="gbc-ey">Sección 1</div>
           <h2 className="gbc-title">El problema que Sam Altman quiere resolver: ¿quién es humano?</h2>
           <div className="gbc-body">
             <p>
@@ -226,7 +226,7 @@ export default async function WorldcoinPage() {
       {/* ── SECCIÓN 2: CÓMO FUNCIONA ── FREE */}
       <section id="como-funciona" className="gbc-section">
         <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Sección 2 <span className="gbc-free-pill">Gratis</span></div>
+          <div className="gbc-ey">Sección 2</div>
           <h2 className="gbc-title">Cómo funciona: el Orb, World ID y World Chain</h2>
           <div className="gbc-body">
             <p>
@@ -321,7 +321,7 @@ export default async function WorldcoinPage() {
       <section id="flashcards" className="gbc-fc-section">
         <div className="gbc-gc">
           <div className="gbc-ey">Glosario</div>
-          <h2 className="gbc-title">Términos clave — haz clic para ver la definición</h2>
+          <h2 className="gbc-title">Términos clave</h2>
           <GuideFlipCards cards={GLOSSARY_CARDS} />
         </div>
       </section>
@@ -378,8 +378,8 @@ export default async function WorldcoinPage() {
           </div>
 
           <div className="gbc-fc-section" style={{ padding: 0 }}>
-            <h3 className="gbc-title" style={{ fontSize: 20, marginTop: 8 }}>Radar regulatorio — haz clic en cada país</h3>
-            <GuideFlipCards cards={COUNTRY_CARDS} />
+            <h3 className="gbc-title" style={{ fontSize: 20, marginTop: 8 }}>Radar regulatorio</h3>
+            <GuideFlipCards cards={COUNTRY_CARDS} tipo="riesgo" />
           </div>
 
           <Postit color="coral" giro={1.5} className="wld-nota">

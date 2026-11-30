@@ -445,3 +445,14 @@
   .footer-premium-link--pc { display: none; }
   .footer-premium-link.footer-premium-link--movil { display: flex; grid-column: 1 / -1; margin-top: 0; font-size: 13px; }
 }
+
+/* «Hazte Premium», siempre en una línea (30-11-2026, pedido por el admin: se
+   partía en dos en la columna estrecha). */
+.footer-premium-link.tecla { white-space: nowrap; }
+/* En su columna del ordenador (que puede medir solo 130 px), a lo ancho de la
+   columna y algo más compacta; si aun así no cabe, sin la corona. */
+.footer-premium-link--pc.tecla { align-self: stretch; padding-inline: 10px; letter-spacing: 0.02em; }
+@media (max-width: 1240px) {
+  .footer-premium-link--pc.tecla { font-size: 12px; }
+  .footer-premium-link--pc.tecla svg { display: none; }
+}

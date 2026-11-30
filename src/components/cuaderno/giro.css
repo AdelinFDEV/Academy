@@ -1,8 +1,8 @@
 /* El giro de una tarjeta (useGiro.ts): UNA sola animación para todas las
    tarjetas que se dan la vuelta en la web —la de estudio (TarjetaEstudio), las
-   de las guías (GuideFlipCards) y las fichas de la guía de blockchain
-   (GuideFlashcards)—, para que todas se sientan igual (pedido por el admin el
-   17-11-2026). Antes cada una tenía su transición, y las tres giraban también
+   de las guías (GuideFlipCards, la única pieza giratoria de las guías desde el
+   30-11-2026) y el resumen del Diario—, para que todas se sientan igual
+   (pedido por el admin el 17-11-2026). Antes cada una tenía su transición, y las tres giraban también
    al pasar el ratón, así que un clic con el ratón encima la devolvía al sitio.
 
    Cómo se monta:
@@ -113,12 +113,50 @@
   100% { background-position: -40% 0; opacity: 0; }
 }
 
+/* ── El golpe contra el cuaderno (30-11-2026, pedido por el admin) ──
+   Cuando la carta asienta (hacia los 0,5 s, el mismo instante del «toc» de
+   sonar("girar")), salta alrededor un destello de rayitas de cómic, del color
+   de la pieza (--giro-impacto; amarillo si no dice nada). Dos animaciones con
+   nombre distinto para que se repita en cada vuelta. */
+:where(.giro) { position: relative; }
+.giro::before {
+  content: "";
+  position: absolute;
+  inset: -22px;
+  z-index: -1;
+  border-radius: 34px;
+  padding: 22px;
+  background: repeating-conic-gradient(
+    from 4deg,
+    var(--giro-impacto, var(--amarillo)) 0 4deg,
+    transparent 4deg 15deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.giro.is-girada::before { animation: giro-golpe-a 0.55s 0.44s ease-out both; }
+.giro.is-vuelta::before { animation: giro-golpe-b 0.55s 0.44s ease-out both; }
+@keyframes giro-golpe-a {
+  0% { opacity: 0; transform: rotateY(180deg) scale(0.86); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotateY(180deg) scale(1.1); }
+}
+@keyframes giro-golpe-b {
+  0% { opacity: 0; transform: scale(0.86); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
 /* Con «reducir movimiento»: la tarjeta cambia de cara sin volar ni brillar. */
 @media (prefers-reduced-motion: reduce) {
   .giro { transition: none; }
   .giro.is-girada,
   .giro.is-vuelta { animation: none; }
-  .giro > *::after { display: none; }
+  .giro > *::after,
+  .giro::before { display: none; }
 
   .giro-zona:hover .giro,
   .giro.giro-zona:hover,

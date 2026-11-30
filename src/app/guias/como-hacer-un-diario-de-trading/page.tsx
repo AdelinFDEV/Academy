@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideHeroStats from "@/components/GuideHeroStats";
-import GuideFlipCards from "@/components/GuideFlipCards";
+import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
@@ -111,81 +111,81 @@ const PASOS_REVISION = [
   { t: "Cada 30 operaciones", d: "Desglosar por estrategia, activo, hora y ánimo. Dejar de operar lo que pierde y apuntar más de lo que gana." },
 ];
 
-const ERRORES = [
+const ERRORES: TarjetaGiro[] = [
   {
-    title: "Apuntar solo los números",
-    frontText: "El resultado no explica nada...",
-    backText1: "Con precio de entrada, salida y resultado sabes qué pasó, pero no por qué. No puedes separar una buena decisión que salió mal de una mala que salió bien.",
-    backText2: "El motivo de la entrada y si seguiste el plan son las dos columnas que convierten una lista de números en un diario.",
+    titulo: "Apuntar solo los números",
+    frente: "El resultado no explica nada",
+    idea: "Sabes **qué pasó**, pero no **por qué**.",
+    puntos: ["No distingues una **buena decisión** de un golpe de suerte.", "Apunta el **motivo** y si **seguiste el plan**."],
   },
   {
-    title: "Dejarlo en la mala racha",
-    frontText: "Justo cuando más enseña...",
-    backText1: "Casi todo el mundo deja de apuntar cuando pierde, por pura incomodidad. Las estadísticas quedan infladas y el diario se vuelve inútil.",
-    backText2: "Las pérdidas son la parte que más información da: dicen si son normales en tu método o si te has saltado tus reglas.",
+    titulo: "Dejarlo en la mala racha",
+    frente: "Justo cuando más enseña",
+    idea: "Dejar de apuntar al perder **infla tus estadísticas**.",
+    puntos: ["Las pérdidas son lo que **más información** da.", "Dicen si son normales o si **rompiste tus reglas**."],
   },
   {
-    title: "Apuntar tarde y de memoria",
-    frontText: "La memoria maquilla...",
-    backText1: "Si apuntas al final del día, el motivo de la entrada se reescribe solo con lo que pasó después. Siempre parece más razonable de lo que fue.",
-    backText2: "Apunta el porqué antes de entrar, o justo al entrar. Es un minuto, y es el único momento en que es verdad.",
+    titulo: "Apuntar tarde y de memoria",
+    frente: "La memoria maquilla",
+    idea: "El motivo se **reescribe solo** con lo que pasó después.",
+    puntos: ["Siempre parece **más razonable** de lo que fue.", "Apunta el porqué **al entrar**: es un minuto."],
   },
   {
-    title: "Sacar conclusiones con diez operaciones",
-    frontText: "Diez no son una muestra...",
-    backText1: "Con diez operaciones, un 70 % de acierto puede ser suerte y un 30 % mala racha. Cambiar de estrategia cada diez operaciones es no saber nunca cuál funciona.",
-    backText2: "Como referencia, a partir de treinta operaciones las medias empiezan a describir tu forma de operar.",
+    titulo: "Sacar conclusiones con diez operaciones",
+    frente: "Diez no son una muestra",
+    idea: "Con diez operaciones, **todo puede ser suerte**.",
+    puntos: ["Cambiar de estrategia cada diez es **no saber nunca** cuál funciona.", "Desde **treinta**, las medias empiezan a decir algo."],
   },
   {
-    title: "No medir el riesgo",
-    frontText: "Sin stop, no hay R...",
-    backText1: "Si no apuntas dónde estaba el stop, no sabes cuánto arriesgabas, y sin eso no puedes medir en múltiplos de R ni comparar operaciones.",
-    backText2: "Una ganancia de 100 € es buena si arriesgabas 50 € y mala si arriesgabas 400 €. El resultado solo se entiende al lado del riesgo.",
+    titulo: "No medir el riesgo",
+    frente: "Sin stop, no hay R",
+    idea: "Sin el stop apuntado **no sabes cuánto arriesgabas**.",
+    puntos: ["Y no puedes medir en **múltiplos de R**.", "**100 € ganados** no valen igual arriesgando 50 que 400."],
   },
   {
-    title: "Mirar solo el win rate",
-    frontText: "Acertar mucho no es ganar...",
-    backText1: "Un 75 % de acierto pierde dinero si cada pérdida borra cuatro ganancias. Es el patrón de quien cierra pronto lo que gana y aguanta lo que pierde.",
-    backText2: "El win rate se lee siempre junto a la ganancia media y la pérdida media.",
+    titulo: "Mirar solo el win rate",
+    frente: "Acertar mucho no es ganar",
+    idea: "Un **75 % de acierto** puede perder dinero.",
+    puntos: ["Pasa si **cada pérdida borra cuatro ganancias**.", "Léelo siempre con la **ganancia y pérdida medias**."],
   },
 ];
 
-const GLOSSARY_CARDS = [
+const GLOSSARY_CARDS: TarjetaGiro[] = [
   {
-    title: "Diario de trading",
-    frontText: "El registro de cómo operas...",
-    backText1: "La lista de todas tus operaciones con su riesgo, su resultado y su porqué. En inglés, trading journal.",
-    backText2: "Sirve para medir cómo operas de verdad en vez de fiarte de la memoria, que recuerda los aciertos y olvida las pérdidas.",
+    titulo: "Diario de trading",
+    frente: "El registro de cómo operas",
+    idea: "Todas tus operaciones con su **riesgo, resultado y porqué**.",
+    puntos: ["En inglés, **trading journal**.", "Mide cómo operas **de verdad**, no como lo recuerdas."],
   },
   {
-    title: "R (múltiplo de R)",
-    frontText: "Medir en lo que arriesgas...",
-    backText1: "R es lo que pierdes si salta el stop. Una operación que gana el doble de lo arriesgado es +2 R; una que pierde lo previsto, −1 R.",
-    backText2: "Permite comparar operaciones de tamaños distintos y ver si tus ganadoras compensan a tus perdedoras.",
+    titulo: "R (múltiplo de R)",
+    frente: "Medir en lo que arriesgas",
+    idea: "**R** es lo que pierdes si salta el stop.",
+    puntos: ["Ganar el doble de lo arriesgado es **+2 R**.", "Compara operaciones **de tamaños distintos**."],
   },
   {
-    title: "Win rate",
-    frontText: "Cuántas veces aciertas...",
-    backText1: "El porcentaje de operaciones que cierran con ganancia.",
-    backText2: "Solo es la mitad de la historia: sin la ganancia y la pérdida medias no dice si ganas dinero.",
+    titulo: "Win rate",
+    frente: "Cuántas veces aciertas",
+    idea: "El **porcentaje** de operaciones que acaban en ganancia.",
+    puntos: ["Es **solo la mitad** de la historia.", "Sin las medias de ganancia y pérdida, **no dice si ganas**."],
   },
   {
-    title: "Esperanza matemática",
-    frontText: "Lo que deja cada operación...",
-    backText1: "El resultado medio por operación si repites tu método muchas veces: win rate × ganancia media − (1 − win rate) × pérdida media.",
-    backText2: "Si es negativa, operar más solo acelera las pérdidas.",
+    titulo: "Esperanza matemática",
+    frente: "Lo que deja cada operación",
+    idea: "Lo que **ganas de media** por operación a la larga.",
+    puntos: ["Se calcula con **win rate y medias**.", "Si es **negativa**, operar más solo acelera las pérdidas."],
   },
   {
-    title: "Drawdown",
-    frontText: "La caída desde el máximo...",
-    backText1: "Lo que baja tu cuenta desde su punto más alto hasta el más bajo antes de recuperarse.",
-    backText2: "Te dice cuánto dolor aguanta tu método, y si tu riesgo por operación es demasiado grande.",
+    titulo: "Drawdown",
+    frente: "La caída desde el máximo",
+    idea: "Lo que **cae tu cuenta** desde su punto más alto.",
+    puntos: ["Mide **cuánto dolor** aguanta tu método.", "Avisa si arriesgas **demasiado por operación**."],
   },
   {
-    title: "Plan de trading",
-    frontText: "Las reglas antes de operar...",
-    backText1: "Lo que decides en frío: qué operas, cuándo entras y sales, cuánto arriesgas y qué haces tras una pérdida.",
-    backText2: "El diario es lo que comprueba si lo cumples.",
+    titulo: "Plan de trading",
+    frente: "Las reglas antes de operar",
+    idea: "Lo que decides **en frío**, antes de operar.",
+    puntos: ["Qué operas, **cuándo entras y sales**, cuánto arriesgas.", "El diario **comprueba si lo cumples**."],
   },
 ];
 
@@ -484,7 +484,7 @@ export default async function DiarioTradingGuidePage() {
             arreglo, y casi todos cuestan menos de un minuto al día.</p>
           </div>
           <div className="gbc-fc-section" style={{ padding: 0 }}>
-            <GuideFlipCards cards={ERRORES} />
+            <GuideFlipCards cards={ERRORES} tipo="riesgo" />
           </div>
         </div>
       </section>
@@ -573,7 +573,7 @@ export default async function DiarioTradingGuidePage() {
       <section id="glosario" className="gbc-fc-section">
         <div className="gbc-gc">
           <div className="gbc-ey">Glosario</div>
-          <h2 className="gbc-title">Términos clave — haz clic para ver la definición</h2>
+          <h2 className="gbc-title">Términos clave</h2>
           <GuideFlipCards cards={GLOSSARY_CARDS} />
         </div>
       </section>

@@ -119,46 +119,86 @@
 
 .gbc-wrap .gbc-revisado strong { font-weight: 900; color: var(--tinta); }
 
-/* Cifras del hero (GuideHeroStats): fichas de papel con la cifra en Fraunces. */
+/* Cifras del hero (GuideHeroStats). Rehechas el 30-11-2026 (el admin: «tarjetas
+   blancas que no se distinguen del fondo y sin creatividad»): cada cifra es
+   una ficha de color (--hc: cielo, menta, naranja, lila, por orden) pegada a
+   la hoja con su cinta, con la cifra en el tono fuerte y subrayada a
+   rotulador, sobre papel de cuadrícula. */
 .gbc-wrap .gbc-hero-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
   max-width: 900px;
-  margin: 32px 0 0;
+  margin: 38px 0 6px;
   padding: 0;
   border: 0;
 }
 
 .gbc-wrap .gbc-hero-stats > div {
+  --hc: var(--cielo);
+  position: relative;
   min-width: 0;
-  padding: 16px 18px 14px;
-  border-radius: 20px;
-  background: var(--papel);
-  box-shadow: 0 5px 0 var(--gris-o);
+  padding: 22px 18px 16px;
+  border-radius: 6px 6px 22px 6px;
+  background:
+    linear-gradient(color-mix(in srgb, var(--hc) 16%, transparent) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, color-mix(in srgb, var(--hc) 16%, transparent) 1px, transparent 1px) 0 0 / 16px 16px,
+    color-mix(in srgb, var(--hc) 14%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--hc) 36%, var(--papel)),
+    0 5px 0 color-mix(in srgb, var(--hc) 50%, var(--gris-o)),
+    0 16px 20px -16px rgba(29, 27, 51, 0.5);
+  transition: transform 0.35s var(--muelle, ease);
+}
+.gbc-wrap .gbc-hero-stats > div:nth-child(4n + 2) { --hc: var(--menta); }
+.gbc-wrap .gbc-hero-stats > div:nth-child(4n + 3) { --hc: var(--naranja); }
+.gbc-wrap .gbc-hero-stats > div:nth-child(4n + 4) { --hc: var(--lila); }
+
+.gbc-wrap .gbc-hero-stats > div:nth-child(odd) { transform: rotate(-1.4deg); }
+.gbc-wrap .gbc-hero-stats > div:nth-child(even) { transform: rotate(1.1deg) translateY(4px); }
+@media (hover: hover) {
+  .gbc-wrap .gbc-hero-stats > div:hover { transform: rotate(0deg) translateY(-3px); }
 }
 
-.gbc-wrap .gbc-hero-stats > div:nth-child(odd) { transform: rotate(-1deg); }
-.gbc-wrap .gbc-hero-stats > div:nth-child(even) { transform: rotate(0.8deg); }
+/* La cinta: de color translúcido con rayitas, nunca blanca. */
+.gbc-wrap .gbc-hero-stats > div::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 62px;
+  height: 18px;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 3px, transparent 3px 7px),
+    color-mix(in srgb, var(--hc) 62%, transparent);
+  box-shadow: 0 1px 2px rgba(29, 27, 51, 0.15);
+  transform: translateX(-50%) rotate(-4deg);
+}
+.gbc-wrap .gbc-hero-stats > div:nth-child(even)::before { transform: translateX(-50%) rotate(5deg); }
 
 .gbc-wrap .gbc-stat-n {
+  display: inline-block;
+  padding: 0 4px;
+  margin-left: -4px;
   font-family: var(--letra-titular);
-  font-size: clamp(26px, 3vw, 34px);
+  font-size: clamp(28px, 3vw, 36px);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
-  color: var(--cielo-o);
+  color: color-mix(in srgb, var(--hc) 55%, var(--tinta));
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--hc) 45%, transparent) 62% 90%, transparent 90%);
 }
 
 .gbc-wrap .gbc-stat-l {
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 12.5px;
   font-weight: 800;
   line-height: 1.35;
   white-space: pre-line;
-  color: var(--tinta-2);
+  color: var(--tinta);
 }
 
 /* ══ Secciones ═══════════════════════════════════════════════════════════ */
@@ -190,20 +230,6 @@
   letter-spacing: 0;
   text-transform: none;
   color: var(--cielo-o);
-}
-
-.gbc-wrap .gbc-free-pill {
-  display: inline-flex;
-  margin: 0;
-  padding: 3px 10px;
-  border-radius: 9px;
-  background: var(--menta-s);
-  font-family: var(--letra-texto);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--menta-o);
 }
 
 .gbc-wrap .gbc-title {
@@ -292,6 +318,23 @@
   background: var(--amarillo-s);
   box-shadow: 0 10px 16px -10px rgba(29, 27, 51, 0.4);
   transform: rotate(-0.8deg);
+  position: relative;
+}
+
+/* La cita es un pósit: va clavada con su chincheta (30-11-2026, el admin:
+   «todos los pósits deben tener celo o chincheta»). Mismo dibujo que
+   .postit--chincheta, en postit.css. */
+.gbc-wrap .gbc-quote::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fff 0 14%, color-mix(in srgb, var(--coral) 75%, #fff) 22%, var(--coral) 52%, var(--coral-o) 100%);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--coral-o) 70%, var(--tinta)), 3px 6px 6px -2px rgba(29, 27, 51, 0.35);
 }
 
 .gbc-wrap .gbc-quote-t {
@@ -503,12 +546,16 @@
   border: 0;
   border-radius: 22px;
   background:
-    linear-gradient(90deg, var(--papel) 30%, rgba(255, 255, 255, 0)) left center / 40px 100% no-repeat local,
-    linear-gradient(270deg, var(--papel) 30%, rgba(255, 255, 255, 0)) right center / 40px 100% no-repeat local,
+    linear-gradient(90deg, var(--tabla-fondo) 30%, transparent) left center / 40px 100% no-repeat local,
+    linear-gradient(270deg, var(--tabla-fondo) 30%, transparent) right center / 40px 100% no-repeat local,
     radial-gradient(farthest-side at 0 50%, rgba(29, 27, 51, 0.18), transparent) left center / 14px 100% no-repeat scroll,
     radial-gradient(farthest-side at 100% 50%, rgba(29, 27, 51, 0.18), transparent) right center / 14px 100% no-repeat scroll,
-    var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
+    var(--tabla-fondo);
+  /* Cielo suave con borde y canto: una tabla blanca se perdía en la hoja (30-11-2026). */
+  --tabla-fondo: color-mix(in srgb, var(--cielo) 8%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--cielo) 34%, var(--papel)),
+    0 6px 0 color-mix(in srgb, var(--cielo) 45%, var(--gris-o));
 }
 
 .gbc-wrap .gbc-tabla {
@@ -544,14 +591,25 @@
 .gbc-wrap .gbc-tabla .es-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* ══ Tarjetas que giran (GuideFlipCards) ═════════════════════════════════
-   disenos/sistema.html, «Tarjetas que giran»: papel delante, cielo detrás.
-   Las dos caras comparten celda: la tarjeta mide lo que la más larga. */
+   Rehechas el 30-11-2026 (el admin: «mejora enormemente las tarjetas, por
+   delante y por detrás»). Cada tarjeta trae su color en --gc / --gc-o.
+   Delante: ficha de color con sello (número o aviso), concepto, gancho a
+   mano y la esquina doblada que invita a girarla (sin texto de pista).
+   Detrás: cuadrícula de su color, la idea en grande y dos matices.
+   Las dos caras comparten celda: la tarjeta mide lo que la más larga.
+   El giro y el golpe contra el cuaderno: cuaderno/giro.css. */
 .gbc-wrap .gfc-mesa {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 26px 22px;
-  margin-top: 28px;
+  gap: 34px 26px;
+  margin: 36px 0 12px;
   perspective: 1400px;
+}
+
+/* Con 2 o 4 tarjetas, dos columnas: con tres quedaba una huérfana. */
+.gbc-wrap .gfc-mesa:is([data-n="2"], [data-n="4"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) {
+  .gbc-wrap .gfc-mesa:is([data-n="2"], [data-n="4"]) { grid-template-columns: 1fr; }
 }
 
 .gbc-wrap .gfc {
@@ -569,85 +627,198 @@
   animation: gfc-entra 0.55s var(--muelle) backwards;
   animation-delay: var(--retraso, 0ms);
 }
-
 @keyframes gfc-entra { from { opacity: 0; transform: translateY(18px) rotate(-1.5deg); } }
 
-.gbc-wrap .gfc-giro {
-  display: grid;
-  height: 100%;
-  /* El giro, el ladeo con el ratón y el hundido al pulsar: giro.css. */
-}
+.gbc-wrap .gfc-giro { display: grid; height: 100%; }
 
 .gbc-wrap .gfc-cara {
   grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  min-height: 230px;
-  padding: 22px 22px 20px;
+  min-height: 250px;
+  padding: 24px 24px 22px;
   border-radius: 24px;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  box-shadow: 0 7px 0 rgba(29, 27, 51, 0.12), 0 30px 50px -32px rgba(29, 27, 51, 0.5);
+  color: var(--tinta);
 }
 
-.gbc-wrap .gfc-frente { background: var(--papel); }
+/* ── Delante ── */
+.gbc-wrap .gfc-frente {
+  gap: 12px;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--gc) 30%, transparent) 1.4px, transparent 1.8px) 0 0 / 18px 18px,
+    color-mix(in srgb, var(--gc) 16%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--gc) 42%, var(--papel)),
+    0 7px 0 color-mix(in srgb, var(--gc) 60%, var(--gris-o)),
+    0 30px 44px -30px rgba(29, 27, 51, 0.55);
+}
 
-.gbc-wrap .gfc-dorso {
-  background: var(--cielo-s);
-  box-shadow: 0 7px 0 var(--cielo), 0 30px 50px -32px rgba(29, 27, 51, 0.5);
+.gbc-wrap .gfc-sello {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 6px;
+  border: 3px solid var(--papel);
+  border-radius: 16px;
+  background: var(--gc);
+  box-shadow: 0 4px 0 var(--gc-o);
+  font-family: var(--letra-titular);
+  font-size: 19px;
+  font-weight: 800;
   color: var(--tinta);
-  transform: rotateY(180deg);
+  transform: rotate(-6deg);
 }
 
 .gbc-wrap .gfc-titulo {
   font-family: var(--letra-titular);
-  font-size: 21px;
+  font-size: 23px;
   font-weight: 800;
-  line-height: 1.2;
-  color: var(--tinta);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
-.gbc-wrap .gfc-dorso .gfc-titulo {
-  font-family: var(--letra-texto);
+.gbc-wrap .gfc-gancho {
+  font-family: var(--letra-mano);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: color-mix(in srgb, var(--gc-o) 85%, var(--tinta));
+}
+
+/* El número (o el aviso) en grande, como marca de agua abajo: llena la ficha
+   sin texto de más. */
+.gbc-wrap .gfc-frente::before {
+  content: attr(data-marca);
+  position: absolute;
+  left: 14px;
+  bottom: -22px;
+  font-family: var(--letra-titular);
+  font-size: 150px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: color-mix(in srgb, var(--gc) 30%, transparent);
+  pointer-events: none;
+}
+.gbc-wrap .gfc-frente > :not(.gfc-esquina) { position: relative; }
+
+/* La esquina doblada: dice «dame la vuelta» sin decirlo. */
+.gbc-wrap .gfc-esquina {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: end;
+  width: 70px;
+  height: 70px;
+  padding: 0 11px 11px 0;
+  border-radius: 0 0 24px 0;
+  background: linear-gradient(315deg, var(--gc) 0 48%, color-mix(in srgb, var(--gc) 45%, var(--papel)) 50%, transparent 52%);
+  color: var(--tinta);
+  transition: width 0.3s var(--muelle), height 0.3s var(--muelle);
+}
+.gbc-wrap .gfc-esquina svg { animation: gfc-vuelta 2.6s ease-in-out infinite; }
+@keyframes gfc-vuelta { 0%, 70% { transform: rotate(0); } 85% { transform: rotate(200deg); } 100% { transform: rotate(360deg); } }
+@media (hover: hover) {
+  .gbc-wrap .gfc:hover .gfc-esquina { width: 84px; height: 84px; }
+}
+
+/* ── Detrás ── */
+.gbc-wrap .gfc-dorso {
+  gap: 14px;
+  background:
+    linear-gradient(color-mix(in srgb, var(--gc) 18%, transparent) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, color-mix(in srgb, var(--gc) 18%, transparent) 1px, transparent 1px) 0 0 / 20px 20px,
+    color-mix(in srgb, var(--gc) 10%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--gc) 50%, var(--papel)),
+    0 7px 0 color-mix(in srgb, var(--gc) 70%, var(--gris-o)),
+    0 30px 44px -30px rgba(29, 27, 51, 0.55);
+  transform: rotateY(180deg);
+}
+
+.gbc-wrap .gfc-dorso-cab { display: flex; align-items: center; gap: 8px; }
+.gbc-wrap .gfc-dorso-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: var(--gc);
+  box-shadow: 0 2px 0 var(--gc-o);
+  color: var(--tinta);
+}
+.gbc-wrap .gfc-dorso-tit {
   font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.08em;
+  line-height: 1.3;
   text-transform: uppercase;
-  color: var(--cielo-o);
+  color: color-mix(in srgb, var(--gc-o) 80%, var(--tinta));
 }
 
-.gbc-wrap .gfc-teaser {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.55;
+.gbc-wrap .gfc-idea {
+  font-family: var(--letra-titular);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--tinta);
+}
+
+.gbc-wrap .gfc-puntos { display: grid; gap: 10px; margin-top: auto; }
+.gbc-wrap .gfc-punto {
+  position: relative;
+  padding: 9px 12px 9px 34px;
+  border-radius: 12px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gc) 40%, var(--papel));
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
   color: var(--tinta-2);
 }
-
-.gbc-wrap .gfc-pista {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: auto;
-  font-family: var(--letra-mano);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--cielo-o);
+.gbc-wrap .gfc-punto::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 12px;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--gc);
+  box-shadow: 0 2px 0 var(--gc-o);
+  transform: rotate(45deg);
 }
 
-.gbc-wrap .gfc-mano { animation: gfc-mano 2s ease-in-out infinite; }
-@keyframes gfc-mano { 50% { transform: translateX(4px) rotate(-8deg); } }
-
-.gbc-wrap .gfc-texto {
-  display: grid;
-  gap: 10px;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.55;
+/* Lo resaltado a rotulador (**así** en los datos). */
+.gbc-wrap .gfc-resalta {
+  padding: 0 0.12em;
+  border-radius: 0.2em;
+  background: linear-gradient(104deg, transparent 0.15em, color-mix(in srgb, var(--gc) 62%, transparent) 0.25em calc(100% - 0.25em), transparent calc(100% - 0.15em)) 0 70% / 100% 60% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  font-weight: 900;
+  color: var(--tinta);
 }
 
 .gbc-wrap .gfc:focus-visible { outline: none; }
 .gbc-wrap .gfc:focus-visible .gfc-cara { outline: 3px solid var(--azul); outline-offset: 4px; }
+
+@media (max-width: 640px) {
+  .gbc-wrap .gfc-mesa { gap: 26px; }
+  .gbc-wrap .gfc-cara { min-height: 0; padding: 20px 18px 18px; }
+  .gbc-wrap .gfc-frente { min-height: 190px; }
+  .gbc-wrap .gfc-titulo { font-size: 21px; }
+  .gbc-wrap .gfc-gancho { font-size: 21px; }
+  .gbc-wrap .gfc-idea { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gbc-wrap .gfc-esquina svg { animation: none; }
+}
 
 /* ══ Tarjetas de usos (GuideSpotlightCards) ══════════════════════════════ */
 .gbc-wrap .gsc-rejilla {
@@ -1084,8 +1255,11 @@
   padding: clamp(22px, 4vw, 34px);
   overflow: hidden;
   border-radius: 28px;
-  background: var(--papel);
-  box-shadow: 0 7px 0 var(--gris-o);
+  /* Lila, como el quiz que sustituye (30-11-2026: blanco sobre la hoja blanca). */
+  background: color-mix(in srgb, var(--lila) 9%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--lila) 38%, var(--papel)),
+    0 6px 0 color-mix(in srgb, var(--lila) 50%, var(--gris-o));
 }
 
 .gbc-wrap .qzc::before {
@@ -1268,21 +1442,10 @@
    SimboloEstudio + Llave, Postit); aquí solo va dónde se colocan dentro de
    una guía. Todo es decoración: el texto y su orden en el HTML no cambian. */
 
-/* El margen de una sección (`gbc-gc gbc-margen`): en el móvil todo en su
-   sitio; en escritorio, el texto a 760 px y los pósits al margen derecho, a la
-   altura de lo que va justo antes que ellos en el HTML. Solo cambia dónde se
-   pintan: el orden de lectura es el del HTML.
-   Lo que necesite el ancho entero (una tabla, una pieza interactiva) lleva
-   `gbc-ancho`. */
-.gbc-wrap .gbc-margen > .postit { max-width: 560px; }
-
-@media (min-width: 1080px) {
-  .gbc-wrap .gbc-margen { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 1fr); column-gap: 48px; align-items: start; }
-  .gbc-wrap .gbc-margen > * { grid-column: 1; }
-  .gbc-wrap .gbc-margen > .gbc-title,
-  .gbc-wrap .gbc-margen > .gbc-ancho { grid-column: 1 / -1; }
-  .gbc-wrap .gbc-margen > .postit { grid-column: 2; max-width: none; margin: 46px 0 0; }
-}
+/* 🔴 Los pósits (30-11-2026, pedido por el admin): justo debajo del párrafo
+   que comentan y a lo ANCHO de la hoja, nunca estrechos y altos en una
+   columna al margen. `gbc-margen` ya no cambia nada: se deja por si vuelve. */
+.gbc-wrap .postit { width: auto; max-width: none; margin: 26px 0 30px; }
 
 /* La estrella de la respuesta, en el margen de la hoja rayada (a la izquierda
    de su línea roja), a cualquier ancho. Primer hijo de .gbc-respuesta. */
@@ -1325,7 +1488,7 @@
 
 @media (max-width: 480px) {
   .gbc-wrap .gbc-hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .gbc-wrap .gbc-hero-stats > div { padding: 14px 14px 12px; }
+  .gbc-wrap .gbc-hero-stats > div { padding: 20px 14px 12px; }
   .gbc-wrap .gbc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .gbc-wrap .gbc-stat-c { padding: 16px 14px 14px; }
   .gbc-wrap .gbc-box { padding: 16px; }
@@ -1338,7 +1501,6 @@
   .gbc-wrap .gsc-tarjeta,
   .gbc-wrap .qz-puntos li { transition: none; }
   .gbc-wrap .gfc,
-  .gbc-wrap .gfc-mano,
   .gbc-wrap .qz-opcion.tecla,
   .gbc-wrap .qz-opcion.is-ok,
   .gbc-wrap .qz-opcion.is-mal { animation: none; }
@@ -2654,4 +2816,72 @@
   .gbc-wrap .qz-cuerpo > .qz-pregunta { align-self: center; margin: 0; padding: 6px 0 10px; }
   .gbc-wrap .qz-cuerpo > .qz-explica { align-self: end; }
   .gbc-wrap .qz-cuerpo > .qz-opciones { align-self: center; }
+}
+
+/* ══ Nada blanco sobre blanco: las piezas comunes, en su pastel ════════════
+   (30-11-2026, revisión de las guías publicadas). Las tarjetas, las cifras,
+   el marco de las gráficas y las tarjetas de usos eran blancas sobre la hoja
+   blanca y no se distinguían. Cada una toma un color de la paleta (--pz), con
+   borde y canto de ese color; dentro, lo que tiene que resaltar sigue blanco. */
+.gbc-wrap :is(.gbc-card, .gbc-stat-c, .gbc-chart-wrap, .gsc-tarjeta) {
+  --pz: var(--cielo);
+  background: color-mix(in srgb, var(--pz) 10%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--pz) 32%, var(--papel)),
+    0 6px 0 color-mix(in srgb, var(--pz) 45%, var(--gris-o));
+}
+.gbc-wrap .gbc-card:nth-child(3n + 1) { --pz: var(--amarillo); }
+.gbc-wrap .gbc-card:nth-child(3n + 2) { --pz: var(--menta); }
+.gbc-wrap .gbc-card:nth-child(3n + 3) { --pz: var(--lila); }
+.gbc-wrap .gbc-stat-c:nth-child(3n + 2) { --pz: var(--menta); }
+.gbc-wrap .gbc-stat-c:nth-child(3n + 3) { --pz: var(--naranja); }
+.gbc-wrap .gsc-tarjeta:nth-child(3n + 2) { --pz: var(--naranja); }
+.gbc-wrap .gsc-tarjeta:nth-child(3n + 3) { --pz: var(--lila); }
+.gbc-wrap .gbc-chart-wrap { --pz: var(--cielo); }
+
+@media (hover: hover) {
+  .gbc-wrap .gsc-tarjeta:hover {
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--pz) 32%, var(--papel)),
+      0 10px 0 color-mix(in srgb, var(--pz) 45%, var(--gris-o)),
+      0 26px 34px -24px rgba(29, 27, 51, 0.45);
+  }
+}
+
+/* Las recomendadas en el móvil (30-11-2026, pedido por el admin: «salen a
+   tamaño enorme»). Cada tarjeta medía 374 px de alto con la portada entera y
+   el bloque, casi 1.200 px. Ahora es una fila: la portada pequeña a la
+   izquierda y, a su lado, los datos y el título. Sin descripción ni botón:
+   la tarjeta entera es el enlace. */
+@media (max-width: 640px) {
+  .gbc-wrap .gbc-rel-title { margin-bottom: 16px; font-size: 1.35rem; }
+  .gbc-wrap .grl { gap: 12px; max-width: none; }
+  .gbc-wrap .grl-tarjeta { flex-direction: row; align-items: center; border-radius: 18px; }
+  .gbc-wrap .grl-portada { flex: none; width: 108px; aspect-ratio: 4 / 3; margin: 8px 0 8px 8px; border-radius: 12px; }
+  .gbc-wrap .grl-portada img { object-position: 0 50%; }
+  .gbc-wrap .grl-portada-vacia { font-size: 0.85rem; text-align: center; padding: 4px; }
+  .gbc-wrap .grl-cuerpo { gap: 6px; padding: 10px 14px 10px 12px; min-width: 0; }
+  .gbc-wrap .grl-nivel,
+  .gbc-wrap .grl-tiempo { height: 22px; padding: 0 8px; font-size: 11px; }
+  .gbc-wrap .grl-nombre { font-size: 0.98rem; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .gbc-wrap .grl-desc,
+  .gbc-wrap .grl-cta { display: none; }
+}
+
+/* ══ 🔴 Aire entre piezas: REGLA FIJA (30-11-2026, el admin: «más espacio entre
+   elementos, no quiero repetirlo siempre, hazlo regla») ═══════════════════
+   Toda pieza visual de una guía (tarjetas que giran, pósits, citas, tablas,
+   gráficas, ejercicios, cifras, tarjetas de usos, el «Lo he leído») deja por
+   lo menos 48 px con lo que tiene encima y debajo (36 px en el móvil). Va
+   aquí, al final y con más peso que el margen propio de cada pieza: una pieza
+   nueva solo tiene que entrar en esta lista. */
+.gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section, .gix-marca-sitio):not(:first-child) {
+  margin-top: 48px;
+}
+.gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section):not(:last-child) {
+  margin-bottom: 48px;
+}
+@media (max-width: 640px) {
+  .gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section, .gix-marca-sitio):not(:first-child) { margin-top: 36px; }
+  .gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section):not(:last-child) { margin-bottom: 36px; }
 }

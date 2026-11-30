@@ -336,18 +336,39 @@ export default function GuiaIndiceCliente({ secciones, datos }: { secciones: rea
       {/* La tecla flotante, al bajar del índice. */}
       <button
         type="button"
-        className={`gix-tecla${flotante && !abierto ? " is-visible" : ""}`}
+        className={`gix-tecla ${progreso >= 100 ? "is-hecha" : progreso >= 50 ? "is-mitad" : progreso > 0 ? "is-empezada" : "is-nueva"}${flotante && !abierto ? " is-visible" : ""}`}
         onClick={() => { sonar("abrir"); setAbierto(true); }}
         aria-label={`Índice de la guía: llevas el ${progreso} % leído`}
         aria-haspopup="dialog"
         tabIndex={flotante ? 0 : -1}
       >
-        <svg viewBox="0 0 44 44" className="gix-anillo" aria-hidden="true">
-          <circle cx="22" cy="22" r="18" className="gix-anillo-fondo" />
-          <circle cx="22" cy="22" r="18" className="gix-anillo-lleno" pathLength={100} strokeDasharray={`${progreso} 100`} />
+        {/* Rediseñada el 30-11-2026 (el admin: «el 100 % no entra en el
+            círculo»): el anillo va en tramos, uno por apartado, que se
+            rellenan al marcarlo como leído; el número lleva el % debajo, y al
+            terminar la tecla pasa a menta con su estrella. */}
+        <svg viewBox="0 0 48 48" className="gix-anillo" aria-hidden="true">
+          {marcables.map((x, i) => {
+            const tramo = 100 / marcables.length;
+            const hueco = marcables.length > 1 ? Math.min(4, tramo * 0.3) : 0;
+            return (
+              <circle
+                key={x.id}
+                cx="24" cy="24" r="20"
+                pathLength={100}
+                className={`gix-anillo-tramo${leidos.has(x.id) ? " is-leido" : ""}`}
+                strokeDasharray={`${tramo - hueco} ${100 - tramo + hueco}`}
+                strokeDashoffset={-(i * tramo + hueco / 2)}
+                style={{ transitionDelay: `${i * 40}ms` }}
+              />
+            );
+          })}
         </svg>
-        <span className="gix-tecla-pct" aria-hidden="true">{progreso}<small>%</small></span>
-        <span className="gix-tecla-ic" aria-hidden="true"><ListOrdered size={15} strokeWidth={2.6} /></span>
+        {progreso >= 100 ? (
+          <span className="gix-tecla-hecho" aria-hidden="true"><Star size={22} strokeWidth={2.4} /></span>
+        ) : (
+          <span className="gix-tecla-pct" aria-hidden="true"><b>{progreso}</b><small>%</small></span>
+        )}
+        <span className="gix-tecla-ic" aria-hidden="true">{progreso >= 100 ? <Check size={14} strokeWidth={3.2} /> : <ListOrdered size={14} strokeWidth={2.6} />}</span>
       </button>
 
       {abierto && createPortal(

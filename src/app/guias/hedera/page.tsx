@@ -406,7 +406,7 @@ export default async function HederaPage() {
             <p>
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Todos los HBAR que habrá se crearon al lanzar la red: 50.000 millones.</Anotacion> No hay minería ni emisión
               nueva. Lo que sí hay es una tesorería que los va soltando, y eso es lo que mueve la{" "}
-              <Termino slug="oferta-circulante"> oferta circulante</Termino>.
+              <Termino slug="oferta-circulante">oferta circulante</Termino>.
             </p>
             <p>
               A 14 de noviembre de 2026, el nodo espejo marca <strong>44.327 millones de HBAR liberados</strong>, el
@@ -461,7 +461,7 @@ export default async function HederaPage() {
               El <Termino slug="staking">staking</Termino> en Hedera es el más sencillo de las redes grandes. Eliges
               un nodo desde tu cartera y toda tu cuenta queda vinculada a él. Los HBAR no salen de tu cuenta: <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={400}>puedes
               venderlos o moverlos cuando quieras</Anotacion>. No hay periodo de bloqueo ni{" "}
-              <Termino slug="slashing"> slashing</Termino>, el castigo que otras redes aplican si el nodo falla.
+              <Termino slug="slashing">slashing</Termino>, el castigo que otras redes aplican si el nodo falla.
             </p>
             <p>Tres reglas del programa, tal como las fija su propuesta técnica (HIP-406):</p>
             <Llave color="azul">
@@ -486,7 +486,7 @@ export default async function HederaPage() {
             <p>
               Con números: 10.000 HBAR en staking todo un año, en un nodo sin tope superado, darían unos 182 HBAR. A
               0,0582 dólares, unos 10,6 dólares. Y si mañana más gente se suma al staking, esa cifra baja. Es una{" "}
-              <Termino slug="delegacion"> delegación</Termino> cómoda, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>pero no un tipo de interés garantizado</Anotacion>.
+              <Termino slug="delegacion">delegación</Termino> cómoda, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>pero no un tipo de interés garantizado</Anotacion>.
             </p>
           </div>
           <p className="gbc-fuente">
@@ -505,9 +505,9 @@ export default async function HederaPage() {
             <p>
               Tienes dos opciones. Dejarlos en un <Termino slug="exchange">exchange</Termino>, que los custodia por
               ti, o guardarlos tú en una cuenta propia de Hedera: es la{" "}
-              <Termino slug="autocustodia"> autocustodia</Termino>. Hay carteras de la red que se instalan en el
+              <Termino slug="autocustodia">autocustodia</Termino>. Hay carteras de la red que se instalan en el
               navegador o el móvil, y carteras físicas compatibles, que son una{" "}
-              <Termino slug="cold-wallet"> cold wallet</Termino>. Si usas un exchange, comprueba en la web de la CNMV
+              <Termino slug="cold-wallet">cold wallet</Termino>. Si usas un exchange, comprueba en la web de la CNMV
               que está autorizado bajo <Termino slug="mica">MiCA</Termino>.
             </p>
             <p>Hedera tiene tres costumbres propias que pillan a quien viene de otras redes:</p>

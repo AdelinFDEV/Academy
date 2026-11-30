@@ -1,54 +1,96 @@
 "use client";
 
-import { Hand } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
+import { AlertTriangle, Lightbulb, RotateCw } from "lucide-react";
 import { useGiro } from "@/components/cuaderno/useGiro";
 
-interface GuideFlipCardProps {
-  title: string;
-  frontText: string;
-  backText1: string;
-  backText2: string;
-  delay?: number;
+/**
+ * Una tarjeta de estudio que gira. Los textos van cortos (30-11-2026, el
+ * admin: «simplifica las explicaciones, que no sean tan extensas»):
+ *
+ *   · `titulo`: el concepto.
+ *   · `frente`: la pregunta o el gancho de delante, en una línea.
+ *   · `idea`: detrás, la respuesta en una frase (8-12 palabras).
+ *   · `puntos`: dos matices, de 15 palabras como mucho cada uno.
+ *
+ * Entre dobles asteriscos, lo que se resalta a rotulador: `"una **clave** así"`.
+ */
+export interface TarjetaGiro {
+  titulo: string;
+  frente: string;
+  idea: string;
+  puntos: string[];
+}
+
+/** concepto: glosario (número y bombilla); riesgo: errores y riesgos (aviso, en coral y naranja); paso: un proceso en orden. */
+export type TipoTarjetas = "concepto" | "riesgo" | "paso";
+
+const COLORES: Record<TipoTarjetas, string[]> = {
+  concepto: ["cielo", "menta", "lila", "naranja", "amarillo", "coral"],
+  riesgo: ["coral", "naranja", "amarillo", "coral", "naranja", "amarillo"],
+  paso: ["cielo", "menta", "lila", "naranja", "amarillo", "coral"],
+};
+
+/** «una **clave** así» → texto con la clave resaltada a rotulador. */
+function rico(texto: string): ReactNode[] {
+  return texto.split(/\*\*(.+?)\*\*/g).map((trozo, i) =>
+    i % 2 === 1 ? <b key={i} className="gfc-resalta">{trozo}</b> : trozo,
+  );
 }
 
 /**
- * La tarjeta de estudio de las guías (estilo «Cuaderno de estudio»,
- * disenos/sistema.html → «Tarjetas que giran»): papel por delante, cielo por
- * detrás. Es un botón: se gira al pulsarla (también con el teclado); con el
- * ratón encima se levanta y se ladea, pero no gira. El giro, su sonido y su
- * vibración son los de todas las tarjetas de la web (useGiro.ts y giro.css).
+ * La tarjeta (estilo «Cuaderno de estudio»), rehecha el 30-11-2026: por
+ * delante, una ficha de color con su número (o su aviso), el concepto y el
+ * gancho a mano, y la esquina doblada que invita a girarla, sin texto de
+ * pista; por detrás, papel de cuadrícula con la idea en grande y dos matices.
+ * El giro, su sonido, su vibración y el golpe contra el cuaderno son los de
+ * todas las tarjetas de la web (useGiro.ts y giro.css).
  *
  * Las dos caras están en el HTML desde el principio: Google y los lectores de
- * pantalla las leen aunque nadie la gire. Las dos ocupan la misma celda de la
- * rejilla, así que la tarjeta mide lo que la cara más larga. CSS en guias.css.
+ * pantalla las leen aunque nadie la gire. Comparten celda de la rejilla, así
+ * que la tarjeta mide lo que la cara más larga. CSS en guias.css («Tarjetas
+ * que giran»).
  */
-function FlipCard({ title, frontText, backText1, backText2, delay = 0 }: GuideFlipCardProps) {
+function Tarjeta({ t, i, tipo }: { t: TarjetaGiro; i: number; tipo: TipoTarjetas }) {
   const { girada, alternar, claseGiro } = useGiro();
+  const color = COLORES[tipo][i % COLORES[tipo].length];
+  const sello = tipo === "riesgo"
+    ? <AlertTriangle size={20} strokeWidth={2.6} />
+    : <span>{String(i + 1).padStart(2, "0")}</span>;
 
   return (
     <button
       type="button"
-      className="gfc giro-zona"
+      className={`gfc gfc--${tipo} giro-zona`}
       aria-pressed={girada}
       onClick={alternar}
-      style={{ "--retraso": `${delay}ms` } as React.CSSProperties}
+      style={{
+        "--retraso": `${i * 80}ms`,
+        "--gc": `var(--${color})`,
+        "--gc-o": `var(--${color}-o)`,
+        "--giro-impacto": `var(--${color})`,
+      } as CSSProperties}
     >
       <span className={`gfc-giro ${claseGiro}`}>
-        {/* FRONT */}
-        <span className="gfc-cara gfc-frente">
-          <span className="gfc-titulo">{title}</span>
-          <span className="gfc-teaser">{frontText}</span>
-          <span className="gfc-pista">
-            <Hand size={16} className="gfc-mano" aria-hidden="true" /> Haz clic para girar
-          </span>
+        <span className="gfc-cara gfc-frente" data-marca={tipo === "riesgo" ? "!" : String(i + 1)}>
+          <span className="gfc-sello" aria-hidden="true">{sello}</span>
+          <span className="gfc-titulo">{t.titulo}</span>
+          <span className="gfc-gancho">{t.frente}</span>
+          <span className="gfc-esquina" aria-hidden="true"><RotateCw size={19} strokeWidth={2.8} /></span>
         </span>
 
-        {/* BACK */}
         <span className="gfc-cara gfc-dorso">
-          <span className="gfc-titulo">{title}</span>
-          <span className="gfc-texto">
-            <span>{backText1}</span>
-            <span>{backText2}</span>
+          <span className="gfc-dorso-cab">
+            <span className="gfc-dorso-ic" aria-hidden="true">
+              {tipo === "riesgo" ? <AlertTriangle size={14} strokeWidth={2.8} /> : <Lightbulb size={14} strokeWidth={2.8} />}
+            </span>
+            <span className="gfc-dorso-tit">{t.titulo}</span>
+          </span>
+          <span className="gfc-idea">{rico(t.idea)}</span>
+          <span className="gfc-puntos">
+            {t.puntos.map((p, k) => (
+              <span key={k} className="gfc-punto">{rico(p)}</span>
+            ))}
           </span>
         </span>
       </span>
@@ -56,11 +98,11 @@ function FlipCard({ title, frontText, backText1, backText2, delay = 0 }: GuideFl
   );
 }
 
-export default function GuideFlipCards({ cards }: { cards: Omit<GuideFlipCardProps, "delay">[] }) {
+export default function GuideFlipCards({ cards, tipo = "concepto" }: { cards: TarjetaGiro[]; tipo?: TipoTarjetas }) {
   return (
-    <div className="gfc-mesa">
-      {cards.map((c, i) => (
-        <FlipCard key={i} {...c} delay={i * 80} />
+    <div className="gfc-mesa" data-n={cards.length}>
+      {cards.map((t, i) => (
+        <Tarjeta key={t.titulo} t={t} i={i} tipo={tipo} />
       ))}
     </div>
   );

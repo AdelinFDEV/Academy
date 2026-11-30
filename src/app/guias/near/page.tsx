@@ -122,7 +122,7 @@ export default async function NearPage() {
             <p>
               NEAR Protocol es una <Termino slug="blockchain">blockchain</Termino> de capa 1: una red propia, con
               sus propios <Termino slug="validador">validadores</Termino>, sobre la que se ejecutan{" "}
-              <Termino slug="smart-contract"> contratos inteligentes</Termino>. Compite en la misma liga que
+              <Termino slug="smart-contract">contratos inteligentes</Termino>. Compite en la misma liga que
               Ethereum o Solana, pero ha puesto el foco en otra cosa: <Anotacion tipo="underline" color="var(--azul)" retraso={300}>que quien la usa no tenga que entender
               direcciones, redes ni comisiones</Anotacion>.
             </p>
@@ -182,7 +182,7 @@ export default async function NearPage() {
             <h3 className="gbc-sub">Una cuenta, varias llaves</h3>
             <p>
               La otra diferencia está dentro. En casi todas las redes, una cuenta es una{" "}
-              <Termino slug="clave-privada"> clave privada</Termino>: quien la tiene, lo puede todo. En NEAR una
+              <Termino slug="clave-privada">clave privada</Termino>: quien la tiene, lo puede todo. En NEAR una
               cuenta puede tener varias claves, y cada una con sus permisos.
             </p>
             <Llave color="azul">
@@ -204,7 +204,7 @@ export default async function NearPage() {
             <div className="postit-cuerpo">
               <p>Un nombre legible también se puede imitar. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>«lucia.near» y «luc1a.near» son cuentas distintas</Anotacion>, y la
               segunda puede ser de un estafador. Es la versión con nombres del{" "}
-              <Termino slug="envenenamiento-de-direcciones"> envenenamiento de direcciones</Termino>. Copia el
+              <Termino slug="envenenamiento-de-direcciones">envenenamiento de direcciones</Termino>. Copia el
               nombre de un sitio de confianza, compruébalo letra a letra y, si es la primera vez, envía antes una
               cantidad pequeña.</p>
             </div>
@@ -258,7 +258,7 @@ export default async function NearPage() {
             <p>
               Es la misma meta que persiguen las otras grandes redes por caminos opuestos.
               <Link href="/guias/ethereum"> Ethereum</Link> deja su red principal lenta y manda el tráfico a{" "}
-              <Termino slug="capa-2"> capas 2</Termino> construidas encima.
+              <Termino slug="capa-2">capas 2</Termino> construidas encima.
               <Link href="/guias/solana"> Solana</Link> lo hace todo en una sola fila con máquinas muy potentes.
               {" "}<Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>NEAR reparte el trabajo dentro de la propia red, y eso le permite crecer añadiendo fragmentos.</Anotacion>
             </p>
@@ -343,7 +343,7 @@ export default async function NearPage() {
               <p>Con comisiones de una centésima de céntimo, lo que se quema es poco frente a lo que se crea. La
               prueba está en la cuenta: la red arrancó en 2020 con 1.000 millones de NEAR y en noviembre de 2026
               tenía 1.311,7 millones. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>La <Termino slug="quema-de-tokens">quema</Termino> frena la{" "}
-              <Termino slug="inflacion"> inflación</Termino>, no la anula.</Anotacion></p>
+              <Termino slug="inflacion">inflación</Termino>, no la anula.</Anotacion></p>
             </div>
           </Postit>
           <p className="gbc-fuente">
@@ -364,8 +364,8 @@ export default async function NearPage() {
             <p>
               NEAR Protocol se valida con <Termino slug="prueba-de-participacion">prueba de participación</Termino>. Los
               validadores bloquean NEAR como garantía y cobran por producir bloques. Tú puedes hacer{" "}
-              <Termino slug="staking"> staking</Termino> sin montar nada: eliges un validador y le haces una{" "}
-              <Termino slug="delegacion"> delegación</Termino> de tus NEAR. Él se queda una comisión, que fija
+              <Termino slug="staking">staking</Termino> sin montar nada: eliges un validador y le haces una{" "}
+              <Termino slug="delegacion">delegación</Termino> de tus NEAR. Él se queda una comisión, que fija
               cada uno, y te reparte el resto.
             </p>
             <p>
@@ -430,7 +430,7 @@ export default async function NearPage() {
             <p>
               A diferencia de <Link href="/guias/cardano">Cardano</Link>, donde tus monedas no se mueven nunca de
               tu cartera, en NEAR quedan bloqueadas mientras las tienes en staking. Al retirarlas esperas cuatro{" "}
-              <Termino slug="epoca"> épocas</Termino>. Cada época son 43.200 bloques, unas 6,8 horas al ritmo
+              <Termino slug="epoca">épocas</Termino>. Cada época son 43.200 bloques, unas 6,8 horas al ritmo
               actual. Como la cuenta empieza al cerrar la época en curso, la espera va de unas 27 a unas 34 horas.
               {" "}<Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Durante ese tiempo no cobras ni puedes vender.</Anotacion>
             </p>
@@ -469,7 +469,7 @@ export default async function NearPage() {
             <p>
               Encima funcionan los <strong>NEAR Intents</strong>. Dices qué quieres, por ejemplo cambiar bitcoin
               por USDC en otra red, y unos intermediarios compiten por hacerlo. No eliges{" "}
-              <Termino slug="bridge"> puente</Termino> ni red. En junio de 2026 el sistema anunció haber superado
+              <Termino slug="bridge">puente</Termino> ni red. En junio de 2026 el sistema anunció haber superado
               los 20.000 millones de dólares de volumen acumulado, según la propia red.
             </p>
             <h3 className="gbc-sub">El giro hacia la IA</h3>

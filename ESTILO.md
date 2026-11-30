@@ -146,8 +146,9 @@ fondo**: lo importante marcado, lo demás limpio. La referencia es `src/app/guia
   aro; y `Llave` para agrupar una lista), `aria-hidden`, sin palabras nuevas. Al margen en escritorio,
   junto a la primera palabra en el móvil.
 - **Pósits** (`Postit`): las cajas de nota, aviso o dato curioso que YA existen se convierten en pósit
-  (amarillo nota o dato, coral riesgo, menta lo que está bien). Mismo texto, palabra por palabra. En
-  escritorio pueden ir al margen; en el móvil, en su sitio.
+  (amarillo nota o dato, coral riesgo, menta lo que está bien). Mismo texto, palabra por palabra. 🔴 **Siempre justo
+  debajo del párrafo que comentan y a lo ANCHO del texto**, en escritorio y en el móvil; nunca en una
+  columna al margen, estrechos y altos (decidido por el admin el 30-11-2026; lo pone `guias.css`).
 - **Moderación**: como mucho 2-3 trazos animados por pantalla; el resto aparece ya dibujado
   (`animar={false}`). Se dibujan al entrar en pantalla, una vez. Con «reducir movimiento», quietos.
 - **🔴 Se dibujan cuando la persona los VE, no cuando rozan la pantalla** (pedido por el admin el

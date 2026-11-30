@@ -139,10 +139,10 @@ export default async function RainPage() {
             <p>
               Rain es la infraestructura para montar esos mercados sin pedir permiso a nadie. Cualquiera puede crear
               uno, sobre cualquier tema y en cualquier idioma, y otros pueden apostar en él. Todo se ejecuta con{" "}
-              <Termino slug="smart-contract"> contratos inteligentes</Termino> en Arbitrum, una{" "}
-              <Termino slug="capa-2"> capa 2</Termino> de <Link href="/guias/ethereum">Ethereum</Link> donde las
+              <Termino slug="smart-contract">contratos inteligentes</Termino> en Arbitrum, una{" "}
+              <Termino slug="capa-2">capa 2</Termino> de <Link href="/guias/ethereum">Ethereum</Link> donde las
               operaciones cuestan céntimos. Se apuesta sobre todo con{" "}
-              <Termino slug="stablecoin"> stablecoins</Termino> como USDT.
+              <Termino slug="stablecoin">stablecoins</Termino> como USDT.
             </p>
             <p>
               El token RAIN es otra cosa. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>No hace falta tenerlo para apostar</Anotacion>, según el propio libro blanco del
@@ -211,7 +211,7 @@ export default async function RainPage() {
             <p>
               Con el símbolo pasa lo mismo: hay otros tokens que también se abrevian RAIN en otras redes. El único
               de este proyecto es el contrato de Arbitrum que termina en <Anotacion tipo="circle" junta retraso={500}><span className="rain-mono">…099d</span></Anotacion>. <SimboloEstudio tipo="check" color="menta" className="rain-check" animar={false} />Antes de comprar en un exchange o en una{" "}
-              <Termino slug="dex"> DEX</Termino>, <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>compara la dirección completa con la de la tabla anterior</Anotacion>.
+              <Termino slug="dex">DEX</Termino>, <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>compara la dirección completa con la de la tabla anterior</Anotacion>.
             </p>
           </div>
         </div>
@@ -303,9 +303,9 @@ export default async function RainPage() {
             </p>
             <p>
               <strong>Gobernanza.</strong> RAIN servirá para votar las decisiones del protocolo a través de una{" "}
-              <Termino slug="dao"> DAO</Termino>. El libro blanco de marzo de 2026 decía que esa DAO aún no estaba
+              <Termino slug="dao">DAO</Termino>. El libro blanco de marzo de 2026 decía que esa DAO aún no estaba
               activa y que, hasta entonces, la fundación controla los parámetros y las mejoras con una cartera{" "}
-              <Termino slug="multifirma"> multifirma</Termino>. La primera votación de los titulares se celebró el
+              <Termino slug="multifirma">multifirma</Termino>. La primera votación de los titulares se celebró el
               29 de julio de 2026, y en ella se abstuvieron la fundación y el equipo.
             </p>
             <p>
@@ -347,7 +347,7 @@ export default async function RainPage() {
               Suma lo que gestiona el proyecto o reparte a su criterio: marketing y desarrollo, reserva, ecosistema,
               liquidez y equipo llegan <Anotacion tipo="circle" junta animar={false}>al 80 %</Anotacion>. Las ventas a inversores suman el 10 %. El token se repartió primero
               en Gems Launchpad, en una <Termino slug="ido">venta pública inicial (IDO)</Termino>. Esas{" "}
-              <Termino slug="tokenomics"> tokenomics</Termino> no son raras en proyectos jóvenes, pero significan que
+              <Termino slug="tokenomics">tokenomics</Termino> no son raras en proyectos jóvenes, pero significan que
               el precio depende mucho de cuándo y cómo se liberen los tokens del proyecto.
             </p>
           </div>
@@ -362,7 +362,7 @@ export default async function RainPage() {
           <div className="gbc-body">
             <p>
               Cada cifra de Rain, por separado, suena bien. Puesto 35 por{" "}
-              <Termino slug="market-cap"> capitalización</Termino>, miles de millones de dólares, cotiza en más de
+              <Termino slug="market-cap">capitalización</Termino>, miles de millones de dólares, cotiza en más de
               diez exchanges. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El problema aparece al compararlas entre sí.</Anotacion>
             </p>
           </div>
@@ -477,7 +477,7 @@ export default async function RainPage() {
               calcula que se ha desbloqueado el 68,3 % de la oferta máxima, unos 786.000 millones, y que
               el calendario se extiende hasta 2027. La diferencia con CoinGecko, unos 72.000 millones, son tokens ya
               desbloqueados que no figuran como circulantes. Es el riesgo típico de la{" "}
-              <Termino slug="liberacion-de-tokens"> liberación de tokens</Termino>: más oferta disponible sin que
+              <Termino slug="liberacion-de-tokens">liberación de tokens</Termino>: más oferta disponible sin que
               crezca la demanda.
             </p>
           </div>
@@ -567,12 +567,12 @@ export default async function RainPage() {
                 <strong>Concentración.</strong> Enlivex tiene el 11 % de lo que circula y una opción sobre casi una
                 cuarta parte de la oferta máxima. El emisor se reserva 157.000 millones de RAIN. <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>Una venta grande de cualquiera de
                 los dos movería el precio.</Anotacion> Es la definición de una{" "}
-                <Termino slug="whale"> ballena</Termino>.
+                <Termino slug="whale">ballena</Termino>.
               </li>
               <li>
                 <strong>Liberaciones pendientes.</strong> Queda un 37,5 % de la oferta total por circular, con un
                 calendario que llega a 2027 y que no se publica completo. <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Revisa el{" "}
-                <Termino slug="vesting"> vesting</Termino> antes de cada compra.</Anotacion>
+                <Termino slug="vesting">vesting</Termino> antes de cada compra.</Anotacion>
               </li>
               <li>
                 <strong>Liquidez real escasa.</strong> Kraken retiró el token en junio de 2026 y liquidó en septiembre
@@ -583,7 +583,7 @@ export default async function RainPage() {
               <li>
                 <strong>El contrato ya cambió una vez.</strong> El libro blanco dice que el contrato del token no es
                 actualizable. Hoy es así, con un matiz que no cuenta. En Arbiscan, el token es un{" "}
-                <Termino slug="contrato-actualizable"> contrato actualizable</Termino> y su lógica se sustituyó el 4
+                <Termino slug="contrato-actualizable">contrato actualizable</Termino> y su lógica se sustituyó el 4
                 de noviembre de 2025. La versión vigente bloquea cualquier cambio posterior. La de antes, la que
                 auditó Hacken en agosto de 2025, daba a un propietario único poder para actualizarlo, cambiar el
                 oráculo de precios y crear cada día 50.000 dólares en tokens nuevos para la tesorería. Ese
@@ -591,7 +591,7 @@ export default async function RainPage() {
               </li>
               <li>
                 <strong>Auditorías por partes.</strong> La primera{" "}
-                <Termino slug="auditoria-de-seguridad"> auditoría</Termino> de Hacken cubría solo el token. La del
+                <Termino slug="auditoria-de-seguridad">auditoría</Termino> de Hacken cubría solo el token. La del
                 protocolo de apuestas llegó después: el libro blanco la daba por «en curso» en marzo de 2026, y Hacken
                 publicó en junio la de su versión 2. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Una auditoría reduce el riesgo, no lo elimina.</Anotacion> Un fallo en esos
                 contratos sería un <Termino slug="exploit">exploit</Termino> sobre el dinero de los apostantes.
@@ -611,7 +611,7 @@ export default async function RainPage() {
               </li>
               <li>
                 <strong>El precio.</strong> Ha subido casi nueve veces y caído un 81 % en catorce meses. Esa{" "}
-                <Termino slug="volatilidad"> volatilidad</Termino> es la norma, no la excepción.
+                <Termino slug="volatilidad">volatilidad</Termino> es la norma, no la excepción.
               </li>
             </ul>
           </div>

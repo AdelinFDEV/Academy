@@ -84,7 +84,7 @@ export default async function BittensorPage() {
           útil.</Anotacion></strong> Se divide en <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={1300}>más de cien subredes</Anotacion>, cada una con una tarea: responder a un chat, entrenar
           un modelo, alquilar potencia de cálculo. Unos participantes hacen el trabajo, otros lo puntúan, y la red
           reparte entre ellos <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} animar={false} junta>unos 3.600 TAO</Anotacion> nuevos al día. Como Bitcoin, tiene un tope de 21 millones y{" "}
-          <Termino slug="halving"> halvings</Termino>.
+          <Termino slug="halving">halvings</Termino>.
         </p>
         <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos de red y precio a noviembre de 2026</p>
       </header>
@@ -103,9 +103,9 @@ export default async function BittensorPage() {
             </p>
             <p>
               El pago no sale de un cliente que contrata, sino de la propia red. Cada 12 segundos, la{" "}
-              <Termino slug="blockchain"> blockchain</Termino> de Bittensor crea TAO nuevo y lo reparte entre quienes
+              <Termino slug="blockchain">blockchain</Termino> de Bittensor crea TAO nuevo y lo reparte entre quienes
               han hecho el trabajo más valioso. Es la misma idea que paga a un{" "}
-              <Termino slug="minero"> minero</Termino> de <Termino slug="bitcoin">Bitcoin</Termino>, con una
+              <Termino slug="minero">minero</Termino> de <Termino slug="bitcoin">Bitcoin</Termino>, con una
               diferencia de fondo. En Bitcoin se paga por gastar energía en un cálculo inútil; <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>en Bittensor, por
               producir algo que otro participante considera útil</Anotacion>.
             </p>
@@ -123,7 +123,7 @@ export default async function BittensorPage() {
               <p>
                 Las dos se meten en el saco de «cripto e IA», pero cobran de forma opuesta. En la red de{" "}
                 <Link href="/guias/render"> Render</Link> un cliente encarga un trabajo concreto, lo paga y los{" "}
-                <Termino slug="nodo"> nodos</Termino> que lo hacen cobran por él. En Bittensor <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>la mayor parte del pago no viene de clientes: viene de la
+                <Termino slug="nodo">nodos</Termino> que lo hacen cobran por él. En Bittensor <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>la mayor parte del pago no viene de clientes: viene de la
                 emisión de la red</Anotacion>. Esa diferencia explica casi todo lo bueno y lo malo que leerás abajo.
               </p>
             </div>
@@ -165,7 +165,7 @@ export default async function BittensorPage() {
               <SimboloEstudio tipo="estrella" margen semilla={7} animar={false} />
               La pieza que lo une todo se llama <Anotacion tipo="circle" junta>Yuma</Anotacion>. Es el <Termino slug="mecanismo-de-consenso">mecanismo de
               consenso</Termino> de cada subred, y funciona como un tribunal de jueces. Cada{" "}
-              <Termino slug="validador"> validador</Termino> puntúa a los mineros. <Anotacion tipo="underline" color="var(--lila)" retraso={500}>Yuma junta esas notas, dando más
+              <Termino slug="validador">validador</Termino> puntúa a los mineros. <Anotacion tipo="underline" color="var(--lila)" retraso={500}>Yuma junta esas notas, dando más
               peso a los validadores con más TAO detrás</Anotacion>, y recorta las que se apartan mucho de la mayoría. Así, un
               validador que puntúe a su amigo por encima de lo que opinan los demás no consigue nada.
             </p>
@@ -241,8 +241,8 @@ export default async function BittensorPage() {
             </p>
             <p>
               Desde entonces, cada subred tiene <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={300}>su propio token, llamado alfa</Anotacion>, y un{" "}
-              <Termino slug="liquidity-pool"> fondo de liquidez</Termino> que lo cruza con TAO. Funciona como un{" "}
-              <Termino slug="amm"> AMM</Termino>: si entra TAO, el alfa sube de precio; si sale, baja. Cada token
+              <Termino slug="liquidity-pool">fondo de liquidez</Termino> que lo cruza con TAO. Funciona como un{" "}
+              <Termino slug="amm">AMM</Termino>: si entra TAO, el alfa sube de precio; si sale, baja. Cada token
               alfa tiene, como TAO, un tope de 21 millones y su propia curva de halvings.
             </p>
             <p>
@@ -316,7 +316,7 @@ export default async function BittensorPage() {
             <p>
               En la práctica, de momento, apenas se nota. El 14 de noviembre de 2026 se habían emitido 11.727.000
               TAO, según la propia cadena. Desde el halving, la{" "}
-              <Termino slug="oferta-circulante"> oferta circulante</Termino> ha crecido algo más de 3.600 TAO al día
+              <Termino slug="oferta-circulante">oferta circulante</Termino> ha crecido algo más de 3.600 TAO al día
               de media. A ese ritmo, faltan 4 millones para el segundo umbral: unos 1.100 días. De ahí sale el «hacia
               finales de 2029 o 2030», que se retrasará si el reciclaje crece.
             </p>
@@ -429,7 +429,7 @@ export default async function BittensorPage() {
             <p>
               Con decenas de recompensas al día, llevar la cuenta a mano es imposible. Exploradores como Taostats
               permiten descargar tu historial; guárdalo cada año. El método para ordenar compras y ventas, el{" "}
-              <Termino slug="fifo"> FIFO</Termino>, y los tramos que pagarás están en la guía de{" "}
+              <Termino slug="fifo">FIFO</Termino>, y los tramos que pagarás están en la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>
           </div>

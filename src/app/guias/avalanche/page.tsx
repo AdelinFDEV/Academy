@@ -132,7 +132,7 @@ export default async function AvalanchePage() {
           <div className="gbc-body">
             <p>
               Si has buscado «qué es Avalanche» pensando en criptomonedas, es esto: una{" "}
-              <Termino slug="blockchain"> blockchain</Termino> de <Termino slug="capa-1">primera capa</Termino>, con
+              <Termino slug="blockchain">blockchain</Termino> de <Termino slug="capa-1">primera capa</Termino>, con
               red y <Termino slug="validador">validadores</Termino> propios, sobre la que se ejecutan <Termino slug="smart-contract">contratos inteligentes</Termino>. Su moneda se llama AVAX.
               No tiene relación con el grupo de música, el coche ni las avalanchas de nieve.
             </p>
@@ -204,7 +204,7 @@ export default async function AvalanchePage() {
             </p>
             <p>
               <Anotacion tipo="underline" color="var(--coral)" animar={false}>Ser compatible no significa ser parte de Ethereum.</Anotacion> Avalanche no es una{" "}
-              <Termino slug="capa-2"> capa 2</Termino>: no apunta nada en Ethereum ni toma prestada su seguridad. Tus
+              <Termino slug="capa-2">capa 2</Termino>: no apunta nada en Ethereum ni toma prestada su seguridad. Tus
               ETH no aparecen en Avalanche, y un USDC de Avalanche no es el mismo que uno de Ethereum aunque tu
               cartera use la misma dirección en las dos.
             </p>
@@ -237,9 +237,9 @@ export default async function AvalanchePage() {
           <div className="gbc-body">
             <p>
               Toda blockchain necesita un <Termino slug="mecanismo-de-consenso">mecanismo de consenso</Termino>: una
-              forma de que miles de ordenadores que no se fían entre sí acuerden qué ha pasado.
-              <Termino slug="bitcoin"> Bitcoin</Termino> lo resuelve con{" "}
-              <Termino slug="prueba-de-trabajo"> minería</Termino>. La mayoría de redes de <Termino slug="prueba-de-participacion">prueba de participación</Termino>{" "}
+              forma de que miles de ordenadores que no se fían entre sí acuerden qué ha pasado.{" "}
+              <Termino slug="bitcoin">Bitcoin</Termino> lo resuelve con{" "}
+              <Termino slug="prueba-de-trabajo">minería</Termino>. La mayoría de redes de <Termino slug="prueba-de-participacion">prueba de participación</Termino>{" "}
               lo resuelven con rondas de votación en las que participa todo el conjunto de validadores. Avalanche hace otra cosa: <Anotacion tipo="circle" junta retraso={200}>muestreo
               aleatorio</Anotacion>.
             </p>
@@ -267,14 +267,14 @@ export default async function AvalanchePage() {
             <h3 className="gbc-sub">Qué significa «definitivo» y por qué importa</h3>
             <p>
               Cuando Avalanche acepta un bloque, <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>no hay vuelta atrás</Anotacion>: eso es la{" "}
-              <Termino slug="finalidad"> finalidad</Termino>. La documentación habla de en torno a un segundo. En
+              <Termino slug="finalidad">finalidad</Termino>. La documentación habla de en torno a un segundo. En
               Bitcoin se suele esperar una hora, seis bloques, para darlo por seguro. En Ethereum la finalidad formal
               llega a los dos ciclos de votación, unos 13 minutos.
             </p>
             <p>
               Para ti se traduce en algo práctico. Un exchange que acepta depósitos en Avalanche puede abonarlos casi
               al momento, y una aplicación no tiene que esperar varias{" "}
-              <Termino slug="confirmacion"> confirmaciones</Termino> antes de dar por buena una
+              <Termino slug="confirmacion">confirmaciones</Termino> antes de dar por buena una
               operación.
             </p>
             <p>
@@ -318,7 +318,7 @@ export default async function AvalanchePage() {
             </p>
             <p>
               Las L1 se comunican entre sí y con la C-Chain mediante un sistema de mensajes propio de Avalanche, sin{" "}
-              <Termino slug="bridge"> puentes</Termino> de terceros. Es la diferencia con montar una red totalmente
+              <Termino slug="bridge">puentes</Termino> de terceros. Es la diferencia con montar una red totalmente
               aparte: la empresa tiene su cadena, pero no se queda aislada.
             </p>
           </div>
@@ -411,7 +411,7 @@ export default async function AvalanchePage() {
             <h3 className="gbc-sub">La quema</h3>
             <p>
               <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Toda comisión que pagas en AVAX en la red primaria se destruye</Anotacion>: no va a ningún validador. Es una{" "}
-              <Termino slug="quema-de-tokens"> quema de tokens</Termino> total, no parcial como en Ethereum. El
+              <Termino slug="quema-de-tokens">quema de tokens</Termino> total, no parcial como en Ethereum. El
               contador de la P-Chain no descuenta lo quemado, y por eso CoinGecko daba ese día una oferta total de
               471,4 millones: unos 5 millones menos que lo emitido.
             </p>
@@ -433,7 +433,7 @@ export default async function AvalanchePage() {
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
               La cuenta es clara: <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>la quema existe, pero hoy no frena casi nada</Anotacion>, y AVAX sigue teniendo{" "}
-              <Termino slug="inflacion"> inflación</Termino>: cada trimestre hay más en circulación. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={700}>Lo que limita la
+              <Termino slug="inflacion">inflación</Termino>: cada trimestre hay más en circulación. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={700}>Lo que limita la
               emisión es el tope de 720 millones, no la quema.</Anotacion> Para que la balanza se diera la vuelta, la red tendría que cobrar
               decenas de veces más comisiones que ahora.
             </p>
@@ -455,7 +455,7 @@ export default async function AvalanchePage() {
             <p>
               Hacer staking en Avalanche es bloquear AVAX en la P-Chain durante un
               plazo fijo. Hay dos maneras: montar tu propio validador o hacer una{" "}
-              <Termino slug="delegacion"> delegación</Termino> en el de otro, que se queda una comisión. La
+              <Termino slug="delegacion">delegación</Termino> en el de otro, que se queda una comisión. La
               actualización Helicon, activada el 22 de septiembre de 2026, cambió varias reglas que casi ninguna guía
               en español recoge todavía.
             </p>

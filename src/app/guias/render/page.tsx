@@ -8,7 +8,7 @@ import SiteNav from "@/components/SiteNav";
 import GuideHeroStats from "@/components/GuideHeroStats";
 import GuideAnimatedStat from "@/components/GuideAnimatedStat";
 import GuideSpotlightCards from "@/components/GuideSpotlightCards";
-import GuideFlipCards from "@/components/GuideFlipCards";
+import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
@@ -61,69 +61,69 @@ const USES = [
   { icon: "📺", title: "Motion graphics y publicidad", desc: "Agencias y creadores producen anuncios, cabeceras y gráficos animados de alta calidad sin cuellos de botella de hardware, escalando la potencia según el proyecto.", ex: "Spots, branding animado" },
 ];
 
-const GLOSSARY_CARDS = [
+const GLOSSARY_CARDS: TarjetaGiro[] = [
   {
-    title: "Render Network",
-    frontText: "La red que da nombre al proyecto...",
-    backText1: "Un mercado descentralizado donde quien necesita renderizar gráficos 3D contrata potencia de GPU a personas de todo el mundo que prestan la suya.",
-    backText2: "Coordina el reparto de trabajos, verifica que se hacen bien y liquida los pagos en tokens RENDER.",
+    titulo: "Render Network",
+    frente: "La red que da nombre al proyecto",
+    idea: "Un mercado donde se **alquila potencia de GPU** para gráficos 3D.",
+    puntos: ["Reparte los trabajos y **verifica** que se hacen bien.", "Paga a quien presta su GPU en **tokens RENDER**."],
   },
   {
-    title: "Node operator",
-    frontText: "El que pone la potencia de cálculo...",
-    backText1: "Una persona o empresa que conecta su GPU (o varias) a la red para renderizar los trabajos de otros mientras no la usa.",
-    backText2: "A cambio recibe tokens RENDER. Es el equivalente al \"minero\", pero en lugar de resolver hashes, renderiza imágenes.",
+    titulo: "Node operator",
+    frente: "El que pone la potencia de cálculo",
+    idea: "Quien **conecta su GPU** a la red para renderizar.",
+    puntos: ["Trabaja para otros **mientras no la usa**.", "Es el **«minero» de Render**, pero renderiza imágenes."],
   },
   {
-    title: "OctaneRender / OTOY",
-    frontText: "La tecnología y la empresa de origen...",
-    backText1: "OTOY, fundada por Jules Urbach, desarrolla OctaneRender, uno de los motores de renderizado por GPU más usados en la industria del 3D.",
-    backText2: "Render Network nació como la capa descentralizada que pone esa potencia de renderizado al alcance de cualquiera.",
+    titulo: "OctaneRender / OTOY",
+    frente: "La tecnología y la empresa de origen",
+    idea: "OTOY creó **OctaneRender**, un motor de render muy usado.",
+    puntos: ["La fundó **Jules Urbach**.", "Render nació para llevar esa potencia **a cualquiera**."],
   },
   {
-    title: "Proof of Render",
-    frontText: "Cómo la red confía en el trabajo hecho...",
-    backText1: "El mecanismo que verifica que un node operator ha renderizado correctamente el trabajo que se le asignó, antes de liberar el pago.",
-    backText2: "Protege al artista (recibe lo que pidió) y a la red (evita que un nodo cobre por trabajo mal hecho o falso).",
+    titulo: "Proof of Render",
+    frente: "¿Cómo se fía la red del trabajo hecho?",
+    idea: "Comprueba que el render **está bien antes de pagar**.",
+    puntos: ["El artista recibe **lo que pidió**.", "Ningún nodo cobra por un **trabajo mal hecho**."],
   },
   {
-    title: "Burn-and-Mint Equilibrium",
-    frontText: "El motor económico del token...",
-    backText1: "Cuando un artista paga un trabajo se \"queman\" tokens RENDER; a la vez se \"emiten\" nuevos para recompensar a los nodos.",
-    backText2: "El balance entre lo quemado y lo emitido determina si la oferta total de RENDER sube, baja o se mantiene.",
+    titulo: "Burn-and-Mint Equilibrium",
+    frente: "El motor económico del token",
+    idea: "Al pagar se **queman tokens**; al trabajar se **emiten** nuevos.",
+    puntos: ["Lo pagan los artistas; lo cobran **los nodos**.", "El balance decide si la oferta **sube o baja**."],
   },
   {
-    title: "DePIN",
-    frontText: "La categoría a la que pertenece Render...",
-    backText1: "\"Decentralized Physical Infrastructure Networks\": redes que coordinan hardware físico del mundo real (aquí, GPUs) mediante incentivos en token.",
-    backText2: "Render es uno de sus proyectos insignia, junto a redes de almacenamiento, conectividad o sensores.",
+    titulo: "DePIN",
+    frente: "La categoría a la que pertenece Render",
+    idea: "Redes que coordinan **hardware real** con incentivos en token.",
+    puntos: ["Aquí el hardware son **GPUs**.", "Hay DePIN de **almacenamiento, conexión o sensores**."],
   },
 ];
 
-const RISK_CARDS = [
+const RISK_CARDS: TarjetaGiro[] = [
   {
-    title: "Dependencia de OTOY",
-    frontText: "El origen es también una debilidad...",
-    backText1: "Buena parte de la tecnología, las integraciones y la dirección del proyecto giran alrededor de OTOY y Jules Urbach.",
-    backText2: "Una red que se presenta como descentralizada, pero muy ligada a una sola empresa, plantea dudas sobre su independencia real.",
+    titulo: "Dependencia de OTOY",
+    frente: "El origen es también una debilidad",
+    idea: "La red **gira alrededor de una sola empresa**.",
+    puntos: ["Tecnología y rumbo dependen de **OTOY y Jules Urbach**.", "Eso pone en duda su **independencia real**."],
   },
   {
-    title: "Competencia feroz",
-    frontText: "No está sola en el mercado de GPU...",
-    backText1: "Compite con gigantes de la nube (AWS, Google Cloud) y con otras redes DePIN de cómputo GPU como Akash o io.net.",
-    backText2: "Su ventaja depende de ofrecer precio, fiabilidad y calidad mejores que alquilar GPU por los canales tradicionales.",
+    titulo: "Competencia feroz",
+    frente: "No está sola en el mercado de GPU",
+    idea: "Compite con **gigantes de la nube** y otras redes.",
+    puntos: ["**AWS** o **Google Cloud**, y redes como Akash o io.net.", "Necesita ser **más barata y fiable** que ellos."],
   },
   {
-    title: "Utilidad real vs. especulación",
-    frontText: "¿Cuánto del volumen es uso genuino?...",
-    backText1: "El precio de RENDER se ha movido mucho al calor de la narrativa IA + DePIN, no siempre en línea con la demanda real de renderizado.",
-    backText2: "Para sostenerse a largo plazo, la red necesita trabajos de render de verdad, no solo entusiasmo de mercado.",
+    titulo: "Utilidad real frente a especulación",
+    frente: "¿Cuánto es uso de verdad?",
+    idea: "El precio se ha movido más por **moda** que por uso.",
+    puntos: ["La narrativa **IA + DePIN** lo ha inflado.", "A largo plazo necesita **trabajos de render reales**."],
   },
   {
-    title: "Fiabilidad de los nodos",
-    frontText: "Repartir el trabajo tiene un coste...",
-    backText1: "Depender de GPUs domésticas dispersas implica gestionar caídas, latencia, calidad desigual y verificación del trabajo.",
-    backText2: "Por eso el Proof of Render y el sistema de reputación de nodos son piezas críticas: sin confianza, no hay red.",
+    titulo: "Fiabilidad de los nodos",
+    frente: "Repartir el trabajo tiene un coste",
+    idea: "Las **GPUs caseras** fallan más que un centro de datos.",
+    puntos: ["Caídas, latencia y **calidad desigual**.", "Por eso la **verificación y la reputación** son clave."],
   },
 ];
 
@@ -187,7 +187,7 @@ export default async function RenderPage() {
       {/* ── SECCIÓN 1: ORIGEN ── FREE */}
       <section id="origen" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Sección 1 <span className="gbc-free-pill">Gratis</span></div>
+          <div className="gbc-ey">Sección 1</div>
           <h2 className="gbc-title">El problema: renderizar en 3D es carísimo y lento</h2>
           <div className="gbc-body">
             <p>
@@ -231,7 +231,7 @@ export default async function RenderPage() {
       {/* ── SECCIÓN 2: CÓMO FUNCIONA ── FREE */}
       <section id="como-funciona" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Sección 2 <span className="gbc-free-pill">Gratis</span></div>
+          <div className="gbc-ey">Sección 2</div>
           <h2 className="gbc-title">Cómo funciona: un mercado de GPUs que se reparten el trabajo</h2>
           <div className="gbc-body">
             <p>
@@ -332,7 +332,7 @@ export default async function RenderPage() {
       <section id="flashcards" className="gbc-fc-section">
         <div className="gbc-gc">
           <div className="gbc-ey">Glosario</div>
-          <h2 className="gbc-title">Términos clave — haz clic para ver la definición</h2>
+          <h2 className="gbc-title">Términos clave</h2>
           <GuideFlipCards cards={GLOSSARY_CARDS} />
         </div>
       </section>
@@ -387,8 +387,8 @@ export default async function RenderPage() {
           </div>
 
           <div className="gbc-fc-section" style={{ padding: 0 }}>
-            <h3 className="gbc-title" style={{ fontSize: 20, marginTop: 8 }}>Radar de riesgos — haz clic en cada tarjeta</h3>
-            <GuideFlipCards cards={RISK_CARDS} />
+            <h3 className="gbc-title" style={{ fontSize: 20, marginTop: 8 }}>Radar de riesgos</h3>
+            <GuideFlipCards cards={RISK_CARDS} tipo="riesgo" />
           </div>
 
           <Postit color="coral" giro={1.5} className="render-nota">

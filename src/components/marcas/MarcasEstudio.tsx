@@ -5,7 +5,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { annotate } from "rough-notation";
 import type { RoughAnnotationConfig } from "rough-notation/lib/model";
 import { alVerse } from "@/lib/alVerse";
-import { dentroDeGiro, prepararTrazo } from "@/lib/anclarTrazo";
+import { CLASE_EN_GIRO, dentroDeGiro, prepararTrazo } from "@/lib/anclarTrazo";
 import "@/components/cuaderno/anotacion.css";
 import SimboloEstudio, { Llave, type TipoSimbolo } from "@/components/cuaderno/SimboloEstudio";
 import type { ColorCuaderno } from "@/components/cuaderno/colores";
@@ -92,13 +92,14 @@ export default function MarcasEstudio({
       const relleno = t.padding ?? (t.type === "box" ? [2, 6] : 3);
       const porLinea = t.multiline ?? t.type !== "bracket";
       // Dentro de un pósit girado, el subrayado es el de la letra (ver dentroDeGiro).
-      if (t.type === "underline" && dentroDeGiro(el as HTMLElement)) {
+      if (dentroDeGiro(el as HTMLElement)) {
         const h = el as HTMLElement;
-        h.classList.add("anotacion--subraya");
+        const plan = CLASE_EN_GIRO[t.type];
+        h.classList.add(plan);
         h.style.setProperty("--anot-color", color);
         h.style.setProperty("--anot-grosor", `${Math.max(2, grosor - 0.5)}px`);
         deshacer.push(() => {
-          h.classList.remove("anotacion--subraya");
+          h.classList.remove(plan);
           h.style.removeProperty("--anot-color");
           h.style.removeProperty("--anot-grosor");
         });

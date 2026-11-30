@@ -183,7 +183,6 @@ export default async function GuiasPage() {
                       <span className={`gl-chip gl-chip--${DIFF_CLASS[g.difficulty]}`}>
                         {g.difficulty.charAt(0).toUpperCase() + g.difficulty.slice(1)}
                       </span>
-                      <span className="gl-chip gl-chip--gratis">Gratis</span>
                     </span>
                     <h3 className="gl-mazo-titulo">{g.title}</h3>
                     <span className="gl-mazo-desc">{g.description}</span>

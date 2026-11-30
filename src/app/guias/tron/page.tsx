@@ -101,7 +101,7 @@ export default async function TronPage() {
             </p>
             <p>
               Por eso esta guía no empieza por la tecnología. Empieza por el uso real, que es uno: <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>mover{" "}
-              <Termino slug="stablecoin"> stablecoins</Termino></Anotacion>. Vamos a seguir un caso durante toda la guía.
+              <Termino slug="stablecoin">stablecoins</Termino></Anotacion>. Vamos a seguir un caso durante toda la guía.
               Tienes 500 USDT y quieres enviárselos a alguien.
             </p>
           </div>
@@ -252,11 +252,11 @@ export default async function TronPage() {
               En TRON no hay <Termino slug="minero">mineros</Termino>. Los bloques los producen, por turnos, <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta retraso={200}>27 participantes</Anotacion> llamados
               superrepresentantes. Se eligen con los votos de quienes tienen TRX bloqueados, y la lista se
               revisa cada seis horas. Es una variante de la{" "}
-              <Termino slug="prueba-de-participacion"> prueba de participación</Termino>.
+              <Termino slug="prueba-de-participacion">prueba de participación</Termino>.
             </p>
             <p>
               Veintisiete son muy pocos. En Ethereum hay cientos de miles de{" "}
-              <Termino slug="validador"> validadores</Termino>. Con 27 la red va rápida y los cambios se aprueban
+              <Termino slug="validador">validadores</Termino>. Con 27 la red va rápida y los cambios se aprueban
               en días, como la rebaja de la energía. A cambio, <Anotacion tipo="underline" color="var(--coral)" retraso={300}>basta con que se pongan de acuerdo 19 para
               decidir cualquier cosa</Anotacion>.
             </p>

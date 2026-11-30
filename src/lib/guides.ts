@@ -93,7 +93,7 @@ export const GUIDES: GuideMeta[] = [
     slug: "xrp",
     title: "¿Qué es XRP y Ripple? El Activo Puente para Pagos Globales",
     shortTitle: "XRP y Ripple",
-    description: "XRP, Ripple y el XRP Ledger explicados a fondo: la diferencia entre la empresa y el activo, cómo funciona el consenso sin minería del XRPL (RPCA y la UNL), su papel como moneda puente en pagos internacionales, el juicio con la SEC, el escrow y los riesgos de centralización. Con simulador de consenso, quiz y badge.",
+    description: "XRP, Ripple y el XRP Ledger explicados a fondo: la diferencia entre la empresa y el activo, cómo funciona el consenso sin minería del XRPL (RPCA y la UNL), su papel como moneda puente en pagos internacionales, el juicio con la SEC, el escrow y los riesgos de centralización. Con simulador de consenso, quiz y logro.",
     difficulty: "avanzado",
     sections: 8,
     badge: "Validador de Confianza",

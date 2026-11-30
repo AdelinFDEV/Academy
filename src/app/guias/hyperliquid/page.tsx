@@ -7,7 +7,7 @@ import SiteNav from "@/components/SiteNav";
 import GuideHeroStats from "@/components/GuideHeroStats";
 import GuideAnimatedStat from "@/components/GuideAnimatedStat";
 import GuideSpotlightCards from "@/components/GuideSpotlightCards";
-import GuideFlipCards from "@/components/GuideFlipCards";
+import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
@@ -59,69 +59,69 @@ const USES = [
   { icon: "🔓", title: "Operar sin KYC y con autocustodia", desc: "Se conecta con una wallet, sin registro ni entrega de documentos, y los fondos nunca salen del control del usuario como sí ocurre en un exchange centralizado.", ex: "Conectas wallet y operas" },
 ];
 
-const GLOSSARY_CARDS = [
+const GLOSSARY_CARDS: TarjetaGiro[] = [
   {
-    title: "Contrato perpetuo (perp)",
-    frontText: "El producto estrella de Hyperliquid...",
-    backText1: "Un derivado que replica el precio de un activo (como BTC) con apalancamiento, pero sin fecha de vencimiento: puedes mantener la posición abierta indefinidamente.",
-    backText2: "Para que su precio no se aleje del real existe el 'funding rate', un pago periódico entre largos y cortos que lo mantiene anclado al spot.",
+    titulo: "Contrato perpetuo (perp)",
+    frente: "El producto estrella de Hyperliquid",
+    idea: "Un derivado con **apalancamiento** y **sin fecha de vencimiento**.",
+    puntos: ["Replica el precio de un activo, como **BTC**.", "El **funding rate** lo mantiene pegado al precio real."],
   },
   {
-    title: "Libro de órdenes (CLOB)",
-    frontText: "Cómo se casan compras y ventas...",
-    backText1: "Un 'central limit order book': la lista de todas las órdenes de compra (bids) y venta (asks) a cada precio. Tu orden se cruza con las contrapartidas reales.",
-    backText2: "Es el modelo de los exchanges profesionales. Hyperliquid lo mantiene entero on-chain, algo muy difícil por la cantidad de operaciones que exige.",
+    titulo: "Libro de órdenes (CLOB)",
+    frente: "¿Cómo se casan compras y ventas?",
+    idea: "La lista de **órdenes de compra y venta** a cada precio.",
+    puntos: ["Tu orden se cruza con **contrapartidas reales**.", "Hyperliquid lo tiene **entero on-chain**, algo muy difícil."],
   },
   {
-    title: "Funding rate",
-    frontText: "El pegamento entre perp y spot...",
-    backText1: "Un pequeño pago periódico entre quienes están largos y quienes están cortos. Si el perp cotiza por encima del spot, los largos pagan a los cortos, y viceversa.",
-    backText2: "Ese incentivo empuja el precio del perpetuo hacia el precio real del activo, evitando que se despeguen.",
+    titulo: "Funding rate",
+    frente: "El pegamento entre perp y spot",
+    idea: "Un **pago periódico** entre largos y cortos.",
+    puntos: ["Si el perp va **por encima** del spot, pagan los largos.", "Así el precio del perpetuo **no se despega** del real."],
   },
   {
-    title: "HLP (Hyperliquidity Provider)",
-    frontText: "El 'lado de la casa', abierto a todos...",
-    backText1: "Un vault comunitario que actúa como creador de mercado y como liquidador del protocolo. Cualquiera puede depositar en él.",
-    backText2: "Los depositantes reparten las ganancias o pérdidas de esa actividad. No es dinero garantizado: en eventos extremos el HLP puede perder.",
+    titulo: "HLP (Hyperliquidity Provider)",
+    frente: "El «lado de la casa», abierto a todos",
+    idea: "Un **fondo común** que hace de creador de mercado.",
+    puntos: ["Cualquiera puede **depositar** y repartir resultados.", "**No es dinero garantizado**: en días extremos, pierde."],
   },
   {
-    title: "HyperBFT",
-    frontText: "El motor de su blockchain...",
-    backText1: "El mecanismo de consenso propio de la L1 de Hyperliquid, diseñado para confirmar operaciones con una latencia bajísima.",
-    backText2: "Esa velocidad es lo que permite tener un libro de órdenes on-chain que se sienta tan rápido como uno centralizado.",
+    titulo: "HyperBFT",
+    frente: "El motor de su blockchain",
+    idea: "El **consenso propio** de Hyperliquid, con **latencia bajísima**.",
+    puntos: ["Confirma operaciones **casi al instante**.", "Permite un libro on-chain **tan rápido como uno centralizado**."],
   },
   {
-    title: "HyperEVM",
-    frontText: "La puerta a las apps DeFi...",
-    backText1: "Una capa compatible con la Máquina Virtual de Ethereum integrada con el núcleo de Hyperliquid (HyperCore).",
-    backText2: "Permite que desarrolladores desplieguen contratos y protocolos que se conectan directamente con la liquidez del exchange, usando HYPE como gas.",
+    titulo: "HyperEVM",
+    frente: "La puerta a las apps DeFi",
+    idea: "Una capa **compatible con Ethereum** dentro de Hyperliquid.",
+    puntos: ["Los desarrolladores despliegan **contratos** conectados a su liquidez.", "Usa **HYPE como gas**."],
   },
 ];
 
-const RISK_CARDS = [
+const RISK_CARDS: TarjetaGiro[] = [
   {
-    title: "Centralización de validadores",
-    frontText: "¿On-chain pero descentralizado?...",
-    backText1: "Durante buena parte de su historia la red ha operado con un número reducido de validadores, muy ligados al equipo fundador.",
-    backText2: "Un producto que se presenta como descentralizado pero con pocas manos controlando el consenso plantea dudas sobre su resistencia a la censura y a errores.",
+    titulo: "Centralización de validadores",
+    frente: "¿On-chain, pero descentralizado?",
+    idea: "**Pocos validadores**, muy ligados al equipo fundador.",
+    puntos: ["Pocas manos controlando el consenso **es un riesgo**.", "Plantea dudas ante la **censura** y los errores."],
   },
   {
-    title: "El incidente JELLY",
-    frontText: "Cuando el protocolo intervino...",
-    backText1: "En marzo de 2025, una posición extrema en el token JELLY amenazó con provocar grandes pérdidas al vault HLP. Los validadores decidieron intervenir y delistar el mercado.",
-    backText2: "Protegió a los depositantes, pero abrió el debate: si unas pocas manos pueden pausar o cerrar un mercado, ¿hasta qué punto es un sistema sin confianza?",
+    titulo: "El incidente JELLY",
+    frente: "Cuando el protocolo intervino",
+    idea: "En 2025, los validadores **cerraron un mercado** a mano.",
+    puntos: ["Protegió al **fondo HLP** de grandes pérdidas.", "Pero demostró que **unas pocas manos** pueden pausarlo todo."],
   },
   {
-    title: "Riesgo regulatorio",
-    frontText: "Los perpetuos están en la diana...",
-    backText1: "El trading de derivados con apalancamiento está muy vigilado por los reguladores, y el acceso desde algunos países (como EE. UU.) está restringido.",
-    backText2: "Un cambio regulatorio o una acción contra plataformas de perpetuos podría afectar de lleno al proyecto y a sus usuarios.",
+    titulo: "Riesgo regulatorio",
+    frente: "Los perpetuos están en la diana",
+    idea: "Los derivados con apalancamiento **están muy vigilados**.",
+    puntos: ["El acceso desde países como **EE. UU.** está restringido.", "Una acción de un regulador podría **afectarle de lleno**."],
   },
   {
-    title: "Dependencia del volumen",
-    frontText: "El valor vive del uso...",
-    backText1: "Gran parte del atractivo de HYPE se apoya en las comisiones que genera un volumen de trading altísimo, usadas en parte para recomprar tokens.",
-    backText2: "Si ese volumen cae —por competencia, un mercado bajista o pérdida de confianza— el motor económico que sostiene al token se debilita.",
+    titulo: "Dependencia del volumen",
+    frente: "El valor vive del uso",
+    idea: "HYPE depende de las **comisiones del trading**.",
+    puntos: ["Con ellas se **recompran tokens**.", "Si el volumen cae, **el motor del token se debilita**."],
   },
 ];
 
@@ -186,7 +186,7 @@ export default async function HyperliquidPage() {
       {/* ── SECCIÓN 1: EL PROBLEMA ── FREE */}
       <section id="problema" className="gbc-section">
         <div className="gbc-gc">
-          <div className="gbc-ey">Sección 1 <span className="gbc-free-pill">Gratis</span></div>
+          <div className="gbc-ey">Sección 1</div>
           <h2 className="gbc-title">El dilema de operar con perpetuos</h2>
           <div className="gbc-body">
             <p>
@@ -230,7 +230,7 @@ export default async function HyperliquidPage() {
       {/* ── SECCIÓN 2: CÓMO FUNCIONA ── FREE */}
       <section id="como-funciona" className="gbc-section">
         <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Sección 2 <span className="gbc-free-pill">Gratis</span></div>
+          <div className="gbc-ey">Sección 2</div>
           <h2 className="gbc-title">Cómo funciona: un libro de órdenes dentro de una blockchain</h2>
           <div className="gbc-body">
             <p>
@@ -335,7 +335,7 @@ export default async function HyperliquidPage() {
       <section id="glosario" className="gbc-fc-section">
         <div className="gbc-gc">
           <div className="gbc-ey">Glosario</div>
-          <h2 className="gbc-title">Términos clave — haz clic para ver la definición</h2>
+          <h2 className="gbc-title">Términos clave</h2>
           <GuideFlipCards cards={GLOSSARY_CARDS} />
         </div>
       </section>
@@ -388,8 +388,8 @@ export default async function HyperliquidPage() {
           </div>
 
           <div className="gbc-fc-section" style={{ padding: 0 }}>
-            <h3 className="gbc-title" style={{ fontSize: 20, marginTop: 8 }}>Radar de riesgos — haz clic en cada tarjeta</h3>
-            <GuideFlipCards cards={RISK_CARDS} />
+            <h3 className="gbc-title" style={{ fontSize: 20, marginTop: 8 }}>Radar de riesgos</h3>
+            <GuideFlipCards cards={RISK_CARDS} tipo="riesgo" />
           </div>
 
           <Postit color="coral" giro={1.5} className="hl-nota">

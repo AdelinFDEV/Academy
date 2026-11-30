@@ -145,7 +145,7 @@ export default async function QuantPage() {
             </p>
             <p>
               Desde el 2 de junio de 2026, Quant tiene además su propia red, Fusion. Es un{" "}
-              <Termino slug="rollup"> rollup</Termino>: agrupa operaciones y deja su resumen anotado en otras
+              <Termino slug="rollup">rollup</Termino>: agrupa operaciones y deja su resumen anotado en otras
               cadenas. Quant asegura que enlaza 74 blockchains, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>una cifra que solo publica la empresa</Anotacion>. Y es la
               propia Quant Network Ltd la que hace de <Termino slug="secuenciador">secuenciador</Termino>:
               decide el orden de las operaciones.
@@ -172,7 +172,7 @@ export default async function QuantPage() {
           <div className="gbc-body">
             <p>
               En Bitcoin o en Ethereum cualquiera puede leer el código, copiarlo y montar un{" "}
-              <Termino slug="nodo"> nodo</Termino>. En Quant, no. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>El núcleo de Overledger es software propiedad de
+              <Termino slug="nodo">nodo</Termino>. En Quant, no. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>El núcleo de Overledger es software propiedad de
               la empresa.</Anotacion> Lo que publica en su cuenta pública de GitHub son sobre todo kits para conectarse,
               tutoriales y herramientas, no el motor. <Anotacion tipo="circle" junta retraso={900}>No es <Termino slug="codigo-abierto">código abierto</Termino></Anotacion>.
             </p>
@@ -252,7 +252,7 @@ export default async function QuantPage() {
               Santander forman la iniciativa GBTD, y la plataforma la ha desarrollado Quant. En septiembre de 2026
               cerraron sus primeras operaciones con clientes: dos cambios de hipoteca y un pago entre particulares
               que se liberó al entregarse el producto. El dinero era un{" "}
-              <Termino slug="token-de-deposito"> token de depósito</Termino>: una libra del banco, en formato digital.
+              <Termino slug="token-de-deposito">token de depósito</Termino>: una libra del banco, en formato digital.
             </p>
             <p>
               El más grande es el estadounidense. The Clearing House, la entidad que compensa y liquida más de 2
@@ -323,12 +323,12 @@ export default async function QuantPage() {
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Hay 14.612.493 QNT y no se crearán más.</Anotacion> Salieron de una <Termino slug="ico">ICO</Termino> en abril de
               2018: se vendieron 9,96 millones de tokens por 11 millones de dólares, a un precio efectivo de unos
               1,10 dólares. Los 9,55 millones que no se vendieron se destruyeron el 14 de septiembre de 2018, una{" "}
-              <Termino slug="quema-de-tokens"> quema de tokens</Termino>.
+              <Termino slug="quema-de-tokens">quema de tokens</Termino>.
             </p>
             <p>
               <SimboloEstudio tipo="exclamacion" color="coral" margen semilla={9} animar={false} />
               Hay un detalle que confunde a mucha gente. Si miras el <Termino slug="smart-contract">contrato inteligente</Termino> de QNT en un{" "}
-              <Termino slug="explorador-de-bloques"> explorador de bloques</Termino>, verás <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>un máximo de 45,47
+              <Termino slug="explorador-de-bloques">explorador de bloques</Termino>, verás <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>un máximo de 45,47
               millones</Anotacion>. Es un resto del diseño original, anterior a la quema. Los tokens quemados siguen
               apuntados a la dirección del propio contrato, donde nadie puede moverlos.
             </p>
@@ -357,7 +357,7 @@ export default async function QuantPage() {
               QNT, cerca del 30 % de la oferta. Dos de ellas tienen 600.000 cada una, un 4 %, y no llevan nombre
               público. Al menos otra es de un <Termino slug="exchange">exchange</Termino>: una dirección de Binance con 200.000, que guarda monedas
               de muchos clientes. Así que no equivalen necesariamente a 14 dueños. Aun así, unos pocos{" "}
-              <Termino slug="whale"> grandes tenedores</Termino> pueden mover el precio.
+              <Termino slug="whale">grandes tenedores</Termino> pueden mover el precio.
             </p>
             <p>
               La empresa, en cambio, conserva poco. Tras la ICO se quedó 2,6 millones como reserva y 1,3 millones

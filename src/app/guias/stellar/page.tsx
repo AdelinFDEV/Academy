@@ -192,9 +192,9 @@ export default async function StellarPage() {
           <div className="gbc-body">
             <p>
               En Stellar no hay <Termino slug="minero">mineros</Termino> que gasten electricidad, como en la{" "}
-              <Termino slug="prueba-de-trabajo"> prueba de trabajo</Termino>. Tampoco hay monedas bloqueadas
+              <Termino slug="prueba-de-trabajo">prueba de trabajo</Termino>. Tampoco hay monedas bloqueadas
               como fianza, como en la{" "}
-              <Termino slug="prueba-de-participacion"> prueba de participación</Termino>. Usa un sistema
+              <Termino slug="prueba-de-participacion">prueba de participación</Termino>. Usa un sistema
               propio, el <Termino slug="mecanismo-de-consenso">Protocolo de Consenso de Stellar</Termino>, que funciona con confianza declarada.
             </p>
             <p>
@@ -212,9 +212,9 @@ export default async function StellarPage() {
             </Llave>
             <p>
               Desde febrero de 2024, Stellar admite además{" "}
-              <Termino slug="smart-contract"> contratos inteligentes</Termino>, con una plataforma llamada
+              <Termino slug="smart-contract">contratos inteligentes</Termino>, con una plataforma llamada
               Soroban. Llegó tarde frente a otras redes, y su ecosistema de{" "}
-              <Termino slug="defi"> finanzas descentralizadas</Termino> es pequeño en comparación.
+              <Termino slug="defi">finanzas descentralizadas</Termino> es pequeño en comparación.
             </p>
           </div>
         </div>

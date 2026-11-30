@@ -38,3 +38,28 @@
   vertical-align: 0.12em;
   text-decoration: none;
 }
+
+/* El resto de gestos en su versión CSS, para dentro de algo girado (ver
+   CLASE_EN_GIRO en src/lib/anclarTrazo.ts, 30-11-2026: un marcador cruzaba un
+   pósit de XRP). Siguen a la letra exacta, línea a línea. */
+.anotacion--marca {
+  background: linear-gradient(104deg, transparent 0.2em, color-mix(in srgb, var(--anot-color, var(--amarillo)) 70%, transparent) 0.3em calc(100% - 0.3em), transparent calc(100% - 0.2em)) 0 62% / 100% 72% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.12em;
+  border-radius: 0.2em;
+}
+.anotacion--recuadra,
+.anotacion--rodea {
+  padding: 0 0.22em;
+  border: var(--anot-grosor, 2px) solid var(--anot-color, var(--naranja));
+  border-radius: 0.3em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.anotacion--rodea { border-radius: 999px; padding: 0 0.45em; }
+.anotacion--corchete {
+  display: inline;
+  padding-left: 0.4em;
+  border-left: var(--anot-grosor, 2px) solid var(--anot-color, var(--lila));
+}

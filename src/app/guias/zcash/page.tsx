@@ -119,12 +119,12 @@ export default async function ZcashPage() {
               Si te preguntas qué es Zcash frente a Monero, la diferencia cabe en una palabra: <strong><Anotacion tipo="circle" junta>opcional</Anotacion></strong>.
               En la <Link href="/guias/monero">guía de Monero</Link> verás que allí todo pago es privado y no se
               puede desactivar. En Zcash conviven dos mundos en la misma{" "}
-              <Termino slug="blockchain"> blockchain</Termino>: <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>direcciones transparentes, que lo enseñan todo, y
+              <Termino slug="blockchain">blockchain</Termino>: <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>direcciones transparentes, que lo enseñan todo, y
               direcciones blindadas, que lo ocultan</Anotacion>.
             </p>
             <p>
               La pieza que lo hace posible es una técnica matemática llamada{" "}
-              <Termino slug="prueba-de-conocimiento-cero"> prueba de conocimiento cero</Termino>. Sale de un
+              <Termino slug="prueba-de-conocimiento-cero">prueba de conocimiento cero</Termino>. Sale de un
               artículo académico de 2014, Zerocash, firmado por investigadores de varias universidades. La red
               arrancó el 28 de octubre de 2016, impulsada por Zooko Wilcox.
             </p>
@@ -179,7 +179,7 @@ export default async function ZcashPage() {
             </p>
             <p>
               Hay una puerta que abres tú. Cada dirección blindada tiene su{" "}
-              <Termino slug="clave-de-visualizacion"> clave de visualización</Termino>: <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>quien la tenga puede ver
+              <Termino slug="clave-de-visualizacion">clave de visualización</Termino>: <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>quien la tenga puede ver
               tus operaciones, pero no gastar</Anotacion>. Sirve para enseñarle tus cuentas a un asesor o a una auditoría sin
               hacerlas públicas para todos.
             </p>
@@ -203,7 +203,7 @@ export default async function ZcashPage() {
             </p>
             <p>
               La variante que usa se llama zk-SNARK: pruebas cortas que la red verifica en milisegundos. Las primeras tenían un precio. Para crearlas hacía falta una{" "}
-              <Termino slug="configuracion-de-confianza"> configuración de confianza</Termino>: una ceremonia que
+              <Termino slug="configuracion-de-confianza">configuración de confianza</Termino>: una ceremonia que
               fabrica unos parámetros y debe destruir después las claves usadas para hacerlos.
             </p>
             <p>
@@ -322,7 +322,7 @@ export default async function ZcashPage() {
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
               Te afecta por una razón sencilla: en privacidad, te escondes entre los demás. Ese grupo se llama{" "}
-              <Termino slug="conjunto-de-anonimato"> conjunto de anonimato</Termino>, y <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>cuanto más grande, mejor</Anotacion>.
+              <Termino slug="conjunto-de-anonimato">conjunto de anonimato</Termino>, y <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>cuanto más grande, mejor</Anotacion>.
               Si casi nadie blinda, los pocos que lo hacen destacan, y es más fácil relacionar lo que entra con lo
               que sale.
             </p>
@@ -354,7 +354,7 @@ export default async function ZcashPage() {
           <div className="gbc-body">
             <p>
               En lo económico, Zcash copia a Bitcoin más de lo que parece. Usa{" "}
-              <Termino slug="prueba-de-trabajo"> prueba de trabajo</Termino>, con un algoritmo llamado Equihash,
+              <Termino slug="prueba-de-trabajo">prueba de trabajo</Termino>, con un algoritmo llamado Equihash,
               tiene un tope de 21 millones y reduce su emisión a la mitad cada cuatro años, con su
               propio <Termino slug="halving">halving</Termino>. La diferencia está en quién cobra cada bloque.
             </p>

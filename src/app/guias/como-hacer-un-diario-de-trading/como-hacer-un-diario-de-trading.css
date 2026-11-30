@@ -212,7 +212,7 @@
 .dtg-resultados > .dtg-resultado-r { background: var(--cielo-s); box-shadow: 0 4px 0 var(--cielo-o); }
 .dtg-resultado-r small { color: var(--cielo-o); }
 /* Cifras con signo (resultado, R, esperanza): verde y rojo de cifras. */
-.dtg-calc b.es-bien { color: var(--sube); }
+.dtg-calc b.es-bien { color: color-mix(in srgb, var(--sube) 72%, var(--tinta)); }
 .dtg-calc b.es-mal { color: var(--baja); }
 /* El % de riesgo no lleva signo: es un estado, en menta o coral. */
 .dtg-calc span.es-bien { align-self: flex-start; padding: 2px 8px; border-radius: 10px; background: var(--menta-s); color: var(--menta-o); font-weight: 900; }
@@ -491,3 +491,24 @@
   .dtg-cta-aviso > svg,
   .dtg-campo-caja { transition: none; }
 }
+
+/* Nada blanco sobre blanco (30-11-2026, revisión de las guías publicadas): las
+   piezas propias, en el pastel de su papel, con borde y canto de su color. */
+.dtg-tabla {
+  background: color-mix(in srgb, var(--cielo) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cielo) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--cielo) 45%, var(--gris-o));
+}
+.dtg-calc {
+  background: color-mix(in srgb, var(--lila) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lila) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o));
+}
+.dtg-cta-banner, .dtg-cta-cierre {
+  background: color-mix(in srgb, var(--naranja) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--naranja) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--naranja) 45%, var(--gris-o));
+}
+.dtg-pasos li { --pz: var(--amarillo); background: color-mix(in srgb, var(--pz) 12%, var(--papel)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pz) 34%, var(--papel)), 0 5px 0 color-mix(in srgb, var(--pz) 45%, var(--gris-o)); }
+.dtg-pasos li:nth-child(3n + 2) { --pz: var(--menta); }
+.dtg-pasos li:nth-child(3n + 3) { --pz: var(--cielo); }
+.dtg-compara > div { --pz: var(--cielo); background: color-mix(in srgb, var(--pz) 10%, var(--papel)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pz) 32%, var(--papel)), 0 5px 0 color-mix(in srgb, var(--pz) 45%, var(--gris-o)); }
+.dtg-compara > div:nth-child(2) { --pz: var(--menta); }
+.dtg-compara > div:nth-child(3) { --pz: var(--lila); }
