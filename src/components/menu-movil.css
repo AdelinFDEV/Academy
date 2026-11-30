@@ -58,7 +58,9 @@
   right: 0;
   z-index: 3;
   height: var(--nav-h, 68px);
-  border-radius: 0 0 26px 26px;
+  /* Recta, como la barra (30-11-2026, pedido por el admin: al abrir el menú
+     no debe redondearse nada). */
+  border-radius: 0;
   background: var(--papel);
   box-shadow: 0 4px 0 var(--gris-o);
 }
@@ -67,7 +69,6 @@
    papel de detrás, y el hueco de arriba, la siguen. */
 @media (max-width: 1200px) {
   .mm { --nav-h: 58px; }
-  .mm::before { border-radius: 0 0 22px 22px; }
 }
 
 
