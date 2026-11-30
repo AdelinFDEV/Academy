@@ -96,14 +96,6 @@
   overflow-wrap: anywhere;
 }
 
-.djp-lead {
-  max-width: 40ch;
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.55;
-  color: var(--tinta-2);
-}
-
 .djp-fecha { margin-top: 6px; text-transform: none; }
 .djp-fecha::first-letter { text-transform: uppercase; }
 
@@ -150,6 +142,191 @@
 .djp-periodo-meta { font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--tinta-2); }
 .djp-periodo.is-vacio { background: transparent; box-shadow: inset 0 0 0 3px var(--gris); }
 .djp-periodo.is-vacio .djp-periodo-meta { color: var(--tinta-3); }
+
+/* ── La portada, unida (30-11-2026, pedido por el admin) ──────────────────
+   El saludo, el balance y los cuatro periodos van en la MISMA tapa: arriba
+   la fila de siempre (.djp-arriba), y debajo, tras un renglón de puntos,
+   los periodos. Cada periodo en el pastel de su color, con borde y canto de
+   su tono; el vacío, solo con su contorno a trazos. El balance pasa del gris
+   a un recuadro azul suave, el color del Diario. */
+.djp-portada {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  align-items: stretch;
+}
+
+.djp-arriba {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr);
+  gap: clamp(18px, 3vw, 36px);
+  align-items: center;
+}
+
+.djp-periodos-cab { margin: 0; }
+
+.djp-periodos-zona {
+  display: grid;
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 2px dashed var(--gris);
+}
+
+
+.djp-periodo--7d { --c: var(--azul); }
+.djp-periodo--30d { --c: var(--lila); }
+.djp-periodo--90d { --c: var(--cielo); }
+.djp-periodo--365d { --c: var(--amarillo); }
+
+.djp-portada .djp-periodo {
+  position: relative;
+  padding: 16px 18px 15px 22px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--c) 11%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--c) 28%, var(--papel)),
+    0 4px 0 color-mix(in srgb, var(--c) 36%, var(--papel));
+}
+
+/* El margen de color, como el de una libreta. */
+.djp-portada .djp-periodo::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 0;
+  width: 5px;
+  border-radius: 0 4px 4px 0;
+  background: var(--c);
+}
+
+.djp-portada .djp-periodo .dj-etq { color: color-mix(in srgb, var(--c) 55%, var(--tinta)); }
+
+.djp-portada .djp-periodo.is-vacio {
+  background: transparent;
+  box-shadow: none;
+  outline: 2px dashed color-mix(in srgb, var(--c) 40%, var(--papel));
+  outline-offset: -2px;
+}
+
+.djp-portada .djp-periodo.is-vacio::before { opacity: 0.35; }
+
+/* El balance, en el azul suave del Diario y sin el gris de fondo. */
+.djp-portada .djb {
+  background: color-mix(in srgb, var(--azul) 6%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--azul) 20%, var(--papel)),
+    0 5px 0 color-mix(in srgb, var(--azul) 26%, var(--papel));
+}
+
+.djp-portada .djb-pie { border-top-color: color-mix(in srgb, var(--azul) 24%, var(--papel)); }
+
+/* ── La cabecera, ordenada (30-11-2026, pedido por el admin) ──────────────
+   Más ancho para el saludo y el título, que ya cabe en una línea; encima, el
+   saludo y la fecha juntos; debajo, lo que llevas apuntado. El balance, más
+   aireado, con la curva más alta y sus dos datos en dos fichitas: la de lo
+   ganado o perdido, teñida de su signo. */
+@media (min-width: 961px) {
+  .djp-arriba {
+    grid-template-columns: minmax(0, 1.45fr) minmax(330px, 1fr);
+    gap: clamp(24px, 3.5vw, 48px);
+  }
+}
+
+.djp-hola { align-items: center; gap: clamp(18px, 2.6vw, 28px); }
+
+.djp-foto .djp-foto-img {
+  width: clamp(72px, 9.5vw, 112px);
+  height: clamp(72px, 9.5vw, 112px);
+  border-radius: 18px;
+}
+
+.djp-hola-texto { gap: 10px; }
+
+.djp-sobre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0;
+}
+
+.djp-sobre .djp-fecha { margin-top: 0; }
+
+.djp-titulo {
+  font-size: clamp(2.1rem, 4vw, 3.3rem);
+  line-height: 1.02;
+}
+
+.djp-llevas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+}
+
+.djp-llevas-dato {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--amarillo) 18%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--amarillo) 40%, var(--papel));
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tinta-2);
+}
+
+.djp-llevas-dato b {
+  font-family: var(--letra-titular);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--tinta);
+}
+
+/* El balance. */
+.djp-portada .djb {
+  gap: 14px;
+  padding: 22px 24px 20px;
+  transform: none;
+}
+
+.djp-portada .djb-cab { min-height: 36px; }
+
+.djp-portada .djb-cifra .dj-cifra {
+  font-size: clamp(2.4rem, 4.2vw, 3.2rem);
+  letter-spacing: -0.02em;
+}
+
+.djp-portada .djb .dja-spark { height: 64px; margin: 0; }
+
+.djp-portada .djb-pie {
+  gap: 10px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.djp-portada .djb-pie > div {
+  display: grid;
+  gap: 3px;
+  padding: 10px 14px 11px;
+  border-radius: 14px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azul) 16%, var(--papel));
+}
+
+.djp-portada .djb-pie > div:has(dd.tone-win) {
+  background: color-mix(in srgb, var(--sube) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--sube) 26%, var(--papel));
+}
+
+.djp-portada .djb-pie > div:has(dd.tone-loss) {
+  background: color-mix(in srgb, var(--baja) 8%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--baja) 24%, var(--papel));
+}
+
+.djp-portada .djb-pie dt { font-size: 11px; }
+.djp-portada .djb-pie dd { font-size: 1.3rem; }
 
 /* ══ EL BALANCE ════════════════════════════════════════════════════════════ */
 
@@ -258,8 +435,6 @@
 .djp-pestanas { gap: 10px; }
 .djp-pestanas .tecla { padding: 12px 18px; font-size: 15px; }
 
-.djp-nueva { margin-left: auto; }
-.djp-nueva .dj-kbd { margin-left: 2px; }
 
 /* ══ FILTROS ═══════════════════════════════════════════════════════════════ */
 
@@ -527,14 +702,12 @@
 
 .djs-metrica .dj-cifra { font-size: clamp(1.4rem, 2.6vw, 1.8rem); overflow-wrap: anywhere; }
 .djs-metrica-sub { font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--tinta-2); }
-/* La lectura del profit factor y del ratio: una palabra de su color, sin verde ni rojo de cifras. */
-.djs-metrica-sub.is-win { color: var(--menta-o); }
-.djs-metrica-sub.is-loss { color: var(--coral-o); }
 
 /* ══ RESPONSIVE ════════════════════════════════════════════════════════════ */
 
 @media (max-width: 960px) {
   .djp-portada { grid-template-columns: minmax(0, 1fr); }
+  .djp-arriba { grid-template-columns: minmax(0, 1fr); }
   .djb { transform: none; }
   .djp-periodos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .djs { grid-template-columns: minmax(0, 1fr); }
@@ -548,10 +721,9 @@
 
 @media (max-width: 640px) {
   .djp-portada { border-radius: 28px; }
-  .djp-hola { flex-direction: column; }
+  .djp-hola { flex-direction: column; align-items: flex-start; }
   .djp-pestanas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 8px; }
   .djp-pestanas .tecla { padding: 11px 6px; font-size: 13.5px; }
-  .djp-nueva { flex: 1 1 100%; margin-left: 0; }
   .djs-metricas { gap: 10px; }
   .djs-metrica { padding: 12px; }
   .djp-filtros { padding: 16px 16px 8px; }
@@ -574,4 +746,672 @@
 @media (prefers-reduced-motion: reduce) {
   .djp-periodo { transition: none; }
   .djp-camino li.is-actual .djp-nodo { animation: none; }
+}
+
+/* ── Las herramientas del balance, juntas y discretas (30-11-2026) ────────
+   Pedido por el admin: editar el capital y reiniciar pesaban demasiado y
+   iban separadas. Ahora son dos teclas pequeñas pegadas en una sola pieza,
+   blancas, con poco canto; el reinicio solo lleva su icono en coral. */
+.djb-herramientas {
+  gap: 0;
+  border-radius: 11px;
+}
+
+.djb-herramientas .tecla {
+  --h: 3px;
+  margin-bottom: 3px;
+}
+
+.djb-herramientas .tecla--icono.tecla--peq {
+  width: 32px;
+  height: 32px;
+}
+
+.djb-herramientas .tecla svg { width: 14px; height: 14px; }
+
+.djb-herramientas .tecla:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.djb-herramientas .tecla:last-child {
+  margin-left: -2px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.djb-herramientas .djb-reiniciar { color: var(--coral-o); }
+
+/* ── Los periodos, más cuidados (30-11-2026, pedido por el admin) ─────────
+   Cada ficha cuenta lo mismo en tres pisos: el nombre con su tramo debajo
+   («Últimos 30 días»); la cifra con su % sobre el capital al lado; y abajo,
+   separadas por un trazo, las operaciones y el acierto con una barrita del
+   color del periodo. El rótulo de la franja, más discreto. */
+.djp-periodos-cab .dj-etq { font-size: 11.5px; color: var(--tinta-3); }
+
+.djp-portada .djp-periodos { gap: 16px; }
+
+.djp-portada .djp-periodo {
+  gap: 10px;
+  padding: 16px 18px 14px 22px;
+}
+
+.djp-portada .djp-periodo dt { align-items: flex-start; min-height: 0; }
+
+.djp-periodo-nombre { display: grid; gap: 1px; }
+
+.djp-periodo-nombre small {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--c) 30%, var(--tinta-2));
+}
+
+.djp-periodo-cifra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin: 0;
+}
+
+.djp-portada .djp-periodo-pnl { font-size: clamp(1.45rem, 2.3vw, 1.8rem); line-height: 1.05; }
+
+.djp-periodo-pct {
+  font-size: 13px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.djp-periodo-pie {
+  display: grid;
+  gap: 7px;
+  margin: 2px 0 0;
+  padding-top: 10px;
+  border-top: 2px dashed color-mix(in srgb, var(--c) 26%, var(--papel));
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--tinta-2);
+}
+
+.djp-periodo-pie b { font-weight: 900; color: var(--tinta); font-variant-numeric: tabular-nums; }
+
+.djp-periodo-acierto {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.djp-periodo-barra {
+  flex: 1 1 auto;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 22%, var(--papel));
+}
+
+.djp-periodo-barra i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--c);
+}
+
+.djp-periodo-vacio {
+  margin-top: 6px;
+  font-family: var(--letra-mano);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* ── La barra de secciones, independiente (30-11-2026) ────────────────────
+   Pedido por el admin: sin «Nueva operación» (sigue en el calendario, en
+   Emociones y con la tecla N), y las secciones en su propia barra para
+   cambiar de una a otra. Una tira de papel con una bandeja azul suave y las
+   cinco teclas repartidas a todo el ancho, cada una con su icono; la de la
+   sección abierta, en azul. No se queda fija al hacer scroll. */
+.djp-barra {
+  flex-wrap: nowrap;
+  padding: 8px;
+  border-radius: 24px;
+  background: var(--papel);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--gris) 70%, transparent),
+    0 14px 28px -22px rgba(29, 27, 51, 0.35);
+}
+
+.djp-pestanas {
+  flex: 1 1 auto;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 6px 6px 10px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--azul) 7%, var(--fondo));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--azul) 18%, var(--papel)),
+    inset 0 3px 0 rgba(29, 27, 51, 0.04);
+}
+
+.djp-pestanas .tecla {
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 11px 12px;
+  font-size: 14.5px;
+}
+
+.djp-pestanas .tecla svg { flex: none; opacity: 0.6; transition: opacity 0.2s ease, transform 0.35s var(--muelle); }
+.djp-pestanas .tecla.is-activa svg { opacity: 1; transform: rotate(-8deg); }
+
+@media (hover: hover) {
+  .djp-pestanas .tecla:not(.is-activa):hover svg { opacity: 0.9; transform: scale(1.1); }
+}
+
+.djp-pestanas .dj-seg-texto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* El aviso de filtros, a la derecha de la bandeja. */
+.djp-barra > .dj-chip { flex: none; margin-right: 6px; }
+
+/* En el móvil, las cinco no caben en una fila: vuelven a ir de tres en tres,
+   como antes, dentro de la misma bandeja. */
+@media (max-width: 640px) {
+  .djp-barra { flex-wrap: wrap; }
+  .djp-pestanas {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .djp-pestanas .tecla { gap: 5px; padding: 10px 4px; font-size: 12.5px; }
+  .djp-pestanas .tecla svg { width: 15px; height: 15px; }
+}
+
+/* ══ TU CUENTA, rehecha de cero (30-11-2026, pedido por el admin) ══════════
+   «Mucha más personalidad»: la tarjeta habla como un cuaderno.
+     · Izquierda: el anillo de acierto como una pegatina con canto, la racha
+       como un sello con su llama, y ganadas / perdidas / breakeven en fichas
+       de su color con su número (los palotes se quitaron el mismo día).
+     · Derecha: cada métrica en su ficha de color, con un termómetro que dice
+       dónde estás entre dos extremos y un sello de nota («Sólido», «Con
+       ventaja»…) sacado de los mismos números. */
+
+.djs-cab { align-items: flex-end; margin-bottom: 20px; }
+.djs-cab > div { display: grid; gap: 3px; }
+.djs-cab .dj-etq { font-size: 11px; color: var(--tinta-3); }
+.djs-cab h3 { font-size: 1.45rem; }
+
+/* ── La racha: un sello con su llama ── */
+.djs-racha {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 6px;
+  padding: 7px 12px 8px 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tone) 14%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--tone) 35%, var(--papel)),
+    0 3px 0 color-mix(in srgb, var(--tone) 40%, var(--papel));
+  color: var(--tone);
+  transform: rotate(3deg);
+}
+
+.djs-racha svg { grid-row: 1 / 3; color: var(--naranja); animation: djs-llama 1.6s ease-in-out infinite; }
+.djs-racha b { font-family: var(--letra-titular); font-size: 20px; font-weight: 800; line-height: 1; }
+.djs-racha small { grid-column: 2; font-size: 10.5px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tinta-2); }
+
+@keyframes djs-llama {
+  0%, 100% { transform: scale(1) rotate(-4deg); }
+  50% { transform: scale(1.12) rotate(4deg); }
+}
+
+/* ── El anillo: una pegatina redonda con canto ── */
+.djs-anillo { width: 184px; filter: drop-shadow(0 5px 0 rgba(29, 27, 51, 0.08)); }
+.djs-anillo-pista { stroke: color-mix(in srgb, var(--azul) 10%, var(--gris)); stroke-width: 17; }
+.djs-anillo-arco { stroke-width: 17; }
+
+.djs-anillo-valor {
+  inset: 24px;
+  gap: 2px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px var(--gris), 0 4px 0 var(--gris-o);
+}
+
+.djs-anillo-valor strong { font-size: 2.6rem; line-height: 1; }
+.djs-anillo-valor .dj-nota { font-size: 18px; color: var(--tinta-2); }
+
+/* ── Ganadas, perdidas y breakeven: fichas de su color ── */
+.djs-cuentas { gap: 10px; }
+
+.djs-cuenta {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 11px 12px 12px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--tone) 11%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--tone) 28%, var(--papel)),
+    0 3px 0 color-mix(in srgb, var(--tone) 34%, var(--papel));
+}
+
+.djs-cuentas .djs-cuenta { justify-items: start; }
+
+.djs-cuenta-cab { display: flex; align-items: baseline; gap: 6px; }
+.djs-cuenta-cab strong { font-size: 1.6rem; line-height: 1; color: var(--tone); }
+.djs-cuenta-cab span { font-size: 11.5px; font-weight: 900; letter-spacing: 0.03em; color: var(--tinta-2); }
+
+
+/* ── Las métricas: fichas de color con termómetro y sello ── */
+.djs-metricas { gap: 14px; }
+
+.djs-metrica--pf { --c: var(--lila); }
+.djs-metrica--esperanza { --c: var(--azul); }
+.djs-metrica--drawdown { --c: var(--naranja); }
+.djs-metrica--payoff { --c: var(--cielo); }
+
+.djs-metrica {
+  position: relative;
+  gap: 6px;
+  padding: 15px 16px 14px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--c) 10%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--c) 26%, var(--papel)),
+    0 4px 0 color-mix(in srgb, var(--c) 34%, var(--papel));
+}
+
+.djs-metrica dt { padding-right: 84px; font-size: 12.5px; color: color-mix(in srgb, var(--c) 45%, var(--tinta)); }
+
+.djs-metrica-ic {
+  width: 28px;
+  height: 28px;
+  background: var(--c);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 3px 0 color-mix(in srgb, var(--c) 60%, var(--tinta));
+  transform: rotate(-6deg);
+}
+
+.djs-metrica--payoff .djs-metrica-ic { color: var(--tinta); }
+
+.djs-metrica .djs-metrica-valor { margin-top: 2px; font-size: clamp(1.6rem, 2.6vw, 2rem); line-height: 1; }
+
+/* El sello de nota, ladeado en la esquina, como el de un profesor. */
+.djs-sello {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 9px;
+  border: 2px solid currentColor;
+  border-radius: 9px;
+  background: color-mix(in srgb, currentColor 8%, var(--papel));
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(5deg);
+}
+
+.djs-sello.is-win { color: var(--menta-o); }
+.djs-sello.is-loss { color: var(--coral-o); }
+.djs-sello.is-be { color: var(--amarillo-o); }
+
+/* El termómetro: una pista con degradado y una marca donde estás. */
+.djs-termo { display: grid; gap: 3px; margin: 4px 0 0; }
+
+.djs-termo-pista {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--baja) 55%, var(--papel)), color-mix(in srgb, var(--amarillo) 70%, var(--papel)) 50%, color-mix(in srgb, var(--sube) 60%, var(--papel)));
+}
+
+/* En el drawdown, lo bueno es poca caída: el degradado va al revés. */
+.djs-metrica--drawdown .djs-termo-pista {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--sube) 60%, var(--papel)), color-mix(in srgb, var(--amarillo) 70%, var(--papel)) 50%, color-mix(in srgb, var(--baja) 55%, var(--papel)));
+}
+
+.djs-termo-pista i {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--papel);
+  border-radius: 50%;
+  background: var(--tinta);
+  box-shadow: 0 2px 4px rgba(29, 27, 51, 0.35);
+  transform: translate(-50%, -50%);
+  transition: left 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.djs-termo-extremos { display: flex; justify-content: space-between; }
+.djs-termo-extremos small { font-size: 10.5px; font-weight: 800; color: var(--tinta-3); }
+
+.djs-metrica-sub { font-size: 12.5px; line-height: 1.35; }
+
+@media (prefers-reduced-motion: reduce) {
+  .djs-racha svg { animation: none; }
+}
+
+/* El breakeven, en cielo como en el calendario (no en gris). */
+.djs .tone-be { --tone: var(--cielo-o); }
+.djs .djs-anillo-arco.tone-be { stroke: var(--cielo); }
+.djs .djs-cuenta.tone-be { --tone: var(--cielo); }
+.djs .djs-cuenta.tone-be .djs-cuenta-cab strong { color: var(--cielo-o); }
+
+/* ── Último repaso de «Tu cuenta» (30-11-2026) ──────────────────────────── */
+
+/* Los colores de cada recuento, explícitos: con --tone heredado salían
+   grises. Ganadas verde, perdidas rojo, breakeven cielo. */
+.djs .djs-cuenta.tone-win { --tc: var(--sube); }
+.djs .djs-cuenta.tone-loss { --tc: var(--baja); }
+.djs .djs-cuenta.tone-be { --tc: var(--cielo); }
+
+.djs .djs-cuenta {
+  background: color-mix(in srgb, var(--tc) 10%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--tc) 28%, var(--papel)),
+    0 3px 0 color-mix(in srgb, var(--tc) 36%, var(--papel));
+}
+
+.djs .djs-cuenta .djs-cuenta-cab strong { color: color-mix(in srgb, var(--tc) 85%, var(--tinta)); }
+
+.djs-cuenta-cab span { font-size: 12px; }
+
+/* La racha, alineada con el título y sin taparlo. */
+.djs-ops .djs-cab { align-items: center; flex-wrap: nowrap; }
+.djs-racha { flex: none; transform: rotate(2deg); }
+
+/* La columna izquierda, repartida a lo alto como la derecha: el anillo en
+   medio y los recuentos abajo, a ras de las fichas de enfrente. */
+.djs { align-items: stretch; }
+.djs-ops { display: flex; flex-direction: column; }
+.djs-ops-cuerpo { flex: 1 1 auto; grid-template-rows: 1fr auto; align-items: center; gap: 22px; }
+
+/* Las fichas de las métricas, todas del mismo alto y con la explicación
+   siempre abajo. */
+.djs-metricas { grid-auto-rows: 1fr; }
+.djs-metrica { grid-template-rows: auto auto auto 1fr; }
+.djs-metrica-sub { align-self: end; }
+
+/* El sello, que no pise el botón de información en las métricas de nombre
+   largo. */
+.djs-metrica dt { padding-right: 96px; }
+.djs-metrica--payoff dt { padding-right: 92px; }
+
+/* El nombre de la métrica, en una línea aunque sea largo. */
+.djs-metrica-nombre { white-space: nowrap; }
+
+/* La bolita del termómetro, sin salirse de la pista por los lados. */
+.djs-termo-pista { margin-inline: 8px; }
+.djs-termo-extremos { padding-inline: 2px; }
+
+/* Los recuentos, simplificados (30-11-2026): sin palotes, el número grande
+   arriba y su nombre debajo, centrados en su ficha de color. */
+.djs .djs-cuenta { justify-items: center; padding: 12px 8px 11px; }
+.djs-cuenta-cab { flex-direction: column; align-items: center; gap: 4px; }
+.djs-cuenta-cab strong { font-size: 1.9rem; }
+.djs-cuenta-cab span { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ── «Tus operaciones», más llena (30-11-2026, «se ve vacío») ────────────
+   El anillo con tres récords al lado (mejor y peor operación, mejor racha),
+   una tira con las últimas operaciones de colores, y los recuentos abajo. */
+.djs-ops-cuerpo {
+  grid-template-rows: auto;
+  justify-items: stretch;
+  align-content: space-between;
+  gap: 20px;
+}
+
+.djs-ops-centro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.djs-ops-centro .djs-anillo { width: 158px; }
+.djs-ops-centro .djs-anillo-valor { inset: 21px; }
+.djs-ops-centro .djs-anillo-valor strong { font-size: 2.2rem; }
+.djs-ops-centro .djs-anillo-valor .dj-nota { font-size: 16px; }
+
+.djs-records { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+.djs-record--mejor { --c: var(--sube); }
+.djs-record--peor { --c: var(--baja); }
+.djs-record--racha { --c: var(--naranja); }
+
+.djs-record {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 22%, var(--gris));
+}
+
+.djs-record-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--c) 16%, var(--papel));
+  color: color-mix(in srgb, var(--c) 80%, var(--tinta));
+}
+
+.djs-record--racha .djs-record-ic { transform: rotate(-8deg); }
+
+.djs-record-txt { display: grid; gap: 1px; min-width: 0; }
+.djs-record-txt small { font-size: 10.5px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; color: var(--tinta-3); }
+.djs-record-txt b { font-family: var(--letra-titular); font-size: 17px; font-weight: 800; line-height: 1.1; white-space: nowrap; color: var(--tinta); }
+.djs-record-txt b.tone-win { color: var(--sube); }
+.djs-record-txt b.tone-loss { color: var(--baja); }
+
+/* La tira de las últimas. */
+.djs-ultimas { display: grid; gap: 8px; }
+.djs-ultimas-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.djs-ultimas-cab .dj-etq { font-size: 11px; color: var(--tinta-3); }
+.djs-ultimas-cab .dj-nota { font-size: 15px; color: var(--tinta-3); }
+
+.djs-ultimas-tira {
+  display: flex;
+  gap: 5px;
+  margin: 0;
+  padding: 8px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--azul) 5%, var(--fondo));
+  list-style: none;
+}
+
+.djs-ultima {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 40px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--sube);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 2px 0 color-mix(in srgb, var(--sube) 55%, var(--tinta));
+  animation: djs-ultima-entra 0.4s var(--muelle) both;
+}
+
+.djs-ultima.tone-loss { background: var(--baja); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 2px 0 color-mix(in srgb, var(--baja) 55%, var(--tinta)); }
+.djs-ultima.tone-be { background: var(--cielo); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 2px 0 var(--cielo-o); }
+
+/* La última, marcada con un aro: es la que acabas de hacer. */
+.djs-ultima.is-ultima { outline: 2px solid var(--tinta); outline-offset: 2px; }
+
+@keyframes djs-ultima-entra { from { opacity: 0; transform: translateY(6px) scale(0.6); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .djs-ultima { animation: none; }
+}
+
+@media (max-width: 420px) {
+  .djs-ops-centro { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .djs-records { width: 100%; }
+}
+
+/* La tira, como mucho 8 (30-11-2026): cada casilla encoge con la tarjeta y
+   nunca se sale; la tira no pasa del ancho de su columna. */
+.djs-ultimas-tira { width: 100%; box-sizing: border-box; overflow: hidden; }
+.djs-ultima.is-ultima { outline-offset: 1px; }
+
+/* ══ MÓVIL: la cabecera, simplificada (30-11-2026, pedido por el admin) ═════
+   Sin el lomo de cuaderno (la franja azul con la espiral): papel liso y el
+   mismo margen a los dos lados. El saludo se recoloca: la foto, más pequeña,
+   a la izquierda, con el saludo y la fecha a su lado; debajo, el título a
+   todo lo ancho y lo que llevas apuntado, repartido en el ancho. */
+@media (max-width: 640px) {
+  .djp-portada {
+    gap: 20px;
+    padding: 20px 18px 22px;
+    border-radius: 24px;
+  }
+  .djp-portada::before { display: none; }
+
+  .djp-hola {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px 14px;
+  }
+  .djp-hola-texto { display: contents; }
+
+  .djp-foto { padding: 4px; border-radius: 18px; transform: rotate(-3deg); }
+  .djp-foto .djp-foto-img { width: 60px; height: 60px; border-radius: 14px; }
+
+  .djp-sobre {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .djp-titulo {
+    grid-column: 1 / -1;
+    font-size: clamp(1.9rem, 9vw, 2.4rem);
+  }
+
+  .djp-llevas {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+  }
+  .djp-llevas-dato {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+    padding: 7px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .djp-llevas-dato b { font-size: 14px; }
+}
+
+/* ── La barra de secciones en el móvil, rehecha (30-11-2026) ────────────────
+   Pedido por el admin: el tres + dos quedaba cojo. Ahora las cinco van en
+   UNA fila, como una barra de pestañas de app: el icono arriba y el nombre
+   pequeño debajo, todas del mismo ancho. La abierta, en azul. Sin bandeja
+   doble: una sola pieza de papel. */
+@media (max-width: 640px) {
+  .djp-barra { flex-wrap: nowrap; padding: 5px; border-radius: 18px; }
+  .djp-pestanas {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .djp-pestanas .tecla {
+    --h: 0px;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 0;
+    padding: 8px 2px 7px;
+    border-radius: 13px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--tinta-2);
+    font-size: 10.5px;
+    letter-spacing: 0;
+  }
+  .djp-pestanas .tecla svg { width: 19px; height: 19px; }
+  .djp-pestanas .tecla.is-activa {
+    background: var(--azul-s);
+    color: var(--azul-o);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--azul) 30%, var(--papel));
+  }
+  .djp-pestanas .tecla.is-activa svg { transform: none; }
+  .djp-pestanas .dj-seg-texto { max-width: 100%; }
+}
+
+/* La barra en el móvil, segunda vuelta (30-11-2026: «más pequeños, más
+   color, más espacio entre ellos»). Cada sección con su color pastel —
+   Resumen azul, Emociones naranja, Análisis lila, Operaciones menta, Hitos
+   amarillo—, sin bordes; la abierta, con su color más fuerte. */
+@media (max-width: 640px) {
+  .djp-pestanas { gap: 6px; }
+  .djp-pestanas .tecla:nth-child(1) { --pc: var(--azul); }
+  .djp-pestanas .tecla:nth-child(2) { --pc: var(--naranja); }
+  .djp-pestanas .tecla:nth-child(3) { --pc: var(--lila); }
+  .djp-pestanas .tecla:nth-child(4) { --pc: var(--menta); }
+  .djp-pestanas .tecla:nth-child(5) { --pc: var(--amarillo); }
+
+  .trading-journal .djp-pestanas .tecla,
+  .trading-journal .djp-pestanas .tecla:not(.is-activa) {
+    gap: 2px;
+    padding: 6px 1px 5px;
+    border: 0;
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--pc) 10%, var(--papel));
+    box-shadow: none;
+    color: color-mix(in srgb, var(--pc) 45%, var(--tinta-2));
+    font-size: 9.5px;
+  }
+  .trading-journal .djp-pestanas .tecla svg { width: 16px; height: 16px; opacity: 1; color: color-mix(in srgb, var(--pc) 80%, var(--tinta)); }
+
+  .trading-journal .djp-pestanas .tecla.is-activa {
+    background: color-mix(in srgb, var(--pc) 28%, var(--papel));
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--pc) 60%, var(--papel));
+    color: color-mix(in srgb, var(--pc) 35%, var(--tinta));
+  }
+}
+
+/* La barra en el móvil, tercera vuelta (30-11-2026: «más aspecto de botón
+   físico»). Cada pestaña es una tecla con su canto debajo, del color de su
+   sección, y un brillo arriba; la abierta está hundida: sin canto, bajada
+   2 px y con su color más fuerte. */
+@media (max-width: 640px) {
+  .djp-barra { padding: 6px 6px 9px; }
+  .trading-journal .djp-pestanas .tecla,
+  .trading-journal .djp-pestanas .tecla:not(.is-activa) {
+    background: color-mix(in srgb, var(--pc) 14%, var(--papel));
+    box-shadow:
+      inset 0 0 0 1.5px color-mix(in srgb, var(--pc) 40%, var(--papel)),
+      inset 0 2px 0 rgba(255, 255, 255, 0.8),
+      0 3px 0 color-mix(in srgb, var(--pc) 55%, var(--papel));
+    transform: translateY(0);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .trading-journal .djp-pestanas .tecla:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 0 0 1.5px color-mix(in srgb, var(--pc) 40%, var(--papel)),
+      0 1px 0 color-mix(in srgb, var(--pc) 55%, var(--papel));
+  }
+  .trading-journal .djp-pestanas .tecla.is-activa {
+    background: color-mix(in srgb, var(--pc) 34%, var(--papel));
+    box-shadow:
+      inset 0 0 0 1.5px color-mix(in srgb, var(--pc) 70%, var(--papel)),
+      inset 0 2px 3px color-mix(in srgb, var(--pc) 45%, transparent);
+    transform: translateY(3px);
+  }
 }

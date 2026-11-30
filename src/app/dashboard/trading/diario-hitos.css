@@ -1,0 +1,692 @@
+/*
+ * Diario de Trading · pestaña Hitos (prefijo djt-). Rehecha de cero el
+ * 30-11-2026: la vitrina, el súper hito y las medallas de metal.
+ *
+ * La medalla y su movimiento viven en components/cuaderno/medalla.css.
+ */
+
+.djt { display: grid; gap: 30px; }
+.djt h3, .djt h4 { font-family: var(--letra-titular); color: var(--tinta); margin: 0; }
+
+/* ─────────────────────────── Los metales ─────────────────────────── */
+
+/*
+ * La medalla es la común de la web (components/cuaderno/Medalla.tsx y su
+ * medalla.css). Aquí solo el metal de cada tarjeta y de la vitrina, que se
+ * tiñen del nivel conseguido (is-t1 bronce … is-t5 diamante).
+ */
+.djt-hito.is-t1, .djt-vitrina-metales li.is-t1 { --m1: #ffd9b5; --m2: #e0935a; --m3: #a8591f; --mc: #d98248; }
+.djt-hito.is-t2, .djt-vitrina-metales li.is-t2 { --m1: #ffffff; --m2: #d3d9e8; --m3: #8e99b8; --mc: #97a2c2; }
+.djt-hito.is-t3, .djt-vitrina-metales li.is-t3 { --m1: #fff4b0; --m2: #ffd23f; --m3: #dc9a00; --mc: #f5b800; }
+.djt-hito.is-t4, .djt-vitrina-metales li.is-t4 { --m1: #f6fdff; --m2: #b6e2ea; --m3: #68a4b6; --mc: #5fb3c6; }
+.djt-hito.is-t5, .djt-vitrina-metales li.is-t5 { --m1: #eefcff; --m2: #8fdcff; --m3: #7b6bff; --mc: #5c8dff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .djt-hito-nuevo { animation: djt-aparece 0.5s cubic-bezier(0.22, 1.3, 0.36, 1) 1.2s both; }
+}
+@keyframes djt-aparece {
+  0% { transform: scale(0) rotate(-12deg); opacity: 0; }
+  100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+}
+
+/* ─────────────────────────── 1 · La vitrina ─────────────────────────── */
+
+.djt-vitrina {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(280px, 340px);
+  align-items: center;
+  gap: 30px;
+  padding: 28px 30px;
+}
+
+.djt-vitrina-anillo {
+  --p: 0;
+  display: grid;
+  place-items: center;
+  width: 164px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--amarillo) calc(var(--p) * 1%), var(--gris) 0);
+  box-shadow: 0 5px 0 var(--gris-o);
+}
+.djt-vitrina-anillo > span {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  width: calc(100% - 28px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--papel);
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--tinta) 8%, transparent);
+}
+.djt-vitrina-anillo strong {
+  font-family: var(--letra-titular);
+  font-size: 2.7rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--tinta);
+}
+.djt-vitrina-anillo strong small { font-size: 1.1rem; margin-left: 2px; color: var(--tinta-2); }
+.djt-vitrina-anillo em {
+  font-style: normal;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--tinta-2);
+}
+
+.djt-vitrina-texto { display: grid; gap: 14px; min-width: 0; }
+.djt-vitrina-texto h3 { font-size: clamp(1.5rem, 2.3vw, 2.05rem); font-weight: 800; line-height: 1.15; }
+
+.djt-vitrina-metales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.djt-vitrina-metales li {
+  --m1: #f4f5fb; --m2: #d9dcec; --m3: #b3b9d1; --mc: var(--gris-o);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mc) 14%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--mc) 40%, var(--papel));
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tinta-2);
+}
+.djt-vitrina-metales i {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, var(--m1), var(--m2) 60%, var(--m3));
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--m3) 70%, var(--tinta));
+  color: #fff;
+}
+.djt-vitrina-metales b { font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; color: var(--tinta); }
+.djt-vitrina-metales .is-completos { --m1: #7fe6b8; --m2: var(--menta); --m3: var(--menta-o); --mc: var(--menta); }
+.djt-vitrina-metales .is-cero { opacity: 0.5; }
+
+.djt-vitrina-siguiente {
+  display: grid;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--amarillo) 16%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--amarillo) 55%, var(--papel)), 0 5px 0 color-mix(in srgb, var(--amarillo) 60%, var(--papel));
+}
+.djt-vitrina-siguiente > p { margin: 0; font-weight: 600; color: var(--tinta-2); }
+.djt-siguiente-cab { display: flex; align-items: center; gap: 14px; }
+.djt-siguiente-cab .mdl { width: 62px; }
+.djt-siguiente-cab > div { display: grid; gap: 2px; min-width: 0; }
+.djt-siguiente-cab b { font-family: var(--letra-titular); font-size: 1.15rem; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+.djt-siguiente-cab small { font-family: var(--letra-mano); font-size: 1.15rem; line-height: 1.15; color: var(--amarillo-o); }
+.djt-vitrina-siguiente .djt-hito-barra { --mc: #f5b800; background: color-mix(in srgb, var(--amarillo) 35%, var(--papel)); }
+.djt-siguiente-pct { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--amarillo-o); }
+
+/* ─────────────────────────── 2 · El súper hito ─────────────────────────── */
+
+/*
+ * El mismo diseño que el súper hito de la página de Logros (logros.css ·
+ * .lgs), pedido por el admin el 30-11-2026: hoja de tinta con marco de oro
+ * cosido, rayos que giran detrás de la pegatina, polvo dorado que sube, la
+ * cinta, el título con «vivir del trading» en oro y las cuatro reglas como
+ * fichas. Aquí las fichas están vivas y debajo va el camino de los doce meses.
+ */
+.djt-super {
+  --oro: var(--amarillo);
+  --oro-2: #ffb300;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: 28px 40px;
+  overflow: hidden;
+  padding: 44px 44px 40px;
+  border-radius: 36px;
+  background:
+    radial-gradient(ellipse at 22% 32%, rgba(255, 210, 63, 0.22), transparent 55%),
+    linear-gradient(135deg, #2a2647, var(--tinta) 55%);
+  box-shadow: 0 8px 0 #08070f, 0 34px 50px -30px rgba(29, 27, 51, 0.75);
+  color: #fff;
+  isolation: isolate;
+}
+
+/* Un marco de oro, cosido a mano. */
+.djt-super::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: -1;
+  border: 2px dashed rgba(255, 210, 63, 0.4);
+  border-radius: 28px;
+  pointer-events: none;
+}
+
+/* Los rayos: un abanico de oro centrado justo detrás de la pegatina. */
+.djt-super-emblema { position: relative; justify-self: center; width: min(100%, 290px); }
+.djt-super-rayos {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 760px;
+  height: 760px;
+  margin: -380px 0 0 -380px;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 210, 63, 0.13) 0deg 9deg, transparent 9deg 22deg);
+  border-radius: 50%;
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 62%);
+  mask-image: radial-gradient(circle, #000 18%, transparent 62%);
+  pointer-events: none;
+}
+
+/* El polvo de oro: puntitos que suben y se apagan, cada uno a su ritmo. */
+.djt-super-polvo { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.djt-super-polvo i {
+  position: absolute;
+  bottom: -10px;
+  left: calc(4% + var(--i) * 7%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--oro);
+  box-shadow: 0 0 8px rgba(255, 210, 63, 0.8);
+  opacity: 0;
+}
+.djt-super-polvo i:nth-child(3n) { width: 4px; height: 4px; }
+.djt-super-polvo i:nth-child(4n) { width: 8px; height: 8px; }
+
+/* La pegatina: grande, con su sombra lila. Su borde blanco viene en la imagen. */
+.djt-super-dibujo {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 22px rgba(143, 124, 255, 0.5));
+}
+.djt-super:not(.is-hecho) .djt-super-dibujo { filter: saturate(0.75) drop-shadow(0 16px 22px rgba(143, 124, 255, 0.5)); }
+
+.djt-super-candado {
+  position: absolute;
+  top: 2%;
+  right: 2%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--papel);
+  color: var(--tinta);
+  box-shadow: 0 4px 0 #08070f;
+  transform: rotate(8deg);
+}
+
+.djt-super-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; }
+
+/* La cinta: un pósit de oro, ladeado. */
+.djt-super-cinta {
+  padding: 5px 14px;
+  background: var(--oro);
+  color: var(--tinta);
+  font-family: var(--letra-mano);
+  font-size: 1.45rem;
+  line-height: 1.1;
+  transform: rotate(-3deg);
+  box-shadow: 0 8px 12px -8px rgba(0, 0, 0, 0.6);
+}
+.djt-super-etiqueta {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+.djt .djt-super-titulo {
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+/* «vivir del trading», en oro, con un brillo que lo cruza de vez en cuando. */
+.djt-super-oro {
+  background: linear-gradient(100deg, var(--amarillo) 0%, #fff3c4 45%, var(--amarillo) 55%, var(--naranja) 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.djt-super-sub {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Las cuatro reglas, como fichas con su cifra de oro y cómo la llevas. */
+.djt-super-reglas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.djt-super-reglas li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 12px 11px;
+  border: 2px solid rgba(255, 210, 63, 0.25);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.88);
+}
+.djt-super-regla-cifra {
+  display: flex;
+  align-items: baseline;
+  min-height: 30px;
+  font-family: var(--letra-titular);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--oro);
+}
+.djt-super-regla-cifra small { font-size: 0.6em; color: rgba(255, 255, 255, 0.55); }
+.djt-super-regla-signo { margin-right: 0.14em; font-size: 0.85em; }
+.djt-super-regla-icono { width: 1.15em; height: 1.15em; align-self: center; }
+.djt-super-reglas li > small {
+  font-family: var(--letra-mano);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.6);
+}
+.djt-super-reglas .is-ok { border-color: rgba(47, 196, 136, 0.7); background: rgba(47, 196, 136, 0.12); }
+.djt-super-reglas .is-ok > small { color: #9df0cb; }
+.djt-super-regla-ok {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--menta);
+  color: #0c3a27;
+}
+
+/* Conseguido: el oro se enciende entero. */
+.djt-super.is-hecho {
+  background:
+    radial-gradient(ellipse at 22% 32%, rgba(255, 210, 63, 0.4), transparent 60%),
+    linear-gradient(135deg, #3a3155, var(--tinta) 60%);
+}
+.djt-super.is-hecho::after { border-style: solid; border-color: rgba(255, 210, 63, 0.7); }
+.djt-super.is-hecho .djt-super-rayos { background: repeating-conic-gradient(from 0deg, rgba(255, 210, 63, 0.24) 0deg 9deg, transparent 9deg 22deg); }
+
+/* El movimiento, igual que en Logros. */
+@media (prefers-reduced-motion: no-preference) {
+  .djt-super-rayos { animation: djt-super-girar 40s linear infinite; }
+  .djt-super-polvo i { animation: djt-super-polvo 7s ease-in infinite; animation-delay: calc(var(--i) * -0.73s); }
+  .djt-super-polvo i:nth-child(2n) { animation-duration: 5.5s; }
+  .djt-super-polvo i:nth-child(3n) { animation-duration: 8.5s; }
+  .djt-super-dibujo { animation: djt-super-emblema 4.5s ease-in-out infinite; }
+  .djt-super-oro { animation: djt-super-brillo 4.5s ease-in-out infinite; }
+}
+@keyframes djt-super-girar { to { transform: rotate(360deg); } }
+@keyframes djt-super-polvo {
+  0% { opacity: 0; transform: translateY(0); }
+  15% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-340px); }
+}
+@keyframes djt-super-emblema {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+@keyframes djt-super-brillo {
+  0%, 60% { background-position: 100% 0; }
+  85%, 100% { background-position: 0 0; }
+}
+
+/* El camino y el aviso del mes, a todo lo ancho bajo la portada. */
+.djt-super-camino, .djt-super-siguiente { grid-column: 1 / -1; }
+
+/* El camino de los doce meses. */
+.djt-super-camino {
+  padding: 22px 18px 16px;
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+.djt-super-camino ol {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.djt-super-camino li {
+  --n: rgba(255, 255, 255, 0.1);
+  --nt: rgba(255, 255, 255, 0.55);
+  --linea: rgba(255, 255, 255, 0.14);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+/* El tramo que llega a cada nodo desde el anterior. */
+.djt-super-camino li + li::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  right: calc(50% + 25px);
+  width: calc(100% - 50px);
+  height: 4px;
+  border-radius: 4px;
+  background: var(--linea);
+}
+.djt-super-nodo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--n);
+  color: var(--nt);
+  font-family: var(--letra-titular);
+  font-size: 0.86rem;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16), 0 0 0 4px #1b1938;
+}
+.djt-super-camino small {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+}
+.djt-super-camino .is-ok { --linea: var(--menta); }
+.djt-super-camino .is-ok .djt-super-nodo { background: var(--menta); color: #0c3a27; box-shadow: 0 3px 0 var(--menta-o), 0 0 0 4px #1b1938; }
+.djt-super-camino .is-ok small { color: #9df0cb; }
+.djt-super-camino .is-red { --linea: rgba(255, 107, 129, 0.6); }
+.djt-super-camino .is-red .djt-super-nodo { background: var(--coral); color: #4d0d1b; box-shadow: 0 3px 0 var(--coral-o), 0 0 0 4px #1b1938; }
+.djt-super-camino .is-red small { color: #ffb3bf; }
+.djt-super-camino .is-few .djt-super-nodo { box-shadow: inset 0 0 0 2px rgba(255, 210, 63, 0.55), 0 0 0 4px #1b1938; color: var(--oro); }
+.djt-super-camino .is-hecho { --linea: var(--oro); }
+.djt-super-camino .is-hecho .djt-super-nodo { background: linear-gradient(180deg, var(--oro), var(--oro-2)); color: var(--tinta); box-shadow: 0 3px 0 #b98300, 0 0 0 4px #1b1938; }
+.djt-super-camino .is-hecho small { color: var(--oro); }
+.djt-super-camino .is-meta .djt-super-nodo {
+  width: 48px;
+  height: 48px;
+  margin-top: -5px;
+  background: rgba(255, 210, 63, 0.12);
+  color: var(--oro);
+  box-shadow: inset 0 0 0 3px var(--oro), 0 0 0 4px #1b1938, 0 0 22px rgba(255, 210, 63, 0.4);
+}
+.djt-super-camino .is-meta.is-hecho .djt-super-nodo { background: linear-gradient(180deg, var(--oro), var(--oro-2)); color: var(--tinta); }
+.djt-super-camino .is-meta small { color: var(--oro); margin-top: -5px; }
+/* El tramo se queda entre círculo y círculo: no los atraviesa. La meta es mayor. */
+.djt-super-camino .is-meta::before { right: calc(50% + 30px); width: calc(100% - 55px); }
+
+.djt-super-siguiente {
+  margin: 0;
+  padding: 15px 20px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--oro), var(--oro-2));
+  color: var(--tinta);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 5px 0 #b98300;
+}
+.djt-super-siguiente b { font-weight: 900; }
+
+/* ─────────────────────────── 3 · Los grupos ─────────────────────────── */
+
+.djt-grupo { --g: var(--azul); --g-o: var(--azul-o); display: grid; gap: 18px; }
+.djt-grupo.is-resultado { --g: var(--menta); --g-o: var(--menta-o); }
+
+.djt-grupo-cab { display: flex; align-items: center; gap: 14px; }
+.djt-grupo-cab > div { display: grid; gap: 2px; min-width: 0; }
+.djt-grupo-cab h3 { font-size: 1.7rem; font-weight: 800; line-height: 1.1; }
+.djt-grupo-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--g);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--g-o);
+}
+.djt-grupo-cuenta {
+  margin-left: auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--g) 12%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--g) 34%, var(--papel));
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tinta-2);
+  white-space: nowrap;
+}
+.djt-grupo-cuenta b { font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; color: var(--g-o); }
+
+.djt-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+
+/* ─────────────────────────── La tarjeta de un hito ─────────────────────────── */
+
+.djt-hito {
+  --m1: #f4f5fb; --m2: #d9dcec; --m3: #b3b9d1; --mc: var(--gris-o);
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 22px 22px 18px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--mc) 16%, var(--papel)) 0, var(--papel) 150px);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--mc) 45%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--mc) 50%, var(--papel));
+  overflow: hidden;
+}
+.djt-hito.is-sealed, .djt-hito.is-locked { --mc: var(--gris-o); }
+.djt-hito.is-locked { background: repeating-linear-gradient(135deg, var(--papel) 0 12px, color-mix(in srgb, var(--gris) 45%, var(--papel)) 12px 24px); }
+.djt-hito.is-done { box-shadow: inset 0 0 0 3px var(--mc), 0 6px 0 color-mix(in srgb, var(--m3) 80%, var(--papel)); }
+
+.djt-hito-cab { display: flex; align-items: center; gap: 18px; }
+.djt-hito-titulo { display: grid; gap: 5px; min-width: 0; }
+.djt-hito-titulo h4 { font-size: 1.3rem; font-weight: 800; line-height: 1.15; }
+.djt-hito-titulo p { margin: 0; font-size: 0.88rem; font-weight: 600; line-height: 1.4; color: var(--tinta-2); }
+.djt-hito-estado {
+  justify-self: start;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--m1), var(--m2));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m3) 60%, transparent);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--m3) 45%, var(--tinta));
+}
+
+.djt-hito-cinta {
+  position: absolute;
+  top: 16px;
+  right: -38px;
+  width: 140px;
+  padding: 4px 0;
+  transform: rotate(38deg);
+  background: linear-gradient(180deg, #ffe27a, #ffc400);
+  color: var(--tinta);
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: 0 2px 0 #b98300;
+}
+.djt-hito-nuevo {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  transform: rotate(-4deg);
+  background: var(--coral);
+  color: #fff;
+  font-family: var(--letra-mano);
+  font-size: 1.15rem;
+  line-height: 1.1;
+  box-shadow: 0 3px 0 var(--coral-o);
+}
+.djt-hito.is-done .djt-hito-nuevo { top: 44px; }
+
+.djt-hito-avance { display: grid; gap: 8px; }
+.djt-hito-cifras { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.djt-hito-cifras strong { font-size: 1.9rem; line-height: 1; color: var(--tinta); }
+.djt-hito-cifras span { font-size: 0.86rem; font-weight: 600; color: var(--tinta-2); }
+.djt-hito-cifras span b { font-weight: 800; color: var(--tinta); }
+
+.djt-hito-barra {
+  height: 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gris) 75%, var(--papel));
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--tinta) 7%, transparent);
+  overflow: hidden;
+}
+.djt-hito-barra i {
+  display: block;
+  height: 100%;
+  min-width: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--mc) 70%, #fff), var(--mc));
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--tinta) 14%, transparent);
+}
+.djt-hito.is-sealed .djt-hito-barra i, .djt-hito.is-t0 .djt-hito-barra i { --mc: var(--azul); }
+
+/* La escalera de niveles. */
+.djt-escalera {
+  position: relative;
+  display: flex;
+  margin: 0;
+  padding: 14px 6px 10px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--fondo) 70%, var(--papel));
+  box-shadow: inset 0 0 0 2px var(--gris);
+  list-style: none;
+}
+.djt-escalera li {
+  position: relative;
+  flex: 1 1 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  text-align: center;
+}
+.djt-escalera li + li::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: calc(50% + 21px);
+  width: calc(100% - 42px);
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gris-o);
+  opacity: 0.6;
+}
+.djt-escalera li.is-hecho + li::before { background: var(--menta); opacity: 1; }
+.djt-escalera b { margin-top: 3px; font-family: var(--letra-titular); font-size: 0.84rem; font-weight: 800; line-height: 1.1; color: var(--tinta-2); overflow-wrap: anywhere; }
+.djt-escalera small { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--tinta-2); opacity: 0.75; }
+.djt-escalera .is-hecho b { color: var(--tinta); }
+.djt-escalera .is-siguiente b { color: var(--azul-o); }
+.djt-escalera .is-siguiente small { color: var(--azul-o); opacity: 1; }
+.djt-escalera .is-siguiente .mdl { filter: drop-shadow(0 0 0 var(--azul)) drop-shadow(0 0 5px color-mix(in srgb, var(--azul) 55%, transparent)); }
+
+.djt-hito-pie { margin: 0; font-family: var(--letra-mano); font-size: 1.15rem; line-height: 1.25; color: var(--tinta-2); }
+
+.djt-hito-bloqueado {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px var(--gris);
+}
+.djt-hito-bloqueado p { margin: 0; font-size: 0.92rem; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+
+/* La medalla dentro del «Próximo hito» del Resumen. */
+.djh-teaser-cuerpo .mdl { width: 84px; }
+
+/* ─────────────────────────── Pantallas medianas ─────────────────────────── */
+
+@media (max-width: 1180px) {
+  .djt-vitrina { grid-template-columns: auto minmax(0, 1fr); }
+  .djt-vitrina-siguiente { grid-column: 1 / -1; }
+}
+
+/* ─────────────────────────── Móvil ─────────────────────────── */
+
+@media (max-width: 720px) {
+  .djt { gap: 24px; }
+
+  .djt-vitrina { grid-template-columns: 1fr; justify-items: center; gap: 20px; padding: 22px 18px; text-align: center; }
+  .djt-vitrina-anillo { width: 148px; }
+  .djt-vitrina-texto { justify-items: center; }
+  .djt-vitrina-metales { justify-content: center; }
+  .djt-vitrina-siguiente { width: 100%; text-align: left; }
+
+  .djt-super { grid-template-columns: 1fr; gap: 20px; padding: 30px 22px 26px; border-radius: 26px; }
+  .djt-super::after { inset: 8px; border-radius: 20px; }
+  .djt-super-emblema { width: min(64%, 220px); }
+  .djt-super-texto { align-items: center; text-align: center; }
+  .djt-super-reglas { grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: left; }
+
+  /* El camino, en dos filas y sin tramos: no cabe una sola línea. */
+  .djt-super-camino { padding: 16px 10px 12px; }
+  .djt-super-camino ol { grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 14px; }
+  .djt-super-camino li + li::before { display: none; }
+  .djt-super-nodo { width: 34px; height: 34px; }
+  .djt-super-camino .is-meta .djt-super-nodo { width: 38px; height: 38px; margin-top: -2px; }
+  .djt-super-camino .is-meta small { margin-top: -2px; }
+  .djt-super-camino small { font-size: 0.6rem; }
+  .djt-super-siguiente { font-size: 0.94rem; padding: 13px 14px; }
+
+  .djt-grupo-cab { flex-wrap: wrap; }
+  .djt-grupo-cab h3 { font-size: 1.45rem; }
+  .djt-grupo-cuenta { margin-left: 62px; }
+  .djt-rejilla { grid-template-columns: 1fr; gap: 16px; }
+
+  .djt-hito { padding: 18px 16px 16px; }
+  .djt-hito-cab { gap: 14px; }
+  .djt .mdl.is-grande { width: 86px; }
+  .djt .mdl.is-mini { width: 34px; }
+  .djt-escalera li + li::before { right: calc(50% + 19px); width: calc(100% - 38px); top: 13px; }
+  .djh-teaser-cuerpo .mdl { width: 70px; }
+}
+
+/* Las medallas vivas de la rejilla, cada una a su ritmo. */
+.djt-rejilla > :nth-child(2n) .mdl.is-viva, .djt-rejilla > :nth-child(2n) .mdl.is-viva .mdl-brillo { animation-delay: -1.4s; }
+.djt-rejilla > :nth-child(3n) .mdl.is-viva, .djt-rejilla > :nth-child(3n) .mdl.is-viva .mdl-brillo { animation-delay: -2.8s; }

@@ -658,7 +658,7 @@ export const MILESTONES: MilestoneDef[] = [
     },
   },
   {
-    id: "porque", group: "proceso", title: "Diario con porqué", desc: "Operaciones con estrategia o nota",
+    id: "porque", group: "proceso", title: "Diario con porqué", desc: "Operaciones con su estrategia apuntada",
     tiers: [5, 25, 100, 250], format: count,
     series: trades => {
       let n = 0;

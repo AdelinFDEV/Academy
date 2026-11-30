@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Brain, Check } from "lucide-react";
+import { ArrowRight, Brain, Check, NotebookPen, X } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import { ANIMOS, NOTA_MAX, type Animo, type DiaDiario } from "./tjDias";
 
@@ -58,7 +58,9 @@ export function Cara({ valor, peq = false }: { valor: Animo; peq?: boolean }) {
 
 /**
  * Sensaciones de un día (ánimo y nota), dentro del formulario de operación: es el
- * único sitio donde se apuntan. La nota se guarda sola al salir del campo (que
+ * único sitio donde se apuntan. Desde el 30-11-2026 la nota se escribe en una
+ * ventanita (hasta 450 caracteres) y se guarda al pulsar «Listo»; más adelante
+ * se conectará con el diario tradicional. Antes se guardaba sola al salir del campo (que
  * es lo que pasa al pulsar «Guardar operación»), no a cada tecla.
  *
  * El ánimo se marca AL INSTANTE (13-11-2026): antes el botón esperaba a que el
@@ -77,7 +79,7 @@ export default function TjDayJournal({
   fecha: string;
   dia: DiaDiario | undefined;
   isToday: boolean;
-  onSave: (d: DiaDiario) => Promise<void>;
+  onSave: (d: DiaDiario, opciones?: { mudo?: boolean }) => Promise<void>;
 }) {
   const guardado = dia?.animo ?? null;
   const guardada = dia?.nota ?? "";
@@ -88,6 +90,14 @@ export default function TjDayJournal({
   const [guardando, setGuardando] = useState(false);
   const [avisoGuardado, setAvisoGuardado] = useState(false);
   const [error, setError] = useState("");
+  // La ventanita de la nota (30-11-2026). Al abrirla, el borrador parte de lo
+  // guardado: «Cancelar» descarta lo escrito.
+  const [notaAbierta, setNotaAbierta] = useState(false);
+  function abrirNota() {
+    setNota(guardada);
+    setAvisoGuardado(false);
+    setNotaAbierta(true);
+  }
   // Con dos pulsaciones seguidas, solo cuenta la respuesta de la última.
   const turno = useRef(0);
 
@@ -98,7 +108,7 @@ export default function TjDayJournal({
     setPendiente(nuevo);
     setError("");
     try {
-      await onSave({ fecha, animo: nuevo, nota: guardada.trim() || null });
+      await onSave({ fecha, animo: nuevo, nota: guardada.trim() || null }, { mudo: true });
     } catch (err) {
       if (mio === turno.current) setError(errorMessage(err));
     } finally {
@@ -151,28 +161,54 @@ export default function TjDayJournal({
         {animo ? LECTURA[animo] : isToday ? "¿Cómo llegas hoy al mercado? Elige una cara." : "¿Cómo estabas ese día? Elige una cara."}
       </p>
 
-      <div className="dj-campo djc-nota-campo">
-        <label htmlFor={`djc-nota-${fecha}`}>
-          {isToday ? "Lo que te llevas de hoy" : "Lo que te llevaste de ese día"}
-        </label>
-        <textarea
-          id={`djc-nota-${fecha}`}
-          className="djc-renglones"
-          value={nota}
-          maxLength={NOTA_MAX}
-          rows={4}
-          placeholder="Qué hiciste bien, qué te sacó del plan, qué repetirías mañana..."
-          onChange={e => { setNota(e.target.value); setAvisoGuardado(false); }}
-          onBlur={sinGuardar ? () => void guardarNota() : undefined}
-        />
-        <div className="djc-nota-pie">
-          <span className={`djc-cuenta${nota.length > NOTA_MAX - 60 ? " is-cerca" : ""}`}>{nota.length}/{NOTA_MAX}</span>
-          {error && <span className="djc-nota-error" role="alert">{error}</span>}
-          {avisoGuardado && !sinGuardar && !error && <span className="dj-chip dj-chip--menta"><Check size={13} strokeWidth={3} /> Guardado</span>}
-          {guardando && <span className="djc-cuenta">Guardando...</span>}
-          {!guardando && !avisoGuardado && !error && <span className="ayuda">Se guarda sola</span>}
+      {/* La nota del día, en una tarjeta que abre su ventanita (30-11-2026,
+          como las notas de la operación): aquí solo se ve, y se toca. */}
+      <button type="button" className={`djf-real djf-porque-tarjeta${guardada.trim() ? " is-puesto-azul" : ""}`} onClick={abrirNota} aria-haspopup="dialog">
+        <span className="djf-real-ic" aria-hidden="true"><NotebookPen size={16} strokeWidth={2.6} /></span>
+        <span className="djf-real-txt">
+          <span className="dj-etq">{isToday ? "Lo que te llevas de hoy" : "Lo que te llevaste de ese día"}</span>
+          {guardada.trim() ? <q className="djf-porque-nota">{guardada.trim()}</q> : <b>Sin nota</b>}
+          <small>
+            {error ? error : guardando ? "guardando…" : avisoGuardado ? "guardada" : guardada.trim() ? "toca para editarla" : "qué hiciste bien, qué te sacó del plan"}
+          </small>
+        </span>
+        <ArrowRight size={16} strokeWidth={2.8} aria-hidden="true" />
+      </button>
+
+      {notaAbierta && (
+        <div className="djf-par-velo" onClick={() => setNotaAbierta(false)}>
+          <div
+            className="djf-par-pop djf-notas-pop" role="dialog" aria-modal="true" aria-labelledby={`djc-nota-tit-${fecha}`}
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); setNotaAbierta(false); } }}
+          >
+            <header className="djf-par-cab">
+              <div>
+                <span className="dj-etq">Tu cabeza · la nota del día</span>
+                <h3 id={`djc-nota-tit-${fecha}`}>{isToday ? "¿Qué te llevas de hoy?" : "¿Qué te llevaste de ese día?"}</h3>
+              </div>
+              <button type="button" className="djf-par-cerrar" onClick={() => setNotaAbierta(false)} aria-label="Cerrar">
+                <X size={16} strokeWidth={2.8} aria-hidden="true" />
+              </button>
+            </header>
+            <div className="djf-notas-hoja djc-nota-hoja">
+              <textarea
+                autoFocus value={nota} onChange={(e) => setNota(e.target.value)}
+                maxLength={Math.max(NOTA_MAX, guardada.length)}
+                placeholder="Qué hiciste bien, qué te sacó del plan, qué repetirías mañana…"
+                aria-label="Nota del día"
+              />
+              <span className={`djf-notas-cuenta${nota.length > NOTA_MAX - 50 ? " is-cerca" : ""}`}>{nota.length}/{NOTA_MAX}</span>
+            </div>
+            <div className="djf-fecha-pie">
+              <button type="button" className="djf-fecha-volver" onClick={() => setNotaAbierta(false)}>Cancelar</button>
+              <button type="button" className="djf-par-usar djf-fecha-listo" onClick={() => { setNotaAbierta(false); if (sinGuardar) void guardarNota(); }}>
+                Listo <Check size={16} strokeWidth={3} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

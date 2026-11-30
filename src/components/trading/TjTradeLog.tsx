@@ -2,18 +2,19 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pencil, Trash2, Download, Search, Check, X, ChevronDown, ArrowRight, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { Pencil, Trash2, Download, Check, X, ChevronDown, ChevronLeft, ChevronRight, ArrowRight, ArrowUpRight, ArrowDownRight, ListOrdered } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
 import { useSonidoVentana } from "./useSonidoVentana";
 import { Cara } from "./TjDayJournal";
 import { TjSelect } from "./TjControls";
-import { MONTHS, WEEKDAY_NAMES, dateTime, moneyStr, pctStr, pnlStr, rStr, ratioStr, toneOf } from "./tjFormat";
+import { dateTime, moneyStr, pctStr, pnlStr, rStr, ratioStr, toneOf } from "./tjFormat";
 import { RISK_LIMIT_PCT, computeStats, rOf, resultTone, type Trade, type TradeContext, type TradeResult } from "./tjStats";
 import { animoInfo, fechaKey, type DiasMap } from "./tjDias";
 import { TjCapturasVista } from "./TjCapturas";
 
-const PAGE = 25;
+/** Operaciones por página (30-11-2026, pedido por el admin). */
+const PAGE = 5;
 
 type SortId = "recent" | "oldest" | "pnl-desc" | "pnl-asc" | "r-desc";
 
@@ -50,7 +51,12 @@ function executionText(t: Trade): string | null {
 /** Excel ejecuta como fórmula cualquier celda que empiece por = + - @. */
 const safeText = (s: string) => (/^[=+\-@]/.test(s) ? `'${s}` : s);
 
-function exportCsv(trades: Trade[], ctx: Map<string, TradeContext>) {
+/**
+ * Descarga las operaciones en CSV. La columna «Notas» es la nota del DÍA (la
+ * de «Tu cabeza», 30-11-2026); si no hay, la que se apuntaba antes en cada
+ * operación.
+ */
+function exportCsv(trades: Trade[], ctx: Map<string, TradeContext>, dias: DiasMap) {
   const n = (v: number | null | undefined) => (v == null ? "" : v.toFixed(2).replace(".", ","));
   const pad = (v: number) => String(v).padStart(2, "0");
   const localDate = (iso: string) => {
@@ -61,7 +67,7 @@ function exportCsv(trades: Trade[], ctx: Map<string, TradeContext>) {
     ["Fecha", "Par", "Dirección", "Riesgo", "Objetivo", "P&L", "P&L real", "Resultado", "R", "Riesgo % cuenta", "Estrategia", "Notas"],
     ...trades.map(t => [
       localDate(t.date), safeText(t.pair), t.direction, n(t.risk_amount), n(t.expected_gain), n(t.pnl), n(t.real_pnl),
-      RESULT_LABEL[t.result], n(rOf(t)), n(ctx.get(t.id)?.riskPct), safeText(t.strategy ?? ""), safeText(t.notes ?? ""),
+      RESULT_LABEL[t.result], n(rOf(t)), n(ctx.get(t.id)?.riskPct), safeText(t.strategy ?? ""), safeText(dias[fechaKey(new Date(t.date))]?.nota ?? t.notes ?? ""),
     ]),
   ];
   // Punto y coma y coma decimal: es lo que Excel en español abre en columnas sin preguntar.
@@ -112,11 +118,14 @@ export function TjRecentTrades({ trades, onSeeAll }: { trades: Trade[]; onSeeAll
   const recentWins = recent.filter(t => t.result === "win").length;
   return (
     <section className="dj-hoja djo-ultimas">
-      <header className="dj-cabeza">
+      {/* Rehecha el 30-11-2026: rótulo encima del título, cada operación en el
+          pastel de su resultado y, en el pie, una mini tira con las cinco. */}
+      <header className="djo-ultimas-cab">
         <div>
+          <span className="dj-etq">Lo último que apuntaste</span>
           <h3>Últimas operaciones</h3>
         </div>
-        <Tecla color="blanca" tamano="peq" onClick={onSeeAll}>
+        <Tecla color="blanca" tamano="peq" className="djo-ver-todas" onClick={onSeeAll}>
           Ver las {trades.length} <ArrowRight size={14} strokeWidth={3} aria-hidden="true" />
         </Tecla>
       </header>
@@ -126,7 +135,7 @@ export function TjRecentTrades({ trades, onSeeAll }: { trades: Trade[]; onSeeAll
           const d = new Date(t.date);
           return (
             <li key={t.id}>
-              <Tecla color="blanca" ancho className="djo-ultima dj-llana" onClick={onSeeAll}>
+              <Tecla color="blanca" ancho className={`djo-ultima dj-llana tone-${toneOf(t.pnl)}`} onClick={onSeeAll}>
                 <Taco d={d} />
                 <span className="djo-ultima-que">
                   <span className="djo-par">{t.pair} <Direccion t={t} /></span>
@@ -146,7 +155,12 @@ export function TjRecentTrades({ trades, onSeeAll }: { trades: Trade[]; onSeeAll
       </ul>
       {/* El balance de lo que se ve: el pie se queda abajo aunque haya pocas operaciones. */}
       <footer className="djo-ultimas-pie">
-        <span className="dj-nota">{recent.length === 1 ? "Tu última operación" : `Tus últimas ${recent.length}`}</span>
+        <span className="djo-ultimas-resumen">
+          <span className="dj-nota">{recent.length === 1 ? "Tu última operación" : `Tus últimas ${recent.length}`}</span>
+          <span className="djo-ultimas-tira" aria-hidden="true">
+            {[...recent].reverse().map(t => <i key={t.id} className={`tone-${toneOf(t.pnl)}`} />)}
+          </span>
+        </span>
         <span className="djo-ultimas-balance">
           <span className="dj-chip">{recentWins} de {recent.length} ganadas</span>
           <strong className={`dj-cifra tone-${toneOf(recentPnl)}`}>{pnlStr(recentPnl)}</strong>
@@ -172,9 +186,10 @@ interface Props {
   dias: DiasMap;
   onEdit: (t: Trade) => void;
   onDelete: (id: string) => Promise<void>;
+  /** La barra de filtros: va dentro de la sección, arriba (30-11-2026). */
+  filtros?: React.ReactNode;
 }
 
-const dayTitle = (d: Date) => `${WEEKDAY_NAMES[(d.getDay() + 6) % 7]} ${d.getDate()} de ${MONTHS[d.getMonth()]} de ${d.getFullYear()}`;
 
 /**
  * El registro completo, como las páginas de un cuaderno. Arriba, la franja con
@@ -184,43 +199,24 @@ const dayTitle = (d: Date) => `${WEEKDAY_NAMES[(d.getDay() + 6) % 7]} ${d.getDat
  * su propio taco. Cada línea se despliega con el plan, la ejecución, el capital
  * de antes, las notas y las capturas.
  */
-export default function TjTradeLog({ trades, ctx, dias, onEdit, onDelete }: Props) {
-  const [query, setQuery] = useState("");
+export default function TjTradeLog({ trades, ctx, dias, onEdit, onDelete, filtros }: Props) {
   const [sort, setSort] = useState<SortId>("recent");
   const [result, setResult] = useState<ResultFilter>("all");
-  const [limit, setLimit] = useState(PAGE);
+  const [paginaElegida, setPagina] = useState(1);
   const [open, setOpen] = useState<string | null>(null);
   const [confirming, setConfirming] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
   const [error, setError] = useState("");
   useSonidoVentana(open != null);
 
-  const list = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const found = trades.filter(t =>
-      (result === "all" || t.result === result) &&
-      (!q || [t.pair, t.strategy, t.notes].some(v => v?.toLowerCase().includes(q))),
-    );
-    return sortTrades(found, sort);
-  }, [trades, query, sort, result]);
+  const list = useMemo(() => sortTrades(trades.filter(t => result === "all" || t.result === result), sort), [trades, sort, result]);
 
   const stats = useMemo(() => computeStats(list), [list]);
-  const shown = list.slice(0, limit);
-  const byDate = sort === "recent" || sort === "oldest";
-
-  // Por fecha: grupos por día, en el orden de la lista.
-  const groups = useMemo(() => {
-    if (!byDate) return [{ key: "all", date: null as Date | null, trades: shown }];
-    const out: { key: string; date: Date | null; trades: Trade[] }[] = [];
-    for (const t of shown) {
-      const d = new Date(t.date);
-      const key = fechaKey(d);
-      const last = out[out.length - 1];
-      if (last?.key === key) last.trades.push(t);
-      else out.push({ key, date: d, trades: [t] });
-    }
-    return out;
-  }, [shown, byDate]);
+  // De 5 en 5 con paginación (30-11-2026). Si al filtrar hay menos páginas,
+  // se queda en la última que exista.
+  const paginas = Math.max(1, Math.ceil(list.length / PAGE));
+  const pagina = Math.min(paginaElegida, paginas);
+  const shown = list.slice((pagina - 1) * PAGE, pagina * PAGE);
 
   async function remove(id: string) {
     setDeleting(id);
@@ -237,256 +233,227 @@ export default function TjTradeLog({ trades, ctx, dias, onEdit, onDelete }: Prop
     }
   }
 
-  const reset = () => { setQuery(""); setResult("all"); setLimit(PAGE); };
+  const elegirResultado = (v: ResultFilter) => { setResult(v); setPagina(1); };
 
+  /*
+   * Rehecha el 30-11-2026 (pedido por el admin: «mejora y simplifica»). Una
+   * sola sección: la cabecera con el balance de lo que se ve (cuatro cifras),
+   * los filtros, una barra con el resultado a la izquierda y ordenar y CSV a
+   * la derecha, y la lista de 5 en 5 con paginación. Sin buscador (ya se
+   * filtra por par y estrategia) y sin agrupar por días.
+   */
   return (
-    <>
-      {/* El balance de lo que se ve (obedece a los filtros de arriba y a los de aquí). */}
-      <section className="dj-hoja djo-franja" aria-label="Balance de la selección">
-        <dl className="djo-cifras">
-          <div className="djo-cifra-principal">
-            <dt className="dj-etq">P&L de la selección</dt>
-            <dd className={`dj-cifra tone-${toneOf(stats.totalPnl)}`}>{pnlStr(stats.totalPnl)}</dd>
-          </div>
-          <div><dt className="dj-etq">Operaciones</dt><dd className="dj-cifra">{stats.count}</dd></div>
-          <div><dt className="dj-etq">Acierto</dt><dd className="dj-cifra">{stats.count ? `${Math.round(stats.winRate)} %` : "—"}</dd></div>
-          <div><dt className="dj-etq">R acumulada</dt><dd className={`dj-cifra tone-${toneOf(stats.totalR)}`}>{stats.count ? rStr(stats.totalR) : "—"}</dd></div>
-          <div><dt className="dj-etq">Mejor</dt><dd className={`dj-cifra tone-${toneOf(stats.best ?? 0)}`}>{stats.best != null ? pnlStr(stats.best) : "—"}</dd></div>
-          <div><dt className="dj-etq">Peor</dt><dd className={`dj-cifra tone-${toneOf(stats.worst ?? 0)}`}>{stats.worst != null ? pnlStr(stats.worst) : "—"}</dd></div>
-        </dl>
-      </section>
-
-      <section className="dj-hoja djo">
-        <header className="dj-cabeza">
-          <div>
-            <h3>Tus operaciones</h3>
-            <p>Pulsa una línea para ver su plan, cómo la ejecutaste, tus notas y tus capturas.</p>
-          </div>
-          <span className="dj-nota">{list.length === 1 ? "1 operación" : `${list.length} operaciones`}</span>
-        </header>
-
-        <div className="djo-herramientas">
-          <div className="djo-filtros" role="radiogroup" aria-label="Filtrar por resultado">
-            {RESULT_FILTERS.map(f => {
-              const n = f.value === "all" ? trades.length : trades.filter(t => t.result === f.value).length;
-              const on = result === f.value;
-              return (
-                <Tecla
-                  key={f.value}
-                  role="radio"
-                  aria-checked={on}
-                  tamano="peq"
-                  color={on ? "azul" : "blanca"}
-                  className="djo-filtro dj-llana"
-                  onClick={() => { setResult(f.value); setLimit(PAGE); }}
-                >
-                  {f.value !== "all" && <i className={`djo-punto tone-${resultTone(f.value as TradeResult)}`} aria-hidden="true" />}
-                  {f.label}
-                  <span className="djo-cuenta">{n}</span>
-                </Tecla>
-              );
-            })}
-          </div>
-          <div className="djo-utiles">
-            <label className="dj-buscar djo-buscar">
-              <Search size={16} strokeWidth={2.6} aria-hidden="true" />
-              <input
-                type="search" value={query} placeholder="Buscar par, estrategia, nota…" aria-label="Buscar operaciones"
-                onChange={e => { setQuery(e.target.value); setLimit(PAGE); }}
-              />
-            </label>
-            <TjSelect compact value={sort} onChange={v => setSort(v as SortId)} options={SORTS} />
-            <Tecla color="azul" tamano="peq" sonido="guardado" onClick={() => exportCsv(list, ctx)} disabled={!list.length} title="Descargar lo que ves en CSV (Excel)">
-              <Download size={15} strokeWidth={2.6} aria-hidden="true" /> CSV
-            </Tecla>
-          </div>
+    <section className="dj-hoja djo djo2">
+      <header className="djv-cab">
+        <span className="djv-cab-ic djo2-cab-ic" aria-hidden="true"><ListOrdered size={22} strokeWidth={2.4} /></span>
+        <div className="djv-cab-txt">
+          <span className="dj-etq">Tu registro</span>
+          <h3>Tus operaciones</h3>
+          <span className="dj-nota">{list.length === 1 ? "1 operación" : `${list.length} operaciones`} con estos filtros</span>
         </div>
+      </header>
 
-        {error && (
-          <div className="dj-aviso dj-aviso--error dj-aviso--peq djo-error" role="alert">
-            <span className="ic" aria-hidden="true">×</span>
-            <span><b>No se pudo borrar</b>{error}</span>
-          </div>
-        )}
+      {/* El balance de lo que se ve. */}
+      <dl className="djo2-balance">
+        <div className="is-pnl">
+          <dt className="dj-etq">P&L</dt>
+          <dd className={`dj-cifra tone-${toneOf(stats.totalPnl)}`}>{pnlStr(stats.totalPnl)}</dd>
+        </div>
+        <div>
+          <dt className="dj-etq">Operaciones</dt>
+          <dd className="dj-cifra">{stats.count}</dd>
+        </div>
+        <div>
+          <dt className="dj-etq">Acierto</dt>
+          <dd className="dj-cifra">{stats.count ? `${Math.round(stats.winRate)} %` : "—"}</dd>
+        </div>
+        <div>
+          <dt className="dj-etq">R acumulada</dt>
+          <dd className={`dj-cifra tone-${toneOf(stats.totalR)}`}>{stats.count ? rStr(stats.totalR) : "—"}</dd>
+        </div>
+      </dl>
 
-        {list.length === 0 ? (
-          <div className="dj-vacio">
-            <h3>Nada por aquí</h3>
-            <p>Ninguna operación coincide{query ? ` con «${query}»` : ""}.</p>
-            <Tecla color="blanca" tamano="peq" onClick={reset}><X size={14} strokeWidth={3} aria-hidden="true" /> Quitar búsqueda y filtro</Tecla>
-          </div>
-        ) : (
-          <div className="djo-lista">
-            {groups.map(g => {
-              const dayPnl = g.trades.reduce((sum, t) => sum + t.pnl, 0);
-              const dia = g.date ? dias[fechaKey(g.date)] : undefined;
-              const mood = dia?.animo ? animoInfo(dia.animo) : null;
-              return (
-                <section key={g.key} className={`djo-dia${g.date ? "" : " is-suelta"}`}>
-                  {g.date && (
-                    <header className="djo-dia-cabeza">
-                      <Taco d={g.date} grande />
-                      <span className="djo-dia-titulo">
-                        <span className="cap">{dayTitle(g.date)}</span>
-                        <small>{g.trades.length} {g.trades.length === 1 ? "operación" : "operaciones"}</small>
-                      </span>
-                      {mood && dia?.animo && (
-                        <span className={`djo-animo mood-${dia.animo}`} title={`Ese día te sentías: ${mood.label.toLowerCase()}`}>
-                          <Cara valor={dia.animo} peq /> {mood.label}
-                        </span>
-                      )}
-                      <strong className={`dj-chip djo-dia-pnl tone-${toneOf(dayPnl)}`}>{pnlStr(dayPnl)}</strong>
-                    </header>
-                  )}
-                  {g.trades.map(t => {
-                    const tone = resultTone(t.result);
-                    const r = rOf(t);
-                    const c = ctx.get(t.id);
-                    const isOpen = open === t.id;
-                    const exceso = c?.riskPct != null && c.riskPct > RISK_LIMIT_PCT;
-                    const ejecucion = executionText(t);
-                    // Cuánto del objetivo se llevó una ganadora con P&L real apuntado.
-                    const delObjetivo = t.real_pnl != null && t.pnl > 0 && t.expected_gain > 0 ? (t.pnl / t.expected_gain) * 100 : null;
-                    return (
-                      <article key={t.id} className={`djo-op${isOpen ? " is-abierta" : ""}`}>
-                        <div className="djo-linea" onClick={() => setOpen(isOpen ? null : t.id)}>
-                          <span className="djo-cuando">
-                            {byDate
-                              ? <span className="djo-hora">{timeOf(t.date)}</span>
-                              : <Taco d={new Date(t.date)} hora={timeOf(t.date)} />}
-                          </span>
-                          <span className="djo-que">
-                            <span className="djo-par">{t.pair} <Direccion t={t} /></span>
-                            <span className="djo-sub">
-                              {t.strategy ?? "Sin estrategia"}{t.notes ? " · con nota" : ""}{t.captura_antes || t.captura_despues ? " · con capturas" : ""}
-                            </span>
-                          </span>
-                          <span className="djo-datos">
-                            <span className="djo-riesgo">
-                              <span className="djo-rot">Riesgo</span>
-                              <span>{moneyStr(t.risk_amount)}</span>
-                              {c?.riskPct != null && (
-                                <small
-                                  className={exceso ? "is-exceso" : undefined}
-                                  title={exceso ? `Por encima del ${RISK_LIMIT_PCT} % de la cuenta` : undefined}
-                                >
-                                  {pctStr(c.riskPct, false, 2)} cuenta
-                                </small>
-                              )}
-                            </span>
-                            <span className={`djo-r tone-${toneOf(r ?? 0)}`}>
-                              <span className="djo-rot">R</span>
-                              <span>{r != null ? rStr(r) : "—"}</span>
-                            </span>
-                          </span>
-                          <span className="djo-pnl">
-                            <strong className={`dj-cifra tone-${toneOf(t.pnl)}`}>{pnlStr(t.pnl)}</strong>
-                            <span className={`dj-chip tone-${tone}`}>{RESULT_LABEL[t.result]}</span>
-                          </span>
-                          <span className="djo-acc" onClick={e => e.stopPropagation()}>
-                            {confirming === t.id ? (
-                              <>
-                                <Tecla color="coral" tamano="peq" className="djo-borrar" onClick={() => remove(t.id)} disabled={deleting === t.id}>
-                                  <Check size={14} strokeWidth={3} aria-hidden="true" /> {deleting === t.id ? "Borrando…" : "Borrar"}
-                                </Tecla>
-                                <Tecla color="blanca" tamano="peq" icono onClick={() => setConfirming(null)} aria-label="Cancelar borrado" title="Cancelar">
-                                  <X size={16} strokeWidth={3} />
-                                </Tecla>
-                              </>
-                            ) : (
-                              <>
-                                <Tecla color="blanca" tamano="peq" icono onClick={() => onEdit(t)} aria-label={`Editar ${t.pair}`} title="Editar">
-                                  <Pencil size={15} strokeWidth={2.6} />
-                                </Tecla>
-                                <Tecla color="blanca" tamano="peq" icono className="djo-papelera" onClick={() => setConfirming(t.id)} aria-label={`Eliminar ${t.pair}`} title="Eliminar">
-                                  <Trash2 size={15} strokeWidth={2.6} />
-                                </Tecla>
-                              </>
+      {filtros && <div className="dji-filtros djo2-filtros">{filtros}</div>}
+
+      {/* El resultado a la izquierda; ordenar y exportar a la derecha. */}
+      <div className="djo2-barra">
+        <div className="djo2-resultados" role="radiogroup" aria-label="Filtrar por resultado">
+          {RESULT_FILTERS.map(f => {
+            const n = f.value === "all" ? trades.length : trades.filter(t => t.result === f.value).length;
+            const on = result === f.value;
+            return (
+              <button
+                key={f.value} type="button" role="radio" aria-checked={on}
+                className={`djo2-resultado${on ? " is-on" : ""}`}
+                onClick={() => { sonar("pestana"); elegirResultado(f.value); }}
+              >
+                {f.value !== "all" && <i className={`djo-punto tone-${resultTone(f.value as TradeResult)}`} aria-hidden="true" />}
+                {f.label}
+                <span className="djo2-cuenta">{n}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="djo2-utiles">
+          <TjSelect compact value={sort} onChange={v => { setSort(v as SortId); setPagina(1); }} options={SORTS} />
+          <button type="button" className="djo2-csv" onClick={() => { sonar("guardado"); exportCsv(list, ctx, dias); }} disabled={!list.length} title="Descargar lo que ves en CSV (Excel)">
+            <Download size={15} strokeWidth={2.6} aria-hidden="true" /> CSV
+          </button>
+        </div>
+      </div>
+
+      {error && (
+        <div className="dj-aviso dj-aviso--error dj-aviso--peq djo-error" role="alert">
+          <span className="ic" aria-hidden="true">×</span>
+          <span><b>No se pudo borrar</b>{error}</span>
+        </div>
+      )}
+
+      {list.length === 0 ? (
+        <div className="dj-vacio djo2-vacio">
+          <h3>Nada por aquí</h3>
+          <p>Ninguna operación con este resultado y estos filtros.</p>
+          {result !== "all" && <Tecla color="blanca" tamano="peq" onClick={() => elegirResultado("all")}><X size={14} strokeWidth={3} aria-hidden="true" /> Ver todas</Tecla>}
+        </div>
+      ) : (
+        <ol className="djo2-lista">
+          {shown.map(t => {
+            const tone = resultTone(t.result);
+            const r = rOf(t);
+            const c = ctx.get(t.id);
+            const isOpen = open === t.id;
+            const exceso = c?.riskPct != null && c.riskPct > RISK_LIMIT_PCT;
+            const ejecucion = executionText(t);
+            const delObjetivo = t.real_pnl != null && t.pnl > 0 && t.expected_gain > 0 ? (t.pnl / t.expected_gain) * 100 : null;
+            const dia = dias[fechaKey(new Date(t.date))];
+            return (
+              <li key={t.id} className={`djo-op djo2-op tone-${tone}${isOpen ? " is-abierta" : ""}`}>
+                <div className="djo2-linea" onClick={() => setOpen(isOpen ? null : t.id)}>
+                  <Taco d={new Date(t.date)} hora={timeOf(t.date)} />
+                  <span className="djo2-que">
+                    <span className="djo-par">{t.pair} <Direccion t={t} /></span>
+                    <span className="djo-sub">
+                      {dia?.animo && <span className={`djo2-cara mood-${dia.animo}`} title={`Ese día: ${animoInfo(dia.animo).label.toLowerCase()}`}><Cara valor={dia.animo} peq /></span>}
+                      {t.strategy ?? "Sin estrategia"}
+                    </span>
+                  </span>
+                  <span className="djo2-dato">
+                    <span className="djo-rot">Riesgo</span>
+                    <b>{moneyStr(t.risk_amount)}</b>
+                    {c?.riskPct != null && <small className={exceso ? "is-exceso" : undefined}>{pctStr(c.riskPct, false, 1)}</small>}
+                  </span>
+                  <span className={`djo2-dato tone-${toneOf(r ?? 0)}`}>
+                    <span className="djo-rot">R</span>
+                    <b>{r != null ? rStr(r) : "—"}</b>
+                  </span>
+                  <span className="djo2-pnl">
+                    <strong className={`dj-cifra tone-${toneOf(t.pnl)}`}>{pnlStr(t.pnl)}</strong>
+                    <span className={`djo2-res is-${tone}`}>{RESULT_LABEL[t.result]}</span>
+                  </span>
+                  <span className="djo2-acc" onClick={e => e.stopPropagation()}>
+                    {confirming === t.id ? (
+                      <>
+                        <button type="button" className="djo2-btn is-borrar-ya" onClick={() => remove(t.id)} disabled={deleting === t.id}>
+                          <Check size={14} strokeWidth={3} aria-hidden="true" /> {deleting === t.id ? "Borrando…" : "Borrar"}
+                        </button>
+                        <button type="button" className="djo2-btn" onClick={() => setConfirming(null)} aria-label="Cancelar borrado" title="Cancelar">
+                          <X size={15} strokeWidth={3} />
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button type="button" className="djo2-btn" onClick={() => onEdit(t)} aria-label={`Editar ${t.pair}`} title="Editar">
+                          <Pencil size={14} strokeWidth={2.6} />
+                        </button>
+                        <button type="button" className="djo2-btn is-quitar" onClick={() => setConfirming(t.id)} aria-label={`Eliminar ${t.pair}`} title="Eliminar">
+                          <Trash2 size={14} strokeWidth={2.6} />
+                        </button>
+                      </>
+                    )}
+                    <button
+                      type="button" className={`djo2-btn is-abrir${isOpen ? " is-on" : ""}`}
+                      aria-expanded={isOpen} aria-label={isOpen ? "Ocultar detalle" : "Ver detalle"} title={isOpen ? "Ocultar detalle" : "Ver detalle"}
+                      onClick={() => setOpen(isOpen ? null : t.id)}
+                    >
+                      <ChevronDown size={16} strokeWidth={3} />
+                    </button>
+                  </span>
+                </div>
+
+                {confirming === t.id && (
+                  <p className="dj-aviso dj-aviso--error dj-aviso--peq djo-confirma" role="alert">
+                    <span className="ic" aria-hidden="true">×</span>
+                    <span><b>¿Borrar {t.pair}?</b>Se borra del diario y no se puede deshacer.</span>
+                  </p>
+                )}
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      className="djo-detalle"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <div className="djo-detalle-dentro">
+                        <dl className="djo-fichas">
+                          <div className="dj-ficha">
+                            <dt className="dj-etq">Plan</dt>
+                            <dd className="djo-ficha-valor">{moneyStr(t.risk_amount)} → {moneyStr(t.expected_gain)}</dd>
+                            {t.risk_amount > 0 && <dd className="djo-ficha-sub">R:R {ratioStr(t.expected_gain / t.risk_amount)}</dd>}
+                          </div>
+                          <div className="dj-ficha">
+                            <dt className="dj-etq">Ejecución</dt>
+                            <dd className={`djo-ficha-valor${t.real_pnl != null ? ` tone-${toneOf(t.real_pnl)}` : ""}`}>
+                              {t.real_pnl != null ? pnlStr(t.real_pnl) : "Según el plan"}
+                            </dd>
+                            {ejecucion && <dd className="djo-ficha-sub">{ejecucion}</dd>}
+                            {delObjetivo != null && (
+                              <dd className="dj-barra dj-barra--fina djo-ficha-barra" aria-hidden="true">
+                                <i style={{ width: `${Math.min(100, delObjetivo)}%` }} />
+                              </dd>
                             )}
-                            <Tecla
-                              color={isOpen ? "azul" : "blanca"} tamano="peq" icono className="djo-abrir"
-                              aria-expanded={isOpen} aria-label={isOpen ? "Ocultar detalle" : "Ver detalle"} title={isOpen ? "Ocultar detalle" : "Ver detalle"}
-                              onClick={() => setOpen(isOpen ? null : t.id)}
-                            >
-                              <ChevronDown size={17} strokeWidth={3} />
-                            </Tecla>
-                          </span>
+                            {t.real_pnl != null && t.pnl !== plannedPnl(t) && <dd className="djo-ficha-sub">el plan era {pnlStr(plannedPnl(t))}</dd>}
+                          </div>
+                          <div className="dj-ficha">
+                            <dt className="dj-etq">Capital antes</dt>
+                            <dd className="djo-ficha-valor">{c?.equityBefore != null ? moneyStr(c.equityBefore) : "—"}</dd>
+                            {c?.riskPct != null && <dd className="djo-ficha-sub">arriesgó el {pctStr(c.riskPct, false, 2)}</dd>}
+                          </div>
+                          <div className="dj-ficha">
+                            <dt className="dj-etq">Fecha</dt>
+                            <dd className="djo-ficha-valor">{dateTime(t.date)}</dd>
+                          </div>
+                        </dl>
+                        {/* La nota del día (la de «Tu cabeza»), la misma del calendario y
+                            de Emociones; si no hay, la que se apuntaba antes en la operación. */}
+                        <div className={`djo-notas${dia?.nota ?? t.notes ? "" : " is-vacia"}`}>
+                          <span className="dj-etq">Nota del día</span>
+                          <p>{dia?.nota ?? t.notes ?? "Sin nota ese día."}</p>
                         </div>
+                        <TjCapturasVista trade={t} />
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </li>
+            );
+          })}
+        </ol>
+      )}
 
-                        {confirming === t.id && (
-                          <p className="dj-aviso dj-aviso--error dj-aviso--peq djo-confirma" role="alert">
-                            <span className="ic" aria-hidden="true">×</span>
-                            <span><b>¿Borrar {t.pair}?</b>Se borra del diario y no se puede deshacer.</span>
-                          </p>
-                        )}
-
-                        <AnimatePresence initial={false}>
-                          {isOpen && (
-                            <motion.div
-                              className="djo-detalle"
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: "auto", opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-                            >
-                              <div className="djo-detalle-dentro">
-                                <dl className="djo-fichas">
-                                  <div className="dj-ficha">
-                                    <dt className="dj-etq">Plan</dt>
-                                    <dd className="djo-ficha-valor">{moneyStr(t.risk_amount)} → {moneyStr(t.expected_gain)}</dd>
-                                    {t.risk_amount > 0 && <dd className="djo-ficha-sub">R:R {ratioStr(t.expected_gain / t.risk_amount)}</dd>}
-                                  </div>
-                                  <div className="dj-ficha">
-                                    <dt className="dj-etq">Ejecución</dt>
-                                    <dd className={`djo-ficha-valor${t.real_pnl != null ? ` tone-${toneOf(t.real_pnl)}` : ""}`}>
-                                      {t.real_pnl != null ? pnlStr(t.real_pnl) : "Según el plan"}
-                                    </dd>
-                                    {ejecucion && <dd className="djo-ficha-sub">{ejecucion}</dd>}
-                                    {delObjetivo != null && (
-                                      <dd className="dj-barra dj-barra--fina djo-ficha-barra" aria-hidden="true">
-                                        <i style={{ width: `${Math.min(100, delObjetivo)}%` }} />
-                                      </dd>
-                                    )}
-                                    {t.real_pnl != null && t.pnl !== plannedPnl(t) && <dd className="djo-ficha-sub">el plan era {pnlStr(plannedPnl(t))}</dd>}
-                                  </div>
-                                  <div className="dj-ficha">
-                                    <dt className="dj-etq">Capital antes</dt>
-                                    <dd className="djo-ficha-valor">{c?.equityBefore != null ? moneyStr(c.equityBefore) : "—"}</dd>
-                                    {c?.riskPct != null && <dd className="djo-ficha-sub">arriesgó el {pctStr(c.riskPct, false, 2)}</dd>}
-                                  </div>
-                                  <div className="dj-ficha">
-                                    <dt className="dj-etq">Fecha</dt>
-                                    <dd className="djo-ficha-valor">{dateTime(t.date)}</dd>
-                                  </div>
-                                </dl>
-                                <div className={`djo-notas${t.notes ? "" : " is-vacia"}`}>
-                                  <span className="dj-etq">Notas</span>
-                                  <p>
-                                    {t.notes ?? "Sin notas. Apuntar por qué entraste es lo que dentro de tres meses te dirá si falló el método o la disciplina."}
-                                  </p>
-                                </div>
-                                <TjCapturasVista trade={t} />
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </article>
-                    );
-                  })}
-                </section>
-              );
-            })}
-          </div>
-        )}
-
-        {list.length > limit && (
-          <div className="djo-mas">
-            <Tecla color="blanca" onClick={() => setLimit(l => l + PAGE)}>
-              Mostrar más ({list.length - limit} restantes)
-            </Tecla>
-          </div>
-        )}
-      </section>
-    </>
+      {paginas > 1 && (
+        <nav className="djn-pag djo2-pag" aria-label="Páginas de operaciones">
+          <Tecla color="blanca" tamano="peq" icono onClick={() => setPagina(Math.max(1, pagina - 1))} disabled={pagina === 1} aria-label="Página anterior">
+            <ChevronLeft size={18} strokeWidth={2.8} aria-hidden="true" />
+          </Tecla>
+          <span>{(pagina - 1) * PAGE + 1}–{Math.min(pagina * PAGE, list.length)} de {list.length}</span>
+          <Tecla color="blanca" tamano="peq" icono onClick={() => setPagina(Math.min(paginas, pagina + 1))} disabled={pagina === paginas} aria-label="Página siguiente">
+            <ChevronRight size={18} strokeWidth={2.8} aria-hidden="true" />
+          </Tecla>
+        </nav>
+      )}
+    </section>
   );
 }

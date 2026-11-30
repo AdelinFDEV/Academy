@@ -5,6 +5,9 @@ import { NextResponse } from "next/server";
 
 const RESULTS = ["win", "loss", "breakeven"] as const;
 const NOTES_MAX = 150;
+/** El nombre de una estrategia. El formulario corta las nuevas en 24 (30-11-2026);
+ * aquí se admiten 60, el límite de antes, para poder editar las ya guardadas. */
+const STRATEGY_MAX = 60;
 
 async function getAuthenticatedPremiumUser() {
   const supabase = await createClient();
@@ -90,6 +93,10 @@ function parseTradeBody(body: TradeBody): ParsedTrade {
 
   if (!isTradeResult(result)) {
     return { ok: false, error: "Resultado inválido" };
+  }
+
+  if (typeof strategy === "string" && strategy.trim().length > STRATEGY_MAX) {
+    return { ok: false, error: `El nombre de la estrategia no puede superar ${STRATEGY_MAX} caracteres` };
   }
 
   if (typeof notes === "string" && notes.length > NOTES_MAX) {

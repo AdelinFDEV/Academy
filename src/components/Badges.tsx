@@ -91,7 +91,7 @@ function LogroCard({ badge, ids, indice, onAbrir }: {
       aria-label={`${badge.label}${got ? " (conseguido)" : " (sin conseguir)"}: ver información`}
       title={badge.label}
     >
-      <PegatinaLogro icono={badge.icon} color={colorDeLogro(badge)} conseguida={got} indice={indice} especial={badge.special} />
+      <PegatinaLogro icono={badge.icon} color={colorDeLogro(badge)} conseguida={got} especial={badge.special} metal={badge.diario ? diarioLevel(ids, badge) : undefined} />
       <span className="lg-info" aria-hidden="true">i</span>
     </button>
   );
@@ -173,7 +173,7 @@ function FichaLogro({ badge, earned, ids, stats, isPremium, notaCurso, onCerrar 
         </button>
         {badge.special && <span className="lg-especial">Especial</span>}
         <div className={`lgf-pegatina pgl-anfitrion${got ? " is-viva" : ""}`}>
-          <PegatinaLogro icono={badge.bigIcon} color={colorDeLogro(badge)} conseguida={got} tamano="grande" especial={badge.special} />
+          <PegatinaLogro icono={badge.bigIcon} color={colorDeLogro(badge)} conseguida={got} tamano="grande" especial={badge.special} metal={badge.diario ? level : undefined} />
         </div>
         <h2 id="lgf-nombre" className="lgf-nombre">{badge.label}</h2>
         {estado}

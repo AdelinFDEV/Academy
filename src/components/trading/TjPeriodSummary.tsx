@@ -59,11 +59,6 @@ export default function TjPeriodSummary({ trades, ctx }: { trades: Trade[]; ctx:
   const unit = granularity === "month" ? "meses" : granularity === "quarter" ? "trimestres" : "años";
   const total = rows.reduce((s, r) => s + r.pnl, 0);
 
-  // Acierto del periodo más reciente con operaciones, frente al anterior: cambia
-  // con la vista (mes, trimestre o año) y con los filtros de arriba.
-  const last = rows[rows.length - 1];
-  const prev = rows[rows.length - 2];
-  const hitDelta = last && prev ? Math.round(last.winRate) - Math.round(prev.winRate) : null;
 
   return (
     <section className="dj-hoja">
@@ -76,37 +71,26 @@ export default function TjPeriodSummary({ trades, ctx }: { trades: Trade[]; ctx:
       </header>
 
       <dl className="dja-fichas">
-        <div className="dj-ficha dja-dato">
-          <dt className="dj-etq">{unit} en verde</dt>
+        <div className="dj-ficha dja-dato is-azul">
+          <dt className="dj-etq cap">{unit} en verde</dt>
           <dd className="dj-cifra dja-dato-cifra">{green}<small>/{rows.length}</small></dd>
           <dd className="dja-dato-pie">{rows.length ? Math.round((green / rows.length) * 100) : 0} % de los {unit}</dd>
         </div>
-        {last && (
-          <div className="dj-ficha dja-dato">
-            <dt className="dj-etq">Acierto · <span className="cap">{last.label}</span></dt>
-            <dd className="dj-cifra dja-dato-cifra">{Math.round(last.winRate)} %</dd>
-            <dd className={`dja-dato-pie${hitDelta ? ` tone-${toneOf(hitDelta)}` : ""}`}>
-              {hitDelta == null
-                ? `ganadas: ${last.wins} de ${last.count}`
-                : `${hitDelta === 0 ? "igual que" : `${hitDelta > 0 ? "+" : "−"}${Math.abs(hitDelta)} pts frente a`} ${prev.label}`}
-            </dd>
-          </div>
-        )}
         {best && best.pnl > 0 && (
-          <div className="dj-ficha dja-dato">
-            <dt className="dj-etq">Mejor</dt>
+          <div className="dj-ficha dja-dato is-verde">
+            <dt className="dj-etq">Mejor periodo</dt>
             <dd className="dj-cifra dja-dato-cifra tone-win">{pnlStr(best.pnl)}</dd>
             <dd className="dja-dato-pie cap">{best.label}</dd>
           </div>
         )}
         {worst && worst.pnl < 0 && (
-          <div className="dj-ficha dja-dato">
-            <dt className="dj-etq">Peor</dt>
+          <div className="dj-ficha dja-dato is-rojo">
+            <dt className="dj-etq">Peor periodo</dt>
             <dd className="dj-cifra dja-dato-cifra tone-loss">{pnlStr(worst.pnl)}</dd>
             <dd className="dja-dato-pie cap">{worst.label}</dd>
           </div>
         )}
-        <div className="dj-ficha dja-dato">
+        <div className="dj-ficha dja-dato is-lila">
           <dt className="dj-etq">Media por periodo</dt>
           <dd className={`dj-cifra dja-dato-cifra tone-${toneOf(total)}`}>{pnlStr(rows.length ? total / rows.length : 0)}</dd>
         </div>

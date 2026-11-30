@@ -56,7 +56,7 @@
 .djf-indice {
   display: grid;
   flex: none;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
   padding: 16px 28px 4px;
 }
@@ -176,13 +176,6 @@
   gap: 20px;
 }
 
-.djf-opc {
-  margin-left: 4px;
-  font-size: 12.5px;
-  font-style: normal;
-  font-weight: 800;
-  color: var(--tinta-3);
-}
 
 /* La fecha: la tecla del selector ocupa el ancho del campo. */
 .djf .dj-campo .dj-select > .tecla {
@@ -191,49 +184,6 @@
   padding-top: 14px;
   padding-bottom: 14px;
   font-size: 15.5px;
-}
-
-/* El dinero: el símbolo dentro del campo y la cifra en Fraunces. */
-.djf-dinero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-
-.djf-dinero > span {
-  position: absolute;
-  left: 16px;
-  font-family: var(--letra-titular);
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--tinta-3);
-  pointer-events: none;
-}
-
-.trading-journal .djf-dinero input[type="number"] {
-  padding-left: 38px;
-  font: 800 21px var(--letra-titular);
-  letter-spacing: -0.01em;
-}
-
-.trading-journal .djf-dinero input[type="number"]::placeholder {
-  font: 600 15px var(--letra-texto);
-  letter-spacing: 0;
-}
-
-/* El P&L real lleva al lado la tecla del signo (el teclado del iPhone no tiene «−»). */
-.djf-dinero--signo { gap: 10px; }
-.djf-dinero--signo input { flex: 1; }
-
-.djf .tecla.djf-signo {
-  flex: none;
-  align-self: stretch;
-  min-width: 56px;
-  padding: 0 14px;
-  font-family: var(--letra-titular);
-  font-size: 19px;
-  letter-spacing: 0;
 }
 
 /* Notas: el contador a la derecha de la etiqueta. */
@@ -407,25 +357,8 @@
 
 .djf-resumen-nota { justify-self: start; font-size: 23px; }
 
-.djf-resumen-par {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  margin-top: 6px;
-}
 
-.djf-resumen-par strong {
-  min-width: 0;
-  font-family: var(--letra-titular);
-  font-size: 1.55rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-}
 
-.djf-resumen-par strong.is-vacio { color: var(--tinta-3); }
 
 .djf-resumen-fecha {
   font-size: 13.5px;
@@ -631,17 +564,8 @@
 @media (hover: hover) {
   .djk-soltar:hover { background: var(--k-s); transform: rotate(-0.6deg); }
   .djk-soltar:hover .djk-boceto { opacity: 0.3; }
-  .djk-soltar:hover .djk-soltar-icono { transform: rotate(4deg) scale(1.08); }
 }
 
-/* Lo que dice el hueco depende de con qué se use: ratón y teclado (pegar,
-   arrastrar) o el dedo (la galería o la cámara). */
-.djk-tactil { display: none; }
-
-@media (hover: none) {
-  .djk-raton { display: none; }
-  .djk-tactil { display: inline; }
-}
 .djk-soltar:focus-visible { box-shadow: 0 0 0 5px var(--k-s); border-style: solid; }
 
 .djk-soltar.is-encima {
@@ -668,21 +592,7 @@
 
 .djk-soltar > :not(.djk-boceto) { position: relative; }
 
-.djk-soltar-icono {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 4px;
-  border-radius: 16px;
-  background: var(--k);
-  color: #fff;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 5px 0 var(--k-o);
-  transform: rotate(-5deg);
-  transition: transform 0.35s var(--muelle);
-}
 
-.djk-soltar.is-encima .djk-soltar-icono { transform: rotate(4deg) scale(1.08); }
 
 .djk-soltar strong {
   font-family: var(--letra-titular);
@@ -691,13 +601,6 @@
   color: var(--tinta);
 }
 
-.djk-soltar-txt {
-  max-width: 30ch;
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--tinta-2);
-}
 
 .djk-soltar kbd {
   display: inline-block;
@@ -709,7 +612,6 @@
   box-shadow: 0 2px 0 var(--gris-o);
 }
 
-.djk-soltar-nota { margin-top: 2px; font-size: 21px; color: var(--k-o); }
 
 /* La captura puesta: una foto pegada con cinta, un poco torcida. Es una tecla
    blanca: se hunde al pulsarla para verla en grande. */
@@ -956,13 +858,2206 @@
   .djf-plan-barra span,
   .djf-pnl strong,
   .djk-soltar,
-  .djk-soltar-icono,
+  .djk-mas,
   .djk-boceto,
   .djk-foto { transition: none; }
 
   .djk-soltar:hover,
   .djk-soltar.is-encima,
   .djf .tecla.djf-opcion.is-on .djf-opcion-icono,
-  .djk-soltar:hover .djk-soltar-icono,
-  .djk-soltar.is-encima .djk-soltar-icono { transform: none; }
+  .djk-soltar:hover .djk-mas,
+  .djk-soltar.is-encima .djk-mas { transform: none; }
+}
+
+/* ══ LA VENTANA, REHECHA PARA EL ORDENADOR (30-11-2026) ════════════════════
+   Pedido por el admin: sin scroll, más clara y gráfica. En el ordenador la
+   ventana tiene un alto fijo y tres columnas:
+     · a la izquierda, la guía de pasos en vertical (icono, nombre, check);
+     · en medio, el paso: su pregunta grande con una pista a mano y lo que
+       pide, nada más;
+     · a la derecha, el resguardo con lo que se va a guardar, más estrecho.
+   La barra de progreso y la fila de teclas de arriba quedan solo para el
+   móvil. Siete pasos: la dirección va sola, en dos tarjetas grandes. */
+
+/* El rótulo del paso (todas las pantallas): icono en su teclita, la
+   pregunta en Fraunces y la pista a mano debajo. */
+.djf-leyenda > b {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--azul);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 4px 0 var(--azul-o);
+  transform: rotate(-5deg);
+}
+
+.djf-leyenda-txt { display: grid; gap: 2px; min-width: 0; }
+.djf-leyenda-txt > span { font-family: var(--letra-titular); font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 800; line-height: 1.1; color: var(--tinta); }
+.djf-leyenda-txt .dj-nota { font-size: 19px; color: var(--azul-o); }
+
+/* La guía: solo en el ordenador. */
+.djf-guia { display: none; }
+
+/* Las dos tarjetas de dirección (todas las pantallas). */
+.djf .tecla.djf-direccion {
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  min-height: 180px;
+  padding: 24px 18px;
+  text-align: center;
+}
+
+.djf-direccion .djf-opcion-icono { width: 68px; height: 68px; border-radius: 22px; }
+.djf-direccion .djf-opcion-txt strong { font-size: 1.8rem; }
+.djf-direccion .djf-opcion-txt small { font-size: 14px; }
+
+@media (min-width: 900px) {
+  .dj-ventana.djf {
+    width: min(1120px, 100%);
+    height: min(680px, calc(var(--vv-alto, 100svh) - 32px));
+  }
+
+  /* La cabecera, ceñida, con su renglón a puntos. */
+  .djf-cab {
+    align-items: center;
+    padding: 18px 26px 14px;
+    border-bottom: 2px dashed var(--gris);
+  }
+
+  .djf-cab h2 { font-size: 1.6rem; }
+  .djf-cab .dj-nota { display: none; }
+
+  .djf-barra,
+  .djf-indice { display: none; }
+
+  .djf-cuerpo {
+    grid-template-columns: 220px minmax(0, 1fr) 270px;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* ── La guía ── */
+  .djf-guia {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 20px 14px;
+    background: color-mix(in srgb, var(--azul) 5%, var(--fondo));
+    border-right: 2px dashed color-mix(in srgb, var(--azul) 18%, var(--gris));
+  }
+
+  .djf-guia ol {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* El hilo que une los pasos, por detrás de los iconos. */
+  .djf-guia ol::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    bottom: 22px;
+    left: 22px;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--azul) 30%, var(--gris)) 0 5px, transparent 5px 10px);
+  }
+
+  .djf-guia button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 7px 10px 7px 8px;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    color: var(--tinta-2);
+    cursor: var(--puntero-mano, pointer);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .djf-guia button:disabled { cursor: default; }
+
+  @media (hover: hover) {
+    .djf-guia li:not(.is-actual):not(.is-cerrado) button:hover { background: var(--papel); color: var(--tinta); }
+  }
+
+  .djf-guia-ic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: var(--papel);
+    color: var(--tinta-2);
+    box-shadow: inset 0 0 0 2px var(--gris);
+  }
+
+  .djf-guia-txt { display: grid; min-width: 0; }
+  .djf-guia-txt > span { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .djf-guia-txt small { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tinta-3); }
+
+  /* El actual: ficha blanca con el icono azul. */
+  .djf-guia li.is-actual button {
+    background: var(--papel);
+    color: var(--tinta);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--azul) 26%, var(--papel)), 0 3px 0 color-mix(in srgb, var(--azul) 30%, var(--papel));
+  }
+
+  .djf-guia li.is-actual .djf-guia-ic {
+    background: var(--azul);
+    color: #fff;
+    box-shadow: 0 2px 0 var(--azul-o);
+    transform: rotate(-6deg);
+  }
+
+  /* Los hechos: el check en menta. */
+  .djf-guia li.is-hecho .djf-guia-ic {
+    background: var(--menta);
+    color: var(--tinta);
+    box-shadow: 0 2px 0 var(--menta-o);
+  }
+
+  .djf-guia li.is-cerrado { opacity: 0.45; }
+
+  .djf-guia-cuenta {
+    padding-left: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--tinta-3);
+  }
+
+  .djf-guia-cuenta b { font-family: var(--letra-titular); font-size: 18px; color: var(--azul-o); }
+
+  /* ── El paso, en medio ── */
+  .djf-pasos {
+    align-content: center;
+    min-height: 0;
+    padding: 26px 34px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .djf-paso { gap: 24px; }
+
+  /* ── El resguardo, a la derecha ── */
+  .djf-resumen {
+    align-self: start;
+    margin: 22px 22px 22px 0;
+    padding: 18px;
+  }
+
+  .djf-resumen-nota { font-size: 20px; }
+
+  /* ── El pie ── */
+  .djf-pie { padding: 14px 26px; border-top: 2px dashed var(--gris); }
+  .djf .tecla.djf-seguir { min-width: 190px; }
+}
+
+/* ── Repaso de la ventana en el ordenador (30-11-2026) ────────────────────
+   Pedido por el admin: «no me gustan los botones» y centrar mejor la guía y
+   el paso. Dentro de esta ventana, los botones dejan el contorno negro y el
+   canto alto de las teclas: son más planos y ligeros, del mismo alto que los
+   campos. La guía y el paso, centrados en su columna. */
+@media (min-width: 900px) {
+  /* La guía, centrada a lo alto y con aire a los lados. */
+  .djf-guia {
+    justify-content: center;
+    gap: 22px;
+    padding: 24px 16px 24px 18px;
+  }
+
+  .djf-guia-cuenta { padding-left: 12px; }
+
+  /* El paso, centrado en su columna y con un ancho cómodo. */
+  .djf-pasos { justify-items: center; padding: 26px 40px; }
+  .djf-pasos > * { width: 100%; max-width: 600px; }
+
+  .djf-fila { align-items: start; }
+
+  /* La fecha, con la misma pinta y alto que el campo del par. */
+  .djf .dj-campo .dj-select > .tecla {
+    --h: 0px;
+    height: 54px;
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--papel);
+    box-shadow: inset 0 0 0 2px var(--gris);
+    font-size: 15px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  @media (hover: hover) {
+    .djf .dj-campo .dj-select > .tecla:hover { transform: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azul) 45%, var(--gris)); }
+  }
+
+  /* El pie: «Cancelar / Atrás» ligero; «Siguiente» la tecla azul, más fina. */
+  .djf .tecla.djf-atras,
+  .djf .tecla.djf-seguir,
+  .djf .tecla.djf-guardar {
+    --h: 4px;
+    height: 48px;
+    margin-bottom: 4px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 14px;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  .djf .tecla.djf-atras {
+    --h: 0px;
+    margin-bottom: 0;
+    background: transparent;
+    color: var(--tinta-2);
+    box-shadow: inset 0 0 0 2px var(--gris);
+  }
+
+  @media (hover: hover) {
+    .djf .tecla.djf-atras:hover { transform: none; background: var(--fondo); color: var(--tinta); }
+  }
+
+  .djf .tecla.djf-seguir { min-width: 170px; }
+
+  /* «Siguiente» sin poder pulsar todavía: apagado y plano, sin canto. */
+  .djf .tecla.djf-seguir[aria-disabled="true"] {
+    background: color-mix(in srgb, var(--azul) 10%, var(--fondo));
+    color: color-mix(in srgb, var(--azul) 40%, var(--tinta-3));
+    box-shadow: none;
+    filter: none;
+  }
+
+  /* «Más detalles» (cuando ya se puede guardar): blanco, sin contorno negro. */
+  .djf .tecla.tecla--blanca.djf-seguir {
+    background: var(--papel);
+    color: var(--tinta);
+    box-shadow: inset 0 0 0 2px var(--gris), 0 4px 0 var(--gris-o);
+  }
+
+  /* La X de cerrar, pequeña y plana. */
+  .djf .tecla.djf-cerrar {
+    --h: 0px;
+    width: 38px;
+    height: 38px;
+    margin: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--fondo);
+    color: var(--tinta-2);
+    box-shadow: none;
+  }
+
+  @media (hover: hover) {
+    .djf .tecla.djf-cerrar:hover { transform: none; background: var(--gris); color: var(--tinta); }
+  }
+
+  .djf .tecla.djf-cerrar svg { width: 16px; height: 16px; }
+
+  /* Las opciones (dirección y resultado): sin contorno negro, con su borde suave. */
+  .djf .tecla.tecla--blanca.djf-opcion {
+    border: 0;
+    box-shadow: inset 0 0 0 2px var(--gris), 0 var(--h) 0 var(--gris-o);
+  }
+}
+
+/* El paso, con más aire (30-11-2026): más ancho, más hueco entre el título
+   y los campos, y entre un campo y otro. */
+@media (min-width: 900px) {
+  .djf-pasos > * { max-width: 680px; }
+  .djf-paso { gap: 34px; }
+  .djf-leyenda { gap: 16px; }
+  .djf-fila { column-gap: 40px; row-gap: 26px; }
+  .djf-paso .dj-campo { gap: 10px; }
+  .djf-paso .dj-campo .ayuda { margin-top: 2px; }
+  .djf-opciones { gap: 22px; }
+}
+
+/* Más aire de verdad (30-11-2026): el título es una <legend>, que el hueco de
+   la rejilla no separa; va con su propio margen. Y cada rótulo pegado a su
+   campo («Par» con su buscador, «Fecha y hora» con su selector), para que se
+   lean como pareja. */
+@media (min-width: 900px) {
+  .djf-paso > .djf-leyenda { margin-bottom: 44px; }
+  .djf-paso .dj-campo { gap: 7px; }
+  .djf-paso .dj-campo .ayuda { margin-top: 6px; }
+  .djf-fila { column-gap: 48px; }
+}
+
+/* Cada campo, en su tarjeta blanca (30-11-2026): «Par» con su buscador y
+   «Fecha y hora» con su selector, cada pareja en su ficha de papel con borde
+   y canto suaves. Para que el blanco se note, la columna del paso va sobre
+   un lavanda muy suave. */
+@media (min-width: 900px) {
+  .djf-pasos { background: color-mix(in srgb, var(--azul) 4%, var(--fondo)); }
+
+  .djf-paso .djf-fila > .dj-campo,
+  .djf-paso > .dj-campo {
+    align-content: start;
+    padding: 16px 18px 18px;
+    border-radius: 20px;
+    background: var(--papel);
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--azul) 12%, var(--gris)),
+      0 4px 0 color-mix(in srgb, var(--azul) 14%, var(--gris-o));
+  }
+
+  .djf-paso .djf-fila { align-items: stretch; }
+}
+
+/* La columna del paso vuelve a ser blanca (30-11-2026): las fichas de cada
+   campo se distinguen por su borde y su canto, no por un fondo distinto. */
+@media (min-width: 900px) {
+  .djf-pasos { background: var(--papel); }
+
+  .djf-paso .djf-fila > .dj-campo,
+  .djf-paso > .dj-campo {
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--azul) 16%, var(--gris)),
+      0 5px 0 color-mix(in srgb, var(--azul) 16%, var(--gris-o)),
+      0 16px 26px -20px rgba(29, 27, 51, 0.35);
+  }
+}
+
+/* Par y fecha, en UNA ficha (30-11-2026): la fila es la tarjeta y los dos
+   campos van dentro, separados por un trazo vertical a puntos. */
+@media (min-width: 900px) {
+  .djf-paso .djf-fila {
+    gap: 0;
+    padding: 18px 0 20px;
+    border-radius: 22px;
+    background: var(--papel);
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--azul) 16%, var(--gris)),
+      0 5px 0 color-mix(in srgb, var(--azul) 16%, var(--gris-o)),
+      0 16px 26px -20px rgba(29, 27, 51, 0.35);
+  }
+
+  .djf-paso .djf-fila > .dj-campo {
+    padding: 0 22px;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .djf-paso .djf-fila > .dj-campo + .dj-campo {
+    border-left: 2px dashed color-mix(in srgb, var(--azul) 18%, var(--gris));
+  }
+}
+
+/* La pregunta del paso, más grande y centrada (30-11-2026): el icono a la
+   altura del bloque de texto entero y todo el rótulo centrado en la columna. */
+@media (min-width: 900px) {
+  .djf-paso > .djf-leyenda {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+  }
+
+  .djf-leyenda > b { width: 54px; height: 54px; border-radius: 17px; }
+  .djf-leyenda > b svg { width: 24px; height: 24px; }
+
+  .djf-leyenda-txt > span { font-size: clamp(2rem, 3vw, 2.5rem); letter-spacing: -0.02em; }
+  .djf-leyenda-txt .dj-nota { font-size: 21px; }
+}
+
+/* Las ayudas de los campos, como un pósit (30-11-2026): una notita amarilla
+   pegada bajo el campo, con su cinta, letra a mano y un pelo ladeada. */
+@media (min-width: 900px) {
+  .djf-paso .dj-campo .ayuda {
+    position: relative;
+    justify-self: start;
+    margin-top: 10px;
+    padding: 9px 13px 10px;
+    border-radius: 4px 12px 12px 12px;
+    background: var(--amarillo-s);
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--amarillo) 55%, var(--amarillo-s)), 0 8px 14px -10px rgba(29, 27, 51, 0.3);
+    font-family: var(--letra-mano);
+    font-size: 17px;
+    line-height: 1.2;
+    color: color-mix(in srgb, var(--amarillo-o) 75%, var(--tinta));
+    transform: rotate(-1deg);
+  }
+
+  /* La cinta que lo sujeta. */
+  .djf-paso .dj-campo .ayuda::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 16px;
+    width: 38px;
+    height: 13px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--azul) 30%, transparent);
+    transform: rotate(-4deg);
+  }
+}
+
+/* El resguardo, centrado a lo alto de su columna (30-11-2026). */
+@media (min-width: 900px) {
+  .djf-resumen { align-self: center; margin-block: 22px; }
+}
+
+/* ══ ELEGIR EL PAR (30-11-2026) ══════════════════════════════════════════
+   Pedido por el admin: el desplegable se salía de la ventana. Ahora el
+   campo es un botón y abre una ventanita encima de la ventana de la
+   operación con los cuatro pares grandes (BTC, ETH, SOL y XRP, cada uno en
+   su moneda de color), los que ya usaste y un campo para escribir otro. */
+.dj-ventana.djf { position: relative; }
+
+/* El botón del campo: con la misma pinta que un campo, y la moneda elegida. */
+.djf-par-boton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 54px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px var(--gris);
+  font: inherit;
+  font-size: 15.5px;
+  color: var(--tinta);
+  text-align: left;
+  cursor: var(--puntero-mano, pointer);
+  transition: box-shadow 0.15s ease;
+}
+
+.djf-par-boton b { flex: 1; font-family: var(--letra-titular); font-size: 18px; font-weight: 800; }
+.djf-par-boton.is-vacio span { flex: 1; padding-left: 6px; font-weight: 700; color: var(--tinta-3); }
+.djf-par-boton svg { color: var(--tinta-2); }
+
+@media (hover: hover) {
+  .djf-par-boton:hover { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azul) 45%, var(--gris)); }
+}
+
+.djf-par-boton:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+/* La moneda: un círculo de su color con el símbolo. */
+.djf-moneda {
+  --m: var(--tinta-2);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--m);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 3px 0 color-mix(in srgb, var(--m) 60%, var(--tinta));
+}
+
+.djf-moneda.is-btc, .is-btc > .djf-moneda { --m: #f7931a; }
+.djf-moneda.is-eth, .is-eth > .djf-moneda { --m: #627eea; }
+.djf-moneda.is-sol, .is-sol > .djf-moneda { --m: #9945ff; }
+.djf-moneda.is-xrp, .is-xrp > .djf-moneda { --m: #23292f; }
+
+/* El velo y la ventanita. */
+.djf-par-velo {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(29, 27, 51, 0.32);
+  backdrop-filter: blur(2px);
+  animation: djf-par-velo 0.2s ease both;
+}
+
+@keyframes djf-par-velo { from { opacity: 0; } }
+
+.djf-par-pop {
+  display: grid;
+  gap: 18px;
+  width: min(520px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 22px 22px 20px;
+  border-radius: 26px;
+  background: var(--papel);
+  box-shadow: 0 6px 0 var(--gris-o), 0 30px 60px -24px rgba(29, 27, 51, 0.55);
+  animation: djf-par-pop 0.35s var(--llegar, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+}
+
+@keyframes djf-par-pop { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
+
+.djf-par-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.djf-par-cab > div { display: grid; gap: 3px; }
+.djf-par-cab .dj-etq { font-size: 11px; color: var(--tinta-3); }
+.djf-par-cab h3 { font-size: 1.6rem; }
+
+.djf-par-cerrar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--fondo);
+  color: var(--tinta-2);
+  cursor: var(--puntero-mano, pointer);
+}
+
+@media (hover: hover) {
+  .djf-par-cerrar:hover { background: var(--gris); color: var(--tinta); }
+}
+
+/* Los cuatro pares, en 2 × 2. */
+.djf-par-rejilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.djf-par-opcion {
+  --m: var(--tinta-2);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px 14px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--m) 8%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--m) 24%, var(--papel)),
+    0 4px 0 color-mix(in srgb, var(--m) 30%, var(--papel));
+  font: inherit;
+  text-align: left;
+  cursor: var(--puntero-mano, pointer);
+  transition: transform 0.25s var(--muelle, ease), box-shadow 0.15s ease;
+}
+
+.djf-par-opcion.is-btc { --m: #f7931a; }
+.djf-par-opcion.is-eth { --m: #627eea; }
+.djf-par-opcion.is-sol { --m: #9945ff; }
+.djf-par-opcion.is-xrp { --m: #23292f; }
+
+.djf-par-opcion .djf-moneda { width: 44px; height: 44px; font-size: 11px; }
+
+.djf-par-opcion-txt { display: grid; gap: 1px; }
+.djf-par-opcion-txt b { font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; color: var(--tinta); }
+.djf-par-opcion-txt small { font-size: 12.5px; font-weight: 700; color: var(--tinta-2); }
+
+@media (hover: hover) {
+  .djf-par-opcion:hover { transform: translateY(-2px); }
+}
+
+.djf-par-opcion:active { transform: translateY(3px); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--m) 30%, var(--papel)); }
+.djf-par-opcion:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+.djf-par-opcion.is-on {
+  background: color-mix(in srgb, var(--m) 16%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2.5px var(--m),
+    0 4px 0 color-mix(in srgb, var(--m) 50%, var(--papel));
+}
+
+.djf-par-check { position: absolute; top: 10px; right: 10px; color: var(--m); }
+
+/* Los que ya usaste. */
+.djf-par-tuyos { display: grid; gap: 8px; }
+.djf-par-tuyos .dj-etq { font-size: 11px; color: var(--tinta-3); }
+.djf-par-tuyos > div { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.djf-par-chip {
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fondo);
+  box-shadow: inset 0 0 0 1.5px var(--gris);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--tinta);
+  cursor: var(--puntero-mano, pointer);
+}
+
+@media (hover: hover) {
+  .djf-par-chip:hover { background: var(--azul-s); color: var(--azul-o); }
+}
+
+/* Otro par, escrito. */
+.djf-par-otro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 10px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--gris);
+}
+
+.djf-par-otro label { grid-column: 1 / -1; font-size: 18px; color: var(--azul-o); }
+
+.djf-par-otro input {
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px var(--gris);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tinta);
+  text-transform: uppercase;
+}
+
+.djf-par-otro input::placeholder { text-transform: none; color: var(--tinta-3); }
+.djf-par-otro input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--azul); }
+
+.djf-par-usar {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--azul);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 0 3px 0 var(--azul-o);
+  cursor: var(--puntero-mano, pointer);
+}
+
+.djf-par-usar:disabled { background: var(--gris); color: var(--tinta-3); box-shadow: none; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .djf-par-velo,
+  .djf-par-pop { animation: none; }
+}
+
+/* «¿Otro? escríbelo», con aire sobre su campo (30-11-2026). */
+.djf-par-otro { row-gap: 12px; padding-top: 16px; }
+.djf-par-otro label { padding-left: 4px; line-height: 1.2; }
+
+/* ══ ELEGIR LA FECHA (30-11-2026) ═════════════════════════════════════════
+   TjFechaPop: la misma ventanita que la del par, en dos pasos. Primero el
+   día (un calendario del mes; los días futuros, apagados) y luego la hora
+   (horas y minutos en teclas). */
+.djf-fecha-boton-ic {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 11px;
+  background: var(--azul-s);
+  color: var(--azul-o);
+}
+
+.djf-fecha-boton b { font-family: var(--letra-texto); font-size: 15.5px; font-weight: 900; }
+
+.djf-fecha-pop { width: min(460px, 100%); gap: 14px; }
+
+/* El mes y sus flechas. */
+.djf-fecha-mes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.djf-fecha-mes b { font-family: var(--letra-titular); font-size: 1.3rem; font-weight: 800; text-transform: capitalize; }
+.djf-fecha-mes b span { color: var(--tinta-3); }
+
+.djf-fecha-nav {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--fondo);
+  color: var(--tinta-2);
+  cursor: var(--puntero-mano, pointer);
+}
+
+.djf-fecha-nav:disabled { opacity: 0.35; cursor: default; }
+
+@media (hover: hover) {
+  .djf-fecha-nav:not(:disabled):hover { background: var(--azul-s); color: var(--azul-o); }
+}
+
+/* La rejilla de días. */
+.djf-fecha-semana,
+.djf-fecha-dias {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.djf-fecha-semana span {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--tinta-3);
+}
+
+.djf-fecha-dia {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 12px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px var(--gris);
+  font: inherit;
+  font-family: var(--letra-titular);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--tinta);
+  cursor: var(--puntero-mano, pointer);
+  transition: transform 0.2s var(--muelle, ease), background 0.15s ease;
+}
+
+@media (hover: hover) {
+  .djf-fecha-dia:not(:disabled):not(.is-on):hover { background: var(--azul-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azul) 35%, var(--papel)); transform: translateY(-1px); }
+}
+
+.djf-fecha-dia:disabled { background: transparent; box-shadow: none; color: var(--tinta-3); opacity: 0.45; cursor: default; }
+
+/* Hoy: rodeado a boli azul, como en el calendario del diario. */
+.djf-fecha-dia.is-hoy { box-shadow: inset 0 0 0 2px var(--azul); color: var(--azul-o); }
+
+.djf-fecha-dia.is-on {
+  background: var(--azul);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 3px 0 var(--azul-o);
+}
+
+.djf-fecha-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--gris);
+}
+
+.djf-fecha-pie .dj-nota { font-size: 17px; color: var(--tinta-3); }
+
+.djf-fecha-ahora,
+.djf-fecha-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--azul-s);
+  color: var(--azul-o);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 900;
+  cursor: var(--puntero-mano, pointer);
+}
+
+.djf-fecha-volver { background: var(--fondo); color: var(--tinta-2); }
+
+@media (hover: hover) {
+  .djf-fecha-ahora:hover { background: var(--azul); color: #fff; }
+  .djf-fecha-volver:hover { background: var(--gris); color: var(--tinta); }
+}
+
+/* La hora: el día elegido arriba y la hora en grande. */
+.djf-fecha-resumen {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--azul) 7%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azul) 18%, var(--papel));
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--tinta-2);
+}
+
+.djf-fecha-resumen .cap { text-transform: capitalize; }
+.djf-fecha-resumen b { font-family: var(--letra-titular); font-size: 1.9rem; font-weight: 800; line-height: 1; color: var(--azul-o); font-variant-numeric: tabular-nums; }
+
+.djf-fecha-bloque { display: grid; gap: 8px; }
+.djf-fecha-bloque .dj-etq { font-size: 11px; color: var(--tinta-3); }
+
+.djf-fecha-horas { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.djf-fecha-minutos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+
+.djf-fecha-tecla {
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px var(--gris);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta);
+  cursor: var(--puntero-mano, pointer);
+}
+
+@media (hover: hover) {
+  .djf-fecha-tecla:not(:disabled):not(.is-on):hover { background: var(--azul-s); color: var(--azul-o); }
+}
+
+.djf-fecha-tecla:disabled { box-shadow: none; color: var(--tinta-3); opacity: 0.4; cursor: default; }
+
+.djf-fecha-tecla.is-on {
+  background: var(--azul);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 3px 0 var(--azul-o);
+}
+
+.djf-fecha-listo { display: inline-flex; align-items: center; gap: 7px; }
+
+/* Los días, de alto fijo: cuadrados ocupaban demasiado y la ventanita no
+   cabía en la de la operación. */
+.djf-fecha-dia { aspect-ratio: auto; height: 42px; }
+
+/* ── Long verde, short rojo (30-11-2026, pedido por el admin) ─────────────
+   Las dos tarjetas de dirección: sin elegir, el icono en su pastel; la
+   elegida, la tecla entera de su color. */
+.djf-opcion.is-long .djf-opcion-icono { background: color-mix(in srgb, var(--sube) 14%, #fff); color: var(--sube); }
+.djf-opcion.is-short .djf-opcion-icono { background: color-mix(in srgb, var(--baja) 12%, #fff); color: var(--baja); }
+
+.djf .tecla.djf-opcion.is-long.is-on {
+  --c: var(--sube);
+  --o: color-mix(in srgb, var(--sube) 68%, #000);
+  --t: #fff;
+  background: var(--sube);
+  color: #fff;
+}
+
+.djf .tecla.djf-opcion.is-short.is-on {
+  --c: var(--baja);
+  --o: color-mix(in srgb, var(--baja) 70%, #000);
+  --t: #fff;
+  background: var(--baja);
+  color: #fff;
+}
+
+.djf .tecla.djf-opcion.is-on .djf-opcion-icono { background: rgba(255, 255, 255, 0.24); color: #fff; }
+.djf .tecla.djf-opcion.is-on .djf-opcion-txt small { color: rgba(255, 255, 255, 0.9); }
+
+
+/* ══ EL PLAN, CON VENTANITA, Y EL RESGUARDO QUE GIRA (30-11-2026) ═════════ */
+
+/* Las dos cifras del plan: tarjetas grandes que se tocan. */
+.djf-importe {
+  --c: var(--baja);
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 3px;
+  width: 100%;
+  min-height: 72px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--c) 7%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 26%, var(--gris));
+  font: inherit;
+  text-align: left;
+  cursor: var(--puntero-mano, pointer);
+  transition: box-shadow 0.15s ease, transform 0.2s var(--muelle, ease);
+}
+
+.djf-importe.is-objetivo { --c: var(--sube); }
+
+.djf-importe b {
+  font-family: var(--letra-titular);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  color: color-mix(in srgb, var(--c) 80%, var(--tinta));
+  font-variant-numeric: tabular-nums;
+}
+
+.djf-importe small { font-size: 12.5px; font-weight: 800; color: var(--tinta-2); }
+
+.djf-importe small.is-alto {
+  padding: 1px 7px;
+  border-radius: 7px;
+  background: var(--amarillo);
+  color: var(--tinta);
+}
+
+.djf-importe.is-vacio { background: var(--papel); box-shadow: inset 0 0 0 2px var(--gris); }
+.djf-importe.is-vacio span { font-weight: 700; color: var(--tinta-3); }
+
+@media (hover: hover) {
+  .djf-importe:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 50%, var(--gris)); }
+}
+
+.djf-importe:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+/* El aviso de riesgo, en una línea (en el paso y detrás del resguardo). */
+.djf-riesgo-corto {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--amarillo-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--amarillo) 60%, var(--amarillo-s));
+  font-size: 13px;
+  font-weight: 800;
+  color: color-mix(in srgb, var(--amarillo-o) 70%, var(--tinta));
+}
+
+.djf-riesgo-corto b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--amarillo-o);
+  color: #fff;
+  font-size: 12px;
+}
+
+/* La ventanita de la cifra: la cifra en grande y los atajos. */
+.djf-importe-pop { width: min(440px, 100%); }
+
+.djf-importe-campo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--c, var(--azul)) 6%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c, var(--azul)) 30%, var(--gris));
+}
+
+.djf-importe-pop.is-riesgo { --c: var(--baja); }
+.djf-importe-pop.is-objetivo { --c: var(--sube); }
+
+.djf-importe-campo span { font-family: var(--letra-titular); font-size: 2rem; font-weight: 800; color: var(--tinta-3); }
+
+.djf-importe-campo input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  font-family: var(--letra-titular);
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+}
+
+.djf-importe-campo input:focus { outline: none; }
+.djf-importe-campo:focus-within { box-shadow: inset 0 0 0 2.5px var(--c, var(--azul)); }
+
+.djf-importe-pista { margin: -6px 0 0 6px; font-size: 17px; color: var(--tinta-3); }
+
+.djf-importe-atajos { display: grid; gap: 8px; }
+.djf-importe-atajos .dj-etq { font-size: 11px; color: var(--tinta-3); }
+.djf-importe-atajos > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; }
+
+.djf-importe-atajo {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 10px 6px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px var(--gris), 0 3px 0 var(--gris-o);
+  font: inherit;
+  cursor: var(--puntero-mano, pointer);
+}
+
+.djf-importe-atajo b { font-size: 15px; font-weight: 900; color: var(--tinta); }
+.djf-importe-atajo small { font-size: 11.5px; font-weight: 700; color: var(--tinta-2); }
+
+@media (hover: hover) {
+  .djf-importe-atajo:hover { background: color-mix(in srgb, var(--c, var(--azul)) 8%, var(--papel)); }
+}
+
+.djf-importe-atajo.is-on { box-shadow: inset 0 0 0 2.5px var(--c, var(--azul)), 0 3px 0 color-mix(in srgb, var(--c, var(--azul)) 40%, var(--papel)); }
+
+/* ── El resguardo que gira ── */
+.djf-resumen-zona { align-self: center; perspective: 1200px; }
+
+@media (min-width: 900px) {
+  .djf-resumen-zona { margin: 22px 22px 22px 0; }
+}
+
+.djf-resumen-giro {
+  display: grid;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: var(--puntero-mano, pointer);
+}
+
+/* Las dos caras, una encima de otra; la de detrás, ya girada. */
+.djf-resumen-giro > .djf-resumen-cara {
+  grid-area: 1 / 1;
+  align-content: start;
+  margin: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.djf-resumen-giro > .djf-resumen-detras { transform: rotateY(180deg); }
+
+.djf-resumen-girar {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  font-family: var(--letra-mano);
+  font-size: 16px;
+  color: var(--azul-o);
+}
+
+.djf-resumen-alerta {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--amarillo);
+  color: var(--tinta);
+  font-family: var(--letra-texto);
+  font-size: 12px;
+  animation: djf-alerta 1.6s ease-in-out infinite;
+}
+
+@keyframes djf-alerta { 50% { transform: scale(1.15); } }
+
+.djf-resumen-giro:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; border-radius: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .djf-resumen-alerta { animation: none; }
+}
+
+/* Sin scroll en el plan (30-11-2026): menos aire vertical en todos los pasos
+   y, en el plan, sin los pósits de ayuda (la ventanita de cada cifra ya lo
+   explica) y con las piezas más ceñidas. */
+@media (min-width: 900px) {
+  .djf-pasos { padding-block: 18px; }
+  .djf-paso { gap: 20px; }
+  .djf-paso > .djf-leyenda { margin-bottom: 24px; }
+  .djf-leyenda-txt > span { font-size: clamp(1.8rem, 2.6vw, 2.2rem); }
+
+  .djf-importes .ayuda { display: none; }
+  .djf-paso .djf-fila.djf-importes { padding-block: 16px; }
+  .djf-importe { min-height: 64px; }
+
+  .djf-plan { padding-block: 12px; }
+}
+
+/* ── El resguardo, con más presencia (30-11-2026) ─────────────────────────
+   Era pequeño y el par se cortaba. Ahora ocupa el alto de su columna, el
+   par va entero en su línea (con la dirección y la fecha debajo), el P&L en
+   grande y, debajo, los tres datos en pastillas. Detrás, el detalle. */
+@media (min-width: 900px) {
+  .djf-resumen-zona { align-self: stretch; display: grid; align-content: center; }
+  .djf-resumen-giro > .djf-resumen-cara { min-height: 440px; }
+}
+
+.djf-resumen-cara { display: grid; gap: 12px; padding: 20px 18px; }
+
+.djf-resumen-nombre {
+  display: block;
+  min-width: 0;
+  font-family: var(--letra-titular);
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+  overflow-wrap: anywhere;
+}
+
+.djf-resumen-nombre.is-vacio { color: var(--tinta-3); }
+
+.djf-resumen-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: -4px; }
+.djf-resumen-linea .dj-dir { justify-content: center; min-width: 72px; }
+
+.djf-resumen-cara .djf-pnl { margin: 2px 0 0; }
+.djf-resumen-cara .djf-pnl strong { font-size: clamp(1.9rem, 2.6vw, 2.3rem); }
+
+/* Las tres pastillas. */
+.djf-resumen-pastillas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+}
+
+.djf-resumen-pastillas > div {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px var(--gris);
+  text-align: center;
+}
+
+.djf-resumen-pastillas dt { font-size: 10px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-3); }
+.djf-resumen-pastillas dd { margin: 0; font-family: var(--letra-titular); font-size: 15px; font-weight: 800; white-space: nowrap; color: var(--tinta); }
+
+.djf-resumen-pastillas .tone-win { background: color-mix(in srgb, var(--sube) 10%, var(--papel)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--sube) 26%, var(--papel)); }
+.djf-resumen-pastillas .tone-win dd { color: var(--sube); }
+.djf-resumen-pastillas .tone-loss { background: color-mix(in srgb, var(--baja) 9%, var(--papel)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--baja) 24%, var(--papel)); }
+.djf-resumen-pastillas .tone-loss dd { color: var(--baja); }
+.djf-resumen-pastillas .tone-be { background: color-mix(in srgb, var(--cielo) 12%, var(--papel)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cielo) 30%, var(--papel)); }
+.djf-resumen-pastillas .is-alto { background: var(--amarillo-s); box-shadow: inset 0 0 0 2px var(--amarillo); }
+
+.djf-resumen-cara .djf-resumen-girar { align-self: end; margin-top: auto; }
+
+/* El resguardo, todo centrado y la cifra en una línea (30-11-2026). */
+.djf-resumen-cara { justify-items: center; text-align: center; }
+.djf-resumen-cara .djf-resumen-nota { justify-self: center; }
+.djf-resumen-linea { justify-content: center; }
+
+.djf-resumen-cara .djf-pnl { width: 100%; justify-items: center; text-align: center; }
+
+.djf-resumen-cara .djf-pnl strong {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: clamp(1.45rem, 2.1vw, 1.95rem);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+
+/* Las pastillas: «Resultado» algo más ancha para que «Ganada» o «Breakeven»
+   quepan centrados; las cifras, un pelo más pequeñas. */
+.djf-resumen-pastillas { width: 100%; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); }
+.djf-resumen-pastillas > div { align-content: center; padding: 8px 2px; }
+.djf-resumen-pastillas dd { max-width: 100%; overflow: hidden; font-size: 13.5px; text-overflow: ellipsis; }
+
+.djf-resumen-cara .djf-resumen-girar { justify-self: center; }
+.djf-resumen-pastillas dt { max-width: 100%; overflow: hidden; font-size: 9.5px; letter-spacing: 0.03em; text-overflow: ellipsis; white-space: nowrap; }
+
+/* El resguardo, con borde marcado y canto: que se lea como una tarjeta que
+   se puede girar (30-11-2026). */
+.djf-resumen-giro > .djf-resumen-cara {
+  border-radius: 22px;
+  background: var(--papel);
+  box-shadow:
+    inset 0 0 0 2.5px color-mix(in srgb, var(--azul) 40%, var(--gris-o)),
+    0 6px 0 color-mix(in srgb, var(--azul) 34%, var(--gris-o)),
+    0 18px 30px -18px rgba(29, 27, 51, 0.4);
+}
+
+/* ══ EL RESGUARDO, REDISEÑADO (30-11-2026) ═══════════════════════════════
+   Como un resguardo de verdad: una franja arriba del color de la dirección
+   (verde Long, rojo Short), el par en grande, un corte troquelado (la línea
+   a puntos con dos muescas a los lados), el P&L en su caja del color del
+   resultado, las tres pastillas y, abajo, la invitación a girarla en una
+   pastilla azul. La cara de detrás lleva el mismo marco. */
+.djf-resumen-cara {
+  --dc: var(--azul);
+  position: relative;
+  gap: 10px;
+  padding: 28px 18px 18px;
+}
+
+.djf-resumen-cara.is-long { --dc: var(--sube); }
+.djf-resumen-cara.is-short { --dc: var(--baja); }
+
+/* La franja de color, arriba. */
+.djf-resumen-cara::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: var(--dc);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+}
+
+.djf-resumen-cara .djf-resumen-nota { font-size: 19px; color: color-mix(in srgb, var(--dc) 70%, var(--tinta)); }
+
+.djf-resumen-cara .djf-resumen-nombre { font-size: 1.9rem; }
+
+/* El corte troquelado bajo la dirección y la fecha. */
+.djf-resumen-cara .djf-resumen-linea {
+  position: relative;
+  width: calc(100% + 36px);
+  margin: -2px -18px 2px;
+  padding: 0 18px 14px;
+  border-bottom: 2px dashed color-mix(in srgb, var(--azul) 26%, var(--gris));
+}
+
+.djf-resumen-cara .djf-resumen-linea::before,
+.djf-resumen-cara .djf-resumen-linea::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2.5px color-mix(in srgb, var(--azul) 40%, var(--gris-o));
+}
+
+.djf-resumen-cara .djf-resumen-linea::before { left: -8px; clip-path: inset(0 0 0 50%); }
+.djf-resumen-cara .djf-resumen-linea::after { right: -8px; clip-path: inset(0 50% 0 0); }
+
+/* El P&L, en la caja del color del resultado. */
+.djf-resumen-cara .djf-pnl {
+  --pc: var(--tinta-3);
+  gap: 4px;
+  margin-top: 4px;
+  padding: 14px 12px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--pc) 9%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--pc) 28%, var(--papel)),
+    0 4px 0 color-mix(in srgb, var(--pc) 32%, var(--papel));
+}
+
+.djf-resumen-cara .djf-pnl.tone-win { --pc: var(--sube); }
+.djf-resumen-cara .djf-pnl.tone-loss { --pc: var(--baja); }
+.djf-resumen-cara .djf-pnl.tone-be { --pc: var(--cielo); }
+.djf-resumen-cara .djf-pnl .dj-etq { font-size: 10.5px; color: var(--tinta-3); }
+.djf-resumen-cara .djf-pnl small { font-size: 12.5px; font-weight: 800; color: var(--tinta-2); }
+
+/* La invitación a girarla. */
+.djf-resumen-cara .djf-resumen-girar {
+  padding: 6px 14px 7px;
+  border-radius: 999px;
+  background: var(--azul-s);
+  font-size: 15px;
+}
+
+/* La cara de detrás: los datos, a lo ancho, bien repartidos. */
+.djf-resumen-detras { justify-items: stretch; text-align: left; }
+.djf-resumen-detras .djf-resumen-nota { justify-self: center; }
+.djf-resumen-detras .djf-datos { width: 100%; }
+.djf-resumen-detras .djf-resumen-girar { justify-self: center; }
+
+/* El interior del resguardo, en el pastel de su dirección (verde suave si es
+   Long, rojo suave si es Short), no en blanco (30-11-2026). Las muescas del
+   troquel siguen en blanco: son el papel de fuera que se ve por el corte. */
+.djf-resumen-giro > .djf-resumen-cara {
+  background: color-mix(in srgb, var(--dc) 9%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2.5px color-mix(in srgb, var(--dc) 38%, var(--gris-o)),
+    0 6px 0 color-mix(in srgb, var(--dc) 34%, var(--gris-o)),
+    0 18px 30px -18px rgba(29, 27, 51, 0.4);
+}
+
+.djf-resumen-cara .djf-resumen-linea::before,
+.djf-resumen-cara .djf-resumen-linea::after {
+  box-shadow: inset 0 0 0 2.5px color-mix(in srgb, var(--dc) 38%, var(--gris-o));
+}
+
+.djf-resumen-cara .djf-resumen-linea { border-bottom-color: color-mix(in srgb, var(--dc) 30%, var(--gris)); }
+
+/* El interior del resguardo, en amarillo pastel (30-11-2026, elegido por el
+   admin), con el borde y el troquel en su tono. La franja de arriba sigue
+   diciendo la dirección: verde Long, rojo Short. */
+.djf-resumen-giro > .djf-resumen-cara {
+  background: color-mix(in srgb, var(--amarillo) 18%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2.5px color-mix(in srgb, var(--amarillo) 70%, var(--amarillo-o)),
+    0 6px 0 color-mix(in srgb, var(--amarillo) 55%, var(--amarillo-o)),
+    0 18px 30px -18px rgba(29, 27, 51, 0.4);
+}
+
+.djf-resumen-cara .djf-resumen-linea { border-bottom-color: color-mix(in srgb, var(--amarillo) 70%, var(--amarillo-o)); }
+
+.djf-resumen-cara .djf-resumen-linea::before,
+.djf-resumen-cara .djf-resumen-linea::after {
+  box-shadow: inset 0 0 0 2.5px color-mix(in srgb, var(--amarillo) 70%, var(--amarillo-o));
+}
+
+/* ══ «CÓMO ACABÓ», REHECHO (30-11-2026) ═══════════════════════════════════ */
+
+/* Las tres fichas, en vertical: el icono grande arriba, el resultado y lo
+   que se apunta con él. Ganada verde, perdida roja, breakeven cielo. */
+.djf .tecla.djf-resultado {
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-height: 170px;
+  padding: 20px 10px;
+  text-align: center;
+}
+
+.djf-resultado .djf-opcion-icono { width: 58px; height: 58px; border-radius: 19px; }
+.djf-resultado .djf-opcion-txt { display: grid; justify-items: center; gap: 4px; }
+.djf-resultado .djf-opcion-txt strong { font-size: 1.35rem; }
+.djf-resultado .djf-opcion-txt small { font-size: 12.5px; font-weight: 800; color: var(--tinta-2); }
+
+.djf-res.is-be .djf-opcion-icono { background: color-mix(in srgb, var(--cielo) 16%, #fff); color: var(--cielo-o); }
+.djf .tecla.djf-res.is-be.is-on { --c: var(--cielo); --o: var(--cielo-o); --t: var(--tinta); background: var(--cielo); color: var(--tinta); }
+.djf .tecla.djf-res.is-be.is-on .djf-opcion-icono { color: var(--tinta); }
+.djf .tecla.djf-res.is-on .djf-opcion-txt small { color: inherit; opacity: 0.9; }
+
+/* Con P&L real, las fichas solo informan: la elegida, igual; las demás,
+   apagadas. */
+.djf .tecla.djf-resultado:disabled:not(.is-on) { opacity: 0.45; }
+
+/* El P&L real: una tarjeta discreta, a trazos, que abre su ventanita. */
+.djf-real {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 18px 14px 14px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  box-shadow: none;
+  outline: 2px dashed color-mix(in srgb, var(--azul) 30%, var(--gris));
+  outline-offset: -2px;
+  font: inherit;
+  text-align: left;
+  color: var(--tinta-2);
+  cursor: var(--puntero-mano, pointer);
+  transition: background 0.15s ease;
+}
+
+.djf-real-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--azul-s);
+  color: var(--azul-o);
+}
+
+.djf-real-txt { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.djf-real-txt b { font-size: 15px; font-weight: 900; color: var(--tinta); }
+.djf-real-txt small { font-family: var(--letra-mano); font-size: 16px; color: var(--tinta-2); }
+
+@media (hover: hover) {
+  .djf-real:hover { background: color-mix(in srgb, var(--azul) 5%, var(--papel)); }
+}
+
+.djf-real:focus-visible { outline: 3px solid var(--azul); }
+
+/* Ya puesto: una ficha sólida del color de su signo. */
+.djf-real.is-puesto { --rc: var(--cielo); outline: 0; background: color-mix(in srgb, var(--rc) 10%, var(--papel)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--rc) 32%, var(--papel)), 0 4px 0 color-mix(in srgb, var(--rc) 36%, var(--papel)); }
+.djf-real.is-puesto.tone-win { --rc: var(--sube); }
+.djf-real.is-puesto.tone-loss { --rc: var(--baja); }
+.djf-real.is-puesto b { font-family: var(--letra-titular); font-size: 1.2rem; color: color-mix(in srgb, var(--rc) 80%, var(--tinta)); }
+.djf-real.is-puesto .djf-real-ic { background: var(--rc); color: #fff; }
+
+/* El selector Gané / Perdí de la ventanita del P&L real. */
+.djf-importe-signo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--fondo);
+}
+
+.djf-importe-signo button {
+  height: 40px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--tinta-2);
+  cursor: var(--puntero-mano, pointer);
+}
+
+.djf-importe-signo .is-gana.is-on { background: var(--sube); color: #fff; box-shadow: 0 3px 0 color-mix(in srgb, var(--sube) 60%, var(--tinta)); }
+.djf-importe-signo .is-pierde.is-on { background: var(--baja); color: #fff; box-shadow: 0 3px 0 color-mix(in srgb, var(--baja) 60%, var(--tinta)); }
+
+/* ══ «EL PORQUÉ», CON VENTANITAS (30-11-2026) ═════════════════════════════ */
+
+/* Las dos tarjetas del paso, una encima de otra. */
+.djf-porque { display: grid; gap: 14px; }
+.djf-porque-tarjeta { min-height: 84px; }
+.djf-porque-tarjeta .djf-real-txt .dj-etq { font-size: 10.5px; color: var(--tinta-3); }
+
+.djf-porque-nota {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--tinta);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Ya puesta: ficha azul suave. */
+.djf-real.is-puesto-azul {
+  outline: 0;
+  background: color-mix(in srgb, var(--azul) 7%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azul) 26%, var(--papel)), 0 4px 0 color-mix(in srgb, var(--azul) 30%, var(--papel));
+}
+
+.djf-real.is-puesto-azul .djf-real-ic { background: var(--azul); color: #fff; }
+
+/* La ventanita de la estrategia: las tres guardadas y «Sin estrategia». */
+.djf-estrategia-pop { width: min(440px, 100%); }
+.djf-estrategias { display: grid; gap: 8px; }
+
+.djf-estrategia {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 12px 10px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px var(--gris), 0 3px 0 var(--gris-o);
+  font: inherit;
+  text-align: left;
+  color: var(--tinta);
+  cursor: var(--puntero-mano, pointer);
+}
+
+.djf-estrategia b { flex: 1; min-width: 0; overflow: hidden; font-size: 15.5px; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
+.djf-estrategia svg { color: var(--azul-o); }
+
+.djf-estrategia-n {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--azul-s);
+  color: var(--azul-o);
+  font-family: var(--letra-titular);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.djf-estrategia.is-ninguna { box-shadow: none; outline: 2px dashed var(--gris); outline-offset: -2px; color: var(--tinta-2); }
+.djf-estrategia.is-ninguna .djf-estrategia-n { background: var(--fondo); color: var(--tinta-3); }
+
+@media (hover: hover) {
+  .djf-estrategia:hover { background: color-mix(in srgb, var(--azul) 5%, var(--papel)); }
+}
+
+.djf-estrategia.is-on {
+  background: color-mix(in srgb, var(--azul) 9%, var(--papel));
+  box-shadow: inset 0 0 0 2.5px var(--azul), 0 3px 0 color-mix(in srgb, var(--azul) 40%, var(--papel));
+  outline: 0;
+}
+
+.djf-estrategia.is-on .djf-estrategia-n { background: var(--azul); color: #fff; }
+
+.djf-estrategia-tope { margin: 0; padding-top: 12px; border-top: 2px dashed var(--gris); font-size: 17px; color: var(--tinta-3); text-align: center; }
+
+/* La ventanita de las notas: una hoja con renglones y su cuenta. */
+.djf-notas-pop { width: min(480px, 100%); }
+
+.djf-notas-hoja { position: relative; }
+
+.djf-notas-hoja textarea {
+  display: block;
+  width: 100%;
+  height: 132px;
+  padding: 12px 16px 26px;
+  border: 0;
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(transparent 0 27px, color-mix(in srgb, var(--azul) 14%, var(--gris)) 27px 28px) 0 11px / 100% 28px,
+    var(--papel);
+  box-shadow: inset 0 0 0 2px var(--gris);
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--tinta);
+  /* No se puede estirar ni arrastrar (pedido por el admin): el cuadro mide
+     lo que cabe en un párrafo breve. */
+  resize: none;
+  overflow-y: auto;
+}
+
+.djf-notas-hoja textarea:focus { outline: none; box-shadow: inset 0 0 0 2.5px var(--azul); }
+
+.djf-notas-cuenta {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 12px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-3);
+}
+
+.djf-notas-cuenta.is-cerca { color: var(--amarillo-o); }
+
+/* Ningún cuadro de texto de la ventana de la operación se arrastra. */
+.djf textarea { resize: none; }
+
+/* ══ «EL GRÁFICO», REHECHO (30-11-2026) ═══════════════════════════════════
+   Pedido por el admin: «cámbialo por completo». La cabecera es la de los
+   demás pasos (pregunta grande y centrada). Antes y Después son dos fichas
+   iguales, alineadas y con su número: «1 · Antes» en azul y «2 · Después»
+   en verde menta, cada una con su nota a mano; dentro, el hueco para la
+   captura como un marco a trazos con las velas de fondo, menos texto y la
+   teclita con el icono. Al arrastrar una imagen encima, el marco se rellena
+   y se inclina, como si la recibiera. */
+.djk.djf-paso { gap: 22px; }
+.djk-leyenda { justify-self: stretch; }
+
+.djk-huecos { gap: 14px; align-items: stretch; }
+
+.djk-hueco {
+  --k: var(--azul);
+  --k-o: var(--azul-o);
+  --k-s: var(--azul-s);
+  gap: 12px;
+  padding: 16px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--k) 6%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--k) 24%, var(--gris)),
+    0 5px 0 color-mix(in srgb, var(--k) 26%, var(--gris-o));
+}
+
+.djk-hueco.is-despues { --k: var(--menta); --k-o: var(--menta-o); --k-s: var(--menta-s); }
+
+/* El rótulo de cada ficha: su número, el nombre y la nota a mano. */
+.djk-rotulo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "num etq" "num ayuda";
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 0;
+}
+
+.djk-num {
+  grid-area: num;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--k);
+  color: #fff;
+  font-family: var(--letra-titular);
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 3px 0 var(--k-o);
+  transform: rotate(-6deg);
+}
+
+.djk-hueco.is-despues .djk-num { color: var(--tinta); }
+
+.djk-etiqueta { grid-area: etq; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.1; color: var(--tinta); }
+.djk-rotulo .djk-ayuda { grid-area: ayuda; font-size: 16px; line-height: 1.15; color: color-mix(in srgb, var(--k) 55%, var(--tinta-2)); }
+
+/* El hueco: un marco a trazos sobre papel, con las velas de fondo. */
+.djk-hueco .djk-soltar {
+  --k: inherit;
+  min-height: 190px;
+  gap: 8px;
+  border: 2.5px dashed color-mix(in srgb, var(--k) 55%, var(--gris));
+  border-radius: 18px;
+  background: var(--papel);
+}
+
+.djk-hueco.is-despues .djk-soltar { --k: var(--menta); --k-o: var(--menta-o); --k-s: var(--menta-s); }
+
+.djk-hueco .djk-soltar strong { font-size: 17px; }
+
+@media (hover: hover) {
+  .djk-hueco .djk-soltar:hover { background: color-mix(in srgb, var(--k) 8%, var(--papel)); border-style: solid; }
+}
+
+.djk-hueco .djk-soltar.is-encima { background: color-mix(in srgb, var(--k) 14%, var(--papel)); border-style: solid; }
+
+/* La flecha entre las dos fichas, en una moneda de papel. */
+.djk-flecha {
+  align-self: center;
+  background: var(--papel);
+  color: var(--tinta-2);
+  box-shadow: inset 0 0 0 2px var(--gris), 0 3px 0 var(--gris-o);
+}
+
+/* Ya puesta: la foto pegada ocupa el hueco. */
+.djk-hueco .djk-puesta { gap: 10px; }
+
+/* ── El hueco por dentro: una polaroid por rellenar (30-11-2026) ──────────
+   Una foto de papel, un pelo ladeada: arriba, la zona de la foto en el pastel
+   de su ficha, con las velas muy suaves y un «+» redondo en el centro; abajo,
+   la tira blanca con «añadir captura» a mano y las tres formas de hacerlo. */
+.djk-hueco .djk-soltar {
+  display: grid;
+  grid-template-rows: auto auto;
+  justify-items: stretch;
+  align-content: start;
+  gap: 0;
+  min-height: 0;
+  padding: 10px 10px 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--papel);
+  box-shadow:
+    0 0 0 1px rgba(29, 27, 51, 0.06),
+    0 10px 20px -12px rgba(29, 27, 51, 0.45);
+  rotate: -1.2deg;
+}
+
+.djk-hueco.is-despues .djk-soltar { rotate: 1.2deg; }
+
+.djk-polaroid-foto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--k) 12%, var(--papel));
+}
+
+.djk-polaroid-foto .djk-boceto { opacity: 0.22; }
+
+.djk-mas {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--k);
+  color: #fff;
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--k) 22%, transparent),
+    0 4px 0 var(--k-o);
+  transition: transform 0.35s var(--muelle), box-shadow 0.2s ease;
+}
+
+.djk-hueco.is-despues .djk-mas { color: var(--tinta); }
+
+.djk-polaroid-pie {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 6px 12px;
+}
+
+.djk-polaroid-pie strong { font-size: 21px; font-weight: 600; line-height: 1; color: var(--tinta); }
+
+
+@media (hover: hover) {
+  .djk-hueco .djk-soltar:hover { background: var(--papel); rotate: 0deg; transform: translateY(-3px); }
+  .djk-hueco .djk-soltar:hover .djk-mas { transform: rotate(90deg) scale(1.08); }
+  .djk-hueco .djk-soltar:hover .djk-boceto { opacity: 0.32; }
+}
+
+/* Con una imagen arrastrada encima: la polaroid se endereza y se ilumina. */
+.djk-hueco .djk-soltar.is-encima {
+  background: var(--papel);
+  rotate: 0deg;
+  transform: scale(1.03);
+  box-shadow: 0 0 0 3px var(--k), 0 14px 26px -12px rgba(29, 27, 51, 0.5);
+}
+
+.djk-hueco .djk-soltar.is-encima .djk-mas { transform: scale(1.15); }
+.djk-hueco .djk-soltar:focus-visible { box-shadow: 0 0 0 3px var(--azul), 0 10px 20px -12px rgba(29, 27, 51, 0.45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .djk-hueco .djk-soltar { rotate: none; }
+}
+
+/* ── La captura ya puesta, del mismo tamaño que la vacía (30-11-2026) ─────
+   Antes la foto crecía con la imagen y empujaba la ventana (salía scroll).
+   Ahora es la misma polaroid: foto panorámica recortada y su pie a mano. Y
+   «Cambiar» y «Quitar» son dos botones redondos y pequeños sobre la esquina
+   de la foto, en vez de dos teclas grandes debajo. */
+.djk-hueco .djk-puesta { position: relative; display: block; }
+
+.djk-hueco .djk-foto { rotate: -1.2deg; }
+.djk-hueco.is-despues .djk-foto { rotate: 1.2deg; }
+
+.djk-hueco .tecla.djk-ver {
+  --h: 0px;
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 10px 10px 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--papel);
+  box-shadow:
+    0 0 0 1px rgba(29, 27, 51, 0.06),
+    0 10px 20px -12px rgba(29, 27, 51, 0.45);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.djk-hueco .djk-ver img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 3px;
+}
+
+.djk-hueco .djk-pie {
+  padding: 9px 6px 12px;
+  font-family: var(--letra-mano);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--tinta);
+}
+
+@media (hover: hover) {
+  .djk-hueco .tecla.djk-ver:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(29, 27, 51, 0.06), 0 14px 24px -12px rgba(29, 27, 51, 0.5); }
+}
+
+/* Los dos botones redondos, sobre la esquina de la foto. */
+.djk-hueco .djk-acciones {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+
+.djk-accion {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--tinta);
+  box-shadow: 0 2px 8px rgba(29, 27, 51, 0.3);
+  cursor: var(--puntero-mano, pointer);
+  transition: transform 0.2s var(--muelle, ease), background 0.15s ease, color 0.15s ease;
+}
+
+.djk-accion.is-quitar { color: var(--baja); }
+
+@media (hover: hover) {
+  .djk-accion:hover { transform: scale(1.1); }
+  .djk-accion.is-quitar:hover { background: var(--baja); color: #fff; }
+  .djk-accion:not(.is-quitar):hover { background: var(--azul); color: #fff; }
+}
+
+.djk-accion:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+/* Cambiar y quitar, en la cabecera de la tarjeta, a la derecha del título
+   (30-11-2026): dos botones pequeños en el pastel de su ficha. */
+.djk-rotulo { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "num etq acc" "num ayuda acc"; }
+
+.djk-hueco .djk-acciones {
+  position: static;
+  grid-area: acc;
+  align-self: start;
+  display: flex;
+  gap: 6px;
+}
+
+.djk-hueco .djk-accion {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--papel);
+  color: color-mix(in srgb, var(--k) 70%, var(--tinta));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--k) 30%, var(--gris)), 0 2px 0 color-mix(in srgb, var(--k) 30%, var(--gris-o));
+}
+
+.djk-hueco .djk-accion.is-quitar { color: var(--baja); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--baja) 28%, var(--gris)), 0 2px 0 color-mix(in srgb, var(--baja) 28%, var(--gris-o)); }
+
+@media (hover: hover) {
+  .djk-hueco .djk-accion:hover { transform: translateY(-1px); }
+  .djk-hueco .djk-accion:not(.is-quitar):hover { background: var(--k); color: #fff; box-shadow: 0 2px 0 var(--k-o); }
+  .djk-hueco.is-despues .djk-accion:not(.is-quitar):hover { color: var(--tinta); }
+  .djk-hueco .djk-accion.is-quitar:hover { background: var(--baja); color: #fff; box-shadow: 0 2px 0 color-mix(in srgb, var(--baja) 60%, var(--tinta)); }
+}
+
+/* ══ «TU CABEZA» DENTRO DE LA VENTANA, SIN SCROLL (30-11-2026) ═════════════
+   El panel del día (TjDayJournal) es el mismo que en Emociones, pero aquí
+   va ceñido para caber: la cabecera como la de los demás pasos (centrada,
+   sin la frase larga), las cuatro caras más bajas, la lectura del ánimo en
+   una línea y la nota con tres renglones. Solo en la ventana de la
+   operación (.djf); en Emociones no cambia nada. */
+.djf .djc-diario { display: grid; gap: 14px; }
+
+.djf .djc-diario-cab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+
+.djf .djc-diario-ico {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: var(--azul);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 4px 0 var(--azul-o);
+  transform: rotate(-5deg);
+}
+
+.djf .djc-diario-ico svg { width: 24px; height: 24px; }
+.djf .djc-diario-tit { font-size: clamp(1.8rem, 2.6vw, 2.2rem); }
+.djf .djc-diario-sub { display: none; }
+
+.djf .djc-caras { gap: 10px; }
+
+.djf .tecla.djc-cara-tecla {
+  --h: 4px;
+  min-height: 0;
+  gap: 6px;
+  padding: 12px 6px 10px;
+  border: 0;
+}
+
+.djf .djc-cara-tecla .djc-cara { width: 42px; height: 42px; }
+.djf .djc-cara-tecla span { font-size: 13px; }
+
+.djf .djc-lectura {
+  margin: 0;
+  padding: 9px 14px;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+
+/* La nota del día en su ventanita: más alta que la de la operación, que
+   aquí caben unos 450 caracteres (30-11-2026). */
+.djc-nota-hoja textarea { height: 196px; }
+
+/* ══ SOLO MÓVIL Y TABLETA (< 900 px): el resguardo, al final (30-11-2026) ══
+   Pedido por el admin: en el móvil el resguardo debajo de cada paso rompía
+   la ventana y empujaba los campos. Ahora solo sale en el ÚLTIMO paso, como
+   repaso de todo lo apuntado antes de guardar. En el escritorio (≥ 900 px)
+   no cambia nada: sigue a la derecha en todos los pasos. */
+@media (max-width: 899px) {
+  .djf-resumen-zona.is-antes-del-final { display: none; }
+  .djf-pasos { min-height: 0; }
+  .djf-resumen-zona { width: 100%; max-width: 420px; justify-self: center; }
+}
+
+/* ══ SOLO MÓVIL (< 900 px): las ventanitas, como otra pestaña (30-11-2026) ══
+   Pedido por el admin: elegir el par (y la fecha, los importes, la
+   estrategia o las notas) no abre otra ventana encima de la ventana: la
+   misma ventana cambia de contenido, como si pasara de pestaña. Ocupan toda
+   la ventana de la operación, sin velo ni sombra, y entran deslizándose;
+   al elegir o cerrar, se vuelve al paso. En el escritorio no cambia nada. */
+@media (max-width: 899px) {
+  .djf .djf-par-velo {
+    place-items: stretch;
+    padding: 0;
+    background: var(--papel);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    animation: none;
+  }
+
+  .djf .djf-par-pop {
+    align-content: start;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 20px 16px 18px;
+    border-radius: 0;
+    box-shadow: none;
+    animation: djf-pestana 0.3s var(--llegar, ease-out) both;
+  }
+
+  /* Los cuatro pares, que quepan enteros. */
+  .djf .djf-par-rejilla { gap: 10px; }
+  .djf .djf-par-opcion { gap: 10px; min-width: 0; padding: 12px 10px; }
+  .djf .djf-par-opcion .djf-moneda { width: 36px; height: 36px; font-size: 10px; }
+  .djf .djf-par-opcion-txt { min-width: 0; }
+  .djf .djf-par-opcion-txt b { font-size: 1rem; white-space: nowrap; }
+}
+
+@keyframes djf-pestana { from { opacity: 0; transform: translateX(28px); } }
+
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .djf .djf-par-pop { animation: none; }
+}
+
+/* Solo móvil: el índice con sus ocho pasos (el octavo, «El repaso») en una
+   fila, y el resguardo centrado en ese último paso. */
+@media (max-width: 899px) {
+  .djf-indice { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+  .djf .tecla.djf-indice-tecla { min-width: 0; padding-inline: 0; }
+  .djf-paso-repaso { gap: 0; }
+}
+
+/* ══ SOLO MÓVIL (< 900 px): los ocho pasos, simplificados (30-11-2026) ══════
+   Pedido por el admin: «no necesitamos botones muy grandes, mejor todo
+   simplificado y en su correcta posición». Un solo bloque, al final del
+   archivo para que mande, paso a paso. En el escritorio no cambia nada. */
+@media (max-width: 899px) {
+  /* ── La ventana: cabecera baja, sin barra (el índice ya dice el avance) ── */
+  .djf-velo { padding: 6px; }
+  .dj-ventana.djf { border-radius: 22px; }
+  .djf-cab { padding: 14px 14px 6px; }
+  .djf-cab .dj-etq { font-size: 10px; }
+  .djf-cab h2 { font-size: 1.25rem; line-height: 1.1; }
+  .djf-cab .dj-nota { font-size: 17px; }
+  .djf .tecla.djf-cerrar { --h: 3px; width: 36px; height: 36px; min-height: 0; padding: 0; }
+  .djf-barra { display: none; }
+
+  /* El índice: ocho casillas bajas. */
+  .djf-indice { gap: 4px; padding: 8px 14px 2px; }
+  .djf .tecla.djf-indice-tecla {
+    --h: 2px;
+    --r: 8px;
+    height: 28px;
+    min-height: 0;
+    padding: 0;
+    font-size: 11.5px;
+  }
+  .djf .tecla.djf-indice-tecla svg { width: 13px; height: 13px; }
+
+  /* El cuerpo y el rótulo de cada paso. */
+  .djf-cuerpo { gap: 14px; padding: 12px 14px 14px; }
+  .djf-paso { gap: 14px; }
+  .djf-leyenda { gap: 10px; margin-bottom: 0; font-size: 1.15rem; }
+  .djf-leyenda > b { width: 32px; height: 32px; border-radius: 10px; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 3px 0 var(--azul-o); }
+  .djf-leyenda > b svg { width: 17px; height: 17px; }
+  .djf-leyenda-txt small { font-size: 15px; }
+  .djf-paso .dj-campo-tit { font-size: 12px; }
+  .djf-paso .dj-campo .ayuda { display: none; }
+  .djf-fila { gap: 12px; }
+
+  /* ── 1 · El activo: el par y la fecha, campos de 46 px ── */
+  .djf-par-boton { height: 46px; gap: 8px; padding: 0 12px 0 8px; border-radius: 13px; font-size: 14px; }
+  .djf-par-boton .djf-moneda { width: 30px; height: 30px; font-size: 9px; }
+  .djf-fecha-boton-ic { width: 30px; height: 30px; }
+
+  /* ── 2 · Dirección: Long y Short lado a lado, compactas ── */
+  .djf-opciones.djf-direcciones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .djf .tecla.djf-direccion { --h: 5px; --r: 16px; min-height: 0; gap: 8px; padding: 16px 10px 14px; }
+  .djf-direccion .djf-opcion-icono { width: 44px; height: 44px; border-radius: 14px; }
+  .djf-direccion .djf-opcion-icono svg { width: 24px; height: 24px; }
+  .djf-direccion .djf-opcion-txt strong { font-size: 1.25rem; }
+  .djf-direccion .djf-opcion-txt small { font-size: 11.5px; }
+
+  /* ── 3 · El plan: los dos importes lado a lado y la barra debajo ── */
+  .djf-fila.djf-importes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .djf-paso .djf-fila.djf-importes { padding-block: 0; }
+  .djf-importe { min-height: 0; gap: 2px; padding: 10px 12px; border-radius: 13px; }
+  .djf-importe b { font-size: 1.3rem; }
+  .djf-importe small, .djf-importe span { font-size: 11.5px; }
+  .djf-riesgo-corto { font-size: 12.5px; }
+
+  /* ── 4 · Cómo acabó: los tres resultados en una fila, icono arriba ── */
+  .djf-opciones.is-tres.djf-resultados { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .djf .tecla.djf-opcion.djf-resultado {
+    --h: 4px;
+    --r: 14px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-height: 0;
+    padding: 12px 6px 10px;
+    text-align: center;
+  }
+  .djf-resultado .djf-opcion-icono { width: 34px; height: 34px; border-radius: 11px; }
+  .djf-resultado .djf-opcion-icono svg { width: 18px; height: 18px; }
+  .djf-resultado .djf-opcion-txt strong { font-size: 14px; }
+  .djf-resultado .djf-opcion-txt small { display: none; }
+
+  /* Las tarjetas que abren una ventanita (P&L real, estrategia, notas, nota del día). */
+  .djf-real { gap: 10px; padding: 10px 12px 10px 10px; border-radius: 14px; font-size: 13.5px; }
+  .djf-real-ic { width: 30px; height: 30px; border-radius: 10px; }
+  .djf-real-ic svg { width: 15px; height: 15px; }
+  .djf-real-txt small { font-size: 12px; }
+
+  /* ── 5 · El porqué: las dos tarjetas, juntas ── */
+  .djf-porque { gap: 10px; }
+
+  /* ── 6 · El gráfico: las dos capturas lado a lado, más bajas ── */
+  .djk-huecos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .djk-flecha { display: none; }
+  .djk-soltar { min-height: 120px; }
+  .djk-ver img { height: 110px; }
+  .djk-rotulo, .djk-etiqueta { font-size: 12px; }
+
+  /* ── 7 · Tu cabeza: las cuatro caras en una fila ── */
+  .djf .djc-diario-tit { font-size: 1.15rem; }
+  .djf .djc-diario-ico { width: 32px; height: 32px; }
+  .djf .djc-diario-ico svg { width: 17px; height: 17px; }
+  .djf .djc-caras { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .djf .tecla.djc-cara-tecla { --h: 3px; --r: 13px; gap: 4px; padding: 8px 2px 7px; }
+  .djf .djc-cara-tecla .djc-cara { width: 32px; height: 32px; }
+  .djf .djc-cara-tecla span { font-size: 10.5px; }
+  .djf .djc-lectura { padding: 8px 12px; font-size: 12.5px; }
+
+  /* ── 8 · El repaso: el resguardo, centrado y algo más compacto ── */
+  .djf-resumen { padding: 14px; }
+  .djf-pnl strong { font-size: 1.7rem; }
+
+  /* ── El pie: teclas de 44 px, sin canto grande ── */
+  .djf-pie { gap: 8px; padding: 10px 14px 8px; }
+  .djf-pie-nota { font-size: 13px; }
+  .djf .tecla.djf-atras,
+  .djf .tecla.djf-seguir,
+  .djf .tecla.djf-guardar {
+    --h: 4px;
+    --r: 13px;
+    height: 44px;
+    min-height: 0;
+    font-size: 13px;
+  }
+  .djf .tecla.djf-atras svg,
+  .djf .tecla.djf-seguir svg,
+  .djf .tecla.djf-guardar svg { width: 15px; height: 15px; }
+}
+
+/* Solo móvil (30-11-2026, pedido por el admin): fuera todos los textos azules
+   a mano de los pasos de la operación (el nombre del paso, las pistas, lo que
+   falta para seguir…). El paso se entiende por su pregunta y su índice. */
+@media (max-width: 899px) {
+  .djf .dj-nota { display: none; }
+  .djf-pie-nota:has(> .dj-nota) { display: none; }
+}
+
+/* Solo móvil: más aire entre piezas (30-11-2026, pedido por el admin: «hay
+   muchos elementos que no respiran, salen muy pegados»). Cada bloque se
+   separa del siguiente: cabecera, índice, pregunta, opciones y pie. */
+@media (max-width: 899px) {
+  .djf-cab { padding: 18px 18px 10px; }
+  .djf-indice { gap: 6px; padding: 10px 18px 6px; }
+  .djf-cuerpo { gap: 20px; padding: 20px 18px 22px; }
+  .djf-paso { gap: 20px; }
+  .djf-leyenda { gap: 12px; }
+  .djf-fila { gap: 16px; }
+  .djf-paso .dj-campo { gap: 8px; }
+
+  .djf-opciones.djf-direcciones { gap: 14px; }
+  .djf-fila.djf-importes { gap: 14px; }
+  .djf-opciones.is-tres.djf-resultados { gap: 10px; }
+  .djf-porque { gap: 14px; }
+  .djk-huecos { gap: 14px; }
+  .djf .djc-caras { gap: 8px; }
+  .djf .djc-diario { gap: 16px; }
+
+  .djf-pie { gap: 12px; padding: 14px 18px 12px; }
+}
+
+/* Solo móvil: la pregunta de cada paso, separada de lo que pide (30-11-2026).
+   Es un <legend>, y el `gap` de la rejilla del paso no le llega: el aire se
+   le da con su propio margen. Vale para los ocho pasos (también el de las
+   capturas, que usa el mismo rótulo) y para la cabecera de «Tu cabeza». */
+@media (max-width: 899px) {
+  .djf-paso > .djf-leyenda,
+  .djf-paso > .djk-leyenda { margin-bottom: 18px; }
+  .djf .djc-diario-cab { margin-bottom: 4px; }
+}
+
+/* Solo móvil: el botón final, «Guardar operación», rehecho (30-11-2026).
+   En el último paso manda él: ocupa casi todo el ancho, más alto, en un
+   degradado naranja con su canto, y el check va en un círculo blanco.
+   «Atrás» se queda en una tecla cuadrada con solo su flecha. Encima, lo que
+   se registra, en una píldora centrada. */
+@media (max-width: 899px) {
+  .djf-pie:has(.djf-seguir.tecla--naranja) {
+    grid-template-columns: 50px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .djf-pie:has(.djf-seguir.tecla--naranja) .tecla.djf-atras {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    font-size: 0;
+    gap: 0;
+  }
+  .djf-pie:has(.djf-seguir.tecla--naranja) .tecla.djf-atras svg { width: 18px; height: 18px; }
+
+  .djf .tecla.djf-seguir.tecla--naranja {
+    --h: 5px;
+    --r: 16px;
+    justify-content: center;
+    gap: 10px;
+    height: 54px;
+    padding: 0 14px;
+    border: 0;
+    background: linear-gradient(180deg, #ffa24a 0%, var(--naranja) 60%, #f27a0c 100%);
+    color: #fff;
+    font-size: 14.5px;
+    letter-spacing: 0.04em;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.35),
+      0 var(--h) 0 var(--naranja-o),
+      0 12px 20px -10px color-mix(in srgb, var(--naranja) 70%, transparent);
+  }
+  .djf .tecla.djf-seguir.tecla--naranja svg {
+    box-sizing: content-box;
+    width: 14px;
+    height: 14px;
+    padding: 4px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--naranja-o);
+  }
+  .djf .tecla.djf-seguir.tecla--naranja:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 2px 0 var(--naranja-o);
+  }
+
+  /* Lo que se registra, en una píldora sobre los botones. */
+  .djf-pie:has(.djf-seguir.tecla--naranja) .djf-pie-nota {
+    justify-self: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--fondo);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--tinta-2);
+  }
+  .djf-pie:has(.djf-seguir.tecla--naranja) .djf-pie-nota .dj-cifra { font-size: 1.05rem; }
 }

@@ -1,52 +1,45 @@
-import { Lock } from "lucide-react";
+import Medalla, { tonoDeNivel, type ColorMedalla } from "@/components/cuaderno/Medalla";
 import "./pegatina-logro.css";
 
 /**
- * Un logro como pegatina (sistema.html, «Etiquetas, notas y pegatinas»):
- * redonda, con su borde blanco de pegatina y un poco torcida, del color de su
- * categoría. Sin conseguir, se queda gris, recta y con su candado: se ve qué
- * se ganará, pero no se confunde con lo ganado.
+ * Un logro, como MEDALLA (30-11-2026, pedido por el admin: el diseño de los
+ * hitos del Diario, en todos los logros de la web). Conseguido, la medalla va
+ * del color de su categoría —o, si es un hito del Diario con niveles, del
+ * metal de su nivel (`metal`)—. Sin conseguir, gris y con su candado: se ve
+ * qué se ganará, pero no se confunde con lo ganado.
  *
  * La usan el panel (/dashboard), /dashboard/logros y la página pública /logros.
+ * Conserva el nombre y las clases `pgl` de cuando era una pegatina redonda.
  */
 
-export type ColorPegatina = "naranja" | "azul" | "menta" | "lila" | "amarillo" | "coral" | "cielo";
-
-/** Giros fijos, para que la colección parezca pegada a mano sin cambiar en cada render. */
-const GIROS = [-8, 6, -3, 9, -6, 4, -10, 3];
+export type ColorPegatina = ColorMedalla;
 
 export default function PegatinaLogro({
   icono,
   color,
   conseguida,
-  indice = 0,
   tamano = "normal",
   especial = false,
+  metal,
 }: {
   icono: React.ReactNode;
   color: ColorPegatina;
   conseguida: boolean;
-  /** Su posición en la lista: decide cuánto se tuerce. */
+  /** Su posición en la lista. Ya no la tuerce (las medallas cuelgan rectas). */
   indice?: number;
   tamano?: "peq" | "normal" | "grande";
-  /** Los logros especiales llevan un halo de rotulador. */
+  /** Los logros especiales llevan un destello en la esquina. */
   especial?: boolean;
+  /** Hito del Diario: su nivel (1 bronce … 5 diamante). Manda sobre `color`. */
+  metal?: number;
 }) {
   const cls = [
     "pgl",
-    `pgl--${color}`,
     tamano !== "normal" && `pgl--${tamano}`,
     conseguida ? "is-conseguida" : "is-bloqueada",
-    especial && "is-especial",
   ].filter(Boolean).join(" ");
-  return (
-    <span className={cls} style={{ "--giro": `${GIROS[indice % GIROS.length]}deg` } as React.CSSProperties} aria-hidden="true">
-      <span className="pgl-icono">{icono}</span>
-      {!conseguida && (
-        <span className="pgl-candado"><Lock size={11} strokeWidth={3} /></span>
-      )}
-    </span>
-  );
+  const tono = !conseguida ? "apagada" : metal ? tonoDeNivel(metal) : color;
+  return <Medalla icono={icono} tono={tono} especial={especial} className={cls} />;
 }
 
 /**

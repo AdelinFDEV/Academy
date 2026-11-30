@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { AlertTriangle, Plus, SlidersHorizontal, X } from "lucide-react";
+import { AlertTriangle, ChartColumn, LayoutDashboard, ListOrdered, Plus, SlidersHorizontal, Smile, Trophy, X } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
 import { useSonidoVentana } from "@/components/trading/useSonidoVentana";
@@ -12,6 +12,7 @@ import { TjSegmented, TjSelect } from "@/components/trading/TjControls";
 import { TjEquityCard } from "@/components/trading/TjCharts";
 import TjSummary from "@/components/trading/TjSummary";
 import TjAnalysis from "@/components/trading/TjAnalysis";
+import TjGarabatos from "./trading/TjGarabatos";
 import TjMilestones, { TjMilestoneTeaser, milestoneNotices } from "@/components/trading/TjMilestones";
 import type { UnlockEventDetail } from "@/components/BadgeNotifier";
 import type { DiarioLogrosSync } from "@/lib/diarioLogros";
@@ -44,12 +45,12 @@ const RANGES: { value: RangeId; label: string }[] = [
 
 type View = "resumen" | "emociones" | "analisis" | "operaciones" | "hitos";
 
-const VIEWS: { value: View; label: string }[] = [
-  { value: "resumen", label: "Resumen" },
-  { value: "emociones", label: "Emociones" },
-  { value: "analisis", label: "Análisis" },
-  { value: "operaciones", label: "Operaciones" },
-  { value: "hitos", label: "Hitos" },
+const VIEWS: { value: View; label: string; icono: React.ReactNode }[] = [
+  { value: "resumen", label: "Resumen", icono: <LayoutDashboard size={17} strokeWidth={2.4} aria-hidden="true" /> },
+  { value: "emociones", label: "Emociones", icono: <Smile size={17} strokeWidth={2.4} aria-hidden="true" /> },
+  { value: "analisis", label: "Análisis", icono: <ChartColumn size={17} strokeWidth={2.4} aria-hidden="true" /> },
+  { value: "operaciones", label: "Operaciones", icono: <ListOrdered size={17} strokeWidth={2.4} aria-hidden="true" /> },
+  { value: "hitos", label: "Hitos", icono: <Trophy size={17} strokeWidth={2.4} aria-hidden="true" /> },
 ];
 
 /**
@@ -319,7 +320,7 @@ export default function TradingJournal({
    * Guarda el ánimo y la nota de un día. Lanza si falla, para que el panel lo diga.
    * Suena `guardado`, o `racha` si con este día la racha de días apuntados crece.
    */
-  async function saveDia(d: DiaDiario) {
+  async function saveDia(d: DiaDiario, opciones?: { mudo?: boolean }) {
     let res: Response;
     try {
       res = await fetch("/api/diario-dias", {
@@ -340,7 +341,9 @@ export default function TradingJournal({
     if (d.animo == null && !d.nota) delete next[d.fecha];
     else next[d.fecha] = { fecha: d.fecha, animo: d.animo, nota: d.nota };
     const hoy = new Date();
-    sonar(rachaDias(next, hoy) > rachaDias(dias, hoy) ? "racha" : "guardado");
+    // Al tocar una carita solo suena la tecla, sin el pitido de guardado
+    // (30-11-2026, pedido por el admin). Al guardar la nota, sí.
+    if (!opciones?.mudo) sonar(rachaDias(next, hoy) > rachaDias(dias, hoy) ? "racha" : "guardado");
     setDias(prev => {
       const siguiente = { ...prev };
       if (d.animo == null && !d.nota) delete siguiente[d.fecha];
@@ -397,7 +400,7 @@ export default function TradingJournal({
   );
 
   const summary = (
-    <TjSummary stats={account.stats} drawdown={account.drawdown} />
+    <TjSummary stats={account.stats} drawdown={account.drawdown} trades={trades} />
   );
 
   // El balance va en la cabecera: lo primero que se ve al entrar.
@@ -422,7 +425,6 @@ export default function TradingJournal({
     <div className="dj-hoja djp-filtros">
       <div className="djp-filtros-cab">
         <span className="dj-etq"><SlidersHorizontal size={14} strokeWidth={2.6} aria-hidden="true" /> Filtros</span>
-        <span className="dj-nota">{view === "analisis" ? "todo lo de abajo los obedece" : "afectan a la lista"}</span>
       </div>
       <TjSegmented label="Periodo" value={filters.range} onChange={v => setFilter("range", v)} options={RANGES} />
       <div className="djp-filtros-selects">
@@ -467,7 +469,8 @@ export default function TradingJournal({
     // «Reducir movimiento» del sistema también para framer-motion (el
     // formulario, los desplegables de la lista): sin él, sus muelles no lo miran.
     <MotionConfig reducedMotion="user">
-    <div className="trading-journal">
+    <div className="trading-journal djg-anfitrion">
+      <TjGarabatos />
       {/* La portada (saludo y balance) se queda en TODAS las vistas (pedido por
           el admin el 10-11-2026): así la página no cambia de alto al cambiar de
           pestaña. */}
@@ -475,7 +478,9 @@ export default function TradingJournal({
         name={userName} avatar={userAvatar} trades={trades} capital={capital} now={now} balance={balance}
       />
       <div ref={anclaRef} className="djp-ancla" aria-hidden="true" />
-      {/* Las pestañas del cuaderno y la acción principal. NO se quedan fijas al
+      {/* Las pestañas del cuaderno, en su propia barra (30-11-2026, pedido por
+          el admin: sin «Nueva operación», que sigue en el calendario, en
+          Emociones y con la tecla N). NO se quedan fijas al
           hacer scroll (el admin no quiere nada anclado). Con el diario vacío no
           sale: la acción ya está en «Empieza tu diario», y dos teclas naranjas
           seguidas para lo mismo confunden. */}
@@ -484,15 +489,6 @@ export default function TradingJournal({
           <TjSegmented className="djp-pestanas" label="Vista del diario" value={view} onChange={goTo} options={VIEWS} />
           {(view === "analisis" || view === "operaciones") && filtering && (
             <span className="dj-chip dj-chip--azul">Filtros activos · {filtered.length} de {trades.length}</span>
-          )}
-          {canAdd && (
-            <Tecla
-              className="djp-nueva" onClick={() => openNew()} title="Nueva operación (atajo: tecla N)"
-              aria-label="Nueva operación" aria-keyshortcuts="N"
-            >
-              <Plus size={18} strokeWidth={3} aria-hidden="true" /> <span className="djp-nueva-texto">Nueva operación</span>
-              <kbd className="dj-kbd" aria-hidden="true">N</kbd>
-            </Tecla>
           )}
         </nav>
       )}
@@ -632,14 +628,12 @@ export default function TradingJournal({
 
           {view === "analisis" && (
             <>
-              {filterBar}
-              {filtered.length ? <TjAnalysis trades={filtered} ctx={ctx} /> : noMatch}
+              {filtered.length ? <TjAnalysis trades={filtered} ctx={ctx} filtros={filterBar} /> : <>{filterBar}{noMatch}</>}
             </>
           )}
 
           {view === "operaciones" && (
             <>
-              {filterBar}
               {filtered.length ? (
                 <TjTradeLog
                   trades={filtered}
@@ -647,8 +641,9 @@ export default function TradingJournal({
                   dias={dias}
                   onEdit={openEdit}
                   onDelete={onDelete}
+                  filtros={filterBar}
                 />
-              ) : noMatch}
+              ) : <>{filterBar}{noMatch}</>}
             </>
           )}
 

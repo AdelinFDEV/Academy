@@ -6,6 +6,8 @@ import confetti from "canvas-confetti";
 import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
 import { BADGE_DEFS, GUIDE_BADGE_DEFS_TODAS } from "@/lib/logros";
+import Medalla, { type TonoMedalla } from "@/components/cuaderno/Medalla";
+import { colorDeLogro } from "@/components/panel/PegatinaLogro";
 import "./badge-notifier.css";
 
 /**
@@ -19,6 +21,8 @@ export interface UnlockNotice {
   condition: string;
   reward?: string;
   bigIcon: React.ReactNode;
+  /** De qué es su medalla: el color de su categoría o el metal de su nivel. Sin él, oro. */
+  tono?: TonoMedalla;
   special?: boolean;
   eyebrow?: string;
   link?: { href: string; label: string };
@@ -29,7 +33,7 @@ export interface UnlockEventDetail {
   notices?: UnlockNotice[];
 }
 
-const ALL_BADGE_DEFS: UnlockNotice[] = [...BADGE_DEFS, ...GUIDE_BADGE_DEFS_TODAS];
+const ALL_BADGE_DEFS: UnlockNotice[] = [...BADGE_DEFS, ...GUIDE_BADGE_DEFS_TODAS].map(b => ({ ...b, tono: colorDeLogro(b) }));
 
 /** Los colores del confeti: la paleta del cuaderno, con el amarillo de los logros delante. */
 const COLORES_CONFETI = ["#ffd23f", "#ff8a1f", "#2fc488", "#8f7cff", "#2fbff5", "#ff6b81"];
@@ -58,8 +62,8 @@ function celebrar(especial: boolean) {
 
 /**
  * El aviso de logro, estilo «Cuaderno de estudio» (17-11-2026): una tarjeta de
- * papel sobre la que cae una PEGATINA redonda (amarillo, el color de los
- * logros; naranja de marca si es especial) que se estampa girando, con la
+ * papel sobre la que cae la MEDALLA del logro (desde el 30-11-2026; del color
+ * de su categoría o del metal de su nivel) que se estampa girando, con la
  * fanfarria `logro`. Al cerrarlo suena `cerrar`.
  */
 function Popup({ badge, onClose }: { badge: UnlockNotice; onClose: () => void }) {
@@ -106,7 +110,7 @@ function Popup({ badge, onClose }: { badge: UnlockNotice; onClose: () => void })
             {Array.from({ length: 10 }, (_, i) => <i key={i} style={{ "--i": i } as React.CSSProperties} />)}
           </span>
           <div className="bn-pegatina">
-            <span className="bn-pegatina-icono">{badge.bigIcon}</span>
+            <Medalla icono={badge.bigIcon} tono={badge.tono ?? "oro"} className="bn-medalla" />
             {badge.special && <span className="bn-estrella">★</span>}
           </div>
         </div>

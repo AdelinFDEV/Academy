@@ -13,6 +13,7 @@ import "./diario-calendario.css";
 import "./diario-formulario.css";
 import "./diario-operaciones.css";
 import "./diario-analisis.css";
+import "./diario-hitos.css";
 
 export const metadata: Metadata = {
   title: "Diario de Trading",

@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useState } from "react";
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine } from "recharts";
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine, ReferenceDot } from "recharts";
+import { ArrowDownToLine, ArrowUpToLine, ChartLine, TrendingDown, TrendingUp, WavesArrowDown } from "lucide-react";
 import { TjSegmented } from "./TjControls";
 import { TJ_COLORS, moneyStr, pctStr, pnlStr, toneOf } from "./tjFormat";
 import { resultTone, type EquityPoint } from "./tjStats";
@@ -119,7 +120,17 @@ export function Sparkline({ values, base }: { values: number[]; base: number }) 
   );
 }
 
-/** La hoja de la curva: el gráfico y cuatro lecturas que lo explican sin pasar el ratón. */
+/**
+ * La hoja de la curva. Rehecha de cero el 30-11-2026 (pedido por el admin:
+ * «sin textos planos y sosos»):
+ *  · arriba, el capital de ahora en grande con cuánto ha cambiado desde el
+ *    inicio, y el selector Capital / Drawdown en su bandeja;
+ *  · cuatro fichas de color con su icono y una nota a mano que las explica
+ *    (en qué fecha fue el máximo y el mínimo, si estás en máximos…);
+ *  · el gráfico sobre un panel azul suave, con el capital inicial y el máximo
+ *    marcados en la propia curva.
+ * Todo sale de `series`: nada se estima.
+ */
 export function TjEquityCard({
   series,
   capital,
@@ -132,54 +143,106 @@ export function TjEquityCard({
   const [mode, setMode] = useState<EquityMode>("equity");
   const base = capital ?? 0;
   const last = series[series.length - 1];
-  const peak = Math.max(...series.map(p => p.equity));
-  const low = Math.min(...series.map(p => p.equity));
+  const peakPt = series.reduce((a, p) => (p.equity > a.equity ? p : a), series[0]);
+  const lowPt = series.reduce((a, p) => (p.equity < a.equity ? p : a), series[0]);
   const ops = series.length - 1;
-  const stats: { label: string; value: string; tone?: string }[] = capital != null
-    ? [
-        { label: "Actual", value: moneyStr(last.equity), tone: toneOf(last.equity - base) },
-        { label: "Máximo", value: moneyStr(peak) },
-        { label: "Mínimo", value: moneyStr(low) },
-        { label: "Desde el máximo", value: last.ddPct != null ? pctStr(last.ddPct) : pnlStr(last.dd), tone: last.dd < 0 ? "loss" : "be" },
-      ]
-    : [
-        { label: "P&L acumulado", value: pnlStr(last.equity), tone: toneOf(last.equity) },
-        { label: "Máximo", value: pnlStr(peak) },
-        { label: "Mínimo", value: pnlStr(low) },
-        { label: "Mayor caída", value: pnlStr(drawdown.abs), tone: drawdown.abs < 0 ? "loss" : "be" },
-      ];
+  const cambio = last.equity - base;
+  const cambioPct = capital ? (cambio / capital) * 100 : null;
+  const enMaximos = last.dd >= 0;
+  const cuando = (p: EquityPoint) => (p.trade ? `el ${p.label}` : "al empezar");
+  const fmtV = capital != null ? moneyStr : pnlStr;
+
+  const fichas: { id: string; label: string; icono: React.ReactNode; value: string; tone?: string; nota: string }[] = [
+    {
+      id: "max",
+      label: "Máximo",
+      icono: <ArrowUpToLine size={15} strokeWidth={2.6} aria-hidden="true" />,
+      value: fmtV(peakPt.equity),
+      nota: cuando(peakPt),
+    },
+    {
+      id: "min",
+      label: "Mínimo",
+      icono: <ArrowDownToLine size={15} strokeWidth={2.6} aria-hidden="true" />,
+      value: fmtV(lowPt.equity),
+      nota: cuando(lowPt),
+    },
+    {
+      id: "dd",
+      label: capital != null ? "Desde el máximo" : "Mayor caída",
+      icono: <TrendingDown size={15} strokeWidth={2.6} aria-hidden="true" />,
+      value: capital != null ? (last.ddPct != null ? pctStr(last.ddPct) : pnlStr(last.dd)) : pnlStr(drawdown.abs),
+      tone: (capital != null ? last.dd : drawdown.abs) < 0 ? "loss" : "be",
+      nota: capital != null ? (enMaximos ? "¡estás en máximos!" : `${pnlStr(last.dd)} por debajo`) : "la peor caída",
+    },
+    {
+      id: "peor",
+      label: "Mayor caída",
+      icono: <WavesArrowDown size={15} strokeWidth={2.6} aria-hidden="true" />,
+      value: drawdown.pct != null ? pctStr(drawdown.pct) : pnlStr(drawdown.abs),
+      tone: drawdown.abs < 0 ? "loss" : "be",
+      nota: drawdown.abs < 0 ? `${pnlStr(drawdown.abs)} en el peor tramo` : "sin caídas por ahora",
+    },
+  ];
+  // Sin capital, «Desde el máximo» y «Mayor caída» dirían lo mismo: queda una.
+  const visibles = capital != null ? fichas : fichas.filter(f => f.id !== "peor");
 
   return (
-    <section className="dj-hoja">
-      <header className="dj-cabeza">
-        <div>
+    <section className="dj-hoja djq">
+      <header className="djq-cab">
+        <div className="djq-titulo">
+          <span className="dj-etq">{ops} {ops === 1 ? "operación" : "operaciones"} · de la primera a la última</span>
           <h3>{capital != null ? "Evolución del capital" : "Curva de P&L"}</h3>
-          <p>{ops} {ops === 1 ? "operación" : "operaciones"}, de la primera a la última</p>
         </div>
-        <TjSegmented label="Vista del gráfico" value={mode} onChange={setMode}
-          options={[{ value: "equity", label: "Capital" }, { value: "drawdown", label: "Drawdown" }]} />
+        <TjSegmented className="djq-modo" label="Vista del gráfico" value={mode} onChange={setMode}
+          options={[
+            { value: "equity", label: "Capital", icono: <ChartLine size={15} strokeWidth={2.5} aria-hidden="true" /> },
+            { value: "drawdown", label: "Drawdown", icono: <TrendingDown size={15} strokeWidth={2.5} aria-hidden="true" /> },
+          ]} />
       </header>
-      <dl className="dja-fichas dja-fichas--cuatro">
-        {stats.map(s => (
-          <div key={s.label} className="dj-ficha dja-dato">
-            <dt className="dj-etq">{s.label}</dt>
-            <dd className={`dj-cifra dja-dato-cifra${s.tone ? ` tone-${s.tone}` : ""}`}>{s.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <EquityChart series={series} base={base} mode={mode} />
-      {mode === "equity" && series.length <= MAX_DOTS && (
-        <p className="dja-leyenda" aria-hidden="true">
-          <span><i className="dja-punto tone-win" /> ganadora</span>
-          <span><i className="dja-punto tone-loss" /> perdedora</span>
-          <span className="dj-nota">cada punto, una operación</span>
-        </p>
-      )}
+
+      <div className="djq-cuerpo">
+        {/* El héroe: dónde está la cuenta ahora y cuánto ha cambiado. */}
+        <div className={`djq-ahora tone-${toneOf(cambio)}`}>
+          <span className="dj-etq">{capital != null ? "Tu capital hoy" : "P&L acumulado"}</span>
+          <strong className="dj-cifra djq-ahora-cifra">{fmtV(last.equity)}</strong>
+          <span className="djq-ahora-cambio">
+            {cambio >= 0 ? <TrendingUp size={15} strokeWidth={2.6} aria-hidden="true" /> : <TrendingDown size={15} strokeWidth={2.6} aria-hidden="true" />}
+            <b>{pnlStr(cambio)}</b>
+            {cambioPct != null && <span>({pctStr(cambioPct, true)})</span>}
+          </span>
+          {capital != null && <span className="dj-nota djq-ahora-nota">desde los {moneyStr(capital)} del inicio</span>}
+        </div>
+
+        <dl className="djq-fichas">
+          {visibles.map(f => (
+            <div key={f.id} className={`djq-ficha djq-ficha--${f.id}`}>
+              <dt className="dj-etq"><span className="djq-ficha-ic">{f.icono}</span>{f.label}</dt>
+              <dd className={`dj-cifra djq-ficha-cifra${f.tone ? ` tone-${f.tone}` : ""}`}>{f.value}</dd>
+              <dd className="dj-nota djq-ficha-nota">{f.nota}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div className="djq-panel">
+        <EquityChart series={series} base={base} mode={mode} marcas />
+        {mode === "equity" && series.length <= MAX_DOTS && (
+          <p className="djq-leyenda" aria-hidden="true">
+            <span><i className="dja-punto tone-win" /> Ganadora</span>
+            <span><i className="dja-punto tone-loss" /> Perdedora</span>
+            <span><i className="djq-raya" /> Capital inicial</span>
+          </p>
+        )}
+      </div>
     </section>
   );
 }
 
-export function EquityChart({ series, base, mode }: { series: EquityPoint[]; base: number; mode: EquityMode }) {
+export function EquityChart({ series, base, mode, marcas = false }: { series: EquityPoint[]; base: number; mode: EquityMode; marcas?: boolean }) {
+  // El máximo de la curva, para marcarlo con su rótulo (solo en la vista de capital).
+  const pico = series.reduce((a, p) => (p.equity > a.equity ? p : a), series[0]);
+  const conPico = marcas && mode === "equity" && pico.equity > base;
   const isDd = mode === "drawdown";
   const usePct = isDd && series.every(p => p.ddPct != null);
   const key = isDd ? (usePct ? "ddPct" : "dd") : "equity";
@@ -209,7 +272,16 @@ export function EquityChart({ series, base, mode }: { series: EquityPoint[]; bas
             content={<EquityTooltip isDd={isDd} usePct={usePct} />}
             cursor={{ stroke: TJ_COLORS.azul, strokeOpacity: 0.45, strokeWidth: 2, strokeDasharray: "4 4" }}
           />
-          <ReferenceLine y={isDd ? 0 : base} stroke={TJ_COLORS.be} strokeWidth={1.5} strokeDasharray="6 5" />
+          <ReferenceLine
+            y={isDd ? 0 : base} stroke={TJ_COLORS.be} strokeWidth={1.5} strokeDasharray="6 5"
+            label={marcas && !isDd ? { value: "inicio", position: "insideBottomRight", fill: TJ_COLORS.axis, fontSize: 11, fontWeight: 800 } : undefined}
+          />
+          {conPico && (
+            <ReferenceDot
+              x={pico.label} y={pico.equity} r={0}
+              label={{ value: "▲ máx.", position: "top", offset: 14, fill: TJ_COLORS.win, fontSize: 11, fontWeight: 900 }}
+            />
+          )}
           <Area
             type="monotone" dataKey={key} stroke={color} strokeWidth={3} strokeLinecap="round"
             fill={`url(#dja-relleno-${mode})`}

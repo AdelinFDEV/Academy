@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, type CSSProperties } from "react";
+import { useMemo, type CSSProperties, type ReactNode } from "react";
+import { Coins, Scale, Sigma, Target, SlidersHorizontal, TrendingDown, TrendingUp } from "lucide-react";
 import TjPeriodSummary from "./TjPeriodSummary";
 import TjBreakdown from "./TjBreakdown";
 import { TjInfo } from "./TjControls";
@@ -18,7 +19,12 @@ const R_BUCKETS: { label: string; test: (r: number) => boolean; tone: Tone }[] =
   { label: "≥ 3R", test: r => r >= 3, tone: "win" },
 ];
 
-export default function TjAnalysis({ trades, ctx }: { trades: Trade[]; ctx: Map<string, TradeContext> }) {
+export default function TjAnalysis({ trades, ctx, filtros }: {
+  trades: Trade[];
+  ctx: Map<string, TradeContext>;
+  /** La barra de filtros: va dentro de la primera sección, junto a las cifras (30-11-2026). */
+  filtros?: ReactNode;
+}) {
   const stats = useMemo(() => computeStats(trades), [trades]);
 
   const rValues = trades.map(rOf).filter((r): r is number => r != null);
@@ -139,23 +145,45 @@ export default function TjAnalysis({ trades, ctx }: { trades: Trade[]; ctx: Map<
   const barra = (c: string): CSSProperties => ({ "--c": c } as CSSProperties);
 
   return (
-    <>
-      <dl className="dja-cuatro">
-        {headline.map(k => (
-          <div key={k.label} className="dj-hoja dja-kpi">
-            <dt className="dj-etq">{k.label} <TjInfo label={k.label}>{k.info}</TjInfo></dt>
-            <dd className={`dj-cifra dja-kpi-cifra${k.tone ? ` tone-${k.tone}` : ""}`}>{k.value}</dd>
-            <dd className="dja-kpi-pie">{k.sub}</dd>
-            {k.label === "Acierto" && stats.count > 0 && (
-              <dd className="dja-reparto" aria-hidden="true">
-                <i className="tone-win" style={{ width: share(stats.wins) }} />
-                <i className="tone-be" style={{ width: share(stats.bes) }} />
-                <i className="tone-loss" style={{ width: share(stats.losses) }} />
-              </dd>
-            )}
+    <div className="dja-vista">
+      {/* Los filtros y las cuatro cifras, en UNA sección (30-11-2026, pedido
+          por el admin): la cabecera con cuántas operaciones se analizan, los
+          filtros dentro y, tras un renglón a puntos, las cifras en color. */}
+      <section className="dj-hoja dji">
+        <header className="djv-cab">
+          <span className="djv-cab-ic dji-cab-ic" aria-hidden="true"><SlidersHorizontal size={22} strokeWidth={2.4} /></span>
+          <div className="djv-cab-txt">
+            <span className="dj-etq">Tu método, en cifras</span>
+            <h3>Análisis</h3>
+            <span className="dj-nota">{plural(stats.count, "operación", "operaciones")} con estos filtros</span>
           </div>
-        ))}
-      </dl>
+        </header>
+
+        {filtros && <div className="dji-filtros">{filtros}</div>}
+
+        <dl className="dji-cifras">
+          {headline.map((k, i) => {
+            const Icono = [Coins, Target, Scale, Sigma][i];
+            return (
+              <div key={k.label} className={`dji-cifra dji-cifra--${i}`}>
+                <dt className="dj-etq">
+                  <span className="dji-cifra-ic" aria-hidden="true"><Icono size={14} strokeWidth={2.6} /></span>
+                  {k.label} <TjInfo label={k.label}>{k.info}</TjInfo>
+                </dt>
+                <dd className={`dj-cifra dji-cifra-valor${k.tone ? ` tone-${k.tone}` : ""}`}>{k.value}</dd>
+                <dd className="dji-cifra-pie">{k.sub}</dd>
+                {k.label === "Acierto" && stats.count > 0 && (
+                  <dd className="dja-reparto" aria-hidden="true">
+                    <i className="tone-win" style={{ width: share(stats.wins) }} />
+                    <i className="tone-be" style={{ width: share(stats.bes) }} />
+                    <i className="tone-loss" style={{ width: share(stats.losses) }} />
+                  </dd>
+                )}
+              </div>
+            );
+          })}
+        </dl>
+      </section>
 
       <section className="dj-hoja">
         <header className="dj-cabeza">
@@ -166,33 +194,35 @@ export default function TjAnalysis({ trades, ctx }: { trades: Trade[]; ctx: Map<
         </header>
         <div className="dja-duelo-cuerpo">
           <div className="dja-duelo-izq">
+            {/* El dato clave, en grande: cuántas perdedoras vale una ganadora
+                (30-11-2026). Debajo, lo ganado frente a lo perdido. */}
+            <div className={`dja-balanza${stats.payoff != null ? (stats.payoff >= 1 ? " is-win" : " is-loss") : ""}`}>
+              <span className="dj-etq">Cada ganadora vale</span>
+              <strong className="dj-cifra">{stats.payoff != null ? `${stats.payoff.toFixed(2).replace(".", ",")}×` : "—"}</strong>
+              <span className="dja-balanza-pie">{stats.payoff != null ? "lo que una perdedora, de media" : "hacen falta ganadoras y perdedoras"}</span>
+            </div>
             <div className="dja-duelo-barras" aria-hidden="true">
-              <span className="dj-etq">Ganado</span>
+              <span className="dj-etq">Ganado <b className="tone-win">{pnlStr(stats.grossProfit)}</b></span>
               <span className="dj-barra" style={barra("var(--sube)")}>
                 <i style={{ width: `${(stats.grossProfit / grossMax) * 100}%` }} />
               </span>
-              <span className="dj-etq">Perdido</span>
+              <span className="dj-etq">Perdido <b className="tone-loss">{pnlStr(-stats.grossLoss)}</b></span>
               <span className="dj-barra" style={barra("var(--baja)")}>
                 <i style={{ width: `${(stats.grossLoss / grossMax) * 100}%`, animationDelay: "120ms" }} />
               </span>
             </div>
-            <p className="dja-lectura">
-              {stats.payoff != null
-                ? <>Cada ganadora vale de media <b>{stats.payoff.toFixed(2).replace(".", ",")} veces</b> una perdedora.</>
-                : "Hacen falta ganadoras y perdedoras para compararlas."}
-            </p>
           </div>
           <table className="dja-duelo-tabla">
             <thead>
               <tr>
                 <th scope="col"><span className="sr-only">Medida</span></th>
-                <th scope="col"><span className="dj-chip tone-win">Ganadoras</span></th>
-                <th scope="col"><span className="dj-chip tone-loss">Perdedoras</span></th>
+                <th scope="col"><span className="dja-duelo-cab is-win"><TrendingUp size={14} strokeWidth={2.8} aria-hidden="true" />Ganadoras</span></th>
+                <th scope="col"><span className="dja-duelo-cab is-loss"><TrendingDown size={14} strokeWidth={2.8} aria-hidden="true" />Perdedoras</span></th>
               </tr>
             </thead>
             <tbody>
               {duel.map(d => (
-                <tr key={d.label}>
+                <tr key={d.label} className={d.label === "Total" ? "is-total" : undefined}>
                   <th scope="row">{d.label}</th>
                   <td className="tone-win">{d.win}</td>
                   <td className="tone-loss">{d.loss}</td>
@@ -213,6 +243,11 @@ export default function TjAnalysis({ trades, ctx }: { trades: Trade[]; ctx: Map<
               <p>Cuántas operaciones cerraron en cada tramo de riesgo</p>
             </div>
           </header>
+          <p className="dja-hist-resumen">
+            <span className="tone-win"><b>{rValues.filter(r => r > 0).length}</b> en positivo</span>
+            <span className="tone-loss"><b>{rValues.filter(r => r < 0).length}</b> en negativo</span>
+            {rValues.filter(r => r === 0).length > 0 && <span className="tone-be"><b>{rValues.filter(r => r === 0).length}</b> a cero</span>}
+          </p>
           <div className="dja-hist-barras">
             {histogram.map((b, i) => (
               <div
@@ -228,7 +263,6 @@ export default function TjAnalysis({ trades, ctx }: { trades: Trade[]; ctx: Map<
           <div className="dja-hist-eje" aria-hidden="true">
             {histogram.map(b => <span key={b.label}>{b.label}</span>)}
           </div>
-          <span className="dj-nota dja-hist-nota">a la derecha del 0R, lo que ganaste</span>
         </section>
 
         <section className="dj-hoja">
@@ -253,6 +287,6 @@ export default function TjAnalysis({ trades, ctx }: { trades: Trade[]; ctx: Map<
       </div>
 
       <TjBreakdown trades={trades} />
-    </>
+    </div>
   );
 }

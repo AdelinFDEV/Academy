@@ -1,8 +1,7 @@
 /* El aviso de logro (BadgeNotifier.tsx). Estilo «Cuaderno de estudio»
    (ESTILO.md, 17-11-2026): la tarjeta de papel sube con rebote y encima se
-   estampa una pegatina redonda, girando, como las del sistema de diseño
-   (disenos/sistema.html, «Etiquetas, notas y pegatinas»). Amarillo, el color
-   de los logros; naranja de marca si el logro es especial.
+   estampa, girando, la MEDALLA del logro (cuaderno/Medalla, desde el
+   30-11-2026): del color de su categoría o del metal de su nivel.
 
    Sale sobre cualquier página: lleva su propio papel y no hereda colores de
    la que tenga debajo. Suena `logro` al aparecer, junto al confeti. */
@@ -65,7 +64,7 @@
 
   position: relative;
   width: min(400px, 100%);
-  padding: 92px 26px 20px;
+  padding: 122px 26px 20px;
   margin-top: 70px;
   border-radius: 32px;
   background:
@@ -110,67 +109,42 @@
   margin-left: -78px;
 }
 
-/* La pegatina: cae desde lejos girando, se estampa (0,42 s) y después flota. */
+/* La medalla del logro (cuaderno/Medalla): cae desde lejos girando, se estampa
+   (0,42 s) y después flota. Es más alta que ancha —lleva su cinta—, así que
+   cuelga un poco por debajo de la escena; su disco queda centrado en ella,
+   que es de donde salen las ondas y las chispas. */
 .bn-pegatina {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  border: 7px solid #fff;
-  border-radius: 50%;
-  background: var(--p);
-  color: var(--pt);
-  box-shadow:
-    inset 0 -8px 0 rgba(0, 0, 0, 0.1),
-    inset 0 5px 0 rgba(255, 255, 255, 0.35),
-    0 7px 0 var(--po),
-    0 22px 30px -12px rgba(29, 27, 51, 0.6);
+  top: 6px;
+  left: 50%;
+  width: 150px;
+  margin-left: -75px;
+  filter: drop-shadow(0 18px 16px rgba(29, 27, 51, 0.38));
   animation:
     bn-estampa 0.62s cubic-bezier(0.5, 0, 0.75, 0) both,
     bn-flota 3s 1.1s ease-in-out infinite;
 }
+.bn-pegatina .bn-medalla { display: block; width: 100%; }
 
 @keyframes bn-estampa {
   0% { opacity: 0; transform: scale(3) rotate(-60deg); }
   45% { opacity: 1; }
   68% { transform: scale(0.88) rotate(10deg); }
   84% { transform: scale(1.08) rotate(6deg); }
-  100% { opacity: 1; transform: scale(1) rotate(8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(4deg); }
 }
 
 @keyframes bn-flota {
-  0%, 100% { transform: translateY(0) rotate(8deg); }
+  0%, 100% { transform: translateY(0) rotate(4deg); }
   50% { transform: translateY(-8px) rotate(-3deg); }
 }
 
-.bn-pegatina-icono {
-  display: grid;
-  place-items: center;
-  line-height: 0;
-  animation: bn-icono 0.5s 0.6s cubic-bezier(0.34, 1.8, 0.5, 1) both;
-}
-
-.bn-pegatina-icono svg { width: 66px; height: 66px; }
-
-/* El súper hito: su dibujo, más grande que la pegatina, asomando por los bordes. */
-.bn-pegatina-icono .icono-superhito { width: 168px; height: auto; margin-top: -8px; }
+/* El icono grabado entra con muelle, y un brillo cruza la medalla después de
+   estamparse y vuelve cada pocos segundos. */
+.bn-pegatina .mdl-icono { animation: bn-icono 0.5s 0.6s cubic-bezier(0.34, 1.8, 0.5, 1) both; }
+.bn-pegatina .mdl-brillo { animation: mdl-barrido 0.9s 0.75s ease-out both, mdl-barrido-bucle 4.2s 2.4s ease-in-out infinite; }
 
 @keyframes bn-icono { from { transform: scale(0) rotate(-30deg); } }
-
-/* Un brillo que cruza la pegatina después de estamparse. */
-.bn-pegatina::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.7) 50%, transparent 65%);
-  background-size: 300% 100%;
-  background-position: 100% 0;
-  animation: bn-brillo 0.9s 0.75s ease-in-out both;
-  pointer-events: none;
-}
-
-@keyframes bn-brillo { to { background-position: -50% 0; } }
 
 /* La onda: un aro que sale al estamparse. */
 .bn-onda {
@@ -315,9 +289,9 @@
 .bn-acciones .tecla { white-space: normal; text-align: center; }
 
 @media (max-width: 420px) {
-  .bn-tarjeta { padding: 82px 18px 16px; }
+  .bn-tarjeta { padding: 104px 18px 16px; }
   .bn-escena { top: -66px; width: 132px; height: 132px; margin-left: -66px; }
-  .bn-pegatina-icono svg { width: 56px; height: 56px; }
+  .bn-pegatina { top: 6px; width: 126px; margin-left: -63px; }
   .bn-titulo { font-size: 25px; }
 }
 
@@ -326,8 +300,8 @@
   .bn-rayos,
   .bn-tarjeta,
   .bn-pegatina,
-  .bn-pegatina::after,
-  .bn-pegatina-icono,
+  .bn-pegatina .mdl-brillo,
+  .bn-pegatina .mdl-icono,
   .bn-estrella,
   .bn-antetitulo,
   .bn-titulo,
@@ -335,7 +309,7 @@
   .bn-premio { animation: none; }
   .bn-acciones { animation: none; }
 
-  .bn-pegatina { transform: rotate(8deg); }
+  .bn-pegatina { transform: rotate(4deg); }
   .bn-onda,
   .bn-chispas { display: none; }
 }

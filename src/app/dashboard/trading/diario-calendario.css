@@ -28,11 +28,18 @@
   --sg-o: color-mix(in srgb, var(--baja) 45%, #fff);
 }
 
+/* Breakeven, en azul cielo (30-11-2026, pedido por el admin): antes era gris
+   y se confundía con un día vacío. */
 .djc-be {
-  --sg: var(--tinta-3);
-  --sg-s: var(--gris);
-  --sg-o: var(--gris-o);
+  --sg: var(--cielo);
+  --sg-s: color-mix(in srgb, var(--cielo) 16%, #fff);
+  --sg-o: color-mix(in srgb, var(--cielo) 50%, #fff);
 }
+
+.djc-dia.djc-be .djc-pnl,
+.djc-semana.djc-be .tone-be { color: var(--cielo-o); }
+.djc .djc-puntos i.tone-be,
+.djc .djc-punto.tone-be { background: var(--cielo); }
 
 /* ══ LA HOJA DE CALENDARIO ═════════════════════════════════════════════════ */
 
@@ -145,7 +152,7 @@
   gap: 8px 10px;
 }
 
-/* ── La franja de datos del mes (o del año) ── */
+/* ── La franja de datos del mes ── */
 .djc-franja {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -486,12 +493,6 @@
   color: var(--tinta-2);
 }
 
-.djc-semana .djc-semana-barra {
-  --c: var(--azul);
-  flex: 1 1 60px;
-  max-width: 120px;
-}
-
 /* A todo el ancho: la semana es una octava columna. */
 @container djc (min-width: 800px) {
   .djc-cols { grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(104px, 1.15fr); }
@@ -518,7 +519,6 @@
   }
 
   .djc-semana.is-quieta .djc-semana-meta { color: var(--tinta-3); }
-  .djc-semana .djc-semana-barra { flex: none; width: 100%; max-width: none; }
 }
 
 /* ── Móvil: la casilla mínima (número, ánimo y un punto de color) ── */
@@ -623,195 +623,9 @@
   color: var(--tinta-3);
 }
 
-/* ══ VISTA AÑO ═════════════════════════════════════════════════════════════ */
-
-/* El año de un vistazo: doce teclas, cada una con la barra de su mes. */
-.djc-anual {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 6px;
-  margin-bottom: 24px;
-}
-
-.trading-journal .tecla.djc-ab {
-  --h: 5px;
-  --r: 12px;
-  display: grid;
-  grid-template-rows: 46px 46px auto;
-  justify-content: stretch;
-  gap: 0;
-  width: 100%;
-  min-width: 0;
-  padding: 8px 4px 6px;
-  font-size: 11px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.djc-ab-arriba,
-.djc-ab-abajo {
-  display: flex;
-  justify-content: center;
-  min-width: 0;
-}
-
-.djc-ab-arriba { align-items: flex-end; border-bottom: 2px solid var(--gris); }
-.djc-ab-abajo { align-items: flex-start; }
-
-.djc-ab i {
-  display: block;
-  width: min(62%, 18px);
-  background: var(--sg);
-  animation: djc-crecer 0.8s var(--llegar) both;
-}
-
-.djc-ab-arriba i { border-radius: 5px 5px 0 0; transform-origin: bottom; }
-.djc-ab-abajo i { border-radius: 0 0 5px 5px; transform-origin: top; }
-
-/* El peor mes del año: su barra, rayada. */
-.djc-ab.is-peor i {
-  background: repeating-linear-gradient(-45deg, var(--baja) 0 4px, color-mix(in srgb, var(--baja) 65%, #fff) 4px 8px);
-}
-
-@keyframes djc-crecer { from { transform: scaleY(0); } }
-
-.djc-ab-mes {
-  margin-top: 5px;
-  font-weight: 900;
-  text-align: center;
-  color: var(--tinta-2);
-}
-
-.djc-ab.is-quieta .djc-ab-mes { color: var(--tinta-3); }
-
-/* Estrecho (móvil): doce columnas dejaban teclas de 22 px con letra de 9 px.
-   En dos filas de seis, cada mes es una tecla que se lee y se pulsa. */
-@container djc (max-width: 520px) {
-  .djc-anual { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 6px; }
-
-  .trading-journal .tecla.djc-ab {
-    --h: 4px;
-    --r: 10px;
-    grid-template-rows: 30px 30px auto;
-    padding: 6px 2px 5px;
-    font-size: 12px;
-  }
-
-  .trading-journal .tecla.djc-ab > .djc-estrella {
-    top: -7px;
-    right: -5px;
-    width: 16px;
-    height: 16px;
-    border-width: 2px;
-  }
-
-  .trading-journal .tecla.djc-ab > .djc-estrella svg { width: 8px; height: 8px; }
-}
-
-/* Doce hojitas de calendario, una por mes. */
-.djc-hojitas {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
-  gap: 18px 14px;
-  padding-top: 4px;
-}
-
-.trading-journal .tecla.djc-hojita {
-  --h: 6px;
-  --r: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  gap: 8px;
-  width: 100%;
-  min-width: 0;
-  padding: 22px 14px 14px;
-  font-size: 13px;
-  letter-spacing: 0;
-  line-height: 1.2;
-  text-align: left;
-  text-transform: none;
-  white-space: normal;
-}
-
-/* Sus anillas, en pequeño. */
-.trading-journal .tecla.djc-hojita::before {
-  content: "";
-  position: absolute;
-  top: -5px;
-  left: 18px;
-  right: 18px;
-  height: 12px;
-  background: radial-gradient(circle, var(--tinta-3) 0 3.5px, transparent 4px) 0 0 / 22px 12px repeat-x;
-}
-
-.trading-journal .tecla.djc-hojita.is-ahora { --o: var(--azul); }
-.trading-journal .tecla.djc-hojita.is-mejor { --o: var(--amarillo-o); }
-
-.djc-hojita-cab {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 6px;
-}
-
-.djc-hojita-mes {
-  font-family: var(--letra-titular);
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-
-.djc-hojita-pnl {
-  font-family: var(--letra-titular);
-  font-size: 20px;
-  font-weight: 800;
-}
-
-.djc-hojita.is-quieta .djc-hojita-pnl { color: var(--tinta-3); }
-
-.djc-hojita-dias {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 3px;
-}
-
-.djc-hojita-dias i {
-  aspect-ratio: 1;
-  border-radius: 3px;
-  background: var(--gris);
-}
-
-.djc-hojita-dias i.is-hueco { background: none; }
-
-.djc-hojita-dias i:is(.djc-gana, .djc-pierde, .djc-be) {
-  background: var(--sg);
-  opacity: var(--intensidad, 1);
-}
-
-.djc-hojita .djc-hojita-barra { --c: var(--azul); }
-
-.djc-hojita-meta {
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--tinta-2);
-}
-
-@container djc (max-width: 520px) {
-  .djc-hojitas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; }
-  .trading-journal .tecla.djc-hojita { padding: 20px 10px 12px; }
-  .djc-hojita-mes { font-size: 16px; }
-  .djc-hojita-pnl { font-size: 17px; }
-  .djc-hojita-dias { gap: 2px; }
-}
-
-/* ══ LAS VENTANAS: el detalle de un día y el resumen de un mes ═════════════ */
+/* ══ LA VENTANA: el detalle de un día ══════════════════════════════════════ */
 
 .dj-ventana.djc-ventana { width: min(600px, 100%); }
-.dj-ventana.djc-ventana--mes { width: min(700px, 100%); }
 
 .dj-ventana.djc-ventana.is-mejor {
   box-shadow: inset 0 0 0 3px var(--amarillo-s), 0 8px 0 var(--gris-o), 0 40px 80px -30px rgba(29, 27, 51, 0.6);
@@ -970,143 +784,6 @@
   .djc-v-r { justify-self: end; }
 }
 
-.djc-v-vacio {
-  margin-bottom: 18px;
-  padding: 18px;
-  border-radius: 18px;
-  background: var(--fondo);
-  font-weight: 700;
-  color: var(--tinta-2);
-}
-
-.djc-v-pestanas { margin-bottom: 10px; }
-
-.djc-v-panel { margin-bottom: 18px; }
-
-.djc-v-datos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.djc-v-datos > div {
-  display: grid;
-  align-content: start;
-  gap: 5px;
-  min-width: 0;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: var(--fondo);
-}
-
-.djc-v-datos .dj-cifra { font-size: 1.25rem; overflow-wrap: anywhere; }
-.djc-v-datos .dj-barra { --c: var(--azul); }
-.djc-v-datos > div.is-mejor { background: var(--amarillo-s); }
-.djc-v-datos > div:is(.mood-1, .mood-2, .mood-3, .mood-4) { background: var(--mood-s); }
-
-/* Los días del mes, uno a uno. */
-.djc-v-dias {
-  display: grid;
-  gap: 6px;
-}
-
-.djc-v-dias li {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) auto auto 24px auto;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 12px 7px 7px;
-  border-radius: 14px;
-  background: var(--fondo);
-}
-
-.djc-v-dias li.is-mejor { box-shadow: inset 0 0 0 2px var(--amarillo); }
-
-.djc-v-dia-n {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--sg-s);
-  box-shadow: 0 3px 0 var(--sg-o);
-  font-family: var(--letra-titular);
-  font-size: 16px;
-  font-weight: 800;
-}
-
-.djc-v-dia-sem { font-size: 14px; font-weight: 700; color: var(--tinta-2); }
-
-.djc-v-dias strong {
-  font-family: var(--letra-titular);
-  font-size: 15px;
-  font-weight: 800;
-  text-align: right;
-  white-space: nowrap;
-}
-
-@media (max-width: 480px) {
-  .djc-v-dias li { grid-template-columns: 36px minmax(0, 1fr) 24px auto; }
-  .djc-v-dias li > .djc-puntos,
-  .djc-v-dias li > .djc-tabla-meta { display: none; }
-}
-
-/* Pares y estrategias. */
-.djc-v-dos {
-  display: grid;
-  gap: 16px;
-}
-
-@media (min-width: 600px) {
-  .djc-v-dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-.djc-tabla { min-width: 0; }
-.djc-tabla h4 { margin-bottom: 8px; }
-
-.djc-tabla ul {
-  display: grid;
-  gap: 6px;
-}
-
-.djc-tabla li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "nombre pnl" "meta pnl";
-  align-items: center;
-  gap: 0 10px;
-  padding: 9px 12px;
-  border-radius: 14px;
-  background: var(--fondo);
-}
-
-.djc-tabla-nombre {
-  grid-area: nombre;
-  overflow: hidden;
-  font-weight: 900;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.djc-tabla-meta {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--tinta-2);
-  white-space: nowrap;
-}
-
-.djc-tabla li .djc-tabla-meta { grid-area: meta; }
-
-.djc-tabla li strong {
-  grid-area: pnl;
-  font-family: var(--letra-titular);
-  font-size: 15px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.trading-journal .tecla.djc-v-pie { white-space: normal; text-align: center; }
-
 /* ══ EL ÁNIMO DEL DÍA (TjDayJournal) ═══════════════════════════════════════ */
 
 /* La cara de cada ánimo: un círculo de su color con el gesto en tinta. */
@@ -1223,47 +900,1013 @@
   color: var(--tinta);
 }
 
-/* La nota: papel de cuaderno, con su margen y sus renglones. */
-.trading-journal .djc-nota-campo textarea.djc-renglones {
-  min-height: 146px;
-  padding: 6px 16px 6px 46px;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 28px;
-  background-color: var(--papel);
-  background-image:
-    linear-gradient(90deg, transparent 32px, var(--coral-s) 32px, var(--coral-s) 34px, transparent 34px),
-    repeating-linear-gradient(180deg, transparent 0, transparent 27px, var(--azul-s) 27px, var(--azul-s) 28px);
-  background-position: 0 0, 0 6px;
-  background-attachment: local;
+/* ── Movimiento reducido ── */
+@media (prefers-reduced-motion: reduce) {
+  .djc-estrella,
+  .djc-dia.is-hoy .djc-num::after { animation: none; }
+  .djc-mas,
+  .djc-cara-tecla .djc-cara { transition: none; }
 }
 
-.djc-nota-pie {
+/* ── El resumen del mes, como resumen de verdad (30-11-2026) ──────────────
+   Pedido por el admin: los datos parecían sueltos. Ahora van en un bloque
+   propio en el azul suave del Diario, con su rótulo («Resumen de
+   noviembre · hasta hoy»); el resultado es la pieza grande de la izquierda
+   y el resto se lee en fila, como un informe, separados por trazos. Debajo,
+   un renglón a puntos y ahí empiezan los días. */
+.djc-resumen {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 16px 18px 18px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--azul) 5%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azul) 16%, var(--papel));
+}
+
+.djc-resumen-cab {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+}
+
+.djc-resumen-nota { font-size: 19px; color: var(--azul-o); }
+
+.djc-resumen .djc-franja { margin: 0; }
+
+/* El renglón a puntos: de aquí para abajo, los días. */
+.djc-resumen + div {
+  padding-top: 20px;
+  border-top: 2px dashed color-mix(in srgb, var(--azul) 26%, var(--gris));
+}
+
+/* ── Personalidad (30-11-2026, «muy plano») ───────────────────────────────
+   Cada dato es una ficha de su color —operaciones lila, acierto menta, días
+   en verde cielo, mejor día amarillo, ánimo naranja (el coral es «error»)— con su teclita de icono,
+   la cifra en Fraunces y una nota a mano debajo que la explica con números
+   reales. Las fichas van un pelo ladeadas, como pegadas en el cuaderno, y se
+   enderezan al pasar el ratón. */
+.djc-dato--ops { --c: var(--lila); }
+.djc-dato--acierto { --c: var(--menta); }
+.djc-dato--verde { --c: var(--cielo); }
+.djc-dato--mejor { --c: var(--amarillo); }
+.djc-dato--animo { --c: var(--naranja); }
+
+.djc-resumen .djc-dato:not(.djc-dato--total) {
+  position: relative;
+  gap: 6px;
+  padding: 13px 14px 12px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--c) 13%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--c) 30%, var(--papel)),
+    0 4px 0 color-mix(in srgb, var(--c) 38%, var(--papel));
+  transition: transform 0.35s var(--muelle);
+}
+
+.djc-resumen .djc-dato .dj-etq {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  color: color-mix(in srgb, var(--c, var(--tinta)) 45%, var(--tinta));
+}
+
+.djc-dato-tecla {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--c);
+  color: var(--tinta);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 2px 0 color-mix(in srgb, var(--c) 60%, var(--tinta));
+  transform: rotate(-6deg);
+}
+
+.djc-dato--ops .djc-dato-tecla { color: #fff; }
+
+.djc-resumen .djc-dato .dj-barra {
+  --c2: var(--c);
+  height: 7px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.djc-resumen .djc-dato .dj-barra i { background: var(--c); }
+
+.djc-dato-mano {
+  margin: 0;
+  font-family: var(--letra-mano);
+  font-size: 17px;
+  line-height: 1.1;
+  color: color-mix(in srgb, var(--c, var(--tinta)) 40%, var(--tinta-2));
+}
+
+/* El resultado: su nota del mes y un poco más de presencia. */
+.djc-resumen .djc-dato--total {
+  position: relative;
+  box-shadow:
+    inset 0 0 0 2px var(--sg-o, var(--gris)),
+    0 5px 0 var(--sg-o, var(--gris));
+}
+
+@container djc (min-width: 980px) {
+  .djc-resumen .djc-franja {
+    grid-template-columns: minmax(0, 1.55fr) repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .djc-resumen .djc-dato--total {
+    grid-column: auto;
+    align-content: center;
+    gap: 8px;
+    padding: 16px 18px;
+    transform: rotate(-0.6deg);
+  }
+
+  .djc-resumen .djc-dato--total .djc-dato-grande { font-size: clamp(2rem, 3.2cqi, 2.6rem); }
+
+  .djc-resumen .djc-dato:not(.djc-dato--total) .dj-cifra { font-size: 1.5rem; line-height: 1.05; }
+
+  .djc-resumen .djc-dato:nth-child(odd):not(.djc-dato--total) { transform: rotate(0.7deg); }
+  .djc-resumen .djc-dato:nth-child(even):not(.djc-dato--total) { transform: rotate(-0.7deg); }
+
+  @media (hover: hover) {
+    .djc-resumen .djc-dato:hover { transform: none !important; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .djc-resumen .djc-dato { transition: none; }
+}
+
+/* ── Los mandos del calendario, rehechos (30-11-2026) ─────────────────────
+   Pedido por el admin: que vivan en un bloque y que estén rectos. Cada tipo
+   de tecla traía su canto (8 px las de icono, 6 px las pequeñas) y por eso
+   quedaban a alturas distintas. Ahora es un control segmentado:
+     · una barra de papel con borde fino;
+     · dentro, tres cápsulas (‹ Hoy ›, $ / R, Mes / Año) en lavanda suave;
+     · las opciones sin elegir, planas, solo texto; la elegida, una tecla
+       azul con un canto corto de 3 px, igual en todas.
+   Todas miden 34 px y comparten línea base. */
+.trading-journal .djc-mandos {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--papel);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--azul) 16%, var(--papel)),
+    0 10px 22px -18px rgba(29, 27, 51, 0.4);
+}
+
+.trading-journal .djc-mandos .djc-vistas { flex-wrap: nowrap; gap: 8px; }
+
+/* Las cápsulas. */
+.trading-journal .djc-mandos .djc-nav,
+.trading-journal .djc-mandos .djc-vistas > .dj-seg {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 3px 6px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--azul) 8%, var(--fondo));
+}
+
+/* Todas las teclas, iguales y planas. */
+.trading-journal .djc-mandos .tecla {
+  --h: 3px;
+  --o: color-mix(in srgb, var(--c) 55%, var(--tinta));
+  min-width: 34px;
+  height: 34px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tinta-2);
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  box-shadow: none;
+}
+
+.trading-journal .djc-mandos .tecla--icono { width: 34px; padding: 0; }
+
+@media (hover: hover) {
+  .trading-journal .djc-mandos .tecla:hover:not([aria-disabled="true"]):not(.is-activa) {
+    background: var(--papel);
+    color: var(--tinta);
+    transform: none;
+    box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--azul) 18%, var(--papel));
+  }
+}
+
+/* La elegida: más suave (30-11-2026, «muy marcados»). Una pieza de papel
+   levantada sobre la cápsula, con el texto en azul y un canto mínimo, como
+   la pestaña de un separador. Ya no hay azul relleno. */
+.trading-journal .djc-mandos .tecla.is-activa {
+  background: var(--papel);
+  color: var(--azul-o);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--azul) 22%, var(--papel)),
+    0 2px 0 color-mix(in srgb, var(--azul) 30%, var(--papel));
+}
+
+/* «Hoy» es parte del bloque de las flechas: texto, nunca relleno. En azul
+   cuando te lleva a hoy desde otro mes; apagado cuando ya estás en hoy. */
+.trading-journal .djc-mandos .djc-nav .tecla--azul:not([aria-disabled="true"]) {
+  background: transparent;
+  color: var(--azul-o);
+  box-shadow: none;
+}
+
+/* «Hoy» cuando ya estás en hoy: solo el texto, apagado. */
+.trading-journal .djc-mandos .tecla[aria-disabled="true"] {
+  background: transparent;
+  color: var(--tinta-3);
+  box-shadow: none;
+  filter: none;
+}
+
+.trading-journal .djc-mandos .tecla:active,
+.trading-journal .djc-mandos .tecla.is-pulsada {
+  transform: translateY(2px);
+  scale: 1;
+  box-shadow: inset 0 2px 4px rgba(29, 27, 51, 0.18);
+}
+
+/* En el móvil, todos en UNA fila (30-11-2026, pedido por el admin): teclas
+   algo más pequeñas y menos aire; la barra ocupa el ancho y reparte las
+   tres cápsulas. */
+@media (max-width: 640px) {
+  .trading-journal .djc-mandos {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 5px;
+    width: 100%;
+    padding: 5px;
+    border-radius: 16px;
+  }
+  .trading-journal .djc-mandos .djc-vistas { gap: 5px; }
+  .trading-journal .djc-mandos .djc-nav,
+  .trading-journal .djc-mandos .djc-vistas > .dj-seg { padding: 2px 2px 5px; border-radius: 11px; }
+  .trading-journal .djc-mandos .tecla {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 9px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  .trading-journal .djc-mandos .tecla--icono { width: 30px; padding: 0; }
+}
+
+/* ── El mejor día del mes, especial de verdad (30-11-2026) ────────────────
+   Pedido por el admin: que se note que es EL día. Sigue teñido por su signo
+   (es una ganancia), pero con:
+     · un marco y un canto dorados, y un halo amarillo suave alrededor;
+     · un brillo diagonal que cruza la casilla de vez en cuando;
+     · la pegatina de estrella más grande, dorada con su borde blanco y un
+       destello, en la esquina SUPERIOR IZQUIERDA (a la derecha está la cara
+       del ánimo y se pisaban). El número se aparta para dejarle sitio. */
+.trading-journal .tecla.djc-dia.is-mejor {
+  --o: color-mix(in srgb, var(--amarillo) 70%, var(--amarillo-o));
+  z-index: 1;
+  overflow: visible;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--amarillo) 26%, var(--sg-s, var(--papel))) 0%, var(--sg-s, var(--papel)) 60%);
+  box-shadow:
+    inset 0 0 0 2.5px var(--amarillo),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    0 var(--h) 0 var(--o),
+    0 0 0 5px color-mix(in srgb, var(--amarillo) 22%, transparent),
+    0 14px 26px -10px color-mix(in srgb, var(--amarillo-o) 55%, transparent);
+}
+
+/* El brillo que cruza la casilla. */
+.trading-journal .tecla.djc-dia.is-mejor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.7) 48%, transparent 60%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  pointer-events: none;
+  animation: djc-brillo-mejor 4.5s ease-in-out 1s infinite;
+}
+
+@keyframes djc-brillo-mejor {
+  0%, 70% { background-position: 120% 0; }
+  100% { background-position: -40% 0; }
+}
+
+/* El número, apartado de la pegatina. */
+.djc-dia.is-mejor .djc-num { padding-left: 20px; }
+
+/* La pegatina: estrella dorada, más grande, arriba a la izquierda. */
+.trading-journal .tecla.djc-dia > .djc-estrella {
+  top: -12px;
+  right: auto;
+  left: -10px;
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+  background: radial-gradient(circle at 35% 30%, #fff3b0 0%, var(--amarillo) 45%, color-mix(in srgb, var(--amarillo) 70%, var(--naranja)) 100%);
+  color: color-mix(in srgb, var(--amarillo-o) 70%, var(--tinta));
+  box-shadow:
+    0 3px 0 color-mix(in srgb, var(--amarillo-o) 60%, transparent),
+    0 8px 14px -6px rgba(29, 27, 51, 0.5);
+  transform: rotate(-14deg);
+  animation: djc-pegar 0.5s var(--muelle) both, djc-estrella-mece 3.2s ease-in-out 0.6s infinite;
+}
+
+.trading-journal .tecla.djc-dia > .djc-estrella svg { width: 15px; height: 15px; }
+
+/* Un destello pequeño junto a la estrella. */
+.trading-journal .tecla.djc-dia > .djc-estrella::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  width: 9px;
+  height: 9px;
+  background: var(--amarillo);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: djc-destello 1.8s ease-in-out infinite;
+}
+
+@keyframes djc-estrella-mece {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(-4deg) scale(1.06); }
+}
+
+@keyframes djc-destello {
+  0%, 100% { opacity: 0; scale: 0.4; }
+  50% { opacity: 1; scale: 1; }
+}
+
+/* En el calendario estrecho (móvil), la pegatina más pequeña. */
+@container djc (max-width: 600px) {
+  .trading-journal .tecla.djc-dia > .djc-estrella { top: -8px; left: -6px; width: 22px; height: 22px; border-width: 2px; }
+  .trading-journal .tecla.djc-dia > .djc-estrella svg { width: 11px; height: 11px; }
+  .djc-dia.is-mejor .djc-num { padding-left: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trading-journal .tecla.djc-dia.is-mejor::before,
+  .trading-journal .tecla.djc-dia > .djc-estrella,
+  .trading-journal .tecla.djc-dia > .djc-estrella::after { animation: none; }
+}
+
+/* El mejor día es DORADO, no verde ni rojo (30-11-2026, pedido por el
+   admin): oro sólido de fondo, canto de oro oscuro, todo el texto en tinta
+   (sobre amarillo, el blanco no llega al contraste) y los puntos y la nota
+   también en tinta. El halo y el brillo se quedan. */
+.trading-journal .tecla.djc-dia.is-mejor {
+  --c: var(--amarillo);
+  --o: var(--amarillo-o);
+  background:
+    linear-gradient(150deg, color-mix(in srgb, #fff 30%, var(--amarillo)) 0%, var(--amarillo) 45%, color-mix(in srgb, var(--amarillo) 82%, var(--naranja)) 100%);
+  color: var(--tinta);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 0 0 2px color-mix(in srgb, var(--amarillo-o) 35%, var(--amarillo)),
+    0 var(--h) 0 var(--amarillo-o),
+    0 0 0 5px color-mix(in srgb, var(--amarillo) 28%, transparent),
+    0 14px 26px -10px color-mix(in srgb, var(--amarillo-o) 60%, transparent);
+}
+
+.djc-dia.is-mejor .djc-num,
+.djc-dia.is-mejor .djc-pnl,
+.djc-dia.is-mejor .djc-con-nota { color: var(--tinta); }
+
+.djc-dia.is-mejor .djc-puntos i { background: var(--tinta); box-shadow: none; }
+.djc-dia.is-mejor .djc-punto { background: var(--tinta); }
+
+/* La estrella, que ya no se pierde sobre el oro: borde blanco más marcado. */
+.trading-journal .tecla.djc-dia.is-mejor > .djc-estrella { box-shadow: 0 0 0 2px var(--amarillo-o), 0 8px 14px -6px rgba(29, 27, 51, 0.5); }
+
+/* La estrella del mejor día, un pelo más pequeña (30-11-2026). */
+.trading-journal .tecla.djc-dia > .djc-estrella { top: -10px; left: -8px; width: 27px; height: 27px; border-width: 2.5px; }
+.trading-journal .tecla.djc-dia > .djc-estrella svg { width: 13px; height: 13px; }
+.djc-dia.is-mejor .djc-num { padding-left: 16px; }
+
+@container djc (max-width: 600px) {
+  .trading-journal .tecla.djc-dia > .djc-estrella { top: -7px; left: -5px; width: 20px; height: 20px; border-width: 2px; }
+  .trading-journal .tecla.djc-dia > .djc-estrella svg { width: 10px; height: 10px; }
+  .djc-dia.is-mejor .djc-num { padding-left: 9px; }
+}
+
+/* ── El «+» de los días vacíos, que se vea que se pulsa (30-11-2026) ──────
+   Pedido por el admin: era un cuadradito gris casi invisible. Ahora es una
+   teclita azul suave con borde a trazos (el hueco «para rellenar» de un
+   cuaderno) y su canto; al pasar el ratón se rellena de azul y gira. El
+   de HOY va ya en azul y late despacio: es donde toca
+   apuntar. */
+.djc-dia .djc-mas {
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--azul) 9%, var(--papel));
+  color: var(--azul-o);
+  opacity: 1;
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--azul) 30%, var(--papel)),
+    0 2px 0 color-mix(in srgb, var(--azul) 26%, var(--papel));
+  outline: 2px dashed color-mix(in srgb, var(--azul) 26%, transparent);
+  outline-offset: 3px;
+}
+
+.djc-dia .djc-mas svg { width: 15px; height: 15px; }
+
+@media (hover: hover) {
+  .djc-dia:hover .djc-mas {
+    background: var(--azul);
+    color: #fff;
+    box-shadow: 0 3px 0 var(--azul-o);
+    outline-color: color-mix(in srgb, var(--azul) 45%, transparent);
+    transform: scale(1.1) rotate(90deg);
+  }
+}
+
+/* Hoy, vacío: el «+» ya en azul, latiendo despacio. */
+.djc-dia.is-hoy .djc-mas {
+  background: var(--azul);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--azul-o);
+  animation: djc-mas-late 2.4s ease-in-out infinite;
+}
+
+@keyframes djc-mas-late {
+  0%, 100% { outline-offset: 3px; outline-color: color-mix(in srgb, var(--azul) 35%, transparent); }
+  50% { outline-offset: 6px; outline-color: color-mix(in srgb, var(--azul) 10%, transparent); }
+}
+
+/* Los fines de semana, un punto más discretos (se opera menos). */
+.djc-dia.is-finde .djc-mas { opacity: 0.75; }
+
+@container djc (max-width: 599px) {
+  .djc-dia .djc-mas { width: 20px; height: 20px; border-radius: 7px; outline-offset: 2px; outline-width: 1.5px; }
+  .djc-dia .djc-mas svg { width: 11px; height: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .djc-dia.is-hoy .djc-mas { animation: none; }
+}
+
+/* El «+» de hoy, más legible (30-11-2026): más grande, el «+» blanco más
+   gordo y un aro azul claro bien separado en vez del trazo que se
+   emborronaba con el azul. */
+.djc-dia.is-hoy .djc-mas {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  outline: 0;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 3px 0 var(--azul-o),
+    0 0 0 4px var(--papel),
+    0 0 0 7px color-mix(in srgb, var(--azul) 28%, var(--papel));
+  animation: djc-mas-hoy 2.4s ease-in-out infinite;
+}
+
+.djc-dia.is-hoy .djc-mas svg { width: 20px; height: 20px; stroke-width: 3.4; }
+
+@keyframes djc-mas-hoy {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.08; }
+}
+
+@container djc (max-width: 599px) {
+  .djc-dia.is-hoy .djc-mas { width: 24px; height: 24px; border-radius: 8px; box-shadow: 0 2px 0 var(--azul-o), 0 0 0 2px var(--papel), 0 0 0 4px color-mix(in srgb, var(--azul) 28%, var(--papel)); }
+  .djc-dia.is-hoy .djc-mas svg { width: 14px; height: 14px; }
+}
+
+/* Hoy: sin aro ni contorno, solo la tecla azul y una pulsación muy suave
+   (30-11-2026, pedido por el admin). */
+.djc-dia.is-hoy .djc-mas {
+  outline: 0;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 3px 0 var(--azul-o);
+  animation: djc-mas-suave 3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes djc-mas-suave {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.05; }
+}
+
+@container djc (max-width: 599px) {
+  .djc-dia.is-hoy .djc-mas { box-shadow: 0 2px 0 var(--azul-o); }
+}
+
+/* ── Las semanas, rehechas de cero (30-11-2026, pedido por el admin) ──────
+   Cada semana es una ficha con:
+     · su número en una etiqueta («S45») y cuántos días operaste;
+     · el resultado en Fraunces, de su color;
+     · una tira de siete puntitos, de lunes a domingo, del color de cada día
+       (verde, rojo, cielo si fue breakeven, vacío si no operaste);
+     · y abajo, las operaciones y el acierto.
+   La semana con operaciones va en el pastel de su signo, con borde y canto;
+   la vacía, en papel con contorno a trazos y la nota a mano. */
+.djc-semana {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 12px;
+  background: color-mix(in srgb, var(--sg, var(--azul)) 10%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--sg, var(--azul)) 28%, var(--papel)),
+    0 4px 0 color-mix(in srgb, var(--sg, var(--azul)) 34%, var(--papel));
 }
 
-.djc-cuenta {
-  font-size: 12.5px;
+.djc-semana-n {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.djc-semana-n b {
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--sg, var(--azul)) 35%, var(--papel));
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--sg, var(--azul)) 55%, var(--tinta));
+}
+
+.djc-semana-dias-n {
+  font-size: 11px;
   font-weight: 800;
+  color: var(--tinta-2);
+}
+
+.djc-semana .djc-semana-pnl { font-size: 18px; line-height: 1.05; }
+
+.djc-semana-vacia {
+  font-family: var(--letra-mano);
+  font-size: 17px;
+  line-height: 1.1;
   color: var(--tinta-3);
 }
 
-.djc-cuenta.is-cerca { color: var(--coral-o); }
-
-.djc-nota-error {
-  font-size: 13.5px;
-  font-weight: 800;
-  color: var(--coral-o);
+/* La tira de los siete días. */
+.djc-semana-tira {
+  display: inline-flex;
+  gap: 4px;
 }
 
-/* ── Movimiento reducido ── */
+.djc-semana-tira i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 1.5px var(--gris-o);
+}
+
+.djc-semana-tira i[class*="djc-"] {
+  background: var(--sg);
+  box-shadow: 0 1.5px 0 color-mix(in srgb, var(--sg) 60%, var(--tinta));
+}
+
+.djc-semana-tira i.is-fuera { opacity: 0.3; box-shadow: inset 0 0 0 1.5px var(--gris); }
+
+.djc-semana-meta { font-size: 12px; font-weight: 700; color: var(--tinta-2); }
+.djc-semana-meta b { font-weight: 900; color: var(--tinta); }
+
+/* La vacía. */
+.djc-semana.is-quieta {
+  background: transparent;
+  box-shadow: none;
+  border: 2px dashed color-mix(in srgb, var(--azul) 18%, var(--gris));
+}
+
+.djc-semana.is-quieta .djc-semana-n b { box-shadow: inset 0 0 0 1.5px var(--gris); color: var(--tinta-3); }
+
+/* En el ordenador, una columna: los cuatro pisos uno debajo de otro. */
+@container djc (min-width: 800px) {
+  .djc-semana,
+  .djc-semana.is-quieta {
+    align-items: stretch;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 12px 11px;
+    border-radius: 16px;
+  }
+
+  .djc-semana-n { justify-content: space-between; }
+  .djc-semana-tira { justify-content: space-between; margin-top: 2px; }
+  .djc-semana-tira i { width: auto; flex: 1 1 0; max-width: 11px; aspect-ratio: 1; height: auto; }
+}
+
+/* ── La leyenda, sutil y minimalista (30-11-2026) ─────────────────────────
+   Pedido por el admin: que acompañe sin llamar la atención. Letra pequeña y
+   clara, muestras de 10 px, sin borde a trazos encima (el calendario ya
+   acaba ahí) y un puntito fino entre marca y marca, centrada. */
+.djc-leyenda {
+  justify-content: center;
+  gap: 6px 0;
+  margin-top: 18px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--tinta-3);
+}
+
+.djc-leyenda li { gap: 6px; }
+
+.djc-leyenda li + li::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  margin: 0 12px;
+  border-radius: 50%;
+  background: var(--gris-o);
+}
+
+.djc-leyenda .djc-muestra {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--sg);
+  box-shadow: none;
+}
+
+.djc-leyenda .djc-muestra--mejor {
+  background: linear-gradient(150deg, color-mix(in srgb, #fff 30%, var(--amarillo)), var(--amarillo) 50%, color-mix(in srgb, var(--amarillo) 82%, var(--naranja)));
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--amarillo-o) 40%, transparent);
+}
+
+.djc-leyenda .djc-puntos i { width: 6px; height: 6px; }
+.djc-leyenda svg { color: var(--tinta-3); }
+
+.djc-leyenda .djc-leyenda-mas {
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
+  background: var(--azul);
+  color: #fff;
+}
+
+.djc-leyenda .djc-leyenda-mas svg { color: #fff; }
+
+/* La leyenda, separada de los últimos días por un renglón a puntos y más
+   aire (30-11-2026). */
+.djc-leyenda {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 2px dashed color-mix(in srgb, var(--azul) 22%, var(--gris));
+}
+
+/* ══ VISTA AÑO (simplificada el 30-11-2026, pedido por el admin) ═══════════
+   Solo los doce meses: cada uno, una hoja de papel con su nombre, sus
+   cuadraditos (uno por día, del color de su resultado; más intenso cuanto
+   más ganó o perdió) y abajo lo que ganó o perdió. El mejor mes, en oro. */
+.djc-hojitas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.djc-hojita {
+  --borde: var(--gris);
+  --canto: var(--gris-o);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 14px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: var(--puntero-mano, pointer);
+  box-shadow: inset 0 0 0 2px var(--borde), 0 4px 0 var(--canto);
+  transition: transform 0.25s var(--muelle), box-shadow 0.25s ease;
+}
+.djc-hojita.djc-gana,
+.djc-hojita.djc-pierde,
+.djc-hojita.djc-be {
+  --borde: var(--sg-o);
+  --canto: var(--sg-o);
+  background: linear-gradient(180deg, var(--sg-s) 0, var(--papel) 70%);
+}
+.djc-hojita.is-ahora { --borde: var(--azul); }
+
+@media (hover: hover) {
+  .djc-hojita:hover { transform: translateY(-3px); }
+}
+.djc-hojita:active { transform: translateY(2px); box-shadow: inset 0 0 0 2px var(--borde), 0 2px 0 var(--canto); }
+.djc-hojita:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+.djc-hojita-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.djc-hojita-mes {
+  font-family: var(--letra-titular);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.djc-hojita.is-quieta .djc-hojita-mes { color: var(--tinta-2); }
+.djc-hojita-ahora {
+  font-family: var(--letra-mano);
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--azul-o);
+}
+
+/* Los cuadraditos: siete columnas, una por día de la semana. */
+.djc-hojita-dias {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+.djc-hojita-dias i {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--fondo);
+  box-shadow: inset 0 0 0 1px var(--gris);
+}
+.djc-hojita-dias i.is-hueco { background: none; box-shadow: none; }
+.djc-hojita-dias i.djc-gana,
+.djc-hojita-dias i.djc-pierde,
+.djc-hojita-dias i.djc-be {
+  background: color-mix(in srgb, var(--sg) calc(var(--intensidad, 1) * 100%), #fff);
+  box-shadow: none;
+}
+
+/* Lo que ganó o perdió, y en cuántas operaciones. */
+.djc-hojita-pie {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--gris);
+}
+.djc-hojita-pnl {
+  font-family: var(--letra-titular);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.djc-hojita.is-quieta .djc-hojita-pnl { color: var(--tinta-3); }
+.djc-hojita-pie small { font-size: 0.74rem; font-weight: 700; color: var(--tinta-2); white-space: nowrap; }
+
+/* El mejor mes: dorado entero, con su estrella y su brillo. */
+.djc-hojita.is-mejor {
+  --borde: var(--amarillo);
+  --canto: color-mix(in srgb, var(--amarillo) 70%, var(--amarillo-o));
+  z-index: 1;
+  overflow: visible;
+  background: linear-gradient(160deg, #fff6cc 0%, color-mix(in srgb, var(--amarillo) 30%, #fff) 55%, #fff3c4 100%);
+  box-shadow:
+    inset 0 0 0 2.5px var(--amarillo),
+    0 4px 0 var(--canto),
+    0 0 0 5px color-mix(in srgb, var(--amarillo) 22%, transparent),
+    0 14px 26px -10px color-mix(in srgb, var(--amarillo-o) 55%, transparent);
+}
+.djc-hojita.is-mejor .djc-hojita-mes { color: color-mix(in srgb, var(--amarillo-o) 70%, var(--tinta)); }
+.djc-hojita.is-mejor .djc-hojita-pie { border-top-color: color-mix(in srgb, var(--amarillo) 55%, #fff); }
+.djc-hojita.is-mejor .djc-hojita-pnl { color: color-mix(in srgb, var(--amarillo-o) 85%, var(--tinta)); }
+.djc-hojita.is-mejor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.75) 48%, transparent 60%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  pointer-events: none;
+  animation: djc-brillo-mejor 4.5s ease-in-out 1s infinite;
+}
+.djc-hojita.is-mejor > .djc-estrella {
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+  background: radial-gradient(circle at 35% 30%, #fff3b0 0%, var(--amarillo) 45%, color-mix(in srgb, var(--amarillo) 70%, var(--naranja)) 100%);
+  color: color-mix(in srgb, var(--amarillo-o) 70%, var(--tinta));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--amarillo-o) 60%, transparent), 0 8px 14px -6px rgba(29, 27, 51, 0.5);
+  transform: rotate(14deg);
+}
+.djc-hojita.is-mejor > .djc-estrella svg { width: 15px; height: 15px; }
+
+@media (max-width: 900px) {
+  .djc-hojitas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+}
+@media (max-width: 620px) {
+  .djc-hojitas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .djc-hojita { padding: 12px 11px 10px; gap: 10px; }
+  .djc-hojita-mes, .djc-hojita-pnl { font-size: 1rem; }
+  .djc-hojita-pie { flex-direction: column; align-items: flex-start; gap: 3px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .djc-estrella,
-  .djc-dia.is-hoy .djc-num::after,
-  .djc-ab i { animation: none; }
+  .djc-hojita { transition: none; }
+  .djc-hojita.is-mejor::before { animation: none; }
+}
+
+/* ── El resumen del año (30-11-2026, «mejora textos y mini tarjetas») ──────
+   Las mismas fichas que el del mes, con dos ajustes: el nombre del mejor mes
+   no se parte nunca (cabe en una línea, más pequeño) y su ficha es dorada,
+   como el mejor mes de la rejilla. */
+
+.djc-resumen .djc-dato .dj-cifra.djc-dato-mes {
+  font-size: 1.2rem;
+  line-height: 1.1;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+}
+
+.djc-resumen--anio .djc-dato--mejor.is-mejor {
+  background: linear-gradient(160deg, #fff6cc 0%, color-mix(in srgb, var(--amarillo) 28%, #fff) 100%);
+  box-shadow:
+    inset 0 0 0 2.5px var(--amarillo),
+    0 4px 0 color-mix(in srgb, var(--amarillo) 70%, var(--amarillo-o));
+}
+.djc-resumen--anio .djc-dato--mejor.is-mejor .dj-cifra { color: color-mix(in srgb, var(--amarillo-o) 80%, var(--tinta)); }
+
+@container djc (min-width: 980px) {
+  .djc-resumen--anio .djc-dato--mejor .dj-cifra.djc-dato-mes { font-size: 1.3rem; }
+}
+
+/* ── El resumen en el móvil, más corto (30-11-2026, pedido por el admin) ────
+   Fuera Operaciones y Días (o Meses) en verde. Quedan cuatro: el resultado
+   a todo lo ancho, acierto y mejor día (o mes) lado a lado, y el ánimo
+   debajo, también a todo lo ancho. */
+@media (max-width: 640px) {
+  .djc-resumen .djc-dato--ops,
+  .djc-resumen .djc-dato--verde { display: none; }
+
+  .djc-resumen .djc-franja {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .djc-resumen .djc-dato--total,
+  .djc-resumen .djc-dato--animo { grid-column: 1 / -1; }
+  .djc-resumen .djc-dato--acierto,
+  .djc-resumen .djc-dato--mejor { grid-column: auto; }
+
+  .djc-resumen .djc-dato--animo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+  .djc-resumen .djc-dato--animo .djc-dato-mano { flex-basis: 100%; }
+}
+
+/* ══ EL CALENDARIO EN EL MÓVIL, otra estructura (30-11-2026, pedido por el
+   admin: «lo más complicado; que casi todo salga en un popup») ═════════════
+   La hoja se queda en lo mínimo: siete columnas de casillas cuadradas, cada
+   una solo con su número y el color de su resultado (verde, rojo o cielo;
+   el mejor día, en oro; hoy, con su aro azul). Sin caras, puntos, «+»,
+   notas ni filas de semana: todo eso sale en la ventana al pulsar el día,
+   que ahora también trae el resumen de su semana. Un día sin operaciones
+   abre directamente el formulario en esa fecha. */
+.djc-v-semana { display: none; }
+
+@media (max-width: 640px) {
+  /* Fuera la columna y las filas de semana. */
+  .djc-cols { grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 6px; }
+  .djc-dias-sem .djc-dias-sem-tot,
+  .djc-semana { display: none !important; }
+  .djc-rejilla { row-gap: 6px; }
+
+  /* La casilla: un cuadrado con su número. */
+  .trading-journal .tecla.djc-dia,
+  .djc-dia.is-futuro {
+    --h: 3px;
+    display: grid;
+    grid-template: none / none;
+    grid-template-areas: none;
+    place-items: center;
+    aspect-ratio: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 11px;
+  }
+  .djc-dia .djc-num,
+  .djc-dia.is-futuro .djc-num {
+    grid-area: auto;
+    justify-self: center;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1;
+  }
+  .djc-dia.is-mejor .djc-num { padding: 0; }
+
+  .djc-emoji,
+  .djc-pnl,
+  .djc-dia .djc-puntos,
+  .djc-punto,
   .djc-mas,
-  .djc-cara-tecla .djc-cara { transition: none; }
+  .djc-con-nota { display: none !important; }
+
+  /* Con operaciones: relleno del color de su resultado, bien visible. */
+  .trading-journal .tecla.djc-dia.djc-gana,
+  .trading-journal .tecla.djc-dia.djc-pierde,
+  .trading-journal .tecla.djc-dia.djc-be {
+    background: color-mix(in srgb, var(--sg) 30%, #fff);
+    box-shadow: inset 0 0 0 2px var(--sg-o), 0 var(--h) 0 var(--sg-o);
+  }
+  .djc-dia.djc-gana .djc-num { color: color-mix(in srgb, var(--sube) 70%, var(--tinta)); }
+  .djc-dia.djc-pierde .djc-num { color: color-mix(in srgb, var(--baja) 70%, var(--tinta)); }
+  .djc-dia.djc-be .djc-num { color: var(--cielo-o); }
+
+  /* Sin operaciones: papel con un borde fino; futuros, más apagados. */
+  .trading-journal .tecla.djc-dia.is-vacio {
+    background: var(--papel);
+    box-shadow: inset 0 0 0 1.5px var(--gris), 0 var(--h) 0 var(--gris);
+  }
+  .djc-dia.is-futuro { background: var(--fondo); box-shadow: none; opacity: 0.6; }
+
+  /* Hoy: su aro azul alrededor de la casilla, sin el círculo del número. */
+  .djc-dia.is-hoy .djc-num::after { display: none; }
+  .trading-journal .tecla.djc-dia.is-hoy { outline: 2.5px solid var(--azul); outline-offset: 2px; }
+
+  /* El mejor día: oro entero y su estrellita en la esquina. */
+  .trading-journal .tecla.djc-dia.is-mejor {
+    background: linear-gradient(150deg, #fff3b0, var(--amarillo));
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--amarillo) 70%, var(--amarillo-o)), 0 var(--h) 0 color-mix(in srgb, var(--amarillo) 60%, var(--amarillo-o));
+  }
+  .djc-dia.is-mejor .djc-num { color: color-mix(in srgb, var(--amarillo-o) 80%, var(--tinta)); }
+  .trading-journal .tecla.djc-dia > .djc-estrella {
+    top: -7px;
+    left: auto;
+    right: -6px;
+    width: 18px;
+    height: 18px;
+    border-width: 2px;
+    animation: none;
+  }
+  .trading-journal .tecla.djc-dia > .djc-estrella svg { width: 9px; height: 9px; }
+  .trading-journal .tecla.djc-dia > .djc-estrella::after { display: none; }
+
+  /* La leyenda, solo los colores. */
+  .djc-leyenda li:nth-child(n + 5) { display: none; }
+
+  /* El resumen de la semana, dentro de la ventana del día. */
+  .djc-v-semana {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--sg-s, var(--fondo));
+    box-shadow: inset 0 0 0 2px var(--sg-o, var(--gris));
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--tinta-2);
+  }
+  .djc-v-semana b {
+    padding: 2px 7px;
+    border-radius: 7px;
+    background: var(--papel);
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--tinta);
+  }
+  .djc-v-semana strong { font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; }
+  .djc-v-semana small { margin-left: auto; font-size: 12px; font-weight: 800; }
+}
+
+/* ── El pie del calendario en el móvil, simplificado (30-11-2026) ──────────
+   Una sola fila, sin renglón a puntos encima ni puntitos entre marcas: solo
+   las cuatro muestras con su palabra, pequeñas y repartidas a lo ancho. */
+@media (max-width: 640px) {
+  .djc-leyenda {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0 8px;
+    margin-top: 16px;
+    padding: 0 2px;
+    border-top: 0;
+    font-size: 11px;
+  }
+  .djc-leyenda li { gap: 5px; white-space: nowrap; }
+  .djc-leyenda li + li::before { display: none; }
+  .djc-leyenda .djc-muestra { width: 9px; height: 9px; }
 }

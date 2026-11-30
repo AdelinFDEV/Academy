@@ -82,7 +82,7 @@ export function TjSegmented<T extends string>({
 }: {
   value: T;
   onChange: (v: T) => void;
-  options: { value: T; label: string }[];
+  options: { value: T; label: string; icono?: React.ReactNode }[];
   label: string;
   className?: string;
 }) {
@@ -99,7 +99,8 @@ export function TjSegmented<T extends string>({
           className={o.value === value ? "is-activa" : undefined}
           onClick={() => onChange(o.value)}
         >
-          {o.label}
+          {o.icono}
+          <span className="dj-seg-texto">{o.label}</span>
         </Tecla>
       ))}
     </div>

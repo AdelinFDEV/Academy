@@ -1,0 +1,152 @@
+/*
+ * La medalla de los logros (Medalla.tsx), desde el 30-11-2026 el dibujo de
+ * todos los logros de la web. Su tono (`is-<tono>`) pone el metal o el color:
+ *   --m1 / --m2 / --m3   el degradado del disco, de la luz a la sombra
+ *   --mi                 el icono grabado     --ms  su filo de luz o de sombra
+ *   --mc                 el color de acento (barras, aros, ondas)
+ *   --cinta / --cinta-b  las dos colas de la cinta
+ *
+ * 🔴 Por sí sola está QUIETA. Se mueve si quien la usa lo decide:
+ *   · `is-viva`   flota y le cruza un brillo cada pocos segundos (conseguida);
+ *   · `is-recien` salta, gira y le cruza un brillo, una sola vez (al desbloquear).
+ */
+
+.mdl {
+  /* Apagada: sin conseguir. */
+  --m1: #f4f5fb; --m2: #d9dcec; --m3: #b3b9d1;
+  --mi: #8d94b3;
+  --ms: rgba(255, 255, 255, 0.6);
+  --mc: var(--gris-o);
+  --cinta: #c9cde0; --cinta-b: #b5bad2;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 76px;
+  aspect-ratio: 100 / 118;
+  line-height: 0;
+}
+.mdl.is-mini { width: 38px; }
+.mdl.is-peq { width: 64px; }
+.mdl.is-grande { width: 104px; }
+
+/* ── Los metales: los niveles de los hitos del Diario. ── */
+.mdl.is-bronce { --m1: #ffd9b5; --m2: #e0935a; --m3: #a8591f; --mi: #6a3210; --mc: #d98248; --cinta: var(--coral); --cinta-b: #e2526a; }
+.mdl.is-plata { --m1: #ffffff; --m2: #d3d9e8; --m3: #8e99b8; --mi: #48526f; --mc: #97a2c2; --cinta: var(--azul); --cinta-b: var(--azul-o); }
+.mdl.is-oro { --m1: #fff4b0; --m2: #ffd23f; --m3: #dc9a00; --mi: #7a5200; --mc: #f5b800; --cinta: var(--naranja); --cinta-b: #e0700a; }
+.mdl.is-platino { --m1: #f6fdff; --m2: #b6e2ea; --m3: #68a4b6; --mi: #1f5869; --mc: #5fb3c6; --cinta: var(--lila); --cinta-b: var(--lila-o); }
+.mdl.is-diamante { --m1: #eefcff; --m2: #8fdcff; --m3: #7b6bff; --mi: #2a2f90; --mc: #5c8dff; --cinta: var(--cielo); --cinta-b: #1a9fd6; }
+
+/* ── Los colores del cuaderno: la categoría del logro. ── */
+.mdl.is-naranja { --m1: #ffd9ac; --m2: #ff9a3d; --m3: #d96500; --mi: #6e2f00; --mc: var(--naranja); --cinta: var(--azul); --cinta-b: var(--azul-o); }
+.mdl.is-amarillo { --m1: #fff4b0; --m2: #ffd23f; --m3: #dc9a00; --mi: #7a5200; --mc: #f5b800; --cinta: var(--naranja); --cinta-b: #e0700a; }
+.mdl.is-menta { --m1: #c2f5dd; --m2: #3fd197; --m3: #17895c; --mi: #0b4830; --mc: var(--menta); --cinta: var(--lila); --cinta-b: var(--lila-o); }
+.mdl.is-cielo { --m1: #cdf1ff; --m2: #45c8f8; --m3: #0f7fb0; --mi: #063f59; --mc: var(--cielo); --cinta: var(--naranja); --cinta-b: #e0700a; }
+.mdl.is-lila { --m1: #ddd5ff; --m2: #9b89ff; --m3: #6450e0; --mi: #fff; --ms: rgba(40, 24, 130, 0.45); --mc: var(--lila); --cinta: var(--amarillo); --cinta-b: #f0b400; }
+.mdl.is-azul { --m1: #c5cbff; --m2: #6471ff; --m3: #2f3cc9; --mi: #fff; --ms: rgba(20, 28, 130, 0.5); --mc: var(--azul); --cinta: var(--amarillo); --cinta-b: #f0b400; }
+.mdl.is-coral { --m1: #ffd0d7; --m2: #ff7a8e; --m3: #c63a55; --mi: #fff; --ms: rgba(120, 20, 45, 0.45); --mc: var(--coral); --cinta: var(--azul); --cinta-b: var(--azul-o); }
+
+.mdl-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mdl-cinta { fill: var(--cinta); }
+.mdl-cinta--b { fill: var(--cinta-b); }
+.mdl-sombra { fill: color-mix(in srgb, var(--m3) 70%, var(--tinta)); }
+.mdl-aro { fill: none; stroke: color-mix(in srgb, var(--m3) 80%, var(--tinta)); stroke-width: 1.6; opacity: 0.55; }
+.mdl-hueco { fill: color-mix(in srgb, var(--m1) 55%, transparent); stroke: color-mix(in srgb, #fff 70%, transparent); stroke-width: 1.2; }
+.mdl-reflejo { fill: #fff; opacity: 0.5; }
+.mdl-brillo { fill: #fff; opacity: 0; transform: skewX(-20deg); }
+.mdl.is-apagada .mdl-reflejo { opacity: 0.3; }
+
+/* El icono, centrado en el disco (su centro está al 50 % · 40,7 %). Se coloca
+   sin `transform`, para que quien la use pueda animarlo. */
+.mdl-icono {
+  position: absolute;
+  left: 31%;
+  top: 24.6%;
+  display: grid;
+  place-items: center;
+  width: 38%;
+  aspect-ratio: 1;
+  color: var(--mi);
+  filter: drop-shadow(0 1px 0 var(--ms));
+}
+.mdl-icono > svg { width: 100%; height: 100%; stroke-width: 2.3; }
+.mdl.is-mini .mdl-icono > svg { stroke-width: 2.6; }
+.mdl.is-apagada .mdl-icono { opacity: 0.6; }
+
+/* El súper hito lleva su dibujo en vez de un icono: llena el disco y asoma. */
+.mdl-icono .icono-superhito { width: 215%; max-width: none; height: auto; }
+.mdl.is-apagada .icono-superhito { filter: grayscale(1); }
+
+.mdl-candado {
+  position: absolute;
+  right: 6%;
+  top: 56%;
+  display: grid;
+  place-items: center;
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: #fff;
+  box-shadow: 0 0 0 2.5px var(--papel);
+}
+.mdl-candado > svg { width: 52%; height: 52%; }
+
+/* Diamante y logros especiales: un destello fijo, dibujado, en la esquina. */
+.mdl.is-diamante:not(.is-mini)::after,
+.mdl.is-especial:not(.is-mini)::after {
+  content: "";
+  position: absolute;
+  right: 4%;
+  top: 2%;
+  width: 22%;
+  aspect-ratio: 1;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  filter: drop-shadow(0 0 4px var(--m2));
+}
+.mdl.is-especial:not(.is-diamante)::after { background: var(--amarillo); filter: drop-shadow(0 0 3px #fff) drop-shadow(0 1px 0 var(--amarillo-o)); }
+
+/* ── El movimiento, solo si se pide. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .mdl.is-viva:not(.is-recien) { animation: mdl-flota 4.2s ease-in-out infinite; }
+  .mdl.is-viva:not(.is-recien) .mdl-brillo { animation: mdl-barrido-bucle 4.2s ease-in-out infinite; }
+
+  .mdl.is-recien { animation: mdl-salto 1.1s cubic-bezier(0.22, 1.3, 0.36, 1) 0.25s both; }
+  .mdl.is-recien .mdl-brillo { animation: mdl-barrido 0.9s ease-out 1.1s both; }
+  .mdl.is-recien::before {
+    content: "";
+    position: absolute;
+    left: 10%;
+    top: 6.8%;
+    width: 80%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 3px solid var(--mc);
+    opacity: 0;
+    animation: mdl-onda 1s ease-out 0.7s 2 both;
+  }
+}
+@keyframes mdl-flota {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+@keyframes mdl-barrido-bucle {
+  0%, 55% { transform: translateX(0) skewX(-20deg); opacity: 0; }
+  62% { opacity: 0.7; }
+  85%, 100% { transform: translateX(190px) skewX(-20deg); opacity: 0; }
+}
+@keyframes mdl-salto {
+  0% { transform: scale(0.3) rotate(-200deg); opacity: 0; }
+  55% { transform: scale(1.2) rotate(8deg); opacity: 1; }
+  75% { transform: scale(0.95) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+@keyframes mdl-barrido {
+  0% { transform: translateX(0) skewX(-20deg); opacity: 0; }
+  20% { opacity: 0.75; }
+  100% { transform: translateX(190px) skewX(-20deg); opacity: 0; }
+}
+@keyframes mdl-onda {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  100% { transform: scale(1.9); opacity: 0; }
+}

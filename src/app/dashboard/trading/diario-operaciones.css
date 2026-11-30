@@ -1004,3 +1004,524 @@
   .djo-abrir svg,
   .dj-pegatina.djh-pegatina { transition: none; }
 }
+
+/* ══ Las dos tarjetas finales del Resumen, rehechas (30-11-2026) ══════════ */
+
+/* ── Últimas operaciones ── */
+.djo-ultimas-cab {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.djo-ultimas-cab > div { display: grid; gap: 3px; }
+.djo-ultimas-cab .dj-etq { font-size: 11px; color: var(--tinta-3); }
+.djo-ultimas-cab h3 { font-size: clamp(1.35rem, 2.2vw, 1.6rem); }
+
+/* «Ver las 6», discreta: texto azul en una cápsula suave. */
+.trading-journal .tecla.djo-ver-todas {
+  --h: 2px;
+  height: 34px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--azul) 9%, var(--papel));
+  color: var(--azul-o);
+  font-size: 12px;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--azul) 22%, var(--papel));
+}
+
+@media (hover: hover) {
+  .trading-journal .tecla.djo-ver-todas:hover { background: var(--azul); color: #fff; transform: none; box-shadow: 0 2px 0 var(--azul-o); }
+}
+
+.djo-ultimas-lista { gap: 8px; }
+
+/* Cada operación, en el pastel de su resultado, sin el contorno negro. */
+.trading-journal .tecla.djo-ultima {
+  --tc: var(--tinta-3);
+  --h: 3px;
+  --o: color-mix(in srgb, var(--tc) 38%, var(--papel));
+  margin-bottom: 3px;
+  padding: 9px 14px 9px 10px;
+  border: 0;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--tc) 8%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--tc) 24%, var(--papel)),
+    0 var(--h) 0 var(--o);
+}
+
+.trading-journal .tecla.djo-ultima.tone-win { --tc: var(--sube); }
+.trading-journal .tecla.djo-ultima.tone-loss { --tc: var(--baja); }
+.trading-journal .tecla.djo-ultima.tone-be { --tc: var(--cielo); }
+
+@media (hover: hover) {
+  .trading-journal .tecla.djo-ultima:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--tc) 40%, var(--papel)),
+      0 calc(var(--h) + 1px) 0 var(--o);
+  }
+}
+
+.djo-ultima .djo-taco { transform: rotate(-3deg); }
+.djo-ultima .djo-par { font-size: 1.02rem; }
+
+.djo-ultima-cifras .dj-cifra { font-size: 1.15rem; }
+
+.djo-ultima-cifras .djo-r {
+  padding: 1px 7px;
+  border-radius: 7px;
+  background: var(--papel);
+  font-size: 11.5px;
+}
+
+/* El pie: la nota, la mini tira y el balance. */
+.djo-ultimas-pie {
+  margin-top: auto;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--azul) 6%, var(--fondo));
+}
+
+.djo-ultimas-resumen { display: inline-flex; align-items: center; gap: 12px; }
+.djo-ultimas-resumen .dj-nota { font-size: 18px; }
+
+.djo-ultimas-tira { display: inline-flex; gap: 4px; }
+
+.djo-ultimas-tira i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--tinta-3);
+}
+
+.djo-ultimas-tira i.tone-win { background: var(--sube); }
+.djo-ultimas-tira i.tone-loss { background: var(--baja); }
+.djo-ultimas-tira i.tone-be { background: var(--cielo); }
+
+.djo-ultimas-balance .dj-chip { background: var(--papel); }
+
+/* ── Próximo hito ── */
+.djh-teaser { gap: 14px; }
+
+.djh-teaser-cab {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.djh-teaser-cab > div { display: grid; gap: 3px; }
+.djh-teaser-cab .dj-etq { font-size: 11px; color: var(--tinta-3); }
+.djh-teaser-cab h3 { font-size: clamp(1.35rem, 2.2vw, 1.6rem); }
+
+.djh-teaser-cuenta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--amarillo) 22%, var(--papel));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--amarillo) 50%, var(--papel));
+  color: var(--amarillo-o);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.djh-teaser-cuenta b { font-family: var(--letra-titular); font-size: 15px; color: var(--tinta); }
+
+/* El principal, en su ficha amarilla. */
+.djh-teaser-principal {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--amarillo) 14%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--amarillo) 40%, var(--papel)),
+    0 4px 0 color-mix(in srgb, var(--amarillo) 50%, var(--papel));
+}
+
+.djh-teaser-principal .djh-teaser-cuerpo { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+
+.djh-teaser-pct {
+  font-family: var(--letra-titular);
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--amarillo-o);
+}
+
+.djh-teaser-pct small { font-size: 0.5em; margin-left: 1px; }
+
+.djh-teaser-barra { height: 12px; background: rgba(255, 255, 255, 0.9); }
+
+.djh-teaser-principal .djh-progreso { margin: 0; }
+.djh-teaser-principal .djh-progreso .dj-cifra { font-size: 1.3rem; }
+
+/* Los siguientes. */
+.djh-teaser-mas { display: grid; gap: 8px; }
+.djh-teaser-mas > .dj-etq { font-size: 11px; color: var(--tinta-3); }
+.djh-teaser-mas ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+.djh-teaser-mas li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(60px, 0.8fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 13px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px var(--gris);
+}
+
+.djh-teaser-mas-ic {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--azul-s);
+  color: var(--azul-o);
+}
+
+.djh-teaser-mas-nombre {
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--tinta);
+}
+
+.djh-teaser-mas-barra {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--gris);
+}
+
+.djh-teaser-mas-barra i { display: block; height: 100%; border-radius: inherit; background: var(--azul); }
+
+.djh-teaser-mas-cifra {
+  font-size: 12px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--tinta-2);
+}
+
+.djh-teaser-pie { margin-top: auto; }
+
+/* ══ OPERACIONES, REHECHA (30-11-2026) ════════════════════════════════════
+   TjTradeLog (prefijo `djo2-`). Una sola sección: cabecera, el balance de lo
+   que se ve en cuatro cifras, los filtros, la barra con el resultado y
+   ordenar/CSV, y la lista de 5 en 5 con paginación. */
+.djo2 { display: grid; gap: 16px; }
+.djo2-cab-ic { background: var(--menta); color: var(--tinta); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 0 var(--menta-o); }
+.djo2 .djv-cab-txt .dj-nota { color: var(--menta-o); }
+
+/* El balance: el P&L destacado y tres cifras más. */
+.djo2-balance {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.djo2-balance > div {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--fondo);
+  box-shadow: inset 0 0 0 2px var(--gris);
+}
+
+.djo2-balance > .is-pnl {
+  background: color-mix(in srgb, var(--menta) 12%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--menta) 30%, var(--papel)), 0 4px 0 color-mix(in srgb, var(--menta) 36%, var(--papel));
+}
+
+.djo2-balance .dj-etq { font-size: 10.5px; color: var(--tinta-3); }
+.djo2-balance .dj-cifra { margin: 0; font-size: 1.45rem; line-height: 1; }
+.djo2-balance .is-pnl .dj-cifra { font-size: 1.9rem; }
+
+/* La barra: resultado a la izquierda, ordenar y CSV a la derecha. */
+.djo2-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.djo2-resultados {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--azul) 9%, var(--papel));
+}
+
+.djo2-resultado {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--tinta-2);
+  cursor: var(--puntero-mano, pointer);
+}
+
+.djo2-resultado.is-on {
+  background: var(--papel);
+  color: var(--azul-o);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--azul) 22%, var(--papel)), 0 2px 0 color-mix(in srgb, var(--azul) 30%, var(--papel));
+}
+
+.djo2-cuenta {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  font-weight: 900;
+  text-align: center;
+  color: var(--tinta-2);
+}
+
+.djo2-resultado.is-on .djo2-cuenta { background: var(--azul-s); color: var(--azul-o); }
+
+.djo2-utiles { display: flex; align-items: center; gap: 8px; }
+
+.trading-journal .djo2-utiles .dj-select > .tecla {
+  --h: 0px;
+  height: 40px;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px var(--gris);
+  font-size: 13px;
+}
+
+.djo2-csv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--azul-s);
+  color: var(--azul-o);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: var(--puntero-mano, pointer);
+}
+
+.djo2-csv:disabled { opacity: 0.45; cursor: default; }
+
+@media (hover: hover) {
+  .djo2-csv:not(:disabled):hover { background: var(--azul); color: #fff; }
+  .djo2-resultado:not(.is-on):hover { color: var(--tinta); }
+}
+
+/* La lista: cada operación en su fila, teñida por su resultado. */
+.djo2-lista { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+.djo2-op {
+  --c: var(--tinta-3);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--c) 6%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 22%, var(--papel)), 0 3px 0 color-mix(in srgb, var(--c) 28%, var(--papel));
+}
+
+.djo2-op.tone-win { --c: var(--sube); }
+.djo2-op.tone-loss { --c: var(--baja); }
+.djo2-op.tone-be { --c: var(--cielo); }
+
+.djo2-linea {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.6fr) minmax(80px, 0.8fr) minmax(60px, 0.6fr) minmax(110px, 0.9fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px 10px 10px;
+  cursor: pointer;
+}
+
+.djo2-que { display: grid; gap: 3px; min-width: 0; }
+.djo2-que .djo-sub { display: flex; align-items: center; gap: 6px; }
+.djo2-cara { display: inline-flex; }
+.djo2-cara .djc-cara { width: 18px; height: 18px; }
+
+.djo2-dato { display: grid; gap: 1px; font-variant-numeric: tabular-nums; }
+.djo2-dato .djo-rot { font-size: 10px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-3); }
+.djo2-dato b { font-size: 14px; font-weight: 900; color: var(--tinta); }
+.djo2-dato.tone-win b { color: var(--sube); }
+.djo2-dato.tone-loss b { color: var(--baja); }
+.djo2-dato small { font-size: 11px; font-weight: 800; color: var(--tinta-3); }
+.djo2-dato small.is-exceso { padding: 0 5px; border-radius: 5px; background: var(--amarillo); color: var(--tinta); justify-self: start; }
+
+.djo2-pnl { display: grid; justify-items: end; gap: 3px; }
+.djo2-pnl .dj-cifra { font-size: 1.25rem; line-height: 1; white-space: nowrap; }
+
+.djo2-res {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--c);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.djo2-res.is-be { color: var(--cielo-o); }
+
+/* Los botones de la fila: pequeños y planos. */
+.djo2-acc { display: flex; gap: 4px; }
+
+.djo2-btn {
+  display: inline-grid;
+  grid-auto-flow: column;
+  place-items: center;
+  gap: 5px;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--tinta-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: inset 0 0 0 1.5px var(--gris);
+  cursor: var(--puntero-mano, pointer);
+}
+
+.djo2-btn.is-quitar { color: var(--baja); }
+.djo2-btn.is-borrar-ya { background: var(--baja); color: #fff; box-shadow: none; }
+.djo2-btn.is-abrir svg { transition: transform 0.3s var(--muelle); }
+.djo2-btn.is-abrir.is-on { background: var(--azul); color: #fff; box-shadow: none; }
+.djo2-btn.is-abrir.is-on svg { transform: rotate(180deg); }
+
+@media (hover: hover) {
+  .djo2-btn:not(.is-borrar-ya):not(.is-on):hover { background: var(--papel); color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--gris-o); }
+  .djo2-btn.is-quitar:hover { color: var(--baja); }
+}
+
+.djo2-op .djo-detalle-dentro { padding: 0 14px 14px; }
+.djo2-op .djo-confirma { margin: 0 12px 12px; }
+
+@media (max-width: 860px) {
+  .djo2-balance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .djo2-balance > .is-pnl { grid-column: 1 / -1; }
+  .djo2-linea { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .djo2-linea .djo2-dato { display: none; }
+  .djo2-acc { grid-column: 1 / -1; justify-content: flex-end; }
+}
+
+/* Las filas nuevas no llevan la línea a puntos de la lista antigua, y abierta
+   solo se marca con un aro azul suave. */
+.djo2-op.djo-op { border-bottom: 0; }
+.djo2-op.djo-op.is-abierta {
+  margin: 0;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--c) 6%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azul) 40%, var(--papel)), 0 3px 0 color-mix(in srgb, var(--azul) 30%, var(--papel));
+}
+
+/* ══ OPERACIONES EN EL MÓVIL, entera (30-11-2026, pedido por el admin) ══════
+   De arriba abajo:
+     · cabecera baja, como en las demás pestañas;
+     · el balance: el P&L a todo lo ancho y las otras tres cifras en una fila;
+     · el filtro de resultado a todo lo ancho, con sus cuatro opciones iguales;
+       debajo, ordenar (ocupa lo que queda) y el CSV, pequeño;
+     · cada operación, una tarjeta de dos pisos: la fecha a la izquierda, el
+       par con su dirección y la estrategia en medio, y a la derecha el P&L con
+       su resultado arriba y los tres botones pequeños debajo;
+     · el detalle, con sus fichas de dos en dos y más apretado;
+     · la paginación, compacta. */
+@media (max-width: 640px) {
+  .djo2 { gap: 14px; }
+
+  /* Cabecera. */
+  .djo2 > .djv-cab { gap: 12px; }
+  .djo2 > .djv-cab .djv-cab-ic { width: 40px; height: 40px; border-radius: 12px; }
+  .djo2 > .djv-cab .djv-cab-ic svg { width: 19px; height: 19px; }
+  .djo2 > .djv-cab .dj-etq { display: none; }
+  .djo2 > .djv-cab h3 { font-size: 1.3rem; }
+  .djo2 > .djv-cab .djv-cab-txt .dj-nota { font-size: 14px; }
+
+  /* El balance. */
+  .djo2-balance { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .djo2-balance > div { gap: 3px; padding: 10px 10px; border-radius: 13px; }
+  .djo2-balance > .is-pnl { grid-column: 1 / -1; padding: 12px 14px; }
+  .djo2-balance .dj-etq { font-size: 9px; }
+  .djo2-balance .dj-cifra { font-size: 1.1rem; }
+  .djo2-balance .is-pnl .dj-cifra { font-size: 1.7rem; }
+
+  /* La barra. */
+  .djo2-barra { display: grid; gap: 8px; }
+  .djo2-resultados { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 3px; border-radius: 11px; }
+  .djo2-resultado { justify-content: center; gap: 4px; height: 32px; padding: 0 2px; border-radius: 9px; font-size: 11.5px; }
+  .djo2-resultado .djo-punto { display: none; }
+  .djo2-cuenta { min-width: 0; padding: 0 5px; font-size: 10px; }
+  .djo2-utiles { gap: 6px; }
+  .djo2-utiles .dj-select { flex: 1 1 auto; min-width: 0; }
+  .trading-journal .djo2-utiles .dj-select > .tecla { width: 100%; height: 36px; border-radius: 10px; font-size: 12px; }
+  .djo2-csv { height: 36px; padding: 0 12px; border-radius: 10px; font-size: 12px; }
+
+  /* Cada operación. */
+  .djo2-lista { gap: 8px; }
+  .djo2-op { border-radius: 16px; }
+  .djo2-linea {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    row-gap: 6px;
+    padding: 10px 10px 10px 10px;
+  }
+  .djo2-linea > .djo-taco { grid-row: 1 / 3; align-self: center; width: 42px; }
+  .djo2-que { grid-row: 1 / 3; align-self: center; gap: 4px; }
+  .djo2-que .djo-par { font-size: 14px; }
+  .djo2-que .djo-sub { font-size: 12px; }
+  .djo2-pnl { grid-row: 1; grid-column: 3; flex-direction: row; display: flex; align-items: center; gap: 6px; }
+  .djo2-pnl .dj-cifra { font-size: 1.05rem; }
+  .djo2-res { padding: 1px 6px; font-size: 10px; }
+  .djo2-acc { grid-row: 2; grid-column: 3; justify-content: flex-end; gap: 4px; }
+  .djo2-btn { min-width: 28px; height: 28px; padding: 0 6px; border-radius: 8px; }
+  .djo2-btn svg { width: 13px; height: 13px; }
+
+  /* El detalle. */
+  .djo2-op .djo-detalle-dentro { gap: 10px; padding: 0 10px 12px; }
+  .djo2-op .djo-fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .djo2-op .djo-fichas .dj-ficha { padding: 10px 12px; border-radius: 12px; }
+  .djo2-op .djo-fichas .dj-etq { font-size: 9.5px; }
+  .djo2-op .djo-ficha-valor { margin-top: 2px; font-size: 0.95rem; }
+  .djo2-op .djo-ficha-sub { font-size: 11.5px; }
+  .djo2-op .djo-notas { padding: 10px 12px 12px; border-radius: 14px; }
+  .djo2-op .djo-notas p { font-size: 13.5px; }
+  .djo2-op .djo-confirma { margin: 0 10px 10px; }
+
+  /* La paginación. */
+  .djo2-pag { gap: 10px; font-size: 13px; }
+}

@@ -180,8 +180,24 @@ function Hueco({
   return (
     <div className={`djk-hueco is-${tipo}`}>
       <div className="djk-rotulo">
-        <span className={`dj-chip ${tipo === "antes" ? "dj-chip--azul" : "dj-chip--lila"}`}>{etiqueta}</span>
-        <span className="djk-ayuda">{ayuda}</span>
+        <span className="djk-num" aria-hidden="true">{tipo === "antes" ? 1 : 2}</span>
+        <strong className="djk-etiqueta">{etiqueta}</strong>
+        <span className="dj-nota djk-ayuda">{ayuda}</span>
+        {/* Con la captura puesta, cambiarla y quitarla van aquí, a la
+            derecha del título de la tarjeta (30-11-2026). */}
+        {src && (
+          <div className="djk-acciones">
+            <button type="button" className="djk-accion" onClick={() => { sonar("pestana"); campo.current?.click(); }} aria-label={`Cambiar la captura: ${titulo}`} title="Cambiar">
+              <RefreshCw size={14} strokeWidth={2.8} aria-hidden="true" />
+            </button>
+            <button
+              type="button" className="djk-accion is-quitar" aria-label={`Quitar la captura: ${titulo}`} title="Quitar"
+              onClick={() => { sonar("borrar"); onChange({ archivo: null, vista: null, quitar: guardada }); }}
+            >
+              <Trash2 size={14} strokeWidth={2.6} aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </div>
 
       <input
@@ -192,17 +208,6 @@ function Hueco({
       {src ? (
         <div className="djk-puesta">
           <Polaroid src={src} alt={`Captura: ${titulo}`} pie={titulo} onAmpliar={onAmpliar} />
-          <div className="djk-acciones">
-            <Tecla color="blanca" tamano="peq" className="dj-llana" onClick={() => campo.current?.click()}>
-              <RefreshCw size={14} strokeWidth={2.8} aria-hidden="true" /> Cambiar
-            </Tecla>
-            <Tecla
-              color="coral" tamano="peq" icono sonido="borrar" aria-label={`Quitar la captura: ${titulo}`} title="Quitar"
-              onClick={() => onChange({ archivo: null, vista: null, quitar: guardada })}
-            >
-              <Trash2 size={16} strokeWidth={2.6} aria-hidden="true" />
-            </Tecla>
-          </div>
         </div>
       ) : (
         /* El hueco es la etiqueta del campo de archivo: pulsarlo abre el
@@ -217,14 +222,16 @@ function Hueco({
           onDragLeave={() => setEncima(false)}
           onDrop={(e) => { e.preventDefault(); setEncima(false); void recibir(e.dataTransfer.files?.[0]); }}
         >
-          <Boceto tipo={tipo} />
-          <span className="djk-soltar-icono" aria-hidden="true"><ImagePlus size={24} strokeWidth={2.4} /></span>
-          <strong>Añadir la captura</strong>
-          <span className="djk-soltar-txt">
-            <span className="djk-raton">Pulsa y pega con <kbd>Ctrl</kbd> + <kbd>V</kbd>, arrástrala o elige el archivo</span>
-            <span className="djk-tactil">Tócalo para elegirla de tu galería o hacer una foto</span>
+          {/* El interior, rehecho el 30-11-2026: una polaroid por rellenar.
+              Arriba, la zona de la foto con el boceto y un «+» redondo; abajo,
+              en la tira blanca, el rótulo a mano y las formas de añadirla. */}
+          <span className="djk-polaroid-foto" aria-hidden="true">
+            <Boceto tipo={tipo} />
+            <span className="djk-mas"><ImagePlus size={22} strokeWidth={2.5} /></span>
           </span>
-          <span className="dj-nota djk-soltar-nota djk-raton" aria-hidden="true">{encima ? "¡suéltala!" : "suéltala aquí"}</span>
+          <span className="djk-polaroid-pie">
+            <strong className="dj-nota">añadir captura</strong>
+          </span>
         </label>
       )}
       {error && (
@@ -259,13 +266,16 @@ export function TjCapturasCampo({
   const fotos: (Foto & { tipo: TipoCaptura })[] = huecos.flatMap((h) => (h.src ? [{ tipo: h.tipo, src: h.src, titulo: ROTULO[h.tipo].titulo }] : []));
 
   return (
-    <fieldset className="djk">
-      <legend className="djk-cab">
-        <b aria-hidden="true"><Camera size={18} strokeWidth={2.6} /></b>
-        <span>El gráfico, antes y después</span>
+    <fieldset className="djf-paso djk">
+      {/* La cabecera, como la de los demás pasos (30-11-2026). */}
+      <legend className="djf-leyenda djk-leyenda">
+        <b aria-hidden="true"><Camera size={20} strokeWidth={2.6} /></b>
+        <span className="djf-leyenda-txt">
+          <span>Tu gráfico</span>
+          <small className="dj-nota">antes de entrar y al salir · solo lo ves tú</small>
+        </span>
         <span className="dj-chip">Opcional</span>
       </legend>
-      <p className="djk-sub">La memoria embellece las entradas. Una captura, no. Solo las ves tú.</p>
       <div className="djk-huecos">
         {huecos.map(({ tipo, guardada, src }, i) => [
           i > 0 && <span key="flecha" className="djk-flecha" aria-hidden="true"><ArrowRight size={18} strokeWidth={2.8} /></span>,

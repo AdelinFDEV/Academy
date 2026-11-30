@@ -17,7 +17,9 @@ export interface DiaDiario {
   nota: string | null;
 }
 
-export const NOTA_MAX = 600;
+/** La nota del día: unos 450 caracteres (30-11-2026, pedido por el admin).
+ *  El servidor admite 600, el límite de antes, para no romper las ya guardadas. */
+export const NOTA_MAX = 450;
 
 export const ANIMOS: { value: Animo; emoji: string; label: string }[] = [
   { value: 4, emoji: "🤩", label: "Fantástico" },

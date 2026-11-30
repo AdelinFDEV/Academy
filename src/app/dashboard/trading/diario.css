@@ -222,8 +222,9 @@ html:has(.trading-journal) {
   white-space: nowrap;
 }
 
-.dj-dir.is-long { background: var(--azul-s); color: var(--azul-o); }
-.dj-dir.is-short { background: var(--lila-s); color: var(--lila-o); }
+/* Long en verde y short en rojo, siempre (pedido por el admin el 30-11-2026). */
+.dj-dir.is-long { background: color-mix(in srgb, var(--sube) 14%, #fff); color: color-mix(in srgb, var(--sube) 80%, var(--tinta)); }
+.dj-dir.is-short { background: color-mix(in srgb, var(--baja) 12%, #fff); color: color-mix(in srgb, var(--baja) 85%, var(--tinta)); }
 
 /* Pósit: lo nuevo o lo importante. */
 .dj-posit {
@@ -739,4 +740,98 @@ html:has(.trading-journal) {
   .tj-vista { gap: 22px; }
   .dj-hoja { border-radius: 24px; }
   .dj-ventana { border-radius: 26px; }
+}
+
+/* Toda nota del Diario se parte donde haga falta (30-11-2026): una palabra
+   sin espacios más larga que su caja («asdasdlllllll…») la rompía, y eso
+   pasa con 30 caracteres igual que con 450, así que no lo arregla bajar el
+   límite. Aquí, en un solo sitio, para todas: la de la operación en la
+   lista, la del día en el calendario, la del formulario, la última de
+   Emociones y los pósits. */
+.trading-journal :is(.djo-notas p, .djc-v-nota, .djf-porque-nota, .djv-ultima-nota q, .djn-lista p, .djf-real-txt b) {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Los botones de información (i), discretos y en rojo pastel (30-11-2026,
+   pedido por el admin): sin contorno negro ni canto, más pequeños, un
+   círculo coral suave con la «i» en su tono. En todo el Diario. */
+.trading-journal .tecla.dj-mini,
+.dj-mini.tecla {
+  --h: 0px;
+  width: 20px;
+  height: 20px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 0 0 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--coral-s);
+  color: var(--coral-o);
+  box-shadow: none;
+  vertical-align: middle;
+}
+
+.trading-journal .tecla.dj-mini svg,
+.dj-mini.tecla svg { width: 12px; height: 12px; }
+
+@media (hover: hover) {
+  .trading-journal .tecla.dj-mini:hover,
+  .dj-mini.tecla:hover { transform: none; background: var(--coral); color: #fff; box-shadow: none; }
+}
+
+.trading-journal .tecla.dj-mini:active,
+.dj-mini.tecla:active { transform: scale(0.92); box-shadow: none; }
+
+/* ══ Los garabatos del fondo (TjGarabatos.tsx, 30-11-2026) ═════════════════
+   Como en la página de Logros, pero de lo suyo: dinero, apuntes y
+   estadísticas, a mano, por los márgenes y entre las hojas. Van detrás de
+   todo (z-index negativo dentro del diario, que hace de contexto) y no se
+   pueden pulsar. */
+.djg-anfitrion { position: relative; isolation: isolate; }
+
+.djg {
+  position: absolute;
+  inset: -20px -14vw;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.djg svg {
+  position: absolute;
+  height: auto;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.4;
+}
+
+.djg-moneda { top: 1.5%; left: 3%; width: 92px; color: var(--amarillo-o); transform: rotate(-12deg); }
+.djg-velas { top: 5%; right: 3%; width: 112px; color: var(--menta-o); transform: rotate(8deg); }
+.djg-lapiz { top: 11%; left: 5%; width: 84px; color: var(--naranja); transform: rotate(10deg); }
+.djg-porcentaje { top: 15%; right: 6%; width: 64px; color: var(--coral); transform: rotate(-10deg); }
+.djg-linea { top: 21%; left: 1.5%; width: 138px; color: var(--azul); transform: rotate(-6deg); }
+.djg-billete { top: 26%; right: 2%; width: 128px; color: var(--menta-o); transform: rotate(14deg); }
+.djg-nota { top: 32%; left: 4%; width: 76px; color: var(--lila); transform: rotate(-9deg); }
+.djg-tarta { top: 37%; right: 5%; width: 86px; color: var(--cielo); transform: rotate(18deg); }
+.djg-dolar { top: 43%; left: 6%; width: 48px; color: var(--amarillo-o); transform: rotate(12deg); }
+.djg-barras { top: 48%; right: 3%; width: 98px; color: var(--azul); transform: rotate(-8deg); }
+.djg-check { top: 54%; left: 3%; width: 66px; color: var(--menta-o); transform: rotate(-6deg); }
+.djg-bolsa { top: 59%; right: 6%; width: 82px; color: var(--naranja); transform: rotate(9deg); }
+.djg-tendencia { top: 65%; left: 2%; width: 108px; color: var(--coral); transform: rotate(6deg); }
+.djg-calculadora { top: 70%; right: 4%; width: 70px; color: var(--lila); transform: rotate(-12deg); }
+.djg-bombilla { top: 76%; left: 5%; width: 68px; color: var(--amarillo-o); transform: rotate(-14deg); }
+.djg-diana { top: 81%; right: 3%; width: 84px; color: var(--coral); transform: rotate(10deg); }
+.djg-monedas { top: 87%; left: 2%; width: 100px; color: var(--amarillo-o); transform: rotate(7deg); }
+.djg-subrayado { top: 91%; right: 2%; width: 126px; color: var(--cielo); transform: rotate(-7deg); }
+.djg-masmenos { top: 95.5%; left: 7%; width: 56px; color: var(--azul); transform: rotate(8deg); }
+.djg-estrella { top: 97%; right: 8%; width: 44px; color: var(--naranja); transform: rotate(20deg); }
+
+/* En pantallas estrechas no hay márgenes: más pequeños y más tenues, para
+   que asomen entre hoja y hoja sin molestar. */
+@media (max-width: 900px) {
+  .djg { inset: -10px -4vw; }
+  .djg svg { opacity: 0.3; scale: 0.72; }
 }

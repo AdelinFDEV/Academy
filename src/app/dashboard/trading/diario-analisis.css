@@ -7,6 +7,8 @@
  *   dja-  gráficas (TjCharts), Análisis (TjAnalysis, TjBreakdown,
  *         TjPeriodSummary, TjDivergingBar) y las piezas que comparten
  *   dje-  Emociones (TjEmotions)
+ *   djq-  Evolución del capital (TjEquityCard, 30-11-2026; antes usaba dje- y chocaba con Emociones)
+ *   djv-  Emociones: la cabecera con los últimos 30 días (30-11-2026)
  *
  * Verde y rojo (--sube/--baja, vía .tone-*) SOLO en cifras con signo. El ánimo
  * usa los colores de .mood-N (menta, cielo, amarillo, coral), nunca los de cifras.
@@ -23,44 +25,11 @@
   min-width: 0;
 }
 
-/* Cuatro hojas pequeñas con una cifra cada una (cabecera de Análisis y Emociones). */
-.dja-cuatro {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  min-width: 0;
-}
-
-.dja-kpi {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 18px 20px 20px;
-  border-radius: 24px;
-}
-
-.dja-kpi-cifra {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 6px;
-  margin-top: 2px;
-  font-size: clamp(1.3rem, 2.6vw, 2rem);
-  overflow-wrap: anywhere;
-}
-
-.dja-kpi-cifra small,
 .dja-dato-cifra small {
   font-size: 0.55em;
   color: var(--tinta-3);
 }
 
-.dja-kpi-pie {
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--tinta-2);
-}
 
 /* El reparto del acierto: ganadas, BE y perdidas en una sola barra gruesa. */
 .dja-reparto {
@@ -114,45 +83,6 @@
 
 .dja-dato-pie[class*="tone-"] { color: var(--tone); }
 
-/* La lectura: una nota pegada con cinta. Texto largo, así que en Nunito. */
-.dja-lectura {
-  position: relative;
-  max-width: 62ch;
-  margin: 6px 0 18px;
-  padding: 16px 18px 15px;
-  border-radius: 6px 18px 18px 18px;
-  background: var(--amarillo-s);
-  color: var(--tinta);
-  font-size: 15.5px;
-  font-weight: 700;
-  line-height: 1.5;
-  transform: rotate(-0.6deg);
-  box-shadow: 0 10px 14px -10px rgba(29, 27, 51, 0.35);
-}
-
-.dja-lectura::before {
-  content: "";
-  position: absolute;
-  top: -9px;
-  left: 28px;
-  width: 64px;
-  height: 18px;
-  border-radius: 3px;
-  background: rgba(79, 93, 255, 0.2);
-  transform: rotate(-4deg);
-}
-
-.dja-lectura b { font-weight: 900; color: var(--azul-o); }
-
-.dja-lectura.is-pendiente {
-  background: var(--fondo);
-  color: var(--tinta-2);
-  font-weight: 600;
-  transform: none;
-  box-shadow: none;
-}
-
-.dja-lectura.is-pendiente::before { display: none; }
 
 /* La leyenda de una gráfica, con su punto de color. */
 .dja-leyenda {
@@ -459,7 +389,6 @@
   color: var(--tinta-2);
 }
 
-.dja-hist-nota { margin-top: 16px; }
 
 /* Riesgo y ejecución: renglones con su cifra a la derecha. */
 .dja-papeles { display: grid; }
@@ -501,8 +430,8 @@
 /* ══ EMOCIONES (TjEmotions) ════════════════════════════════════════════════ */
 
 /* El texto sobre el tono suave de un ánimo: su lateral (el amarillo, más oscuro, para que se lea). */
-.trading-journal :is(.dje-tira li, .dje-ficha, .dje-entradas li, .dje-kpi-animo) { --dje-t: var(--mood-o); }
-.trading-journal :is(.dje-tira li, .dje-ficha, .dje-entradas li, .dje-kpi-animo).mood-2 { --dje-t: #7a5d00; }
+.trading-journal .dje-tira li { --dje-t: var(--mood-o); }
+.trading-journal .dje-tira li.mood-2 { --dje-t: #7a5d00; }
 
 /* El emoji del ánimo en su circulito de color. */
 .dje-cara {
@@ -539,9 +468,6 @@
 .dje-vacio .tecla { margin-top: 8px; }
 
 /* Cabecera: la racha con su llama naranja y el ánimo del mes en su color. */
-.dje-racha { align-items: center; }
-.dje-racha svg { align-self: center; color: var(--naranja); }
-.dje-kpi-animo .dja-kpi-cifra { color: var(--dje-t); }
 
 /* Los últimos 30 días: una racha de casillas (sistema.html, «Progreso y racha»). */
 .dje-tira {
@@ -607,235 +533,6 @@
 
 .dje-tira + .dja-leyenda { margin-top: 18px; }
 
-/* Cómo te sientes: el reparto con barras del color de cada ánimo. */
-.dje-reparto { display: grid; gap: 16px; }
-
-.dje-reparto li {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-  grid-template-areas:
-    "cara nombre pct"
-    "cara barra  n";
-  align-items: center;
-  gap: 6px 14px;
-}
-
-.dje-reparto .dje-cara { grid-area: cara; }
-.dje-reparto .dj-barra { grid-area: barra; }
-
-.dje-reparto-nombre {
-  grid-area: nombre;
-  font-size: 15px;
-  font-weight: 900;
-}
-
-.dje-reparto strong {
-  grid-area: pct;
-  font-size: 19px;
-  text-align: right;
-}
-
-.dje-reparto-n {
-  grid-area: n;
-  font-size: 12.5px;
-  font-weight: 800;
-  text-align: right;
-  white-space: nowrap;
-  color: var(--tinta-2);
-}
-
-/* Tu ánimo durante la semana: siete columnas de su color. */
-.dje-semana {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: clamp(6px, 1.4vw, 12px);
-}
-
-.dje-semana > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.dje-semana .dje-cara { width: 36px; height: 36px; font-size: 19px; }
-.dje-semana > .is-vacia .dje-cara { color: var(--tinta-3); }
-
-.dje-semana-pista {
-  position: relative;
-  display: block;
-  width: 100%;
-  max-width: 46px;
-  height: 140px;
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--fondo);
-  box-shadow: inset 0 0 0 2px var(--gris);
-}
-
-.dje-semana-pista i {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  border-radius: 12px;
-  background: var(--mood);
-  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.1), inset 0 4px 0 rgba(255, 255, 255, 0.35);
-  animation: dja-alto 0.8s var(--llegar) both;
-}
-
-.dje-semana-dia {
-  font-size: 13px;
-  font-weight: 900;
-  color: var(--tinta-2);
-}
-
-/* Tu ánimo y tus resultados: una ficha por ánimo, de su color. */
-.dje-fichas {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 16px;
-}
-
-.dje-ficha {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  padding: 16px 16px 14px;
-  border-radius: 22px;
-  background: var(--mood-s);
-  box-shadow: 0 5px 0 var(--mood);
-}
-
-.dje-ficha > header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-  font-family: var(--letra-titular);
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--dje-t);
-}
-
-.dje-ficha .dje-cara { width: 36px; height: 36px; font-size: 19px; background: var(--papel); }
-
-.dje-ficha-cifra { font-size: clamp(1.25rem, 2.6vw, 1.6rem); overflow-wrap: anywhere; }
-
-.dje-ficha-pie {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--dje-t);
-}
-
-.dje-ficha .dja-div-pista {
-  max-width: none;
-  margin: 10px 0 6px;
-  background: rgba(255, 255, 255, 0.75);
-}
-
-.dje-ficha dl { display: grid; }
-
-.dje-ficha dl > div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px 0;
-  border-top: 2px dashed rgba(255, 255, 255, 0.9);
-}
-
-.dje-ficha dt { font-size: 12.5px; font-weight: 800; color: var(--dje-t); }
-.dje-ficha dd { font-size: 14px; font-weight: 900; white-space: nowrap; }
-
-.dje-ficha.is-vacia {
-  background: var(--fondo);
-  box-shadow: 0 5px 0 var(--gris);
-}
-
-.dje-ficha.is-vacia .dje-ficha-pie { color: var(--tinta-2); }
-
-/* Tus notas: entradas de diario sobre papel rayado. */
-.dje-buscar { width: min(290px, 100%); }
-
-.dje-entradas { display: grid; gap: 14px; }
-
-.dje-entradas li {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  align-items: start;
-  gap: 14px;
-  padding: 16px 18px 14px 14px;
-  border-radius: 20px;
-  background: var(--papel);
-  box-shadow: 0 0 0 2px var(--gris), 0 4px 0 var(--gris-o);
-}
-
-.dje-entrada-cara {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--mood-s, var(--fondo));
-  font-size: 22px;
-  color: var(--tinta-3);
-  box-shadow: 0 4px 0 var(--mood, var(--gris-o));
-}
-
-.dje-entradas li > div { min-width: 0; }
-
-.dje-entradas header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  margin-bottom: 4px;
-}
-
-.dje-entrada-fecha {
-  font-family: var(--letra-titular);
-  font-size: 16.5px;
-  font-weight: 800;
-}
-
-.dje-entrada-fecha::first-letter { text-transform: uppercase; }
-
-.dje-entrada-animo {
-  font-size: 13px;
-  font-weight: 900;
-  color: var(--dje-t);
-}
-
-/* El texto, escrito sobre sus propios renglones. */
-.dje-entradas p {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 29px;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-  color: var(--tinta);
-  background: repeating-linear-gradient(180deg, transparent 0 27px, var(--azul-s) 27px 29px);
-}
-
-.dje-sin-notas {
-  padding: 16px 18px;
-  border-radius: 18px;
-  background: var(--papel);
-  font-weight: 600;
-  line-height: 1.55;
-  color: var(--tinta-2);
-  box-shadow: 0 0 0 2px var(--gris);
-}
-
-.dje-mas {
-  display: flex;
-  justify-content: center;
-  margin-top: 20px;
-}
-
 /* ══ MOVIMIENTO ════════════════════════════════════════════════════════════ */
 
 @keyframes dja-ancho { from { width: 0; } }
@@ -846,7 +543,6 @@
   .dja-reparto i,
   .dja-div-pista i,
   .dja-hist-barras i,
-  .dje-semana-pista i,
   .dje-tira li,
   .dje-vacio-caras > span { animation: none; }
   .dja-tabla tbody > tr > * { transition: none; }
@@ -855,7 +551,6 @@
 /* ══ ANCHOS ════════════════════════════════════════════════════════════════ */
 
 @media (max-width: 1080px) {
-  .dja-cuatro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dje-tira { grid-template-columns: repeat(15, minmax(0, 1fr)); row-gap: 14px; }
 }
 
@@ -929,9 +624,6 @@
 }
 
 @media (max-width: 460px) {
-  .dja-cuatro { gap: 12px; }
-  .dja-kpi { padding: 14px 14px 16px; border-radius: 20px; }
-  .dja-kpi-pie { font-size: 12.5px; }
   .dja-fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .dja-dato { padding: 12px; }
   .dja-papel { grid-template-columns: minmax(0, 1fr); }
@@ -940,8 +632,1849 @@
   .dja-hist-barras { height: 170px; }
   /* A 360 px, cuatro datos por fila no caben con su rótulo: dos y dos. */
   .dja-tabla tbody > tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dje-semana-pista { height: 110px; }
-  .dje-semana .dje-cara { width: 30px; height: 30px; font-size: 16px; }
-  .dje-entradas li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px; }
-  .dje-entrada-cara { width: 38px; height: 38px; font-size: 19px; }
+}
+
+/* ══ EVOLUCIÓN DEL CAPITAL, rehecha de cero (30-11-2026) ══════════════════
+   TjEquityCard (prefijo `djq-`). Pedido por el admin: «sin textos planos y
+   sosos, un bonito diseño». Arriba el título con su rótulo y el selector en
+   una bandeja; debajo, el capital de hoy como protagonista (ficha del color
+   de su signo) y cuatro fichas pastel con icono y nota a mano; y el gráfico
+   sobre un panel azul suave, con el inicio y el máximo rotulados. */
+
+.djq { display: grid; gap: 20px; }
+
+.djq-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.djq-titulo { display: grid; gap: 3px; }
+.djq-titulo .dj-etq { font-size: 11px; color: var(--tinta-3); }
+.djq-titulo h3 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); }
+
+/* El selector Capital / Drawdown, en su bandeja (como los mandos del
+   calendario): la vista elegida, pieza de papel con el texto en azul. */
+.trading-journal .djq-modo {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px 4px 6px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--azul) 8%, var(--fondo));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azul) 16%, var(--papel));
+}
+
+.trading-journal .djq-modo .tecla {
+  --h: 2px;
+  gap: 7px;
+  height: 34px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tinta-2);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  box-shadow: none;
+}
+
+.trading-journal .djq-modo .tecla.is-activa {
+  background: var(--papel);
+  color: var(--azul-o);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--azul) 22%, var(--papel)),
+    0 2px 0 color-mix(in srgb, var(--azul) 30%, var(--papel));
+}
+
+@media (hover: hover) {
+  .trading-journal .djq-modo .tecla:hover:not(.is-activa) { background: var(--papel); color: var(--tinta); transform: none; }
+}
+
+.trading-journal .djq-modo .tecla:active,
+.trading-journal .djq-modo .tecla.is-pulsada { transform: translateY(1px); scale: 1; box-shadow: inset 0 2px 4px rgba(29, 27, 51, 0.15); }
+
+/* El cuerpo: el héroe a la izquierda y las cuatro fichas a la derecha. */
+.djq-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 2.4fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.djq-ahora {
+  --tc: var(--azul);
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 18px 20px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--tc) 12%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--tc) 30%, var(--papel)),
+    0 5px 0 color-mix(in srgb, var(--tc) 38%, var(--papel));
+}
+
+.djq-ahora.tone-win { --tc: var(--sube); }
+.djq-ahora.tone-loss { --tc: var(--baja); }
+
+/* El círculo de la esquina, como en las tarjetas de producto. */
+.djq-ahora::before {
+  content: "";
+  position: absolute;
+  top: -46px;
+  right: -46px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tc) 14%, transparent);
+}
+
+.djq-ahora > * { position: relative; }
+.djq-ahora .dj-etq { font-size: 11px; color: color-mix(in srgb, var(--tc) 45%, var(--tinta)); }
+
+.djq-ahora-cifra {
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
+  line-height: 1;
+  color: var(--tinta);
+}
+
+.djq-ahora-cambio {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--papel);
+  color: color-mix(in srgb, var(--tc) 85%, var(--tinta));
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tc) 28%, var(--papel));
+}
+
+.djq-ahora-cambio b { font-weight: 900; }
+.djq-ahora-cambio span { opacity: 0.85; }
+
+.djq-ahora-nota { font-size: 17px; color: var(--tinta-2); }
+
+/* Las cuatro fichas. */
+.djq-fichas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.djq-ficha--max { --c: var(--menta); }
+.djq-ficha--min { --c: var(--naranja); }
+.djq-ficha--dd { --c: var(--lila); }
+.djq-ficha--peor { --c: var(--cielo); }
+
+.djq-ficha {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 15px 13px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--c) 11%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--c) 28%, var(--papel)),
+    0 4px 0 color-mix(in srgb, var(--c) 36%, var(--papel));
+}
+
+.djq-ficha dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: color-mix(in srgb, var(--c) 45%, var(--tinta));
+}
+
+.djq-ficha-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--c);
+  color: var(--tinta);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 2px 0 color-mix(in srgb, var(--c) 60%, var(--tinta));
+  transform: rotate(-6deg);
+}
+
+.djq-ficha--dd .djq-ficha-ic { color: #fff; }
+
+.djq-ficha-cifra {
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.05;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.djq-ficha-nota { margin: 0; font-size: 16px; line-height: 1.1; color: color-mix(in srgb, var(--c) 35%, var(--tinta-2)); }
+
+/* El panel del gráfico. */
+.djq-panel {
+  display: grid;
+  gap: 10px;
+  padding: 16px 14px 12px 6px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--azul) 6%, var(--papel)), var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azul) 14%, var(--papel));
+}
+
+.djq-panel .dja-grafica { height: 320px; }
+
+.djq-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0 0 0 16px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--tinta-3);
+}
+
+.djq-leyenda > span { display: inline-flex; align-items: center; gap: 6px; }
+.djq-leyenda .dja-punto { width: 10px; height: 10px; }
+
+.djq-raya {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 2px dashed var(--tinta-3);
+}
+
+@media (max-width: 860px) {
+  .djq-cuerpo { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .djq-fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .djq-panel .dja-grafica { height: 240px; }
+}
+
+/* Capital y Drawdown, con más aire entre sí (30-11-2026). */
+.trading-journal .djq-modo { gap: 8px; padding: 5px 5px 7px; }
+
+/* Las fichas, aprovechando su alto (30-11-2026, «grandes con el texto
+   pequeño»): el rótulo arriba, la cifra GRANDE en medio y la nota abajo,
+   repartidos a lo alto de la ficha, que ya mide lo mismo que el héroe. */
+.djq .djq-ficha {
+  align-content: space-between;
+  gap: 10px;
+  padding: 16px 16px 15px;
+}
+
+.djq .djq-ficha dt { font-size: 11px; }
+.djq .djq-ficha-ic { width: 30px; height: 30px; border-radius: 10px; }
+
+.djq .dj-cifra.djq-ficha-cifra {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.3vw, 1.95rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.djq .djq-ficha-nota { font-size: 18px; line-height: 1.15; }
+
+/* El héroe, un punto más ceñido para que la fila no crezca sin motivo. */
+.djq .djq-ahora { gap: 8px; padding: 18px 20px 16px; }
+.djq .djq-ahora-cifra { font-size: clamp(2.1rem, 3.6vw, 2.8rem); }
+
+/* Las fichas en 2 × 2 (30-11-2026): en fila de cuatro las cifras no cabían
+   y se cortaban con «…». Ahora cada ficha es ancha: el rótulo arriba y,
+   debajo, la cifra entera a la izquierda y la nota a mano a su derecha. */
+.djq .djq-fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+.djq .djq-ficha {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "etq   etq"
+    "cifra nota";
+  align-content: center;
+  align-items: end;
+  gap: 10px 14px;
+  padding: 14px 16px;
+}
+
+.djq .djq-ficha dt { grid-area: etq; }
+
+.djq .dj-cifra.djq-ficha-cifra {
+  grid-area: cifra;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+}
+
+.djq .djq-ficha-nota {
+  grid-area: nota;
+  justify-self: end;
+  margin-bottom: 2px;
+  font-size: 17px;
+  text-align: right;
+}
+
+@media (max-width: 520px) {
+  .djq .djq-fichas { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ══ EMOCIONES · LOS ÚLTIMOS 30 DÍAS, EN UNA SECCIÓN (30-11-2026) ══════════
+   TjEmotions (prefijo `djv-`). Pedido por el admin: juntar las cuatro fichas
+   y la tira de días en una sola sección, mejor compuesta y con más datos.
+     · Arriba a la izquierda, el ánimo del mes como protagonista: su cara
+       grande en el pastel de su color y, debajo, una barra con cómo se
+       reparte el ánimo en estos 30 días (un tramo por cara).
+     · A la derecha, cuatro datos de colores: racha (naranja), días
+       apuntados con su barra (azul), días operados con verdes y rojos
+       (menta) y notas (lila).
+     · Abajo, tras un renglón a puntos, la tira de los 30 días, con el mes
+       marcado donde empieza. */
+.djv { display: grid; gap: 20px; }
+
+.djv-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.djv-cab > div { display: grid; gap: 3px; }
+.djv-cab .dj-etq { font-size: 11px; color: var(--tinta-3); }
+.djv-cab h3 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); }
+
+.djv-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.9fr) minmax(0, 2fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* ── El ánimo del mes ── */
+.djv-animo {
+  --mood: var(--gris-o);
+  --mood-s: var(--fondo);
+  --mood-o: var(--tinta-2);
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: 18px 20px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--mood-s);
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--mood) 45%, var(--papel)),
+    0 5px 0 color-mix(in srgb, var(--mood) 55%, var(--papel));
+}
+
+/* El círculo de la esquina, como en las tarjetas de producto. */
+.djv-animo::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mood) 22%, transparent);
+}
+
+.djv-animo > * { position: relative; }
+.djv-animo .dj-etq { font-size: 11px; color: var(--mood-o); }
+
+.djv-animo-cara { display: flex; align-items: center; gap: 14px; }
+.djv-animo-cara .djc-cara { width: 64px; height: 64px; filter: drop-shadow(0 3px 0 rgba(29, 27, 51, 0.12)); }
+.djv-animo-cara strong { font-family: var(--letra-titular); font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--mood-o); }
+.djv-animo-nada { font-size: 2rem; color: var(--tinta-3); }
+
+/* La barra del reparto: un tramo por cara, del tamaño de sus días. */
+.djv-reparto {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+  padding: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.djv-reparto i { flex-basis: 0; border-radius: 999px; background: var(--mood); }
+
+.djv-reparto-pie { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; font-weight: 800; color: var(--tinta-2); }
+.djv-reparto-pie > span { display: inline-flex; align-items: center; gap: 5px; }
+.djv-reparto-pie i { width: 8px; height: 8px; border-radius: 3px; background: var(--mood); }
+.djv-reparto-pie b { color: var(--tinta); }
+
+/* ── Los cuatro datos ── */
+.djv-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.djv-dato--racha { --c: var(--naranja); }
+.djv-dato--apuntados { --c: var(--azul); }
+.djv-dato--operados { --c: var(--menta); }
+.djv-dato--notas { --c: var(--lila); }
+
+.djv-dato {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--c) 9%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--c) 26%, var(--papel)),
+    0 4px 0 color-mix(in srgb, var(--c) 34%, var(--papel));
+}
+
+.djv-dato dt { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: color-mix(in srgb, var(--c) 45%, var(--tinta)); }
+
+.djv-dato-ic {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--c);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 2px 0 color-mix(in srgb, var(--c) 60%, var(--tinta));
+  transform: rotate(-6deg);
+}
+
+.djv-dato--operados .djv-dato-ic { color: var(--tinta); }
+
+.djv-dato .dj-cifra { margin: 0; font-size: clamp(1.6rem, 2.4vw, 2rem); line-height: 1; }
+.djv-dato .dj-cifra small { font-size: 0.55em; color: var(--tinta-3); }
+.djv-dato .dj-nota { margin: 0; font-size: 16px; line-height: 1.15; color: color-mix(in srgb, var(--c) 35%, var(--tinta-2)); }
+
+.djv-dato-barra {
+  height: 8px;
+  margin: 2px 0 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 20%, var(--papel));
+}
+
+.djv-dato-barra i { display: block; height: 100%; border-radius: inherit; background: var(--c); }
+
+/* ── La tira de los 30 días ── */
+.djv-tira-zona {
+  display: grid;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 2px dashed var(--gris);
+}
+
+/* Donde empieza un mes, su nombre encima de la casilla. */
+.djv-tira { padding-top: 16px; }
+.djv-tira li.is-mes::before {
+  content: attr(data-mes);
+  position: absolute;
+  top: -17px;
+  left: 2px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.djv-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--tinta-3);
+}
+
+.djv-leyenda > span { display: inline-flex; align-items: center; gap: 6px; }
+.djv-leyenda .dja-punto { width: 10px; height: 10px; }
+
+.djv .tecla.djv-apuntar { flex: none; }
+
+@media (max-width: 860px) {
+  .djv-cuerpo { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 420px) {
+  .djv-datos { gap: 10px; }
+  .djv-dato { padding: 12px; }
+}
+
+
+/* ── Repaso de la sección (30-11-2026: «sosos, se ven vacías») ───────────
+   La cabecera, con su icono y una nota con el tramo de fechas. Y cada dato,
+   a dos columnas: a la izquierda el rótulo, la cifra grande y su nota; a la
+   derecha, un dibujo con datos reales (la semana de la racha, el anillo de
+   apuntados, la barra de verdes y rojos, la última nota). */
+.djv-cab { justify-content: flex-start; align-items: center; gap: 16px; }
+.djv-cab .djv-apuntar { margin-left: auto; }
+
+.djv-cab-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--lila);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 4px 0 var(--lila-o);
+  transform: rotate(-6deg);
+}
+
+.djv-cab-txt { display: grid; gap: 2px; }
+.djv-cab-txt .dj-nota { font-size: 17px; color: var(--lila-o); }
+
+.djv-dato {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 15px;
+}
+
+.djv-dato-txt { display: grid; gap: 6px; min-width: 0; }
+.djv-dato .dj-cifra { font-size: clamp(1.9rem, 2.8vw, 2.4rem); }
+
+/* La semana de la racha. */
+.djv-semana7 { display: flex; gap: 4px; margin: 0; }
+
+.djv-semana7 > span { display: grid; justify-items: center; gap: 3px; }
+
+.djv-semana7 i {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 25%, var(--gris));
+}
+
+.djv-semana7 .is-si i { background: var(--c); color: #fff; box-shadow: 0 2px 0 color-mix(in srgb, var(--c) 60%, var(--tinta)); }
+.djv-semana7 small { font-size: 9.5px; font-weight: 900; color: var(--tinta-3); }
+
+/* El anillo de apuntados. */
+.djv-anillo {
+  --p: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), rgba(255, 255, 255, 0.95) 0);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 22%, var(--papel));
+}
+
+.djv-anillo::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 9%, var(--papel));
+}
+
+.djv-anillo b { position: relative; font-family: var(--letra-titular); font-size: 17px; font-weight: 800; color: var(--tinta); }
+.djv-anillo b small { font-size: 0.6em; }
+
+/* La barra de verdes, a cero y rojos. */
+.djv-pila { display: grid; justify-items: end; gap: 6px; width: 110px; margin: 0; }
+
+.djv-pila-barra {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+  height: 14px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.djv-pila-barra i { flex-basis: 0; border-radius: 999px; }
+.djv-pila-barra .is-verde { background: var(--sube); }
+.djv-pila-barra .is-cero { background: var(--cielo); }
+.djv-pila-barra .is-rojo { background: var(--baja); }
+
+.djv-pila b { font-family: var(--letra-titular); font-size: 18px; font-weight: 800; color: var(--sube); }
+.djv-pila b small { font-family: var(--letra-texto); font-size: 11px; font-weight: 800; color: var(--tinta-2); }
+
+/* La última nota, como un pósit pequeño. */
+.djv-ultima-nota {
+  display: grid;
+  gap: 2px;
+  width: 140px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 4px 10px 10px 10px;
+  background: var(--amarillo-s);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--amarillo) 55%, var(--amarillo-s));
+  transform: rotate(2deg);
+}
+
+.djv-ultima-nota small { font-size: 9.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--amarillo-o); }
+
+.djv-ultima-nota q {
+  display: -webkit-box;
+  overflow: hidden;
+  font-family: var(--letra-mano);
+  font-size: 15px;
+  line-height: 1.15;
+  color: color-mix(in srgb, var(--amarillo-o) 70%, var(--tinta));
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+@media (max-width: 1100px) {
+  .djv-dato { grid-template-columns: minmax(0, 1fr); }
+  .djv-pila, .djv-ultima-nota { width: 100%; justify-items: start; }
+}
+
+/* ── La tira de los 30 días, rehecha (30-11-2026) ────────────────────────
+   Va en una bandeja lavanda suave. Cada día es una cápsula:
+     · con ánimo, rellena del pastel de su cara, con la cara y el número;
+     · apuntado sin ánimo, azul suave; sin apuntar, solo un contorno a trazos;
+     · cómo te fue operando, en una rayita gruesa al pie de la cápsula (verde,
+       roja o cielo), en vez del punto;
+     · un hueco algo mayor antes de cada lunes, para leer las semanas, y los
+       fines de semana un pelo más apagados;
+     · hoy, con su aro azul y la palabra «hoy» encima. */
+.djv-tira-zona .djv-tira {
+  gap: 5px;
+  padding: 26px 12px 12px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--azul) 5%, var(--fondo));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azul) 10%, var(--papel));
+}
+
+.djv-tira li {
+  height: 64px;
+  gap: 4px;
+  overflow: visible;
+  border-radius: 999px;
+}
+
+.djv-tira li.is-lunes { margin-left: 6px; }
+
+.djv-tira li.is-animo {
+  background: var(--mood-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--mood) 55%, var(--papel)), 0 3px 0 color-mix(in srgb, var(--mood) 60%, var(--papel));
+}
+
+.djv-tira li.is-apuntado {
+  background: color-mix(in srgb, var(--azul) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azul) 30%, var(--papel)), 0 3px 0 color-mix(in srgb, var(--azul) 30%, var(--papel));
+}
+
+.djv-tira li.is-vacia {
+  background: transparent;
+  box-shadow: none;
+  outline: 1.5px dashed color-mix(in srgb, var(--azul) 22%, var(--gris));
+  outline-offset: -1.5px;
+}
+
+.djv-tira li.is-vacia.is-finde { opacity: 0.6; }
+
+.djv-tira .dje-casilla-cara { height: 22px; }
+.djv-tira .dje-casilla-dia { font-size: 11.5px; }
+
+/* El resultado del día: una rayita al pie. */
+.djv-tira .dje-casilla-res {
+  bottom: -9px;
+  left: 50%;
+  width: 18px;
+  height: 5px;
+  margin-left: -9px;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--azul) 5%, var(--fondo));
+}
+
+.djv-tira .dje-casilla-res.tone-be { background: var(--cielo); }
+
+/* Hoy. */
+.djv-tira li.is-hoy { outline: 2.5px solid var(--azul); outline-offset: 2px; }
+
+.djv-hoy {
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--azul);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
+
+/* El nombre del mes, dentro de la bandeja. */
+.djv-tira li.is-mes::before { top: -20px; left: 0; }
+.djv-tira li.is-hoy.is-mes::before { display: none; }
+
+/* La leyenda, en pastillas pequeñas. */
+.djv-leyenda { gap: 6px 8px; }
+
+.djv-leyenda > span:not(.dj-nota) {
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  background: var(--fondo);
+}
+
+.djv-leyenda .dja-punto { width: 14px; height: 5px; border: 0; border-radius: 999px; }
+.djv-leyenda .dja-punto.tone-be { background: var(--cielo); }
+
+/* ══ EMOCIONES · TU ÁNIMO Y TUS RESULTADOS, EN UNA SECCIÓN (30-11-2026) ═══
+   TjEmotions (prefijo `djw-`). Junta lo que antes eran tres secciones: la
+   conclusión en una frase, una tabla con una fila por ánimo (sus días con
+   su barra, los días operados, el acierto, la media por día y el total) y
+   tu semana en siete casillas. */
+.djw { display: grid; gap: 18px; }
+.djw-cab-ic { background: var(--azul); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 4px 0 var(--azul-o); }
+.djw .djv-cab-txt .dj-nota { color: var(--azul-o); }
+
+/* La conclusión. */
+.djw-lectura {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--amarillo-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--amarillo) 55%, var(--amarillo-s));
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--tinta);
+}
+
+.djw-lectura.is-pendiente { background: var(--fondo); box-shadow: inset 0 0 0 2px var(--gris); font-weight: 700; color: var(--tinta-2); }
+
+.djw-lectura-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--amarillo);
+  color: var(--tinta);
+}
+
+.djw-lectura.is-pendiente .djw-lectura-ic { background: var(--papel); color: var(--tinta-3); box-shadow: inset 0 0 0 1.5px var(--gris); }
+
+/* La tabla. */
+.djw-tabla { display: grid; gap: 6px; }
+
+.djw-fila {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.3fr) minmax(150px, 1.6fr) repeat(2, minmax(70px, 0.7fr)) minmax(110px, 1fr) minmax(110px, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  border-radius: 16px;
+}
+
+.djw-fila--cab {
+  padding-block: 8px;
+  background: color-mix(in srgb, var(--azul) 7%, var(--papel));
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.djw-fila--cab > span:nth-child(n + 3) { text-align: right; }
+
+.djw-fila:not(.djw-fila--cab) {
+  background: color-mix(in srgb, var(--mood) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--mood) 28%, var(--papel));
+}
+
+.djw-fila.is-vacia { opacity: 0.55; }
+
+.djw-animo { display: flex; align-items: center; gap: 10px; }
+.djw-animo b { font-family: var(--letra-titular); font-size: 1.1rem; font-weight: 800; color: var(--mood-o); }
+
+.djw-dias { display: grid; gap: 4px; }
+.djw-dias > span:last-child { font-size: 12px; font-weight: 800; color: var(--tinta-2); }
+.djw-dias b { font-weight: 900; color: var(--tinta); }
+
+.djw-dias-barra {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.djw-dias-barra i { display: block; height: 100%; border-radius: inherit; background: var(--mood); }
+
+.djw-num {
+  font-size: 14.5px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--tinta);
+}
+
+.djw-media { font-family: var(--letra-titular); font-size: 1.15rem; font-weight: 800; }
+
+/* Tu semana. */
+.djw-semana { display: grid; gap: 10px; padding-top: 16px; border-top: 2px dashed var(--gris); }
+.djw-semana .dj-etq { font-size: 11px; color: var(--tinta-3); }
+
+.djw-semana ol {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.djw-semana li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border-radius: 14px;
+  background: var(--mood-s, var(--fondo));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--mood, var(--gris)) 30%, var(--papel));
+}
+
+.djw-semana li.is-vacia { background: transparent; box-shadow: none; outline: 1.5px dashed var(--gris); outline-offset: -1.5px; color: var(--tinta-3); }
+
+.djw-semana-dia { font-size: 12px; font-weight: 900; color: var(--tinta-2); }
+.djw-semana li small { font-size: 11px; font-weight: 800; color: var(--tinta-3); }
+
+@media (max-width: 860px) {
+  .djw-fila { grid-template-columns: minmax(0, 1fr) repeat(2, auto); }
+  .djw-fila--cab { display: none; }
+  .djw-dias, .djw-fila > .djw-num:nth-child(3), .djw-fila > .djw-num:nth-child(4) { display: none; }
+}
+
+/* Más contraste en la tabla (30-11-2026, «diferencia más»): la media y el
+   total en su verde o rojo (antes los tapaba el negro de la celda), la media
+   como cifra grande, el total más discreto, los días operados en gris y el
+   acierto en una pastilla de color según lo alto que sea. */
+.djw-num.tone-win { color: var(--sube); }
+.djw-num.tone-loss { color: var(--baja); }
+.djw-num.tone-be { color: var(--cielo-o); }
+
+.djw-media { font-size: 1.35rem; letter-spacing: -0.01em; }
+.djw-fila > .djw-num:last-child { font-size: 13px; font-weight: 800; opacity: 0.85; }
+.djw-fila > .djw-num:nth-child(3) { color: var(--tinta-2); font-weight: 800; }
+
+.djw-acierto {
+  display: inline-block;
+  min-width: 52px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.djw-acierto.is-alto { background: color-mix(in srgb, var(--sube) 16%, var(--papel)); color: var(--sube); }
+.djw-acierto.is-medio { background: var(--amarillo-s); color: var(--amarillo-o); }
+.djw-acierto.is-bajo { background: color-mix(in srgb, var(--baja) 13%, var(--papel)); color: var(--baja); }
+
+.djw-dias > span:last-child { font-weight: 700; }
+.djw-fila--cab { color: var(--tinta-2); }
+.djw-semana-dia { font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ══ EMOCIONES · TUS NOTAS, COMO PÓSITS (30-11-2026) ══════════════════════
+   TjEmotions (prefijo `djn-`). Pedido por el admin: sin buscador, de 4 en 4
+   con paginación, y cada nota un pósit suelto: del pastel de su ánimo, un
+   pelo ladeado (cada uno a un lado), con su cinta arriba, la fecha y el
+   resultado del día, y el texto a mano. El texto largo sin espacios ya no
+   se sale del pósit. */
+.djn { display: grid; gap: 20px; }
+.djn-cab-ic { background: var(--amarillo); color: var(--tinta); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 0 var(--amarillo-o); }
+.djn .djv-cab-txt .dj-nota { color: var(--amarillo-o); }
+
+.djn-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 22px;
+  margin: 0;
+  padding: 12px 6px 4px;
+  list-style: none;
+}
+
+.djn-lista li {
+  --mood: var(--amarillo);
+  --mood-s: var(--amarillo-s);
+  --mood-o: var(--amarillo-o);
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-height: 150px;
+  padding: 22px 18px 18px;
+  border-radius: 4px 4px 18px 4px;
+  background: var(--mood-s);
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--mood) 40%, var(--mood-s)),
+    0 14px 24px -16px rgba(29, 27, 51, 0.45);
+  rotate: -1.2deg;
+  transition: rotate 0.3s var(--muelle), translate 0.3s var(--muelle);
+}
+
+.djn-lista li:nth-child(even) { rotate: 1.1deg; }
+.djn-lista li:nth-child(3) { rotate: 0.6deg; }
+
+/* La cinta que lo sujeta: un celo de color, semitransparente y con sus
+   rayitas, del tono del ánimo de la nota (30-11-2026: en blanco no se veía). */
+.djn-lista li::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 70px;
+  height: 18px;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, rgba(255, 255, 255, 0.28) 6px 8px),
+    color-mix(in srgb, var(--mood, var(--amarillo)) 55%, transparent);
+  box-shadow: 0 1px 3px rgba(29, 27, 51, 0.18), inset 0 0 0 1px color-mix(in srgb, var(--mood, var(--amarillo)) 70%, transparent);
+  opacity: 0.9;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+/* La esquina doblada, abajo a la derecha. */
+.djn-lista li::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 18px 0 14px 0;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--mood) 45%, var(--mood-s)) 50%, transparent 50%);
+}
+
+@media (hover: hover) {
+  .djn-lista li:hover { rotate: 0deg; translate: 0 -3px; }
+}
+
+.djn-lista header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed color-mix(in srgb, var(--mood) 45%, var(--mood-s));
+}
+
+.djn-lista .dje-cara { width: 28px; height: 28px; }
+
+.djn-fecha {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--letra-titular);
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: capitalize;
+  color: var(--tinta);
+}
+
+.djn-lista header .dj-chip { background: rgba(255, 255, 255, 0.75); }
+
+.djn-lista p {
+  margin: 0;
+  font-family: var(--letra-mano);
+  font-size: 20px;
+  line-height: 1.25;
+  color: color-mix(in srgb, var(--mood-o) 55%, var(--tinta));
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+/* La paginación: anterior, «1–4 de 6» y siguiente. */
+.djn-pag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--gris);
+}
+
+.djn-pag > span {
+  min-width: 9ch;
+  margin-bottom: 4px;
+  font-size: 13.5px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--tinta-2);
+}
+
+@media (max-width: 700px) {
+  .djn-lista { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .djn-lista li { rotate: none; transition: none; }
+}
+
+/* ══ ANÁLISIS · FILTROS Y CIFRAS, EN UNA SECCIÓN (30-11-2026) ═════════════
+   TjAnalysis (prefijo `dji-`). Pedido por el admin: juntar los filtros y las
+   cuatro cifras, mejor colocados y con más color. Arriba la cabecera (con
+   cuántas operaciones se analizan); los filtros dentro, sin tarjeta propia:
+   el periodo en una bandeja y los selectores en la misma fila; y tras un
+   renglón a puntos, las cuatro cifras, cada una en su color con su icono. */
+.dji { display: grid; gap: 18px; }
+.dji-cab-ic { background: var(--azul); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 4px 0 var(--azul-o); }
+.dji .djv-cab-txt .dj-nota { color: var(--azul-o); }
+
+/* Los filtros, dentro de la sección. */
+.dji-filtros .djp-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--azul) 5%, var(--fondo));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azul) 12%, var(--papel));
+}
+
+.dji-filtros .djp-filtros-cab { display: none; }
+.dji-filtros .djp-filtros-selects { display: contents; }
+
+/* El periodo, en bandeja: el elegido, pieza blanca con texto azul. */
+.trading-journal .dji-filtros .dj-seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--azul) 10%, var(--papel));
+}
+
+.trading-journal .dji-filtros .dj-seg .tecla {
+  --h: 0px;
+  height: 34px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tinta-2);
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+
+.trading-journal .dji-filtros .dj-seg .tecla.is-activa {
+  background: var(--papel);
+  color: var(--azul-o);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--azul) 22%, var(--papel)), 0 2px 0 color-mix(in srgb, var(--azul) 30%, var(--papel));
+}
+
+/* Los selectores, planos y del mismo alto. */
+.trading-journal .dji-filtros .dj-select > .tecla {
+  --h: 0px;
+  height: 42px;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--azul) 16%, var(--gris));
+  font-size: 13.5px;
+}
+
+.dji-filtros .djp-filtros-limpiar { margin-left: auto; }
+
+/* Las cuatro cifras. */
+.dji-cifras {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 2px dashed var(--gris);
+}
+
+.dji-cifra--0 { --c: var(--azul); }
+.dji-cifra--1 { --c: var(--menta); }
+.dji-cifra--2 { --c: var(--lila); }
+.dji-cifra--3 { --c: var(--naranja); }
+
+.dji-cifra {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px 16px 15px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--c) 10%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--c) 28%, var(--papel)),
+    0 4px 0 color-mix(in srgb, var(--c) 36%, var(--papel));
+}
+
+.dji-cifra dt { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: color-mix(in srgb, var(--c) 45%, var(--tinta)); }
+
+.dji-cifra-ic {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--c);
+  color: #fff;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 2px 0 color-mix(in srgb, var(--c) 60%, var(--tinta));
+  transform: rotate(-6deg);
+}
+
+.dji-cifra--1 .dji-cifra-ic { color: var(--tinta); }
+
+.dji-cifra-valor { margin: 0; font-size: clamp(1.8rem, 2.8vw, 2.3rem); line-height: 1; }
+.dji-cifra-pie { margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.35; color: var(--tinta-2); }
+.dji-cifra .dja-reparto { margin: 2px 0 0; }
+
+@media (max-width: 960px) {
+  .dji-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 420px) {
+  .dji-cifras { grid-template-columns: minmax(0, 1fr); }
+  .dji-filtros .djp-filtros-limpiar { margin-left: 0; }
+}
+
+/* ── Ganadoras frente a perdedoras, como un cara a cara (30-11-2026) ──────
+   Cada lado es una columna de su color (verde suave y rojo suave) con las
+   esquinas redondeadas; las cabeceras, fichas con su flecha; y el total,
+   la fila de cierre, más grande y en su pastilla. */
+.dja-duelo-tabla { border-collapse: separate; border-spacing: 8px 0; margin-inline: -8px; }
+
+.dja-duelo-tabla thead th { padding: 0 0 8px; text-align: center; }
+
+.dja-duelo-cab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.dja-duelo-cab.is-win { background: var(--sube); box-shadow: 0 3px 0 color-mix(in srgb, var(--sube) 60%, var(--tinta)); }
+.dja-duelo-cab.is-loss { background: var(--baja); box-shadow: 0 3px 0 color-mix(in srgb, var(--baja) 60%, var(--tinta)); }
+
+.dja-duelo-tabla tbody > tr > * { padding: 12px 14px; border-bottom: 0; }
+
+.dja-duelo-tabla td {
+  text-align: center;
+  font-size: clamp(15px, 1.6vw, 18px);
+}
+
+.dja-duelo-tabla td.tone-win { background: color-mix(in srgb, var(--sube) 9%, var(--papel)); }
+.dja-duelo-tabla td.tone-loss { background: color-mix(in srgb, var(--baja) 8%, var(--papel)); }
+
+/* Las columnas: redondeadas arriba y abajo. */
+.dja-duelo-tabla tbody > tr:first-child > td { border-radius: 14px 14px 0 0; }
+.dja-duelo-tabla tbody > tr:last-child > td { border-radius: 0 0 14px 14px; }
+
+/* Separación entre filas, con un trazo suave dentro de cada columna. */
+.dja-duelo-tabla tbody > tr:not(:last-child) > td { box-shadow: inset 0 -1.5px 0 rgba(255, 255, 255, 0.9); }
+.dja-duelo-tabla tbody > tr:not(:last-child) > th { box-shadow: inset 0 -1.5px 0 var(--gris); }
+
+.dja-duelo-tabla tbody th { padding-left: 0; font-size: 13.5px; }
+
+/* El total: la fila de cierre. */
+.dja-duelo-tabla tr.is-total > * { padding-block: 16px; }
+.dja-duelo-tabla tr.is-total th { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta); }
+.dja-duelo-tabla tr.is-total td { font-size: clamp(18px, 2vw, 22px); }
+.dja-duelo-tabla tr.is-total td.tone-win { background: color-mix(in srgb, var(--sube) 18%, var(--papel)); }
+.dja-duelo-tabla tr.is-total td.tone-loss { background: color-mix(in srgb, var(--baja) 15%, var(--papel)); }
+
+/* ══ ANÁLISIS · EL RESTO, REPASADO TARJETA POR TARJETA (30-11-2026) ═══════
+   Pedido por el admin: simplificar y que se lea mejor. `.dja-vista` envuelve
+   la pestaña (sin ocupar sitio: display contents). */
+.dja-vista { display: contents; }
+
+/* Las cabeceras: la frase gris de debajo pasa a ser el rótulo pequeño de
+   encima, como en el resto del Diario. */
+.dja-vista .dj-cabeza > div:first-child { display: flex; flex-direction: column-reverse; gap: 3px; }
+
+.dja-vista .dj-cabeza > div:first-child > p {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.dja-vista .dj-cabeza h3 { font-size: clamp(1.35rem, 2.2vw, 1.65rem); }
+
+/* Los selectores de las cabeceras (Mensual/Trimestral…, Par/Estrategia…),
+   en bandeja, como el periodo de los filtros. */
+.trading-journal .dja-vista .dj-cabeza .dj-seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--azul) 9%, var(--papel));
+}
+
+.trading-journal .dja-vista .dj-cabeza .dj-seg .tecla {
+  --h: 0px;
+  height: 32px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tinta-2);
+  font-size: 12.5px;
+  text-transform: none;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+
+.trading-journal .dja-vista .dj-cabeza .dj-seg .tecla.is-activa {
+  background: var(--papel);
+  color: var(--azul-o);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--azul) 22%, var(--papel)), 0 2px 0 color-mix(in srgb, var(--azul) 30%, var(--papel));
+}
+
+/* ── 1. Ganadoras frente a perdedoras: el dato clave en grande ── */
+.dja-balanza {
+  --c: var(--tinta-3);
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--c) 10%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 28%, var(--papel)), 0 4px 0 color-mix(in srgb, var(--c) 34%, var(--papel));
+}
+
+.dja-balanza.is-win { --c: var(--sube); }
+.dja-balanza.is-loss { --c: var(--baja); }
+.dja-balanza .dj-etq { font-size: 10.5px; color: color-mix(in srgb, var(--c) 50%, var(--tinta)); }
+.dja-balanza strong { font-size: clamp(2.2rem, 3.4vw, 2.8rem); line-height: 1; color: color-mix(in srgb, var(--c) 85%, var(--tinta)); }
+.dja-balanza-pie { font-size: 13px; font-weight: 800; color: var(--tinta-2); }
+
+.dja-duelo-barras .dj-etq { display: flex; justify-content: space-between; gap: 8px; }
+.dja-duelo-barras .dj-etq b { font-family: var(--letra-titular); font-size: 15px; letter-spacing: 0; text-transform: none; }
+
+/* ── 2. Rendimiento por periodo: las fichas, cada una en su color ── */
+.dja-vista .dja-dato {
+  --c: var(--azul);
+  background: color-mix(in srgb, var(--c) 9%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 26%, var(--papel)), 0 4px 0 color-mix(in srgb, var(--c) 32%, var(--papel));
+}
+
+.dja-vista .dja-dato.is-verde { --c: var(--sube); }
+.dja-vista .dja-dato.is-rojo { --c: var(--baja); }
+.dja-vista .dja-dato.is-lila { --c: var(--lila); }
+.dja-vista .dja-dato .dj-etq { color: color-mix(in srgb, var(--c) 50%, var(--tinta)); }
+
+/* ── 3. Distribución en R: el resumen en una línea de pastillas ── */
+.dja-hist-resumen { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+
+.dja-hist-resumen > span {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, var(--papel));
+}
+
+.dja-hist-resumen b { font-family: var(--letra-titular); font-size: 15px; }
+.dja-hist-resumen .tone-be { --tone: var(--cielo-o); }
+
+/* ── 4. Riesgo y ejecución: de lista a fichas de color ── */
+.dja-vista .dja-papeles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dja-vista .dja-papel {
+  --c: var(--azul);
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 6px;
+  padding: 13px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--c) 8%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 22%, var(--papel));
+}
+
+.dja-vista .dja-papel:first-child,
+.dja-vista .dja-papel:last-child { padding: 13px 14px; }
+
+.dja-vista .dja-papel.is-win { --c: var(--sube); }
+.dja-vista .dja-papel.is-loss { --c: var(--baja); }
+.dja-vista .dja-papel.is-be { --c: var(--amarillo); }
+
+.dja-vista .dja-papel dt { order: 1; }
+.dja-vista .dja-papel dd { order: 0; text-align: left; font-size: 1.5rem; line-height: 1; }
+.dja-vista .dja-papel-tit { font-size: 12.5px; }
+.dja-vista .dja-papel-pie { font-size: 12px; line-height: 1.35; }
+
+/* ── 5. Las tablas (periodos y desglose): cabecera en bandeja y filas
+   alternas, sin líneas gruesas ── */
+.dja-vista .dja-tabla thead th {
+  padding-block: 9px;
+  background: color-mix(in srgb, var(--azul) 7%, var(--papel));
+  border: 0;
+}
+
+.dja-vista .dja-tabla thead th:first-child { border-radius: 12px 0 0 12px; }
+.dja-vista .dja-tabla thead th:last-child { border-radius: 0 12px 12px 0; }
+
+.dja-vista .dja-tabla tbody > tr:nth-child(even) > * { background: color-mix(in srgb, var(--azul) 3%, var(--papel)); }
+.dja-vista .dja-tabla tbody > tr > * { border-bottom: 0; }
+.dja-vista .dja-tabla tbody th { font-weight: 900; color: var(--tinta); }
+
+@media (max-width: 640px) {
+  .dja-vista .dja-papeles { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Los selectores de las cabeceras, siempre en fila (30-11-2026). */
+.trading-journal .dja-vista .dj-cabeza .dj-seg { flex-direction: row; flex-wrap: wrap; }
+
+/* ══ EMOCIONES · «Tu ánimo y tus resultados» en el móvil, de cero ═════════
+   (30-11-2026, pedido por el admin: «se ve fatal»). La tabla deja de ser
+   tabla: cada ánimo es una tarjeta de su color con tres pisos.
+     1. La cara y el ánimo a la izquierda; la media por día, grande, a la derecha.
+     2. La barra de cuántos días tuviste ese ánimo, con su texto.
+     3. Tres fichas blancas iguales: días operados, acierto y total.
+   Debajo, tu semana: siete casillas bajas, solo el día y la cara. */
+@media (max-width: 640px) {
+  .djw-tabla { gap: 10px; }
+
+  .djw-fila:not(.djw-fila--cab) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "animo animo media"
+      "dias  dias  dias"
+      "ops   acierto total";
+    gap: 10px 8px;
+    padding: 12px 12px 12px;
+    border-radius: 18px;
+  }
+  .djw-fila > .djw-animo { grid-area: animo; min-width: 0; }
+  .djw-fila > .djw-dias { grid-area: dias; display: grid !important; }
+  .djw-fila > .djw-num:nth-child(3) { grid-area: ops; }
+  .djw-fila > .djw-num:nth-child(4) { grid-area: acierto; }
+  .djw-fila > .djw-media { grid-area: media; }
+  .djw-fila > .djw-num:last-child { grid-area: total; }
+
+  .djw-animo { gap: 8px; }
+  .djw-animo b { font-size: 1.05rem; line-height: 1.1; overflow-wrap: anywhere; }
+
+  /* La media: la cifra que manda, arriba a la derecha. */
+  .djw-fila > .djw-media {
+    align-self: center;
+    justify-self: end;
+    font-size: 1.3rem;
+    text-align: right;
+  }
+
+  .djw-dias-barra { height: 7px; }
+  .djw-dias > span:last-child { font-size: 11.5px; }
+
+  /* Las tres fichas de abajo, con su rótulo encima. */
+  .djw-fila > .djw-num:nth-child(3),
+  .djw-fila > .djw-num:nth-child(4),
+  .djw-fila > .djw-num:last-child {
+    display: grid !important;
+    justify-items: center;
+    gap: 3px;
+    padding: 7px 4px 8px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    text-align: center;
+    opacity: 1;
+  }
+  .djw-fila > .djw-num:nth-child(3)::before,
+  .djw-fila > .djw-num:nth-child(4)::before,
+  .djw-fila > .djw-num:last-child::before {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tinta-3);
+  }
+  .djw-fila > .djw-num:nth-child(3)::before { content: "Operados"; }
+  .djw-fila > .djw-num:nth-child(4)::before { content: "Acierto"; }
+  .djw-fila > .djw-num:last-child::before { content: "Total"; }
+  .djw-acierto { min-width: 0; padding: 1px 8px; font-size: 12px; }
+
+  /* Tu semana: casillas bajas, solo el día y la cara. */
+  .djw-semana { gap: 10px; padding-top: 14px; }
+  .djw-semana ol { gap: 5px; }
+  .djw-semana li { gap: 5px; padding: 8px 2px; border-radius: 12px; }
+  .djw-semana li small { display: none; }
+  .djw-semana-dia { font-size: 10px; letter-spacing: 0.02em; }
+  .djw-semana .dje-cara { width: 28px; height: 28px; font-size: 15px; box-shadow: 0 3px 0 var(--mood, var(--gris-o)); }
+  .djw-animo .dje-cara { width: 34px; height: 34px; font-size: 18px; box-shadow: 0 3px 0 var(--mood, var(--gris-o)); }
+  .djw-semana li.is-vacia { outline: 0; background: var(--fondo); }
+}
+
+/* ══ EMOCIONES · la cabecera en el móvil, de cero (30-11-2026) ══════════════
+   Pedido por el admin: «cámbiala por completo; no hace falta mostrar
+   apuntados ni notas». Queda: una cabecera baja; el ánimo del mes en una
+   tarjeta horizontal (la cara a la izquierda, el ánimo grande al lado, y
+   debajo su reparto en barra y en cuatro chips); y debajo, la racha y los
+   días operados en dos tarjetas iguales, lado a lado. */
+@media (max-width: 640px) {
+  .djv > .djv-cab { gap: 12px; }
+  .djv > .djv-cab .djv-cab-ic { width: 40px; height: 40px; border-radius: 12px; }
+  .djv > .djv-cab .djv-cab-ic svg { width: 19px; height: 19px; }
+  .djv > .djv-cab .dj-etq { display: none; }
+  .djv > .djv-cab h3 { font-size: 1.3rem; line-height: 1.1; }
+  .djv > .djv-cab .djv-cab-txt .dj-nota { font-size: 14px; }
+
+  .djv-cuerpo { gap: 12px; }
+
+  /* El ánimo del mes. */
+  .djv-animo { gap: 10px; padding: 14px 16px; border-radius: 18px; }
+  .djv-animo::before { top: -40px; right: -40px; width: 110px; height: 110px; }
+  .djv-animo .dj-etq { font-size: 10px; }
+  .djv-animo-cara { gap: 12px; }
+  .djv-animo-cara .djc-cara { width: 46px; height: 46px; }
+  .djv-animo-cara strong { font-size: 1.75rem; }
+  .djv-reparto { height: 10px; }
+  .djv-reparto-pie {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    font-size: 11.5px;
+  }
+  .djv-reparto-pie > span {
+    justify-content: space-between;
+    padding: 5px 9px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.8);
+  }
+  .djv-reparto-pie > span i { order: -1; }
+  .djv-reparto-pie > span b { margin-left: auto; }
+
+  /* Fuera apuntados y notas; racha y días operados, lado a lado. */
+  .djv-dato--apuntados,
+  .djv-dato--notas { display: none !important; }
+  .djv-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .djv-dato {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 10px;
+    padding: 12px 12px 13px;
+    border-radius: 16px;
+  }
+  .djv-dato-txt { gap: 4px; }
+  .djv-dato dt { gap: 6px; font-size: 9.5px; }
+  .djv-dato-ic { width: 22px; height: 22px; border-radius: 7px; }
+  .djv-dato-ic svg { width: 12px; height: 12px; }
+  .djv-dato .dj-cifra { font-size: 1.7rem; }
+  .djv-dato .dj-nota { font-size: 14px; }
+
+  /* La semana de la racha: siete casillas pequeñas que siempre caben. */
+  .djv-semana7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; width: 100%; }
+  .djv-semana7 i { width: 100%; height: auto; aspect-ratio: 1; border-radius: 5px; }
+  .djv-semana7 i svg { width: 9px; height: 9px; }
+  .djv-semana7 small { font-size: 8px; }
+
+  /* La barra de días en verde y en rojo, a todo lo ancho. */
+  .djv-pila { width: 100%; justify-items: start; gap: 6px; }
+  .djv-pila-barra { width: 100%; }
+  .djv-pila b { font-size: 1rem; }
+}
+
+/* ══ EMOCIONES · la tira de los 30 días en el móvil, rehecha (30-11-2026) ══
+   Pedido por el admin. Seis columnas de cinco filas, de casillas cuadradas:
+   con ánimo, la cara sola sobre su pastel; sin ánimo, el número pequeño; el
+   resultado del día, en una franja de color al pie DENTRO de la casilla (ya
+   no cuelga por fuera); hoy, con su aro azul, sin cartel. Sin el hueco de los
+   lunes ni el nombre del mes: una rejilla limpia. */
+@media (max-width: 640px) {
+  .djv-tira-zona .djv-tira {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 7px;
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .djv-tira li {
+    justify-content: center;
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .djv-tira li.is-lunes { margin-left: 0; }
+  .djv-tira li.is-mes::before { display: none; }
+  .djv-tira li.is-vacia { outline-width: 1.5px; }
+
+  .djv-tira .dje-casilla-cara { height: auto; font-size: 22px; line-height: 0; }
+  .djv-tira li.is-animo .dje-casilla-dia { display: none; }
+  .djv-tira .dje-casilla-dia { font-size: 12px; }
+
+  /* El resultado: una franja al pie, dentro. */
+  .djv-tira .dje-casilla-res {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .djv-tira li.is-hoy { outline: 2.5px solid var(--azul); outline-offset: 2px; overflow: visible; }
+  .djv-tira li.is-hoy .dje-casilla-res { border-radius: 0 0 12px 12px; }
+  .djv-hoy { display: none; }
+
+  .djv-leyenda { justify-content: center; }
+}
+
+/* ══ ANÁLISIS EN EL MÓVIL, simplificado y rehecho (30-11-2026) ══════════════
+   Pedido por el admin: «simplifica y rediseña por completo toda la pestaña».
+   Misma información de fondo, la mitad de piezas:
+     · cada hoja, más compacta y con su título sin subtítulo;
+     · las cuatro cifras de arriba, en 2 × 2 bajitas;
+     · ganadoras frente a perdedoras: solo la balanza y las dos barras (fuera
+       la tabla, que repetía lo mismo);
+     · por periodo: el selector a todo lo ancho, las fichas en 2 × 2 y la
+       gráfica (fuera la tabla de periodos);
+     · distribución en R, más baja;
+     · riesgo y ejecución: cada dato en una línea, rótulo y cifra;
+     · dónde ganas y pierdes: cada par o estrategia, una tarjeta con su
+       resultado, sus operaciones y su acierto. */
+@media (max-width: 640px) {
+  /* Las hojas. */
+  .dja-vista > .dj-hoja,
+  .dja-vista .dja-par > .dj-hoja { padding: 18px 16px; border-radius: 22px; }
+  .dja-par { gap: 16px; }
+  .dja-vista .dj-cabeza { flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+  .dja-vista .dj-cabeza > div:first-child > p { display: none; }
+  .dja-vista .dj-cabeza h3 { font-size: 1.2rem; }
+  .trading-journal .dja-vista .dj-cabeza .dj-seg { width: 100%; }
+  .trading-journal .dja-vista .dj-cabeza .dj-seg .tecla { flex: 1 1 0; padding-inline: 4px; font-size: 12px; }
+
+  /* La cabecera y las cuatro cifras. */
+  .dji > .djv-cab { gap: 12px; }
+  .dji > .djv-cab .djv-cab-ic { width: 40px; height: 40px; border-radius: 12px; }
+  .dji > .djv-cab .djv-cab-ic svg { width: 19px; height: 19px; }
+  .dji > .djv-cab .dj-etq { display: none; }
+  .dji > .djv-cab h3 { font-size: 1.3rem; }
+  .dji > .djv-cab .djv-cab-txt .dj-nota { font-size: 14px; }
+
+  .dji-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 14px; }
+  .dji-cifra { gap: 6px; padding: 12px 12px 11px; border-radius: 16px; }
+  .dji-cifra dt { gap: 6px; font-size: 9.5px; }
+  .dji-cifra-ic { width: 22px; height: 22px; border-radius: 7px; }
+  .dji-cifra-ic svg { width: 12px; height: 12px; }
+  .dji-cifra-valor { font-size: 1.45rem; }
+  .dji-cifra-pie { font-size: 11px; line-height: 1.3; }
+
+  /* Ganadoras frente a perdedoras. */
+  .dja-duelo-tabla { display: none; }
+  .dja-duelo-cuerpo { gap: 14px; }
+  .dja-balanza { padding: 14px 16px; }
+  .dja-balanza .dj-cifra { font-size: 2rem; }
+
+  /* Por periodo. */
+  .dja-vista .dja-fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .dja-vista .dja-dato { padding: 10px 12px; border-radius: 14px; }
+  .dja-vista .dja-dato .dj-etq { font-size: 9.5px; }
+  .dja-vista .dja-dato-cifra { font-size: 1.2rem; }
+  .dja-vista .dja-dato-pie { font-size: 11px; }
+  .dja-grafica--barras { height: 180px; margin-bottom: 0; }
+  .dja-vista section:has(> .dja-grafica--barras) > .dja-tabla { display: none; }
+
+  /* Distribución en R. */
+  .dja-hist-resumen { gap: 6px 12px; font-size: 12.5px; }
+  .dja-hist-barras { height: 140px; }
+  .dja-hist-eje span { font-size: 9.5px; }
+
+  /* Riesgo y ejecución: rótulo y cifra en una línea. */
+  .dja-papel { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 11px 0; }
+  .dja-papel dd { text-align: right; font-size: 1.1rem; }
+  .dja-papel-tit { font-size: 13.5px; }
+  .dja-papel-pie { display: none; }
+
+  /* Dónde ganas y pierdes: tarjetas con lo esencial. */
+  .dja-vista .dja-tabla tbody > tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 10px;
+    margin-bottom: 8px;
+    padding: 12px 14px;
+    border-radius: 14px;
+  }
+  .dja-vista .dja-tabla tbody th { font-size: 14.5px; }
+  .dja-vista .dja-tabla td[data-et] { font-size: 13px; }
+  .dja-vista .dja-tabla td[data-et]::before { font-size: 9.5px; }
+  .dja-vista .dja-tabla td[data-et="P. factor"],
+  .dja-vista .dja-tabla td[data-et="Esperanza"] { display: none; }
+}
+
+/* ── Los filtros en el móvil, en menos espacio (30-11-2026) ─────────────────
+   Pedido por el admin. Dos filas: el periodo arriba, a todo lo ancho y con
+   sus cuatro opciones repartidas; debajo, los tres selectores lado a lado,
+   bajitos (el texto que no cabe se corta con «…»). Limpiar, si hay filtros,
+   en su propia fila. Vale en Análisis y en Operaciones. */
+@media (max-width: 640px) {
+  .dji-filtros .djp-filtros {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 6px;
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  .trading-journal .dji-filtros .dj-seg { display: flex; grid-column: 1 / -1; gap: 2px; padding: 3px; border-radius: 11px; }
+  .trading-journal .dji-filtros .dj-seg .tecla { flex: 1 1 0; height: 32px; padding: 0 4px; border-radius: 9px; font-size: 12px; }
+
+  .dji-filtros .dj-select { min-width: 0; width: 100%; }
+  .trading-journal .dji-filtros .dj-select > .tecla {
+    width: 100%;
+    height: 36px;
+    gap: 3px;
+    padding: 0 8px 0 10px;
+    border-radius: 10px;
+    font-size: 11.5px;
+  }
+  .trading-journal .dji-filtros .dj-select > .tecla svg { flex: none; width: 13px; height: 13px; }
+
+  .dji-filtros .djp-filtros-limpiar { grid-column: 1 / -1; justify-content: space-between; margin: 0; }
+  .dji-filtros .djp-filtros-limpiar .dj-chip { margin-bottom: 0; }
+}
+
+/* ── Riesgo y ejecución en el móvil, rehecho (30-11-2026) ───────────────────
+   Pedido por el admin: seis fichas altas una debajo de otra pesaban mucho.
+   Ahora es UNA tarjeta con seis renglones: a la izquierda una pastilla del
+   color de su lectura (verde bien, rojo mal, amarillo a vigilar, azul
+   neutro), el nombre y su «i»; a la derecha, la cifra en su color. Los
+   renglones se separan con una línea fina. */
+@media (max-width: 640px) {
+  .dja-vista .dja-papeles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 4px 14px;
+    border-radius: 16px;
+    background: var(--fondo);
+    box-shadow: inset 0 0 0 1.5px var(--gris);
+  }
+
+  .dja-vista .dja-papel,
+  .dja-vista .dja-papel:first-child,
+  .dja-vista .dja-papel:last-child {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .dja-vista .dja-papel + .dja-papel { border-top: 1.5px solid var(--gris); }
+
+  .dja-vista .dja-papel dt { order: 0; display: flex; align-items: center; gap: 9px; }
+  .dja-vista .dja-papel dt::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 22px;
+    border-radius: 3px;
+    background: var(--c);
+  }
+  .dja-vista .dja-papel-tit { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; line-height: 1.25; }
+
+  .dja-vista .dja-papel dd {
+    order: 1;
+    font-size: 1.15rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .dja-vista .dja-papel:not(.is-win):not(.is-loss):not(.is-be) dd { color: var(--tinta); }
+  .dja-vista .dja-papel.is-be dd { color: var(--amarillo-o); }
+}
+
+/* ── «¿Dónde ganas y dónde pierdes?» en el móvil, rehecho (30-11-2026) ──────
+   Pedido por el admin: «mejóralo muchísimo». Cada par (o estrategia, día…)
+   es una tarjeta teñida del color de su resultado, con una franja a la
+   izquierda; arriba el nombre y el resultado en grande; debajo, dos
+   pastillas (operaciones y acierto) y la barra a todo lo ancho. La barra y
+   la cifra salen de su celda (display: contents) para colocarse en la
+   rejilla de la tarjeta. Sin las celdas blancas de las filas alternas. */
+@media (max-width: 640px) {
+  .dja-vista .dja-tabla tbody > tr {
+    --c: var(--tinta-3);
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 6px;
+    margin-bottom: 10px;
+    padding: 13px 14px 14px 18px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--c) 7%, var(--papel));
+    box-shadow:
+      inset 5px 0 0 var(--c),
+      inset 0 0 0 1.5px color-mix(in srgb, var(--c) 24%, var(--papel));
+  }
+  .dja-vista .dja-tabla tbody > tr:has(.dja-div.tone-win) { --c: var(--sube); }
+  .dja-vista .dja-tabla tbody > tr:has(.dja-div.tone-loss) { --c: var(--baja); }
+  .dja-vista .dja-tabla tbody > tr:has(.dja-div.tone-be) { --c: var(--cielo); }
+
+  .dja-vista .dja-tabla tbody > tr > *,
+  .dja-vista .dja-tabla tbody > tr:nth-child(even) > *,
+  .dja-vista .dja-tabla tbody tr:hover > * { background: none; }
+
+  /* Arriba: el nombre y el resultado. */
+  .dja-vista .dja-tabla tbody th {
+    grid-row: 1;
+    grid-column: 1 / 4;
+    min-width: 0;
+    font-family: var(--letra-titular);
+    font-size: 1.1rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+  .dja-vista .dja-tabla .dja-tabla-pnl,
+  .dja-vista .dja-tabla .dja-tabla-pnl .dja-div { display: contents; }
+  .dja-vista .dja-tabla .dja-div strong {
+    grid-row: 1;
+    grid-column: 4;
+    justify-self: end;
+    min-width: 0;
+    font-size: 1.25rem;
+  }
+
+  /* Debajo: dos pastillas. */
+  .dja-vista .dja-tabla td[data-et] {
+    grid-row: 2;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    justify-self: start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--papel);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 20%, var(--gris));
+    font-size: 13px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .dja-vista .dja-tabla td[data-et]::before { font-size: 9px; color: var(--tinta-3); }
+
+  /* Y la barra, a todo lo ancho. */
+  .dja-vista .dja-tabla .dja-div-pista {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* ── Tus notas: el filtro por ánimo (30-11-2026, pedido por el admin) ───────
+   Una fila de pastillas: «Todas» y una por ánimo, con su cara y su número,
+   del pastel de ese ánimo; la elegida, con su color fuerte. Las que no
+   tienen notas, apagadas. En el móvil, la fila se desliza de lado. */
+.djn-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.djn-filtro-op {
+  --mood: var(--azul);
+  --mood-s: var(--azul-s);
+  --mood-o: var(--azul-o);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mood) 10%, var(--papel));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--mood) 30%, var(--papel)), 0 2px 0 color-mix(in srgb, var(--mood) 35%, var(--papel));
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--tinta-2);
+  white-space: nowrap;
+  cursor: var(--puntero-mano, pointer);
+}
+
+.djn-filtro-op b {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  font-weight: 900;
+  text-align: center;
+  color: var(--tinta-2);
+}
+
+.djn-filtro-cara { display: inline-flex; font-size: 15px; }
+
+.djn-filtro-op.is-on {
+  background: var(--mood);
+  color: var(--tinta);
+  box-shadow: 0 2px 0 var(--mood-o);
+}
+.djn-filtro-op.mood-1.is-on { color: #fff; }
+
+.djn-filtro-op:disabled { opacity: 0.4; cursor: default; box-shadow: inset 0 0 0 1.5px var(--gris); }
+
+@media (hover: hover) {
+  .djn-filtro-op:not(:disabled):not(.is-on):hover { color: var(--tinta); }
+}
+
+@media (max-width: 640px) {
+  .djn-filtro {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0 -16px 14px;
+    padding: 2px 16px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .djn-filtro::-webkit-scrollbar { display: none; }
+  .djn-filtro-op { flex: none; height: 32px; padding: 0 10px; font-size: 12px; }
 }

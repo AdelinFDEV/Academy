@@ -71,14 +71,16 @@ export default function TjBalance({ totalPnl, capital, series, editing, onEditin
     <div className={`djb${obligatorio ? " is-primer-paso" : ""}`}>
       <div className="djb-cab">
         <span className="dj-etq">{obligatorio ? "Primer paso" : current != null ? "Balance actual" : "P&L acumulado"}</span>
-        {!obligatorio && <div className="djb-herramientas">
+        {/* Las dos herramientas, juntas y discretas (30-11-2026): se usan poco
+            y no deben competir con el balance. */}
+        {!obligatorio && <div className="djb-herramientas" role="group" aria-label="Capital y reinicio">
           <Tecla
             color="blanca" tamano="peq" icono onClick={() => { onEditingChange(!editing); setError(""); }}
             aria-label={capital == null ? "Definir capital inicial" : "Cambiar capital inicial"} title="Capital inicial"
           >
             <Pencil size={15} strokeWidth={2.4} />
           </Tecla>
-          <Tecla color="coral" tamano="peq" icono onClick={onReset} aria-label="Reiniciar el diario" title="Reiniciar el diario">
+          <Tecla color="blanca" tamano="peq" icono className="djb-reiniciar" onClick={onReset} aria-label="Reiniciar el diario" title="Reiniciar el diario">
             <RotateCcw size={15} strokeWidth={2.4} />
           </Tecla>
         </div>}
