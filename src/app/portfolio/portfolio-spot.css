@@ -275,95 +275,210 @@
   color: var(--tinta-2);
 }
 
+/* Rehecho el 30-11-2026: una fila compacta por movimiento, de 4 en 4 por
+   páginas, para que la lista no crezca sin fin. */
 .pv-movs-lista {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* El pie de páginas: anterior, «1–4 de 9» y siguiente. */
+.pv-movs-pag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px dashed color-mix(in srgb, var(--cielo) 28%, var(--gris));
+}
+
+.pv-movs-pag > span {
+  min-width: 7ch;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--tinta-2);
+}
+
+
 .pv-mov {
   display: grid;
-  grid-template-columns: 66px minmax(0, 1fr);
-  gap: 14px;
-  padding: 14px 0;
-  border-bottom: 2px dashed var(--gris);
-}
-
-.pv-mov:first-child { padding-top: 4px; }
-.pv-mov:last-child { padding-bottom: 0; border-bottom: 0; }
-
-.pv-mov-fecha {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
   align-items: center;
-  align-self: start;
-  padding: 8px 4px 7px;
-  border-radius: 14px;
-  background: var(--fondo);
-  box-shadow: 0 3px 0 var(--gris-o);
-  text-align: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 2px dashed color-mix(in srgb, var(--cielo) 28%, var(--gris));
 }
 
-.pv-mov-fecha b {
-  font-family: var(--letra-titular);
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1;
+.pv-mov:last-child { border-bottom: 0; }
+
+.pv-mov-ic {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  color: #fff;
 }
 
-.pv-mov-fecha span {
-  margin-top: 3px;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--tinta-2);
-}
+.pv-mov.es-compra .pv-mov-ic { background: var(--menta); color: var(--tinta); box-shadow: 0 3px 0 var(--menta-o); }
+.pv-mov.es-venta .pv-mov-ic { background: var(--naranja); box-shadow: 0 3px 0 var(--naranja-o); }
 
-.pv-mov-fecha small {
-  font-size: 12px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: var(--tinta-2);
-}
-
-.pv-mov-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 6px;
-}
-
-.pv-mov-tipo,
-.pv-mov-moneda {
-  display: inline-flex;
-  padding: 4px 10px;
-  border-radius: 9px;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.pv-mov.es-compra .pv-mov-tipo { background: var(--menta-s); color: var(--menta-o); }
-.pv-mov.es-venta .pv-mov-tipo { background: var(--naranja-s); color: var(--naranja-o); }
-.pv-mov-moneda { background: var(--gris); color: var(--tinta); }
+.pv-mov-cuerpo { min-width: 0; }
 
 .pv-mov-texto {
   margin: 0;
-  font-size: 15px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--tinta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pv-mov-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  margin: 2px 0 0;
+  font-size: 12px;
   font-weight: 700;
-  line-height: 1.5;
+  color: var(--tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.pv-mov-tipo {
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.pv-mov.es-compra .pv-mov-tipo { color: var(--menta-o); }
+.pv-mov.es-venta .pv-mov-tipo { color: var(--naranja-o); }
+
+.pv-mov-importe {
+  padding: 4px 9px;
+  border-radius: 9px;
+  background: var(--papel);
+  font-size: 13px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   color: var(--tinta);
 }
 
 .pv-mov-nota {
-  margin: 4px 0 0;
+  margin: 3px 0 0;
   font-family: var(--letra-mano);
-  font-size: 21px;
-  line-height: 1.2;
+  font-size: 18px;
+  line-height: 1.15;
   color: var(--tinta-2);
 }
+
+/* ── El cuadro de altcoins: destacadas, reparto y movimientos juntos ──────
+   30-11-2026, pedido por el admin: una sola hoja (.pv-cuadro, portfolio.css)
+   con todo dentro, más compacto, y cada recuadro en el pastel de su color
+   con borde y canto de su tono para separarse del papel blanco. */
+
+.pv-cuadro--altcoins { --cuadro-c: var(--lila); }
+
+.pv-cuadro-cab--titulo .pv-h2 { font-size: clamp(1.35rem, 2.2vw, 1.65rem); }
+
+.pv-cuadro .pv-destacadas {
+  gap: 14px;
+  margin-bottom: 16px;
+  padding-top: 10px;
+}
+
+.pv-cuadro .pv-destacada {
+  gap: 7px;
+  padding: 15px 16px 14px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--c) 15%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--c) 32%, var(--papel)),
+    0 5px 0 color-mix(in srgb, var(--c) 40%, var(--papel));
+}
+
+.pv-cuadro .pv-destacada .pv-etiqueta { padding-right: 52px; }
+
+.pv-cuadro .pv-pegatina-peq {
+  top: -12px;
+  right: 10px;
+  width: 54px;
+  height: 54px;
+  padding: 4px;
+  border-width: 3px;
+  font-size: 8.5px;
+}
+
+.pv-cuadro .pv-destacada .pv-moneda-icono {
+  width: 34px;
+  height: 34px;
+  font-size: 9px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    0 3px 0 color-mix(in srgb, var(--c) 60%, #1d1b33);
+}
+
+.pv-cuadro .pv-destacada-moneda { gap: 9px; }
+.pv-cuadro .pv-destacada-moneda b { font-size: 17px; }
+.pv-cuadro .pv-destacada-cifra { font-size: 25px; }
+.pv-cuadro .pv-destacada-cifra small { font-size: 13px; }
+
+.pv-cuadro .pv-dos { gap: 14px; }
+
+.pv-cuadro .pv-reparto,
+.pv-cuadro .pv-movs {
+  --c: var(--lila);
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--c) 13%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--c) 30%, var(--papel)),
+    0 5px 0 color-mix(in srgb, var(--c) 38%, var(--papel));
+}
+
+.pv-cuadro .pv-movs { --c: var(--cielo); }
+
+.pv-cuadro .pv-reparto .pv-bloque-cab,
+.pv-cuadro .pv-movs .pv-bloque-cab { margin-bottom: 12px; }
+
+.pv-cuadro .pv-reparto .pv-h2,
+.pv-cuadro .pv-movs .pv-h2 { font-size: clamp(1.2rem, 1.8vw, 1.4rem); }
+
+.pv-cuadro .pv-reparto-cuerpo { gap: 18px; }
+
+.pv-cuadro .pv-donut { width: 148px; height: 148px; }
+.pv-cuadro .pv-donut-fondo { stroke: color-mix(in srgb, var(--lila) 18%, var(--papel)); }
+.pv-cuadro .pv-donut-centro b { font-size: 18px; }
+.pv-cuadro .pv-donut-centro small { font-size: 10.5px; }
+
+/* La leyenda, como una tabla: los símbolos en una columna del ancho del más
+   largo (antes «NOSANA» y «RENDER» se partían en dos líneas) y las barras
+   alineadas entre sí. Cada fila presta sus celdas a la rejilla de la lista. */
+.pv-cuadro .pv-leyenda {
+  grid-template-columns: 12px max-content minmax(0, 1fr) auto;
+  gap: 8px 10px;
+  align-items: center;
+}
+
+.pv-cuadro .pv-leyenda li { display: contents; font-size: 13px; }
+.pv-cuadro .pv-leyenda i { width: 12px; height: 12px; border-radius: 4px; }
+.pv-cuadro .pv-leyenda b { font-size: 13px; white-space: nowrap; overflow-wrap: normal; }
+.pv-cuadro .pv-leyenda-barra { height: 8px; background: rgba(255, 255, 255, 0.85); }
+.pv-cuadro .pv-leyenda-pct { font-size: 13px; text-align: right; }
+
+.pv-cuadro .pv-movs-auto { background: var(--papel); color: var(--cielo-o); }
+.pv-cuadro .pv-movs-auto .pv-latido { background: var(--cielo); }
+.pv-cuadro .pv-movs-vacio { font-size: 20px; }
 
 /* ── Las posiciones: filas de cuaderno ─────────────────────────────────── */
 
@@ -420,22 +535,7 @@
   font-weight: 900;
 }
 
-.pv-peso-barra {
-  width: 52px;
-  height: 10px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--gris);
-}
 
-.pv-peso-barra i {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--c);
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.1);
-  animation: pv-llenar 1.2s var(--sobrepaso) both;
-}
 
 /* ── Responsive ────────────────────────────────────────────────────────── */
 
@@ -543,5 +643,342 @@
 
 @media (max-width: 380px) {
   .pv-spot .pv-filas .pv-fila { padding-left: 14px; padding-right: 14px; gap: 12px 10px; }
-  .pv-mov { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
+}
+
+/* ── La tabla de monedas en el ordenador, más legible (30-11-2026) ────────
+   Pedido por el admin: los nombres largos se partían en dos líneas y cada
+   fila tenía un alto distinto, «Valor actual» ocupaba dos renglones en la
+   cabecera y las teclas de editar y borrar pesaban más que los datos.
+   Ahora: la moneda con más sitio y en una línea, filas del mismo alto,
+   rayado suave del color de la cartera en vez de renglones de puntos, una
+   línea fina que separa lo que costó (compra, hoy, invertido) de cómo va
+   (valor, P&L, 24 h, peso), y las teclas de admin más pequeñas. */
+@media (min-width: 1041px) {
+  .pv-spot .pv-libreta {
+    --cols: minmax(220px, 2.3fr) repeat(3, minmax(0, 0.95fr)) minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(0, 0.9fr) minmax(0, 0.7fr);
+  }
+
+  .pv-spot .pv-libreta.con-admin {
+    --cols: minmax(210px, 2.2fr) repeat(3, minmax(0, 0.95fr)) minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(0, 0.9fr) minmax(0, 0.7fr) 84px;
+  }
+
+  .pv-spot .pv-fila { gap: 14px; padding: 0 16px; }
+
+  .pv-spot .pv-fila--cab {
+    min-height: 44px;
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+  }
+
+  .pv-spot .pv-filas .pv-fila {
+    min-height: 68px;
+    border-bottom: 0;
+  }
+
+  .pv-spot .pv-filas .pv-fila:nth-child(even) {
+    background-color: color-mix(in srgb, var(--cuadro-c, var(--menta)) 6%, var(--papel));
+  }
+
+  /* La moneda: nombre y cantidad, cada uno en una línea. */
+  .pv-spot .pv-c-moneda { gap: 12px; }
+  .pv-spot .pv-c-moneda .pv-moneda-icono { width: 38px; height: 38px; font-size: 9.5px; }
+
+  .pv-spot .pv-moneda-texto b,
+  .pv-spot .pv-moneda-texto small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+
+  .pv-spot .pv-moneda-texto b { font-size: 16px; }
+  .pv-spot .pv-moneda-texto small { margin-top: 2px; font-size: 12px; font-variant-numeric: tabular-nums; }
+
+  .pv-spot .pv-c { font-size: 14.5px; white-space: nowrap; }
+
+  /* Invertido → Valor hoy: la comparación directa de cada moneda, en una
+     sola cápsula con una flecha en medio (30-11-2026, pedido por el admin).
+     La cápsula se tiñe de verde si hoy vale más de lo que puse y de rojo
+     si vale menos, y la flecha sube o baja. El valor de hoy cruza el hueco
+     de la rejilla (margen negativo) para que las dos celdas sean una pieza. */
+  .pv-spot .pv-c-invertido,
+  .pv-spot .pv-c-valor {
+    align-self: stretch;
+    justify-content: center;
+    margin-block: 9px;
+    background: color-mix(in srgb, var(--tinta) 4%, var(--papel));
+  }
+
+  .pv-spot .pv-c-invertido {
+    padding-right: 12px;
+    border-radius: 14px 0 0 14px;
+  }
+
+  .pv-spot .pv-c-valor {
+    position: relative;
+    margin-left: -14px;
+    padding-right: 14px;
+    border-radius: 0 14px 14px 0;
+  }
+
+  /* La flecha, en una monedita sobre la unión de las dos celdas. */
+  .pv-spot .pv-filas .pv-c-valor::before {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--papel);
+    color: var(--tinta-2);
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1;
+    box-shadow: 0 2px 0 var(--gris-o);
+    transform: translateY(-50%);
+    transition: transform 0.35s var(--muelle);
+  }
+
+  .pv-spot .va-sube .pv-c-invertido,
+  .pv-spot .va-sube .pv-c-valor { background: color-mix(in srgb, var(--sube) 11%, var(--papel)); }
+  .pv-spot .va-baja .pv-c-invertido,
+  .pv-spot .va-baja .pv-c-valor { background: color-mix(in srgb, var(--baja) 9%, var(--papel)); }
+
+  .pv-spot .va-sube .pv-c-valor::before {
+    background: var(--sube);
+    color: #fff;
+    box-shadow: none;
+    transform: translateY(-50%) rotate(-35deg);
+  }
+
+  .pv-spot .va-baja .pv-c-valor::before {
+    background: var(--baja);
+    color: #fff;
+    box-shadow: none;
+    transform: translateY(-50%) rotate(35deg);
+  }
+
+  /* Lo invertido, el punto de partida, más discreto; el valor de hoy, en
+     grande y con el color de cómo va. */
+  .pv-spot .pv-c-invertido .es-tenue { font-size: 13.5px; }
+  .pv-spot .pv-c-valor .es-fuerte { font-size: 16px; }
+  .pv-spot .va-sube .pv-c-valor .es-fuerte { color: var(--sube); }
+  .pv-spot .va-baja .pv-c-valor .es-fuerte { color: var(--baja); }
+
+  /* En la cabecera, las dos columnas también van juntas, con su flecha. */
+  .pv-spot .pv-fila--cab > span:nth-child(4),
+  .pv-spot .pv-fila--cab > span:nth-child(5) {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-block: 7px;
+    background: color-mix(in srgb, var(--cuadro-c, var(--menta)) 22%, var(--papel));
+  }
+
+  .pv-spot .pv-fila--cab > span:nth-child(4) { padding-right: 12px; border-radius: 10px 0 0 10px; }
+  .pv-spot .pv-fila--cab > span:nth-child(5) { margin-left: -14px; padding-right: 14px; border-radius: 0 10px 10px 0; }
+  .pv-spot .pv-fila--cab > span:nth-child(5)::before { content: "→"; margin-right: auto; padding-left: 8px; font-size: 13px; }
+
+  .pv-spot .pv-pnl { gap: 1px; }
+  .pv-spot .pv-pnl b { font-size: 15px; }
+  .pv-spot .pv-pnl small { font-size: 12px; }
+
+  .pv-spot .pv-c-24h .pv-chip-signo { padding: 4px 9px; font-size: 12.5px; }
+
+  .pv-spot .pv-peso { font-size: 14.5px; }
+
+  /* Las teclas de admin, más pequeñas y juntas: son secundarias. */
+  .pv-spot .pv-c-acciones { gap: 6px; justify-content: flex-end; }
+  .pv-spot .pv-c-acciones .tecla--icono.tecla--peq { width: 34px; height: 34px; }
+  .pv-spot .pv-c-acciones .tecla svg { width: 15px; height: 15px; }
+}
+
+/* ── Móvil: las fichas de cada moneda con contorno (30-11-2026) ───────────
+   Dentro del cuadro blanco, la ficha blanca con solo su canto gris casi no
+   se distinguía del fondo. Ahora lleva un borde y un canto del color de su
+   moneda y un fondo apenas teñido. Y el nombre ya no se parte a mitad de
+   palabra («Autonola / s»). Solo móvil: el ordenador está cerrado. */
+@media (max-width: 1040px) {
+  .pv-cuadro.pv-posiciones .pv-filas .pv-fila {
+    background: color-mix(in srgb, var(--c) 6%, var(--papel));
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--c) 38%, var(--papel)),
+      0 5px 0 color-mix(in srgb, var(--c) 45%, var(--papel));
+  }
+
+  .pv-spot .pv-moneda-texto b { overflow-wrap: normal; word-break: normal; }
+}
+
+/* ── Móvil y tablet: la ficha de cada posición, rehecha (30-11-2026) ──────
+   Pedido por el admin: era una rejilla de rótulos y cifras iguales, plana.
+   Ahora tiene tres pisos, cada uno con su peso:
+     1. La moneda y su P&L en grande (lo que se mira primero).
+     2. La comparación «Invertido → Valor hoy», en una cápsula teñida de
+        verde o rojo con su flecha, como en la tabla del ordenador.
+     3. Una tira de cuatro datos pequeños: compra, hoy, 24 h y peso, cada
+        uno en su casilla.
+   Editar y borrar, pequeños y a la derecha. Solo por debajo de 1041 px:
+   la tabla del ordenador no cambia. */
+@media (max-width: 1040px) {
+  .pv-pagina .pv-spot .pv-filas .pv-fila {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "moneda   moneda   moneda pnl"
+      "invertido invertido valor valor"
+      "compra   actual   d24    peso"
+      "acciones acciones acciones acciones";
+    gap: 0;
+    padding: 18px 16px 14px;
+  }
+
+  /* 1 · La moneda y su P&L. */
+  .pv-pagina .pv-spot .pv-c-moneda { padding-bottom: 14px; }
+  .pv-pagina .pv-spot .pv-c-moneda .pv-moneda-icono { width: 40px; height: 40px; font-size: 10px; }
+  .pv-pagina .pv-spot .pv-moneda-texto b {
+    overflow: hidden;
+    font-size: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pv-pagina .pv-spot .pv-moneda-texto small { font-variant-numeric: tabular-nums; }
+
+  .pv-pagina .pv-spot .pv-c-pnl { padding-bottom: 14px; }
+  .pv-pagina .pv-spot .pv-c-pnl .pv-c-etq { display: none; }
+  .pv-pagina .pv-spot .pv-pnl b { font-size: 24px; line-height: 1; }
+  .pv-pagina .pv-spot .pv-pnl small { margin-top: 3px; font-size: 12.5px; }
+
+  /* 2 · Invertido → Valor hoy, en una cápsula. */
+  .pv-pagina .pv-spot .pv-c-invertido,
+  .pv-pagina .pv-spot .pv-c-valor {
+    position: relative;
+    padding: 10px 14px 11px;
+    background: color-mix(in srgb, var(--tinta) 4%, var(--papel));
+  }
+
+  .pv-pagina .pv-spot .pv-c-invertido { border-radius: 14px 0 0 14px; }
+
+  .pv-pagina .pv-spot .pv-c-valor {
+    align-items: flex-end;
+    text-align: right;
+    border-radius: 0 14px 14px 0;
+  }
+
+  .pv-pagina .pv-spot .va-sube .pv-c-invertido,
+  .pv-pagina .pv-spot .va-sube .pv-c-valor { background: color-mix(in srgb, var(--sube) 11%, var(--papel)); }
+  .pv-pagina .pv-spot .va-baja .pv-c-invertido,
+  .pv-pagina .pv-spot .va-baja .pv-c-valor { background: color-mix(in srgb, var(--baja) 9%, var(--papel)); }
+
+  .pv-pagina .pv-spot .pv-c-invertido .pv-c-etq,
+  .pv-pagina .pv-spot .pv-c-valor .pv-c-etq { margin-bottom: 2px; font-size: 10px; }
+
+  .pv-pagina .pv-spot .pv-c-invertido .es-tenue { font-size: 15px; }
+  .pv-pagina .pv-spot .pv-c-valor .es-fuerte {
+    font-family: var(--letra-titular);
+    font-size: 19px;
+    font-weight: 800;
+  }
+  .pv-pagina .pv-spot .va-sube .pv-c-valor .es-fuerte { color: var(--sube); }
+  .pv-pagina .pv-spot .va-baja .pv-c-valor .es-fuerte { color: var(--baja); }
+
+  /* La flecha, en una monedita entre las dos mitades. */
+  .pv-pagina .pv-spot .pv-filas .pv-c-valor::before {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--papel);
+    color: var(--tinta-2);
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1;
+    box-shadow: 0 2px 0 var(--gris-o);
+    transform: translate(-50%, -50%);
+  }
+
+  .pv-pagina .pv-spot .va-sube .pv-c-valor::before {
+    background: var(--sube);
+    color: #fff;
+    box-shadow: none;
+    transform: translate(-50%, -50%) rotate(-35deg);
+  }
+
+  .pv-pagina .pv-spot .va-baja .pv-c-valor::before {
+    background: var(--baja);
+    color: #fff;
+    box-shadow: none;
+    transform: translate(-50%, -50%) rotate(35deg);
+  }
+
+  /* 3 · La tira de cuatro datos. */
+  .pv-pagina .pv-spot .pv-c-compra,
+  .pv-pagina .pv-spot .pv-c-actual,
+  .pv-pagina .pv-spot .pv-c-24h,
+  .pv-pagina .pv-spot .pv-c-peso {
+    margin-top: 10px;
+    padding: 9px 8px 8px;
+    align-items: center;
+    text-align: center;
+    background: var(--papel);
+    box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--c) 30%, var(--gris));
+  }
+
+  .pv-pagina .pv-spot .pv-c-compra { border-radius: 12px 0 0 12px; }
+  .pv-pagina .pv-spot .pv-c-peso { border-radius: 0 12px 12px 0; }
+
+  .pv-pagina .pv-spot .pv-c-actual,
+  .pv-pagina .pv-spot .pv-c-24h,
+  .pv-pagina .pv-spot .pv-c-peso { border-left: 1.5px solid var(--gris); }
+
+  .pv-pagina .pv-spot .pv-c-compra .pv-c-etq,
+  .pv-pagina .pv-spot .pv-c-actual .pv-c-etq,
+  .pv-pagina .pv-spot .pv-c-24h .pv-c-etq,
+  .pv-pagina .pv-spot .pv-c-peso .pv-c-etq {
+    margin-bottom: 3px;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+  }
+
+  /* «Precio de compra» y «Precio actual» no caben en una casilla. */
+  .pv-pagina .pv-spot .pv-c-compra .pv-c-etq,
+  .pv-pagina .pv-spot .pv-c-actual .pv-c-etq { font-size: 0; }
+  .pv-pagina .pv-spot .pv-c-compra .pv-c-etq::after { content: "Compra"; font-size: 9.5px; }
+  .pv-pagina .pv-spot .pv-c-actual .pv-c-etq::after { content: "Hoy"; font-size: 9.5px; }
+
+  .pv-pagina .pv-spot .pv-c-compra > span,
+  .pv-pagina .pv-spot .pv-c-actual > span,
+  .pv-pagina .pv-spot .pv-peso { font-size: 13px; }
+
+  .pv-pagina .pv-spot .pv-c-24h .pv-chip-signo { padding: 2px 6px; font-size: 12px; border-radius: 7px; }
+
+  /* Editar y borrar, pequeños y a la derecha. */
+  .pv-pagina .pv-spot .pv-c-acciones {
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .pv-pagina .pv-spot .pv-c-acciones .tecla--icono.tecla--peq { width: 32px; height: 32px; }
+  .pv-pagina .pv-spot .pv-c-acciones .tecla svg { width: 14px; height: 14px; }
+}
+
+/* En los teléfonos más estrechos, la tira de datos con la letra un pelo más
+   pequeña para que «−1,35 %» quepa en su casilla. */
+@media (max-width: 380px) {
+  .pv-pagina .pv-spot .pv-filas .pv-fila { padding-inline: 12px; }
+  .pv-pagina .pv-spot .pv-c-compra > span,
+  .pv-pagina .pv-spot .pv-c-actual > span,
+  .pv-pagina .pv-spot .pv-peso { font-size: 12px; }
+  .pv-pagina .pv-spot .pv-c-24h .pv-chip-signo { font-size: 11px; padding: 2px 4px; }
 }

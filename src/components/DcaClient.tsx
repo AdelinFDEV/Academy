@@ -2,13 +2,14 @@
 
 import { useState, useMemo, useEffect } from "react";
 import {
-  Plus, Pencil, Trash2, Target, ChevronLeft, ChevronRight, Bitcoin, Wallet, Scale, CalendarClock, Check, X,
+  Plus, Pencil, Trash2, ChevronLeft, ChevronRight, Bitcoin, Wallet, Scale, CalendarClock, Check, X,
 } from "lucide-react";
-import { calcularDCA, PRECIO_OBJETIVO, type CompraDCA } from "@/lib/dca";
+import { calcularDCA, type CompraDCA } from "@/lib/dca";
 import { formatoES } from "@/lib/formato";
 import DcaGrafico from "@/components/DcaGrafico";
 import CifraAnimada from "@/components/CifraAnimada";
 import Tecla from "@/components/cuaderno/Tecla";
+import { SelectorCarteras } from "@/components/PortfoliosTabs";
 import { sonar } from "@/lib/sonidos";
 
 interface Props {
@@ -40,6 +41,8 @@ const usd = (n: number, dec = 2) =>
 const pct = (n: number) =>
   `${n >= 0 ? "+" : ""}${formatoES(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
 
+const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"];
+
 const fechaCorta = (iso: string) =>
   new Date(iso + "T00:00:00Z").toLocaleDateString("es-ES", {
     day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
@@ -51,7 +54,7 @@ const fechaCorta = (iso: string) =>
  * Dos cosas que no son negociables en cómo se presenta:
  *
  * 1. **La rentabilidad es la real**, contra el precio de CoinGecko. La
- *    proyección a 200.000 va en su propio bloque y dice de dónde sale. En el
+ *    proyección a 200.000 se retiró el 30-11-2026 (pedido por el admin). En el
  *    Excel original TODAS las columnas de rentabilidad usaban los 200.000, así
  *    que ahí «obtenido: 11.445» es lo que se ganaría si Bitcoin llegara, no lo
  *    que se lleva ganado. Enseñar eso como rentabilidad sería anunciar un
@@ -61,7 +64,7 @@ const fechaCorta = (iso: string) =>
  *
  * Rehecho el 17-11-2026 con el estilo «Cuaderno de estudio»: la rentabilidad
  * en grande con el color de su signo y cuatro fichas de papel al lado, el
- * gráfico (`DcaGrafico`), la proyección como un aviso de «dato» bien separado
+ * gráfico (`DcaGrafico`)
  * y las compras como filas de cuaderno, con teclas para pasar de página. Todo
  * sale de las compras reales.
  */
@@ -159,11 +162,14 @@ export default function DcaClient({ compras: iniciales, precioInicial, isAdmin }
 
   if (!compras.length) {
     return (
+      <>
+      <section className="pv-cuadro" aria-label="DCA de Bitcoin"><div className="pv-cuadro-cab"><SelectorCarteras en="dca" /></div></section>
       <div className="pv-vacio">
         <span className="pv-vacio-ic pv-vacio-ic--btc" aria-hidden="true"><Bitcoin size={28} strokeWidth={2.2} /></span>
         <p>Todavía no hay ninguna compra cargada en el DCA.</p>
         {isAdmin && <p>Ejecuta <code>scripts/seed-dca-compras.sql</code> en Supabase.</p>}
       </div>
+      </>
     );
   }
 
@@ -183,8 +189,22 @@ export default function DcaClient({ compras: iniciales, precioInicial, isAdmin }
 
   return (
     <div className="pv-dca">
-      {/* ── Las cifras: la rentabilidad, y cuatro fichas al lado ── */}
-      <section className="pv-resumen pv-resumen--dca" aria-label="Resumen del DCA de Bitcoin">
+      {/* ── El cuadro: selector de carteras, el precio de BTC y las cifras, en
+          una sola sección (30-11-2026, pedido por el admin) ── */}
+      <section className="pv-cuadro pv-cuadro--dca" aria-label="Resumen del DCA de Bitcoin">
+      <div className="pv-cuadro-cab">
+        <SelectorCarteras en="dca" />
+        {hayPrecio && (
+          <div className="pv-estado">
+            <span className="pv-vivo pv-vivo--btc">
+              <span className="pv-latido" aria-hidden="true" />
+              BTC hoy
+              <span className="pv-vivo-hora">· {usd(r.precioActual, 0)}</span>
+            </span>
+          </div>
+        )}
+      </div>
+      <div className="pv-resumen pv-resumen--dca">
         <div className={`pv-hoja${hayPrecio ? (sube ? " es-sube" : " es-baja") : ""}`}>
           <span className="pv-hoja-cab">
             <span className="pv-hoja-ic pv-hoja-ic--btc" aria-hidden="true"><Bitcoin size={22} strokeWidth={2.4} /></span>
@@ -242,6 +262,7 @@ export default function DcaClient({ compras: iniciales, precioInicial, isAdmin }
             <small>{usd(importeMedio, 0)} por compra, de media</small>
           </div>
         </div>
+      </div>
       </section>
 
       {/* ── El gráfico ── */}
@@ -251,27 +272,8 @@ export default function DcaClient({ compras: iniciales, precioInicial, isAdmin }
         precioActual={hayPrecio ? r.precioActual : null}
       />
 
-      {/* ── La proyección, separada y etiquetada ── */}
-      <aside className="pv-proyeccion" aria-label="Proyección hipotética">
-        <span className="pv-proyeccion-ic" aria-hidden="true"><Target size={20} strokeWidth={2.4} /></span>
-        <div>
-          <p className="pv-proyeccion-titulo">
-            Si Bitcoin llegara a {PRECIO_OBJETIVO.toLocaleString("es-ES")} $
-          </p>
-          <p className="pv-proyeccion-cifras">
-            Estos {r.btc.toFixed(4)} BTC valdrían <strong>{usd(r.proyeccion.valor, 0)}</strong>{" "}
-            — {pct(r.proyeccion.rentabilidadPct)} sobre lo invertido.
-            {hayPrecio && ` Bitcoin tendría que subir un ${pct(r.proyeccion.subidaNecesariaPct)} desde hoy.`}
-          </p>
-          <p className="pv-proyeccion-aviso">
-            Es un supuesto para ver la escala, <strong>no una previsión ni un objetivo
-            alcanzable</strong>. Nadie sabe a cuánto estará Bitcoin, y podría no llegar nunca.
-          </p>
-        </div>
-      </aside>
-
       {/* ── El histórico ── */}
-      <section className="pv-posiciones pv-compras" aria-labelledby="pv-compras-titulo">
+      <section className="pv-posiciones pv-compras pv-cuadro pv-cuadro--dca" aria-labelledby="pv-compras-titulo">
         <header className="pv-bloque-cab">
           <div>
             <span className="pv-etiqueta">Una línea por aportación</span>
@@ -346,6 +348,19 @@ export default function DcaClient({ compras: iniciales, precioInicial, isAdmin }
           <ul className="pv-filas">
             {enPantalla.map((c) => (
               <li key={c.id} className="pv-fila">
+                {/* Solo en el móvil (30-11-2026): la fecha como una hoja de
+                    calendario y lo que vale hoy esa compra. En el ordenador
+                    están ocultos y la fila es la de siempre. */}
+                <span className="pv-dca-dia" aria-hidden="true">
+                  <b>{c.fecha.slice(8, 10).replace(/^0/, "")}</b>
+                  <small>{MESES_CORTOS[Number(c.fecha.slice(5, 7)) - 1]}</small>
+                  <small>{c.fecha.slice(0, 4)}</small>
+                </span>
+                {hayPrecio && (
+                  <span className="pv-dca-hoy">
+                    vale <b>{usd(c.valorActual, 2)}</b>
+                  </span>
+                )}
                 <span className="pv-c pv-c-fecha">
                   <span
                     className={`pv-fecha-punto${hayPrecio ? (c.ganancia >= 0 ? " es-sube" : " es-baja") : ""}`}

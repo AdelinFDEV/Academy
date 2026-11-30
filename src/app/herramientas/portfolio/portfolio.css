@@ -619,21 +619,6 @@
 
 .pa-trae-texto > span { font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
 
-.pa-cartera-nota {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 16px 0 0;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: var(--naranja-s);
-  color: var(--naranja-o);
-  font-size: 13.5px;
-  font-weight: 800;
-  line-height: 1.45;
-}
-
-.pa-cartera-nota svg { flex: none; margin-top: 2px; }
 
 /* ══ Qué se aprende ════════════════════════════════════════════════════════ */
 

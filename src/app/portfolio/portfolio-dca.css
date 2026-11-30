@@ -10,13 +10,6 @@
 
 /* ── El gráfico ────────────────────────────────────────────────────────── */
 
-.pv-grafico {
-  margin-bottom: 26px;
-  padding: clamp(20px, 3vw, 28px);
-  border-radius: 28px;
-  background: var(--papel);
-  box-shadow: 0 7px 0 var(--gris-o);
-}
 
 .pv-grafico-leyenda {
   display: flex;
@@ -301,60 +294,144 @@
   color: var(--tinta-2);
 }
 
-/* ── La proyección: aviso de «dato», bien separado de lo real ──────────── */
+/* ══ El gráfico, rehecho el 30-11-2026 (pedido por el admin) ══════════════
+   Va en su propio cuadro (.pv-cuadro--dca) como el resto del portfolio; las
+   cuatro fichas en el pastel de lo que cuentan, con su icono; el área del
+   gráfico como un panel de papel naranja muy suave; los puntos más finos
+   (52 compras con borde blanco gordo se amontonaban); y las etiquetas del
+   medio y de hoy en su propia columna a la derecha, sin tapar la línea. */
 
-.pv-proyeccion {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 18px 20px;
-  border: 3px solid var(--cielo);
-  border-radius: 20px;
-  background: var(--cielo-s);
-  color: var(--cielo-o);
+.pv-grafico.pv-cuadro { margin-bottom: 28px; }
+
+.pv-grafico .pv-cuadro-cab { align-items: flex-end; }
+
+.pv-grafico-leyenda li {
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--btc) 9%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--btc) 20%, var(--papel));
+  font-size: 12.5px;
 }
 
-.pv-proyeccion-ic {
+/* Las cuatro fichas. */
+.pv-g-resumen { gap: 12px; margin-bottom: 20px; }
+
+.pv-g-dato {
+  --c: var(--gris-o);
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "ic valor" "texto texto";
+  align-items: center;
+  gap: 6px 10px;
+  padding: 13px 15px 12px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--c) 14%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--c) 30%, var(--papel)),
+    0 4px 0 color-mix(in srgb, var(--c) 40%, var(--papel));
+}
+
+.pv-g-dato--menta { --c: var(--menta); }
+.pv-g-dato--coral { --c: var(--coral); }
+.pv-g-dato--lila { --c: var(--lila); }
+.pv-g-dato--cielo { --c: var(--cielo); }
+.pv-g-dato--amarillo { --c: var(--amarillo); }
+
+.pv-g-dato-ic {
+  grid-area: ic;
   display: grid;
   place-items: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--cielo);
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--c);
   color: var(--tinta);
-  box-shadow: 0 3px 0 var(--cielo-o);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 3px 0 color-mix(in srgb, var(--c) 60%, var(--tinta));
 }
 
-.pv-proyeccion p { margin: 0; }
+.pv-g-dato--lila .pv-g-dato-ic,
+.pv-g-dato--coral .pv-g-dato-ic { color: #fff; }
 
-.pv-proyeccion-titulo {
-  font-family: var(--letra-titular);
-  font-size: 19px;
-  font-weight: 800;
-  line-height: 1.25;
-  color: #0e5f85;
+.pv-g-dato-valor { grid-area: valor; font-size: 21px; white-space: nowrap; }
+.pv-g-dato-valor.es-baja { color: var(--baja); }
+.pv-g-dato-texto { grid-area: texto; font-size: 12.5px; }
+
+/* El cuerpo: eje de precios, el gráfico y la columna de etiquetas. */
+.pv-g-cuerpo {
+  grid-template-columns: 2.4rem minmax(0, 1fr) 6.6rem;
+  gap: 0 0.6rem;
 }
 
-.pv-proyeccion .pv-proyeccion-cifras {
-  margin-top: 6px;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.55;
-  color: #0e5f85;
+.pv-grafico-lienzo {
+  border-radius: 16px;
+  background:
+    linear-gradient(color-mix(in srgb, var(--btc) 5%, var(--papel)), var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--btc) 14%, var(--papel));
 }
 
-.pv-proyeccion-cifras strong { font-weight: 900; color: var(--tinta); }
+.pv-g-linea { stroke-width: 3; }
+.pv-g-medio { stroke-width: 2; }
+.pv-g-hoy { stroke-width: 2; stroke-dasharray: 2 5; opacity: 0.9; }
 
-.pv-proyeccion .pv-proyeccion-aviso {
-  margin-top: 8px;
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--cielo-o);
+.pv-g-punto {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-width: 1.5px;
+  box-shadow: none;
 }
 
-.pv-proyeccion-aviso strong { font-weight: 900; }
+.pv-g-punto.is-activo {
+  border-width: 2.5px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--btc) 25%, transparent);
+  transform: scale(1.9);
+}
+
+/* Las etiquetas, en su columna, a la altura de su línea. */
+.pv-g-etiquetas {
+  position: relative;
+  height: 290px;
+}
+
+.pv-g-etiquetas .pv-g-etiqueta {
+  left: 0;
+  right: auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 5px 9px 6px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.05;
+}
+
+.pv-g-etiqueta small {
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Un piquito que apunta a su línea. */
+.pv-g-etiquetas .pv-g-etiqueta::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: inherit;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.pv-g-eje-y span { font-size: 11.5px; }
+.pv-g-eje-x span { font-size: 11.5px; text-transform: capitalize; }
+
+.pv-g-pista { margin-top: 0.4rem; font-size: 19px; }
 
 /* ── Las compras: filas de cuaderno ────────────────────────────────────── */
 
@@ -496,7 +573,9 @@
   .pv-g-eje-y,
   .pv-grafico-lienzo { height: 210px; }
 
-  .pv-g-cuerpo { grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.4rem; }
+  .pv-g-cuerpo { grid-template-columns: 2.2rem minmax(0, 1fr) 5.4rem; gap: 0 0.4rem; }
+  .pv-g-etiquetas { height: 210px; }
+  .pv-g-etiquetas .pv-g-etiqueta { font-size: 11.5px; padding: 4px 7px 5px; }
   /* En el móvil la ficha no cabe al lado del punto: va arriba, centrada.
      Su posición llega en línea desde DcaGrafico, de ahí el !important. */
   .pv-g-ficha,
@@ -508,7 +587,6 @@
     transform: translate(-50%, -8px) rotate(-1deg);
   }
   .pv-g-pista { text-align: left; }
-  .pv-proyeccion { flex-direction: column; gap: 12px; }
 }
 
 @media (max-width: 380px) {
@@ -519,4 +597,270 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pv-g-punto { transition: none; }
+}
+
+/* Móvil: las fichas de cada compra con contorno naranja de Bitcoin, para que
+   se separen del cuadro blanco (30-11-2026). Solo móvil. */
+@media (max-width: 760px) {
+  .pv-cuadro.pv-compras .pv-filas .pv-fila {
+    background: color-mix(in srgb, var(--btc) 5%, var(--papel));
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--btc) 34%, var(--papel)),
+      0 5px 0 color-mix(in srgb, var(--btc) 42%, var(--papel));
+  }
+}
+
+/* ── Móvil: el gráfico a todo el ancho (30-11-2026) ──────────────────────
+   La columna de «Medio» y «Hoy» y el eje de precios se comían casi la mitad
+   del ancho. En el móvil: las dos etiquetas pasan a fichas encima del
+   gráfico (y la leyenda sobra, porque ellas ya dicen qué es cada línea), el
+   eje se estrecha y el gráfico gana alto. En el ordenador, nada cambia. */
+.pv-g-chips-movil { display: none; }
+
+@media (max-width: 640px) {
+  .pv-grafico-leyenda { display: none; }
+
+  .pv-g-chips-movil {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -4px 0 14px;
+  }
+
+  .pv-g-chips-movil span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pv-g-chips-movil b {
+    font-size: 13px;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pv-g-chips-movil i { width: 16px; height: 3px; border-radius: 3px; }
+
+  .pv-g-chips-movil .es-medio {
+    background: color-mix(in srgb, var(--lila) 14%, var(--papel));
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lila) 32%, var(--papel));
+    color: var(--lila-o);
+  }
+
+  .pv-g-chips-movil .es-medio i { background: repeating-linear-gradient(90deg, var(--lila) 0 4px, transparent 4px 7px); }
+
+  .pv-g-chips-movil .es-hoy {
+    background: var(--tinta);
+    color: #fff;
+  }
+
+  .pv-g-chips-movil .es-hoy i { background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 5px); }
+
+  .pv-g-etiquetas { display: none; }
+
+  .pv-g-cuerpo { grid-template-columns: 1.9rem minmax(0, 1fr); gap: 0 0.35rem; }
+
+  .pv-g-eje-y,
+  .pv-grafico-lienzo { height: 240px; }
+
+  .pv-g-eje-y span { font-size: 10.5px; }
+  .pv-g-eje-x span { font-size: 10.5px; }
+
+  .pv-g-punto { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-width: 1px; }
+  .pv-g-linea { stroke-width: 2.5; }
+
+  .pv-g-resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pv-g-dato { padding: 11px 12px 10px; }
+  .pv-g-dato-valor { font-size: 18px; }
+}
+
+/* ── Móvil: la ✕ para cerrar el detalle de una compra (30-11-2026) ───────
+   Con el dedo la ficha se queda abierta y no había cómo cerrarla. En el
+   ordenador no hace falta (se cierra al sacar el ratón) y no se ve. También
+   se cierra tocando fuera del gráfico (DcaGrafico). */
+.pv-g-ficha-cerrar { display: none; }
+
+@media (max-width: 640px) {
+  .pv-g-ficha { padding-right: 40px; }
+
+  .pv-g-ficha-cerrar {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--fondo);
+    color: var(--tinta);
+    box-shadow: inset 0 0 0 2px var(--gris), 0 2px 0 var(--gris-o);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  /* El dedo necesita más zona que los 26 px que se ven. */
+  .pv-g-ficha-cerrar::after {
+    content: "";
+    position: absolute;
+    inset: -9px;
+  }
+
+  .pv-g-ficha-cerrar:active { transform: translateY(2px); box-shadow: inset 0 0 0 2px var(--gris); }
+}
+
+/* La pista del gráfico, según el aparato (30-11-2026): en una pantalla
+   táctil no puede decir «pasa el ratón». */
+.pv-g-pista-dedo { display: none; }
+
+@media (hover: none) {
+  .pv-g-pista-raton { display: none; }
+  .pv-g-pista-dedo { display: inline; }
+}
+
+/* ── Móvil: la tarjeta de cada compra, rehecha (30-11-2026) ──────────────
+   Pedido por el admin: en el móvil sobraba sitio y la tarjeta era una lista
+   de rótulos. Ahora se lee de un vistazo, como una línea de un cuaderno de
+   compras:
+     · a la izquierda, la fecha como una hoja de calendario;
+     · en medio, cuánto puse («200,00 $») y a qué precio («a 59.963 $»);
+     · a la derecha, cómo va (el chip) y lo que vale hoy;
+     · abajo, una tira con los BTC que compré y, si eres admin, editar y
+       borrar en pequeño.
+   En el ordenador la fila es la de siempre: `.pv-dca-dia` y `.pv-dca-hoy`
+   están ocultos. */
+.pv-dca-dia,
+.pv-dca-hoy { display: none; }
+
+@media (max-width: 760px) {
+  .pv-dca .pv-filas { gap: 12px; }
+
+  .pv-dca .pv-filas .pv-fila {
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "dia importe rent"
+      "dia precio  hoy"
+      "btc btc     acciones";
+    align-items: center;
+    gap: 4px 12px;
+    padding: 12px 12px 12px;
+    border-radius: 18px;
+  }
+
+  /* La hoja de calendario. */
+  .pv-dca-dia {
+    grid-area: dia;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 0 5px;
+    border-radius: 12px;
+    background: var(--papel);
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--btc) 30%, var(--papel)),
+      0 3px 0 color-mix(in srgb, var(--btc) 40%, var(--papel));
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* La anilla de arriba, naranja Bitcoin. */
+  .pv-dca-dia::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--btc);
+  }
+
+  .pv-dca-dia b {
+    margin-top: 3px;
+    font-family: var(--letra-titular);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--tinta);
+  }
+
+  .pv-dca-dia small {
+    font-size: 10.5px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--tinta-2);
+  }
+
+  .pv-dca-dia small:last-child { font-size: 9.5px; color: var(--tinta-3); }
+
+  /* La fecha en texto y todos los rótulos sobran: lo dice la forma. */
+  .pv-dca .pv-c-fecha,
+  .pv-dca .pv-c-etq { display: none; }
+
+  .pv-dca .pv-c-importe { grid-area: importe; }
+  .pv-dca .pv-c-importe .es-fuerte {
+    font-family: var(--letra-titular);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .pv-dca .pv-c-precio { grid-area: precio; }
+  .pv-dca .pv-c-precio .es-tenue { font-size: 12.5px; font-weight: 700; }
+  .pv-dca .pv-c-precio .es-tenue::before { content: "a "; }
+  .pv-dca .pv-c-precio .es-tenue::after { content: " / BTC"; }
+
+  .pv-dca .pv-c-rent { grid-area: rent; align-items: flex-end; }
+  .pv-dca .pv-c-rent .pv-chip-signo { padding: 4px 9px; font-size: 13px; }
+
+  .pv-dca-hoy {
+    grid-area: hoy;
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+    color: var(--tinta-2);
+  }
+
+  .pv-dca-hoy b { font-weight: 900; color: var(--tinta); font-variant-numeric: tabular-nums; }
+
+  /* La tira de los BTC comprados. */
+  .pv-dca .pv-c-btc {
+    grid-area: btc;
+    flex-direction: row;
+    align-items: center;
+    justify-self: start;
+    margin-top: 8px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--btc) 14%, var(--papel));
+  }
+
+  .pv-dca .pv-btc { font-size: 13px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .pv-dca .pv-btc::before { content: "₿ "; }
+
+  /* Editar y borrar, pequeños y a la derecha de la tira. */
+  .pv-dca .pv-c-acciones {
+    grid-area: acciones;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .pv-dca .pv-c-acciones .tecla--icono.tecla--peq { width: 32px; height: 32px; }
+  .pv-dca .pv-c-acciones .tecla svg { width: 14px; height: 14px; }
 }

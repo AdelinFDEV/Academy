@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════════════════
    PORTFOLIO ADELIN (/portfolio) — estilo «Cuaderno de estudio» (17-11-2026)
-   La página y las piezas que comparten las dos carteras: cabecera, pestañas,
+   La página y las piezas que comparten las dos carteras: pestañas,
    rótulos, la hoja de la rentabilidad, las fichas de cifras, las filas de
    cuaderno, el panel de admin, los avisos y el descargo vestido de aviso
    amarillo. Lo propio de cada cartera: portfolio-spot.css y portfolio-dca.css.
@@ -148,213 +148,194 @@
   from { opacity: 0; transform: scale(1.5) rotate(-20deg); }
 }
 
-/* ══ La cabecera ═══════════════════════════════════════════════════════════ */
+/* ══ El cuadro: selector de carteras, estado y resumen en UNA sección ══════
+   30-11-2026, pedido por el admin: antes las pestañas, el «en vivo» y las
+   fichas iban sueltos, cada uno con su sombra. Ahora es una sola hoja de papel
+   con su canto: arriba, la bandeja con las dos carteras, la línea que explica
+   la abierta y el estado; un trazo discontinuo, como un renglón de cuaderno; y
+   debajo, la rentabilidad y las cifras, ya sin sombra propia. */
 
-.pv-cab {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(1.25rem, 4vw, 3rem);
-  align-items: center;
-  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+.pv-cuadro {
+  --cuadro-c: var(--menta);
+  --cuadro-o: var(--menta-o);
+  --cuadro-s: var(--menta-s);
+
+  position: relative;
+  margin-bottom: 28px;
+  padding: clamp(18px, 2.6vw, 28px);
+  border-radius: 34px;
+  background: var(--papel);
+  box-shadow:
+    0 8px 0 var(--gris-o),
+    0 28px 44px -32px rgba(29, 27, 51, 0.45);
+  animation: pv-entrar 0.6s var(--sobrepaso) both;
 }
 
-.pv-cab-chips {
+.pv-cuadro--dca {
+  --cuadro-c: var(--btc);
+  --cuadro-o: var(--btc-o);
+  --cuadro-s: var(--naranja-s);
+}
+
+/* La cinta de washi que sujeta la hoja, arriba a la izquierda. */
+.pv-cuadro::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 46px;
+  width: 92px;
+  height: 24px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--cuadro-c) 38%, transparent);
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+.pv-cuadro-cab {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 0;
-}
-
-.pv-sello,
-.pv-directo {
-  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 13px;
-  border-radius: 11px;
-  font-size: 12.5px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  justify-content: space-between;
+  gap: 16px 24px;
 }
 
-.pv-sello {
-  background: var(--menta);
-  color: var(--tinta);
-  box-shadow: 0 3px 0 var(--menta-o);
+.pv-cuadro-cab:not(:last-child) {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 2px dashed var(--gris);
 }
 
-.pv-directo {
-  background: var(--papel);
-  color: var(--menta-o);
-  box-shadow: 0 3px 0 var(--gris-o);
+/* ── La bandeja con las dos carteras ── */
+
+.pv-selector-bloque {
+  display: flex;
+  flex: 1 1 560px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  min-width: 0;
 }
 
-.pv-titulo {
-  margin: 16px 0 0;
-  font-family: var(--letra-titular);
-  font-size: clamp(2.6rem, 6.4vw, 4.4rem);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
-  color: var(--tinta);
+.pv-selector {
+  display: inline-flex;
+  flex: none;
+  gap: 8px;
+  padding: 7px 7px 12px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--cuadro-c) 9%, var(--fondo));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--cuadro-c) 26%, var(--papel)),
+    inset 0 3px 0 rgba(29, 27, 51, 0.05);
 }
 
-.pv-lead {
-  max-width: 46ch;
-  margin: 1rem 0 0;
-  font-size: 1.15rem;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--tinta-2);
+.pv-selector .pv-selector-tecla {
+  justify-content: flex-start;
+  gap: 11px;
+  min-width: 190px;
+  padding: 8px 18px 8px 8px;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
-.pv-mano {
-  display: inline-block;
-  margin: 0.55rem 0 0;
-  font-family: var(--letra-mano);
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--menta-o);
-  transform: rotate(-2deg);
-}
+.pv-selector .pv-selector-tecla.is-activa { cursor: default; }
 
-/* El objeto de la cabecera: dos hojas, la tecla menta con el icono y la
-   pegatina. */
-.pv-cab-dibujo {
-  position: relative;
-  width: 230px;
-  height: 190px;
-  margin-right: 10px;
-}
-
-.pv-cab-hoja {
-  position: absolute;
-  inset: 16px 14px 8px 14px;
-  border-radius: 26px;
-  background: var(--papel);
-  box-shadow: 0 5px 0 var(--gris-o);
-}
-
-.pv-cab-hoja--1 {
-  background: var(--menta-s);
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--menta) 45%, var(--gris-o));
-  transform: rotate(-8deg);
-}
-
-/* La de encima, con renglones de cuaderno. */
-.pv-cab-hoja--2 {
-  background-color: var(--papel);
-  background-image: repeating-linear-gradient(transparent 0 25px, var(--gris) 25px 27px);
-  background-position: 0 14px;
-  transform: rotate(4deg);
-}
-
-.pv-cab-icono {
-  position: absolute;
-  left: 50%;
-  top: 50%;
+.pv-selector-ic {
   display: grid;
   place-items: center;
-  width: 96px;
-  height: 96px;
-  border-radius: 30px;
-  background: var(--menta);
-  color: var(--tinta);
-  box-shadow:
-    inset 0 3px 0 rgba(255, 255, 255, 0.3),
-    0 9px 0 var(--menta-o),
-    0 22px 30px -14px rgba(29, 27, 51, 0.5);
-  transform: translate(-50%, -54%) rotate(-3deg);
-  transition: transform 0.45s var(--muelle);
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--fondo);
+  color: var(--tinta-2);
+  box-shadow: inset 0 0 0 2px var(--gris);
+  transition: transform 0.35s var(--muelle);
+}
+
+.pv-selector-tecla.is-activa .pv-selector-ic {
+  background: rgba(255, 255, 255, 0.3);
+  color: inherit;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+  transform: rotate(-6deg);
 }
 
 @media (hover: hover) {
-  .pv-cab-dibujo:hover .pv-cab-icono { transform: translate(-50%, -58%) rotate(3deg); }
-  .pv-cab-dibujo:hover .pv-pegatina { transform: rotate(-4deg) scale(1.06); }
+  .pv-selector-tecla:not(.is-activa):hover .pv-selector-ic { transform: rotate(6deg) scale(1.06); }
 }
 
-.pv-pegatina {
-  position: absolute;
-  top: -10px;
-  right: -12px;
-  display: grid;
-  place-items: center;
-  width: 86px;
-  height: 86px;
-  border: 4px solid #fff;
-  border-radius: 50%;
-  background: var(--naranja);
-  color: #fff;
-  font-size: 12px;
+.pv-selector-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.1;
+}
+
+.pv-selector-nombre {
+  font-size: 14.5px;
   font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: 0.04em;
-  text-align: center;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  box-shadow: 0 6px 14px -6px rgba(29, 27, 51, 0.45);
-  transform: rotate(12deg);
-  transition: transform 0.45s var(--muelle);
-  animation: pv-pegar 0.7s 0.35s var(--muelle) both;
 }
 
-/* ══ Las pestañas: dos teclas, la activa hundida ═══════════════════════════ */
-
-.pv-pestanas-fila {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 26px;
-  margin-bottom: clamp(1.5rem, 3vw, 2rem);
+.pv-selector-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  opacity: 0.78;
 }
 
-.pv-pestanas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.pv-pestana[aria-selected="true"] { cursor: default; }
-
-.pv-pestanas-desc {
-  flex: 1 1 280px;
-  max-width: 62ch;
-  margin: 0 0 9px;
-  font-size: 15.5px;
+.pv-selector-desc {
+  flex: 1 1 240px;
+  max-width: 48ch;
+  margin: 0;
+  font-size: 14.5px;
   font-weight: 700;
   line-height: 1.5;
   color: var(--tinta-2);
 }
 
-.pv-panel:not([hidden]) { animation: pv-entrar 0.45s var(--sobrepaso) both; }
+/* Lo clave de la frase, en tinta y con un trazo de rotulador del color de la
+   cartera por debajo, como apuntado a mano. */
+.pv-selector-desc strong {
+  font-weight: 900;
+  color: var(--tinta);
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--cuadro-c) 32%, transparent) 58% 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 
-/* ══ El estado en vivo ════════════════════════════════════════════════════ */
+/* ── El estado: en vivo (spot) o el precio de BTC (DCA) ── */
 
 .pv-estado {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
 }
 
 .pv-vivo {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 6px;
-  padding: 8px 13px;
-  border-radius: 12px;
-  background: var(--papel);
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: var(--menta-s);
   color: var(--menta-o);
   font-size: 13px;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  box-shadow: 0 3px 0 var(--gris-o);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--menta) 30%, var(--papel));
 }
+
+.pv-vivo--btc {
+  background: var(--naranja-s);
+  color: var(--btc-o);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--btc) 30%, var(--papel));
+}
+
+.pv-vivo--btc .pv-latido { background: var(--btc); }
 
 .pv-vivo-hora {
   color: var(--tinta-2);
@@ -363,6 +344,8 @@
   text-transform: none;
   font-variant-numeric: tabular-nums;
 }
+
+.pv-panel:not([hidden]) { animation: pv-entrar 0.45s var(--sobrepaso) both; }
 
 /* ══ El resumen: la hoja de la rentabilidad y las fichas ══════════════════ */
 
@@ -562,6 +545,61 @@
 
 .pv-dato > small .pv-signo { font-weight: 900; }
 
+/* Dentro del cuadro, la hoja y las fichas ya no llevan sombra propia: son
+   recuadros dibujados sobre la misma hoja (30-11-2026). */
+.pv-cuadro .pv-resumen {
+  gap: 18px;
+  margin-bottom: 0;
+}
+
+/* Dentro del cuadro, sobre el papel blanco, cada recuadro va en el pastel de
+   su color, con un borde y un canto de su tono, para que se separe del fondo
+   (30-11-2026, pedido por el admin). */
+.pv-cuadro .pv-hoja {
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--cuadro-c) 16%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--cuadro-c) 32%, var(--papel)),
+    0 5px 0 color-mix(in srgb, var(--cuadro-c) 40%, var(--papel));
+}
+
+.pv-cuadro .pv-hoja::before { background: color-mix(in srgb, var(--cuadro-c) 30%, var(--papel)); }
+
+.pv-cuadro .pv-hoja::after {
+  background-image: repeating-linear-gradient(transparent 0 19px, color-mix(in srgb, var(--cuadro-c) 26%, var(--papel)) 19px 21px);
+}
+
+.pv-cuadro .pv-dato {
+  position: relative;
+  padding: 18px 18px 16px 22px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--c) 14%, var(--papel));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--c) 30%, var(--papel)),
+    0 5px 0 color-mix(in srgb, var(--c) 38%, var(--papel));
+  transition: transform 0.35s var(--sobrepaso), box-shadow 0.2s ease;
+}
+
+/* El margen de color de cada ficha, como el de una libreta. */
+.pv-cuadro .pv-dato::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 0;
+  width: 5px;
+  border-radius: 0 4px 4px 0;
+  background: var(--c);
+}
+
+@media (hover: hover) {
+  .pv-cuadro .pv-dato:hover {
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--c) 50%, var(--papel)),
+      0 5px 0 color-mix(in srgb, var(--c) 50%, var(--papel));
+  }
+}
+
 /* ══ Las filas de cuaderno (posiciones del spot y compras del DCA) ═════════
    En ancho, una hoja con renglones de puntos y una fila por línea; en
    estrecho, cada línea pasa a ser una ficha (ver los @media de cada cartera:
@@ -590,6 +628,97 @@
   background: var(--papel);
   box-shadow: 0 6px 0 var(--gris-o);
 }
+
+/* ── Las posiciones (y las compras del DCA) en su propio cuadro ──────────
+   30-11-2026, pedido por el admin: el título, el «Ordenar por» y la tabla,
+   todo dentro de la misma hoja. La tabla ya no lleva hoja propia: va
+   directamente sobre el cuadro, con la fila de rótulos en el pastel de la
+   cartera, y el orden en una bandeja como la de las carteras. */
+
+.pv-posiciones.pv-cuadro { margin-top: 0; }
+
+.pv-posiciones.pv-cuadro > .pv-bloque-cab {
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 2px dashed var(--gris);
+}
+
+.pv-cuadro .pv-libreta {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.pv-cuadro .pv-fila--cab {
+  margin-bottom: 6px;
+  border-bottom: 0;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--cuadro-c) 13%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cuadro-c) 26%, var(--papel));
+}
+
+.pv-cuadro .pv-filas .pv-fila { border-bottom-color: color-mix(in srgb, var(--cuadro-c) 18%, var(--gris)); }
+
+@media (hover: hover) {
+  .pv-cuadro .pv-filas .pv-fila:hover { background-color: color-mix(in srgb, var(--cuadro-c) 8%, var(--papel)); }
+}
+
+/* El «Ordenar por», en una bandeja. */
+.pv-cuadro .pv-orden {
+  gap: 6px;
+  padding: 6px 8px 10px 14px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--cuadro-c) 9%, var(--fondo));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--cuadro-c) 26%, var(--papel)),
+    inset 0 3px 0 rgba(29, 27, 51, 0.05);
+}
+
+.pv-cuadro .pv-orden-rotulo { margin: 0 4px 0 0; font-size: 20px; }
+
+/* Las teclas del orden: más finas, con su icono, en mayúsculas pequeñas y
+   todas a la misma altura (30-11-2026). */
+.pv-orden .pv-orden-tecla {
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 13px 6px 11px;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+.pv-orden-ic { flex: none; opacity: 0.55; transition: opacity 0.2s ease, transform 0.35s var(--muelle); }
+.pv-orden-tecla.is-activa .pv-orden-ic { opacity: 1; transform: rotate(-8deg); }
+
+@media (hover: hover) {
+  .pv-orden-tecla:not(.is-activa):hover .pv-orden-ic { opacity: 0.9; transform: scale(1.12); }
+}
+
+.pv-orden-tecla.is-activa { cursor: default; }
+
+/* La flecha de «de mayor a menor», en su propia teclita. */
+.pv-orden-flecha {
+  flex: none;
+  margin-right: -5px;
+  padding: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.4);
+  animation: pv-orden-baja 0.45s var(--muelle) both;
+}
+
+@keyframes pv-orden-baja {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-orden-flecha { animation: none; }
+}
+
+/* El peso, siempre en una línea («42,5 %» se partía). */
+.pv-peso { white-space: nowrap; }
 
 .pv-filas {
   margin: 0;
@@ -929,17 +1058,26 @@
 }
 
 @media (max-width: 680px) {
-  .pv-cab { grid-template-columns: minmax(0, 1fr); }
-  .pv-cab-dibujo { display: none; }
   .pv-form-rejilla,
   .pv-form-rejilla--tres { grid-template-columns: minmax(0, 1fr); }
-  .pv-pestanas-desc { flex-basis: 100%; }
+  .pv-cuadro-cab { flex-direction: column; align-items: stretch; }
+  .pv-selector-bloque { flex-basis: auto; }
+  .pv-selector { width: 100%; box-sizing: border-box; gap: 6px; padding: 6px 6px 10px; }
+  .pv-selector .pv-selector-tecla { flex: 1 1 0; min-width: 0; justify-content: center; }
+  /* Que el texto pueda encoger dentro de la tecla: sin esto «DCA BITCOIN» se
+     salía por la derecha y empujaba la bandeja fuera del cuadro (30-11-2026). */
+  .pv-selector-txt { min-width: 0; }
+  .pv-selector-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pv-cuadro::before { left: 28px; width: 72px; }
 }
 
 @media (max-width: 420px) {
   .pv-datos { grid-template-columns: minmax(0, 1fr); }
-  .pv-pestanas { width: 100%; }
-  .pv-pestanas .tecla { flex: 1 1 0; padding-left: 14px; padding-right: 14px; }
+  .pv-selector .pv-selector-tecla { gap: 7px; padding: 7px 10px 7px 6px; }
+  .pv-selector-ic { width: 26px; height: 26px; border-radius: 9px; }
+  .pv-selector-ic svg { width: 15px; height: 15px; }
+  .pv-selector-nombre { font-size: 12.5px; letter-spacing: 0.02em; }
+  .pv-selector-sub { display: none; }
   .pv-form-acciones .tecla { flex: 1 1 100%; }
 }
 
@@ -954,9 +1092,160 @@
     animation-delay: 0s !important;
   }
 
-  .pv-cab-icono,
-  .pv-pegatina,
   .pv-dato { transition: none; }
 
   .pv-latido { animation: none; }
+}
+
+/* ── Móvil: «Ordenar por» en una rejilla de 2 × 2 (30-11-2026) ────────────
+   Las cuatro teclas se repartían a trompicones (dos arriba, dos abajo, de
+   anchos distintos). Ahora la bandeja ocupa el ancho del cuadro, el rótulo
+   va arriba y las teclas en dos columnas iguales. Solo móvil. */
+@media (max-width: 680px) {
+  .pv-posiciones.pv-cuadro > .pv-bloque-cab { align-items: stretch; }
+
+  .pv-cuadro .pv-orden {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 8px 12px;
+  }
+
+  .pv-cuadro .pv-orden-rotulo { grid-column: 1 / -1; margin: 0 0 0 6px; font-size: 19px; line-height: 1; }
+
+  .pv-orden .pv-orden-tecla { justify-content: center; min-width: 0; padding-inline: 8px; }
+}
+
+/* ── Móvil: las cifras de arriba, más compactas y ordenadas (30-11-2026) ──
+   Pedido por el admin: cada ficha ocupaba una pantalla de alto, una debajo
+   de otra. En el móvil: dos columnas; en cada ficha, el icono pequeño junto
+   a su rótulo, la cifra debajo y la explicación en una línea. La hoja de la
+   rentabilidad, también más ceñida, con sus datos en una fila de dos. Solo
+   móvil: el ordenador está cerrado. */
+@media (max-width: 680px) {
+  .pv-cuadro .pv-resumen { gap: 14px; }
+
+  /* La hoja de la rentabilidad. */
+  .pv-cuadro .pv-hoja { gap: 8px; padding: 18px 18px 22px; border-radius: 22px; }
+  .pv-cuadro .pv-hoja::before { top: -40px; right: -40px; width: 130px; height: 130px; }
+  .pv-cuadro .pv-hoja::after { height: 40px; }
+  .pv-hoja-cab { gap: 10px; }
+  .pv-hoja-ic { width: 36px; height: 36px; border-radius: 11px; }
+  .pv-hoja-ic svg { width: 18px; height: 18px; }
+  .pv-cuadro .pv-grande { margin-top: 8px; font-size: clamp(2.5rem, 12vw, 3.2rem); }
+  .pv-grande-pie { font-size: 14px; }
+
+  .pv-hoja-pie {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .pv-chip-signo--grande { padding: 6px 10px; font-size: 14px; }
+  .pv-hoja-dato small { font-size: 10.5px; }
+  .pv-hoja-dato b { font-size: 17px; }
+
+  /* Las fichas: dos columnas. */
+  .pv-cuadro .pv-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+
+  .pv-cuadro .pv-dato {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "ic  etq"
+      "val val"
+      "sub sub";
+    align-items: center;
+    gap: 9px 9px;
+    padding: 15px 14px 14px 17px;
+    border-radius: 18px;
+  }
+
+  .pv-cuadro .pv-dato::before { top: 16px; bottom: 16px; width: 4px; }
+
+  .pv-cuadro .pv-dato-ic {
+    grid-area: ic;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    border-radius: 8px;
+  }
+
+  .pv-cuadro .pv-dato-ic svg { width: 14px; height: 14px; }
+
+  .pv-cuadro .pv-dato .pv-etiqueta {
+    grid-area: etq;
+    overflow: hidden;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pv-cuadro .pv-dato > b { grid-area: val; margin-top: 2px; font-size: 20px; }
+  .pv-cuadro .pv-dato > small { grid-area: sub; font-size: 11.5px; line-height: 1.3; }
+}
+
+/* En los más estrechos, la hoja reparte sus datos en dos filas. */
+@media (max-width: 380px) {
+  .pv-hoja-pie { grid-template-columns: 1fr 1fr; }
+  .pv-hoja-pie .pv-chip-signo { grid-column: 1 / -1; justify-self: start; }
+}
+
+/* ── Móvil: secciones sin el canto gordo (30-11-2026) ─────────────────────
+   Pedido por el admin: el canto gris de 8 px de cada cuadro, sumado al de
+   los recuadros de dentro, marcaba demasiado el corte entre secciones. En el
+   móvil la hoja se apoya con un borde fino y una sombra suave, y los cantos
+   de dentro bajan a 3 px. Solo móvil. */
+@media (max-width: 680px) {
+  .pv-cuadro {
+    box-shadow:
+      0 0 0 1.5px color-mix(in srgb, var(--gris) 70%, transparent),
+      0 14px 28px -22px rgba(29, 27, 51, 0.35);
+  }
+
+  .pv-cuadro .pv-hoja {
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--cuadro-c) 32%, var(--papel)),
+      0 3px 0 color-mix(in srgb, var(--cuadro-c) 34%, var(--papel));
+  }
+
+  .pv-pagina .pv-cuadro .pv-dato,
+  .pv-pagina .pv-cuadro .pv-destacada,
+  .pv-pagina .pv-cuadro .pv-reparto,
+  .pv-pagina .pv-cuadro .pv-movs,
+  .pv-pagina .pv-cuadro .pv-g-dato {
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--c) 30%, var(--papel)),
+      0 3px 0 color-mix(in srgb, var(--c) 34%, var(--papel));
+  }
+}
+
+@media (max-width: 680px) {
+  .pv-pagina .pv-cuadro.pv-posiciones .pv-filas .pv-fila,
+  .pv-pagina .pv-cuadro.pv-compras .pv-filas .pv-fila {
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--c, var(--btc)) 34%, var(--papel)),
+      0 3px 0 color-mix(in srgb, var(--c, var(--btc)) 38%, var(--papel));
+  }
+}
+
+/* Móvil: la tecla elegida de «Ordenar por» no cabía con su icono, el texto
+   y la flecha (sobre todo «Valor actual»). En el móvil la elegida cambia su
+   icono por la flecha, y todas van un pelo más ceñidas (30-11-2026). */
+@media (max-width: 680px) {
+  .pv-orden .pv-orden-tecla {
+    gap: 6px;
+    padding-inline: 6px;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .pv-orden-tecla.is-activa .pv-orden-ic { display: none; }
+  .pv-orden-flecha { order: -1; margin-right: 0; }
 }

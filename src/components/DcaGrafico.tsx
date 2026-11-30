@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowDownToLine, ArrowUpToLine, Scale, TrendingUp, X } from "lucide-react";
 import type { CompraCalculada } from "@/lib/dca";
 import { formatoES } from "@/lib/formato";
 
@@ -27,7 +28,13 @@ const fechaLarga = (iso: string) =>
     day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   });
 
-const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"];
+/** «29 jun 2026»: en las fichas, la fecha larga partía la línea. */
+const fechaCorta = (iso: string) =>
+  new Date(iso + "T00:00:00Z").toLocaleDateString("es-ES", {
+    day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  });
+
+const MESES =["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"];
 
 /** Un número «redondo» para las marcas del eje: 1, 2, 2,5 o 5 por potencia de 10. */
 function pasoRedondo(rango: number, marcas: number): number {
@@ -66,6 +73,18 @@ export default function DcaGrafico({ compras, precioMedio, precioActual }: Props
   const lienzo = useRef<HTMLDivElement>(null);
   const [activa, setActiva] = useState<number | null>(null);
 
+  // En el móvil la ficha se queda abierta tras el toque (ver onPointerLeave).
+  // Se cierra con su ✕, o tocando en cualquier sitio fuera del gráfico
+  // (30-11-2026: no había forma de cerrarla).
+  useEffect(() => {
+    if (activa === null) return;
+    function fuera(e: PointerEvent) {
+      if (!lienzo.current?.contains(e.target as Node)) setActiva(null);
+    }
+    document.addEventListener("pointerdown", fuera);
+    return () => document.removeEventListener("pointerdown", fuera);
+  }, [activa]);
+
   const datos = useMemo(() => {
     const puntos = compras
       .filter((c) => c.estado === "realizada")
@@ -81,9 +100,14 @@ export default function DcaGrafico({ compras, precioMedio, precioActual }: Props
     const precios = [...puntos.map((c) => c.precio_btc), precioMedio, ...(precioActual ? [precioActual] : [])];
     const min = Math.min(...precios);
     const max = Math.max(...precios);
-    const paso = pasoRedondo(max - min || max * 0.1, 4);
-    const bajo = Math.floor((min - paso * 0.3) / paso) * paso;
-    const alto = Math.ceil((max + paso * 0.3) / paso) * paso;
+    // Los bordes van ceñidos a los datos (un 8-10 % de aire) y no a la marca
+    // redonda más cercana: con 90k de máximo, el techo saltaba a 100k y dejaba
+    // una franja vacía encima de la línea (repaso del 30-11-2026). Las marcas
+    // siguen siendo redondas; solo se pintan las que caen dentro.
+    const rango = max - min || max * 0.1;
+    const paso = pasoRedondo(rango, 4);
+    const bajo = min - rango * 0.08;
+    const alto = max + rango * 0.1;
 
     const x = (i: number) => ((t[i] - t0) / span) * ANCHO;
     const y = (v: number) => ALTO - ((v - bajo) / (alto - bajo)) * ALTO;
@@ -92,7 +116,7 @@ export default function DcaGrafico({ compras, precioMedio, precioActual }: Props
 
     // Marcas del eje de precios.
     const marcasY: number[] = [];
-    for (let v = bajo + paso; v < alto; v += paso) marcasY.push(v);
+    for (let v = Math.ceil(bajo / paso) * paso; v <= alto; v += paso) marcasY.push(v);
 
     // Un mes por marca; si son muchos, uno de cada dos.
     const marcasX: { pos: number; texto: string }[] = [];
@@ -156,16 +180,16 @@ export default function DcaGrafico({ compras, precioMedio, precioActual }: Props
   const medioTop = (datos.yMedio / ALTO) * 100;
   let hoyTop = datos.yActual !== null ? (datos.yActual / ALTO) * 100 : null;
   let medioTopFinal = medioTop;
-  if (hoyTop !== null && Math.abs(hoyTop - medioTop) < 9) {
+  if (hoyTop !== null && Math.abs(hoyTop - medioTop) < 11) {
     const centro = (hoyTop + medioTop) / 2;
     const arribaEsHoy = hoyTop <= medioTop;
-    hoyTop = arribaEsHoy ? centro - 4.5 : centro + 4.5;
-    medioTopFinal = arribaEsHoy ? centro + 4.5 : centro - 4.5;
+    hoyTop = arribaEsHoy ? centro - 5.5 : centro + 5.5;
+    medioTopFinal = arribaEsHoy ? centro + 5.5 : centro - 5.5;
   }
 
   return (
-    <section className="pv-grafico" aria-labelledby="pv-grafico-titulo">
-      <div className="pv-bloque-cab">
+    <section className="pv-grafico pv-cuadro pv-cuadro--dca" aria-labelledby="pv-grafico-titulo">
+      <div className="pv-cuadro-cab pv-cuadro-cab--titulo">
         <div>
           <span className="pv-etiqueta">
             {puntos.length} compras · de {fechaLarga(puntos[0].fecha)} a {fechaLarga(puntos[puntos.length - 1].fecha)}
@@ -181,27 +205,45 @@ export default function DcaGrafico({ compras, precioMedio, precioActual }: Props
 
       {/* ── El resumen ── */}
       <div className="pv-g-resumen">
+        {/* Cada ficha en el pastel de lo que cuenta (30-11-2026): las que
+            ganan, en verde si son la mitad o más y en coral si no; bajo el
+            medio, en lila como su línea; la más barata, en cielo; la más
+            cara, en amarillo. */}
         {datos.enGanancia !== null && (
-          <div className="pv-g-dato">
-            <span className="pv-g-dato-valor es-sube">{datos.enGanancia}<small>/{puntos.length}</small></span>
+          <div className={`pv-g-dato ${datos.enGanancia * 2 >= puntos.length ? "pv-g-dato--menta" : "pv-g-dato--coral"}`}>
+            <span className="pv-g-dato-ic" aria-hidden="true"><TrendingUp size={15} strokeWidth={2.6} /></span>
+            <span className={`pv-g-dato-valor ${datos.enGanancia * 2 >= puntos.length ? "es-sube" : "es-baja"}`}>
+              {datos.enGanancia}<small>/{puntos.length}</small>
+            </span>
             <span className="pv-g-dato-texto">compras en ganancias hoy</span>
           </div>
         )}
-        <div className="pv-g-dato">
+        <div className="pv-g-dato pv-g-dato--lila">
+          <span className="pv-g-dato-ic" aria-hidden="true"><Scale size={15} strokeWidth={2.6} /></span>
           <span className="pv-g-dato-valor">{datos.bajoMedia}<small>/{puntos.length}</small></span>
           <span className="pv-g-dato-texto">por debajo del precio medio</span>
         </div>
-        <div className="pv-g-dato">
+        <div className="pv-g-dato pv-g-dato--cielo">
+          <span className="pv-g-dato-ic" aria-hidden="true"><ArrowDownToLine size={15} strokeWidth={2.6} /></span>
           <span className="pv-g-dato-valor">{usd(datos.masBarata.precio_btc)}</span>
-          <span className="pv-g-dato-texto">la más barata · {fechaLarga(datos.masBarata.fecha)}</span>
+          <span className="pv-g-dato-texto">la más barata · {fechaCorta(datos.masBarata.fecha)}</span>
         </div>
-        <div className="pv-g-dato">
+        <div className="pv-g-dato pv-g-dato--amarillo">
+          <span className="pv-g-dato-ic" aria-hidden="true"><ArrowUpToLine size={15} strokeWidth={2.6} /></span>
           <span className="pv-g-dato-valor">{usd(datos.masCara.precio_btc)}</span>
-          <span className="pv-g-dato-texto">la más cara · {fechaLarga(datos.masCara.fecha)}</span>
+          <span className="pv-g-dato-texto">la más cara · {fechaCorta(datos.masCara.fecha)}</span>
         </div>
       </div>
 
       {/* ── El gráfico ── */}
+      {/* Solo en el móvil (en el ordenador está oculto): el medio y el de hoy
+          como dos fichas encima del gráfico, en lugar de su columna a la
+          derecha, que allí se comía medio ancho (30-11-2026). */}
+      <div className="pv-g-chips-movil" aria-hidden="true">
+        <span className="es-medio"><i /> Medio <b>{usd(precioMedio)}</b></span>
+        {precioActual && <span className="es-hoy"><i /> Hoy <b>{usd(precioActual)}</b></span>}
+      </div>
+
       <div className="pv-g-cuerpo">
         <div className="pv-g-eje-y" aria-hidden="true">
           {datos.marcasY.map((m) => (
@@ -249,15 +291,6 @@ export default function DcaGrafico({ compras, precioMedio, precioActual }: Props
               />
             ))}
 
-            <span className="pv-g-etiqueta es-medio" style={{ top: `${medioTopFinal}%` }}>
-              Medio {usd(precioMedio)}
-            </span>
-            {hoyTop !== null && precioActual && (
-              <span className="pv-g-etiqueta es-hoy" style={{ top: `${hoyTop}%` }}>
-                Hoy {usd(precioActual)}
-              </span>
-            )}
-
             {/* La compra bajo el puntero. */}
             {sel && (
               <>
@@ -266,6 +299,15 @@ export default function DcaGrafico({ compras, precioMedio, precioActual }: Props
                   className={`pv-g-ficha${selIzq > 60 ? " a-la-izquierda" : ""}`}
                   style={{ left: `${selIzq}%`, top: `${Math.min(Math.max(selArriba, 18), 70)}%` }}
                 >
+                  <button
+                    type="button"
+                    className="pv-g-ficha-cerrar"
+                    aria-label="Cerrar el detalle de la compra"
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={() => setActiva(null)}
+                  >
+                    <X size={14} strokeWidth={3} aria-hidden="true" />
+                  </button>
                   <span className="pv-g-ficha-fecha">{fechaLarga(sel.fecha)}</span>
                   <span className="pv-g-ficha-fila"><span>Precio BTC</span><b>{usd(sel.precio_btc)}</b></span>
                   <span className="pv-g-ficha-fila"><span>Importe</span><b>{usd(sel.importe, 2)}</b></span>
@@ -286,9 +328,28 @@ export default function DcaGrafico({ compras, precioMedio, precioActual }: Props
             ))}
           </div>
         </div>
+
+        {/* El medio y el de hoy, en su propia columna a la derecha, a la
+            altura de su línea: dentro del gráfico tapaban las últimas compras
+            (30-11-2026). */}
+        <div className="pv-g-etiquetas" aria-hidden="true">
+          <span className="pv-g-etiqueta es-medio" style={{ top: `${medioTopFinal}%` }}>
+            <small>Medio</small>{usd(precioMedio)}
+          </span>
+          {hoyTop !== null && precioActual && (
+            <span className="pv-g-etiqueta es-hoy" style={{ top: `${hoyTop}%` }}>
+              <small>Hoy</small>{usd(precioActual)}
+            </span>
+          )}
+        </div>
       </div>
 
-      <p className="pv-g-pista">pasa el ratón (o el dedo) por el gráfico para ver cada compra</p>
+      {/* La pista, según el aparato: en táctil no hay ratón que pasar
+          (30-11-2026). Se elige con (hover: none) en el CSS. */}
+      <p className="pv-g-pista">
+        <span className="pv-g-pista-raton">pasa el ratón (o el dedo) por el gráfico para ver cada compra</span>
+        <span className="pv-g-pista-dedo">toca un punto del gráfico para ver esa compra</span>
+      </p>
     </section>
   );
 }

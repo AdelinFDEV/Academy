@@ -3,11 +3,12 @@
 import { useState, useEffect, useCallback, useMemo, type ReactNode } from "react";
 import {
   Plus, Trash2, RefreshCw, Pencil, Check, X, Wallet, Crown, Coins, Layers, PiggyBank,
-  AlertTriangle,
+  AlertTriangle, TrendingUp, Clock, PieChart, ArrowDown,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import CifraAnimada from "@/components/CifraAnimada";
 import Tecla from "@/components/cuaderno/Tecla";
+import { SelectorCarteras } from "@/components/PortfoliosTabs";
 import { sonar } from "@/lib/sonidos";
 import { formatoES } from "@/lib/formato";
 
@@ -87,11 +88,11 @@ function pctSigno(n: number): string {
 /** Por qué se pueden ordenar las posiciones. */
 type Orden = "peso" | "valor" | "pnl" | "d24";
 
-const COLUMNAS_ORDEN: { id: Orden; texto: string }[] = [
-  { id: "valor", texto: "Valor actual" },
-  { id: "pnl", texto: "P&L" },
-  { id: "d24", texto: "24 h" },
-  { id: "peso", texto: "Peso" },
+const COLUMNAS_ORDEN: { id: Orden; texto: string; Icono: typeof Wallet }[] = [
+  { id: "valor", texto: "Valor actual", Icono: Wallet },
+  { id: "pnl", texto: "P&L", Icono: TrendingUp },
+  { id: "d24", texto: "24 h", Icono: Clock },
+  { id: "peso", texto: "Peso", Icono: PieChart },
 ];
 
 /** Circunferencia de los anillos: r = 15.9155 da 100, así los % son longitudes. */
@@ -342,7 +343,11 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
 
   return (
     <div className="pv-spot">
-      {/* ── Estado en vivo ── */}
+      {/* ── El cuadro: selector de carteras, estado en vivo y resumen, en una
+          sola sección (30-11-2026, pedido por el admin) ── */}
+      <section className="pv-cuadro" aria-label="Resumen de la cartera spot">
+      <div className="pv-cuadro-cab">
+      <SelectorCarteras en="spot" />
       <div className="pv-estado">
         <span className="pv-vivo">
           <span className="pv-latido" aria-hidden="true" />
@@ -364,11 +369,11 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
           Actualizar
         </Tecla>
       </div>
+      </div>
 
+      {/* ── El resumen: la rentabilidad en grande y tres fichas ── */}
       {positions.length > 0 && (
-        <>
-          {/* ── El resumen: la rentabilidad en grande y tres fichas ── */}
-          <section className="pv-resumen" aria-label="Resumen de la cartera spot">
+          <div className="pv-resumen">
             <div className={`pv-hoja${pricesLoading ? "" : totalPositive ? " es-sube" : " es-baja"}`}>
               <span className="pv-hoja-cab">
                 <span className="pv-hoja-ic" aria-hidden="true"><Coins size={22} strokeWidth={2.3} /></span>
@@ -413,7 +418,20 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
                 </small>
               </div>
             </div>
-          </section>
+          </div>
+      )}
+      </section>
+
+      {positions.length > 0 && (
+        <section className="pv-cuadro pv-cuadro--altcoins" aria-labelledby="pv-altcoins-titulo">
+          {/* Las destacadas, el reparto y los movimientos, en un solo cuadro
+              con sus recuadros en pastel (30-11-2026, pedido por el admin). */}
+          <header className="pv-cuadro-cab pv-cuadro-cab--titulo">
+            <div>
+              <span className="pv-etiqueta">Cartera de altcoins</span>
+              <h2 id="pv-altcoins-titulo" className="pv-h2">De un vistazo</h2>
+            </div>
+          </header>
 
           {/* ── Destacadas: mejor, peor y la que más pesa, con su pegatina ── */}
           {!pricesLoading && mejor && peor && mayor && (
@@ -494,7 +512,7 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
 
             {registro}
           </div>
-        </>
+        </section>
       )}
 
       {/* ── Las posiciones ── */}
@@ -512,7 +530,7 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
           </div>
         </>
       ) : (
-        <section className="pv-posiciones" aria-labelledby="pv-pos-titulo">
+        <section className="pv-posiciones pv-cuadro" aria-labelledby="pv-pos-titulo">
           <header className="pv-bloque-cab">
             <div>
               <span className="pv-etiqueta">Cartera de altcoins</span>
@@ -520,18 +538,27 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
             </div>
             <div className="pv-orden" role="group" aria-label="Ordenar las posiciones">
               <span className="pv-orden-rotulo">Ordenar por</span>
-              {COLUMNAS_ORDEN.map((c) => (
-                <Tecla
-                  key={c.id}
-                  tamano="peq"
-                  color={orden === c.id ? "menta" : "blanca"}
-                  className={orden === c.id ? "is-pulsada" : ""}
-                  aria-pressed={orden === c.id}
-                  onClick={() => setOrden(c.id)}
-                >
-                  {c.texto}
-                </Tecla>
-              ))}
+              {/* Cada criterio con su icono; el elegido, en menta y con la
+                  flecha de «de mayor a menor» (30-11-2026). Ya no se queda
+                  hundido: quedaba más bajo que sus vecinas y la fila se veía
+                  torcida. */}
+              {COLUMNAS_ORDEN.map(({ id, texto, Icono }) => {
+                const es = orden === id;
+                return (
+                  <Tecla
+                    key={id}
+                    tamano="peq"
+                    color={es ? "menta" : "blanca"}
+                    className={`pv-orden-tecla${es ? " is-activa" : ""}`}
+                    aria-pressed={es}
+                    onClick={() => setOrden(id)}
+                  >
+                    <Icono size={15} strokeWidth={2.5} aria-hidden="true" className="pv-orden-ic" />
+                    {texto}
+                    {es && <ArrowDown size={14} strokeWidth={3} aria-label="de mayor a menor" className="pv-orden-flecha" />}
+                  </Tecla>
+                );
+              })}
             </div>
           </header>
 
@@ -543,7 +570,7 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
               <span>Compra</span>
               <span>Hoy</span>
               <span>Invertido</span>
-              <span>Valor actual</span>
+              <span>Valor hoy</span>
               <span>P&amp;L</span>
               <span>24 h</span>
               <span>Peso</span>
@@ -554,7 +581,11 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
               {ordenadas.map((f) => {
                 const positive = f.pnl !== null ? f.pnl >= 0 : null;
                 return (
-                  <li key={f.pos.id} className="pv-fila" style={{ "--c": f.color } as React.CSSProperties}>
+                  <li
+                    key={f.pos.id}
+                    className={`pv-fila${pricesLoading || f.currentValue === null ? "" : f.currentValue >= f.invested ? " va-sube" : " va-baja"}`}
+                    style={{ "--c": f.color } as React.CSSProperties}
+                  >
                     <span className="pv-c pv-c-moneda">
                       <Moneda simbolo={f.pos.coin_symbol} color={f.color} />
                       <span className="pv-moneda-texto">
@@ -600,7 +631,6 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
                     <span className="pv-c pv-c-peso">
                       <small className="pv-c-etq">Peso</small>
                       <span className="pv-peso">
-                        <span className="pv-peso-barra"><i style={{ width: `${Math.max(f.peso, 2)}%` }} /></span>
                         {fmt(f.peso, 1)} %
                       </span>
                     </span>

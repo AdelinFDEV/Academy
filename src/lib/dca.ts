@@ -19,22 +19,12 @@
  * precio de mercado sino un objetivo**. Por eso ahí sale «obtenido: 11.445»
  * con 6.700 invertidos: es lo que valdría *si* Bitcoin llegara a 200.000.
  *
- * Aquí se separan las dos cosas, y no es un capricho:
- *
- *   · `real`      — contra el precio de CoinGecko de ahora mismo. Es lo que se
- *                   enseña como rentabilidad, a secas.
- *   · `proyeccion` — contra los 200.000. Se enseña aparte y **etiquetado como
- *                   objetivo**, nunca como ganancia.
- *
- * Presentar la proyección como rentabilidad sería anunciar un +170 % que nadie
- * ha ganado todavía. La web tiene un descargo que promete justo lo contrario, y
- * es exactamente el tipo de cosa que acaba en una reclamación.
+ * Aquí la rentabilidad se calcula SOLO contra el precio de CoinGecko de ahora
+ * mismo. La proyección a 200.000 $ se enseñó aparte hasta el 30-11-2026, y se
+ * retiró por petición del admin, con su código: no la vuelvas a meter.
  */
 
 import { cgFetch } from "@/lib/coingecko";
-
-/** Precio objetivo del Excel (`$H$2`). Es una hipótesis, no una previsión. */
-export const PRECIO_OBJETIVO = 200_000;
 
 /** Todo va en dólares, como el Excel del que salen las compras. */
 export const MONEDA = "USD" as const;
@@ -71,15 +61,6 @@ export interface ResumenDCA {
   valorActual: number;
   ganancia: number;
   rentabilidadPct: number;
-  /** Qué pasaría a `PRECIO_OBJETIVO`. Se enseña aparte y como hipótesis. */
-  proyeccion: {
-    precio: number;
-    valor: number;
-    ganancia: number;
-    rentabilidadPct: number;
-    /** Cuánto tendría que subir BTC desde hoy para llegar ahí. */
-    subidaNecesariaPct: number;
-  };
   primera: string | null;
   ultima: string | null;
 }
@@ -111,7 +92,6 @@ export function calcularDCA(compras: CompraDCA[], precioActual: number): Resumen
   const valorActual = btc * precioActual;
   const ganancia = valorActual - invertido;
 
-  const valorObjetivo = btc * PRECIO_OBJETIVO;
   const fechas = realizadas.map((c) => c.fecha).sort();
 
   return {
@@ -123,14 +103,6 @@ export function calcularDCA(compras: CompraDCA[], precioActual: number): Resumen
     valorActual,
     ganancia,
     rentabilidadPct: invertido > 0 ? (ganancia / invertido) * 100 : 0,
-    proyeccion: {
-      precio: PRECIO_OBJETIVO,
-      valor: valorObjetivo,
-      ganancia: valorObjetivo - invertido,
-      rentabilidadPct: invertido > 0 ? ((valorObjetivo - invertido) / invertido) * 100 : 0,
-      subidaNecesariaPct:
-        precioActual > 0 ? ((PRECIO_OBJETIVO - precioActual) / precioActual) * 100 : 0,
-    },
     primera: fechas[0] ?? null,
     ultima: fechas.at(-1) ?? null,
   };

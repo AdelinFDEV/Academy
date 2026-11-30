@@ -10,7 +10,6 @@ import UltimosMovimientos from "@/components/UltimosMovimientos";
 import type { Movimiento } from "@/lib/portfolio-movimientos";
 import { precioBitcoin, type CompraDCA } from "@/lib/dca";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
-import { IconoPortfolio } from "@/components/IconosAnimados";
 import "./portfolio.css";
 import "./portfolio-spot.css";
 import "./portfolio-dca.css";
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
  *
  * Rehecha el 17-11-2026 con el estilo «Cuaderno de estudio» (ESTILO.md): la
  * cartera real presentada como un cuaderno de inversión, en menta (el color
- * del Portfolio). Cabecera con su titular y su nota a mano, las dos carteras
+ * del Portfolio). Desde el 30-11-2026 sin cabecera: abre en las dos carteras,
  * como dos teclas, y en cada una la rentabilidad en grande, las cifras en
  * fichas de papel, las posiciones o compras como filas de cuaderno y el panel
  * de admin con teclas y campos del sistema.
@@ -61,13 +60,13 @@ export default async function PortfolioPage() {
     supabase.from("portfolio_positions").select("*").order("buy_date", { ascending: true }),
     supabase.from("dca_compras").select("*").order("fecha", { ascending: true }),
     precioBitcoin(),
-    // Los tres últimos movimientos del spot de altcoins (nunca del DCA). Si la
+    // Los 100 últimos movimientos del spot de altcoins (nunca del DCA). Si la
     // tabla aún no existe, `data` llega null y el bloque sale vacío.
     supabase
       .from("portfolio_movimientos")
       .select("*")
       .order("created_at", { ascending: false })
-      .limit(3),
+      .limit(100),
   ]);
 
   return (
@@ -75,33 +74,11 @@ export default async function PortfolioPage() {
       <SiteNav user={!!user} isPremium={isPremium} isAdmin={isAdmin} />
 
       <main className="pv">
-        <header className="pv-cab">
-          <div className="pv-cab-texto">
-            <p className="pv-cab-chips">
-              <span className="pv-sello">Premium · Cartera real</span>
-              <span className="pv-directo">
-                <span className="pv-latido" aria-hidden="true" />
-                En directo
-              </span>
-            </p>
-            <h1 className="pv-titulo">
-              Portfolio <span className="fluor">Adelin</span>
-            </h1>
-            <p className="pv-lead">
-              Mis posiciones reales, con su precio de entrada y su rentabilidad al momento.
-            </p>
-            <p className="pv-mano">también enseño las que van en pérdidas</p>
-          </div>
-
-          {/* El objeto de la cabecera: el icono de la pieza en su tecla menta,
-              sobre un par de hojas, y la pegatina de «cartera real». */}
-          <div className="pv-cab-dibujo" aria-hidden="true">
-            <span className="pv-cab-hoja pv-cab-hoja--1" />
-            <span className="pv-cab-hoja pv-cab-hoja--2" />
-            <span className="pv-cab-icono"><IconoPortfolio size={44} /></span>
-            <span className="pv-pegatina">Cartera<br />real</span>
-          </div>
-        </header>
+        {/* Sin cabecera visible (30-11-2026, pedido por el admin): quien llega
+            aquí ya ha pagado y viene a ver la cartera, así que la página abre
+            directamente en las pestañas. El título queda para los lectores de
+            pantalla. */}
+        <h1 className="sr-only">Portfolio Adelin</h1>
 
         <PortfoliosTabs
           spot={

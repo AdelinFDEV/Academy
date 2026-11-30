@@ -27,7 +27,8 @@
      deja su hueco exacto debajo. El valor está en :root (globals.css). */
   height: var(--nav-h);
   padding: 0 clamp(1rem, 2.4vw, 2rem);
-  border-radius: 0 0 26px 26px;
+  /* Recta, sin esquinas redondeadas (pedido por el admin el 30-11-2026). */
+  border-radius: 0;
   background: var(--papel);
   color: var(--tinta);
   font-family: var(--letra-texto);
@@ -714,10 +715,23 @@
 }
 
 @media (min-width: 601px) {
-  .blog-nav .tecla--peq:not(.tecla--icono) { min-height: 42px; }
+  /* 36 px (antes 42): teclas más pequeñas para que la barra respire
+     (pedido por el admin el 30-11-2026). */
+  .blog-nav .tecla--peq:not(.tecla--icono) { min-height: 36px; padding-block: 6px; font-size: 12.5px; }
   .blog-nav .tecla--icono.tecla--peq,
-  .blog-nav .tecla.nav-saludo { height: 42px; }
-  .blog-nav .tecla--icono.tecla--peq { width: 42px; }
+  .blog-nav .tecla.nav-saludo { height: 36px; }
+  .blog-nav .tecla--icono.tecla--peq { width: 36px; }
+  .blog-nav .tecla--icono svg { width: 16px; height: 16px; }
+
+  /* Tu foto, a la medida de la tecla de 36 px: con 34 px no cabía dentro
+     (36 menos los 2 px del borde por arriba y por abajo) y quedaba cortada
+     (30-11-2026). */
+  .blog-nav .tecla.nav-saludo { gap: 0.5rem; padding-left: 4px; }
+  .blog-nav .nav-saludo-avatar { width: 26px; height: 26px; border-radius: 8px; }
+  .blog-nav .nav-saludo-corona { top: -7px; right: -7px; width: 15px; height: 15px; }
+  .blog-nav .nav-saludo-corona svg { width: 9px; height: 9px; }
+  .nav-saludo-nombre { font-size: 0.84rem; }
+  .nav-saludo-plan { font-size: 0.6rem; }
 }
 
 /* Tu tarjeta, en naranja suave: el color de la marca. */
@@ -748,6 +762,9 @@
   height: 100%;
   border-radius: inherit;
 }
+
+/* La cara, centrada también en pequeño. */
+.nav-saludo-foto .avatar-usuario-img { object-position: center 30%; }
 
 /* La coronita de Premium y Admin, en la esquina de la moneda. */
 .nav-saludo-corona {
@@ -1120,7 +1137,6 @@
   .blog-nav {
     --nav-h: 58px;
     padding: 0 1.1rem;
-    border-radius: 0 0 22px 22px;
   }
 
   .blog-brand { font-size: 1.5rem; }
@@ -1139,18 +1155,22 @@
   .blog-nav-end { gap: 12px; }
   .nav-acceso { gap: 12px; }
 
+  /* Teclas más pequeñas para que la barra respire (30-11-2026). El dedo sigue
+     teniendo sus 44 px gracias a la zona invisible de más abajo. */
   .blog-nav .tecla--peq:not(.tecla--icono) {
-    padding: 9px 11px;
-    font-size: 12px;
+    min-height: 34px;
+    padding: 7px 9px;
+    font-size: 11.5px;
   }
 
   .blog-nav .tecla--icono.tecla--peq,
   .tecla.nav-saludo {
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
   }
 
-  .nav-saludo-avatar { width: 30px; height: 30px; border-radius: 9px; }
+  .blog-nav .tecla--icono svg { width: 16px; height: 16px; }
+  .nav-saludo-avatar { width: 27px; height: 27px; border-radius: 8px; }
 
   /* Las teclas se ven más ceñidas, pero el dedo sigue teniendo 44 px de
      alto donde acertar: una zona invisible que desborda la tecla por arriba
@@ -1181,24 +1201,25 @@
   .blog-nav-end { gap: 12px; }
   .nav-acceso { gap: 12px; }
 
-  /* 34 px de alto, como el resto de botones de la barra a este ancho. */
+  /* 30 px de alto, como el resto de botones de la barra a este ancho
+     (antes 34; más pequeños para dejar aire, 30-11-2026). */
   .blog-nav .tecla--peq:not(.tecla--icono) {
-    min-height: 34px;
-    padding: 8px 8px;
+    min-height: 30px;
+    padding: 6px 8px;
     font-size: 11px;
     letter-spacing: 0.01em;
   }
 
   .blog-nav .tecla--icono.tecla--peq,
   .tecla.nav-saludo {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
   }
 
-  .blog-nav .tecla--icono svg { width: 17px; height: 17px; }
-  .nav-saludo-avatar { width: 28px; height: 28px; }
-  .hamburger-lines span { width: 16px; }
-  .hamburger-lines span:nth-child(2) { width: 10px; }
+  .blog-nav .tecla--icono svg { width: 15px; height: 15px; }
+  .nav-saludo-avatar { width: 24px; height: 24px; border-radius: 7px; }
+  .hamburger-lines span { width: 14px; }
+  .hamburger-lines span:nth-child(2) { width: 9px; }
 }
 
 @media (max-width: 360px) {
@@ -1456,19 +1477,19 @@
    discontinuo, como un recuadro hecho a mano. */
 @media (min-width: 720px) {
   .nav-principal {
-    gap: 9px;
-    padding: 6px 10px 11px;
+    gap: 7px;
+    padding: 5px 8px 9px;
     border: 2px dashed color-mix(in srgb, var(--lila) 45%, var(--papel));
     border-radius: 22px 18px 23px 17px / 18px 23px 17px 22px;
     box-shadow: inset 0 3px 0 rgba(29, 27, 51, 0.04);
   }
 
   .nav-principal-enlace {
-    height: 42px;
-    padding: 0 1.05rem 0 0.4rem;
+    height: 36px; /* antes 42 (30-11-2026) */
+    padding: 0 0.85rem 0 0.35rem;
     border: 2px solid var(--tinta);
     border-radius: 14px 12px 15px 11px / 12px 15px 11px 14px;
-    font-size: 0.95rem;
+    font-size: 0.86rem;
     font-weight: 900;
     box-shadow:
       inset 0 2px 0 rgba(255, 255, 255, 0.55),
@@ -1485,8 +1506,8 @@
 
   /* El icono, en una teclita de su color sólido, algo ladeada. */
   .nav-principal-icono {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     border: 1.5px solid var(--tinta);
     background: var(--c);
     color: var(--t);
@@ -1504,10 +1525,10 @@
 
   /* El foro, con su contorno. */
   .nav-foro {
-    height: 44px;
+    height: 38px; /* antes 44 (30-11-2026) */
     border-color: var(--tinta);
     border-radius: 15px 13px 16px 12px / 13px 16px 12px 15px;
-    font-size: 0.95rem;
+    font-size: 0.86rem;
     font-weight: 900;
     box-shadow: 0 4px 0 color-mix(in srgb, var(--coral) 70%, var(--tinta));
   }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import {
   ArrowRight, Lock, ShieldCheck, Check, X, Radio, TrendingUp, TrendingDown, Scale,
-  PieChart, ListOrdered, Bitcoin, CalendarClock, Target, Eye, HeartCrack, Ruler,
+  PieChart, ListOrdered, Bitcoin, CalendarClock, Eye, HeartCrack, Ruler,
   Layers,
 } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
@@ -41,7 +41,7 @@ import "./portfolio.css";
  * El texto describe lo que `PortfolioClient` y `DcaClient` hacen DE VERDAD
  * (valor, P&L, mejor y peor posición, mayor peso, reparto, tabla ordenable;
  * rentabilidad del DCA, BTC acumulado, precio medio, ritmo, gráfico de
- * compras y la proyección rotulada). Si cambian, revisa esta página.
+ * compras). Si cambian, revisa esta página.
  *
  * Estilo «Cuaderno de estudio» desde el 17-11-2026 (ESTILO.md): el Portfolio
  * es menta; el DCA de bitcoin, naranja (el color de bitcoin y de la marca);
@@ -595,10 +595,6 @@ export default async function FichaPortfolioPage() {
 
               <ListaTrae items={DCA_TRAE} />
 
-              <p className="pa-cartera-nota">
-                <Target size={14} aria-hidden="true" />
-                Incluye una proyección a un precio redondo, rotulada como supuesto: no es una previsión.
-              </p>
             </article>
           </div>
         </section>
