@@ -1,3 +1,4 @@
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
@@ -248,10 +249,13 @@ export default async function DiarioTradingGuidePage() {
       </header>
 
       {/* ── LA RESPUESTA CORTA ── */}
-      <section id="pasos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">En resumen</div>
-          <h2 className="gbc-title">Cómo hacer un diario de trading en 5 pasos</h2>
+      <GuiaSeccion
+        id="pasos"
+        n={1}
+        color="amarillo"
+        rotulo="En resumen"
+        titulo="Cómo hacer un diario de trading en 5 pasos"
+      >
           <div className="gbc-body">
             <p>
               <SimboloEstudio tipo="estrella" color="naranja" margen semilla={12} retraso={200} />
@@ -259,7 +263,7 @@ export default async function DiarioTradingGuidePage() {
               desarrolla cada paso con ejemplos y una calculadora.
             </p>
           </div>
-          <ol className="dtg-pasos">
+          <ol className="dtg-pasos gbc-pasteles">
             {PASOS_RESUMEN.map((p) => (
               <li key={p.t}>
                 <strong>{p.t}</strong>
@@ -268,14 +272,17 @@ export default async function DiarioTradingGuidePage() {
             ))}
           </ol>
           <GuiaDiarioCta variante="banner" estado={lector} precio={precio} />
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 1: QUÉ ES ── */}
-      <section id="que-es" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Sección 1</div>
-          <h2 className="gbc-title">Qué es un diario de trading y para qué sirve</h2>
+      <GuiaSeccion
+        id="que-es"
+        n={2}
+        color="cielo"
+        rotulo="Lo básico"
+        titulo="Qué es un diario de trading y para qué sirve"
+        enUnaLinea="Tu plan dice lo que vas a hacer y el diario lo que hiciste: la distancia entre los dos es lo que tienes que corregir."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Un <Link href="/glosario/diario-de-trading">diario de trading</Link> es el registro de todas tus
@@ -303,14 +310,17 @@ export default async function DiarioTradingGuidePage() {
               diario dice lo que hiciste. <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>La distancia entre los dos es lo que tienes que corregir.</Anotacion></p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 2: QUÉ APUNTAR ── */}
-      <section id="que-apuntar" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 2</div>
-          <h2 className="gbc-title">Qué apuntar en cada operación: la plantilla</h2>
+      <GuiaSeccion
+        id="que-apuntar"
+        n={3}
+        color="lila"
+        rotulo="La plantilla"
+        titulo="Qué apuntar en cada operación: la plantilla"
+        enUnaLinea="Apunta el plan antes de entrar y el resultado al salir; si solo rellenas lo segundo, tienes una lista de resultados, no un diario."
+      >
           <div className="gbc-body">
             <p>
               La plantilla es la parte central de cómo hacer un diario de trading. Tiene dos momentos: lo que
@@ -362,14 +372,17 @@ export default async function DiarioTradingGuidePage() {
               cumplido: sí. Nota: «moví el objetivo antes de tiempo por miedo; dejé 10 € en la mesa».</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 3: LAS CIFRAS ── */}
-      <section id="cifras" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 3</div>
-          <h2 className="gbc-title">Las cuatro cifras que dicen si tu método funciona</h2>
+      <GuiaSeccion
+        id="cifras"
+        n={4}
+        color="menta"
+        rotulo="Los números"
+        titulo="Las cuatro cifras que dicen si tu método funciona"
+        enUnaLinea="Win rate, ganancia y pérdida medias, resultado en R y esperanza matemática: cuatro cifras que se leen juntas, a partir de treinta o cuarenta operaciones."
+      >
           <div className="gbc-body">
             <p>
               Saber cómo hacer un diario de trading incluye saber qué medir con él. <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>Con treinta o cuarenta
@@ -403,14 +416,17 @@ export default async function DiarioTradingGuidePage() {
               la que menos explica: dice cuánto, no cómo.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 4: EMOCIONES ── */}
-      <section id="emociones" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Sección 4</div>
-          <h2 className="gbc-title">Apuntar las emociones: la columna que nadie rellena</h2>
+      <GuiaSeccion
+        id="emociones"
+        n={5}
+        color="amarillo"
+        rotulo="La parte que se olvida"
+        titulo="Apuntar las emociones: la columna que nadie rellena"
+        enUnaLinea="Las decisiones que más dinero cuestan casi nunca son técnicas, y solo se ven cuando cruzas tu ánimo con tus resultados."
+      >
           <div className="gbc-body">
             <p>
               Casi todo lo que se explica sobre cómo hacer un diario de trading se queda en los números. Es una
@@ -440,14 +456,17 @@ export default async function DiarioTradingGuidePage() {
               gente acaba escribiendo cuando cruza sus emociones con sus resultados, y la que más dinero ahorra.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 5: REVISAR ── */}
-      <section id="revisar" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 5</div>
-          <h2 className="gbc-title">Cómo revisar tu diario: la rutina</h2>
+      <GuiaSeccion
+        id="revisar"
+        n={6}
+        color="cielo"
+        rotulo="La rutina"
+        titulo="Cómo revisar tu diario: la rutina"
+        enUnaLinea="Revisa con calendario fijo y sal de cada revisión con una sola decisión concreta, no con diez."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Un diario que no se lee es un archivo.</Anotacion> Saber cómo hacer un diario de trading es la mitad; la otra
@@ -455,7 +474,7 @@ export default async function DiarioTradingGuidePage() {
             </p>
           </div>
 
-          <ol className="dtg-pasos">
+          <ol className="dtg-pasos gbc-pasteles">
             {PASOS_REVISION.map((p) => (
               <li key={p.t}>
                 <strong>{p.t}</strong>
@@ -471,14 +490,17 @@ export default async function DiarioTradingGuidePage() {
               motivo». Una cada vez, y la siguiente revisión dice si funcionó.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 6: ERRORES ── */}
-      <section id="errores" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 6</div>
-          <h2 className="gbc-title">Los errores que vuelven inútil un diario de trading</h2>
+      <GuiaSeccion
+        id="errores"
+        n={7}
+        color="coral"
+        rotulo="Los errores"
+        titulo="Los errores que vuelven inútil un diario de trading"
+        enUnaLinea="Los fallos que vuelven inútil un diario tienen arreglo, y casi todos cuestan menos de un minuto al día."
+      >
           <div className="gbc-body">
             <p><SimboloEstudio tipo="exclamacion" color="coral" margen semilla={7} />Seis fallos muy comunes, incluso en quien ya sabe cómo hacer un diario de trading. Todos tienen
             arreglo, y casi todos cuestan menos de un minuto al día.</p>
@@ -486,14 +508,17 @@ export default async function DiarioTradingGuidePage() {
           <div className="gbc-fc-section" style={{ padding: 0 }}>
             <GuideFlipCards cards={ERRORES} tipo="riesgo" />
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 7: DÓNDE LLEVARLO ── */}
-      <section id="donde" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 7</div>
-          <h2 className="gbc-title">Cuaderno, Excel o herramienta: dónde llevarlo</h2>
+      <GuiaSeccion
+        id="donde"
+        n={8}
+        color="menta"
+        rotulo="Dónde llevarlo"
+        titulo="Cuaderno, Excel o herramienta: dónde llevarlo"
+        enUnaLinea="Cuaderno, hoja de cálculo o herramienta: el mejor sitio es el que vas a usar todos los días."
+      >
           <div className="gbc-body">
             <p>
               La última decisión sobre cómo hacer un diario de trading es dónde llevarlo. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El mejor sitio es el que
@@ -502,7 +527,7 @@ export default async function DiarioTradingGuidePage() {
             </p>
           </div>
 
-          <div className="dtg-compara">
+          <div className="dtg-compara gbc-pasteles">
             <div>
               <h3>Cuaderno</h3>
               <p className="dtg-compara-pro">Cero fricción para apuntar el porqué y las emociones.</p>
@@ -531,15 +556,18 @@ export default async function DiarioTradingGuidePage() {
           </div>
 
           <GuiaDiarioCta variante="escaparate" estado={lector} precio={precio} />
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 8: HACIENDA ── El ángulo que no tienen las webs de los
           brókeres: el diario como base de la declaración en España. */}
-      <section id="hacienda" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 8 · Si declaras en España</div>
-          <h2 className="gbc-title">Tu diario de trading y la declaración de la renta</h2>
+      <GuiaSeccion
+        id="hacienda"
+        n={9}
+        color="lila"
+        rotulo="Si declaras en España"
+        titulo="Tu diario de trading y la declaración de la renta"
+        enUnaLinea="Un diario con la fecha, la cantidad, el precio y la comisión de cada operación es la materia prima del cálculo FIFO que pide Hacienda."
+      >
           <div className="gbc-body">
             <p>
               Ninguna norma te obliga a llevar un diario de trading, pero en España casi todo lo que apuntas acaba
@@ -566,8 +594,7 @@ export default async function DiarioTradingGuidePage() {
           </Postit>
 
           <DisclaimerRiesgo variante="guia" />
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── GLOSARIO: FLASHCARDS ── */}
       <section id="glosario" className="gbc-fc-section">

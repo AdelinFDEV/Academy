@@ -176,6 +176,7 @@ export default async function CardanoPage() {
       {/* ── 2 ── */}
       <GuiaSeccion
         id="despacio"
+        pegatina="/cuaderno/caracol-pegatina.webp"
         n={2}
         color="lila"
         rotulo="La pregunta de siempre"
@@ -242,7 +243,6 @@ export default async function CardanoPage() {
         color="menta"
         rotulo="Por dentro"
         titulo="Cómo funciona Cardano: monedas como billetes"
-        pegatina="/cuaderno/lupa-pegatina.webp"
         enUnaLinea="Cardano lleva las cuentas con billetes, como Bitcoin: sabes lo que pagas antes de enviar, y programar encima es más difícil."
       >
         <div className="gbc-body">
@@ -436,6 +436,7 @@ export default async function CardanoPage() {
       {/* ── 6 ── */}
       <GuiaSeccion
         id="gobierno"
+        pegatina="/cuaderno/urna-pegatina.webp"
         n={6}
         color="lila"
         rotulo="Quién manda"
@@ -642,7 +643,6 @@ export default async function CardanoPage() {
         color="cielo"
         rotulo="Dudas sueltas"
         titulo="Preguntas frecuentes sobre Cardano y ADA"
-        pegatina="/cuaderno/pregunta-pegatina.webp"
       >
         <div className="gbc-body ada-preguntas">
           <h3>¿Se puede perder ADA haciendo staking?</h3>

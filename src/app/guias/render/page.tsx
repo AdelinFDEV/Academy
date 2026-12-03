@@ -1,3 +1,4 @@
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
@@ -185,10 +186,14 @@ export default async function RenderPage() {
       </header>
 
       {/* ── SECCIÓN 1: ORIGEN ── FREE */}
-      <section id="origen" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 1</div>
-          <h2 className="gbc-title">El problema: renderizar en 3D es carísimo y lento</h2>
+      <GuiaSeccion
+        id="origen"
+        n={1}
+        color="cielo"
+        rotulo="El problema"
+        titulo="El problema: renderizar en 3D es carísimo y lento"
+        enUnaLinea="Renderizar en 3D exige granjas de tarjetas gráficas carísimas, mientras millones de GPU pasan el día encendidas sin hacer nada útil."
+      >
           <div className="gbc-body">
             <p>
               Detrás de cada plano de una película de animación, de cada efecto visual imposible y de
@@ -225,14 +230,17 @@ export default async function RenderPage() {
               capacidad y cobrar por ella.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 2: CÓMO FUNCIONA ── FREE */}
-      <section id="como-funciona" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 2</div>
-          <h2 className="gbc-title">Cómo funciona: un mercado de GPUs que se reparten el trabajo</h2>
+      <GuiaSeccion
+        id="como-funciona"
+        n={2}
+        color="lila"
+        rotulo="Cómo funciona"
+        titulo="Cómo funciona: un mercado de GPUs que se reparten el trabajo"
+        enUnaLinea="Render trocea cada trabajo, lo reparte entre muchas GPU a la vez y solo paga al nodo cuando comprueba que el resultado es correcto."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="bracket" lados="left" color="var(--azul)" relleno={[2, 6, 2, 6]} iteraciones={1}>
@@ -263,14 +271,17 @@ export default async function RenderPage() {
               nadie confiaría su render —ni su dinero— a un desconocido al otro lado de internet.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 3: ESTADO 2026 ── */}
-      <section id="estado-actual" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 3</div>
-          <h2 className="gbc-title">Render en 2026: de RNDR en Ethereum a RENDER en Solana</h2>
+      <GuiaSeccion
+        id="estado-actual"
+        n={3}
+        color="amarillo"
+        rotulo="Dónde está hoy"
+        titulo="Render en 2026: de RNDR en Ethereum a RENDER en Solana"
+        enUnaLinea="A finales de 2023 la comunidad aprobó mudar la red de Ethereum a Solana y el token pasó de RNDR a RENDER; desde 2024 sus GPU también trabajan para la inteligencia artificial."
+      >
           <div className="gbc-body">
             <p>
               Render no ha dejado de moverse. Nació con un ICO en 2017 impulsado por OTOY y lanzó su
@@ -306,17 +317,20 @@ export default async function RenderPage() {
               riesgos, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>el peso de OTOY sigue siendo grande</Anotacion>.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
       <GuiaAnuncio producto="cursos" variante="compacto" estado={isPremium ? "premium" : isRegistered ? "cuenta" : "anonimo"} />
 
       {/* ── SECCIÓN 4: CASOS DE USO ── */}
-      <section id="casos-de-uso" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 4</div>
-          <h2 className="gbc-title">Para qué se usa Render de verdad</h2>
+      <GuiaSeccion
+        id="casos-de-uso"
+        n={4}
+        color="menta"
+        rotulo="Para qué sirve"
+        titulo="Para qué se usa Render de verdad"
+        enUnaLinea="Empezó en el 3D y los efectos visuales, y se ha ido abriendo al cómputo para inteligencia artificial y a los mundos inmersivos."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>Render no es una idea abstracta: mueve trabajo real.</Anotacion> Empezó centrado en el renderizado 3D y
@@ -325,8 +339,7 @@ export default async function RenderPage() {
             </p>
           </div>
           <GuideSpotlightCards uses={USES} />
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── FLASHCARDS: GLOSARIO ── */}
       <section id="flashcards" className="gbc-fc-section">
@@ -338,10 +351,14 @@ export default async function RenderPage() {
       </section>
 
       {/* ── SECCIÓN 5: TOKENOMICS ── */}
-      <section id="tokenomics" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 5</div>
-          <h2 className="gbc-title">Tokenomics: cómo el token RENDER conecta pagos y recompensas</h2>
+      <GuiaSeccion
+        id="tokenomics"
+        n={5}
+        color="cielo"
+        rotulo="El token"
+        titulo="Tokenomics: cómo el token RENDER conecta pagos y recompensas"
+        enUnaLinea="Lo que paga el artista se quema y la red emite tokens nuevos para los nodos: cuanto más se usa de verdad, menos RENDER queda en circulación."
+      >
           <div className="gbc-body">
             <p>
               El token RENDER es el que engrasa toda la máquina. Los artistas pagan sus trabajos en RENDER
@@ -370,14 +387,17 @@ export default async function RenderPage() {
               <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>El reto es que ese uso sea genuino y no solo especulación</Anotacion> — algo que abordamos en los riesgos.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 6: RIESGOS ── */}
-      <section id="riesgos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 6 · Riesgos reales</div>
-          <h2 className="gbc-title">Lo que puede salir mal: dependencia, competencia y especulación</h2>
+      <GuiaSeccion
+        id="riesgos"
+        n={6}
+        color="coral"
+        rotulo="Riesgos reales"
+        titulo="Lo que puede salir mal: dependencia, competencia y especulación"
+        enUnaLinea="Todo depende de que haya demanda real de renderizado y de cómputo para IA; sin ella, el valor del token es solo narrativa."
+      >
           <div className="gbc-body">
             <p>
               Render es uno de los proyectos DePIN más sólidos por tener un producto y una empresa reales
@@ -402,8 +422,7 @@ export default async function RenderPage() {
               inversión: infórmate y decide por ti mismo.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── VÍDEO ── */}
       <section id="video" className="gbc-section">

@@ -1,3 +1,4 @@
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
@@ -93,10 +94,14 @@ export default async function EthereumPage() {
       </header>
 
       {/* ── 1 · Qué es ── */}
-      <section id="que-es" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Lo básico</div>
-          <h2 className="gbc-title">Qué es Ethereum y en qué se diferencia de una moneda</h2>
+      <GuiaSeccion
+        id="que-es"
+        n={1}
+        color="cielo"
+        rotulo="Lo básico"
+        titulo="Qué es Ethereum y en qué se diferencia de una moneda"
+        enUnaLinea="Ethereum es la red y ether (ETH) su moneda: una blockchain que, además de pagos, guarda programas y los ejecuta."
+      >
           <div className="gbc-body">
             <p>
               Ethereum es una <Termino slug="blockchain">blockchain</Termino>: un registro compartido que nadie
@@ -123,14 +128,17 @@ export default async function EthereumPage() {
               monedas más que no son ETH, y se confunden con facilidad.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 2 · Contratos inteligentes ── */}
-      <section id="contratos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Cómo funciona</div>
-          <h2 className="gbc-title">Cómo funciona Ethereum: los contratos inteligentes</h2>
+      <GuiaSeccion
+        id="contratos"
+        n={2}
+        color="lila"
+        rotulo="Cómo funciona"
+        titulo="Cómo funciona Ethereum: los contratos inteligentes"
+        enUnaLinea="Un contrato inteligente hace lo que dice su código sin nadie en medio, también cuando el código tiene un fallo."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="bracket" lados="left" color="var(--azul)" relleno={[2, 6, 2, 6]} iteraciones={1}>
@@ -160,14 +168,17 @@ export default async function EthereumPage() {
               y no hay ventanilla donde reclamar.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 3 · Gas ── */}
-      <section id="gas" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo que cuesta de verdad</div>
-          <h2 className="gbc-title">Cuánto cuesta usar Ethereum: el gas, con números</h2>
+      <GuiaSeccion
+        id="gas"
+        n={3}
+        color="amarillo"
+        rotulo="Lo que cuesta de verdad"
+        titulo="Cuánto cuesta usar Ethereum: el gas, con números"
+        enUnaLinea="La comisión es el gas que gasta la operación por el precio del gas, y ese precio sube cuando mucha gente quiere operar a la vez."
+      >
           <div className="gbc-body">
             <p>
               Cada operación en Ethereum consume trabajo de los ordenadores de la red, y ese trabajo se paga. La
@@ -218,14 +229,17 @@ export default async function EthereumPage() {
               actividad ocurre lo contrario. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>A diferencia de Bitcoin, ETH no tiene un tope máximo de monedas.</Anotacion>
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 4 · Staking ── */}
-      <section id="staking" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Quién mantiene la red</div>
-          <h2 className="gbc-title">Del minado al staking: cómo se protege Ethereum</h2>
+      <GuiaSeccion
+        id="staking"
+        n={4}
+        color="menta"
+        rotulo="Quién mantiene la red"
+        titulo="Del minado al staking: cómo se protege Ethereum"
+        enUnaLinea="Desde The Merge, en septiembre de 2022, la red la protegen validadores que dejan ETH como fianza; lo que rinde se cobra en ETH, que sube y baja."
+      >
           <div className="gbc-body">
             <p>
               Hasta 2022, Ethereum se validaba con minería, la misma{" "}
@@ -255,17 +269,20 @@ export default async function EthereumPage() {
               haces staking a través de un intermediario, dependes de que ese intermediario no falle.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
       <GuiaAnuncio producto="portfolio" variante="compacto" estado={d.estado} />
 
       {/* ── 5 · Capas 2 ── */}
-      <section id="capas-2" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Por qué hay tantas redes</div>
-          <h2 className="gbc-title">Qué son las capas 2 de Ethereum y por qué existen</h2>
+      <GuiaSeccion
+        id="capas-2"
+        n={5}
+        color="cielo"
+        rotulo="Por qué hay tantas redes"
+        titulo="Qué son las capas 2 de Ethereum y por qué existen"
+        enUnaLinea="Una capa 2 procesa miles de operaciones fuera y apunta en Ethereum solo el resultado: operar cuesta céntimos y la seguridad la sigue poniendo Ethereum."
+      >
           <div className="gbc-body">
             <p>
               Ethereum procesa solo unas decenas de operaciones por segundo. Cuando mucha gente quiere usarlo a la vez, no
@@ -296,14 +313,17 @@ export default async function EthereumPage() {
             Fechas de activación en la red principal, según ethereum.org. La siguiente actualización, Glamsterdam,
             seguía en pruebas en octubre de 2026 (CoinDesk, 8 de octubre de 2026) y no tenía fecha confirmada.
           </p>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 6 · Ethereum y Bitcoin ── */}
-      <section id="bitcoin" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">La comparación de siempre</div>
-          <h2 className="gbc-title">Diferencias entre Ethereum y Bitcoin</h2>
+      <GuiaSeccion
+        id="bitcoin"
+        n={6}
+        color="lila"
+        rotulo="La comparación de siempre"
+        titulo="Diferencias entre Ethereum y Bitcoin"
+        enUnaLinea="Bitcoin quiere ser dinero escaso que apenas cambia; Ethereum, una plataforma donde se construye y que se actualiza a menudo."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="bracket" lados="left" color="var(--menta)" relleno={[2, 6, 2, 6]} iteraciones={1}>
@@ -324,14 +344,17 @@ export default async function EthereumPage() {
               </tbody>
             </table>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 7 · Errores ── */}
-      <section id="errores" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">El error típico</div>
-          <h2 className="gbc-title">Los tres errores que más dinero cuestan en Ethereum</h2>
+      <GuiaSeccion
+        id="errores"
+        n={7}
+        color="coral"
+        rotulo="El error típico"
+        titulo="Los tres errores que más dinero cuestan en Ethereum"
+        enUnaLinea="Comprueba la red antes de enviar, deja siempre algo de ETH para el gas y no des permisos sin límite."
+      >
           <div className="gbc-body">
             <p>Ninguno tiene que ver con el precio. Los tres ocurren al mover monedas, y los tres se pueden evitar.</p>
           </div>
@@ -360,14 +383,17 @@ export default async function EthereumPage() {
               <Termino slug="aprobacion-de-token">aprobación de tokens</Termino>.</p>
             </div>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 8 · Hacienda ── */}
-      <section id="hacienda" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Desde España</div>
-          <h2 className="gbc-title">Ethereum y Hacienda: lo que cambia si declaras en España</h2>
+      <GuiaSeccion
+        id="hacienda"
+        n={8}
+        color="amarillo"
+        rotulo="Desde España"
+        titulo="Ethereum y Hacienda: lo que cambia si declaras en España"
+        enUnaLinea="Guardar ETH no tributa; cambiarlo por otra moneda y cobrar lo que rinde el staking, sí."
+      >
           <div className="gbc-body">
             <p>
               <SimboloEstudio tipo="exclamacion" color="naranja" margen semilla={9} />
@@ -383,14 +409,17 @@ export default async function EthereumPage() {
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 9 · Riesgos ── */}
-      <section id="riesgos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo que puede salir mal</div>
-          <h2 className="gbc-title">Los riesgos de Ethereum, sin maquillaje</h2>
+      <GuiaSeccion
+        id="riesgos"
+        n={9}
+        color="coral"
+        rotulo="Lo que puede salir mal"
+        titulo="Los riesgos de Ethereum, sin maquillaje"
+        enUnaLinea="ETH ha caído más de un 70 % desde máximos más de una vez, y los fallos de código están en las aplicaciones que corren encima, no en la red."
+      >
           <div className="gbc-body">
             <ul>
               <li><strong>El precio.</strong> ETH <Anotacion tipo="underline" color="var(--coral)" retraso={200}>ha caído más de un 70 % desde máximos en más de una ocasión</Anotacion>. Esa <Termino slug="volatilidad">volatilidad</Termino> no es un accidente: es lo normal en este activo.</li>
@@ -401,8 +430,7 @@ export default async function EthereumPage() {
             </ul>
           </div>
           <DisclaimerRiesgo variante="general" />
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio final: tras el contenido y antes del quiz ── */}
       <GuiaAnuncio producto="cursos" estado={d.estado} />

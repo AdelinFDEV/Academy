@@ -2994,25 +2994,29 @@
    borde y canto de ese color; dentro, lo que tiene que resaltar sigue blanco. */
 .gbc-wrap :is(.gbc-card, .gbc-stat-c, .gbc-chart-wrap, .gsc-tarjeta) {
   --pz: var(--cielo);
-  background: color-mix(in srgb, var(--pz) 10%, var(--papel));
+  --pz-o: var(--cielo-o);
+  --pz-s: var(--cielo-s);
+  background: var(--pz-s);
   box-shadow:
-    inset 0 0 0 2px color-mix(in srgb, var(--pz) 32%, var(--papel)),
-    0 6px 0 color-mix(in srgb, var(--pz) 45%, var(--gris-o));
+    inset 0 0 0 2px color-mix(in srgb, var(--pz) 45%, var(--pz-s)),
+    0 6px 0 color-mix(in srgb, var(--pz) 60%, var(--gris-o));
 }
-.gbc-wrap .gbc-card:nth-child(3n + 1) { --pz: var(--amarillo); }
-.gbc-wrap .gbc-card:nth-child(3n + 2) { --pz: var(--menta); }
-.gbc-wrap .gbc-card:nth-child(3n + 3) { --pz: var(--lila); }
-.gbc-wrap .gbc-stat-c:nth-child(3n + 2) { --pz: var(--menta); }
-.gbc-wrap .gbc-stat-c:nth-child(3n + 3) { --pz: var(--naranja); }
-.gbc-wrap .gsc-tarjeta:nth-child(3n + 2) { --pz: var(--naranja); }
-.gbc-wrap .gsc-tarjeta:nth-child(3n + 3) { --pz: var(--lila); }
-.gbc-wrap .gbc-chart-wrap { --pz: var(--cielo); }
+/* Cada tarjeta, su pastel (03-12-2026, el admin: «no quiero colores tan
+   parecidos, evita el blanco puro»): el pastel entero de la paleta, no un
+   tinte del 10 %, y los cinco en rueda, como en `gbc-pasteles`. */
+.gbc-wrap :is(.gbc-card, .gbc-stat-c, .gsc-tarjeta):nth-child(5n + 2) { --pz: var(--lila); --pz-o: var(--lila-o); --pz-s: var(--lila-s); }
+.gbc-wrap :is(.gbc-card, .gbc-stat-c, .gsc-tarjeta):nth-child(5n + 3) { --pz: var(--menta); --pz-o: var(--menta-o); --pz-s: var(--menta-s); }
+.gbc-wrap :is(.gbc-card, .gbc-stat-c, .gsc-tarjeta):nth-child(5n + 4) { --pz: var(--amarillo); --pz-o: var(--amarillo-o); --pz-s: var(--amarillo-s); }
+.gbc-wrap :is(.gbc-card, .gbc-stat-c, .gsc-tarjeta):nth-child(5n + 5) { --pz: var(--coral); --pz-o: var(--coral-o); --pz-s: var(--coral-s); }
+/* La cifra y el número de la tarjeta, del color de su tarjeta. */
+.gbc-wrap .gbc-stat-c .gbc-stat-num { color: var(--pz-o); }
+.gbc-wrap .gsc-tarjeta .gsc-num { background: var(--pz); box-shadow: 0 4px 0 var(--pz-o); color: var(--tinta); }
 
 @media (hover: hover) {
   .gbc-wrap .gsc-tarjeta:hover {
     box-shadow:
-      inset 0 0 0 2px color-mix(in srgb, var(--pz) 32%, var(--papel)),
-      0 10px 0 color-mix(in srgb, var(--pz) 45%, var(--gris-o)),
+      inset 0 0 0 2px color-mix(in srgb, var(--pz) 45%, var(--pz-s)),
+      0 10px 0 color-mix(in srgb, var(--pz) 60%, var(--gris-o)),
       0 26px 34px -24px rgba(29, 27, 51, 0.45);
   }
 }

@@ -56,12 +56,21 @@ let contexto: AudioContext | null = null;
 
 function audio(): AudioContext | null {
   if (typeof window === "undefined") return null;
+  // Un contexto cerrado ya no vuelve: se hace otro.
+  if (contexto?.state === "closed") contexto = null;
   if (!contexto) {
     const Ctor = window.AudioContext;
     if (!Ctor) return null;
     contexto = new Ctor();
   }
-  if (contexto.state === "suspended") void contexto.resume();
+  // Se despierta siempre que no esté sonando, no solo si está «suspended»
+  // (03-12-2026: «en Mac no se oye»). Safari tiene un estado más,
+  // «interrupted», al que pasa cuando el Mac cambia de salida de audio (unos
+  // auriculares Bluetooth, una llamada, la tapa cerrada) o la pestaña queda
+  // detrás; con la comprobación anterior no se reanudaba nunca y la web se
+  // quedaba muda hasta recargar. `resume()` puede rechazarse fuera de un
+  // gesto: se ignora y se vuelve a intentar en la siguiente pulsación.
+  if (contexto.state !== "running") contexto.resume().catch(() => {});
   return contexto;
 }
 

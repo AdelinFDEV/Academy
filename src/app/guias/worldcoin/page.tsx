@@ -1,3 +1,4 @@
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
@@ -185,10 +186,14 @@ export default async function WorldcoinPage() {
       </header>
 
       {/* ── SECCIÓN 1: ORIGEN ── FREE */}
-      <section id="origen" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 1</div>
-          <h2 className="gbc-title">El problema que Sam Altman quiere resolver: ¿quién es humano?</h2>
+      <GuiaSeccion
+        id="origen"
+        n={1}
+        color="cielo"
+        rotulo="El problema"
+        titulo="El problema que Sam Altman quiere resolver: ¿quién es humano?"
+        enUnaLinea="Worldcoin nace de una pregunta: cómo demostrar que eres una persona real en un internet lleno de inteligencia artificial."
+      >
           <div className="gbc-body">
             <p>
               En 2019, Sam Altman dirigía OpenAI y veía de primera mano hacia dónde iba la inteligencia
@@ -220,14 +225,17 @@ export default async function WorldcoinPage() {
               identidad digital (World ID), una app (World App) y su propia red blockchain (World Chain). El token sigue llamándose <Anotacion tipo="circle" junta animar={false}>WLD</Anotacion>.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 2: CÓMO FUNCIONA ── FREE */}
-      <section id="como-funciona" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Sección 2</div>
-          <h2 className="gbc-title">Cómo funciona: el Orb, World ID y World Chain</h2>
+      <GuiaSeccion
+        id="como-funciona"
+        n={2}
+        color="lila"
+        rotulo="Cómo funciona"
+        titulo="Cómo funciona: el Orb, World ID y World Chain"
+        enUnaLinea="El Orb convierte tu iris en un código que solo sirve para comprobar que eres único, y World ID lo demuestra ante una aplicación sin revelar quién eres."
+      >
           <div className="gbc-body">
             <p>
               El proceso, en teoría, es sencillo. Te acercas a un Orb, un dispositivo esférico pulido del tamaño de un balón de playa. Miras a su
@@ -257,14 +265,17 @@ export default async function WorldcoinPage() {
           <div className="gbc-ancho">
             <GuideOrbScanner />
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 3: ESTADO 2026 ── */}
-      <section id="estado-actual" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 3</div>
-          <h2 className="gbc-title">Worldcoin en 2026: de experimento a red global</h2>
+      <GuiaSeccion
+        id="estado-actual"
+        n={3}
+        color="amarillo"
+        rotulo="Dónde está hoy"
+        titulo="Worldcoin en 2026: de experimento a red global"
+        enUnaLinea="Más de 26 millones de personas han pasado por un Orb, y el proyecto ahora se llama World: identidad, aplicación y red propia."
+      >
           <div className="gbc-body">
             <p>
               Lo que empezó como un proyecto experimental con un puñado de Orbs en San Francisco y Nairobi
@@ -296,17 +307,20 @@ export default async function WorldcoinPage() {
               proyecto: dejar de ser «una cripto más» para convertirse en <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>la capa de identidad de internet</Anotacion>.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
       <GuiaAnuncio producto="cursos" variante="compacto" estado={isPremium ? "premium" : isRegistered ? "cuenta" : "anonimo"} />
 
       {/* ── SECCIÓN 4: CASOS DE USO ── */}
-      <section id="casos-de-uso" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 4</div>
-          <h2 className="gbc-title">Para qué sirve World ID más allá de cobrar tokens</h2>
+      <GuiaSeccion
+        id="casos-de-uso"
+        n={4}
+        color="menta"
+        rotulo="Para qué sirve"
+        titulo="Para qué sirve World ID más allá de cobrar tokens"
+        enUnaLinea="El reparto de WLD es el gancho; el producto de verdad es World ID, una forma de demostrar que detrás de una cuenta hay una persona."
+      >
           <div className="gbc-body">
             <p>
               El reparto de WLD es solo el gancho inicial. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>El verdadero producto es World ID</Anotacion>, y ya se está
@@ -314,8 +328,7 @@ export default async function WorldcoinPage() {
             </p>
           </div>
           <GuideSpotlightCards uses={USES} />
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── FLASHCARDS: GLOSARIO ── */}
       <section id="flashcards" className="gbc-fc-section">
@@ -327,10 +340,14 @@ export default async function WorldcoinPage() {
       </section>
 
       {/* ── SECCIÓN 5: TOKENOMICS ── */}
-      <section id="tokenomics" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 5</div>
-          <h2 className="gbc-title">Tokenomics: cómo se reparten los 10.000 millones de WLD</h2>
+      <GuiaSeccion
+        id="tokenomics"
+        n={5}
+        color="cielo"
+        rotulo="El token"
+        titulo="Tokenomics: cómo se reparten los 10.000 millones de WLD"
+        enUnaLinea="Hay un máximo de 10.000 millones de WLD, y tres de cada cuatro se reparten entre personas verificadas a lo largo de unos 15 años."
+      >
           <div className="gbc-body">
             <p>
               El suministro de WLD tiene un tope máximo de 10.000 millones de tokens. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>La mayor parte —
@@ -352,14 +369,17 @@ export default async function WorldcoinPage() {
               periodos de bloqueo (vesting) para evitar ventas masivas nada más salir a bolsa.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 6: CONTROVERSIAS ── */}
-      <section id="controversias" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 6 · Riesgos reales</div>
-          <h2 className="gbc-title">Las controversias: privacidad, ética y prohibiciones</h2>
+      <GuiaSeccion
+        id="controversias"
+        n={6}
+        color="coral"
+        rotulo="Riesgos reales"
+        titulo="Las controversias: privacidad, ética y prohibiciones"
+        enUnaLinea="Un iris filtrado no se puede cambiar como una contraseña: por eso los reguladores miran a Worldcoin con lupa."
+      >
           <div className="gbc-body">
             <p>
               Worldcoin no ha sido bien recibido en todas partes. Pedir a millones de personas que entreguen
@@ -393,8 +413,7 @@ export default async function WorldcoinPage() {
               minimizar ese riesgo, pero la discusión sobre si es suficiente sigue abierta en varios países.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── VÍDEO ── */}
       <section id="video" className="gbc-section">

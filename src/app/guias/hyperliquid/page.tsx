@@ -1,3 +1,4 @@
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
@@ -184,10 +185,14 @@ export default async function HyperliquidPage() {
       </header>
 
       {/* ── SECCIÓN 1: EL PROBLEMA ── FREE */}
-      <section id="problema" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 1</div>
-          <h2 className="gbc-title">El dilema de operar con perpetuos</h2>
+      <GuiaSeccion
+        id="problema"
+        n={1}
+        color="cielo"
+        rotulo="El problema"
+        titulo="El dilema de operar con perpetuos"
+        enUnaLinea="Los exchanges centralizados son rápidos pero custodian tu dinero; los descentralizados te dejan la custodia, pero se quedaban cortos para operar derivados."
+      >
           <div className="gbc-body">
             <p>
               Los <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}><strong>contratos perpetuos</strong></Anotacion> son el producto más operado de todo el mercado cripto:
@@ -224,14 +229,17 @@ export default async function HyperliquidPage() {
               frenético de un exchange de trading.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 2: CÓMO FUNCIONA ── FREE */}
-      <section id="como-funciona" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Sección 2</div>
-          <h2 className="gbc-title">Cómo funciona: un libro de órdenes dentro de una blockchain</h2>
+      <GuiaSeccion
+        id="como-funciona"
+        n={2}
+        color="lila"
+        rotulo="Cómo funciona"
+        titulo="Cómo funciona: un libro de órdenes dentro de una blockchain"
+        enUnaLinea="Hyperliquid mantiene un libro de órdenes entero dentro de su propia blockchain: se siente como un exchange centralizado, pero los fondos siguen siendo tuyos."
+      >
           <div className="gbc-body">
             <p>
               Para entender Hyperliquid hay que entender primero qué es un <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}><strong>libro de órdenes</strong></Anotacion>.
@@ -268,17 +276,20 @@ export default async function HyperliquidPage() {
               liquidez. Es como tener el exchange y el «app store» sobre las mismas vías.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
       <GuiaAnuncio producto="cursos" variante="compacto" estado={isPremium ? "premium" : isRegistered ? "cuenta" : "anonimo"} />
 
       {/* ── SECCIÓN 3: ESTADO 2026 ── */}
-      <section id="estado-actual" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 3</div>
-          <h2 className="gbc-title">Hyperliquid en 2026: del airdrop de HYPE a líder de los perpetuos</h2>
+      <GuiaSeccion
+        id="estado-actual"
+        n={3}
+        color="amarillo"
+        rotulo="Dónde está hoy"
+        titulo="Hyperliquid en 2026: del airdrop de HYPE a líder de los perpetuos"
+        enUnaLinea="El airdrop de HYPE del 29 de noviembre de 2024, sin fondos de capital riesgo de por medio, lo consolidó como el mayor DEX de perpetuos por volumen."
+      >
           <div className="gbc-body">
             <p>
               Hyperliquid pasó de proyecto de nicho a nombre propio del sector en muy poco tiempo. El punto
@@ -313,14 +324,17 @@ export default async function HyperliquidPage() {
               comunidad. Es parte de por qué su airdrop generó tanto entusiasmo.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 4: CASOS DE USO ── */}
-      <section id="casos-de-uso" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 4</div>
-          <h2 className="gbc-title">Para qué se usa Hyperliquid</h2>
+      <GuiaSeccion
+        id="casos-de-uso"
+        n={4}
+        color="menta"
+        rotulo="Para qué sirve"
+        titulo="Para qué se usa Hyperliquid"
+        enUnaLinea="Nació como exchange de perpetuos y hoy es una pequeña plataforma con varias capas, con aplicaciones construidas sobre su liquidez."
+      >
           <div className="gbc-body">
             <p>
               Aunque nació como un exchange de perpetuos, Hyperliquid se ha ido convirtiendo en <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>una pequeña
@@ -328,8 +342,7 @@ export default async function HyperliquidPage() {
             </p>
           </div>
           <GuideSpotlightCards uses={USES} />
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── GLOSARIO: FLASHCARDS ── */}
       <section id="glosario" className="gbc-fc-section">
@@ -341,10 +354,14 @@ export default async function HyperliquidPage() {
       </section>
 
       {/* ── SECCIÓN 5: TOKENOMICS HYPE ── */}
-      <section id="tokenomics" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 5</div>
-          <h2 className="gbc-title">El token HYPE: comisiones, buybacks y gobernanza</h2>
+      <GuiaSeccion
+        id="tokenomics"
+        n={5}
+        color="cielo"
+        rotulo="El token"
+        titulo="El token HYPE: comisiones, buybacks y gobernanza"
+        enUnaLinea="HYPE paga el gas de HyperEVM, se puede poner en staking y una parte de los ingresos del exchange se dedica a recomprarlo."
+      >
           <div className="gbc-body">
             <p>
               HYPE es el token nativo del ecosistema y <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>cumple varias funciones a la vez</Anotacion>. Es el{" "}
@@ -371,14 +388,17 @@ export default async function HyperliquidPage() {
               habitual — un gesto que reforzó la narrativa de un proyecto «de los usuarios».</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 6: RIESGOS ── */}
-      <section id="riesgos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 6 · Riesgos reales</div>
-          <h2 className="gbc-title">Lo que puede salir mal: centralización, intervención y regulación</h2>
+      <GuiaSeccion
+        id="riesgos"
+        n={6}
+        color="coral"
+        rotulo="Riesgos reales"
+        titulo="Lo que puede salir mal: centralización, intervención y regulación"
+        enUnaLinea="Para ser tan rápido, Hyperliquid ha sacrificado de momento parte de la descentralización; su reto es abrir el consenso sin perder velocidad."
+      >
           <div className="gbc-body">
             <p>
               Hyperliquid es uno de los proyectos más impresionantes a nivel técnico, pero <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={200}>eso no lo hace
@@ -403,8 +423,7 @@ export default async function HyperliquidPage() {
               consejo de inversión: infórmate y decide por ti mismo.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio final: tras el contenido y antes del quiz ── */}
       <GuiaAnuncio producto="diario" estado={isPremium ? "premium" : isRegistered ? "cuenta" : "anonimo"} />

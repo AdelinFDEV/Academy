@@ -1,3 +1,4 @@
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
@@ -216,10 +217,14 @@ export default async function FiscalidadCriptoEspanaPage() {
       </section>
 
       {/* ── SECCIÓN 1 ── FREE */}
-      <section id="hacienda-lo-sabe" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Sección 1</div>
-          <h2 className="gbc-title">Se acabó la opacidad: Hacienda ya tiene tus datos</h2>
+      <GuiaSeccion
+        id="hacienda-lo-sabe"
+        n={1}
+        color="cielo"
+        rotulo="El punto de partida"
+        titulo="Se acabó la opacidad: Hacienda ya tiene tus datos"
+        enUnaLinea="Los exchanges ya comunican a Hacienda tus saldos y tus operaciones, así que una ganancia sin declarar salta sola al cruzar los datos."
+      >
           <div className="gbc-body">
             <p>
               Durante años, la fiscalidad cripto en España funcionó sobre una premisa cómoda y falsa:
@@ -268,14 +273,17 @@ export default async function FiscalidadCriptoEspanaPage() {
               </p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 2 ── FREE */}
-      <section id="que-tributa" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 2</div>
-          <h2 className="gbc-title">Qué tributa y qué no en la fiscalidad cripto</h2>
+      <GuiaSeccion
+        id="que-tributa"
+        n={2}
+        color="lila"
+        rotulo="La confusión de siempre"
+        titulo="Qué tributa y qué no en la fiscalidad cripto"
+        enUnaLinea="No tributa recibir euros en el banco, sino ganar o perder al vender o al cambiar una cripto por otra, aunque el dinero no salga del exchange."
+      >
           <div className="gbc-body">
             <p>
               Aquí está el 80% de los errores de la fiscalidad cripto, y casi todos vienen de la misma
@@ -344,8 +352,7 @@ export default async function FiscalidadCriptoEspanaPage() {
               </p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* Secciones 3-8 abiertas. La norma —qué tributa, FIFO, tramos, staking,
           airdrops y el modelo 721— es lo que se busca en Google y lo que el
@@ -354,10 +361,14 @@ export default async function FiscalidadCriptoEspanaPage() {
           Desde el 31-10-2026 la guía entera, herramientas incluidas, se lee
           sin cuenta; solo el quiz la pide, como en todas las guías. */}
         {/* ── SECCIÓN 3: FIFO ── */}
-        <section id="fifo" className="gbc-section">
-          <div className="gbc-gc">
-            <div className="gbc-ey">Sección 3</div>
-            <h2 className="gbc-title">FIFO: la regla que decide cuánto ganas «en papel»</h2>
+        <GuiaSeccion
+          id="fifo"
+          n={3}
+          color="menta"
+          rotulo="El cálculo"
+          titulo="FIFO: la regla que decide cuánto ganas «en papel»"
+          enUnaLinea="El método FIFO es obligatorio: se entiende que vendes primero lo que compraste primero, que suele ser lo más barato y lo que más ganancia deja."
+        >
             <div className="gbc-body">
               <p>
                 Imagina que llevas tres años comprando bitcoin poco a poco. Tienes lotes a 18.000 €,
@@ -467,14 +478,17 @@ export default async function FiscalidadCriptoEspanaPage() {
                 parte relevante del resultado, y olvidarlos significa pagar de más.
               </p>
             </div>
-          </div>
-        </section>
+        </GuiaSeccion>
 
         {/* ── SECCIÓN 4: ESCALA ── */}
-        <section id="escala" className="gbc-section">
-          <div className="gbc-gc">
-            <div className="gbc-ey">Sección 4</div>
-            <h2 className="gbc-title">Cuánto pagas: la escala del ahorro, tramo a tramo</h2>
+        <GuiaSeccion
+          id="escala"
+          n={4}
+          color="amarillo"
+          rotulo="Cuánto se paga"
+          titulo="Cuánto pagas: la escala del ahorro, tramo a tramo"
+          enUnaLinea="Las ganancias van a la base del ahorro, con cinco tramos que desde 2025 llegan al 30 %, y cada tipo solo se aplica a la parte que cae en su tramo."
+        >
             <div className="gbc-body">
               <p>
                 Aquí se responde la pregunta con la que llega casi todo el mundo a la fiscalidad
@@ -517,17 +531,20 @@ export default async function FiscalidadCriptoEspanaPage() {
                 </p>
               </div>
             </Postit>
-          </div>
-        </section>
+        </GuiaSeccion>
 
         {/* ── Anuncio de media guía ── */}
         <GuiaAnuncio producto="curso-fiscalidad" variante="compacto" estado={isPremium ? "premium" : isRegistered ? "cuenta" : "anonimo"} />
 
         {/* ── SECCIÓN 5: RENTAS ── */}
-        <section id="rentas" className="gbc-section">
-          <div className="gbc-gc">
-            <div className="gbc-ey">Sección 5</div>
-            <h2 className="gbc-title">Staking, airdrops y minería: cada renta a su base</h2>
+        <GuiaSeccion
+          id="rentas"
+          n={5}
+          color="cielo"
+          rotulo="Lo que entra sin vender"
+          titulo="Staking, airdrops y minería: cada renta a su base"
+          enUnaLinea="No todo es ganancia patrimonial: las recompensas de staking son rendimientos del capital mobiliario, y cada tipo de renta va a su base."
+        >
             <div className="gbc-body">
               <p>
                 La parte de la fiscalidad cripto que más se falla después del FIFO es esta. No todo lo
@@ -573,14 +590,17 @@ export default async function FiscalidadCriptoEspanaPage() {
                 en contra del inversor.
               </p>
             </div>
-          </div>
-        </section>
+        </GuiaSeccion>
 
         {/* ── SECCIÓN 6: MODELO 721 ── */}
-        <section id="modelo-721" className="gbc-section">
-          <div className="gbc-gc">
-            <div className="gbc-ey">Sección 6</div>
-            <h2 className="gbc-title">Modelo 721: el informativo que más sanciones genera</h2>
+        <GuiaSeccion
+          id="modelo-721"
+          n={6}
+          color="lila"
+          rotulo="La informativa"
+          titulo="Modelo 721: el informativo que más sanciones genera"
+          enUnaLinea="El modelo 721 informa de las criptomonedas que tienes en el extranjero cuando superan los 50.000 €: con él no se paga nada, pero olvidarlo se sanciona."
+        >
             <div className="gbc-body">
               <p>
                 Es la única obligación de la fiscalidad cripto que no depende de que hayas ganado ni
@@ -631,14 +651,17 @@ export default async function FiscalidadCriptoEspanaPage() {
                 </p>
               </div>
             </Postit>
-          </div>
-        </section>
+        </GuiaSeccion>
 
         {/* ── SECCIÓN 7: PATRIMONIO ── */}
-        <section id="patrimonio" className="gbc-section">
-          <div className="gbc-gc gbc-margen">
-            <div className="gbc-ey">Sección 7</div>
-            <h2 className="gbc-title">El olvidado: Impuesto sobre el Patrimonio</h2>
+        <GuiaSeccion
+          id="patrimonio"
+          n={7}
+          color="menta"
+          rotulo="El punto ciego"
+          titulo="El olvidado: Impuesto sobre el Patrimonio"
+          enUnaLinea="El Impuesto sobre el Patrimonio grava lo que tienes a 31 de diciembre, no lo que ganas, y puede tocarte sin haber hecho una sola operación."
+        >
             <div className="gbc-body">
               <p>
                 Es el punto ciego de la fiscalidad cripto en España. Casi nadie lo tiene en el radar, y
@@ -678,14 +701,17 @@ export default async function FiscalidadCriptoEspanaPage() {
                 sigue moviéndose.
               </p>
             </div>
-          </div>
-        </section>
+        </GuiaSeccion>
 
         {/* ── SECCIÓN 8: PÉRDIDAS ── */}
-        <section id="perdidas" className="gbc-section">
-          <div className="gbc-gc">
-            <div className="gbc-ey">Sección 8</div>
-            <h2 className="gbc-title">Pérdidas: cómo compensarlas y la regla que casi todos aplican mal</h2>
+        <GuiaSeccion
+          id="perdidas"
+          n={8}
+          color="amarillo"
+          rotulo="Cuando pierdes"
+          titulo="Pérdidas: cómo compensarlas y la regla que casi todos aplican mal"
+          enUnaLinea="Las pérdidas se restan primero de tus ganancias del año y después, con un tope del 25 %, de rendimientos como los dividendos o el staking."
+        >
             <div className="gbc-body">
               <p>
                 Las pérdidas no son solo un mal trago: en la fiscalidad cripto son un activo, siempre
@@ -694,7 +720,7 @@ export default async function FiscalidadCriptoEspanaPage() {
               </p>
             </div>
 
-            <div className="fisc-steps">
+            <div className="fisc-steps gbc-pasteles">
               <div className="fisc-step">
                 <div className="fisc-step-n">1</div>
                 <div>
@@ -745,14 +771,17 @@ export default async function FiscalidadCriptoEspanaPage() {
                 merece más la pena sentarse con un asesor.
               </p>
             </div>
-          </div>
-        </section>
+        </GuiaSeccion>
 
       {/* ── SECCIÓN 9: ERRORES Y CALENDARIO ── */}
-      <section id="errores" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 9</div>
-          <h2 className="gbc-title">Calendario fiscal y los errores que más dinero cuestan</h2>
+      <GuiaSeccion
+        id="errores"
+        n={9}
+        color="coral"
+        rotulo="Fechas y errores"
+        titulo="Calendario fiscal y los errores que más dinero cuestan"
+        enUnaLinea="Modelo 721 hasta el 31 de marzo, renta y patrimonio de abril a junio, y el registro de operaciones siempre al día: adelantarse sale más barato que esperar a que llamen."
+      >
           <div className="gbc-body">
             <p>
               El año de la fiscalidad cripto tiene dos citas fijas y una tarea continua que casi nadie
@@ -761,7 +790,7 @@ export default async function FiscalidadCriptoEspanaPage() {
             </p>
           </div>
 
-          <div className="fisc-cal">
+          <div className="fisc-cal gbc-pasteles">
             <div className="fisc-cal-item">
               <div className="fisc-cal-when">1 ene – 31 mar</div>
               <div className="fisc-cal-what">
@@ -824,8 +853,7 @@ export default async function FiscalidadCriptoEspanaPage() {
               </p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio final: tras el contenido y antes del quiz ── */}
       <GuiaAnuncio producto="premium" estado={isPremium ? "premium" : isRegistered ? "cuenta" : "anonimo"} />

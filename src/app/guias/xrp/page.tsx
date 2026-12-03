@@ -1,3 +1,4 @@
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
@@ -184,10 +185,14 @@ export default async function XrpPage() {
       </header>
 
       {/* ── SECCIÓN 1: EL PROBLEMA ── FREE */}
-      <section id="problema" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 1</div>
-          <h2 className="gbc-title">El problema: mover dinero entre países es lento y caro</h2>
+      <GuiaSeccion
+        id="problema"
+        n={1}
+        color="cielo"
+        rotulo="El problema"
+        titulo="El problema: mover dinero entre países es lento y caro"
+        enUnaLinea="Ripple es la empresa, XRP la moneda y el XRP Ledger la red; la idea es usar XRP como moneda puente para no tener dinero parado en cada país."
+      >
           <div className="gbc-body">
             <p>
               Enviar un pago internacional en 2026 sigue siendo sorprendentemente arcaico. El sistema
@@ -223,14 +228,17 @@ export default async function XrpPage() {
               mundo.</Anotacion> Esa es, en una frase, la idea que da sentido a todo lo demás.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 2: CÓMO FUNCIONA ── FREE */}
-      <section id="como-funciona" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Sección 2</div>
-          <h2 className="gbc-title">Cómo funciona: consenso sin minería</h2>
+      <GuiaSeccion
+        id="como-funciona"
+        n={2}
+        color="lila"
+        rotulo="Cómo funciona"
+        titulo="Cómo funciona: consenso sin minería"
+        enUnaLinea="No hay minería: una lista de validadores se pone de acuerdo en unos segundos, y por eso el XRP Ledger es rápido, barato y gasta muy poca energía."
+      >
           <div className="gbc-body">
             <p>
               El XRP Ledger no funciona como Bitcoin. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>No hay <strong>minería</strong> ni prueba de trabajo</Anotacion>, no
@@ -271,17 +279,20 @@ export default async function XrpPage() {
               muy levemente <em>deflacionario</em> con el tiempo.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
       <GuiaAnuncio producto="cursos" variante="compacto" estado={isPremium ? "premium" : isRegistered ? "cuenta" : "anonimo"} />
 
       {/* ── SECCIÓN 3: ESTADO 2026 (SEC) ── */}
-      <section id="estado-actual" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 3</div>
-          <h2 className="gbc-title">XRP en 2026: la larga sombra del caso SEC</h2>
+      <GuiaSeccion
+        id="estado-actual"
+        n={3}
+        color="amarillo"
+        rotulo="Dónde está hoy"
+        titulo="XRP en 2026: la larga sombra del caso SEC"
+        enUnaLinea="En julio de 2023 una jueza dictó que vender XRP en exchanges no era una oferta de valores, y esa victoria parcial despejó buena parte de la incertidumbre."
+      >
           <div className="gbc-body">
             <p>
               No se puede entender XRP sin su batalla legal. A finales de <strong>2020</strong>, la{" "}
@@ -317,14 +328,17 @@ export default async function XrpPage() {
               valor?</Anotacion> Esta guía es educativa y no es asesoramiento legal ni financiero.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 4: CASOS DE USO ── */}
-      <section id="casos-de-uso" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 4</div>
-          <h2 className="gbc-title">Para qué se usa XRP y el XRP Ledger</h2>
+      <GuiaSeccion
+        id="casos-de-uso"
+        n={4}
+        color="menta"
+        rotulo="Para qué sirve"
+        titulo="Para qué se usa XRP y el XRP Ledger"
+        enUnaLinea="El foco siguen siendo los pagos y las instituciones financieras, aunque el XRP Ledger ha ido sumando otras capacidades."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>El foco de XRP siempre han sido los pagos y las instituciones financieras</Anotacion>, pero el XRP Ledger
@@ -332,8 +346,7 @@ export default async function XrpPage() {
             </p>
           </div>
           <GuideSpotlightCards uses={USES} />
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── GLOSARIO: FLASHCARDS ── */}
       <section id="glosario" className="gbc-fc-section">
@@ -345,10 +358,14 @@ export default async function XrpPage() {
       </section>
 
       {/* ── SECCIÓN 5: TOKENOMICS ── */}
-      <section id="tokenomics" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 5</div>
-          <h2 className="gbc-title">Tokenomics: 100.000 millones preminados y el escrow</h2>
+      <GuiaSeccion
+        id="tokenomics"
+        n={5}
+        color="cielo"
+        rotulo="El token"
+        titulo="Tokenomics: 100.000 millones preminados y el escrow"
+        enUnaLinea="Los 100.000 millones de XRP se crearon de golpe en 2012, y Ripple guarda la mayor parte de los suyos en un escrow que libera un tramo cada mes."
+      >
           <div className="gbc-body">
             <p>
               A diferencia de Bitcoin, XRP <strong><Anotacion tipo="circle" junta retraso={200}>no se mina</Anotacion></strong>: los <strong>100.000 millones</strong>{" "}
@@ -376,14 +393,17 @@ export default async function XrpPage() {
               decisiones de Ripple.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECCIÓN 6: RIESGOS ── */}
-      <section id="riesgos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 6 · Riesgos reales</div>
-          <h2 className="gbc-title">Lo que puede salir mal: centralización, escrow y regulación</h2>
+      <GuiaSeccion
+        id="riesgos"
+        n={6}
+        color="coral"
+        rotulo="Riesgos reales"
+        titulo="Lo que puede salir mal: centralización, escrow y regulación"
+        enUnaLinea="XRP es rápido y barato, pero depende de una empresa y de un grupo de validadores más de lo que muchos entienden por descentralizado."
+      >
           <div className="gbc-body">
             <p>
               XRP resuelve un problema real y tiene una tecnología sólida, pero <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={200}>arrastra tensiones que llevan
@@ -407,8 +427,7 @@ export default async function XrpPage() {
               infórmate y decide por ti mismo.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio final: tras el contenido y antes del quiz ── */}
       <GuiaAnuncio producto="portfolio" estado={isPremium ? "premium" : isRegistered ? "cuenta" : "anonimo"} />

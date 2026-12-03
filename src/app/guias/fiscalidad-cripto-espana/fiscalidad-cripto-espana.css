@@ -333,8 +333,8 @@
   display: flex;
   flex-direction: column;
   border-radius: 20px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
+  background: var(--sc-s, var(--lila-s));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--sc, var(--lila)) 45%, var(--sc-s, var(--lila-s))), 0 6px 0 color-mix(in srgb, var(--sc, var(--lila)) 60%, var(--gris-o));
   overflow: hidden;
   color-scheme: light;
 }
@@ -343,14 +343,14 @@
   grid-template-columns: 210px 1fr;
   gap: 18px;
   padding: 16px 20px;
-  border-top: 2px solid var(--gris);
+  border-top: 2px solid color-mix(in srgb, var(--sc, var(--lila)) 30%, var(--sc-s, var(--lila-s)));
   font-size: 14.5px;
   line-height: 1.65;
 }
 .fisc-721-item:first-child { border-top: 0; }
-.fisc-721-item--star { background: var(--cielo-s); border-top-color: var(--cielo-s); }
-.fisc-721-item--star + .fisc-721-item { border-top-color: var(--cielo-s); }
-.fisc-721-k { font-size: 13px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cielo-o); }
+.fisc-721-item--star { background: var(--amarillo-s); border-top-color: var(--amarillo-s); }
+.fisc-721-item--star + .fisc-721-item { border-top-color: var(--amarillo-s); }
+.fisc-721-k { font-size: 13px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sc-o, var(--lila-o)); }
 .fisc-721-v { font-weight: 600; color: var(--tinta-2); }
 .fisc-721-v strong { color: var(--tinta); font-weight: 800; }
 
@@ -362,8 +362,8 @@
   align-items: flex-start;
   padding: 18px 20px;
   border-radius: 20px;
-  background: var(--papel);
-  box-shadow: 0 5px 0 var(--gris-o);
+  background: var(--c-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 45%, var(--c-s)), 0 5px 0 color-mix(in srgb, var(--c) 60%, var(--gris-o));
   color-scheme: light;
 }
 .fisc-step-n {
@@ -373,8 +373,8 @@
   display: grid;
   place-items: center;
   border-radius: 13px;
-  background: var(--cielo);
-  box-shadow: 0 4px 0 var(--cielo-o);
+  background: var(--c);
+  box-shadow: 0 4px 0 var(--c-o);
   color: var(--tinta);
   font-family: var(--letra-titular);
   font-weight: 800;
@@ -389,8 +389,8 @@
 .fisc-cal-item {
   padding: 18px 20px;
   border-radius: 20px;
-  background: var(--papel);
-  box-shadow: 0 5px 0 var(--gris-o);
+  background: var(--c-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 45%, var(--c-s)), 0 5px 0 color-mix(in srgb, var(--c) 60%, var(--gris-o));
   color-scheme: light;
 }
 .fisc-cal-when {
@@ -398,12 +398,12 @@
   margin-bottom: 10px;
   padding: 5px 10px;
   border-radius: 10px;
-  background: var(--naranja-s);
+  background: color-mix(in srgb, var(--c) 35%, var(--papel));
   font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--naranja-o);
+  color: var(--c-o);
 }
 .fisc-cal-what strong { display: block; margin-bottom: 5px; font-family: var(--letra-titular); font-size: 17px; font-weight: 800; color: var(--tinta); }
 .fisc-cal-what span { display: block; font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }

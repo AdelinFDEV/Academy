@@ -1,3 +1,4 @@
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
@@ -214,10 +215,14 @@ export default async function QueEsLaBlockchainPage() {
       </header>
 
       {/* ── SECTION 1: ORIGEN ── FREE */}
-      <section id="origen" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 1</div>
-          <h2 className="gbc-title">El origen: un problema de confianza de 5.000 años</h2>
+      <GuiaSeccion
+        id="origen"
+        n={1}
+        color="cielo"
+        rotulo="De dónde viene"
+        titulo="El origen: un problema de confianza de 5.000 años"
+        enUnaLinea="La blockchain nació en 2008 con Bitcoin para resolver un problema muy antiguo: llevar un registro fiable sin depender de un intermediario."
+      >
           <div className="gbc-body">
             <p>
               El dinero siempre ha dependido de un intermediario de confianza: el orfebre que guardaba el oro, el banco que anotaba el depósito, el banco central que garantizaba el billete. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El problema no era técnico — era la confianza.</Anotacion> ¿Quién certifica que el registro es verdadero?
@@ -256,14 +261,17 @@ export default async function QueEsLaBlockchainPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECTION 2: CÓMO FUNCIONA ── FREE */}
-      <section id="como-funciona" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 2</div>
-          <h2 className="gbc-title">Cómo funciona: bloques, hashes y consenso</h2>
+      <GuiaSeccion
+        id="como-funciona"
+        n={2}
+        color="lila"
+        rotulo="Cómo funciona"
+        titulo="Cómo funciona: bloques, hashes y consenso"
+        enUnaLinea="Cada bloque guarda el hash del anterior y miles de copias se vigilan entre sí: por eso cambiar un dato antiguo es prácticamente imposible."
+      >
           <div className="gbc-body">
             <p>
               <SimboloEstudio tipo="estrella" color="naranja" margen semilla={13} retraso={200} />
@@ -282,17 +290,20 @@ export default async function QueEsLaBlockchainPage() {
           </Postit>
 
           <GuideMineBlock />
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
       <GuiaAnuncio producto="premium" variante="compacto" estado={isPremium ? "premium" : isRegistered ? "cuenta" : "anonimo"} />
 
       {/* ── SECTION 3: ESTADO ACTUAL 2026 ── */}
-      <section id="estado-actual" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 3</div>
-          <h2 className="gbc-title">El estado de la blockchain en 2026: los números reales</h2>
+      <GuiaSeccion
+        id="estado-actual"
+        n={3}
+        color="amarillo"
+        rotulo="Los números"
+        titulo="El estado de la blockchain en 2026: los números reales"
+        enUnaLinea="Con fondos cotizados de BlackRock o Fidelity y bancos centrales probando su moneda digital, la blockchain ha dejado de ser un experimento marginal."
+      >
           <div className="gbc-body">
             <p>
               La blockchain ya no es un experimento marginal. En junio de 2026, la capitalización total del mercado crypto supera los <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} retraso={300} junta>$2.17 billones</Anotacion> (trillion), con Bitcoin representando el 52% y Ethereum el 18%. Más de 350 millones de personas tienen algún tipo de exposición a activos digitales.
@@ -322,14 +333,17 @@ export default async function QueEsLaBlockchainPage() {
               <p>BlackRock, el mayor gestor de activos del mundo, lanzó su ETF de Bitcoin (IBIT) en enero de 2024. En 2026 gestiona más de $18B en Bitcoin. Fidelity, ARK y Franklin Templeton también operan ETFs spot. JPMorgan procesa pagos en blockchain mediante JPM Coin. <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>El mundo institucional ya no ignora la blockchain — la integra.</Anotacion></p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECTION 4: USOS REALES ── */}
-      <section id="para-que-sirve" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 4</div>
-          <h2 className="gbc-title">Para qué sirve realmente: 8 casos de uso que ya existen</h2>
+      <GuiaSeccion
+        id="para-que-sirve"
+        n={4}
+        color="menta"
+        rotulo="Para qué sirve"
+        titulo="Para qué sirve realmente: 8 casos de uso que ya existen"
+        enUnaLinea="Más allá del precio de Bitcoin, la blockchain ya resuelve problemas concretos en producción, con millones de usuarios."
+      >
           <div className="gbc-body">
             <p>
               Más allá del precio de Bitcoin, la blockchain resuelve problemas concretos en industrias reales. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Estos no son casos hipotéticos — están en producción hoy</Anotacion>, con millones de usuarios y miles de millones en valor.
@@ -344,8 +358,7 @@ export default async function QueEsLaBlockchainPage() {
               <p><Link href="/guias/ethereum">Ethereum</Link> es la segunda blockchain por capitalización y la primera en actividad de desarrolladores. Su propuesta es ser un ordenador global descentralizado donde <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>cualquiera puede desplegar código que se ejecuta exactamente como está programado, sin downtime, sin censura, sin intermediarios</Anotacion>. En 2026 procesa más de 1.2 millones de transacciones diarias y tiene más de 4,000 aplicaciones desplegadas.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── FLASHCARDS ── */}
       <section id="flashcards" className="gbc-fc-section">
@@ -357,10 +370,14 @@ export default async function QueEsLaBlockchainPage() {
       </section>
 
       {/* ── SECTION 5: POTENCIAL ── */}
-      <section id="potencial" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 5</div>
-          <h2 className="gbc-title">El potencial: lo que todavía no hemos visto</h2>
+      <GuiaSeccion
+        id="potencial"
+        n={5}
+        color="cielo"
+        rotulo="Lo que viene"
+        titulo="El potencial: lo que todavía no hemos visto"
+        enUnaLinea="Lo que existe hoy es solo el principio: tokenizar activos, mover valor por internet sin plataformas en medio y dar identidad a quien no tiene papeles están entre sus grandes promesas."
+      >
           <div className="gbc-body">
             <p>
               Todo lo que existe hoy — $2 billones en cripto, $71B en DeFi, $32B en RWA — es <Anotacion tipo="circle" junta retraso={300}>la fase 0</Anotacion>. La blockchain aún no ha alcanzado ni el 5% de su potencial de disrupción. Las estimaciones más conservadoras sitúan el mercado total addressable en $16 billones para 2030.
@@ -405,14 +422,17 @@ export default async function QueEsLaBlockchainPage() {
               <p>Internet tardó 15 años en pasar de 1 millón a 1.000 millones de usuarios (1993-2008). El móvil tardó 12 años. La blockchain lleva 15 años y está en ~350 millones de usuarios — <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>exactamente donde estaba internet en 2000</Anotacion>, justo antes de la explosión masiva. La infraestructura (wallets, on-ramps, regulación) está llegando a la madurez necesaria para la adopción masiva.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── SECTION 6: QUANTUM ── */}
-      <section id="computacion-cuantica" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Sección 6 · Estado actual y futuro</div>
-          <h2 className="gbc-title">La amenaza cuántica: ¿puede un ordenador cuántico romper Bitcoin?</h2>
+      <GuiaSeccion
+        id="computacion-cuantica"
+        n={6}
+        color="coral"
+        rotulo="El riesgo a largo plazo"
+        titulo="La amenaza cuántica: ¿puede un ordenador cuántico romper Bitcoin?"
+        enUnaLinea="La amenaza cuántica es real, pero está lejos, y la industria ya prepara la defensa antes de que llegue."
+      >
           <div className="gbc-body">
             <p>
               En diciembre de 2024, Google presentó Willow, un chip cuántico de 105 qubits capaz de resolver en 5 minutos un cálculo que los mejores superordenadores clásicos tardarían 10 septillones de años. La noticia sacudió el mundo de la blockchain: ¿es esto el fin de la criptografía actual?
@@ -490,8 +510,7 @@ export default async function QueEsLaBlockchainPage() {
               <div className="gbc-stat-lbl">Estándares PQC publicados<br />por NIST en 2024</div>
             </div>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio final: tras el contenido y antes del quiz ── */}
       <GuiaAnuncio producto="cursos" estado={isPremium ? "premium" : isRegistered ? "cuenta" : "anonimo"} />
