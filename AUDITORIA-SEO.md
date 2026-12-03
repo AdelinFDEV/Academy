@@ -21,7 +21,7 @@ Reglas del disparador:
 3. Se ejecuta **entera**, de la Fase 0 a la Fase 17, en orden, sin saltarse fases y sin resumirlas.
 4. Si el admin pide cambios grandes después de una auditoría en verde, se vuelve a auditar: el texto ya no es el que se auditó.
 
-**Esto aplica también a una entrada o guía existente que se reescriba a fondo**, no solo a las nuevas. Cambiar la mitad del cuerpo es publicar otra página en la misma URL.
+**Esto aplica también a una guía existente que se reescriba a fondo**, no solo a las nuevas. Cambiar la mitad del cuerpo es publicar otra página en la misma URL.
 
 ---
 
@@ -61,20 +61,20 @@ npm run dev
 curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/guias/<slug>
 ```
 
-Si da **404** siendo una entrada premium, para: es el fallo que describe AGENTS.md —contenido de pago protegido y a la vez invisible— y hay que resolverlo antes de auditar nada. Si da **307**, la ruta está protegida por `src/proxy.ts` y no la va a indexar nadie.
+Si da **307**, la ruta está protegida por `src/proxy.ts` y no la va a indexar nadie: para y resuélvelo antes de auditar nada.
 
-### El caso normal: la entrada todavía es un borrador
+### El caso normal: la guía todavía es un borrador
 
-**Una entrada con `published = false` da 404, y eso es correcto.** No se publica para auditarla: publicar es lo último, y el orden de esta auditoría es justo el contrario.
-
-Así que la auditoría se parte en dos:
+**Una guía en `BORRADORES` da 200 en local y 404 en producción a quien no es admin, y eso es correcto.** No se publica para auditarla: publicar es lo último, y es un gesto del admin desde `/admin/acciones`.
 
 | Cuándo | Qué se puede hacer |
 |---|---|
-| **Con el borrador** | Las fases **1 a 15**, enteras. Todo el criterio y casi toda la medición: se mide sobre el `content` de la fila, que es exactamente el HTML que se va a servir |
-| **Justo después de publicar** | La **Fase 16** (`check:seo` contra la página servida) y **los enlaces entrantes de la Fase 10**, que no se pueden crear antes: apuntarían a un 404 |
+| **Con el borrador, en local** | Las fases **1 a 16**, enteras: `check:seo` mide la página servida en `localhost`. El único fallo esperado es «está en el sitemap» |
+| **Justo después de publicar** | Repetir `check:seo` contra producción y aplicar **los enlaces entrantes desde otras guías** (Fase 10), que antes apuntarían a un 404 |
 
-**Las dos cosas de la Fase 16 y la Fase 10 se hacen en el mismo minuto en que se publica, no «más adelante».** Se dejan preparadas durante la auditoría —el enlace escrito, esperando— y se aplican con el `published = true`. Si `check:seo` sale en rojo ahí, se corrige en el momento: la entrada lleva minutos publicada y no la ha visto nadie.
+**Las fichas del diccionario creadas para la guía sí se despliegan con ella, y la enlazan.** Hasta que el admin pulse el botón, ese enlace da 404 al público: se le avisa en el informe de que **despliegue y publique en el mismo rato**.
+
+**Reauditar un borrador antiguo no es repasarlo: es volver a comprobarlo contra las reglas de hoy.** Un borrador auditado antes de una regla nueva no la cumple (pasó el 03-12-2026 con Cardano: auditada el 13-11, tenía la calculadora fuera de `<Practica>` y dos listas en tarjetas blancas sobre la hoja blanca, reglas del 30-11). Antes de publicar un borrador, se relee el panel de guías y se compara pieza a pieza.
 
 **0.4 — Lee la página entera, de arriba abajo, como un lector.** Antes de medir nada. Esta lectura produce la mitad de los hallazgos que ningún script encuentra, y hacerla *después* de las métricas no vale: ya vas condicionado por los números.
 
@@ -235,6 +235,8 @@ npm run check:seo -- guias/<slug> "<consulta objetivo>"
 
 El tercer argumento es opcional pero **se pone siempre**: sin él, el auditor deduce la clave del slug, y el slug y la consulta que se quiere ganar rara vez coinciden.
 
+Una consulta con palabras vacías («qué es cardano») **se mide por la entidad** («cardano»), no por la frase literal: exigirle el 0,4 % a la frase serían 16 repeticiones de «qué es Cardano» en una guía de 3.800 palabras. El script lo hace solo y lo dice en su salida.
+
 **6.2 — El suelo: ≥ 0,4 %.** Es el fallo real y documentado de esta web: en la primera ficha auditada la palabra clave aparecía **una vez en 1.419 palabras** — un 0,07 %— por evitar sonar a relleno. Google necesita ver el término. Se corrige usándolo **donde pertenece de verdad**: en los `<h2>`, al presentar cada apartado, y al describir los casos concretos. Nunca metiéndolo con calzador en frases que no lo pedían.
 
 **6.3 — El techo: ≤ 2,5 %.** Por encima suena a máquina y se lee peor. Se corrige sustituyendo por pronombres y por variantes, no borrando frases.
@@ -288,14 +290,16 @@ Esto es lo que Google mira en contenido YMYL, y es donde una web pequeña puede 
 
 **8.2 — Pericia.** El texto demuestra que se domina el tema si: nombra los matices, dice cuándo la regla general no aplica y admite lo que no se sabe. Un texto sin ninguna excepción es un texto superficial.
 
-**8.3 — Autoridad.** ¿Enlaza a lo nuestro que sostiene la afirmación —la guía, la ficha, la entrada anterior—? La autoridad interna se construye enlazando, no proclamando.
+**8.3 — Autoridad.** ¿Enlaza a lo nuestro que sostiene la afirmación —la guía, la ficha—? La autoridad interna se construye enlazando, no proclamando.
 
 **8.4 — Confianza. Es la que más pesa, y aquí es innegociable:**
 
 - Nada de promesas de rentabilidad, ni explícitas ni sugeridas.
 - Ningún dato inventado ni redondeado a favor.
 - El **descargo de responsabilidad** donde toca. Vive en un solo sitio, `src/components/DisclaimerRiesgo.tsx`, y **jamás se escribe a mano en una página**: si el texto vive en dos sitios acaban diciendo cosas distintas, y entonces ya no protege.
-- Fechas visibles cuando el contenido caduca. Una entrada de fiscalidad sin año es una entrada que envejecerá mintiendo.
+- Fechas visibles cuando el contenido caduca. Una guía de fiscalidad sin año es una guía que envejecerá mintiendo.
+- **Cada cifra se vuelve a leer en su fuente primaria el día de la auditoría**, no se hereda del borrador ni de un artículo ajeno. En una red, la fuente primaria es la propia cadena (su explorador o su API pública) y la documentación oficial; para precio y puesto, CoinGecko; para el dinero en aplicaciones, DefiLlama. En tres semanas el borrador de Cardano ya decía «2-3 %» de staking con la red pagando un 2,1 %, y daba por lanzada una pieza que seguía en pruebas. Lo que no se pueda contrastar en una fuente primaria, **se quita o se dice que es una estimación**.
+- **Un porcentaje de rendimiento se acompaña de lo que lo recorta**: la emisión que lo paga (dilución), la comisión y el precio de la moneda. Un 2 % «en monedas» sin esa cuenta es una promesa a medias.
 
 **8.5 — El ángulo español, explícito.** Es el hueco de la Fase 2 convertido en sección. Pregúntate: ¿qué cambia de esto para alguien que declara en España? Si la respuesta es «nada», dilo — también es información útil, y nadie más se la da.
 
@@ -320,16 +324,16 @@ Esto es lo que Google mira en contenido YMYL, y es donde una web pequeña puede 
 
 **9.4 — LA REGLA DEL DICCIONARIO. Se aplica sin excepción.**
 
-> Todo término técnico que aparezca **por primera vez** en una entrada o en una guía va enlazado a `/glosario/<slug>`. Y **si no existe en el diccionario, se crea antes de publicar**.
+> Todo término técnico que aparezca **por primera vez** en una guía va enlazado a `/glosario/<slug>`. Y **si no existe en el diccionario, se crea antes de publicar**.
 
 El procedimiento, en este orden:
 
 1. **Repasa el texto buscando jerga**: mecanismos (*vesting*, *staking*, *halving*), instrumentos (*futuros*, *stablecoin*), métricas (*market cap*, *oferta circulante*) y operativa (*apalancamiento*, *stop-loss*, *liquidación*).
 2. **Comprueba cuáles están ya** en `src/lib/glosario.ts` **con su campo `extended`**.
-3. **Los que falten, créalos**: `term`, `slug`, `category`, `definition` corta, `extended` de ~150-250 palabras y `seeAlso` con tres slugs que existan.
+3. **Los que falten, créalos ya como ficha detallada** (Parte B de [`PLANTILLA-DICCIONARIO.md`](./PLANTILLA-DICCIONARIO.md), nunca la versión corta), **y dales al menos dos enlaces entrantes** desde fichas que ya mencionen la palabra: una ficha recién creada solo la enlaza la guía, y `check:seo -- glosario/<slug>` la marca como huérfana.
 4. **Enlaza solo la primera aparición.** Repetir el mismo enlace cinco veces no aporta y ensucia la lectura.
 
-Esto no es cosmético y hace tres cosas a la vez: quien empieza entiende lo que lee sin salir del sitio, cada término gana enlaces internos que lo posicionan —el diccionario son 50 URLs indexables, el bloque más grande de la web— y el texto deja de asumir un vocabulario que el lector objetivo no tiene.
+Esto no es cosmético y hace tres cosas a la vez: quien empieza entiende lo que lee sin salir del sitio, cada término gana enlaces internos que lo posicionan —el diccionario es el bloque de URLs indexables más grande de la web (`grep -c '  slug: "' src/lib/glosario.ts`)— y el texto deja de asumir un vocabulario que el lector objetivo no tiene.
 
 No hay script que lo compruebe en una guía: se repasa a mano, término por término, buscando la primera aparición de cada uno.
 
@@ -395,7 +399,7 @@ Lo que Google mide de la velocidad es la experiencia real: **LCP** (cuándo apar
 
 **12.2 — El panel admite 5 MB, y que entre no significa que valga.** Un PNG de 2,7 MB hace más daño a la carga que todo lo que se gane optimizando el servidor.
 
-**12.3 — Se sube a Supabase Storage** (bucket `media`, nombre `${Date.now()}-${slug}.webp`) y se guarda la **URL pública** en `cover_image`. Nunca se enlaza una imagen alojada fuera.
+**12.3 — La portada de una guía vive en el repositorio**, en `public/guias/<slug>.webp`, y se declara en el campo `portada` del catálogo. Nunca se enlaza una imagen alojada fuera.
 
 **12.4 — Toda imagen con `alt` descriptivo.** Describe lo que se ve, no repite la palabra clave. El auditor cuenta las que no lo tienen.
 

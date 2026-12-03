@@ -13,12 +13,16 @@ import Tecla from "@/components/cuaderno/Tecla";
 import Paginas from "@/components/cuaderno/Paginas";
 import "./listado.css";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/guias" },
-  title: "Aprende Criptomonedas Gratis: 6 Guías",
-  description:
-    "Aprende criptomonedas gratis desde cero: 6 guías interactivas sobre blockchain, proyectos cripto reales y fiscalidad en España. Con quiz y badges.",
-};
+// La cifra sale de las guías visibles (las del código y las publicadas desde
+// el panel): escrita a mano se quedó en «6» cuando ya había nueve.
+export async function generateMetadata(): Promise<Metadata> {
+  const total = (await guiasVisiblesRecientes()).length;
+  return {
+    alternates: { canonical: "/guias" },
+    title: `Aprende Criptomonedas Gratis: ${total} Guías`,
+    description: `Aprende criptomonedas gratis desde cero: ${total} guías interactivas sobre blockchain, proyectos cripto reales y fiscalidad en España. Con quiz y badges.`,
+  };
+}
 
 // El chip de cada nivel, con su color (disenos/sistema.html, «Etiquetas»).
 const DIFF_CLASS: Record<string, string> = {

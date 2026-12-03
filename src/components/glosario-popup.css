@@ -1,8 +1,10 @@
-/* ── El popup del diccionario en toda la web (GlosarioPopupGlobal, 10-11-2026) ──
-   Estilo «Cuaderno de estudio» (17-11-2026): una ficha de cartulina con la
-   banda amarilla del diccionario, sobre un velo de tinta. Entra con un pequeño
-   rebote y sus botones son teclas (Tecla.tsx). Suena `abrir` al abrirse y
-   `cerrar` al cerrarse. */
+/* ── La ficha de un término del diccionario (FichaTermino.tsx) ──
+   La misma en toda la web y en las lecciones. Rediseñada el 03-12-2026 con el
+   lenguaje de «En una línea» de las guías: ficha en pastel amarillo (nunca
+   blanco), borde y canto del amarillo, la etiqueta a mano montada sobre el
+   borde y un giro mínimo. Dos teclas siempre en fila, ninguna blanca: la
+   coral abre la ficha completa, la amarilla cierra. Entra con un pequeño
+   rebote; suenan `abrir` y `cerrar` (lo ponen quienes la abren). */
 
 .gpop-velo {
   position: fixed;
@@ -10,103 +12,128 @@
   z-index: 1000;
   display: grid;
   place-items: center;
-  padding: max(1.2rem, env(safe-area-inset-top)) max(1.2rem, env(safe-area-inset-right)) max(1.2rem, env(safe-area-inset-bottom)) max(1.2rem, env(safe-area-inset-left));
-  background: rgba(29, 27, 51, 0.5);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
+  padding: max(2rem, env(safe-area-inset-top)) max(1.3rem, env(safe-area-inset-right)) max(1.6rem, env(safe-area-inset-bottom)) max(1.3rem, env(safe-area-inset-left));
+  background: rgba(29, 27, 51, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   animation: gpop-velo 0.2s ease both;
 }
 
 .gpop-velo,
 .gpop-velo * { color-scheme: light; }
 
+/* La ficha no recorta: la etiqueta y la equis asoman por el borde. Si la
+   definición es larga, lo que se desliza es el cuerpo. */
 .gpop-tarjeta {
   position: relative;
-  width: min(100%, 470px);
-  /* Una definición larga en un móvil apaisado: la ficha cabe en la pantalla
-     y se desliza por dentro. */
-  max-height: calc(100dvh - 2.4rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 1.5rem 1.5rem 1.2rem;
-  border-top: 14px solid var(--amarillo);
-  border-radius: 28px;
-  background: var(--papel);
-  box-shadow: 0 8px 0 var(--gris-o), 0 40px 70px -30px rgba(29, 27, 51, 0.6);
+  width: min(100%, 480px);
+  border: 3px solid var(--amarillo);
+  border-radius: 26px;
+  background: var(--amarillo-s);
+  box-shadow: 0 8px 0 var(--amarillo-o), 0 44px 70px -30px rgba(29, 27, 51, 0.65);
   color: var(--tinta);
   font-family: var(--letra-texto);
   text-align: left;
+  rotate: -0.6deg;
   transform-origin: 50% 80%;
   animation: gpop-entrar 0.45s cubic-bezier(0.34, 1.6, 0.5, 1) both;
 }
 
-.gpop-x.tecla {
-  position: absolute;
-  top: 0.9rem;
-  right: 0.9rem;
-  width: 44px;
-  height: 44px;
-}
-
+/* La etiqueta a mano, pegada sobre el borde de arriba. */
 .gpop-kicker {
+  position: absolute;
+  top: -22px;
+  left: 22px;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: 10px;
-  background: var(--amarillo-s);
-  color: #7a5d00;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  gap: 7px;
+  padding: 4px 16px 7px 12px;
+  border-radius: 999px;
+  background: var(--amarillo);
+  box-shadow: 0 4px 0 var(--amarillo-o);
+  font-family: var(--letra-mano);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--tinta);
+  rotate: -2.5deg;
 }
 
-/* El renglón rojo de las fichas de cartulina bajo el término. */
+/* La equis, montada en la esquina. */
+.gpop-x.tecla {
+  position: absolute;
+  top: -16px;
+  right: -12px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.gpop-cuerpo {
+  max-height: calc(100dvh - 5.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2.1rem 1.6rem 1.2rem;
+  border-radius: 23px;
+}
+
+/* El término, repasado con rotulador. */
 .gpop-termino {
-  margin: 0.8rem 3.4rem 0.8rem 0;
-  padding-bottom: 0.6rem;
-  border-bottom: 2px solid var(--coral-s);
+  margin: 0 0 0.9rem;
   font-family: var(--letra-titular);
-  font-size: 1.75rem;
+  font-size: clamp(1.9rem, 6vw, 2.3rem);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--tinta);
+  overflow-wrap: anywhere;
+}
+.gpop-termino span {
+  background: linear-gradient(transparent 58%, var(--amarillo) 58% 92%, transparent 92%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.15em;
+  margin: 0 -0.15em;
 }
 
 .gpop-def {
   margin: 0;
-  font-size: 1.04rem;
+  font-size: 1.1rem;
   font-weight: 600;
   line-height: 1.65;
-  color: var(--tinta-2);
+  color: var(--tinta);
 }
 
+/* Las dos salidas, SIEMPRE en la misma fila, también en el móvil. */
 .gpop-acciones {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 4px 10px;
-  margin-top: 1.4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  margin-top: 1.5rem;
 }
+.gpop-acciones .tecla { display: flex; width: 100%; justify-content: center; white-space: nowrap; }
+.gpop-ir.tecla { gap: 8px; }
 
 .gpop-nota {
-  margin: 0.5rem 0 0;
+  margin: 0.7rem 0 0;
   font-family: var(--letra-mano);
-  font-size: 19px;
+  font-size: 20px;
   line-height: 1.2;
-  color: var(--tinta-2);
-  text-align: right;
+  color: var(--amarillo-o);
+  text-align: center;
 }
 
 @keyframes gpop-velo { from { opacity: 0; } }
 @keyframes gpop-entrar { from { opacity: 0; transform: translateY(24px) rotate(-3deg) scale(0.94); } }
 
 @media (max-width: 520px) {
-  .gpop-acciones { flex-direction: column-reverse; }
-  .gpop-acciones .tecla { width: 100%; }
-  .gpop-nota { text-align: center; }
+  .gpop-cuerpo { padding: 1.9rem 1.1rem 1rem; }
+  .gpop-kicker { left: 14px; font-size: 24px; }
+  .gpop-x.tecla { right: -8px; }
+  .gpop-acciones { gap: 8px; }
+  .gpop-acciones .tecla { padding-inline: 14px; font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -348,8 +348,18 @@ const keyword = candidatas[0]?.frase ?? entera;
  * una a una**, y manda la más floja: la consulta se cubre si están todas, no si
  * están en fila. Lo mismo para el title, el H1 y la description.
  */
-const partes = keyword.split(" ").filter((p) => p.length > 2 && !VACIAS.has(p));
-const porPalabras = cuenta(keyword) === 0 && partes.length > 1;
+const partes = plano(keyword).split(" ").filter((p) => p.length > 2 && !VACIAS.has(p));
+/**
+ * Y una consulta con palabras vacías («qué es cardano») tampoco se mide literal
+ * aunque la frase aparezca. Hasta el 03-12-2026 bastaba con que saliera una vez
+ * para exigirle el 0,4 % a la frase exacta: 16 repeticiones de «qué es Cardano»
+ * en una guía de 3.800 palabras, que es justo el relleno que la Fase 6 prohíbe.
+ * Lo que Google busca ahí es la entidad, así que se mide lo que queda al quitar
+ * las vacías. El title, el H1 y la description se comprueban igual.
+ */
+const literal = cuenta(keyword);
+const conVacias = partes.join(" ") !== plano(keyword);
+const porPalabras = partes.length > 0 && ((literal === 0 && partes.length > 1) || (conVacias && (n ? (literal / n) * 100 : 0) < 0.4));
 const veces = porPalabras ? Math.min(...partes.map(cuenta)) : cuenta(keyword);
 const origen = impuesta ? "impuesta a mano" : keyword === entera ? "del slug" : "del slug, ajustada a lo que el texto usa";
 const densidad = n ? (veces / n) * 100 : 0;
@@ -359,7 +369,7 @@ const cubre = (s) => (porPalabras ? partes.every((p) => plano(s).includes(p)) : 
 
 console.log(`  ${DIM}    palabra clave medida (${origen}): «${keyword}»${OFF}`);
 if (porPalabras) {
-  console.log(`  ${DIM}    la frase exacta no aparece; se mide por palabras: ${partes.map((p) => `${p} ${cuenta(p)}`).join(" · ")}${OFF}`);
+  console.log(`  ${DIM}    la frase exacta no llega al suelo (${literal} veces); se mide por palabras: ${partes.map((p) => `${p} ${cuenta(p)}`).join(" · ")}${OFF}`);
 }
 ok(densidad >= 0.4, "SUELO de densidad ≥ 0,4 %", `${veces} veces · ${densidad.toFixed(2)} %${porPalabras ? " (la más floja)" : ""}`);
 ok(densidad <= 2.5, "TECHO de densidad ≤ 2,5 %", `${densidad.toFixed(2)} %`);

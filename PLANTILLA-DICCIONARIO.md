@@ -20,7 +20,7 @@ El segundo necesita `npm run dev` levantado, y por eso no está en el hook de `p
 
 # PARTE A · El término
 
-Los términos —**50 hoy**, `grep -c '  slug: "' src/lib/glosario.ts` para el número de verdad— viven en **`src/lib/glosario.ts`**. Antes estaban dentro de `GlosarioClient.tsx`, que es un componente de cliente, así que ni el sitemap ni ninguna página de servidor podían leerlos.
+Los términos —`grep -c '  slug: "' src/lib/glosario.ts` da cuántos— viven en **`src/lib/glosario.ts`**. Antes estaban dentro de `GlosarioClient.tsx`, que es un componente de cliente, así que ni el sitemap ni ninguna página de servidor podían leerlos.
 
 ## La regla que gobierna todo: sin `extended`, el término no existe
 

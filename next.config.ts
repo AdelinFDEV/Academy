@@ -58,6 +58,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Solo en desarrollo: cada arranque del servidor le da a sus archivos una
+  // dirección nueva (?dpl=…). Safari se quedaba con la hoja de estilos de un
+  // arranque anterior aunque se le pidiera no guardarla; con otra dirección
+  // no tiene copia que reutilizar. En producción no se toca: lo pone Vercel.
+  ...(isDev ? { deploymentId: `dev-${Date.now()}` } : {}),
   // Solo en desarrollo: abrir `npm run dev` desde el móvil, en la misma wifi
   // (http://192.168.1.97:3001). Sin esto, Next bloquea sus scripts a esa
   // dirección y la página carga sin JavaScript ni animaciones. Si el router le
@@ -69,6 +74,13 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+      // Solo en desarrollo: Safari se queda con la hoja de estilos vieja al
+      // recargar, porque en desarrollo el archivo conserva el nombre aunque
+      // cambie por dentro. Con no-store no la guarda y cada recarga trae la
+      // de verdad. En producción el nombre lleva la huella del contenido.
+      ...(isDev
+        ? [{ source: "/_next/static/:path*", headers: [{ key: "Cache-Control", value: "no-store, max-age=0" }] }]
+        : []),
       // La ÚNICA excepción a geolocation=(): el diario privado del admin, que
       // guarda dónde se escribió cada nota con «Usar mi ubicación». Va detrás
       // de la regla general porque, con la misma cabecera, Next aplica la

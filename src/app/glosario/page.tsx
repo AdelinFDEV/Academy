@@ -20,9 +20,10 @@ import "./glosario.css";
  * grande del sitio. La paginación de la lista es SOLO visual —ver el comentario
  * en `GlosarioClient`— para no perder ese enlazado.
  */
+// La cifra sale del propio diccionario: escrita a mano se quedó en «49».
 export const metadata: Metadata = {
   alternates: { canonical: "/glosario" },
-  title: "Diccionario cripto: 49 términos explicados",
+  title: `Diccionario cripto: ${GLOSARIO_CON_PAGINA.length} términos explicados`,
   description:
     "Qué significan market cap, apalancamiento, vesting o stop-loss, explicados en cristiano y con ejemplos. Gratis y sin registro.",
 };

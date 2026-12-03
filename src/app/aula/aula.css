@@ -2005,56 +2005,8 @@ a.aula-pasos-punto:focus-visible { outline: 3px solid var(--azul); outline-offse
   .aula-cert-marco::before, .aula-cert-marco::after { display: none; }
 }
 
-/* ── 9 · Diccionario sin salir de la lección (GlosarioPopup) ──────────── */
-
-.aula-glosario-velo {
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  display: grid;
-  place-items: center;
-  padding: max(1rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) max(1rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
-  background: rgba(29, 27, 51, 0.45);
-  animation: aula-aparecer 0.18s ease both;
-}
-.aula-glosario-tarjeta {
-  position: relative;
-  width: min(480px, 100%);
-  max-height: calc(100dvh - 2rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 1.7rem 1.6rem 1.2rem;
-  border-radius: 30px;
-  background: var(--papel);
-  box-shadow: 0 8px 0 var(--gris-o), 0 30px 60px -20px rgba(29, 27, 51, 0.5);
-  color: var(--tinta);
-  animation: aula-ficha 0.42s var(--aula-rebote) both;
-}
-@keyframes aula-ficha { from { opacity: 0; transform: translateY(18px) scale(0.92) rotate(-2deg); } }
-.aula .aula-glosario-x { position: absolute; top: 14px; right: 14px; }
-.aula-glosario-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 10px;
-  background: var(--amarillo);
-  box-shadow: 0 3px 0 var(--amarillo-o);
-  font-size: 0.74rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--tinta);
-  rotate: -2deg;
-}
-.aula-glosario-termino { margin: 0.9rem 3rem 0.5rem 0; font-family: var(--letra-titular); font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
-.aula-glosario-def { margin: 0 0 1.3rem; font-size: 1.04rem; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
-.aula-glosario-acciones { display: flex; flex-wrap: wrap; gap: 12px; }
-.aula-glosario-nota { margin: 0.2rem 0 0; font-family: var(--letra-mano); font-size: 20px; line-height: 1.2; color: var(--tinta-2); }
-
-@media (max-width: 520px) {
-  .aula-glosario-acciones .tecla { flex: 1 1 100%; }
-}
+/* ── 9 · Diccionario sin salir de la lección: la ficha es FichaTermino
+   (src/components/glosario-popup.css), la misma de toda la web. ── */
 
 /* ── 10 · Rehacer el curso (BotonRehacer) ─────────────────────────────── */
 
@@ -2081,8 +2033,8 @@ a.aula-pasos-punto:focus-visible { outline: 3px solid var(--azul); outline-offse
   .aula-clas-grupo, .aula-vf-progreso i, .aula-orden-paso, .aula-calc-campo input {
     transition: none;
   }
-  .aula-barra i, .aula-nodo, .aula-nodo.is-actual::after, .aula-bocadillo, .aula-temario-velo, .aula-glosario-velo,
-  .aula-glosario-tarjeta, .aula .tecla.aula-opcion.is-buena, .aula .tecla.aula-opcion.is-mala {
+  .aula-barra i, .aula-nodo, .aula-nodo.is-actual::after, .aula-bocadillo, .aula-temario-velo,
+  .aula .tecla.aula-opcion.is-buena, .aula .tecla.aula-opcion.is-mala {
     animation: none;
   }
   .aula-temario-inicio:hover, a.aula-temario-item:hover, a.aula-nodo:hover, a.aula-pasos-punto:hover,

@@ -26,6 +26,7 @@ const INDICE = [
   ["seo", "El SEO que lleva puesto"],
   ["checklist", "Lista de cierre"],
   ["despues", "Después de publicar"],
+  ["revision", "Revisar una guía a fondo"],
 ] as const;
 
 function Seccion({ id, n, titulo, children }: { id: string; n: string; titulo: string; children: React.ReactNode }) {
@@ -147,7 +148,8 @@ export default function GuiasInstruccionesPage() {
             <tbody>
               <tr><td><strong>Hero</strong></td><td>Un solo H1 con la consulta dentro, y debajo <strong>la respuesta en dos o tres frases</strong>. Dificultad, minutos de lectura y fecha de última revisión.</td><td>Quien llega de Google decide en segundos si se queda. La respuesta va antes que cualquier adorno.</td></tr>
               <tr><td><strong>Índice</strong></td><td>Siempre el componente común <code>{"<GuiaIndice slug={SLUG} secciones={SECCIONES} />"}</code>, justo debajo de <code>SiteNav</code>: el camino de apartados con lo leído marcado, la marca «Lo he leído» al final de cada apartado (la pone el componente solo), la tecla flotante con el progreso y el aviso para seguir donde se quedó el alumno. El progreso se guarda en su navegador y, si tiene cuenta, en Supabase (tabla <code>guia_lectura</code>, <code>scripts/create-guia-lectura.sql</code>), así que le sigue de un dispositivo a otro. Nunca un índice escrito a mano. Por eso cada sección lleva su <code>id</code>, igual que en <code>SECCIONES</code>, y su contenido dentro de <code>.gbc-gc</code>.</td><td>Deja saltar a lo que uno busca, y Google usa esos saltos para llevar al lector al punto exacto.</td></tr>
-              <tr><td><strong>Secciones</strong></td><td>Cada una responde a una pregunta. H2 escrito como la pregunta o como su respuesta, nunca un rótulo vacío («Introducción»).</td><td>Google puede posicionar una sección suelta, no solo la página entera.</td></tr>
+              <tr><td><strong>Secciones</strong></td><td>Cada una responde a una pregunta. H2 escrito como la pregunta o como su respuesta, nunca un rótulo vacío («Introducción»). <strong>Cada sección es un <code>{"<GuiaSeccion id n color rotulo titulo enUnaLinea>"}</code></strong>, nunca un <code>{"<section>"}</code> escrito a mano: el componente pone el <code>{"<h2>"}</code>, el color, el número y el cierre.</td><td>Google puede posicionar una sección suelta, no solo la página entera.</td></tr>
+              <tr><td><strong>«En una línea»</strong></td><td>El resumen de la sección en una sola frase, en la prop <code>enUnaLinea</code>. <strong>Obligatorio en todas las secciones de contenido</strong>; solo se omite en la de preguntas frecuentes. Una frase completa, con el dato que importa, que se entienda sin haber leído la sección.</td><td>Es lo que se lleva quien lee en diagonal, y lo que el admin pidió destacar el 03-12-2026.</td></tr>
               <tr><td><strong>Pieza interactiva</strong></td><td>Dentro de la sección que explica, nunca como relleno entre dos. <strong>Siempre dentro de <code>{"<Practica titulo=\"…\">"}</code></strong> (<code>src/components/guias/Practica.tsx</code>): la mesa de trabajo cuadriculada lila con su pestaña «Ejercicio práctico». Su CSS propio solo coloca lo de dentro, en blanco sobre la cuadrícula; nunca una pieza blanca suelta sobre la hoja blanca, que se camufla.</td><td>Es lo que una guía tiene y un artículo no. Y retiene.</td></tr>
               <tr><td><strong>Anuncio 1</strong></td><td><strong>Obligatorio.</strong> Formato «compacto», un poco antes de la mitad de la guía y nunca antes de la segunda sección. Con su imagen y su botón.</td><td>Mucha gente no llega al final: si el único anuncio está abajo, la mayoría no lo ve nunca.</td></tr>
               <tr><td><strong>Riesgos</strong></td><td>Una sección propia con lo que puede salir mal.</td><td>Es contenido de dinero: callar los riesgos resta confianza al lector y a Google.</td></tr>
@@ -158,6 +160,7 @@ export default function GuiasInstruccionesPage() {
           </table>
         </div>
         <div className="agi-card agi-card--mono">
+          {`<GuiaSeccion id="que-es" n={1} color="cielo" rotulo="Lo básico" titulo="Qué es … y quién está detrás" enUnaLinea="…">…</GuiaSeccion>`}<br />
           {`<GuiaAnuncio producto="…" variante="compacto" estado={…} />   {/* un poco antes de la mitad */}`}<br />
           {`…`}<br />
           {`<GuiaAnuncio producto="…" estado={…} />   {/* el grande, antes del quiz */}`}<br />
@@ -176,7 +179,7 @@ export default function GuiasInstruccionesPage() {
             <li><strong>La respuesta, primero.</strong> Cada sección abre con la respuesta y luego la desarrolla. Nada de «en este apartado veremos».</li>
             <li><strong>Para alguien listo que no sabe del tema.</strong> Frases cortas, un ejemplo con números en cuanto aparece una idea abstracta, y cada palabra técnica enlazada al diccionario la primera vez.</li>
             <li><strong>Algo propio en cada guía.</strong> Un cálculo, una comparación, un caso real, un dato verificado en cadena. Resumir lo que ya dicen otros no posiciona: Google lo dice así en su guía oficial.</li>
-            <li><strong>Cifras con fuente y fecha</strong> en el propio texto («a noviembre de 2026, según…»). Una cifra sin fecha envejece en silencio.</li>
+            <li><strong>Cifras con fuente y fecha</strong> en el propio texto («a noviembre de 2026, según…»). Una cifra sin fecha envejece en silencio. Se leen en la fuente primaria (la propia cadena, la documentación oficial) el día en que se escribe o se revisa la guía, y en la cabecera del <code>page.tsx</code> se apunta qué caduca y de dónde sale, para la siguiente revisión.</li>
             <li><strong>Sin promesas.</strong> Ni rentabilidades, ni «la mejor», ni «seguro». Se cuenta lo que es, lo que puede salir mal y para quién no es.</li>
             <li><strong>Sin relleno.</strong> No hay número mágico de palabras: Google no lo tiene. La guía dura lo que tarda en responder bien.</li>
             <li><strong>Sin emojis</strong> en títulos ni cuerpo. Los iconos, de Lucide.</li>
@@ -374,7 +377,18 @@ export default function GuiasInstruccionesPage() {
             <li><strong>🔴 Aire entre piezas, siempre</strong> (30-11-2026): toda pieza visual (tarjetas que giran, pósits, citas, tablas, gráficas, ejercicios, cifras, el «Lo he leído») deja 48 px con lo de arriba y abajo (36 en el móvil). Lo pone una regla al final de <code>guias.css</code>; una pieza nueva solo tiene que entrar en su lista.</li>
             <li><strong>🔴 Nada de etiquetas «Gratis»</strong> (30-11-2026): todas las guías son gratuitas, así que ni en los apartados ni en el listado se marca nada como gratis.</li>
             <li><strong>El quiz y su logro</strong> (30-11-2026): el apartado del quiz empieza directamente con el quiz, sin antetítulo, título ni frase a la vista (el <code>&lt;h2&gt;</code> va con <code>sr-only</code>). Su logro sale con la medalla real de la pestaña Logros, así que <strong>cada guía nueva añade su icono</strong> en <code>GUIDE_BADGE_ICON_BY_SLUG</code> (<code>src/lib/logros.tsx</code>), y el icono tiene que decir lo que dice el nombre del logro: nunca el trofeo genérico.</li>
-            <li><strong>Nada blanco sobre blanco</strong> (pedido por el admin el 30-11-2026): la hoja de la guía es blanca, así que una lista de datos, una ficha o una línea de tiempo nunca va en tarjetas blancas sueltas, que se camuflan. Va en un panel de su color con su cabecera (teclita, rótulo a mano y el dato resumen) y, dentro, tarjetas blancas con borde de su color; y si compara cifras, con su barra. Modelo: el registro de paradas de Solana (<code>.sol-paradas</code>).</li>
+            <li><strong>Nada blanco sobre blanco</strong> (pedido por el admin el 30-11-2026): la hoja de la guía es blanca, así que una lista de datos, una ficha o una línea de tiempo nunca va en tarjetas blancas sueltas, que se camuflan. Va en un panel de su color con su cabecera (teclita, rótulo a mano y el dato resumen) y, dentro, tarjetas blancas con borde de su color; y si compara cifras, con su barra. El panel es común: <code>{"<PanelDatos color icono rotulo titulo>"}</code> (<code>src/components/guias/PanelDatos.tsx</code>); el CSS de la guía solo coloca lo de dentro, y nunca redibuja la caja ni la cabecera. Modelos: el registro de paradas de Solana y las etapas de Cardano.</li>
+            <li><strong>Tarjetas en pastel, cada una de un color</strong> (pedido por el admin el 03-12-2026): ni blanco puro ni todas iguales. La lista lleva la clase <code>gbc-pasteles</code> (<code>guias.css</code>), que da a cada tarjeta su terna <code>--c</code>, <code>--c-o</code> y <code>--c-s</code>; la tarjeta se pinta con <code>var(--c-s)</code> y el panel que la contiene va de un color distinto al de la primera.</li>
+            <li><strong>El capítulo: <code>{"<GuiaSeccion>"}</code></strong> (<code>src/components/guias/GuiaSeccion.tsx</code>; aprobado por el admin el 03-12-2026 sobre la guía de Cardano, que es el modelo). Es la norma para toda guía nueva, y las antiguas se van pasando una a una, cuando se revisan. Lo que pone y sus reglas:
+              <ul className="agi-list">
+                <li><strong>Un color por sección</strong> (<code>cielo</code>, <code>lila</code>, <code>menta</code>, <code>amarillo</code>, <code>coral</code>): dos secciones seguidas nunca llevan el mismo, y <code>coral</code> se guarda para la de riesgos. El color baja solo al separador del borde, al número, al antetítulo, a la raya del título, a la línea del margen y a las viñetas. Las marcas de estudio no cambian: su color tiene significado.</li>
+                <li><strong>El número</strong> (<code>n</code>), empezando por 1 y sin contar el quiz.</li>
+                <li><strong>«En una línea»</strong>: la ficha destacada del final, con borde y canto del color de la sección, la frase en letra de titular y la etiqueta a mano sobre el borde.</li>
+                <li><strong>Garabatos al margen</strong>: los pone el componente, fuera de la hoja, ya dibujados y solo en pantallas de 1.380 px o más. Nunca se añade un dibujo de fondo detrás del texto.</li>
+                <li><strong>Pegatina</strong> (<code>pegatina</code>), opcional: una de cada dos o tres secciones como mucho, de <code>public/cuaderno/</code>, y nunca en una sección de riesgos, errores, dinero o con el descargo. Sin personaje que se repita: no hay mascota. Si hace falta una pegatina nueva, se le pide al admin con el prompt base de <code>ESTILO.md</code>.</li>
+                <li>El CSS del capítulo vive en <code>guias.css</code> («El capítulo») y no se repite en el de la guía.</li>
+              </ul>
+            </li>
             <li><strong>Piezas comunes, nunca copiadas</strong> (pedido por el admin el 30-11-2026): todo lo que se repite en las guías es un componente o una regla de <code>guias.css</code>, para que un cambio en una pieza cambie en todas a la vez. Si una guía nueva necesita algo que otra ya tiene, se saca a común en vez de copiarlo.</li>
             <li><strong>Móvil primero</strong>: se comprueba a 360 px. Tablas y gráficas con su propio desplazamiento lateral; la página nunca se desborda.</li>
             <li><strong>Movimiento</strong>: con gracia y rebote, nada que parpadee y siempre con su <code>prefers-reduced-motion</code>. Las cifras que cuentan salen ya escritas en el HTML: la cuenta es un adorno, no el dato.</li>
@@ -419,8 +433,10 @@ export default function GuiasInstruccionesPage() {
           <Punto>Slug corto y descriptivo, y comprobado contra los <code>Disallow</code> de <code>robots.ts</code></Punto>
           <Punto><strong>Respuesta en el primer párrafo</strong>, con la consulta en el H1</Punto>
           <Punto>Cada H2 es una pregunta o su respuesta; un solo H1</Punto>
+          <Punto>Cada sección es un <code>GuiaSeccion</code> con su color (sin repetir el de la anterior) y su <strong>«En una línea»</strong></Punto>
+          <Punto>Listas de datos en <code>PanelDatos</code>, tarjetas con <code>gbc-pasteles</code> (ninguna en blanco puro) e interactivos en <code>Practica</code></Punto>
           <Punto>Al menos <strong>una cosa propia</strong> que no esté en los primeros resultados</Punto>
-          <Punto>Cada cifra con su <strong>fuente y su fecha</strong>; sección de riesgos escrita</Punto>
+          <Punto>Cada cifra con su <strong>fuente y su fecha</strong>, releída en la fuente primaria; sección de riesgos escrita, con cifras</Punto>
           <Punto><strong>Términos técnicos enlazados al diccionario</strong> en su primera aparición; los que faltaban, creados</Punto>
           <Punto>Enlaces a otras guías donde el texto ya las menciona, con destino comprobado</Punto>
           <Punto><strong>Dos anuncios</strong>: uno compacto antes de la mitad y la tarjeta antes del quiz, de piezas distintas, ninguno antes de la segunda sección</Punto>
@@ -457,6 +473,22 @@ export default function GuiasInstruccionesPage() {
             <li><strong>Retirar una guía</strong>: si aún está en <code>BORRADORES</code>, «Volver a borrador» en Acciones. Si ya está en <code>GUIDES</code>, se quita de <code>GUIDES</code> y se borra su carpeta entera. Si Google ya la conocía, su URL se da de alta en <code>src/lib/retiradas.ts</code> para que responda 410.</li>
           </ul>
           <p className="agi-note">No hay panel para editar guías: se gestionan en el código. Las cifras de uso (me gusta, guardados, compartidos y notas del quiz) están en Supabase, por <code>guide_slug</code>.</p>
+        </div>
+      </Seccion>
+
+      <Seccion id="revision" n="14" titulo="Revisar una guía a fondo">
+        <p className="agi-section-intro">El método con el que se rehízo la guía de Cardano el 03-12-2026, que el admin fijó como listón. Se aplica a cada borrador antes de publicarlo y a cada guía publicada cuando le toca revisión. El modelo es <code>src/app/guias/cardano/</code>.</p>
+        <div className="agi-steps">
+          <Paso n={1} titulo="Releer las reglas de hoy, no las del día en que se escribió">Este panel, el de SEO y <code>AUDITORIA-SEO.md</code>, enteros. Después, la guía pieza a pieza contra ellos: un borrador auditado antes de una regla nueva no la cumple.</Paso>
+          <Paso n={2} titulo="Hacer la hoja de datos">Se lista cada cifra, fecha y afirmación comprobable de la guía y se vuelve a leer, una a una, en su fuente primaria: la propia cadena (su explorador o su API pública), la documentación oficial, CoinGecko para precio y puesto, DefiLlama para el dinero en aplicaciones, la consulta de la DGT para lo fiscal. Lo que sostiene un cálculo se contrasta por dos vías. Lo que no se pueda comprobar se quita o se dice que es una estimación.</Paso>
+          <Paso n={3} titulo="Leer a los rivales y apuntar lo que callan">Los cinco primeros resultados en español para la consulta. La lista de lo que ninguno cuenta es el temario de lo que la guía añade.</Paso>
+          <Paso n={4} titulo="Rehacer la estructura">La respuesta arriba; una pregunta por sección; el paso a paso de lo que el lector va a hacer; «desde España» con Hacienda cuando hay dinero de por medio; los riesgos con sus cifras; y las preguntas frecuentes, visibles, al final.</Paso>
+          <Paso n={5} titulo="Poner la cuenta que nadie hace">Un cálculo propio con los datos de la hoja, con su ejemplo en números. Todo rendimiento va con lo que lo recorta: la emisión que lo paga, la comisión y el precio. La calculadora parte de las mismas cifras que el texto.</Paso>
+          <Paso n={6} titulo="Pasar el diccionario">Se enlazan los términos que existen y los que faltan se crean como ficha detallada, cada una con dos enlaces entrantes desde fichas que ya la nombran. Los que se explican en la propia frase se le listan al admin como candidatos.</Paso>
+          <Paso n={7} titulo="Vestirla con las piezas comunes"><code>GuiaSeccion</code> en cada sección, <code>PanelDatos</code> y <code>gbc-pasteles</code> para los datos, <code>Practica</code> para lo que se toca, y las marcas de estudio sobre lo importante.</Paso>
+          <Paso n={8} titulo="Poner al día lo que cuelga del texto">El quiz (que pregunte por las cifras nuevas), las constantes de las piezas interactivas, y en el catálogo: secciones, minutos, descripción, temas y <code>auditada</code>. En la cabecera del <code>page.tsx</code>, qué caduca y de dónde sale cada cifra.</Paso>
+          <Paso n={9} titulo="Auditar y cerrar">Las Fases 0 a 17, los tres guardarraíles al final, <code>check:seo</code> también sobre cada ficha nueva, y <code>TAREAS.md</code> al día.</Paso>
+          <Paso n={10} titulo="Contárselo al admin sin adornos">Qué estaba mal y cómo queda, qué no se pudo comprobar, qué se dejó fuera y por qué, y qué le toca a él: desplegar, publicar y su experiencia propia.</Paso>
         </div>
       </Seccion>
       </div>

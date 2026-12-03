@@ -1,16 +1,17 @@
 /* Guía «Qué es Cardano». Prefijo: ada-. Lo común está en ../guias.css.
    Estilo «Cuaderno de estudio» (ESTILO.md): papel sobre lavanda, color cielo de Guías. */
 
-/* ── Las cinco etapas, en fila ── */
-.ada-etapas { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 26px 0 0; padding: 0; }
+/* ── Las cinco etapas, en fila. Van dentro de un PanelDatos (guias.css):
+   la tarjeta blanca se apoya en el color del panel, nunca en el papel. ── */
+.ada-etapas { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
 .ada-etapas li {
   display: grid;
   gap: 10px;
   align-content: start;
-  padding: 18px 16px;
-  border-radius: 20px;
-  background: var(--papel);
-  box-shadow: 0 5px 0 var(--gris-o);
+  padding: 16px 14px;
+  border-radius: 18px;
+  background: var(--c-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o));
 }
 .ada-etapa-n {
   display: grid;
@@ -18,8 +19,8 @@
   width: 34px;
   height: 34px;
   border-radius: 11px;
-  background: var(--cielo);
-  box-shadow: 0 4px 0 var(--cielo-o);
+  background: var(--c);
+  box-shadow: 0 4px 0 var(--c-o);
   font-family: var(--letra-titular);
   font-size: 17px;
   font-weight: 800;
@@ -34,32 +35,15 @@
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--cielo-o);
+  color: var(--c-o);
 }
-.ada-etapa-que { font-size: 14px; font-weight: 600; line-height: 1.55; color: var(--tinta-2); }
+.ada-etapa-que { font-size: 14px; font-weight: 600; line-height: 1.55; color: var(--tinta); }
 
-/* ── Calculadora de staking: una hoja de papel ── */
-.ada-calc {
-  margin-top: 24px;
-  padding: 26px;
-  border-radius: 26px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
-}
-.ada-calc-titulo {
-  display: inline-block;
-  margin: 0 0 20px;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: var(--cielo-s);
-  color: var(--cielo-o);
-  font-size: 12.5px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+/* ── Calculadora de staking. La caja la pone <Practica>: aquí solo el contenido. ── */
+.ada-calc { display: grid; gap: 18px; }
 .ada-calc-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: end; }
 .ada-calc-campos label { display: grid; gap: 9px; }
+.ada-calc-campos .es-ancho { grid-column: 1 / -1; }
 .ada-calc-campos label > span { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 900; color: var(--tinta); }
 .ada-calc-campos label strong { font-family: var(--letra-titular); font-size: 20px; font-weight: 800; color: var(--cielo-o); font-variant-numeric: tabular-nums; }
 
@@ -84,57 +68,79 @@
 
 /* El deslizador es el común de las guías (guias.css): aquí no se redibuja. */
 
-.ada-calc-resultados { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 20px; }
+.ada-calc-resultados { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
 .ada-calc-resultados > div {
   display: grid;
   gap: 6px;
   align-content: start;
   padding: 16px 18px;
   border-radius: 18px;
-  background: var(--fondo);
-  box-shadow: 0 4px 0 var(--gris-o);
+  background: var(--c-s);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 60%, var(--gris-o));
 }
-.ada-calc-resultados .es-principal { background: var(--cielo-s); box-shadow: 0 4px 0 var(--cielo-o); }
-.ada-calc-resultados span { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.ada-calc-resultados span { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-o); }
 .ada-calc-resultados strong { font-family: var(--letra-titular); font-size: 24px; font-weight: 800; line-height: 1.1; color: var(--tinta); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.ada-calc-resultados .es-principal span { color: var(--cielo-o); }
-.ada-calc-resultados .es-principal strong { font-size: 32px; color: var(--cielo-o); }
-.ada-calc-nota { margin: 16px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+.ada-calc-resultados .es-principal strong { font-size: 32px; }
+.ada-calc-resultados small { font-size: 13.5px; font-weight: 700; line-height: 1.4; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.ada-calc-nota { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
 
-/* ── Cómo elegir un pool: cuatro pasos ── */
-.ada-pasos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
-.ada-pasos > div {
+/* ── Delegar, en cinco pasos. También dentro de un PanelDatos. ── */
+.ada-pasos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.ada-pasos li {
   position: relative;
-  padding: 20px 20px 20px 70px;
-  border-radius: 22px;
-  background: var(--papel);
-  box-shadow: 0 5px 0 var(--gris-o);
+  padding: 16px 18px 16px 64px;
+  border-radius: 18px;
+  background: var(--c-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o));
 }
+.ada-pasos li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .ada-pasos span {
   position: absolute;
-  top: 18px;
-  left: 18px;
+  top: 16px;
+  left: 16px;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: var(--cielo);
-  box-shadow: 0 4px 0 var(--cielo-o);
+  background: var(--c);
+  box-shadow: 0 4px 0 var(--c-o);
   font-family: var(--letra-titular);
   font-size: 17px;
   font-weight: 800;
   color: var(--tinta);
 }
-.ada-pasos h3 { margin: 4px 0 6px; font-family: var(--letra-titular); font-size: 19px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
-.ada-pasos p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+.ada-pasos h3 { margin: 4px 0 6px; font-family: var(--letra-titular); font-size: 18px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+.ada-pasos p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
+
+/* ── Dinero en aplicaciones: tres barras a la misma escala ── */
+.ada-barras { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ada-barras li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--c-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s));
+}
+.ada-barra-nombre { font-size: 14px; font-weight: 800; color: var(--tinta); }
+.ada-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
+.ada-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
+.ada-barras strong { min-width: 5.6em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* ── Preguntas frecuentes: cada pregunta, un h3 con aire encima ── */
+.ada-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.ada-preguntas h3:first-child { margin-top: 0; }
 
 @media (max-width: 980px) {
   .ada-etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
   .ada-etapas, .ada-pasos, .ada-calc-campos, .ada-calc-resultados { grid-template-columns: 1fr; }
-  .ada-calc { padding: 18px 16px; border-radius: 24px; }
-  .ada-pasos > div { padding: 18px 18px 18px 64px; }
-  .ada-pasos span { left: 16px; }
+  .ada-pasos li { padding: 14px 14px 14px 58px; }
+  .ada-pasos span { left: 12px; }
+  .ada-barras li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+  .ada-barra { grid-column: 1 / -1; grid-row: 2; }
 }

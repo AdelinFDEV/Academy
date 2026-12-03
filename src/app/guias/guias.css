@@ -270,7 +270,7 @@
 .gbc-wrap .gbc-body ul,
 .gbc-wrap .gbc-body ol { display: grid; gap: 10px; margin: 18px 0 0; padding-left: 1.4em; }
 .gbc-wrap .gbc-body li { line-height: 1.7; }
-.gbc-wrap .gbc-body li::marker { color: var(--cielo-o); font-weight: 900; }
+.gbc-wrap .gbc-body li::marker { color: var(--sc-o, var(--cielo-o)); font-weight: 900; }
 
 .gbc-wrap .gbc-fuente {
   margin: 12px 0 0;
@@ -1722,7 +1722,8 @@
   margin-bottom: 10px;
   padding: 2px 14px 4px 10px;
   border-radius: 999px;
-  background: var(--cielo-s);
+  background: var(--sc-s, var(--cielo-s));
+  color: var(--sc-o, var(--cielo-o));
   font-size: 21px;
 }
 .gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-ey::before {
@@ -1731,8 +1732,8 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--cielo);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cielo) 25%, transparent);
+  background: var(--sc, var(--cielo));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc, var(--cielo)) 25%, transparent);
 }
 .gbc-wrap .gbc-section:not(.gbc-interactions-section) .gbc-title::after {
   content: "";
@@ -1741,7 +1742,7 @@
   height: 6px;
   margin-top: 14px;
   border-radius: 999px;
-  background: var(--amarillo);
+  background: var(--sc, var(--amarillo));
   transform: rotate(-1.5deg);
 }
 
@@ -1758,7 +1759,7 @@
   left: 6px;
   width: 2px;
   border-radius: 2px;
-  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--cielo) 45%, var(--papel)) 0 8px, transparent 8px 14px);
+  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--sc, var(--cielo)) 45%, var(--papel)) 0 8px, transparent 8px 14px);
 }
 
 /* La marca de cada párrafo, sobre el margen. */
@@ -1946,6 +1947,174 @@
   .gbc-wrap .gbc-practica { margin-top: 30px; padding: 0 12px 14px; border-radius: 20px; }
   .gbc-wrap .gbc-practica-cab { margin-bottom: 14px; }
   .gbc-wrap .gbc-practica-ic { width: 32px; height: 32px; }
+}
+
+/* ── El capítulo (GuiaSeccion.tsx): la sección de una guía con su color, su
+   número, su resumen y sus garabatos al margen. El color baja por --sc a lo
+   que ya existía (antetítulo, raya del título, margen, viñetas): por eso esas
+   reglas leen var(--sc, …) y aquí no se repiten. ── */
+.gbc-wrap .gbc-cap { --sc: var(--cielo); --sc-o: var(--cielo-o); --sc-s: var(--cielo-s); --sc-tinta: var(--tinta); }
+.gbc-wrap .gbc-cap--coral { --sc: var(--coral); --sc-o: var(--coral-o); --sc-s: var(--coral-s); --sc-tinta: #fff; }
+.gbc-wrap .gbc-cap--menta { --sc: var(--menta); --sc-o: var(--menta-o); --sc-s: var(--menta-s); }
+.gbc-wrap .gbc-cap--amarillo { --sc: var(--amarillo); --sc-o: var(--amarillo-o); --sc-s: var(--amarillo-s); }
+.gbc-wrap .gbc-cap--lila { --sc: var(--lila); --sc-o: var(--lila-o); --sc-s: var(--lila-s); --sc-tinta: #fff; }
+
+/* El separador de color en el borde de la hoja, a la altura del título. */
+.gbc-wrap .gbc-cap::after {
+  content: "";
+  position: absolute;
+  top: clamp(36px, 5vw, 56px);
+  left: 0;
+  width: 9px;
+  height: 92px;
+  border-radius: 0 9px 9px 0;
+  background: var(--sc);
+  box-shadow: 0 4px 0 var(--sc-o);
+}
+
+.gbc-wrap .gbc-cap-cab { position: relative; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.gbc-wrap .gbc-cap-cab .gbc-ey { margin-bottom: 0; }
+.gbc-wrap .gbc-cap-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--sc);
+  box-shadow: 0 4px 0 var(--sc-o);
+  font-family: var(--letra-titular);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--sc-tinta);
+  transform: rotate(-4deg);
+}
+
+/* La pegatina, a la derecha del título. Decoración. */
+.gbc-wrap .gbc-cap-pegatina {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  transform: rotate(5deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* «En una línea»: el resumen de la sección, antes de pasar de página. Es la
+   pieza que el admin pidió destacar (03-12-2026): ficha con borde y canto del
+   color de la sección, la frase en letra de titular y la etiqueta a mano
+   montada sobre el borde, como una pestaña pegada. */
+.gbc-wrap .gbc-cap .gbc-cap-linea {
+  position: relative;
+  margin: 52px 0 6px;
+  padding: 30px 28px 24px;
+  border: 3px solid var(--sc);
+  border-radius: 24px;
+  background: var(--sc-s);
+  box-shadow: 0 7px 0 var(--sc-o);
+  font-family: var(--letra-titular);
+  font-size: clamp(1.2rem, 2.3vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+  text-wrap: balance;
+  transform: rotate(-0.4deg);
+}
+.gbc-wrap .gbc-cap-linea > span {
+  position: absolute;
+  top: -20px;
+  left: 22px;
+  padding: 3px 16px 6px;
+  border-radius: 999px;
+  background: var(--sc);
+  box-shadow: 0 4px 0 var(--sc-o);
+  font-family: var(--letra-mano);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--sc-tinta);
+  transform: rotate(-2.5deg);
+}
+
+/* Los garabatos: fuera de la hoja, en el margen de la página. Solo donde hay
+   margen de verdad; por debajo de 1380 px no existen. */
+.gbc-wrap .gbc-cap-garabatos { display: none; }
+@media (min-width: 1380px) {
+  .gbc-wrap .gbc-cap-garabatos { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .gbc-wrap .gbc-cap-garabato { position: absolute; opacity: 0.55; }
+  .gbc-wrap .gbc-cap-garabato--izq { left: -96px; }
+  .gbc-wrap .gbc-cap-garabato--der { right: -96px; }
+  .gbc-wrap .gbc-cap-garabato--0 { top: 9%; }
+  .gbc-wrap .gbc-cap-garabato--1 { top: 46%; }
+  .gbc-wrap .gbc-cap-garabato--2 { top: 80%; }
+}
+
+@media (max-width: 768px) {
+  .gbc-wrap .gbc-cap::after { top: 30px; width: 6px; height: 64px; }
+  .gbc-wrap .gbc-cap-n { width: 36px; height: 36px; border-radius: 11px; font-size: 16px; }
+  .gbc-wrap .gbc-cap--pegatina .gbc-cap-cab { min-height: 60px; padding-right: 70px; }
+  .gbc-wrap .gbc-cap-pegatina { top: 0; width: 62px; height: 62px; }
+  .gbc-wrap .gbc-cap .gbc-cap-linea { margin-top: 44px; padding: 26px 18px 18px; border-radius: 20px; }
+  .gbc-wrap .gbc-cap-linea > span { left: 14px; font-size: 22px; }
+}
+
+/* ── Los pasteles: una lista de tarjetas, cada una de un color (03-12-2026,
+   pedido por el admin: «no quiero colores tan parecidos, evita el blanco puro
+   en las tarjetas»). La lista lleva la clase `gbc-pasteles` y cada hijo recibe
+   su terna: --c (fuerte), --c-o (oscuro) y --c-s (pastel). El CSS de la guía
+   pinta la tarjeta con var(--c-s), nunca con var(--papel). ── */
+.gbc-wrap .gbc-pasteles > * { --c: var(--cielo); --c-o: var(--cielo-o); --c-s: var(--cielo-s); }
+.gbc-wrap .gbc-pasteles > :nth-child(5n + 2) { --c: var(--lila); --c-o: var(--lila-o); --c-s: var(--lila-s); }
+.gbc-wrap .gbc-pasteles > :nth-child(5n + 3) { --c: var(--menta); --c-o: var(--menta-o); --c-s: var(--menta-s); }
+.gbc-wrap .gbc-pasteles > :nth-child(5n + 4) { --c: var(--amarillo); --c-o: var(--amarillo-o); --c-s: var(--amarillo-s); }
+.gbc-wrap .gbc-pasteles > :nth-child(5n + 5) { --c: var(--coral); --c-o: var(--coral-o); --c-s: var(--coral-s); }
+
+/* ── El panel de color (PanelDatos.tsx): datos, fichas o una línea de tiempo
+   que no pueden ir en blanco sobre la hoja blanca. Fondo suave de su color,
+   cabecera con teclita, rótulo a mano y el dato resumen. Común a todas las
+   guías: dentro, cada una pone sus tarjetas con su prefijo. ── */
+.gbc-wrap .gbc-panel {
+  --pc: var(--cielo);
+  --pc-o: var(--cielo-o);
+  --pc-tinta: var(--tinta);
+  display: grid;
+  gap: 18px;
+  margin-top: 26px;
+  padding: 18px 20px 22px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--pc) 9%, var(--papel));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pc) 32%, var(--papel)), 0 5px 0 color-mix(in srgb, var(--pc) 40%, var(--gris-o));
+}
+.gbc-wrap .gbc-panel--coral { --pc: var(--coral); --pc-o: var(--coral-o); --pc-tinta: #fff; }
+.gbc-wrap .gbc-panel--menta { --pc: var(--menta); --pc-o: var(--menta-o); }
+.gbc-wrap .gbc-panel--amarillo { --pc: var(--amarillo); --pc-o: var(--amarillo-o); }
+.gbc-wrap .gbc-panel--lila { --pc: var(--lila); --pc-o: var(--lila-o); --pc-tinta: #fff; }
+
+.gbc-wrap .gbc-panel-cab { display: flex; align-items: center; gap: 12px; }
+.gbc-wrap .gbc-panel-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--pc);
+  color: var(--pc-tinta);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 3px 0 var(--pc-o);
+  transform: rotate(-6deg);
+}
+.gbc-wrap .gbc-panel-cab div { display: grid; gap: 1px; }
+.gbc-wrap .gbc-panel-cab small { font-family: var(--letra-mano); font-size: 18px; line-height: 1; color: var(--pc-o); }
+.gbc-wrap .gbc-panel-cab b { font-family: var(--letra-titular); font-size: 1.15rem; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+
+@media (max-width: 768px) {
+  .gbc-wrap .gbc-panel { padding: 14px 12px 16px; border-radius: 20px; }
+  .gbc-wrap .gbc-panel-cab b { font-size: 1rem; }
 }
 
 /* ══ El quiz, rehecho (30-11-2026, pedido por el admin: «céntralo, mejóralo
@@ -2875,13 +3044,13 @@
    lo menos 48 px con lo que tiene encima y debajo (36 px en el móvil). Va
    aquí, al final y con más peso que el margen propio de cada pieza: una pieza
    nueva solo tiene que entrar en esta lista. */
-.gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section, .gix-marca-sitio):not(:first-child) {
+.gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-panel, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section, .gix-marca-sitio):not(:first-child) {
   margin-top: 48px;
 }
-.gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section):not(:last-child) {
+.gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-panel, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section):not(:last-child) {
   margin-bottom: 48px;
 }
 @media (max-width: 640px) {
-  .gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section, .gix-marca-sitio):not(:first-child) { margin-top: 36px; }
-  .gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section):not(:last-child) { margin-bottom: 36px; }
+  .gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-panel, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section, .gix-marca-sitio):not(:first-child) { margin-top: 36px; }
+  .gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-panel, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section):not(:last-child) { margin-bottom: 36px; }
 }

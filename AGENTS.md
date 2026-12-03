@@ -14,6 +14,7 @@ Todo lo demás vive en archivos que **se leen cuando tocan**. Es deliberado: un 
 | Vas a hacer… | Lee **antes** de empezar |
 |---|---|
 | Una **guía** interactiva | `/admin/guias-instrucciones` |
+| **Revisar a fondo** una guía o un borrador antes de publicarlo | `/admin/guias-instrucciones` § «Revisar una guía a fondo»: el método de diez pasos, con Cardano de modelo |
 | **SEO** de cualquier página (guía, término, curso, ficha, hilo): cómo clasifica Google y el método | `/admin/seo-instrucciones` |
 | Un **curso de pago** nuevo, o tocar uno: temario, lecciones, exámenes, certificado, logro | [`CURSOS.md`](./CURSOS.md) — **entero, antes de empezar** |
 | Un **término del diccionario**, corto o ampliado | [`PLANTILLA-DICCIONARIO.md`](./PLANTILLA-DICCIONARIO.md) |

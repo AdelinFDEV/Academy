@@ -1,10 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { BookA, ExternalLink, X } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import { useCallback, useRef, useState } from "react";
+import FichaTermino, { type TerminoCorto } from "@/components/FichaTermino";
 import { sonar } from "@/lib/sonidos";
-import { bloquearScroll } from "@/components/trading/useVentanaMovil";
 
 /**
  * Los términos del diccionario, sin salir de la lección (08-11-2026, pedido por
@@ -20,12 +18,11 @@ import { bloquearScroll } from "@/components/trading/useVentanaMovil";
  * lección enlaza (ver la página de la lección). Un enlace a un término que no
  * esté en `terminos` se comporta como un enlace normal.
  *
- * Estilo «Cuaderno de estudio» (17-11-2026): una ficha de papel con la
- * pestaña amarilla del Diccionario y sus dos salidas como teclas. Suena al
- * abrirse (`abrir`) y al cerrarse (`cerrar`).
+ * La ficha es `FichaTermino`, la misma de toda la web: aquí solo se decide
+ * cuándo se abre. Suena al abrirse (`abrir`) y al cerrarse (`cerrar`).
  */
 
-export type TerminoCorto = { term: string; definition: string };
+export type { TerminoCorto };
 
 export default function GlosarioPopup({
   terminos,
@@ -35,7 +32,6 @@ export default function GlosarioPopup({
   children: React.ReactNode;
 }) {
   const [abierto, setAbierto] = useState<{ slug: string; t: TerminoCorto } | null>(null);
-  const tarjetaRef = useRef<HTMLDivElement>(null);
   const origenRef = useRef<HTMLElement | null>(null);
 
   const cerrar = useCallback(() => {
@@ -58,57 +54,18 @@ export default function GlosarioPopup({
     setAbierto({ slug, t });
   };
 
-  useEffect(() => {
-    if (!abierto) return;
-    // El foco entra en la ficha (en su primer botón: la equis de cerrar).
-    tarjetaRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && cerrar();
-    window.addEventListener("keydown", onKey);
-    // En <html> y en <body>: con solo <body>, la lección seguía corriendo detrás.
-    const soltar = bloquearScroll();
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      soltar();
-    };
-  }, [abierto, cerrar]);
-
   return (
     <div className="aula-glosario" onClick={alPulsar}>
       {children}
 
       {abierto && (
-        <div className="aula-glosario-velo" onClick={cerrar}>
-          <div
-            ref={tarjetaRef}
-            className="aula-glosario-tarjeta"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="aula-glosario-titulo"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Tecla color="blanca" tamano="peq" icono className="aula-glosario-x" onClick={cerrar} aria-label="Cerrar">
-              <X size={18} strokeWidth={2.6} aria-hidden="true" />
-            </Tecla>
-            <span className="aula-glosario-kicker"><BookA size={14} aria-hidden="true" /> Diccionario</span>
-            <h3 id="aula-glosario-titulo" className="aula-glosario-termino">{abierto.t.term}</h3>
-            <p className="aula-glosario-def">{abierto.t.definition}</p>
-            <div className="aula-glosario-acciones">
-              <Tecla color="blanca" tamano="peq" onClick={cerrar}>Cerrar</Tecla>
-              <Tecla
-                href={`/glosario/${abierto.slug}`}
-                target="_blank"
-                rel="noopener"
-                color="amarillo"
-                tamano="peq"
-                prefetch={false}
-                onClick={() => setAbierto(null)}
-              >
-                Ver explicación detallada <ExternalLink size={14} strokeWidth={2.6} aria-hidden="true" />
-              </Tecla>
-            </div>
-            <p className="aula-glosario-nota">La explicación detallada se abre en otra pestaña: tu lección sigue aquí.</p>
-          </div>
-        </div>
+        <FichaTermino
+          slug={abierto.slug}
+          termino={abierto.t}
+          onCerrar={cerrar}
+          onAbrirFicha={() => setAbierto(null)}
+          nota="Se abre en otra pestaña: tu lección sigue aquí."
+        />
       )}
     </div>
   );

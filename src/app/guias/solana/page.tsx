@@ -14,6 +14,7 @@ import Termino from "@/components/Termino";
 import Anotacion from "@/components/cuaderno/Anotacion";
 import Postit from "@/components/cuaderno/Postit";
 import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
+import PanelDatos from "@/components/guias/PanelDatos";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideSolanaCostes from "./GuideSolanaCostes";
 import GuideSolanaQuiz from "./GuideSolanaQuiz";
@@ -213,14 +214,12 @@ export default async function SolanaPage() {
               blancas que se camuflaban con la hoja). Panel coral con el total,
               una línea de tiempo con el año en cada nodo y, en cada parada,
               una barra que compara lo que duró con la más larga. */}
-          <div className="sol-paradas">
-            <div className="sol-paradas-cab">
-              <span className="sol-paradas-ic" aria-hidden="true"><PowerOff size={20} strokeWidth={2.6} /></span>
-              <div>
-                <small>Registro de paradas</small>
-                <b>{CAIDAS.length} paradas · {HORAS_TOTALES.toLocaleString("es-ES")} h sin funcionar</b>
-              </div>
-            </div>
+          <PanelDatos
+            color="coral"
+            icono={<PowerOff size={20} strokeWidth={2.6} />}
+            rotulo="Registro de paradas"
+            titulo={<>{CAIDAS.length} paradas · {HORAS_TOTALES.toLocaleString("es-ES")} h sin funcionar</>}
+          >
             <ol className="sol-paradas-lista">
               {CAIDAS.map((c) => {
                 const h = horasDe(c.horas);
@@ -239,7 +238,7 @@ export default async function SolanaPage() {
                 );
               })}
             </ol>
-          </div>
+          </PanelDatos>
           <p className="gbc-fuente">
             Duración aproximada de cada parada completa, según los informes de incidencias publicados por Solana.
             No se incluyen los episodios de lentitud en los que la red siguió funcionando.
@@ -311,14 +310,12 @@ export default async function SolanaPage() {
               fichas sueltas). Un panel con su cabecera, la operación en una
               línea y tres barras a la misma escala: lo que paga el staking,
               cuánto de eso es solo SOL nuevo y lo que queda de verdad. */}
-          <div className="sol-cuenta">
-            <div className="sol-cuenta-cab">
-              <span className="sol-cuenta-ic" aria-hidden="true"><Scale size={20} strokeWidth={2.6} /></span>
-              <div>
-                <small>La cuenta que casi nunca se enseña</small>
-                <b>Lo que rinde el staking, de verdad</b>
-              </div>
-            </div>
+          <PanelDatos
+            color="cielo"
+            icono={<Scale size={20} strokeWidth={2.6} />}
+            rotulo="La cuenta que casi nunca se enseña"
+            titulo="Lo que rinde el staking, de verdad"
+          >
             <p className="sol-cuenta-op" aria-label="5,3 % menos 3,7 % igual a 1,6 %">
               <span className="es-paga">≈ 5,3 %</span>
               <i aria-hidden="true">−</i>
@@ -343,7 +340,7 @@ export default async function SolanaPage() {
                 <strong><Anotacion tipo="circle" junta retraso={300}>≈ 1,6 %</Anotacion></strong>
               </li>
             </ul>
-          </div>
+          </PanelDatos>
           <div className="gbc-body" style={{ marginTop: 22 }}>
             <p>
               <SimboloEstudio tipo="estrella" color="naranja" margen semilla={12} animar={false} />

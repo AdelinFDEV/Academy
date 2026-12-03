@@ -111,9 +111,8 @@ export function calcularDCA(compras: CompraDCA[], precioActual: number): Resumen
 /**
  * Precio de Bitcoin en dólares, de CoinGecko.
  *
- * Cinco minutos de caché, el mismo intervalo que usa el Radar: son datos de
- * orientación, no de ejecución, y CoinGecko limita las llamadas del plan
- * gratuito. Devuelve `null` si falla — quien llama decide qué enseñar, pero
+ * Cinco minutos de caché: son datos de orientación, no de ejecución, y
+ * CoinGecko limita las llamadas del plan gratuito. Devuelve `null` si falla — quien llama decide qué enseñar, pero
  * nunca un precio inventado.
  */
 export async function precioBitcoin(): Promise<number | null> {

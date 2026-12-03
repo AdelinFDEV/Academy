@@ -160,6 +160,7 @@ fondo**: lo importante marcado, lo demás limpio. La referencia es `src/app/guia
 - Piezas en `src/components/cuaderno/`: `Anotacion`, `SimboloEstudio` (+ `Llave`), `TrazoVisible`,
   `Postit`, `colores.ts`. Referencia visual en `disenos/sistema.html`.
 - **Todo texto explicativo NUEVO** (guía, ficha, lección) se escribe ya con sus marcas.
+- **En las guías, el marco de cada sección es `GuiaSeccion`** (color por sección, número, «En una línea», garabatos al margen y pegatina opcional) y las tarjetas van en pasteles distintos con `gbc-pasteles`, nunca en blanco puro. Aprobado el 03-12-2026; las reglas, en `/admin/guias-instrucciones` § «Diseño».
 
 ## Las librerías del estilo
 
@@ -409,6 +410,12 @@ naranjas, pasada al cuaderno:
   con contorno de rotulador y una flechita (pedido por el admin el 18-11-2026).
 - **Fondo blanco**, puro o casi (como mucho, una cuadrícula muy tenue): así el titular y el dibujo
   destacan y todas las guías se reconocen como familia (pedido por el admin el 18-11-2026).
+
+**Con el prompt se entrega siempre el logo** (pedido por el admin el 03-12-2026: «siempre busca el logo
+en internet y dámelo, para pasárselo y así la portada sale más fiel»). Si la portada es de un proyecto,
+se descarga su logo **de la web oficial del proyecto** (su página de marca o de prensa), se deja el
+símbolo solo, en PNG sobre blanco, en `disenos/logos/<slug>.png`, y se le envía al admin junto al prompt.
+El prompt empieza entonces con: «Use the attached image ONLY as the exact logo to draw on the coin.»
 
 El prompt pide el texto **exacto, en español y con sus tildes**; hay que revisar que salgan bien la Ñ,
 las tildes y el logo, y regenerar si no. Se convierte a `public/guias/<slug>-cuaderno.webp` (1600 px de
