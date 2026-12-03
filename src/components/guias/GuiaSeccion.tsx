@@ -19,9 +19,10 @@ import SimboloEstudio, { type TipoSimbolo } from "@/components/cuaderno/SimboloE
  *  · Un hueco opcional para una pegatina junto al título.
  *
  * Los topes los pone el componente para no acabar en cómic (estilo descartado):
- * un color por sección, tres garabatos, una pegatina como mucho. Y las reglas
- * de las pegatinas siguen valiendo: pocas (una cada dos o tres secciones) y
- * nunca en una sección de riesgos, errores, dinero o con el descargo.
+ * un color por sección, tres garabatos, una pegatina como mucho por sección.
+ * Y la regla de las pegatinas (admin, 03-12-2026): cada guía lleva entre 2 y
+ * 4, mejor nuevas o en otra postura que repetidas, y nunca en una sección de
+ * riesgos, errores, dinero o con el descargo.
  *
  * Estilos en src/app/guias/guias.css («El capítulo»).
  */

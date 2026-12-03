@@ -160,7 +160,7 @@ fondo**: lo importante marcado, lo demás limpio. La referencia es `src/app/guia
 - Piezas en `src/components/cuaderno/`: `Anotacion`, `SimboloEstudio` (+ `Llave`), `TrazoVisible`,
   `Postit`, `colores.ts`. Referencia visual en `disenos/sistema.html`.
 - **Todo texto explicativo NUEVO** (guía, ficha, lección) se escribe ya con sus marcas.
-- **En las guías, el marco de cada sección es `GuiaSeccion`** (color por sección, número, «En una línea», garabatos al margen y pegatina opcional) y las tarjetas van en pasteles distintos con `gbc-pasteles`, nunca en blanco puro. Aprobado el 03-12-2026; las reglas, en `/admin/guias-instrucciones` § «Diseño».
+- **En las guías, el marco de cada sección es `GuiaSeccion`** (color por sección, número, «En una línea», garabatos al margen y pegatina; cada guía lleva entre 2 y 4, mejor nuevas o en otra postura que repetidas) y las tarjetas van en pasteles distintos con `gbc-pasteles`, nunca en blanco puro. Aprobado el 03-12-2026; las reglas, en `/admin/guias-instrucciones` § «Diseño».
 
 ## Las librerías del estilo
 

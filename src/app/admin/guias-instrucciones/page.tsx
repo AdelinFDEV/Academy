@@ -385,7 +385,7 @@ export default function GuiasInstruccionesPage() {
                 <li><strong>El número</strong> (<code>n</code>), empezando por 1 y sin contar el quiz.</li>
                 <li><strong>«En una línea»</strong>: la ficha destacada del final, con borde y canto del color de la sección, la frase en letra de titular y la etiqueta a mano sobre el borde.</li>
                 <li><strong>Garabatos al margen</strong>: los pone el componente, fuera de la hoja, ya dibujados y solo en pantallas de 1.380 px o más. Nunca se añade un dibujo de fondo detrás del texto.</li>
-                <li><strong>Pegatina</strong> (<code>pegatina</code>), opcional: una de cada dos o tres secciones como mucho, de <code>public/cuaderno/</code>, y nunca en una sección de riesgos, errores, dinero o con el descargo. Sin personaje que se repita: no hay mascota. <strong>Cada pegatina tiene que ver con lo que cuenta su sección, y no se repiten las mismas de guía en guía</strong> (pedido por el admin el 03-12-2026): si no hay una que encaje, no se pone una genérica; se le pide una nueva al admin, con el prompt base de <code>ESTILO.md</code> completo y la escena pensada para esa guía.</li>
+                <li><strong>Pegatinas: entre 2 y 4 en cada guía, siempre</strong> (regla fijada por el admin el 03-12-2026: «de una vez por todas»). Ni menos de dos ni más de cuatro, en la prop <code>pegatina</code> de sus secciones: una por sección como mucho, repartidas a lo largo de la guía y no en secciones seguidas. <strong>Lo preferible es crearlas nuevas para la guía</strong>, o pedir una que ya existe <strong>en otra postura</strong>; reutilizar tal cual una de <code>public/cuaderno/</code> se puede, pero es el último recurso. Cada una tiene que ver con lo que cuenta su sección. Se le piden al admin al montar la guía, sin esperar a que lo diga: el prompt base de <code>ESTILO.md</code> completo y en inglés, con la escena pensada para esa sección. Nunca en una sección de riesgos, errores, dinero o con el descargo. Sin personaje que se repita de guía en guía: no hay mascota. Una guía con menos de dos no está terminada.</li>
                 <li>El CSS del capítulo vive en <code>guias.css</code> («El capítulo») y no se repite en el de la guía.</li>
               </ul>
             </li>
@@ -434,6 +434,7 @@ export default function GuiasInstruccionesPage() {
           <Punto><strong>Respuesta en el primer párrafo</strong>, con la consulta en el H1</Punto>
           <Punto>Cada H2 es una pregunta o su respuesta; un solo H1</Punto>
           <Punto>Cada sección es un <code>GuiaSeccion</code> con su color (sin repetir el de la anterior) y su <strong>«En una línea»</strong></Punto>
+          <Punto><strong>Entre 2 y 4 pegatinas</strong>, mejor nuevas o en otra postura que repetidas, cada una ligada a su sección</Punto>
           <Punto>Listas de datos en <code>PanelDatos</code>, tarjetas con <code>gbc-pasteles</code> (ninguna en blanco puro) e interactivos en <code>Practica</code></Punto>
           <Punto>Al menos <strong>una cosa propia</strong> que no esté en los primeros resultados</Punto>
           <Punto>Cada cifra con su <strong>fuente y su fecha</strong>, releída en la fuente primaria; sección de riesgos escrita, con cifras</Punto>
