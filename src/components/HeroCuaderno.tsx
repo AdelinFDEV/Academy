@@ -57,7 +57,7 @@ const pct = (n: number) => `${n >= 0 ? "+" : ""}${n.toFixed(1).replace(".", ",")
  * · El altavoz para silenciar los sonidos vive en la barra (SiteNav), que
  *   sale en todas las páginas.
  * · Con sesión (18-11-2026) le habla a quien vuelve: saludo con su nombre,
- *   «Ir a mi dashboard» en vez de «Empezar gratis» y, en la mesa, sus tres
+ *   «Mi Diario» y «Portfolio» en vez de los botones de registro y, en la mesa, sus tres
  *   herramientas (Diario, Portfolio y Cursos) en lugar de las tarjetas que
  *   giran. El <h1> no cambia. Sin sesión, que es lo que ve Google, el hero es
  *   el de siempre.
@@ -142,8 +142,11 @@ export default function HeroCuaderno({ guias, terminos, cursos, sesion, portfoli
               </p>
               <div className="hc-acciones">
                 <PositGrafico />
-                <Tecla href="/dashboard" tamano="grande">Ir a mi dashboard</Tecla>
-                <Tecla href="/guias" color="blanca" tamano="grande" className="hc-ver-cursos hc-ver-guias">Ver guías</Tecla>
+                {/* Con sesión (03-12-2026, pedido por el admin): las dos piezas de
+                    pago, con o sin Premium. El destino lo decide el catálogo: quien
+                    es Premium abre la herramienta y quien no, su ficha pública. */}
+                <Tecla href={destinoPorRuta("/dashboard/trading", { logueado: true, premium: sesion.premium })} tamano="grande">Mi Diario</Tecla>
+                <Tecla href={destinoPorRuta("/portfolio", { logueado: true, premium: sesion.premium })} color="blanca" tamano="grande" className="hc-ver-cursos hc-ver-guias">Portfolio</Tecla>
               </div>
             </>
           ) : (

@@ -1,0 +1,478 @@
+/* El Diario de Trading y el Portfolio Adelin en la portada (sin sesión).
+   Prefijo: hp-. Componente: HerramientasPagoHome.tsx. Estilo «Cuaderno de
+   estudio» (ESTILO.md): Diario azul, Portfolio menta. Cada herramienta es un
+   OBJETO del cuaderno (una hoja de libreta y un álbum de cromos), no una
+   tarjeta con datos. */
+.hp {
+  padding: clamp(1rem, 3vw, 2rem) clamp(0.6rem, 2vw, 1.25rem) clamp(2.5rem, 6vw, 4rem);
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--letra-texto);
+  color-scheme: light;
+  overflow-x: clip;
+}
+/* La hoja blanca que sostiene la sección entera (04-12-2026, pedido por el
+   admin), la misma de los cursos y del foro: con su canto. */
+.hp-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem) clamp(2.75rem, 5vw, 3.75rem);
+  border-radius: 40px;
+  background: var(--papel);
+  box-shadow: 0 6px 0 var(--gris);
+}
+.hp-cabecera { margin-bottom: clamp(2.5rem, 5vw, 3.75rem); }
+.hp-nota {
+  margin: 0;
+  font-family: var(--letra-mano);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--tinta-2);
+  rotate: -1.5deg;
+  transform-origin: left center;
+}
+.hp-titulo {
+  margin: 0.35rem 0 0;
+  font-family: var(--letra-titular);
+  font-size: clamp(2.1rem, 4.6vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+}
+/* Dos pasadas de rotulador, cada una del color de su herramienta. */
+.hp-marca {
+  padding: 0 0.12em;
+  border-radius: 0.2em 0.5em 0.25em 0.45em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.hp-marca--azul { background: linear-gradient(transparent 12%, color-mix(in srgb, var(--azul) 26%, var(--papel)) 12% 90%, transparent 90%); }
+.hp-marca--menta { background: linear-gradient(transparent 12%, color-mix(in srgb, var(--menta) 42%, var(--papel)) 12% 90%, transparent 90%); }
+
+/* ── La mesa: dos mitades que no son gemelas ── */
+.hp-mesa {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+/* Cada herramienta, sobre su hoja (04-12-2026, el admin: «el texto parece
+   escrito sobre nada»). Una hoja en el pastel de su color, con borde y canto,
+   que sostiene el texto y el objeto. Su nombre es la PESTAÑA de la hoja, como
+   la de un separador de carpeta: pegada al borde de arriba, sin canto ni
+   giro, para que no parezca una tecla que se pulsa. */
+.hp-lado {
+  --c: var(--azul);
+  --c-o: var(--azul-o);
+  --c-s: var(--azul-s);
+  position: relative;
+  display: grid;
+  gap: clamp(2.25rem, 4vw, 3rem);
+  min-width: 0;
+  margin-top: 40px;
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 2.6vw, 2.25rem) clamp(2rem, 3.4vw, 2.75rem);
+  border: 3px solid var(--c);
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--c-s) 70%, var(--papel));
+  /* Canto y sombra suaves (04-12-2026, pedido por el admin): la hoja es el
+     fondo; quien pesa es el objeto de dentro. */
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 45%, var(--c-s)), 0 22px 34px -30px rgba(29, 27, 51, 0.22);
+}
+.hp-lado--diario { border-top-left-radius: 0; }
+.hp-lado--portfolio { --c: var(--menta); --c-o: var(--menta-o); --c-s: var(--menta-s); margin-top: clamp(40px, 7vw, 96px); border-top-right-radius: 0; }
+
+.hp-texto { display: grid; justify-items: start; gap: 14px; }
+.hp-etiqueta {
+  position: absolute;
+  bottom: 100%;
+  left: -3px;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 16px 16px 0 0;
+  background: var(--c);
+  font-family: var(--letra-titular);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+/* La del Portfolio, a la derecha (a la izquierda asoma su pegatina); y sobre
+   menta, texto en tinta: el blanco no llega al contraste. */
+.hp-lado--portfolio .hp-etiqueta { left: auto; right: -3px; color: var(--tinta); }
+.hp-lado-titulo {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--letra-titular);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--tinta);
+}
+/* Subrayado a rotulador, ondulado. */
+.hp-raya {
+  text-decoration: underline wavy var(--c);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+.hp-frase { margin: 0; max-width: 44ch; font-size: 1.05rem; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+.hp-accion { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 8px; }
+.hp-accion-nota { display: inline-flex; align-items: center; gap: 4px; font-family: var(--letra-mano); font-size: 1.45rem; line-height: 1; color: var(--c-o); rotate: -2deg; }
+
+.hp-objeto { position: relative; min-width: 0; }
+
+.hp-pegatina { position: absolute; z-index: 3; width: clamp(96px, 11vw, 132px); height: auto; pointer-events: none; user-select: none; }
+.hp-pegatina--diario { top: -46px; right: -14px; rotate: 9deg; }
+.hp-pegatina--portfolio { top: -52px; left: -18px; rotate: -8deg; }
+
+/* ══════════ La hoja de libreta del Diario ══════════ */
+.hp-libreta {
+  position: relative;
+  display: grid;
+  gap: 0;
+  /* Abajo, sitio de sobra: el pósit pisa el borde sin tapar el gráfico ni el sello. */
+  padding: 26px clamp(18px, 3vw, 30px) 62px clamp(58px, 7vw, 76px);
+  border: 3px solid var(--tinta);
+  border-radius: 14px 26px 26px 14px;
+  /* El margen coral y los renglones, cada 44 px: las líneas de texto van a su compás. */
+  background:
+    linear-gradient(90deg, transparent 44px, color-mix(in srgb, var(--coral) 55%, var(--papel)) 44px 46px, transparent 46px),
+    repeating-linear-gradient(transparent 0 43px, color-mix(in srgb, var(--azul) 26%, var(--papel)) 43px 44px),
+    color-mix(in srgb, var(--azul-s) 55%, var(--papel));
+  box-shadow: 0 9px 0 var(--azul-o), 0 30px 44px -26px rgba(29, 27, 51, 0.5);
+  rotate: -2deg;
+  transition: rotate 0.45s var(--muelle, cubic-bezier(0.34, 1.8, 0.5, 1)), translate 0.45s var(--muelle, cubic-bezier(0.34, 1.8, 0.5, 1));
+}
+/* Las anillas: una columna de agujeros con su alambre. */
+.hp-anillas {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 12px;
+  width: 22px;
+  background:
+    radial-gradient(circle at 11px 11px, var(--papel) 0 6px, var(--tinta) 6px 8.5px, transparent 9px) 0 0 / 22px 34px repeat-y;
+}
+.hp-anillas::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -15px;
+  width: 26px;
+  background: radial-gradient(ellipse at 13px 11px, transparent 0 7px, var(--tinta-2) 7px 9.5px, transparent 10px) 0 0 / 26px 34px repeat-y;
+  clip-path: inset(0 9px 0 0);
+}
+
+.hp-lib-fecha { margin: 0 0 6px; font-family: var(--letra-mano); font-size: 1.5rem; line-height: 38px; color: var(--azul-o); }
+.hp-lib-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 44px; margin: 0; }
+.hp-lib-mano { font-family: var(--letra-mano); font-size: 1.55rem; line-height: 1.1; color: var(--tinta); }
+.hp-lib-mano b { font-weight: 700; color: var(--azul-o); }
+.hp-lib-par { font-family: var(--letra-titular); font-size: 1.7rem; font-weight: 800; line-height: 1; letter-spacing: -0.01em; color: var(--tinta); }
+.hp-lib-largo {
+  padding: 3px 12px 4px;
+  border: 2.5px solid var(--menta-o);
+  border-radius: 999px 14px 999px 14px;
+  background: var(--menta-s);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--menta-o);
+  rotate: -3deg;
+}
+
+/* Las cuatro caras del ánimo: una, rodeada a rotulador. */
+.hp-lib-animo { padding: 8px 0 10px; }
+.hp-caras { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.hp-cara-caja { --k: var(--amarillo); position: relative; display: grid; justify-items: center; gap: 2px; padding: 5px 8px 4px; font-size: 11.5px; font-weight: 800; color: var(--tinta-2); opacity: 0.6; }
+.hp-cara-caja--4 { --k: var(--menta); }
+.hp-cara-caja--3 { --k: var(--amarillo); }
+.hp-cara-caja--2 { --k: var(--naranja); }
+.hp-cara-caja--1 { --k: var(--coral); }
+.hp-cara { width: 34px; height: 34px; }
+.hp-cara circle { fill: color-mix(in srgb, var(--k) 55%, var(--papel)); stroke: var(--tinta); stroke-width: 1.7; }
+.hp-cara path { fill: none; stroke: var(--tinta); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hp-cara .hp-cara-boca--abierta { fill: var(--papel); }
+.hp-cara-caja.es-elegida { opacity: 1; color: var(--tinta); }
+.hp-cara-caja.es-elegida::after {
+  content: "";
+  position: absolute;
+  inset: -3px -4px -2px;
+  border: 3px solid var(--naranja);
+  border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%;
+  rotate: -5deg;
+}
+
+/* El gráfico pegado con celo y el sello del resultado. */
+.hp-lib-pie { display: flex; align-items: center; justify-content: space-between; gap: clamp(18px, 4vw, 40px); margin-top: 30px; }
+.hp-foto {
+  position: relative;
+  flex: 1 1 0;
+  max-width: 230px;
+  padding: 8px 8px 10px;
+  border: 2.5px solid var(--tinta);
+  border-radius: 8px;
+  background: var(--amarillo-s);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--amarillo) 70%, var(--gris-o));
+  rotate: 2.5deg;
+}
+.hp-foto svg { display: block; width: 100%; height: 84px; }
+.hp-celo {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 74px;
+  height: 22px;
+  margin-left: -37px;
+  background: repeating-linear-gradient(115deg, color-mix(in srgb, var(--coral) 60%, var(--papel)) 0 7px, color-mix(in srgb, var(--coral) 32%, var(--papel)) 7px 14px);
+  opacity: 0.9;
+  rotate: -4deg;
+}
+.hp-foto-entrada { stroke: var(--tinta-2); stroke-width: 1.4; stroke-dasharray: 4 4; }
+.hp-vela line { stroke: var(--tinta); stroke-width: 1.6; stroke-linecap: round; }
+.hp-vela rect { stroke: var(--tinta); stroke-width: 1.6; }
+.hp-vela--sube rect { fill: var(--menta); }
+.hp-vela--baja rect { fill: var(--coral); }
+
+.hp-sello {
+  flex: none;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 118px;
+  height: 118px;
+  border: 4px double var(--sube);
+  border-radius: 50%;
+  color: var(--sube);
+  rotate: -11deg;
+  /* La tinta de un sello nunca sale entera. */
+  mask-image: radial-gradient(circle at 30% 28%, rgba(0, 0, 0, 0.75), #000 46%);
+  -webkit-mask-image: radial-gradient(circle at 30% 28%, rgba(0, 0, 0, 0.75), #000 46%);
+}
+.hp-sello small { font-size: 10.5px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
+.hp-sello b { font-family: var(--letra-titular); font-size: 1.75rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+
+/* El pósit: lo que el diario te cuenta después. */
+.hp-posit {
+  position: relative;
+  z-index: 2;
+  width: min(82%, 330px);
+  margin: -30px 6px 0 auto;
+  padding: 16px 18px 18px;
+  border-radius: 4px 4px 22px 4px;
+  background: var(--amarillo);
+  box-shadow: 0 7px 0 color-mix(in srgb, var(--amarillo-o) 55%, var(--amarillo)), 0 20px 26px -18px rgba(29, 27, 51, 0.5);
+  font-family: var(--letra-mano);
+  font-size: 1.5rem;
+  line-height: 1.12;
+  color: var(--tinta);
+  rotate: 3deg;
+}
+.hp-posit span { display: block; margin-bottom: 4px; font-family: var(--letra-texto); font-size: 12px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; color: var(--amarillo-o); }
+.hp-posit b { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* ══════════ El álbum de cromos del Portfolio ══════════ */
+.hp-album {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 30px);
+  border: 3px solid var(--tinta);
+  border-radius: 28px;
+  background:
+    radial-gradient(color-mix(in srgb, var(--menta) 40%, var(--menta-s)) 1.6px, transparent 1.8px) 0 0 / 20px 20px,
+    var(--menta-s);
+  box-shadow: 0 9px 0 var(--menta-o), 0 30px 44px -26px rgba(29, 27, 51, 0.5);
+  rotate: 1.6deg;
+  transition: rotate 0.45s var(--muelle, cubic-bezier(0.34, 1.8, 0.5, 1)), translate 0.45s var(--muelle, cubic-bezier(0.34, 1.8, 0.5, 1));
+}
+.hp-album-titulo { margin: 0; padding-left: clamp(84px, 10vw, 118px); font-family: var(--letra-mano); font-size: 1.9rem; line-height: 1; color: var(--menta-o); rotate: -1.5deg; }
+
+.hp-cromos-caja { padding: 16px 16px 14px; border: 2.5px dashed var(--menta-o); border-radius: 20px; background: color-mix(in srgb, var(--papel) 55%, var(--menta-s)); }
+.hp-cromos { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.hp-cromo {
+  --k: var(--naranja);
+  --k-o: var(--naranja-o);
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 2.5px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--k);
+  box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--papel) 45%, var(--k)), 0 4px 0 var(--k-o);
+  font-family: var(--letra-titular);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--tinta);
+}
+.hp-cromo:nth-child(3n + 1) { rotate: -7deg; }
+.hp-cromo:nth-child(3n + 2) { rotate: 5deg; translate: 0 3px; }
+.hp-cromo:nth-child(3n + 3) { rotate: -2deg; }
+.hp-cromo--lila { --k: var(--lila); --k-o: var(--lila-o); }
+.hp-cromo--cielo { --k: var(--cielo); --k-o: var(--cielo-o); }
+.hp-cromo--amarillo { --k: var(--amarillo); --k-o: var(--amarillo-o); }
+.hp-cromo--coral { --k: var(--coral); --k-o: var(--coral-o); }
+.hp-cromo--azul { --k: color-mix(in srgb, var(--azul) 55%, var(--papel)); --k-o: var(--azul-o); }
+.hp-cromo--mas { --k: var(--papel); --k-o: var(--gris-o); font-size: 1.05rem; }
+.hp-cromos-nota { margin: 14px 0 0; font-weight: 700; line-height: 1.4; color: var(--tinta); }
+.hp-cromos-nota b { font-family: var(--letra-titular); font-size: 1.5em; font-weight: 800; line-height: 1; }
+.hp-cromos-nota span { font-family: var(--letra-mano); font-size: 1.45em; line-height: 1; color: var(--menta-o); }
+
+.hp-album-pie { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 30px); align-items: end; padding-top: 14px; }
+.hp-album-pie > :only-child { grid-column: 1 / -1; }
+
+/* La etiqueta colgada con la rentabilidad (rehecha el 04-12-2026: el recorte
+   en pico se comía el borde). Una etiqueta de cartón entera, con su canto, su
+   ojal y el cordel que sube hasta la caja de los cromos. */
+.hp-colgante {
+  --r: var(--sube);
+  --k: var(--menta);
+  --k-o: var(--menta-o);
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 30px 20px 16px;
+  border: 2.5px solid var(--tinta);
+  border-radius: 22px 22px 16px 16px;
+  background: color-mix(in srgb, var(--menta-s) 45%, var(--papel));
+  box-shadow: 0 6px 0 var(--k-o);
+  rotate: -3deg;
+  transform-origin: 50% 0;
+}
+.hp-colgante.es-baja { --r: var(--baja); --k: var(--coral); --k-o: var(--coral-o); background: var(--coral-s); }
+/* El ojal, arriba y centrado. */
+.hp-colgante-ojal {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
+  border: 2.5px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--menta-s);
+}
+/* El cordel: sale del ojal y sube. */
+.hp-colgante-ojal::before {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 16px;
+  height: 34px;
+  margin-left: -1px;
+  border-left: 2.5px solid var(--tinta);
+  border-top: 2.5px solid var(--tinta);
+  border-radius: 14px 0 0 0;
+  rotate: 8deg;
+  transform-origin: 0 100%;
+}
+.hp-colgante strong { font-family: var(--letra-titular); font-size: clamp(2.1rem, 3.8vw, 2.9rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: var(--r); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hp-colgante span { font-size: 12px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; color: var(--k-o); }
+.hp-colgante em {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 2px dashed color-mix(in srgb, var(--k) 55%, var(--papel));
+  font-family: var(--letra-mano);
+  font-size: 1.35rem;
+  font-style: normal;
+  line-height: 1.05;
+  color: var(--tinta);
+}
+
+/* Las compras de Bitcoin: un tarro que se va llenando, moneda a moneda. */
+.hp-hucha { display: grid; gap: 14px; min-width: 0; }
+.hp-hucha p { margin: 0; font-size: 0.95rem; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+.hp-hucha p b { font-family: var(--letra-titular); font-size: 1.9em; font-weight: 800; line-height: 1; }
+.hp-hucha p span { display: block; margin-top: 2px; font-family: var(--letra-mano); font-size: 1.4em; font-weight: 400; line-height: 1; color: var(--menta-o); }
+.hp-moneditas {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  gap: 4px;
+  min-height: 74px;
+  padding: 12px 12px 12px;
+  border: 2.5px solid var(--tinta);
+  border-radius: 10px 10px 22px 22px;
+  background: color-mix(in srgb, var(--papel) 60%, var(--menta-s));
+  box-shadow: 0 5px 0 var(--menta-o);
+}
+/* La tapa del tarro. */
+.hp-moneditas::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 10%;
+  right: 10%;
+  height: 10px;
+  border: 2.5px solid var(--tinta);
+  border-radius: 6px;
+  background: var(--naranja);
+}
+.hp-moneditas i { width: 14px; height: 14px; border: 2px solid var(--tinta); border-radius: 50%; background: var(--naranja); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--papel) 40%, var(--naranja)); }
+.hp-moneditas i:nth-child(4n + 2) { background: var(--amarillo); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--papel) 45%, var(--amarillo)); }
+.hp-moneditas i:nth-child(3n) { translate: 0 1px; }
+
+/* Con el ratón encima, el objeto se endereza y se levanta un poco. */
+@media (hover: hover) {
+  .hp-objeto:hover .hp-libreta,
+  .hp-objeto:hover .hp-album { rotate: 0deg; translate: 0 -6px; }
+}
+
+@media (max-width: 900px) {
+  /* En una columna (repaso del móvil, 04-12-2026): más aire entre las dos
+     herramientas y, dentro de cada una, entre el texto y su objeto, para que
+     la pegatina que asoma por arriba no pise la nota a mano del botón. */
+  .hp-mesa { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .hp-lado { gap: 4.75rem; }
+  .hp-texto { gap: 16px; }
+  .hp-accion { margin-top: 12px; gap: 14px; }
+  .hp-lado--portfolio { margin-top: 40px; }
+  /* En el móvil, el texto primero en las dos. */
+  .hp-lado--portfolio .hp-texto { order: -1; }
+  .hp-lado-titulo { max-width: 18ch; }
+}
+@media (max-width: 520px) {
+  .hp-libreta { padding: 22px 14px 54px 50px; rotate: -1.2deg; background-size: auto; }
+  .hp-libreta { background:
+    linear-gradient(90deg, transparent 38px, color-mix(in srgb, var(--coral) 55%, var(--papel)) 38px 40px, transparent 40px),
+    repeating-linear-gradient(transparent 0 43px, color-mix(in srgb, var(--azul) 26%, var(--papel)) 43px 44px),
+    color-mix(in srgb, var(--azul-s) 55%, var(--papel)); }
+  .hp-anillas { left: 8px; }
+  .hp-lib-par { font-size: 1.4rem; }
+  .hp-lib-mano { font-size: 1.35rem; }
+  .hp-cara { width: 28px; height: 28px; }
+  .hp-cara-caja { padding: 4px 4px 3px; font-size: 10.5px; }
+  .hp-sello { width: 96px; height: 96px; }
+  .hp-sello b { font-size: 1.4rem; }
+  .hp-pegatina--diario { top: -44px; right: -4px; width: 84px; }
+  .hp-pegatina--portfolio { top: -46px; left: -6px; width: 84px; }
+  .hp-cabecera { margin-bottom: 1.75rem; }
+  .hp-inner { padding: 26px 12px 34px; border-radius: 28px; }
+  .hp-cabecera { padding-inline: 6px; }
+  .hp-lado { padding: 26px 14px 30px; border-radius: 24px; }
+  .hp-lado--diario { border-top-left-radius: 0; }
+  .hp-lado--portfolio { border-top-right-radius: 0; }
+  .hp-accion-nota { font-size: 1.3rem; }
+  .hp-album { gap: 22px; }
+  .hp-cromos { gap: 12px; }
+  .hp-cromos-nota { margin-top: 18px; }
+  .hp-album-pie { gap: 30px; padding-top: 26px; }
+  .hp-hucha { gap: 22px; }
+  .hp-lib-pie { margin-top: 26px; }
+  .hp-posit { margin-top: -26px; }
+  .hp-album { rotate: 1deg; padding: 18px 14px; }
+  .hp-album-titulo { padding-left: 76px; font-size: 1.6rem; }
+  .hp-cromo { width: 46px; height: 46px; font-size: 1.2rem; }
+  .hp-album-pie { grid-template-columns: minmax(0, 1fr); }
+  .hp-colgante { justify-self: start; }
+  .hp-posit { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-libreta, .hp-album { transition: none; }
+}

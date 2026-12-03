@@ -1,3 +1,4 @@
+import HerramientasPagoHome from "@/components/HerramientasPagoHome";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
@@ -78,10 +79,11 @@ export default async function HomePage() {
       {/* ── Nav ── */}
       <SiteNav user={!!user} isPremium={isPremium} userName={userName} isAdmin={isAdmin} />
 
-      {/* El orden de las secciones (19-11-2026, pedido por el admin): hero,
-          guías, foro, cursos, herramientas (diccionario y calculadora),
-          YouTube y, al final, las preguntas frecuentes. Cada sección lleva
-          dentro sus garabatos y pegatinas: se mueven con ella. */}
+      {/* El orden de las secciones (03-12-2026, pedido por el admin): hero,
+          guías, cursos, el Diario y el Portfolio (solo sin sesión), foro,
+          herramientas gratis (diccionario y calculadora), preguntas
+          frecuentes y, la última, YouTube. Cada sección lleva dentro sus
+          garabatos y pegatinas: se mueven con ella. */}
 
       {/* ── Hero: estilo «Cuaderno de estudio». Lleva el único <h1>. ── */}
       <HeroCuaderno
@@ -96,28 +98,30 @@ export default async function HomePage() {
           Desde el 10-10-2026 la academia son las guías. */}
       <GuidesHomeSection />
 
-      {/* ── Lo último del foro ──
-          Solo sale si el foro existe para quien mira y hay preguntas. */}
-      <ForoEnPortada conSesion={!!user} />
-
       {/* ── Los cursos: el camino de un curso real y la lista de los publicados.
           Sin cursos publicados, no sale. ── */}
       <CursosHome cursos={cursos} preguntas={preguntasCursos} />
 
+      {/* ── Las dos herramientas de pago, el Diario y el Portfolio, justo tras
+          los cursos: solo sin sesión (quien ha entrado las tiene en el hero). ── */}
+      {!user && <HerramientasPagoHome portfolio={resumenPortfolio} />}
+
+      {/* ── Lo último del foro ──
+          Solo sale si el foro existe para quien mira y hay preguntas. */}
+      <ForoEnPortada conSesion={!!user} />
+
       {/* ── Las herramientas gratis: el diccionario y la calculadora (con su boli) ── */}
       <RecursosGratisHome />
 
-      {/* ── Los últimos vídeos del canal ──
+      {/* ── Las preguntas frecuentes y el contacto. ── */}
+      <PremiumHome isPremium={isPremium} />
+
+      {/* ── Los últimos vídeos del canal: la última sección ──
           Va a youtube.com (lento y fuera de nuestro control), así que se
           resuelve en su propio <Suspense>, sin frenar la página. */}
       <Suspense key="yt-latest" fallback={null}>
         <YouTubeLatestSection />
       </Suspense>
-
-      {/* ── Cierre: Premium y las preguntas frecuentes. A quien ya es
-          Premium solo le quedan las dudas: sus herramientas las tiene en el
-          hero (18-11-2026). ── */}
-      <PremiumHome isPremium={isPremium} />
 
       <Footer />
     </div>
