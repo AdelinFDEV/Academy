@@ -1,0 +1,60 @@
+{
+  "adam-back": {
+    "nombre": "Adam Back",
+    "cargo": "Consejero delegado de Blockstream",
+    "x": "adam3us",
+    "alta": "2026-12-06",
+    "foto": "/personajes/adam-back.webp",
+    "fotoFuente": "https://commons.wikimedia.org/wiki/File:Portrait_Adam_Back_photographe_Alexandre_Sitter.webp",
+    "fotoAutor": "Alexleso75",
+    "fotoLicencia": "CC BY-SA 4.0"
+  },
+  "brad-garlinghouse": {
+    "nombre": "Brad Garlinghouse",
+    "cargo": "Consejero delegado de Ripple",
+    "x": "bgarlinghouse",
+    "alta": "2026-12-06",
+    "foto": "/personajes/brad-garlinghouse.webp",
+    "fotoFuente": "https://commons.wikimedia.org/wiki/File:TechCrunch_Disrupt_San_Francisco_2018_-_day_1_(43784201564).jpg",
+    "fotoAutor": "TechCrunch",
+    "fotoLicencia": "CC BY 2.0"
+  },
+  "filippo-valsorda": {
+    "nombre": "Filippo Valsorda",
+    "cargo": "Criptógrafo y mantenedor de software de cifrado de código abierto",
+    "x": "FiloSottile",
+    "alta": "2026-12-06"
+  },
+  "nic-carter": {
+    "nombre": "Nic Carter",
+    "cargo": "Socio de Castle Island Ventures",
+    "x": "nic__carter",
+    "alta": "2026-12-06"
+  },
+  "pieter-wuille": {
+    "nombre": "Pieter Wuille",
+    "cargo": "Desarrollador de Bitcoin",
+    "x": "pwuille",
+    "alta": "2026-12-06"
+  },
+  "rob-joyce": {
+    "nombre": "Rob Joyce",
+    "cargo": "Exdirector de ciberseguridad de la NSA",
+    "x": "RGB_Lights",
+    "alta": "2026-12-06",
+    "foto": "/personajes/rob-joyce.webp",
+    "fotoFuente": "https://commons.wikimedia.org/wiki/File:Robert_E._Joyce.jpg",
+    "fotoAutor": "Joyce N. Boghosian",
+    "fotoLicencia": "Public domain"
+  },
+  "vitalik-buterin": {
+    "nombre": "Vitalik Buterin",
+    "cargo": "Cofundador de Ethereum",
+    "x": "VitalikButerin",
+    "alta": "2026-12-05",
+    "foto": "/personajes/vitalik-buterin.webp",
+    "fotoFuente": "https://commons.wikimedia.org/wiki/File:Vitalik_Buterin_TechCrunch_London_2015_(3%C3%974_cropped).jpg",
+    "fotoAutor": "John Phillips",
+    "fotoLicencia": "CC BY 2.0"
+  }
+}

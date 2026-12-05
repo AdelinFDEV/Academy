@@ -426,7 +426,6 @@ export default async function CantonPage() {
               </ul>
             </div>
           </div>
-          {/* EXPERIENCIA DEL ADMIN: si has comprado o seguido CC, cuenta aquí en 2-3 frases dónde la compraste o la miraste, qué te sorprendió (la liquidez, la cartera, el precio frente a las noticias de bancos) y si la tienes o no en el Portfolio. Sin cifras de rentabilidad. */}
           <div className="gbc-body" style={{ marginTop: 26 }}>
             <p>
               Con Hacienda, CC funciona como cualquier criptomoneda. Si la vendes por euros, o la cambias por

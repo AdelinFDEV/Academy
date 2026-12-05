@@ -216,7 +216,6 @@ export default async function BitcoinCashPage() {
             </p>
           </div>
 
-          {/* EXPERIENCIA DEL ADMIN: si tuvo bitcoin en agosto de 2017, cómo recibió (o no) su BCH, en qué exchange o cartera, y qué hizo con él. Si recuperó monedas antiguas, el proceso real que siguió y lo que tardó. */}
 
           <Postit color="amarillo" giro={-2}>
             <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" retraso={400} />

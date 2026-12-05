@@ -1,0 +1,47 @@
+{
+  "/capturas/computacion-cuantica-bitcoin/aviso-nsa.webp": {
+    "guia": "computacion-cuantica-bitcoin",
+    "fuente": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+    "titulo": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems > National Security Agency/Central Security Service > Press Release View",
+    "capturada": "2026-12-06",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Nota de prensa de la NSA del 2 de diciembre de 2026 que pide acelerar el paso a la criptografía poscuántica en los sistemas de seguridad nacional"
+  },
+  "/capturas/computacion-cuantica-bitcoin/declaracion-bitcoin.webp": {
+    "guia": "computacion-cuantica-bitcoin",
+    "fuente": "https://stacker.news/items/1625094",
+    "titulo": "Joint Statement on Prioritizing PQ work \\ stacker news",
+    "capturada": "2026-12-06",
+    "ancho": 1600,
+    "alto": 533,
+    "alt": "Declaración conjunta de nueve colaboradores de Bitcoin del 3 de diciembre de 2026 que da prioridad a las firmas poscuánticas"
+  },
+  "/capturas/computacion-cuantica-bitcoin/declaracion-conjunta.webp": {
+    "guia": "computacion-cuantica-bitcoin",
+    "fuente": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/",
+    "titulo": "Joint Statement from ONCD, NSA, and CISA on Recent Advances in Cryptographic and Cybersecurity Capabilities > National Security Agency/Central Security Service > Press Release View",
+    "capturada": "2026-12-06",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Declaración conjunta de la ONCD, la NSA y la CISA del 2 de diciembre de 2026 sobre los avances en capacidades criptográficas"
+  },
+  "/capturas/computacion-cuantica-bitcoin/google-quantum-ai.webp": {
+    "guia": "computacion-cuantica-bitcoin",
+    "fuente": "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/",
+    "titulo": "Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly",
+    "capturada": "2026-12-06",
+    "ancho": 1600,
+    "alto": 893,
+    "alt": "Artículo de Google Quantum AI del 31 de marzo de 2026 sobre las vulnerabilidades cuánticas de las criptomonedas"
+  },
+  "/capturas/computacion-cuantica-bitcoin/tuit-solana.webp": {
+    "guia": "computacion-cuantica-bitcoin",
+    "fuente": "https://x.com/solana/status/2128392754850054634",
+    "titulo": "Publicación en X",
+    "capturada": "2026-12-06",
+    "ancho": 1096,
+    "alto": 1566,
+    "alt": "Publicación de Solana en X del 3 de diciembre de 2026 anunciando la seguridad poscuántica de los activos antes del 31 de marzo de 2027"
+  }
+}

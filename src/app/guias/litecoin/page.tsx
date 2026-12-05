@@ -223,7 +223,6 @@ export default async function LitecoinPage() {
               BTC para darte el depósito por bueno</Anotacion>. Compara siempre con las confirmaciones que te exijan a ti, no con
               las del folleto.
             </p>
-            {/* EXPERIENCIA DEL ADMIN: un depósito o pago real en LTC (exchange usado, confirmaciones que pidió, minutos que tardó y comisión de retirada cobrada), comparado con uno en BTC. */}
           </div>
           <Postit color="amarillo" giro={-2}>
             <SimboloEstudio tipo="asterisco" color="cielo" className="postit-esquina" retraso={400} />

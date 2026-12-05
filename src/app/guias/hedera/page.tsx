@@ -517,7 +517,6 @@ export default async function HederaPage() {
               <li><strong>El <Termino slug="memo">memo</Termino> del exchange.</strong> Muchos exchanges reciben todos los HBAR en una sola cuenta y te distinguen por un número de referencia. <Anotacion tipo="underline" color="var(--coral)" retraso={300}>Si lo olvidas al enviar, tus HBAR llegan, pero nadie sabe que son tuyos.</Anotacion> Recuperarlos depende del soporte, y tarda.</li>
             </ul>
           </div>
-          {/* EXPERIENCIA DEL ADMIN: si has tenido HBAR, cuenta aquí en 2-3 frases dónde los compraste y guardaste, si te pasó lo del memo o lo de asociar un token, y si los tienes o no en el Portfolio. Sin cifras de rentabilidad. */}
           <div className="gbc-body" style={{ marginTop: 26 }}>
             <p>
               Con Hacienda, HBAR es una criptomoneda más. Vender por euros, o cambiarlo por otra criptomoneda o por

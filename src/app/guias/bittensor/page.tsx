@@ -384,7 +384,6 @@ export default async function BittensorPage() {
               humanos, como la de <Link href="/guias/worldcoin">Worldcoin</Link>, tampoco escapa: el token solo
               aguanta si hay demanda fuera de él.
             </p>
-            {/* EXPERIENCIA DEL ADMIN: si has probado una subred (por ejemplo, usar Chutes como cliente, hacer staking en una subred o seguir su precio alfa), aquí encaja contarlo: qué hiciste, cuánto costó y qué te sorprendió. */}
           </div>
         </div>
       </section>

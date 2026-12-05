@@ -3041,6 +3041,109 @@
   .gbc-wrap .grl-cta { display: none; }
 }
 
+/* ══ La captura y la cita (06-12-2026) ═════════════════════════════════════
+   `GuiaCaptura`: la prueba de lo que el texto cuenta, con su fuente y su fecha.
+   `GuiaCita`: lo que ha dicho una persona real, con su retrato de la carpeta
+   de personajes. Las dos las alimenta la skill `capturas-guia`. */
+.gbc-wrap .gbc-captura {
+  margin: 0;
+}
+.gbc-wrap .gbc-captura--estrecha {
+  max-width: 480px;
+  margin-inline: auto;
+}
+.gbc-wrap .gbc-captura-marco {
+  overflow: hidden;
+  border: 3px solid var(--gris-o);
+  border-radius: 22px;
+  background: var(--fondo);
+  box-shadow: 0 6px 0 var(--gris-o);
+}
+.gbc-wrap .gbc-captura-marco img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gbc-wrap .gbc-captura figcaption {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--tinta);
+}
+.gbc-wrap .gbc-captura-fuente {
+  font-weight: 700;
+  color: var(--cielo-o);
+}
+
+.gbc-wrap .gbc-cita {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 22px 24px;
+  border: 3px solid var(--c, var(--amarillo));
+  border-radius: 22px;
+  background: var(--c-s, var(--amarillo-s));
+  box-shadow: 0 5px 0 var(--c-o, var(--amarillo-o));
+}
+.gbc-wrap .gbc-cita-foto {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border: 3px solid var(--papel);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 3px 0 var(--c-o, var(--amarillo-o));
+}
+.gbc-wrap .gbc-cita-foto--iniciales {
+  display: grid;
+  place-items: center;
+  background: var(--c, var(--amarillo));
+  font-family: var(--letra-titular);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--tinta);
+}
+.gbc-wrap .gbc-cita-cuerpo { min-width: 0; }
+.gbc-wrap .gbc-cita-texto {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  font-family: var(--letra-titular);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--tinta);
+}
+.gbc-wrap .gbc-cita-texto--literal { font-style: italic; }
+.gbc-wrap .gbc-cita-texto--literal::before { content: "«"; }
+.gbc-wrap .gbc-cita-texto--literal::after { content: "»"; }
+.gbc-wrap .gbc-cita figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.gbc-wrap .gbc-cita figcaption strong { font-weight: 900; }
+.gbc-wrap .gbc-cita figcaption small {
+  margin-top: 4px;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--tinta) 70%, transparent);
+}
+.gbc-wrap .gbc-citas {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 640px) {
+  .gbc-wrap .gbc-cita { flex-direction: column; gap: 14px; padding: 18px; }
+  .gbc-wrap .gbc-cita-texto { font-size: 17px; }
+  .gbc-wrap .gbc-cita-foto { width: 60px; height: 60px; }
+}
+
 /* ══ 🔴 Aire entre piezas: REGLA FIJA (30-11-2026, el admin: «más espacio entre
    elementos, no quiero repetirlo siempre, hazlo regla») ═══════════════════
    Toda pieza visual de una guía (tarjetas que giran, pósits, citas, tablas,
@@ -3048,13 +3151,13 @@
    lo menos 48 px con lo que tiene encima y debajo (36 px en el móvil). Va
    aquí, al final y con más peso que el margen propio de cada pieza: una pieza
    nueva solo tiene que entrar en esta lista. */
-.gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-panel, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section, .gix-marca-sitio):not(:first-child) {
+.gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-panel, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section, .gbc-captura, .gbc-cita, .gbc-citas, .gix-marca-sitio):not(:first-child) {
   margin-top: 48px;
 }
-.gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-panel, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section):not(:last-child) {
+.gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-panel, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section, .gbc-captura, .gbc-cita, .gbc-citas):not(:last-child) {
   margin-bottom: 48px;
 }
 @media (max-width: 640px) {
-  .gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-panel, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section, .gix-marca-sitio):not(:first-child) { margin-top: 36px; }
-  .gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-panel, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section):not(:last-child) { margin-bottom: 36px; }
+  .gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-panel, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section, .gbc-captura, .gbc-cita, .gbc-citas, .gix-marca-sitio):not(:first-child) { margin-top: 36px; }
+  .gbc-wrap :is(.gbc-gc, .gbc-body) > :is(.gfc-mesa, .postit, .gbc-quote, .gbc-tabla-caja, .gbc-chart-wrap, .gbc-practica, .gbc-panel, .gbc-stats, .gbc-cards, .gsc-rejilla, .gbc-fc-section, .gbc-captura, .gbc-cita, .gbc-citas):not(:last-child) { margin-bottom: 36px; }
 }

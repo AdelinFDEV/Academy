@@ -421,7 +421,6 @@ export default async function RainPage() {
               atención una cosa: el 26 de mayo de 2026 el proyecto anunció un compromiso de liquidez de 100 millones
               de dólares, la mitad en USDT y la otra mitad en su propio token. El TVL nunca pasó de 33,9 millones.
             </p>
-            {/* EXPERIENCIA DEL ADMIN: aquí encaja una experiencia propia con un token de poca rotación (una venta que movió el precio, un deslizamiento real en una DEX de Arbitrum) o el motivo por el que RAIN entra o no en el Portfolio Adelin. No inventar: lo escribe el admin. */}
           </div>
         </div>
       </section>

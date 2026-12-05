@@ -507,9 +507,6 @@ export default async function AvalanchePage() {
             </p>
           </div>
 
-          {/* EXPERIENCIA DEL ADMIN: si el admin hace o ha hecho staking de AVAX (delegando desde Core o desde un
-              exchange), aquí encaja su caso real: cuánto delegó, en qué validador o plataforma, qué plazo eligió y
-              cuánto recibió de verdad al terminar frente a lo que dice esta calculadora. Con fechas y cifras propias. */}
 
           <Postit color="coral" giro={-1.5}>
             <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" semilla={9} retraso={300} />

@@ -537,9 +537,6 @@ export default async function SuiPage() {
             </p>
           </div>
 
-          {/* EXPERIENCIA DEL ADMIN: si el admin tiene o ha tenido SUI en staking, aquí encaja su caso real:
-              con qué cartera y validador, cuánto cobró en un periodo concreto frente al 1,35 % calculado, y si
-              ha probado zkLogin o una aplicación de Sui, qué le pareció. Con fechas y cifras propias. */}
 
           <Postit color="coral" giro={-1.5}>
             <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" semilla={9} retraso={300} />

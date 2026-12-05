@@ -244,7 +244,6 @@ export default async function UniswapPage() {
               <Link href="/guias/ethereum">guía de Ethereum</Link> explica cómo se calcula.
             </p>
           </div>
-          {/* EXPERIENCIA DEL ADMIN: un intercambio real hecho en Uniswap — red elegida, cuánto costó el gas en euros, qué tolerancia puso y si alguna vez una operación le falló o le salió peor de lo previsto. Una captura de la pantalla de revisión antes de firmar encajaría aquí. */}
           <Postit color="coral" giro={1.5}>
             <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
             <div className="postit-titulo">El error típico</div>

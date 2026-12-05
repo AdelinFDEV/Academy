@@ -23,6 +23,7 @@ Todas son cuadradas y se ven a unos 112 px. Ninguna va en una sección de riesgo
 | [Fiscalidad cripto en España](#fiscalidad-cripto-espana) | 0 | 3 | 3 |
 | [Cómo hacer un diario de trading](#como-hacer-un-diario-de-trading) | 0 | 3 | 3 |
 | [Ethereum](#ethereum) | 0 | 3 | 3 |
+| [Computación cuántica y Bitcoin](#computacion-cuantica-bitcoin) (borrador) | 0 | 3 | 3 |
 
 Cardano ya cumple (caracol y urna). Los borradores se añaden aquí cuando se revisen.
 
@@ -558,6 +559,68 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 Create an illustrated sticker, square (1:1), on a FLAT CHROMA GREEN BACKGROUND (#00FF00), uniform from edge to edge, with no shadows, gradients or textures in the background (it will be cut out afterwards), and with no text, letters or numbers anywhere.
 
 SCENE: A big, sturdy cube block character walking calmly and carrying three small, light cube characters stacked piggyback on its back. The small ones cheer with their arms up, one of them points forward; the big one smiles reassuringly. Always in a cartoon key: tender and with humour, never violent or scary.
+
+STYLE (very important, it must be exactly this): die-cut sticker illustration, as if hand-drawn with a marker in a notebook. Outline in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if drawn by hand, with rounded ends. Fill with FLAT PASTEL colours, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft pinkish coral (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Around the WHOLE silhouette, a THICK WHITE DIE-CUT BORDER, uniform, like the margin of a cut-out sticker, and behind it a soft, diffuse lilac shadow (#8f7cff at 25% opacity) shifted slightly downwards. Kawaii aesthetic but with humour, rounded proportions and slightly large heads.
+
+COMPOSITION: the drawing fills almost the whole canvas, with minimal air around the white border. Clear silhouette, readable even at a very small size (it will be shown at about 112 px), so avoid fine details, backgrounds, floors, landscapes or loose elements outside the sticker's white border.
+
+DO NOT include: text, logos, any background other than the flat chroma green, a painted "transparency" checkerboard, a rectangular frame, 3D style, photorealism, gradients or highlights. No chroma green colour inside the sticker.
+```
+
+---
+
+<a id="computacion-cuantica-bitcoin"></a>
+
+## Computación cuántica y Bitcoin
+
+`src/app/guias/computacion-cuantica-bitcoin/page.tsx` · Borrador del 06-12-2026, sin ninguna todavía. Con estas tres llega a 3. Se colocan con el atributo `pegatina` de su `<GuiaSeccion>`.
+
+### 1. Un gato que asoma de una caja, medio dormido y medio despierto
+
+- **Sección:** «Qué es la computación cuántica y por qué amenaza a la criptografía» (`id="que-es"`)
+- **Idea:** Un gato en una caja, dormido y despierto a la vez: el cúbit, que es 0 y 1 mientras calcula.
+- **Archivo:** `public/cuaderno/gato-caja-pegatina.webp`
+
+```
+Create an illustrated sticker, square (1:1), on a FLAT CHROMA GREEN BACKGROUND (#00FF00), uniform from edge to edge, with no shadows, gradients or textures in the background (it will be cut out afterwards), and with no text, letters or numbers anywhere.
+
+SCENE: A chubby cat peeking out of an open cardboard box, with one eye wide open and curious and the other eye closed and sleepy, one paw waving hello and the other paw resting under its cheek as if napping. Half a smile, half a yawn. Two small sparkles float above the box. Always in a cartoon key: tender and with humour, never violent or scary.
+
+STYLE (very important, it must be exactly this): die-cut sticker illustration, as if hand-drawn with a marker in a notebook. Outline in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if drawn by hand, with rounded ends. Fill with FLAT PASTEL colours, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft pinkish coral (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Around the WHOLE silhouette, a THICK WHITE DIE-CUT BORDER, uniform, like the margin of a cut-out sticker, and behind it a soft, diffuse lilac shadow (#8f7cff at 25% opacity) shifted slightly downwards. Kawaii aesthetic but with humour, rounded proportions and slightly large heads.
+
+COMPOSITION: the drawing fills almost the whole canvas, with minimal air around the white border. Clear silhouette, readable even at a very small size (it will be shown at about 112 px), so avoid fine details, backgrounds, floors, landscapes or loose elements outside the sticker's white border.
+
+DO NOT include: text, logos, any background other than the flat chroma green, a painted "transparency" checkerboard, a rectangular frame, 3D style, photorealism, gradients or highlights. No chroma green colour inside the sticker.
+```
+
+### 2. Un candado sonriente que abraza su llave
+
+- **Sección:** «Qué protege a Bitcoin: firmas y huellas, no RSA» (`id="que-protege"`)
+- **Idea:** Un candado que abraza su llave: la clave privada que no se enseña a nadie.
+- **Archivo:** `public/cuaderno/candado-llave-pegatina.webp`
+
+```
+Create an illustrated sticker, square (1:1), on a FLAT CHROMA GREEN BACKGROUND (#00FF00), uniform from edge to edge, with no shadows, gradients or textures in the background (it will be cut out afterwards), and with no text, letters or numbers anywhere.
+
+SCENE: A round, smiling padlock character with little arms, hugging a big old-fashioned key tightly against its chest like a teddy bear, eyes closed with happiness. A tiny heart floats next to it. Always in a cartoon key: tender and with humour, never violent or scary.
+
+STYLE (very important, it must be exactly this): die-cut sticker illustration, as if hand-drawn with a marker in a notebook. Outline in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if drawn by hand, with rounded ends. Fill with FLAT PASTEL colours, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft pinkish coral (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Around the WHOLE silhouette, a THICK WHITE DIE-CUT BORDER, uniform, like the margin of a cut-out sticker, and behind it a soft, diffuse lilac shadow (#8f7cff at 25% opacity) shifted slightly downwards. Kawaii aesthetic but with humour, rounded proportions and slightly large heads.
+
+COMPOSITION: the drawing fills almost the whole canvas, with minimal air around the white border. Clear silhouette, readable even at a very small size (it will be shown at about 112 px), so avoid fine details, backgrounds, floors, landscapes or loose elements outside the sticker's white border.
+
+DO NOT include: text, logos, any background other than the flat chroma green, a painted "transparency" checkerboard, a rectangular frame, 3D style, photorealism, gradients or highlights. No chroma green colour inside the sticker.
+```
+
+### 3. Una tortuga con casco de obra que lleva un candado nuevo
+
+- **Sección:** «Qué está haciendo cada red contra la computación cuántica» (`id="redes"`)
+- **Idea:** Una tortuga de obra con un candado nuevo a cuestas: Bitcoin cambia despacio, pero cambia.
+- **Archivo:** `public/cuaderno/tortuga-obra-pegatina.webp`
+
+```
+Create an illustrated sticker, square (1:1), on a FLAT CHROMA GREEN BACKGROUND (#00FF00), uniform from edge to edge, with no shadows, gradients or textures in the background (it will be cut out afterwards), and with no text, letters or numbers anywhere.
+
+SCENE: A determined little turtle wearing a construction hard hat, walking forward while carrying a big shiny new padlock on its shell, held with a strap. One front leg raised mid-step, a confident smile and a small drop of sweat on its forehead. Always in a cartoon key: tender and with humour, never violent or scary.
 
 STYLE (very important, it must be exactly this): die-cut sticker illustration, as if hand-drawn with a marker in a notebook. Outline in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if drawn by hand, with rounded ends. Fill with FLAT PASTEL colours, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft pinkish coral (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Around the WHOLE silhouette, a THICK WHITE DIE-CUT BORDER, uniform, like the margin of a cut-out sticker, and behind it a soft, diffuse lilac shadow (#8f7cff at 25% opacity) shifted slightly downwards. Kawaii aesthetic but with humour, rounded proportions and slightly large heads.
 

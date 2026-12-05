@@ -489,7 +489,7 @@ export default function GuiasInstruccionesPage() {
           <Paso n={7} titulo="Vestirla con las piezas comunes"><code>GuiaSeccion</code> en cada sección, <code>PanelDatos</code> y <code>gbc-pasteles</code> para los datos, <code>Practica</code> para lo que se toca, y las marcas de estudio sobre lo importante.</Paso>
           <Paso n={8} titulo="Poner al día lo que cuelga del texto">El quiz (que pregunte por las cifras nuevas), las constantes de las piezas interactivas, y en el catálogo: secciones, minutos, descripción, temas y <code>auditada</code>. En la cabecera del <code>page.tsx</code>, qué caduca y de dónde sale cada cifra.</Paso>
           <Paso n={9} titulo="Auditar y cerrar">Las Fases 0 a 17, los tres guardarraíles al final, <code>check:seo</code> también sobre cada ficha nueva, y <code>TAREAS.md</code> al día.</Paso>
-          <Paso n={10} titulo="Contárselo al admin sin adornos">Qué estaba mal y cómo queda, qué no se pudo comprobar, qué se dejó fuera y por qué, y qué le toca a él: desplegar, publicar y su experiencia propia.</Paso>
+          <Paso n={10} titulo="Contárselo al admin sin adornos">Qué estaba mal y cómo queda, qué no se pudo comprobar, qué se dejó fuera y por qué, y qué le toca a él: desplegar y publicar. No se le pide que escriba nada.</Paso>
         </div>
       </Seccion>
       </div>

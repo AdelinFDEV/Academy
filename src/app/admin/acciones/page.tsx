@@ -88,7 +88,8 @@ function TarjetaCurso({ c }: { c: CursoAccion }) {
 export default async function AccionesPage() {
   const { guias, cursos, faltaSql } = await cargarAcciones();
 
-  const guiasListas = guias.filter((g) => !g.publicada);
+  // La más reciente, arriba: con más de veinte borradores, la nueva quedaba al final de la lista.
+  const guiasListas = guias.filter((g) => !g.publicada).sort((a, b) => b.lista.localeCompare(a.lista));
   const guiasPublicadas = guias.filter((g) => g.publicada);
   const cursosListos = cursos.filter((c) => !c.published && !faltaAlCurso(c));
   const cursosEnObras = cursos.filter((c) => !c.published && faltaAlCurso(c));

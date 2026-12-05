@@ -286,7 +286,7 @@ El lector objetivo de esta academia **empieza**. Un texto que solo entiende quie
 
 Esto es lo que Google mira en contenido YMYL, y es donde una web pequeña puede ganar a una grande: **experiencia de primera mano** es lo único que no se compra con presupuesto.
 
-**8.1 — Experiencia.** ¿Hay algo aquí que solo pueda escribir quien lo ha hecho? Una cifra propia, una operación real, un error cometido, una captura de una plataforma que se usa. Si toda la página se pudo escribir leyendo otras páginas, **falta lo único que nos diferencia**.
+**8.1 — Algo propio.** ¿Hay algo aquí que no esté en las diez primeras de Google? Un dato leído hoy en su fuente, un cálculo hecho por nosotros, un ejercicio que el lector toca, una captura de la fuente original, el ángulo español. Si toda la página se pudo escribir resumiendo otras, **falta lo único que nos diferencia**. Esto lo resuelve quien escribe la guía: **al admin no se le pide que escriba nada, ni se le deja una «experiencia propia» pendiente** (decidido el 06-12-2026).
 
 **8.2 — Pericia.** El texto demuestra que se domina el tema si: nombra los matices, dice cuándo la regla general no aplica y admite lo que no se sabe. Un texto sin ninguna excepción es un texto superficial.
 
@@ -305,7 +305,7 @@ Esto es lo que Google mira en contenido YMYL, y es donde una web pequeña puede 
 
 **8.6 — Verifica los datos que has escrito.** Cada cifra, cada fecha, cada porcentaje. En YMYL un dato mal no es una errata: es la razón por la que Google deja de mostrar un dominio entero.
 
-**Criterio para pasar de fase:** hay al menos un elemento de experiencia propia, ninguna afirmación sin respaldo, y el descargo puesto por componente.
+**Criterio para pasar de fase:** hay al menos un elemento propio (8.1), ninguna afirmación sin respaldo, y el descargo puesto por componente.
 
 ---
 

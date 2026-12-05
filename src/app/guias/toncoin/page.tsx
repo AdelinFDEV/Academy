@@ -240,8 +240,6 @@ export default async function ToncoinPage() {
               comodidad pesa más. Para una cantidad que te dolería perder, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>apunta la frase de recuperación en papel
               antes de recibir nada</Anotacion>, porque Telegram no puede devolvértela.
             </p>
-            {/* EXPERIENCIA DEL ADMIN: si el admin usa la Gram Wallet o el bot Wallet, aquí encaja una línea propia
-                (qué le pidió al activarla, cuánto tardó un envío, qué le sorprendió). No inventar. */}
           </div>
         </div>
       </section>

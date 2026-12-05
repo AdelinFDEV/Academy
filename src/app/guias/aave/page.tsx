@@ -185,7 +185,6 @@ export default async function AavePage() {
               casos concretos. Lo segundo multiplica tanto lo que ganas como lo que pierdes.</p>
             </div>
           </Postit>
-          {/* EXPERIENCIA DEL ADMIN: un préstamo real en Aave — qué dejó de colateral, cuánto pidió y para qué, qué factor de salud mantuvo y si alguna vez tuvo que añadir garantía o devolver deuda deprisa en una caída. Una captura del panel de la posición con el factor de salud encajaría aquí. */}
         </div>
       </section>
 

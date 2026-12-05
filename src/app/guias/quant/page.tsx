@@ -307,8 +307,6 @@ export default async function QuantPage() {
               tokens.</Anotacion> <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>La demanda de las licencias es una cantidad de dinero, no de QNT.</Anotacion> Puede sostener el precio
               si crece mucho el número de clientes, pero no lo empuja hacia arriba por sí sola.
             </p>
-            {/* EXPERIENCIA DEL ADMIN: si has tenido QNT o lo has analizado para el Portfolio, aquí encaja por qué
-                lo compraste o lo descartaste, y qué te hizo mirar la empresa por separado del token. */}
           </div>
         </div>
       </section>

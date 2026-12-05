@@ -263,7 +263,6 @@ export default async function EthenaPage() {
               la racha más larga de funding negativo duró 13 días. Que no haya pasado no significa que no pueda
               pasar.
             </p>
-            {/* EXPERIENCIA DEL ADMIN: si has tenido sUSDe o USDe, o lo has visto usar como garantía en un exchange, aquí encaja una línea con lo que viste (rendimiento real cobrado, cuánto tardó el canje, qué pasó el 10-10-2025). No inventar. */}
           </div>
         </div>
       </section>

@@ -183,7 +183,6 @@ export default async function ZcashPage() {
               tus operaciones, pero no gastar</Anotacion>. Sirve para enseñarle tus cuentas a un asesor o a una auditoría sin
               hacerlas públicas para todos.
             </p>
-            {/* EXPERIENCIA DEL ADMIN: aquí encaja una operación real (blindar ZEC desde un exchange a una cartera propia, qué dirección pidió el exchange, cuánto tardó y qué se veía después en el explorador). Sin ella, esta sección no tiene experiencia de primera mano. */}
           </div>
         </div>
       </section>

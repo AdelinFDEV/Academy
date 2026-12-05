@@ -421,9 +421,6 @@ export default async function NearPage() {
           </Postit>
           <p className="gbc-fuente">HSP-029: The Block y Crypto Briefing, 3 de noviembre de 2026.</p>
 
-          {/* EXPERIENCIA DEL ADMIN: si el admin hace o ha hecho staking de NEAR, aquí encaja su caso real:
-              qué validador o cartera usó, cuánto cobró en un periodo concreto frente a esta estimación, y
-              cuánto tardó de verdad en recuperar los NEAR al retirarlos. Con fechas y cifras propias. */}
 
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <h3 className="gbc-sub">Lo que cuesta salir</h3>

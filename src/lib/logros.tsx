@@ -5,7 +5,7 @@ import {
   ListChecks, ShieldCheck, NotebookPen, Hourglass, CalendarCheck, TrendingUp, RefreshCw, GraduationCap, type LucideIcon,
   CalendarRange, Anchor, Crosshair, Footprints, Scale, Wind, Sun, Sigma, Mountain, CalendarDays,
   Calculator, Globe, Timer, Link as LinkIcon, Fuel, TicketCheck, Mail, Handshake, EyeOff, AtSign, GitFork, Coins,
-  Dices, ArrowLeftRight, ScanEye, Package, Repeat2, MessagesSquare, Umbrella, BrainCircuit, Triangle, HeartPulse, FileCheck,
+  Dices, ArrowLeftRight, ScanEye, Package, Repeat2, MessagesSquare, Umbrella, BrainCircuit, Triangle, HeartPulse, FileCheck, Atom,
 } from "lucide-react";
 import { GUIDES, TODAS_LAS_GUIAS, type GuideMeta } from "@/lib/guides";
 import { MILESTONES, milestoneBadgeId } from "@/components/trading/tjStats";
@@ -207,6 +207,7 @@ const GUIDE_BADGE_ICON_BY_SLUG: Record<string, (size: number) => React.ReactNode
   "ethereum": (size) => <Globe size={size} aria-hidden="true" />,                    // Ordenador Mundial
   "solana": (size) => <Timer size={size} aria-hidden="true" />,                      // A Contrarreloj
   "cardano": (size) => <Hourglass size={size} aria-hidden="true" />,                 // Delegador Paciente
+  "computacion-cuantica-bitcoin": (size) => <Atom size={size} aria-hidden="true" />, // Guardián Poscuántico
   "chainlink": (size) => <LinkIcon size={size} aria-hidden="true" />,               // Mensajero Fiable
   "bnb": (size) => <Fuel size={size} aria-hidden="true" />,                          // Combustible de la Casa
   "tron": (size) => <TicketCheck size={size} aria-hidden="true" />,                  // Peaje Pagado

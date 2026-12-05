@@ -26,6 +26,7 @@ Todo lo demás vive en archivos que **se leen cuando tocan**. Es deliberado: un 
 | Tocar el **foro** o el **perfil público** (alias, foto, avisos) | [`FORO.md`](./FORO.md) |
 | Saber **qué toca ahora** · y **actualizarlo siempre** al cerrar algo | [`TAREAS.md`](./TAREAS.md) |
 | Una **historia de Instagram** (o cualquier imagen vertical para redes) para anunciar algo de la web | La skill [`historia-instagram`](./.claude/skills/historia-instagram/SKILL.md): estilo aprobado el 15-11-2026, con su modelo |
+| **Capturas de pantalla** de otras webs o de publicaciones de X, y **retratos de personas reales** citadas, para enriquecer una guía | La skill [`capturas-guia`](./.claude/skills/capturas-guia/SKILL.md): saca las capturas sola y mantiene la carpeta de personajes (`public/personajes/`) para reutilizarlos |
 | Un **dibujo o pegatina** generado como imagen para la web (o el prompt para pedirlo) | [`ESTILO.md`](./ESTILO.md) § «🔴 Las pegatinas del cuaderno»: el prompt base, **siempre entero y en inglés**, y cómo se sube |
 | La **portada de un curso o de una guía** (y la pegatina de la ficha de un curso) | [`ESTILO.md`](./ESTILO.md) § «🔴 Portadas y pegatinas de cursos y guías»: plantillas, escenas usadas y formatos. El paso a paso, en [`CURSOS.md`](./CURSOS.md) |
 | Saber qué **pegatinas faltan** en las guías, o darle al admin sus prompts | [`PEGATINAS-PENDIENTES.md`](./PEGATINAS-PENDIENTES.md): un prompt completo por pegatina, ordenado por guía. Al colocar una, se borra de ahí |

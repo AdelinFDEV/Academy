@@ -586,6 +586,24 @@ export const BORRADORES: GuiaBorrador[] = [
     consulta: "qué es quant qnt",
     auditada: "2026-11-14",
   },
+  {
+    slug: "computacion-cuantica-bitcoin",
+    title: "Computación cuántica y Bitcoin: ¿puede romper su criptografía?",
+    shortTitle: "Cuántica y Bitcoin",
+    description: "Qué puede romper un ordenador cuántico en Bitcoin y qué no: el aviso de la NSA de diciembre de 2026 separando hecho de rumor, qué direcciones están expuestas, las fechas de cada red y qué hacer tú.",
+    difficulty: "intermedio",
+    sections: 10,
+    badge: "Guardián Poscuántico",
+    badgeId: "guide-computacion-cuantica",
+    readTime: "18 min",
+    color: "#e6b455",
+    topics: ["El aviso de la NSA", "Qué direcciones están expuestas", "Los plazos de cada red", "Qué hacer con tus bitcoin"],
+    tags: ["EXPLICACIONES"],
+    portada: "/guias/computacion-cuantica-bitcoin-cuaderno.webp",
+    lista: "2026-12-06",
+    consulta: "computación cuántica bitcoin",
+    auditada: "2026-12-06",
+  },
 ];
 
 /** Publicadas y borradores: para validar un slug o un logro, exista como exista. */
