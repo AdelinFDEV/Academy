@@ -403,7 +403,7 @@ Lo que Google mide de la velocidad es la experiencia real: **LCP** (cuándo apar
 
 **12.4 — Toda imagen con `alt` descriptivo.** Describe lo que se ve, no repite la palabra clave. El auditor cuenta las que no lo tienen.
 
-**12.5 — HTML por debajo de 400 KB.** Lo comprueba el auditor. Por encima, casi siempre es contenido duplicado en el marcado.
+**12.5 — HTML por debajo de 450 KB.** Lo comprueba el auditor (el límite era 400 hasta el 06-12-2026; se subió porque una guía larga con capturas y citas ya lo rozaba sin tener nada duplicado). Por encima, casi siempre es contenido duplicado en el marcado.
 
 **Criterio para pasar de fase:** portada en WebP dentro de peso, todos los `alt` puestos, HTML dentro de límite.
 

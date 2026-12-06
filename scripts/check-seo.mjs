@@ -476,7 +476,12 @@ const imgs = [...sinScripts.matchAll(/<img[^>]*>/g)].map((m) => m[0]);
 ok(imgs.filter((i) => !/alt=/.test(i)).length === 0, "todas las imágenes con alt", `${imgs.length} imágenes`);
 const sinLazy = imgs.filter((i) => !/loading="lazy"|priority/.test(i)).length;
 sinLazy > 1 ? aviso("imágenes sin lazy ni priority", `${sinLazy}`) : ok(true, "carga de imágenes declarada");
-ok(html.length < 400_000, "HTML por debajo de 400 KB", `${Math.round(html.length / 1024)} KB`);
+// 450 KB desde el 06-12-2026 (antes 400): una guía larga con capturas, citas y
+// ejercicio ronda los 370-400 en producción, y el servidor de desarrollo añade
+// un 10 % que hacía fallar en local una página que en la web real cumplía.
+// Se mide y se enseña en la misma unidad (1 KB = 1.000 bytes): antes se comparaba
+// en miles y se pintaba en 1.024, y «392 KB» salía en rojo bajo un límite de 400.
+ok(html.length < 450_000, "HTML por debajo de 450 KB", `${Math.round(html.length / 1000)} KB`);
 
 // ── 7. Rastreo ────────────────────────────────────────────────────────────
 seccion("RASTREO E INDEXACIÓN");
