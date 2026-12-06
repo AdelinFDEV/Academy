@@ -1,58 +1,41 @@
 /* Guía «Qué es Chainlink». Prefijo: link-. Lo común está en ../guias.css.
-   Estilo «Cuaderno de estudio» (ESTILO.md): papel sobre lavanda, color cielo de Guías. */
+   Estilo «Cuaderno de estudio» (ESTILO.md): papel sobre lavanda, color cielo de Guías.
+   Las cajas (PanelDatos, Practica, GuiaSeccion) las pone guias.css: aquí solo
+   se coloca lo de dentro. */
 
-/* ── El recorrido de un precio, paso a paso ── */
-.link-pasos { list-style: none; display: grid; gap: 0; margin: 26px 0 0; padding: 0; }
-.link-pasos li { position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 18px; padding-bottom: 24px; }
-.link-pasos li:last-child { padding-bottom: 0; }
-.link-pasos li:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  top: 54px;
-  bottom: 6px;
-  left: 21px;
-  width: 4px;
-  border-radius: 999px;
-  background: var(--gris);
+/* ── El recorrido de un precio, en cinco pasos, dentro de un PanelDatos ── */
+.link-pasos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.link-pasos li {
+  position: relative;
+  padding: 16px 18px 16px 64px;
+  border-radius: 18px;
+  background: var(--c-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o));
 }
-.link-paso-n {
+.link-pasos li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.link-pasos span {
+  position: absolute;
+  top: 16px;
+  left: 16px;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: var(--cielo);
-  box-shadow: 0 5px 0 var(--cielo-o);
+  background: var(--c);
+  box-shadow: 0 4px 0 var(--c-o);
   font-family: var(--letra-titular);
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 800;
   color: var(--tinta);
 }
-.link-pasos strong { display: block; padding-top: 9px; font-family: var(--letra-titular); font-size: 19px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
-.link-pasos p { margin: 6px 0 0; font-size: 15.5px; font-weight: 600; line-height: 1.65; color: var(--tinta-2); }
+.link-pasos h3 { margin: 4px 0 6px; font-family: var(--letra-titular); font-size: 18px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+.link-pasos p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
 
-/* ── Simulador de la mediana: una hoja de papel ── */
-.link-sim {
-  margin-top: 24px;
-  padding: 26px;
-  border-radius: 26px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
-}
-.link-sim-titulo {
-  display: inline-block;
-  margin: 0;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: var(--cielo-s);
-  color: var(--cielo-o);
-  font-size: 12.5px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+/* ── Simulador de la mediana. La mesa de trabajo la pone <Practica>. ── */
+.link-sim { display: grid; gap: 0; }
 /* La pista, a mano. */
-.link-sim-ayuda { margin: 10px 0 18px; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
+.link-sim-ayuda { margin: 0 0 18px; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
 
 /* Los siete nodos son teclas: blanca si es honesto, coral si miente. */
 .link-sim-nodos { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px 10px; }
@@ -78,7 +61,7 @@
   align-content: start;
   padding: 16px 18px;
   border-radius: 18px;
-  background: var(--fondo);
+  background: var(--papel);
   box-shadow: 0 4px 0 var(--gris-o);
   transition: background-color 0.25s, box-shadow 0.25s;
 }
@@ -93,18 +76,35 @@
 .link-sim-resultado .es-roto span,
 .link-sim-resultado .es-roto strong,
 .link-sim-resultado .es-roto small { color: var(--coral-o); }
-.link-sim-nota { min-height: 3.2em; margin: 18px 0 0; font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--tinta); }
-.link-sim-reiniciar { min-height: 44px; margin-top: 14px; }
+.link-sim-nota { min-height: 3.2em; margin: 18px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--papel); font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--tinta); }
+.link-sim-reiniciar { justify-self: start; min-height: 44px; margin-top: 14px; }
 
-/* ── Las tres ideas equivocadas ── */
-.link-ideas { display: grid; gap: 16px; margin-top: 24px; }
-.link-ideas > div {
-  padding: 20px 22px;
-  border-radius: 22px;
-  background: var(--papel);
-  box-shadow: 0 5px 0 var(--gris-o);
+/* ── Dinero que depende de cada oráculo: barras a la misma escala ── */
+.link-barras { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.link-barras li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--c-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s));
 }
-.link-ideas p { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.65; color: var(--tinta-2); }
+.link-barra-nombre { font-size: 14px; font-weight: 800; color: var(--tinta); }
+.link-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
+.link-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
+.link-barras strong { min-width: 5.6em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* ── Las tres ideas equivocadas, en tarjetas pastel dentro de un PanelDatos ── */
+.link-ideas { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.link-ideas li {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--c-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o));
+}
+.link-ideas p { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.65; color: var(--tinta); }
 .link-ideas .link-idea-mal {
   margin-bottom: 10px;
   font-family: var(--letra-titular);
@@ -113,23 +113,24 @@
   line-height: 1.3;
   color: var(--tinta);
 }
-
-/* ══ El cuaderno de quien la ha estudiado (marcas de estudio, 17-11-2026) ══
-   Las piezas en src/components/cuaderno/; lo común en ../guias.css. Aquí solo
-   la colocación propia de esta guía. La idea equivocada la tacha a boli una
-   Anotacion (coral), así que ya no lleva line-through de CSS. */
-
-/* El paso 3, el que lo sostiene todo, con su estrella junto al número. */
-.link-paso-estrella { --se-tam: 26px; position: absolute; top: -10px; left: 32px; z-index: 1; }
-
 /* Delante de lo que sí es verdad, su check. */
 .link-idea-check { --se-tam: 1.15em; margin-right: 0.25em; vertical-align: -0.22em; }
 
+/* ── Preguntas frecuentes: cada pregunta, un h3 con aire encima ── */
+.link-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.link-preguntas h3:first-child { margin-top: 0; }
+
 @media (max-width: 760px) {
-  .link-sim { padding: 18px 16px; border-radius: 24px; }
   .link-sim-nodos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .link-sim-resultado { grid-template-columns: 1fr; }
-  .link-ideas > div { padding: 18px; }
+}
+@media (max-width: 700px) {
+  .link-pasos { grid-template-columns: 1fr; }
+  .link-pasos li { padding: 14px 14px 14px 58px; }
+  .link-pasos span { left: 12px; }
+  .link-barras li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+  .link-barra { grid-column: 1 / -1; grid-row: 2; }
+  .link-ideas li { padding: 16px; }
   .link-ideas .link-idea-mal { font-size: 17px; }
 }
 @media (max-width: 400px) {

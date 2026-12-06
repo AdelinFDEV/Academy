@@ -1,4 +1,13 @@
 {
+  "/capturas/chainlink/chainlink-reserve-link-acumulados.webp": {
+    "guia": "chainlink",
+    "fuente": "https://metrics.chain.link/reserve",
+    "titulo": "Reserve | Chainlink",
+    "capturada": "2026-12-06",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Panel oficial de la Chainlink Reserve en diciembre de 2026: 7,06 millones de LINK acumulados y sus entradas semanales"
+  },
   "/capturas/computacion-cuantica-bitcoin/aviso-nsa.webp": {
     "guia": "computacion-cuantica-bitcoin",
     "fuente": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
