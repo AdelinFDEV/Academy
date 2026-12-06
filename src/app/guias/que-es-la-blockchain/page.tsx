@@ -430,86 +430,23 @@ export default async function QueEsLaBlockchainPage() {
         n={6}
         color="coral"
         rotulo="El riesgo a largo plazo"
-        titulo="La amenaza cuántica: ¿puede un ordenador cuántico romper Bitcoin?"
-        enUnaLinea="La amenaza cuántica es real, pero está lejos, y la industria ya prepara la defensa antes de que llegue."
+        titulo="Blockchain y ordenadores cuánticos: el riesgo, en resumen"
+        enUnaLinea="Un ordenador cuántico grande podría falsificar las firmas de una blockchain; hoy no existe, y las redes ya preparan el cambio."
       >
           <div className="gbc-body">
             <p>
-              En diciembre de 2024, Google presentó Willow, un chip cuántico de 105 qubits capaz de resolver en 5 minutos un cálculo que los mejores superordenadores clásicos tardarían 10 septillones de años. La noticia sacudió el mundo de la blockchain: ¿es esto el fin de la criptografía actual?
+              <SimboloEstudio tipo="exclamacion" color="naranja" margen semilla={17} retraso={200} />
+              Una blockchain demuestra de quién es cada moneda con firmas, y <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={500}>un ordenador cuántico lo bastante grande podría falsificarlas</Anotacion>: con la clave pública delante, calcularía la privada. Esa máquina no existe hoy. Willow, el chip que Google presentó en diciembre de 2024, tiene 105 cúbits; el cálculo más reciente de la propia Google, de marzo de 2026, pide cerca de 500.000.
             </p>
             <p>
-              <SimboloEstudio tipo="exclamacion" color="naranja" margen semilla={17} retraso={200} />
-              La respuesta es matizada: <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={500}>la amenaza es real, pero está lejos — y la industria ya está preparando la defensa.</Anotacion>
+              No todo está igual de expuesto. Las funciones que enlazan los bloques y sostienen la minería aguantan bien, y <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>una dirección de la que nunca has gastado mantiene su clave pública escondida</Anotacion>. La defensa también existe: Estados Unidos aprobó en 2024 los primeros estándares de firmas resistentes, y Bitcoin, Ethereum, Solana y XRP discuten ya cómo adoptarlas.
             </p>
-          </div>
-
-          <div className="gbc-cards" style={{ marginTop: 28 }}>
-            <div className="gbc-card">
-              <div className="gbc-card-title">Qué es la computación cuántica</div>
-              <div className="gbc-card-text">
-                <p>Los ordenadores clásicos usan bits: 0 o 1. Los ordenadores cuánticos usan qubits, que pueden ser 0 y 1 simultáneamente (superposición) y correlacionarse entre sí (entrelazamiento). Esto les permite explorar millones de soluciones en paralelo.</p>
-                <p>Para ciertos problemas matemáticos específicos — como factorizar números enormes o resolver logaritmos discretos — un ordenador cuántico es exponencialmente más rápido.</p>
-              </div>
-            </div>
-            <div className="gbc-card">
-              <div className="gbc-card-title">La vulnerabilidad real</div>
-              <div className="gbc-card-text">
-                <p>Bitcoin y la mayoría de blockchains usan ECDSA (Elliptic Curve Digital Signature Algorithm) para las firmas. El algoritmo de Shor, ejecutado en un ordenador cuántico suficientemente potente, <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>podría derivar la clave privada desde la clave pública</Anotacion>.</p>
-                <p>El problema: si tu dirección ha recibido pero no enviado, la clave pública no está expuesta. Pero <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>si has reutilizado direcciones o has enviado transacciones, tu clave pública es pública — y vulnerable.</Anotacion></p>
-              </div>
-            </div>
-            <div className="gbc-card">
-              <div className="gbc-card-title">La escala del problema</div>
-              <div className="gbc-card-text">
-                <p>Romper ECDSA-256 requeriría un ordenador cuántico con ~4.000 qubits lógicos tolerantes a fallos (no qubits físicos ruidosos). Willow tiene 105 qubits físicos con alta tasa de error. La estimación más optimista habla de 10-20 años para alcanzar esa capacidad.</p>
-                <p>El SHA-256 (usado para el mining de Bitcoin) es mucho más resistente al cuántico — requeriría ~2.500 veces más qubits que el ataque a ECDSA.</p>
-              </div>
-            </div>
-            <div className="gbc-card">
-              <div className="gbc-card-title">La solución: criptografía post-cuántica</div>
-              <div className="gbc-card-text">
-                <p>El NIST (Instituto Nacional de Estándares de EE.UU.) publicó en 2024 los primeros estándares de criptografía post-cuántica (PQC): CRYSTALS-Kyber, CRYSTALS-Dilithium y SPHINCS+. Estos algoritmos son resistentes a ataques cuánticos.</p>
-                <p>Ethereum ya tiene una propuesta activa (EIP) para migrar a firmas post-cuánticas. Bitcoin también tiene desarrolladores trabajando en esto. La transición será gradual — pero está en marcha.</p>
-              </div>
-            </div>
+            <p>
+              <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Una blockchain es software, y el software se puede actualizar.</Anotacion> Lo difícil es cambiar una red en marcha sin romperla. Qué pasó con el aviso de la NSA de diciembre de 2026, qué direcciones están expuestas y qué plazos ha dado cada red lo tienes en la guía de <Link href="/guias/computacion-cuantica-bitcoin">computación cuántica y Bitcoin</Link>.
+            </p>
           </div>
 
           <GuideQuantumGame />
-
-          <Postit color="coral" giro={-1.5}>
-            <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" semilla={12} retraso={300} />
-            <div className="postit-titulo">El riesgo más inmediato: «harvest now, decrypt later»</div>
-            <div className="postit-cuerpo">
-              <p>Los actores más peligrosos — estados-nación — no esperarán a tener un ordenador cuántico para actuar. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Ya están recopilando tráfico cifrado hoy para descifrarlo cuando tengan la capacidad cuántica.</Anotacion> Para transacciones financieras con datos sensibles a largo plazo, la migración a PQC no puede esperar. Para Bitcoin, el riesgo es más lejano pero igualmente real.</p>
-            </div>
-          </Postit>
-
-          <Postit color="menta" giro={1}>
-            <SimboloEstudio tipo="check" color="menta" className="postit-esquina" semilla={3} animar={false} />
-            <div className="postit-titulo">Conclusión: la blockchain sobrevivirá al cuántico</div>
-            <div className="postit-cuerpo">
-              <p><Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>La blockchain no es un protocolo fijo — es software que se puede actualizar.</Anotacion> La transición a criptografía post-cuántica es un problema técnico con soluciones conocidas. El verdadero riesgo es la complacencia: asumir que la amenaza está lejos y no prepararse. Las blockchains que sobrevivan serán las que migren antes.</p>
-            </div>
-          </Postit>
-
-          <div className="gbc-stats" style={{ marginTop: 28 }}>
-            <div className="gbc-stat-c">
-              <div className="gbc-stat-num">105</div>
-              <div className="gbc-stat-lbl">Qubits físicos<br />Google Willow (2024)</div>
-            </div>
-            <div className="gbc-stat-c">
-              <div className="gbc-stat-num">~4.000</div>
-              <div className="gbc-stat-lbl">Qubits lógicos<br />necesarios para romper ECDSA</div>
-            </div>
-            <div className="gbc-stat-c">
-              <div className="gbc-stat-num">10-20</div>
-              <div className="gbc-stat-lbl">Años estimados<br />para alcanzar esa capacidad</div>
-            </div>
-            <div className="gbc-stat-c">
-              <div className="gbc-stat-num">3</div>
-              <div className="gbc-stat-lbl">Estándares PQC publicados<br />por NIST en 2024</div>
-            </div>
-          </div>
       </GuiaSeccion>
 
       {/* ── Anuncio final: tras el contenido y antes del quiz ── */}

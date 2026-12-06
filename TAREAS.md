@@ -37,17 +37,15 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 ## Funcionalidades pedidas
 
-### 00l. Guía «Computación cuántica y Bitcoin» en borrador: lo que queda (06-12-2026)
+### 00l. Guía «Computación cuántica y Bitcoin»: publicada el 06-12-2026, lo que queda
 
-`/guias/computacion-cuantica-bitcoin` está escrita, **auditada entera (Fases 0-17)** y en `BORRADORES`. Con ella entraron once fichas del diccionario (computación cuántica, cúbit, algoritmo de Shor, RSA, criptografía poscuántica, firma digital, curva elíptica, función hash, soft fork, BIP y Taproot), la skill `capturas-guia` y las piezas `GuiaCaptura` y `GuiaCita`. Los datos y sus fuentes, en `informes/guia-computacion-cuantica-bitcoin-hoja-de-datos.md`.
+`/guias/computacion-cuantica-bitcoin` está publicada y en `GUIDES`, con sus enlaces entrantes puestos. Con ella entraron once fichas del diccionario (computación cuántica, cúbit, algoritmo de Shor, RSA, criptografía poscuántica, firma digital, curva elíptica, función hash, soft fork, BIP y Taproot), la skill `capturas-guia` y las piezas `GuiaCaptura` y `GuiaCita`. Los datos y sus fuentes, en `informes/guia-computacion-cuantica-bitcoin-hoja-de-datos.md`.
 
 - [ ] **Colocar sus tres pegatinas: toca el 07-12-2026** (lo dijo el admin el 06-12: «las pondremos mañana»). Son de ESTA guía, `/guias/computacion-cuantica-bitcoin`, y de ninguna otra. Los prompts completos están en `PEGATINAS-PENDIENTES.md` § «Computación cuántica y Bitcoin». El admin genera las imágenes y avisa de dónde las deja; se recorta el verde croma, se pasan a webp y se colocan con el atributo `pegatina` de su `<GuiaSeccion>` en `src/app/guias/computacion-cuantica-bitcoin/page.tsx`:
   - **Gato que asoma de una caja, medio dormido y medio despierto** → sección 2, `id="que-es"` («Qué es la computación cuántica y por qué amenaza a la criptografía») → `public/cuaderno/gato-caja-pegatina.webp`
   - **Candado sonriente que abraza su llave** → sección 3, `id="que-protege"` («Qué protege a Bitcoin: firmas y huellas, no RSA») → `public/cuaderno/candado-llave-pegatina.webp`
   - **Tortuga con casco de obra que lleva un candado nuevo** → sección 6, `id="redes"` («Qué está haciendo cada red contra la computación cuántica») → `public/cuaderno/tortuga-obra-pegatina.webp`
   Al colocarlas se borra su apartado de `PEGATINAS-PENDIENTES.md` y esta tarea, en el mismo commit.
-- [ ] **Al publicarla**: ascenderla a `GUIDES`, colocar sus enlaces entrantes y repetir `npm run check:seo -- guias/computacion-cuantica-bitcoin "computación cuántica bitcoin"` (hoy solo fallan enlaces entrantes y sitemap, que un borrador no puede cumplir). Los enlaces, sobre palabras que ya están escritas: en las fichas `computacion-cuantica` y `criptografia-poscuantica` (donde nombran el aviso de la NSA de diciembre de 2026) y en `/guias/que-es-la-blockchain`.
-- [ ] **Jerarquizar con `/guias/que-es-la-blockchain`** al publicarla (Fase 10.3): su sección `id="computacion-cuantica"` disputa la misma consulta y además da cifras viejas (unos 4.000 cúbits lógicos y 10-20 años; Google habla desde marzo de 2026 de 1.200-1.450 lógicos y menos de 500.000 físicos). Se deja en tres párrafos con un enlace a la guía nueva.
 - [ ] **Revisarla en febrero de 2027**: los nueve colaboradores de Bitcoin prometieron borradores antes de acabar enero, y Solana vence el 31-03-2027. La cabecera de `page.tsx` dice qué caduca y de dónde sale cada cifra.
 - [ ] **Citas sin su publicación original**: las de Adam Back, Nic Carter y Filippo Valsorda van como resumen de su postura, tomadas de la prensa. Si se localizan los originales, se pueden pasar a cita literal.
 
