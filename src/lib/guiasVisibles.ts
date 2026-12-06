@@ -29,14 +29,29 @@ export const borradoresPublicados = cache(async (): Promise<Map<string, string>>
   return mapa;
 });
 
-/** Las guías públicas, de la más antigua a la más nueva (como `GUIDES`). */
+/**
+ * Las guías públicas, de la más antigua a la más nueva.
+ *
+ * Primero las de `GUIDES` sin fecha (las anteriores a /admin/acciones), en el
+ * orden del array. Después, por fecha de publicación, TODAS las que la tienen:
+ * las de `GUIDES` ya ascendidas (`publicadaEl`) y los borradores publicados (la
+ * fecha de la tabla). Antes los borradores iban siempre detrás de `GUIDES`, y
+ * una guía recién ascendida quedaba por detrás de borradores más antiguos.
+ */
 export async function guiasVisibles(): Promise<GuideMeta[]> {
-  if (BORRADORES.length === 0) return GUIDES;
   const publicados = await borradoresPublicados();
-  const nuevas = BORRADORES.filter((b) => publicados.has(b.slug)).sort((a, b) =>
-    (publicados.get(a.slug) ?? "").localeCompare(publicados.get(b.slug) ?? ""),
-  );
-  return [...GUIDES, ...nuevas];
+  const sinFecha = GUIDES.filter((g) => !g.publicadaEl);
+  const conFecha: [string, GuideMeta][] = [
+    ...GUIDES.flatMap((g): [string, GuideMeta][] => (g.publicadaEl ? [[g.publicadaEl, g]] : [])),
+    ...BORRADORES.flatMap((b): [string, GuideMeta][] => {
+      const fecha = publicados.get(b.slug);
+      return fecha ? [[fecha, b]] : [];
+    }),
+  ];
+  // Se compara solo el día: una lleva «AAAA-MM-DD» y la otra una fecha con
+  // hora. En el mismo día gana la ya ascendida, que va primero en la lista.
+  conFecha.sort((x, y) => x[0].slice(0, 10).localeCompare(y[0].slice(0, 10)));
+  return [...sinFecha, ...conFecha.map(([, g]) => g)];
 }
 
 /** Las mismas, de la más nueva a la más antigua: el orden de cualquier listado. */

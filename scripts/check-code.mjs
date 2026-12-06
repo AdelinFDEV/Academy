@@ -281,6 +281,27 @@ function checkGuiasSeo() {
     if (problemas.length) faltas.push([entry, problemas]);
   }
 
+  // El orden de publicación. Una guía ascendida de BORRADORES a GUIDES lleva
+  // `publicadaEl`; sin ella queda por detrás de los borradores publicados y deja
+  // de ser «la última» en la portada y en /guias (pasó el 06-12-2026). Desde la
+  // primera que la lleva, todas las siguientes la llevan, y en orden.
+  {
+    const fuente = readFileSync(join("src", "lib", "guides.ts"), "utf8");
+    const ini = fuente.indexOf("export const GUIDES:");
+    const bloque = fuente.slice(ini, fuente.indexOf("\n];", ini));
+    let anterior = null;
+    for (const trozo of bloque.split(/\n  \{\n/).slice(1)) {
+      const slug = trozo.match(/slug: "([^"]*)"/)?.[1] ?? "?";
+      const fecha = trozo.match(/\n    publicadaEl: "(\d{4}-\d{2}-\d{2})"/)?.[1] ?? null;
+      if (anterior && !fecha) {
+        faltas.push([slug, ['en GUIDES le falta `publicadaEl: "AAAA-MM-DD"` (el día en que se publicó): sin ella no sale como la más reciente']]);
+      } else if (anterior && fecha < anterior) {
+        faltas.push([slug, [`su \`publicadaEl\` (${fecha}) es anterior a la de la guía de encima (${anterior}): GUIDES va en orden cronológico`]]);
+      }
+      if (fecha) anterior = fecha;
+    }
+  }
+
   if (faltas.length === 0) {
     console.log(`${GREEN}✓${OFF} guías con canónica, JSON-LD, relacionadas y alta en GUIDES ${DIM}— 0 casos${OFF}`);
     return;

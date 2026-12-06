@@ -24,10 +24,21 @@ export interface GuideMeta {
   portada?: string;
   /** Tiene su propio `opengraph-image.tsx` en su carpeta. */
   imagenPropia?: boolean;
+  /**
+   * Día en que el admin la publicó («AAAA-MM-DD»). **Obligatorio en toda guía
+   * que se asciende desde `BORRADORES`**: es lo que la ordena frente a los
+   * borradores publicados que aún no han ascendido (`guiasVisibles`). Sin él
+   * quedaba por detrás de todos ellos aunque fuera la última: pasó el
+   * 06-12-2026, con Cardano por delante de la guía de computación cuántica.
+   * Las guías anteriores a /admin/acciones no lo llevan y van primero, en el
+   * orden del array. `npm run check` vigila que no se olvide.
+   */
+  publicadaEl?: string;
 }
 
-// El último elemento del array es siempre la guía más reciente —
-// GuidesHomeSection la usa como "guía destacada" en la home automáticamente.
+// En orden cronológico: la más antigua primero. Quién es «la más reciente» lo
+// decide `guiasVisibles` (src/lib/guiasVisibles.ts), que mezcla este array con
+// los borradores ya publicados y los ordena por su fecha de publicación.
 export const GUIDES: GuideMeta[] = [
   {
     slug: "que-es-la-blockchain",
@@ -179,6 +190,7 @@ export const GUIDES: GuideMeta[] = [
     topics: ["El aviso de la NSA", "Qué direcciones están expuestas", "Los plazos de cada red", "Qué hacer con tus bitcoin"],
     tags: ["EXPLICACIONES"],
     portada: "/guias/computacion-cuantica-bitcoin-cuaderno.webp",
+    publicadaEl: "2026-12-06",
   },
 ];
 
@@ -186,10 +198,9 @@ export const GUIDES: GuideMeta[] = [
  * Las guías de la MÁS NUEVA a la más antigua — el orden en que se le muestran
  * al usuario en cualquier listado.
  *
- * `GUIDES` se mantiene en orden cronológico (la más antigua primero) a
- * propósito, porque la home toma la guía destacada con
- * `GUIDES[GUIDES.length - 1]`. Invertir el array original romperia eso, así
- * que aquí se expone una copia invertida y los listados usan esta.
+ * Solo cuenta lo que está en `GUIDES`: es para lo que se pinta en el navegador
+ * (el buscador, el panel). Los listados públicos usan `guiasVisiblesRecientes`,
+ * que incluye los borradores publicados y ordena por fecha de publicación.
  */
 export const GUIDES_NEWEST_FIRST: GuideMeta[] = [...GUIDES].reverse();
 
@@ -217,8 +228,8 @@ export interface GuiaBorrador extends GuideMeta {
  * siempre un gesto del admin.
  *
  * Cuando el admin ya la ha publicado, en la siguiente sesión se «asciende»: su
- * objeto se mueve al final de `GUIDES` (sin `lista`, `consulta` ni `auditada`)
- * y se borra de aquí. Hasta entonces ya es pública, indexable y con su quiz;
+ * objeto se mueve al final de `GUIDES` (sin `lista`, `consulta` ni `auditada`,
+ * y **con `publicadaEl`**, el día en que se publicó) y se borra de aquí. Hasta entonces ya es pública, indexable y con su quiz;
  * lo que le falta es la vitrina de Logros, que lee `GUIDES` desde el
  * navegador. El buscador ya la enseña: pide las publicadas a `/api/guias/publicadas`.
  */
