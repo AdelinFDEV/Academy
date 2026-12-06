@@ -32,7 +32,6 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 - [ ] **`/logros` pública no la ve nadie**: `src/proxy.ts` la tiene en `protectedRoutes` (sin sesión va a /login) y con sesión redirige a /dashboard/logros. Está rediseñada; decidir si se abre.
 - [ ] **Miniaturas de YouTube en la portada**: se cargan de `i.ytimg.com` (Google) sin pasar por el consentimiento. Ya era así antes; revisar con `PLATAFORMA.md` (analítica y consentimiento).
 - [ ] **Textos desfasados de `/guias`** (contenido SEO, no se tocaron en el rediseño): «6 guías» en título y descripción, «Las seis suman unas dos horas…» y «el progreso se guarda» en la FAQ, el chip «Quiz 0–10» (son de 5 preguntas), «acumula puntos». Y en guías: «haz clic» en xrp (`page.tsx:398`), «80%» sin espacio, «badge» en fiscalidad (`page.tsx:839`), el aviso legal hecho a mano con ⚖️ en fiscalidad (`page.tsx:217`, choca con «un solo descargo»).
-- [ ] **Historias de Instagram**: la skill `historia-instagram` sigue con el estilo aprobado el 15-11-2026. Decidir si se pasa al nuevo.
 - [ ] **Deuda de eslint `react-hooks`** que ya existía (no la rompió el rediseño): `CookieBanner.tsx:26`, `aula/AulaCuerpo.tsx:77`, `aula/Examen.tsx:86`, `aula/RitmoSelector.tsx:45`, `aula/bloques/CalculadoraTramos.tsx:48`, `aula/bloques/SimuladorFifo.tsx:44`.
 
 ## Funcionalidades pedidas
