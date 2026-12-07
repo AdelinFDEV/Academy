@@ -20,14 +20,32 @@ Por defecto, **tres tuits**. Si se piden más, el primero y el último no cambia
 | Tuit | Función | Cómo |
 |---|---|---|
 | 1 | **El gancho** | El hecho más llamativo y la tensión («lo que se dijo» frente a «lo que es»). Promete lo que viene y cierra con 👇. Sin enlace: X enseña menos los tuits con enlace, y el primero es el que viaja |
-| Los del medio | **El dato que se lleva puesto** | Una sola idea por tuit, en lista corta. Tiene que servir aunque no se pulse nada |
+| Los del medio | **La historia avanza** | Una sola idea por tuit, contada en prosa y enlazada con la anterior. Tiene que servir aunque no se pulse nada |
 | El último | **Qué hacer y la llamada a la acción** | Tres o cuatro puntos prácticos y el enlace completo, sin `www`, en su propia línea al final |
+
+## 🔴 El listón de calidad (pedido por el admin el 07-12-2026)
+
+El primer hilo de Chainlink fue rechazado: «los tuits no tienen conexión, naturalidad ni ningún tipo de sentido» y «no vuelvas a hacer tuits de tan baja y mala calidad». Eran tres listas de datos sueltos con emojis delante. **Un hilo es una historia que se cuenta en voz alta, no un resumen de la guía.**
+
+- **Un solo ejemplo concreto recorre todo el hilo**, el mismo que usa la guía (en Chainlink, tu préstamo con ether de garantía). El lector se ve dentro desde la primera frase.
+- **Cada tuit responde a la pregunta que deja el anterior** y abre la siguiente: problema → «¿y por qué fiarse?» → «aun así, puede fallar» → dónde leerlo entero. Si se puede cambiar el orden de los tuits sin que se note, el hilo está mal.
+- **Prosa natural, frases completas**, como se lo contarías a un amigo. Nada de listas de viñetas con emojis salvo que de verdad sea una lista; nada de fechas y cifras amontonadas.
+- **Una cifra por tuit como mucho**, la que hace falta para la historia. El resto, en la guía.
+- **La prueba antes de entregar**: léelo en voz alta de corrido. Si suena a ficha técnica, a titular de periódico o a frases sueltas, se reescribe entero.
+
+Modelo aprobado de cómo se encadena (Chainlink, segunda versión):
+
+> 🧵 Pides un préstamo en cripto y dejas tu ether como garantía. Si el ether cae mucho, el contrato vende tu garantía. Pero la blockchain no sabe cuánto vale el ether: no ve nada de lo que pasa fuera. Alguien tiene que decírselo. Muchas veces, ese alguien es Chainlink 👇
+>
+> 2/ ¿Y por qué fiarse de lo que diga? Porque no lo dice uno solo. El precio del ether lo dan 31 operadores por separado, y se usa el valor del medio. Si uno miente, se queda en un extremo y no cuenta. Para engañar a la red tendrían que mentir 16 a la vez.
+>
+> 3/ Aun así, puede fallar. En 2022, el precio de LUNA se quedó clavado en 0,10 $ mientras se hundía. Hubo quien lo aprovechó, y dos aplicaciones perdieron casi 20 M$. Lo cuento entero en una guía gratis, con un simulador para engañar a la red: [enlace]
 
 ## 3 · Cómo se escribe cada tuit
 
 - **280 caracteres como máximo, contados**, no a ojo. Un enlace cuenta siempre 23, y cada emoji, 2. Se cuenta con un script y se dice la cifra de cada tuit al entregarlo.
 - **Frases cortas y una línea en blanco entre bloques.** En el móvil, un tuit sin aire no se lee.
-- **Emojis como viñetas, no como adorno**: uno al principio de cada línea de una lista (✅ 🔒 👀 🚫) y el 👇 del gancho. Dos o tres tipos por tuit, nunca en mitad de una frase. (En la web no se usan emojis; en X sí, con esta medida.)
+- **Emojis, los mínimos**: el 🧵 y el 👇 del gancho. Viñetas con emoji solo si un tuit es de verdad una lista, y nunca en mitad de una frase. (En la web no se usan emojis; en X sí, con esta medida.)
 - **Numerados** `2/`, `3/` a partir del segundo. El primero puede abrir con 🧵.
 - **Sin hashtags** salvo que el admin los pida: restan sitio y no dan alcance. Sin mencionar cuentas ajenas.
 - **Tuteo y voz activa**, como la web.
