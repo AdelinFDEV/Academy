@@ -265,7 +265,7 @@ export const BORRADORES: GuiaBorrador[] = [
     color: "#e6b455",
     topics: ["El problema del oráculo", "Un precio, paso a paso", "LINK y su staking", "Hacienda y riesgos"],
     tags: ["CRIPTOMONEDAS"],
-    portada: "/guias/chainlink.webp",
+    portada: "/guias/chainlink-cuaderno.webp",
     lista: "2026-11-13",
     consulta: "qué es chainlink",
     auditada: "2026-12-06",

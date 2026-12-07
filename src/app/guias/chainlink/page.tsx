@@ -150,7 +150,7 @@ export default async function ChainlinkPage() {
       >
         <div className="gbc-body">
           <p>
-            Lo primero que hay que deshacer es un malentendido. Bitcoin, Ethereum o Solana son{" "}
+            Lo primero que hay que deshacer es un malentendido. <Termino slug="bitcoin">Bitcoin</Termino>, Ethereum o Solana son{" "}
             <Termino slug="blockchain">blockchains</Termino>: redes con su propio registro. <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta retraso={300}>Chainlink no.</Anotacion> Es un
             servicio que trabaja <strong>para</strong> ellas.
           </p>

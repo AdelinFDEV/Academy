@@ -238,7 +238,8 @@ export default async function AavePage() {
               <Anotacion tipo="underline" color="var(--coral)" retraso={300}>No hay aviso previo ni plazo para reaccionar.</Anotacion> Liquidan bots que vigilan todas las posiciones y actúan
               en segundos, porque el bono es su negocio. Y el precio que manda no es el de tu{" "}
               <Termino slug="exchange">exchange</Termino>, sino el que lee Aave de su{" "}
-              <Termino slug="oraculo">oráculo</Termino>, normalmente Chainlink.
+              <Termino slug="oraculo">oráculo</Termino>, normalmente{" "}
+              <Link href="/guias/chainlink">Chainlink</Link>.
             </p>
           </div>
 
