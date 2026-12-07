@@ -142,6 +142,6 @@ Mismo estilo, en pequeño. Instagram las recorta en círculo.
 
 - Cuadrada, 1080 × 1080, con todo dentro de un círculo central de 900 px.
 - **Fondo blanco liso**, sin cuadrícula (a ese tamaño ensucia).
-- **Un aro dibujado a rotulador** como borde, grueso y algo irregular, en el color base de la sección (cielo `#2fbff5` para guías, lila `#8f7cff` para cursos, naranja `#ff8a1f` para Premium…).
-- Dentro, **una sola pegatina** kawaii que diga de qué va la destacada, grande (unos dos tercios del aro), con su borde blanco troquelado y su sombra lila. Se pide con el prompt base de las pegatinas de `ESTILO.md`, cambiando el fondo verde croma por blanco y añadiendo el aro.
+- **Sin aro ni marco** (pedido por el admin el 07-12-2026): el personaje ocupa la imagen él solo.
+- **Una sola pegatina** kawaii que diga de qué va la destacada, **muy grande, llenando casi todo el círculo central** (sin salirse de él, para que el recorte no le corte la cabeza ni las manos), con su borde blanco troquelado y su sombra lila. Se pide con el prompt base de las pegatinas de `ESTILO.md`, cambiando el fondo verde croma por blanco.
 - Sin texto. Cada destacada, un personaje distinto: antes de proponer uno, mira las pegatinas que ya existen en `public/cuaderno/` y `public/anuncios/`.
