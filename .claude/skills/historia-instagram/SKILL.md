@@ -9,7 +9,7 @@ Entregas **un prompt de imagen completo y desde cero** (para ChatGPT, Gemini u o
 
 **Rehecha de cero el 06-12-2026.** El estilo anterior (render 3D de plástico blanco y naranja, titular condensado, banda azul noche) era de antes del rediseño de la web y el admin lo retiró: «las historias llevan el antiguo estilo». No lo recuperes ni mezcles nada suyo. Una historia es ahora **una página del cuaderno**: lo mismo que las portadas de las guías y las pegatinas ([`ESTILO.md`](../../../ESTILO.md) § «Las pegatinas del cuaderno» y § «Portadas y pegatinas»), puesto en vertical. Quien la vea tiene que reconocer la web al pulsar el enlace.
 
-Todavía no hay una historia aprobada con este estilo. Cuando el admin dé una por buena, se guarda aquí su imagen y su prompt como modelo, y se dice en esta línea.
+**🔴 El modelo aprobado es la historia de Chainlink (07-12-2026)**: su imagen, [`referencia-chainlink.webp`](./referencia-chainlink.webp), y su prompt, [`modelo-chainlink.md`](./modelo-chainlink.md). **Léelos antes de escribir una historia**: es el listón de energía, composición y textos. Cada historia nueva parte de ese prompt, adaptado entero y desde cero, y **se entrega con la imagen de referencia** para que el generador vea el diseño que buscamos (ver § 5). Si el admin aprueba otra mejor, se guarda igual y se cambia esta línea.
 
 ---
 
@@ -31,26 +31,27 @@ No inventes nada. Todo lo que diga la historia tiene que estar en la web.
 | Tramo | Qué va |
 |---|---|
 | 0 – 8 % | Papel vacío: ahí Instagram pinta el nombre de la cuenta y la barra de progreso |
-| 8 – 34 % | La etiqueta a la izquierda y, **en la esquina superior derecha, la medalla del logro**; debajo, el titular rotulado a mano y la nota manuscrita |
-| 34 – 62 % | El dibujo: las pegatinas, grandes y en acción, con los tres pósits alrededor |
-| 62 – 74 % | El botón tecla y, debajo, la flecha de rotulador que señala hacia abajo |
-| 75 – 100 % | **Papel vacío**: solo la cuadrícula. Ahí pone el admin el sticker de enlace |
+| 8 – 30 % | La etiqueta a la izquierda y, **en la esquina superior derecha, la medalla del logro**; debajo, el titular rotulado a mano y la nota manuscrita |
+| 30 – 58 % | El dibujo: las pegatinas, grandes y en acción, con los tres pósits alrededor |
+| 58 – 66 % | El botón tecla. **Sin flecha** (la quitó el admin el 07-12-2026) |
+| 68 – 92 % | **El recuadro del enlace**: grande y ancho (unos 4/5 del ancho), dibujado a rotulador, con una pestaña pequeña en su borde de arriba («TOCA AQUÍ»). **Por dentro, vacío**: solo la cuadrícula. Ahí pone el admin el sticker de enlace |
+| 92 – 100 % | Papel vacío |
 
-**Siempre en proporciones, nunca en píxeles**: el generador ignora los píxeles. La regla del cuarto vacío va **al principio** del prompt (KEY RULE) y se repite en el FORBIDDEN. Nunca «si no cabe, hazlo más pequeño».
+**Siempre en proporciones, nunca en píxeles**: el generador ignora los píxeles. La regla del recuadro vacío va **al principio** del prompt (KEY RULE) y se repite en el FORBIDDEN. Nunca «si no cabe, hazlo más pequeño».
 
 ## 3 · El estilo, pieza a pieza
 
 | Pieza | Cómo va siempre |
 |---|---|
-| Papel | Blanco, con la cuadrícula de libreta muy tenue en lila, de borde a borde y también en el cuarto vacío. Sin degradados, viñetas ni luces |
+| Papel | Blanco, con la cuadrícula de libreta muy tenue en lila, de borde a borde y también dentro del recuadro del enlace. Sin degradados, viñetas ni luces |
 | Etiqueta | Una tecla pequeña: cápsula con contorno de rotulador, relleno pastel del color de la sección y texto en tinta, en mayúsculas («GUÍA NUEVA · GRATIS», «CURSO NUEVO», «VÍDEO NUEVO»…) |
 | **Logro** | **Regla fija del admin (06-12-2026): toda historia de una pieza con quiz nombra su logro en la esquina superior derecha.** Una pegatina de medalla amarilla con su cinta, ladeada, y a su lado, a mano y en dos líneas: «QUIZ + LOGRO» y el nombre exacto del logro («GUARDIÁN POSCUÁNTICO»). Queda por debajo del 8 % de arriba, a la altura de la etiqueta, y no pisa el titular. Si la pieza no tiene quiz ni logro (una herramienta, un vídeo), no se pone |
-| Titular | Rotulado a mano en tinta azul marino muy oscura (`#1d1b33`), en mayúsculas, grueso y **muy grande**, dos o tres líneas, con **una sola palabra repasada con fluorescente amarillo** (`#ffd23f`). Es el de la portada |
+| Titular | Rotulado a mano en tinta azul marino muy oscura (`#1d1b33`), en mayúsculas, grueso y **muy grande**, dos o tres líneas, con **una sola palabra repasada con fluorescente amarillo** (`#ffd23f`). **Tiene que decir claro qué se explica** (el nombre del proyecto o del tema, pedido por el admin el 07-12-2026), y además **es un gancho** (una pregunta, una provocación, un dato que choca) que pare el dedo al pasar historias. La portada se lee en la web; la historia compite con todo Instagram |
 | Nota | Una o dos líneas en letra manuscrita de boli, más fina, en tinta: qué es y por qué importa |
-| Dibujo | Los personajes kawaii de la portada, como pegatinas troqueladas: contorno de rotulador en tinta, pastel plano, borde blanco grueso y sombra lila suave. Grandes, en plena acción, con estrellas y rayitas de movimiento. Si la pieza es de un proyecto, **su logo** en una moneda (y se adjunta, como en las portadas) |
+| Dibujo | Los personajes kawaii de la portada, como pegatinas troqueladas: contorno de rotulador en tinta, pastel plano, borde blanco grueso y sombra lila suave. **Espectacular, no ilustrativo** (pedido por el admin el 07-12-2026: «tiene que llamar mucho más la atención»): un momento de clímax, en diagonal, con los personajes desbordando su tramo, una explosión de rayos de rotulador en fluorescente plano detrás, rayitas de velocidad, confeti de estrellas y algún personaje en el aire. Sin salir del estilo: todo sigue plano, a rotulador y en pastel, sin brillos ni 3D. Si la pieza es de un proyecto, **su logo** en una moneda (y se adjunta, como en las portadas) |
 | Datos | Tres **pósits** pastel (menta, coral suave y cielo), ladeados, con una tira de celo arriba y el texto a mano en mayúsculas, 3-4 palabras cada uno. No tapan a los personajes |
 | Botón | Una **tecla** grande: cara naranja (`#ff8a1f`), canto inferior sólido más oscuro (`#a65000`), contorno de rotulador y texto blanco en mayúsculas muy gruesas, 2-3 palabras («LÉELA GRATIS», «VER EL VÍDEO», «EMPIEZA EL CURSO») |
-| Flecha | Debajo del botón, una flecha de rotulador en tinta, con una curva, que señala hacia el hueco del enlace |
+| Recuadro del enlace | Debajo del botón, un marco grande y ancho de esquinas redondeadas, trazado a rotulador en tinta con línea discontinua gruesa, una tira de celo en cada esquina de arriba y una pestaña tipo etiqueta en el borde superior con «TOCA AQUÍ». Dentro, nada: ni dibujo, ni texto, ni flecha |
 | Paleta | Tinta `#1d1b33`, amarillo fluorescente `#ffd23f`, naranja `#ff8a1f` y los pasteles de las pegatinas. Nada más |
 
 **El color de la sección** tiñe solo la etiqueta (y, si se quiere, un pósit): guías, cielo `#d9f3fd`; cursos, lila `#ece8ff`; Diario, azul `#e4e7ff`; Portfolio, menta `#d9f5e9`; Premium, naranja `#ffead6`; foro, coral `#ffe2e7`; diccionario y logros, amarillo `#fff3c4`. El botón es siempre naranja: es la acción principal de la marca.
@@ -64,20 +65,21 @@ No inventes nada. Todo lo que diga la historia tiene que estar en la web.
 Se copia entera y se rellenan los huecos entre corchetes. **En inglés, con los textos de la imagen en español** entre « », con sus tildes y sus signos de apertura. Completa y desde cero cada vez: nunca «como la anterior».
 
 ```
-Create a vertical illustration for an Instagram story, 9:16 aspect ratio (1080 × 1920), that looks like a page of a hand-drawn study notebook. It announces [QUÉ SE ANUNCIA, en una frase].
+Create a vertical illustration for an Instagram story, 9:16 aspect ratio (1080 × 1920), that looks like a page of a hand-drawn study notebook, but bursting with energy: it must stop a thumb scrolling through stories. It announces [QUÉ SE ANUNCIA, en una frase].
 
-KEY RULE — THE BOTTOM QUARTER IS EMPTY PAPER: the lowest quarter of the image, from 75 % of its height down to the bottom edge, contains ONLY the notebook paper with its faint grid. No drawing, no text, no doodle, no sticker, no arrow tip, no shadow inside it. It is reserved for a link added later. Do not shrink or squeeze the rest to compensate.
+KEY RULE — A BIG EMPTY LINK BOX: from 68 % to 92 % of the image height there is a large, wide hand-drawn frame (about four fifths of the image width, centred). The INSIDE of that frame contains ONLY the notebook paper with its faint grid: no drawing, no text, no doodle, no sticker, no arrow, no shadow. It is reserved for a link added later. There is NO arrow anywhere in the image. Do not shrink the frame to make room for anything else.
 
 COMPOSITION, by proportions of the image height:
 · Top 8 %: empty paper.
-· From 8 % to 34 %: the small label on the left and the achievement badge in the top right corner, on the same row; below them the big hand-lettered headline and the handwritten note, left-aligned with a generous left margin.
-· From 34 % to 62 %: the illustrated scene, large, centred, with three sticky notes around it.
-· From 62 % to 74 %: the big key-shaped button, centred, and right under it a hand-drawn arrow pointing down, ending before 75 %.
-· From 75 % to 100 %: empty paper, only the grid.
+· From 8 % to 30 %: the small label on the left and the achievement badge in the top right corner, on the same row; below them the HUGE hand-lettered headline and the handwritten note, left-aligned with a generous left margin.
+· From 30 % to 58 %: the scene, the climax of the image, very large and dynamic, built on a diagonal from bottom left to top right, with three sticky notes around it.
+· From 58 % to 66 %: the big key-shaped button, centred.
+· From 68 % to 92 %: the big empty link box.
+· From 92 % to 100 %: empty paper, only the grid.
 
 LANGUAGE OF THE ON-IMAGE TEXT: every text in the image is in SPANISH, written exactly as given between « », with all accents and opening punctuation marks. Do not translate it and do not add any other text.
 
-PAPER: pure white notebook paper with a very faint lilac grid, covering the WHOLE image evenly from edge to edge, including the empty bottom quarter. No gradients, no vignette, no lighting effects, no dark areas.
+PAPER: pure white notebook paper with a very faint lilac grid, covering the WHOLE image evenly from edge to edge, including the inside of the link box. No gradients, no vignette, no lighting effects, no dark areas.
 
 LABEL: a small keyboard-key-shaped pill with a hand-drawn marker outline in very dark navy ink (#1d1b33), filled with flat soft [COLOR DE LA SECCIÓN, nombre y hex], with the uppercase text «[ETIQUETA]» in navy ink.
 
@@ -95,36 +97,42 @@ NOTE: below the headline, in thinner handwritten pen lettering in navy ink, two 
 «[NOTA, LÍNEA 1]»
 «[NOTA, LÍNEA 2]»
 
-SCENE: [los personajes kawaii de la portada, qué hace cada uno, con su gesto y su expresión; grande, en plena acción, con estrellas y rayitas de movimiento. Tierna y con humor, nunca violenta ni que dé miedo].
+SCENE (the climax, spectacular and full of action, tender and funny, never violent or scary): [un momento de clímax: el héroe en el aire haciendo algo que cuenta la pieza, un grupo que lo sigue y, si encaja, un pequeño villano tierno que fracasa; gesto y expresión de cada uno]. Behind the main characters, a big radiating burst of thick hand-drawn marker rays filled with flat yellow highlighter (#ffd23f), like an explosion of light drawn in a notebook, plus speed lines, swirls, and confetti of tiny stars, dots and hearts. Everything in the scene stays above 58 % of the image height.
 
 THREE STICKY NOTES around the scene, never covering the characters' faces: small square paper notes, each slightly tilted, each with a little strip of translucent tape on top, flat pastel fills (one soft mint #d9f5e9, one soft coral pink #ffe2e7, one soft sky blue #d9f3fd), marker outline, and handwritten uppercase text in navy ink:
 «[DATO 1]»
 «[DATO 2]»
 «[DATO 3]»
 
-BUTTON AND ARROW: a big wide keyboard-key-shaped button, centred: flat orange face (#ff8a1f), a solid darker orange bottom edge (#a65000) that makes it look like a raised key, hand-drawn marker outline in navy ink, and the text «[BOTÓN]» in white, uppercase, very bold rounded letters. Right under it, a short hand-drawn marker arrow in navy ink, with a playful curve, pointing straight down and ending before 75 % of the image height.
+BUTTON: a big wide keyboard-key-shaped button, centred: flat orange face (#ff8a1f), a solid darker orange bottom edge (#a65000) that makes it look like a raised key, hand-drawn marker outline in navy ink, and the text «[BOTÓN]» in white, uppercase, very bold rounded letters. No arrow.
 
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if made by hand, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Each character has a THICK WHITE die-cut border around it, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25 % opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads. A few tiny doodles (small stars, dots) scattered near the scene only.
+LINK BOX: right below the button, a large, wide frame with rounded corners, drawn with a thick dashed marker line in navy ink (#1d1b33), a small strip of translucent tape on each top corner, and a small tab-shaped label sitting on the middle of its top edge, filled with flat highlighter yellow (#ffd23f), with the uppercase text «TOCA AQUÍ» in navy ink. The inside of the frame is completely empty: only the paper grid.
 
-DO NOT include: anything in the bottom quarter of the image, any text not given between « », 3D style, glossy plastic, photorealism, gradients, glows or shine, dark backgrounds or coloured bands, real people, faces or hands, price charts, candlesticks, emojis, watermarks, other logos, a rectangular frame.
+STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if made by hand, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Each character has a THICK WHITE die-cut border around it, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25 % opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads. The energy comes from the pose, the diagonal, the burst and the motion lines, never from 3D or lighting effects.
+
+DO NOT include: anything inside the link box, any arrow, any text not given between « », 3D style, glossy plastic, photorealism, gradients, glows or shine, neon, dark backgrounds or coloured bands, real people, faces or hands, price charts, candlesticks, emojis, comic-book sound-effect words, watermarks, other logos.
 ```
 
-**Si la pieza es de un proyecto con logo** (una guía de una criptomoneda), el prompt empieza con «Use the attached image ONLY as the exact logo to draw on the coin.» y se le entrega al admin el logo de `disenos/logos/<slug>.png`, como en las portadas.
+**La referencia va siempre adjunta.** El prompt empieza con esta línea, antes de todo lo demás:
+
+«Use the attached reference image ONLY as a guide for the overall style, layout, proportions, energy and level of detail we want. Do not copy its characters, scene, texts, numbers or logo: everything you draw and write comes from this prompt.»
+
+**Si la pieza es de un proyecto con logo** (una guía de una criptomoneda), se adjuntan las dos imágenes, primero el logo y después la referencia, y la primera línea pasa a ser: «The FIRST attached image is ONLY the exact logo to draw on the coin. The SECOND attached image is ONLY a guide for the overall style, layout, proportions, energy and level of detail we want: do not copy its characters, scene, texts, numbers or logo.» El logo, de `disenos/logos/<slug>.png`, como en las portadas.
 
 **Si se anuncia un vídeo**, la miniatura se adjunta y va dentro de una hoja pegada con celo, recta y sin perspectiva, con la orden de copiarla tal cual; el titular de la historia dice otra cosa que el de la miniatura.
 
-**Poco texto.** El titular, como mucho 3 palabras por línea; la nota, dos líneas; cada pósit, 3-4 palabras. Cuanto más texto, más faltas mete el generador.
+**Poco texto, y que pique.** El titular, como mucho 3 palabras por línea; la nota, dos líneas; cada pósit, 3-4 palabras. Los pósits llevan lo más llamativo que sea verdad en la pieza (una cifra que impresiona, un reto, un desastre real), no un índice de secciones. Cuanto más texto, más faltas mete el generador.
 
 ---
 
 ## 5 · Lo que entregas
 
-1. **El prompt**, en un único bloque de código, listo para copiar. Si lleva logo o miniatura, se envía el archivo y se recuerda que va en el mismo mensaje.
-2. **Cómo publicarla**: sticker de enlace con la URL completa sin `www` (`https://adelinacademy.com/…`) y su texto («Leer la guía», «Ver el vídeo»…), en el cuarto vacío de abajo. Si el generador no deja el hueco, en Instagram se pellizca la imagen para encogerla y el enlace va en el margen.
-3. **Qué revisar**: el nombre del logro, las tildes, la «¿» y la «¡» de apertura, la Ñ y el logo. Si falla algo, se regenera.
+1. **El prompt**, en un único bloque de código, listo para copiar, y **los archivos que van con él en el mismo mensaje**: siempre la referencia (`.claude/skills/historia-instagram/referencia-chainlink.webp`) y, si hay, el logo o la miniatura, en el orden que dice el prompt.
+2. **Cómo publicarla**: sticker de enlace con la URL completa sin `www` (`https://adelinacademy.com/…`) y su texto («Leer la guía», «Ver el vídeo»…), dentro del recuadro, centrado y grande. Si el generador mete algo dentro, se regenera.
+3. **Qué revisar**: que no haya flecha y que el recuadro esté vacío por dentro, el nombre del logro, las tildes, la «¿» y la «¡» de apertura, la Ñ y el logo. Si falla algo, se regenera.
 4. **Una línea con las decisiones**: de dónde sale el titular, qué escena y qué tres datos, para que el admin pueda pedir cambios concretos.
 
-Si se pide **una serie** (gancho → dato → llamada a la acción), cada historia lleva su prompt entero con el papel, la letra y la paleta repetidos palabra por palabra. Solo la última lleva el botón; las demás, una flecha de rotulador hacia la derecha.
+Si se pide **una serie** (gancho → dato → llamada a la acción), cada historia lleva su prompt entero con el papel, la letra y la paleta repetidos palabra por palabra. Solo la última lleva el botón y el recuadro del enlace; las demás, nada en ese tramo.
 
 ---
 
