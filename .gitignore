@@ -67,3 +67,7 @@ scripts/anuncio-manual.mensaje*.txt
 # Copias locales antes de borrar datos (llevan ids de usuarios: nunca al repo)
 backups/
 /referencias-logos/
+
+# Conexiones MCP de Claude en esta maquina (lleva la referencia del proyecto
+# de Supabase): configuracion local, no algo que viva en el repo.
+.mcp.json
