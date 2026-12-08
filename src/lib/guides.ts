@@ -192,6 +192,22 @@ export const GUIDES: GuideMeta[] = [
     portada: "/guias/computacion-cuantica-bitcoin-cuaderno.webp",
     publicadaEl: "2026-12-06",
   },
+  {
+    slug: "criptomonedas-poscuanticas",
+    title: "Criptomonedas poscuánticas: las 5 de verdad",
+    shortTitle: "Poscuánticas",
+    description: "De 14 criptomonedas que se dicen resistentes a la computación cuántica, solo 5 firman así desde su primer bloque: Quantus, QRL, Abelian, Mochimo y Cellframe. Qué hace cada una, si se usa y cuánto pesa tu compra.",
+    difficulty: "intermedio",
+    sections: 12,
+    badge: "Cinco de Catorce",
+    badgeId: "guide-poscuanticas",
+    readTime: "18 min",
+    color: "#e6b455",
+    topics: ["Qué es poscuántica de verdad", "Las cinco, una a una", "Cuál se usa", "España y riesgos"],
+    tags: ["CRIPTOMONEDAS"],
+    portada: "/guias/criptomonedas-poscuanticas-cuaderno.webp",
+    publicadaEl: "2026-12-08",
+  },
 ];
 
 /**
@@ -611,24 +627,6 @@ export const BORRADORES: GuiaBorrador[] = [
     lista: "2026-11-14",
     consulta: "qué es quant qnt",
     auditada: "2026-11-14",
-  },
-  {
-    slug: "criptomonedas-poscuanticas",
-    title: "Criptomonedas poscuánticas: las 5 de verdad",
-    shortTitle: "Poscuánticas",
-    description: "De 14 criptomonedas que se dicen resistentes a la computación cuántica, solo 5 firman así desde su primer bloque: Quantus, QRL, Abelian, Mochimo y Cellframe. Qué hace cada una, si se usa y cuánto pesa tu compra.",
-    difficulty: "intermedio",
-    sections: 12,
-    badge: "Cinco de Catorce",
-    badgeId: "guide-poscuanticas",
-    readTime: "18 min",
-    color: "#e6b455",
-    topics: ["Qué es poscuántica de verdad", "Las cinco, una a una", "Cuál se usa", "España y riesgos"],
-    tags: ["CRIPTOMONEDAS"],
-    portada: "/guias/criptomonedas-poscuanticas-cuaderno.webp",
-    lista: "2026-12-08",
-    consulta: "criptomonedas poscuánticas",
-    auditada: "2026-12-08",
   },
 ];
 

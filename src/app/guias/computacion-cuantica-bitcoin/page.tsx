@@ -628,6 +628,11 @@ export default async function ComputacionCuanticaBitcoinPage() {
             <li><strong>Que una red sea resistente no hace valiosa a su moneda.</strong> El valor depende de que alguien la use. Si Bitcoin y Ethereum adoptan firmas poscuánticas, esa ventaja desaparece.</li>
             <li><strong>El nombre no demuestra nada.</strong> Circulan listas de «diez blockchains poscuánticas» donde la mayoría están por debajo del puesto 700. Que un proyecto lleve «quantum» en el nombre no dice cómo firma.</li>
           </ul>
+          <p>
+            De catorce proyectos que se anuncian así, solo cinco firman con criptografía poscuántica desde su
+            primer bloque. Los repasamos uno a uno, con sus cifras, en la guía de{" "}
+            <Link href="/guias/criptomonedas-poscuanticas">criptomonedas poscuánticas</Link>.
+          </p>
         </div>
       </GuiaSeccion>
 

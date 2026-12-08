@@ -36,11 +36,10 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 ## Funcionalidades pedidas
 
-### 00m. Guía «Criptomonedas poscuánticas»: borrador del 08-12-2026, lo que queda
+### 00m. Guía «Criptomonedas poscuánticas»: publicada el 08-12-2026, lo que queda
 
-`/guias/criptomonedas-poscuanticas` está construida y auditada en `BORRADORES` (consulta «criptomonedas poscuánticas»). Con ella entran dos fichas nuevas del diccionario, `criptografia-de-reticulos` y `firma-basada-en-hash`, que se despliegan con ella y la enlazan. Datos y fuentes: `informes/guia-criptomonedas-poscuanticas-hoja-de-datos.md`.
+`/guias/criptomonedas-poscuanticas` está publicada y en `GUIDES` (consulta «criptomonedas poscuánticas»), enlazada desde `/guias/computacion-cuantica-bitcoin` y desde las fichas de criptografía poscuántica, de retículos y de firma basada en hash. Con ella entran dos fichas nuevas del diccionario, `criptografia-de-reticulos` y `firma-basada-en-hash`, que se despliegan con ella y la enlazan. Datos y fuentes: `informes/guia-criptomonedas-poscuanticas-hoja-de-datos.md`.
 
-- [ ] **Al publicarla**: enlazarla desde la sección `poscuanticas` de `/guias/computacion-cuantica-bitcoin` (que trata el mismo tema de pasada: la nueva es la principal para la consulta), repetir `check:seo` contra producción y ascenderla a `GUIDES` con `publicadaEl`.
 - [ ] **Revisar cifras en marzo de 2027**: QRL 2.0 (versión candidata anunciada el 4-12-2026), Cellframe 5.9 y 6.0, el desbloqueo de Quantus (septiembre de 2027).
 
 ### 00l. Guía «Computación cuántica y Bitcoin»: publicada el 06-12-2026, lo que queda
