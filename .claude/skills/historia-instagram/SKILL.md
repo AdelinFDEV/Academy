@@ -1,6 +1,6 @@
 ---
 name: historia-instagram
-description: Escribe el prompt completo para generar una historia de Instagram (1080 × 1920) con el estilo «Cuaderno de estudio» de AdelinBTC Academy (papel cuadriculado, titular rotulado a mano, pegatinas kawaii, pósits y botón tecla), para anunciar una guía, un curso, una herramienta, un vídeo o cualquier novedad de la web; y las portadas de las historias destacadas. Úsala siempre que se pida una historia, un story, una imagen vertical para Instagram, una portada de destacada o «un anuncio para redes» de algo de la web.
+description: Escribe el prompt completo para generar una historia de Instagram (1080 × 1920) con el estilo «Cuaderno de estudio» de AdelinBTC Academy (papel cuadriculado, titular rotulado a mano, pegatinas kawaii, pósits y botón tecla), para anunciar una guía, un curso, una herramienta, un vídeo o cualquier novedad de la web. Úsala siempre que se pida una historia, un story, una imagen vertical para Instagram o «un anuncio para redes» de algo de la web. La portada de destacadas ya existe y no se vuelve a hacer.
 ---
 
 # Historia de Instagram, en el estilo «Cuaderno de estudio»
@@ -136,12 +136,6 @@ Si se pide **una serie** (gancho → dato → llamada a la acción), cada histor
 
 ---
 
-## 6 · Portadas de historias destacadas
+## 6 · Las destacadas: una sola portada, ya hecha
 
-Mismo estilo, en pequeño. Instagram las recorta en círculo.
-
-- Cuadrada, 1080 × 1080, con todo dentro de un círculo central de 900 px.
-- **Fondo blanco liso**, sin cuadrícula (a ese tamaño ensucia).
-- **Sin aro ni marco** (pedido por el admin el 07-12-2026): el personaje ocupa la imagen él solo.
-- **Una sola pegatina** kawaii que diga de qué va la destacada, **muy grande, llenando casi todo el círculo central** (sin salirse de él, para que el recorte no le corte la cabeza ni las manos), con su borde blanco troquelado y su sombra lila. Se pide con el prompt base de las pegatinas de `ESTILO.md`, cambiando el fondo verde croma por blanco.
-- Sin texto. Cada destacada, un personaje distinto: antes de proponer uno, mira las pegatinas que ya existen en `public/cuaderno/` y `public/anuncios/`.
+**Hay una única destacada, con su portada ya creada, y ahí van todas las historias** (lo dijo el admin el 08-12-2026: «la portada es solo una vez, ahí van todas las historias destacadas, no hay que crearla más»). No se propone ni se escribe ninguna portada de destacada nueva, ni al entregar una historia ni como sugerencia. Al publicar una historia, basta con añadirla a esa destacada.
