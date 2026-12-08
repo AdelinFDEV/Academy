@@ -7,7 +7,8 @@ import Tecla from "@/components/cuaderno/Tecla";
 /**
  * La misma operación (Ana paga a Luis) vista por un tercero en Bitcoin y en
  * Monero. No consulta nada: los datos son inventados para el ejemplo y solo
- * cambia qué filas se pueden leer en cada red.
+ * cambia qué filas se pueden leer en cada red. Va dentro de <Practica>
+ * (page.tsx), que pone la mesa de trabajo y el título.
  */
 type Fila = { dato: string; btc: string; xmr: string; oculto: boolean };
 
@@ -27,11 +28,11 @@ export default function GuideMoneroObservador() {
 
   return (
     <div className="xmr-obs">
-      <p className="xmr-obs-titulo">Lo que ve cualquiera en el explorador</p>
+      <p className="xmr-obs-ayuda">Cambia de red y mira qué puede leer cualquiera en el explorador.</p>
 
       <div className="xmr-obs-redes" role="group" aria-label="Elige la red">
-        <Tecla tamano="peq" color={red === "btc" ? "cielo" : "blanca"} aria-pressed={red === "btc"} onClick={() => setRed("btc")}>Bitcoin</Tecla>
-        <Tecla tamano="peq" color={red === "xmr" ? "cielo" : "blanca"} aria-pressed={red === "xmr"} onClick={() => setRed("xmr")}>Monero</Tecla>
+        <Tecla tamano="peq" color={red === "btc" ? "cielo" : "blanca"} aria-pressed={red === "btc"} sonido="elegir" onClick={() => setRed("btc")}>Bitcoin</Tecla>
+        <Tecla tamano="peq" color={red === "xmr" ? "cielo" : "blanca"} aria-pressed={red === "xmr"} sonido="elegir" onClick={() => setRed("xmr")}>Monero</Tecla>
       </div>
 
       <ul className="xmr-obs-filas">

@@ -23,7 +23,7 @@ const PREGUNTAS: PreguntaQuiz[] = [
       "Solo si tienes más de 1.000 euros",
     ],
     ok: 2,
-    exp: "Ninguna norma prohíbe a un particular tener Monero. La regulación europea obliga a exchanges y custodios, que es lo que complica comprarla y venderla.",
+    exp: "Ninguna norma prohíbe a un particular tener Monero. La regulación europea obliga a plataformas y custodios, y por eso en diciembre de 2026 ninguna plataforma autorizada en Europa la vende.",
   },
   {
     q: "¿Qué cambia el 10 de julio de 2027 con el reglamento europeo contra el blanqueo?",
@@ -37,26 +37,26 @@ const PREGUNTAS: PreguntaQuiz[] = [
     exp: "El artículo 79 del Reglamento (UE) 2024/1624 prohíbe a los proveedores de servicios mantener cuentas con estas monedas. No afecta a tu cartera propia, pero cierra la vía regulada.",
   },
   {
-    q: "¿Cuántas monedas de Monero llegará a haber?",
+    q: "Usas Monero con una cartera conectada a un nodo que no es tuyo. ¿Qué puede saber quien gestiona ese nodo?",
     opts: [
-      "21 millones, como Bitcoin",
-      "18,4 millones, ya están todas",
-      "No hay tope: se crean 0,6 XMR por bloque para siempre",
-      "Las que decida su fundación cada año",
+      "Nada: en Monero todo va cifrado",
+      "Tu saldo y a quién pagas",
+      "Tu dirección IP y la hora a la que envías cada operación",
+      "Tu clave privada",
     ],
     ok: 2,
-    exp: "Desde junio de 2022 la emisión es fija y perpetua: 0,6 XMR por bloque. Es una inflación pequeña, pensada para que los mineros cobren siempre.",
+    exp: "La cadena oculta quién paga, quién cobra y cuánto, pero no tu conexión. Los casos de rastreo conocidos se apoyan en eso, en las plataformas que identifican al cliente y en los descuidos, no en romper la criptografía.",
   },
   {
-    q: "Compras Monero, sube y la vendes con ganancia. ¿Qué dice Hacienda?",
+    q: "Compraste bitcoin por 500 € y, cuando vale 626 €, lo cambias por Monero. ¿Qué dice Hacienda?",
     opts: [
-      "Nada, porque las operaciones no se ven",
-      "Que tributa igual que con cualquier otra criptomoneda, y que el registro lo tienes que guardar tú",
-      "Que está exenta por ser una moneda de privacidad",
-      "Que solo tributa si la cambias en un exchange español",
+      "Nada, hasta que vuelvas a euros",
+      "Nada, porque el cambio a Monero no se ve",
+      "Que has vendido el bitcoin: es una permuta, y tienes una ganancia de 126 € que declarar",
+      "Que el Monero está exento por ser una moneda de privacidad",
     ],
-    ok: 1,
-    exp: "La obligación de declarar no depende de que la cadena sea pública. Con Monero, además, no puedes reconstruir tu historial desde la cadena: o lo guardaste, o no lo tienes.",
+    ok: 2,
+    exp: "Cambiar una criptomoneda por otra es una permuta, y tributa aunque no toques euros. Como hoy Monero se consigue casi siempre cambiando otra moneda, comprarla ya genera una operación que declarar. Y el registro lo tienes que guardar tú.",
   },
 ];
 

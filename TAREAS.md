@@ -42,11 +42,19 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 - [ ] **Revisar cifras en marzo de 2027**: QRL 2.0 (versión candidata anunciada el 4-12-2026), Cellframe 5.9 y 6.0, el desbloqueo de Quantus (septiembre de 2027).
 
+### 00o. Guía de Monero rehecha el 08-12-2026: lo que queda
+
+`/guias/monero` se rehízo y reauditó el 08-12-2026 con el método de diez pasos (cifras releídas en un nodo de la red, los registros del Monero Research Lab, CoinGecko y las API de las plataformas; comparador en `<Practica>`; técnicas, casos de rastreo, pools, paso a paso y afirmaciones en `<PanelDatos>`; secciones nuevas de rastreo, cómo se consigue hoy, España y preguntas; quiz al día). Sigue en `BORRADORES`. La hoja de datos, en `informes/guia-monero-hoja-de-datos.md`. No se creó ninguna ficha nueva. Tiene su portada del cuaderno (`/guias/monero-cuaderno.webp`) y sus tres pegatinas (moneda bajo la caja, corro de patitos y portátil minero), del 08-12-2026: está lista para publicar.
+
+- [ ] **Publicarla a la vez que Zcash**: desde el 08-12-2026 se enlazan la una a la otra.
+- [ ] **Al publicarla**: ascenderla a `GUIDES` con `publicadaEl` y darle sus enlaces entrantes. Sitios ya preparados: las fichas `moneda-de-privacidad`, `fungibilidad`, `clave-de-visualizacion` y `conjunto-de-anonimato`, que la nombran. Después, `npm run check:seo -- guias/monero "qué es monero"`.
+- [ ] **Fechas que obligan a volver**: el cierre de retiradas de KuCoin (31-12-2026), la activación de FCMP++ (sin fecha; la estimación de un desarrollador es junio de 2027) y el 10-07-2027. Y cada vez que una plataforma la retire o la vuelva a listar: la guía dice que ninguna autorizada en Europa la vende.
+
 ### 00n. Guía de Zcash rehecha el 08-12-2026: lo que queda
 
 `/guias/zcash` se rehízo y reauditó el 08-12-2026 con el método de diez pasos (cifras releídas en ZecStats, los ZIP, CoinGecko y el reglamento europeo; comparador en `<Practica>`; fondos, hitos de 2026, emisión, reparto y paso a paso en `<PanelDatos>`; secciones nuevas de uso, España, ideas equivocadas y preguntas; quiz al día). Sigue en `BORRADORES`. La hoja de datos, en `informes/guia-zcash-hoja-de-datos.md`. No se creó ninguna ficha nueva. Tiene su portada del cuaderno (`/guias/zcash-cuaderno.webp`) y sus tres pegatinas (moneda tras la cortina, sobre con sello y cartera con mochila), del 08-12-2026: está lista para publicar.
 
-- [ ] **Publicarla después de Monero**: la enlaza dos veces, y Monero sigue en borrador.
+- [ ] **Publicarla a la vez que Monero**: se enlazan la una a la otra, y Monero sigue en borrador (rehecha el 08-12-2026, ver 00o).
 - [ ] **Al publicarla**: ascenderla a `GUIDES` con `publicadaEl` y darle sus enlaces entrantes. Sitios ya preparados: las fichas `moneda-de-privacidad`, `prueba-de-conocimiento-cero`, `clave-de-visualizacion`, `configuracion-de-confianza` y `conjunto-de-anonimato`, que la nombran, y la guía de computación cuántica («Bitcoin va por detrás de Ethereum, Solana y Zcash»). Después, `npm run check:seo -- guias/zcash "qué es zcash"`.
 - [ ] **Fichas con cifras de Zcash del 14-11-2026** (`conjunto-de-anonimato`, `prueba-de-conocimiento-cero`, `moneda-de-privacidad`): llevan su fecha, pero conviene ponerlas al día con la hoja de datos al publicar la guía.
 - [ ] **Fechas que obligan a volver**: la votación del fondo de los poseedores (abre el 17-12-2026), NU7.1 (bloques de 20 s y el 8 % de las becas; sin fecha), la transposición de DAC8 en España y el 10-07-2027.
