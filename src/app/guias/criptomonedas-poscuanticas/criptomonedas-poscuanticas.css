@@ -1,0 +1,126 @@
+/* Guía «Criptomonedas poscuánticas». Prefijo: pq-. Lo común está en ../guias.css.
+   Estilo «Cuaderno de estudio» (ESTILO.md): papel sobre lavanda, color cielo de Guías.
+   Las cajas (PanelDatos, Practica, GuiaSeccion) las pone guias.css: aquí solo
+   se coloca lo de dentro. */
+
+/* ── Las cinco, de un vistazo: una ficha pastel por moneda dentro de un PanelDatos ── */
+.pq-fichas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pq-fichas li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--c-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o));
+}
+.pq-fichas li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.pq-fichas h3 { margin: 0; font-family: var(--letra-titular); font-size: 19px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+.pq-fichas h3 small { margin-left: 6px; font-family: var(--letra-texto); font-size: 13px; font-weight: 900; letter-spacing: 0.06em; color: var(--c-o); }
+.pq-fichas dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+.pq-fichas dt { font-size: 12px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.9; color: var(--c-o); }
+.pq-fichas dd { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--tinta); font-variant-numeric: tabular-nums; }
+
+/* ── Las tres preguntas del filtro, numeradas ── */
+.pq-filtro { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
+.pq-filtro li {
+  position: relative;
+  padding: 16px 18px 16px 64px;
+  border-radius: 18px;
+  background: var(--c-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o));
+}
+.pq-filtro span {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 4px 0 var(--c-o);
+  font-family: var(--letra-titular);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--tinta);
+}
+.pq-filtro h3 { margin: 4px 0 6px; font-family: var(--letra-titular); font-size: 18px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+.pq-filtro p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
+
+/* ── Calculadora de liquidez. La mesa de trabajo la pone <Practica>. ── */
+.pq-calc { display: grid; gap: 18px; }
+.pq-calc-ayuda { margin: 0; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
+.pq-calc-monedas { display: flex; flex-wrap: wrap; gap: 10px; }
+.pq-calc-monedas .pq-moneda { min-height: 44px; }
+.pq-calc-campo { display: grid; gap: 9px; max-width: 360px; }
+.pq-calc-campo > span { font-size: 14px; font-weight: 900; color: var(--tinta); }
+.pq-calc-campo input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 16px;
+  border: 3px solid var(--gris);
+  border-radius: 14px;
+  background: var(--papel);
+  box-shadow: inset 0 3px 0 rgba(29, 27, 51, 0.05);
+  font-family: var(--letra-texto);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.pq-calc-campo input:focus { border-color: var(--azul); box-shadow: 0 0 0 5px var(--azul-s); }
+
+.pq-calc-resultados { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.pq-calc-resultados > div {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--c-s);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 60%, var(--gris-o));
+}
+.pq-calc-resultados span { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-o); }
+.pq-calc-resultados strong { font-family: var(--letra-titular); font-size: 24px; font-weight: 800; line-height: 1.1; color: var(--tinta); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pq-calc-resultados .es-principal strong { font-size: 32px; }
+.pq-calc-resultados small { font-size: 13.5px; font-weight: 700; line-height: 1.4; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.pq-calc-nota { margin: 0; padding: 14px 16px; border-radius: 16px; background: var(--papel); font-size: 15px; font-weight: 700; line-height: 1.6; color: var(--tinta); }
+
+/* ── Lo que vale cada grupo: barras a la misma escala ── */
+.pq-barras { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pq-barras li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--c-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s));
+}
+.pq-barra-nombre { font-size: 14px; font-weight: 800; line-height: 1.3; color: var(--tinta); }
+.pq-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
+.pq-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
+.pq-barras strong { min-width: 5.6em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* ── Preguntas frecuentes: cada pregunta, un h3 con aire encima ── */
+.pq-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.pq-preguntas h3:first-child { margin-top: 0; }
+
+@media (max-width: 760px) {
+  .pq-calc-resultados { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .pq-fichas { grid-template-columns: 1fr; }
+  .pq-filtro li { padding: 14px 14px 14px 58px; }
+  .pq-filtro span { left: 12px; }
+  .pq-barras li { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; }
+  .pq-barra { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pq-calc-campo input { transition: none; }
+}

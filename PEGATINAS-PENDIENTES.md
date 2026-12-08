@@ -25,7 +25,7 @@ Todas son cuadradas y se ven a unos 112 px. Ninguna va en una sección de riesgo
 | [Ethereum](#ethereum) | 0 | 3 | 3 |
 | [Computación cuántica y Bitcoin](#computacion-cuantica-bitcoin) (borrador) | 0 | 3 | 3 |
 
-Cardano ya cumple (caracol y urna), y Chainlink también (eslabón mensajero, pájaros en el cable y búho). Los borradores se añaden aquí cuando se revisen.
+Cardano ya cumple (caracol y urna), Chainlink también (eslabón mensajero, pájaros en el cable y búho), y Criptomonedas poscuánticas (candado con pasaporte, llave con lista y camaleón). Los borradores se añaden aquí cuando se revisen.
 
 ---
 

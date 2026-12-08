@@ -213,6 +213,7 @@ const GUIDE_BADGE_ICON_BY_SLUG: Record<string, (size: number) => React.ReactNode
   "tron": (size) => <TicketCheck size={size} aria-hidden="true" />,                  // Peaje Pagado
   "monero": (size) => <Mail size={size} aria-hidden="true" />,                       // Sobre Cerrado
   "stellar": (size) => <Handshake size={size} aria-hidden="true" />,                 // Línea de Confianza
+  "criptomonedas-poscuanticas": (size) => <ListChecks size={size} aria-hidden="true" />, // Cinco de Catorce
   "zcash": (size) => <EyeOff size={size} aria-hidden="true" />,                      // Prueba Silenciosa
   "near": (size) => <AtSign size={size} aria-hidden="true" />,                       // Nombre Propio
   "bitcoin-cash": (size) => <GitFork size={size} aria-hidden="true" />,              // Rama Partida
