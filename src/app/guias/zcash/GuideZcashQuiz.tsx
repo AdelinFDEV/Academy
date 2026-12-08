@@ -26,17 +26,6 @@ const PREGUNTAS: PreguntaQuiz[] = [
     exp: "Al blindar y al desblindar la cantidad es visible. Si coinciden la cifra y el momento, un observador puede suponer que son la misma persona. La privacidad sale de mover el dinero dentro del fondo blindado.",
   },
   {
-    q: "¿Por qué fue tan importante que Orchard, en 2022, usara Halo 2?",
-    opts: [
-      "Porque hacía las operaciones gratuitas",
-      "Porque dejó de hacer falta una ceremonia de configuración de confianza",
-      "Porque permitió minar con un ordenador normal",
-      "Porque eliminó las direcciones transparentes",
-    ],
-    ok: 1,
-    exp: "Los primeros fondos dependían de unos parámetros creados en una ceremonia cuyas claves había que destruir. Con Halo 2 ese paso desaparece: ya no hay que confiar en que nadie guardó una copia.",
-  },
-  {
     q: "En 2026 se encontró un fallo en Orchard que habría permitido crear ZEC falsos. ¿Cómo se protegió el resto de la moneda?",
     opts: [
       "Se borraron todos los ZEC de Orchard",
@@ -45,18 +34,29 @@ const PREGUNTAS: PreguntaQuiz[] = [
       "No se hizo nada, porque el fallo no era grave",
     ],
     ok: 2,
-    exp: "El torniquete limita lo que sale de Orchard a lo que se depositó de forma verificable. Si alguien hubiera fabricado monedas falsas, se quedarían atrapadas dentro.",
+    exp: "El torniquete limita lo que sale de Orchard a lo que se depositó de forma verificable. Si alguien hubiera fabricado monedas falsas, se quedarían atrapadas dentro. En diciembre de 2026, más del 90 % ya había cruzado.",
   },
   {
-    q: "¿Qué parte de cada bloque nuevo se llevan hoy los mineros de Zcash?",
+    q: "En diciembre de 2026, ¿qué parte de los ZEC emitidos estaba en fondos blindados?",
     opts: [
-      "El 100 %, como en Bitcoin",
-      "El 80 %; el resto va a becas de desarrollo y a un fondo que votan los poseedores",
-      "El 50 %; el otro 50 % se quema",
-      "Nada: Zcash ya no se mina",
+      "Casi todos: en Zcash lo normal es blindar",
+      "Alrededor del 29 %; el resto está en direcciones transparentes, a la vista",
+      "Menos del 1 %",
+      "No se puede saber, porque los fondos blindados son secretos",
     ],
     ok: 1,
-    exp: "Desde noviembre de 2024, el 8 % del bloque va a Zcash Community Grants y el 12 % a un fondo que, desde noviembre de 2025, reparten en votación los poseedores de ZEC. El minero se queda con el 80 %.",
+    exp: "Según ZecStats, el 8 de diciembre de 2026 había 4,97 millones de ZEC blindados, el 29,1 % de los emitidos. El saldo total de cada fondo sí es público; lo que no se ve es de quién es cada moneda.",
+  },
+  {
+    q: "Vives en España y tienes ZEC en tu propia cartera. ¿Qué cambia para ti el 10 de julio de 2027?",
+    opts: [
+      "Tener ZEC pasa a ser ilegal",
+      "Hacienda deja de considerar ganancia la venta de ZEC",
+      "Nada te obliga a ti: la norma prohíbe a bancos y plataformas europeas operar con monedas de anonimato, así que puede cerrarse la vía para cambiarlo por euros",
+      "Los ZEC blindados se convierten en transparentes",
+    ],
+    ok: 2,
+    exp: "El Reglamento (UE) 2024/1624 obliga a las plataformas, no a los particulares. Tener y enviar ZEC seguirá siendo legal. El riesgo es de liquidez: que las plataformas europeas dejen de ofrecerlo.",
   },
 ];
 

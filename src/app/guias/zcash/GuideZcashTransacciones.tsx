@@ -10,7 +10,8 @@ import Tecla from "@/components/cuaderno/Tecla";
  * nada: las direcciones y la cantidad son inventadas para el ejemplo.
  *
  * El texto de la sección explica lo mismo en el HTML del servidor; esto solo
- * deja comparar los cuatro casos de un vistazo.
+ * deja comparar los cuatro casos de un vistazo. Va dentro de <Practica>
+ * (page.tsx), que pone la mesa de trabajo y el título.
  */
 type Tipo = "tt" | "tz" | "zz" | "zt";
 type Celda = { valor: string; visible: boolean };
@@ -34,7 +35,7 @@ const CASOS: Record<Tipo, Caso> = {
     cobra: { valor: "t1Mf…3wD (la de Luis)", visible: true },
     cantidad: { valor: "2,5 ZEC", visible: true },
     nota: { valor: "No existe en este tipo", visible: true },
-    resumen: "Lo ve todo el mundo, igual que en Bitcoin. Es el tipo de operación que usan los exchanges.",
+    resumen: "Lo ve todo el mundo, igual que en Bitcoin. Es el tipo de operación con el que trabajan la mayoría de los exchanges.",
   },
   tz: {
     nombre: "Blindar",
@@ -91,7 +92,7 @@ export default function GuideZcashTransacciones() {
 
   return (
     <div className="zec-tx">
-      <p className="zec-tx-titulo">Ana paga 2,5 ZEC a Luis. ¿Qué ve un tercero?</p>
+      <p className="zec-tx-ayuda">Elige cómo paga Ana y mira qué queda a la vista en el explorador.</p>
 
       <div className="zec-tx-tipos" role="group" aria-label="Elige el tipo de operación">
         {ORDEN.map((t) => (
@@ -101,6 +102,7 @@ export default function GuideZcashTransacciones() {
             color={tipo === t ? "cielo" : "blanca"}
             className="zec-tx-tipo"
             aria-pressed={tipo === t}
+            sonido="elegir"
             onClick={() => setTipo(t)}
           >
             <strong>{CASOS[t].nombre}</strong>

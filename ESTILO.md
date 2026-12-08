@@ -402,6 +402,13 @@ naranjas, pasada al cuaderno:
 - **El titular**, a la izquierda, **muy grande** (ocupa casi toda la altura de su mitad) y rotulado a mano
   en tinta, con la palabra clave repasada con
   fluorescente amarillo (#ffd23f). Es el mismo titular de la portada anterior.
+- 🔴 **En la guía de un proyecto, el titular principal es «¿QUÉ ES <PROYECTO>?»** (pedido por el admin
+  el 08-12-2026, al ver la primera portada de Zcash: «muy vacía; qué es Zcash debe salir, y destacado»).
+  Es lo más grande de la imagen, con el nombre del proyecto repasado en fluorescente; el lema de la
+  portada anterior («PRIVACIDAD A TU ELECCIÓN») baja a segunda línea, a la mitad de tamaño.
+- 🔴 **La portada va llena, nunca vacía** (mismo día): texto y dibujo ocupan casi todo el lienzo. El
+  dibujo llena la mitad derecha de arriba abajo, con personajes secundarios y garabatos en los huecos,
+  y el prompt lo pide expresamente («the composition must feel FULL», «no large empty areas»).
 - **El dibujo**, a la derecha, **espectacular e impactante**: grande, en plena acción, con movimiento,
   ráfagas y explosiones de estrellas, que cuenta lo más importante de la guía y, si es de un
   proyecto, **su logo** en una moneda.
