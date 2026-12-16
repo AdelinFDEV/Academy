@@ -1,60 +1,94 @@
 /* Guía «Qué es Litecoin». Prefijo: ltc-. Lo común está en ../guias.css.
-   Estilo «Cuaderno de estudio» (ESTILO.md): guías en color cielo, piezas de papel con canto. */
+   Estilo «Cuaderno de estudio» (ESTILO.md). Las cajas (PanelDatos, Practica,
+   GuiaSeccion) las pone guias.css: aquí solo se coloca lo de dentro. */
 
-/* ── Calculadora de un pago ── */
-.ltc-calc { margin-top: 24px; padding: 26px; border-radius: 28px; background: var(--papel); color: var(--tinta); box-shadow: 0 6px 0 var(--gris-o); }
-.ltc-calc-titulo { display: inline-block; margin: 0 0 20px; padding: 6px 12px; border-radius: 10px; background: var(--cielo-s); color: var(--cielo-o); font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
-.ltc-calc-campos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); gap: 22px; align-items: end; }
-.ltc-calc-campos label { display: grid; gap: 10px; }
-.ltc-calc-campos label > span { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 800; color: var(--tinta); }
-.ltc-calc-campos label strong { font-family: var(--letra-titular); font-size: 24px; font-weight: 800; line-height: 1; color: var(--cielo-o); font-variant-numeric: tabular-nums; }
-.ltc-calc-campos input:not([type="range"]) { width: 100%; box-sizing: border-box; padding: 13px 16px; border: 3px solid var(--gris); border-radius: 14px; background: var(--papel); font: inherit; font-size: 17px; font-weight: 800; color: var(--tinta); font-variant-numeric: tabular-nums; outline: none; box-shadow: inset 0 3px 0 rgba(29, 27, 51, 0.05); transition: border-color 0.15s, box-shadow 0.15s; }
-.ltc-calc-campos input:not([type="range"]):focus { border-color: var(--azul); box-shadow: 0 0 0 5px var(--azul-s); }
-
-.ltc-calc-redes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
-.ltc-calc-red { display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: 20px; background: var(--fondo); box-shadow: 0 4px 0 var(--gris-o); min-width: 0; }
-.ltc-calc-red--ltc { background: var(--cielo-s); box-shadow: 0 4px 0 var(--cielo-o); }
-.ltc-calc-red-nombre { justify-self: start; margin: 0; padding: 5px 12px; border-radius: 10px; background: var(--papel); font-size: 13px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta); }
-.ltc-calc-red--ltc .ltc-calc-red-nombre { background: var(--cielo); color: var(--tinta); }
-.ltc-calc-dato { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; color: var(--tinta-2); }
-.ltc-calc-red--ltc .ltc-calc-dato { color: var(--cielo-o); }
-.ltc-calc-dato > svg { margin-top: 2px; }
+/* ── Calculadora de la espera. La mesa de trabajo la pone <Practica>. ── */
+.ltc-calc { display: grid; gap: 0; color: var(--tinta); }
+.ltc-calc-ayuda { margin: 0 0 16px; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
+.ltc-calc-sitios { display: flex; flex-wrap: wrap; gap: 10px; }
+.ltc-calc-sitios .tecla { min-width: 120px; }
+.ltc-calc-conf { display: grid; gap: 10px; margin-top: 18px; padding: 16px 18px; border-radius: 16px; background: var(--papel); }
+.ltc-calc-conf > span { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; font-weight: 800; }
+.ltc-calc-conf strong { font-family: var(--letra-titular); font-size: 24px; font-weight: 800; line-height: 1; color: var(--cielo-o); font-variant-numeric: tabular-nums; }
+.ltc-calc-redes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.ltc-calc-red { --c: var(--cielo); --c-o: var(--cielo-o); --c-s: var(--cielo-s); display: grid; gap: 14px; align-content: start; min-width: 0; padding: 18px; border-radius: 20px; background: var(--c-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o)); }
+.ltc-calc-red--btc { --c: var(--naranja); --c-o: var(--naranja-o); --c-s: var(--naranja-s); }
+.ltc-calc-red-nombre { margin: 0; font-family: var(--letra-titular); font-size: 19px; font-weight: 800; line-height: 1.2; }
+.ltc-calc-dato { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; color: var(--c-o); }
+.ltc-calc-dato > svg { margin-top: 1px; }
 .ltc-calc-dato > div { display: grid; gap: 3px; min-width: 0; }
-.ltc-calc-dato span { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
-.ltc-calc-dato strong { font-family: var(--letra-titular); font-size: 28px; font-weight: 800; line-height: 1.1; color: var(--tinta); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.ltc-calc-dato small { font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--tinta-2); }
-.ltc-calc-nota { margin: 16px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+.ltc-calc-dato span { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-o); }
+.ltc-calc-dato strong { font-family: var(--letra-titular); font-size: 28px; font-weight: 800; line-height: 1.1; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.ltc-calc-dato small { font-size: 13.5px; font-weight: 700; line-height: 1.5; color: var(--tinta-2); }
+.ltc-calc-nota { margin: 18px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--papel); font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
 
-/* ── Minería fusionada: a quién le sirve ── */
-.ltc-fusion { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
-.ltc-fusion > div { display: grid; gap: 10px; align-content: start; padding: 22px; border-radius: 22px; background: var(--papel); box-shadow: 0 5px 0 var(--gris-o); }
-.ltc-fusion-et { justify-self: start; padding: 5px 12px; border-radius: 10px; background: var(--cielo-s); color: var(--cielo-o); font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
-.ltc-fusion p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.65; color: var(--tinta-2); }
+/* ── Halvings: el cambio un año después, cifra con signo ── */
+.ltc-sube { color: var(--sube); white-space: nowrap; }
+.ltc-baja { color: var(--baja); white-space: nowrap; }
 
-/* ── Hitos del banco de pruebas ── */
-.ltc-hitos { list-style: none; display: grid; gap: 0; margin: 26px 0 0; padding: 0; }
-.ltc-hitos li { position: relative; display: grid; gap: 6px; padding: 0 0 28px 34px; border-left: 4px solid var(--gris); margin-left: 9px; }
-.ltc-hitos li:last-child { padding-bottom: 0; border-left-color: transparent; }
-.ltc-hitos li::before { content: ""; position: absolute; left: -13px; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--cielo); box-shadow: 0 3px 0 var(--cielo-o), 0 0 0 4px var(--fondo); }
-.ltc-hitos-fecha { font-family: var(--letra-mano); font-size: 22px; font-weight: 700; line-height: 1.1; color: var(--cielo-o); }
-.ltc-hitos strong { font-family: var(--letra-titular); font-size: 20px; font-weight: 800; color: var(--tinta); }
-.ltc-hitos p { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.7; color: var(--tinta-2); }
-.ltc-hitos a, .ltc-hechos a { color: var(--azul); font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--azul-s); text-underline-offset: 3px; }
-.ltc-hitos a:hover, .ltc-hechos a:hover { text-decoration-color: var(--azul); }
-
-/* ── Tres hechos de hoy ── */
-.ltc-hechos { display: grid; gap: 16px; margin-top: 26px; }
-.ltc-hechos > div { padding: 22px 24px; border-radius: 22px; background: var(--papel); box-shadow: 0 5px 0 var(--gris-o); }
-.ltc-hechos strong { display: block; margin-bottom: 8px; font-family: var(--letra-titular); font-size: 19px; font-weight: 800; line-height: 1.3; color: var(--tinta); }
-.ltc-hechos p { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.65; color: var(--tinta-2); }
-
-@media (max-width: 760px) {
-  .ltc-calc { padding: 18px 16px; border-radius: 24px; }
-  .ltc-calc-campos, .ltc-calc-redes, .ltc-fusion { grid-template-columns: 1fr; }
-  .ltc-calc-dato strong { font-size: 24px; }
-  .ltc-hitos li { padding-left: 26px; }
-  .ltc-hechos > div { padding: 18px 16px; }
+/* ── Tarjetas numeradas dentro de un PanelDatos: lo que estrenó, el incidente y el paso a paso ── */
+.ltc-fichas { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.ltc-fichas--tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ltc-fichas li {
+  position: relative;
+  padding: 16px 18px 16px 64px;
+  border-radius: 18px;
+  background: var(--c-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o));
 }
-@media (prefers-reduced-motion: reduce) {
-  .ltc-calc * { transition: none; }
+.ltc-fichas:not(.ltc-fichas--tres) li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ltc-fichas li > span {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 4px 0 var(--c-o);
+  font-family: var(--letra-titular);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--tinta);
+}
+.ltc-fichas small { display: block; font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.ltc-fichas h3 { margin: 3px 0 6px; font-family: var(--letra-titular); font-size: 18px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+.ltc-fichas p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
+
+/* ── Listas de barras dentro de un PanelDatos ── */
+.ltc-barras { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ltc-barras li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--c-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s));
+}
+.ltc-barra-nombre { font-size: 14.5px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.ltc-barra-nombre small { display: block; font-size: 12px; font-weight: 700; color: var(--tinta-2); }
+.ltc-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
+.ltc-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
+.ltc-barras strong { min-width: 5.6em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* ── Preguntas frecuentes: cada pregunta, un h3 con aire encima ── */
+.ltc-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.ltc-preguntas h3:first-child { margin-top: 0; }
+
+@media (max-width: 860px) {
+  .ltc-fichas--tres { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .ltc-calc-sitios .tecla { flex: 1 1 40%; min-width: 0; }
+  .ltc-calc-redes { grid-template-columns: 1fr; }
+  .ltc-calc-dato strong { font-size: 24px; }
+  .ltc-fichas { grid-template-columns: 1fr; }
+  .ltc-fichas li { padding: 14px 14px 14px 58px; }
+  .ltc-fichas li > span { left: 12px; }
+  .ltc-barras li { grid-template-columns: minmax(0, 1fr) auto; }
+  .ltc-barra { grid-column: 1 / -1; grid-row: 2; }
 }

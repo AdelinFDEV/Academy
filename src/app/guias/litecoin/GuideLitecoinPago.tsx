@@ -2,23 +2,32 @@
 
 import { useState } from "react";
 import { Clock, Coins } from "lucide-react";
+import Tecla from "@/components/cuaderno/Tecla";
 
 /**
- * Cuánto tarda y cuánto cuesta un pago en Litecoin frente a Bitcoin, según las
- * confirmaciones que pida quien cobra.
+ * Cuánto se espera y cuánto cuesta un pago en Litecoin y en Bitcoin, con las
+ * confirmaciones que pide de verdad cada plataforma o con las que elija el
+ * lector. Va dentro de <Practica> (page.tsx), que pone la mesa y el título.
  *
  * El tiempo entre bloques es aleatorio (un proceso de Poisson): el tiempo hasta
  * N bloques sigue una distribución de Erlang. La media es N × intervalo, y el
  * percentil 90 se saca resolviendo su función de distribución por bisección.
  *
- * Las comisiones son las MEDIANAS de las últimas 24 h según Blockchair el
- * 14-11-2026 (0,000344 $ en Litecoin y 0,147 $ en Bitcoin), pasadas a euros con
- * el cambio de referencia del BCE del 13-11-2026 (1 € = 1,1052 $). Al revisar
- * la guía, se actualizan aquí y en el texto de la sección «pago».
+ * CADUCAN (leído el 16-12-2026): las confirmaciones (API de Coinbase y de
+ * Bitvavo, ayuda de Kraken) y las comisiones, que son la tarifa para entrar en
+ * el siguiente bloque (6 sat/vB en mempool.space, 1 litoshi/vB en
+ * litecoinspace.org) por 141 vB, al precio de CoinGecko (41.011 € y 38,35 €).
+ * Al revisar la guía se cambian aquí y en la sección «pago».
  */
 const REDES = [
-  { id: "ltc", nombre: "Litecoin", minutos: 2.5, comisionEur: 0.00031 },
-  { id: "btc", nombre: "Bitcoin", minutos: 10, comisionEur: 0.133 },
+  { id: "ltc", nombre: "Litecoin", minutos: 2.5, comisionEur: 0.000054 },
+  { id: "btc", nombre: "Bitcoin", minutos: 10, comisionEur: 0.35 },
+] as const;
+
+const SITIOS = [
+  { id: "coinbase", nombre: "Coinbase", ltc: 6, btc: 2 },
+  { id: "bitvavo", nombre: "Bitvavo", ltc: 10, btc: 2 },
+  { id: "kraken", nombre: "Kraken", ltc: 12, btc: 3 },
 ] as const;
 
 /** Probabilidad de que N bloques hayan llegado antes de t minutos (Erlang). */
@@ -54,66 +63,51 @@ function minutos(m: number): string {
   return r ? `${h} h ${r} min` : `${h} h`;
 }
 
-function euros(e: number): string {
-  if (e < 0.01) return `${(e * 100).toLocaleString("es-ES", { maximumFractionDigits: 3 })} céntimos`;
-  return `${e.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
-}
-
 export default function GuideLitecoinPago() {
-  const [confirmaciones, setConfirmaciones] = useState(6);
-  const [importe, setImporte] = useState("20");
+  const [sitio, setSitio] = useState<string>("coinbase");
+  const [propias, setPropias] = useState(6);
 
-  const imp = Math.min(Math.max(Number(importe.replace(",", ".")) || 0, 0), 1_000_000);
+  const elegido = SITIOS.find((s) => s.id === sitio);
+  const bloques = { ltc: elegido?.ltc ?? propias, btc: elegido?.btc ?? propias };
 
   return (
     <div className="ltc-calc">
-      <p className="ltc-calc-titulo">Calculadora de un pago</p>
+      <p className="ltc-calc-ayuda">¿Dónde te pagan? Elige y compara la espera.</p>
 
-      <div className="ltc-calc-campos">
-        <label htmlFor="ltc-conf">
-          <span>Confirmaciones que pide quien cobra <strong>{confirmaciones}</strong></span>
-          <input
-            id="ltc-conf"
-            type="range"
-            min={1}
-            max={12}
-            step={1}
-            value={confirmaciones}
-            onChange={(e) => setConfirmaciones(Number(e.target.value))}
-          />
-        </label>
-        <label htmlFor="ltc-importe">
-          <span>Importe del pago, en euros</span>
-          <input id="ltc-importe" inputMode="decimal" autoComplete="off" value={importe} onChange={(e) => setImporte(e.target.value)} />
-        </label>
+      <div className="ltc-calc-sitios" role="group" aria-label="Elige quién cobra">
+        {SITIOS.map((s) => (
+          <Tecla key={s.id} tamano="peq" color={sitio === s.id ? "cielo" : "blanca"} aria-pressed={sitio === s.id} sonido="elegir" onClick={() => setSitio(s.id)}>{s.nombre}</Tecla>
+        ))}
+        <Tecla tamano="peq" color={!elegido ? "cielo" : "blanca"} aria-pressed={!elegido} sonido="elegir" onClick={() => setSitio("propio")}>Lo elijo yo</Tecla>
       </div>
+
+      {!elegido ? (
+        <label className="ltc-calc-conf" htmlFor="ltc-conf">
+          <span>Confirmaciones, las mismas en las dos redes <strong>{propias}</strong></span>
+          <input id="ltc-conf" type="range" min={1} max={12} step={1} value={propias} onChange={(e) => setPropias(Number(e.target.value))} />
+        </label>
+      ) : null}
 
       <div className="ltc-calc-redes" aria-live="polite">
         {REDES.map((r) => {
-          const media = confirmaciones * r.minutos;
-          const p90 = percentil90(confirmaciones, r.minutos);
-          const pct = imp > 0 ? (r.comisionEur / imp) * 100 : 0;
+          const n = bloques[r.id];
           return (
             <div key={r.id} className={`ltc-calc-red ltc-calc-red--${r.id}`}>
-              <p className="ltc-calc-red-nombre">{r.nombre}</p>
+              <p className="ltc-calc-red-nombre">{r.nombre} · {n} {n === 1 ? "bloque" : "bloques"}</p>
               <div className="ltc-calc-dato">
                 <Clock size={18} aria-hidden="true" />
                 <div>
                   <span>Espera media</span>
-                  <strong>{minutos(media)}</strong>
-                  <small>9 de cada 10 pagos, antes de {minutos(p90)}</small>
+                  <strong>{minutos(n * r.minutos)}</strong>
+                  <small>9 de cada 10 veces, antes de {minutos(percentil90(n, r.minutos))}</small>
                 </div>
               </div>
               <div className="ltc-calc-dato">
                 <Coins size={18} aria-hidden="true" />
                 <div>
-                  <span>Comisión típica de la red</span>
-                  <strong>{euros(r.comisionEur)}</strong>
-                  <small>
-                    {imp > 0
-                      ? `${pct.toLocaleString("es-ES", { maximumFractionDigits: pct < 0.01 ? 4 : 2 })} % de tu pago`
-                      : "Escribe un importe"}
-                  </small>
+                  <span>Comisión de la red</span>
+                  <strong>{r.comisionEur < 0.01 ? "Casi 0 €" : `${r.comisionEur.toLocaleString("es-ES", { minimumFractionDigits: 2 })} €`}</strong>
+                  <small>{r.comisionEur < 0.01 ? "Menos de una centésima de céntimo" : "Para entrar en el siguiente bloque"}</small>
                 </div>
               </div>
             </div>
@@ -122,9 +116,8 @@ export default function GuideLitecoinPago() {
       </div>
 
       <p className="ltc-calc-nota">
-        Tiempos con el intervalo objetivo de cada red; los bloques llegan al azar, por eso se da también el
-        margen del 90 %. Comisiones: mediana de las últimas 24 horas según Blockchair el 14 de noviembre de
-        2026, en euros al cambio del BCE. No es lo que cobra un exchange por retirar, que suele ser más.
+        Datos del 16 de diciembre de 2026. Los tiempos usan el intervalo medio de cada red y suponen que el pago entra en
+        el primer bloque. No incluyen lo que tarde la plataforma en revisar tu ingreso ni lo que cobre por retirar.
       </p>
     </div>
   );
