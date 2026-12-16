@@ -11,7 +11,7 @@
   /* Alto de la barra superior. Se declara aquí y no en site-nav.css porque lo
      usan también otras piezas para sus huecos y saltos (el menú móvil, el
      índice de las legales, el margen de salto de las anclas). */
-  --nav-h: 68px;
+  --nav-h: 84px; /* 68 → 84 el 10-12-2026: más aire arriba y abajo, los botones igual (pedido por el admin) */
   --accent-orange: var(--naranja);
   --accent-orange-soft: var(--naranja-o);
   --accent-orange-glow: rgba(255, 138, 31, 0.18);
