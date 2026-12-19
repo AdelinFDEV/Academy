@@ -1,4 +1,42 @@
 {
+  "/capturas/bnb/aviso-37-quema-bnb.webp": {
+    "guia": "bnb",
+    "fuente": "https://www.bnbchain.org/en/blog/37th-bnb-burn",
+    "titulo": "37th BNB Burn - BNB Chain Blog",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 269,
+    "selector": "div.css-1186abx > ul",
+    "alt": "Aviso oficial de BNB Chain del 19 de octubre de 2026: la 37.ª quema destruyó 1.646.196,44 BNB y dejó 131.512.085 en total"
+  },
+  "/capturas/bnb/bnb-staking-validadores.webp": {
+    "guia": "bnb",
+    "fuente": "https://www.bnbchain.org/en/bnb-staking",
+    "titulo": "BNB Chain Staking",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Página oficial de staking de BNB Chain con sus validadores"
+  },
+  "/capturas/bnb/bnbburn-contador-quemas.webp": {
+    "guia": "bnb",
+    "fuente": "https://www.bnbburn.info/",
+    "titulo": "BNBBurn - BNB Real-Time Burn and Auto-Burn Schedule",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Contador de BNB quemados en bnbburn.info"
+  },
+  "/capturas/bnb/coindesk-binance-cierra-cuentas-espana.webp": {
+    "guia": "bnb",
+    "fuente": "https://www.coindesk.com/business/2026/11/07/binance-users-in-some-european-countries-told-to-pull-crypto-before-fees-kick-in-with-accounts-closing-by-year-end",
+    "titulo": "Binance users in some European countries told to pull crypto before fees kick in, with accounts closing by year end",
+    "capturada": "2026-12-19",
+    "ancho": 1360,
+    "alto": 444,
+    "selector": "div:has(> h1)",
+    "alt": "Titular de CoinDesk del 7 de noviembre de 2026: Binance cerrará el 31 de diciembre las cuentas de sus clientes en España, Francia, Italia y Polonia"
+  },
   "/capturas/chainlink/chainlink-reserve-link-acumulados.webp": {
     "guia": "chainlink",
     "fuente": "https://metrics.chain.link/reserve",

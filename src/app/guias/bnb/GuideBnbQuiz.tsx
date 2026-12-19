@@ -2,6 +2,7 @@
 
 import GuideQuizBase, { type PreguntaQuiz } from "@/components/GuideQuizBase";
 
+/** Cifras a 19-12-2026 (informes/guia-bnb-hoja-de-datos.md). Al revisar la guía, se revisan aquí. */
 const PREGUNTAS: PreguntaQuiz[] = [
   {
     q: "¿Cuál de estas cosas puedes hacer con BNB sin tener cuenta en Binance?",
@@ -12,51 +13,51 @@ const PREGUNTAS: PreguntaQuiz[] = [
       "Ninguna: BNB solo funciona dentro de Binance",
     ],
     ok: 1,
-    exp: "BNB tiene dos vidas. Los descuentos y los repartos dependen del exchange. Pagar el gas, validar y votar se hace en BNB Chain, desde una cartera propia y sin cuenta en ningún sitio.",
+    exp: "BNB tiene dos vidas. Los descuentos y los repartos dependen del exchange. Pagar el gas, hacer staking y votar se hace en BNB Chain, desde una cartera propia y sin cuenta en ningún sitio.",
   },
   {
-    q: "¿Qué pasa con los BNB en una quema trimestral?",
+    q: "Según la fórmula oficial, si el precio de BNB baja durante un trimestre, ¿qué pasa con la quema?",
     opts: [
-      "Se reparten entre quienes tienen BNB",
-      "Binance los vende en el mercado",
-      "Se envían a una dirección de la que nadie puede sacarlos",
-      "Se guardan en una reserva para emergencias",
-    ],
-    ok: 2,
-    exp: "Quemar es destruir: las monedas van a una dirección sin dueño y dejan de contar. Nadie recibe nada. Solo baja el total que existe.",
-  },
-  {
-    q: "Tienes 800 dólares en una stablecoin en BNB Chain y 0 BNB. Quieres enviarlos. ¿Qué pasa?",
-    opts: [
-      "Se envían: la comisión se descuenta de la stablecoin",
-      "No puedes: el gas se paga siempre en BNB",
-      "La red te presta el gas y lo cobra después",
-      "Se envían gratis por ser una stablecoin",
+      "Se suspende hasta que el precio se recupere",
+      "Se queman más monedas, aunque valgan menos dólares",
+      "Se queman menos monedas para no hundir más el precio",
+      "Nada: siempre se queman las mismas",
     ],
     ok: 1,
-    exp: "En BNB Chain toda operación se paga en BNB, muevas lo que muevas. Sin unos céntimos de BNB, el resto de tus monedas se queda donde está.",
+    exp: "La fórmula divide entre el precio mediano más mil. Con BNB a 455 dólares saldrían unos 1,8 millones por trimestre; a 1.000 dólares, unos 1,3 millones.",
   },
   {
-    q: "¿Por qué BNB Chain es mucho más barata que Ethereum?",
+    q: "¿De dónde sale el rendimiento del staking de BNB, hasta un 1,63 % al año en diciembre de 2026?",
+    opts: [
+      "De crear BNB nuevos cada día",
+      "De las quemas trimestrales",
+      "De las comisiones que pagan los usuarios de la red",
+      "De los beneficios del exchange Binance",
+    ],
+    ok: 2,
+    exp: "BNB no se emite: solo se destruye. Los validadores cobran las comisiones de la red y reparten una parte a quien delega en ellos. Por eso el staking no diluye a quien no participa.",
+  },
+  {
+    q: "Tienes 300 € en Binance desde España en diciembre de 2026. ¿Cuánto te cobra al mes por dejarlos?",
+    opts: [
+      "Nada hasta el 31 de diciembre",
+      "El 0,025 %: unos 8 céntimos",
+      "El mínimo de 10 USDC, unos 9,40 €: un 3 % al mes",
+      "El 10 % del saldo",
+    ],
+    ok: 2,
+    exp: "Desde el 29 de noviembre cobra el 0,025 % del saldo con un mínimo de 10 USDC. En un saldo pequeño manda el mínimo, y quien tiene menos que la comisión lo pierde entero.",
+  },
+  {
+    q: "¿Por qué una operación en BNB Chain cuesta unas centésimas de céntimo y en Ethereum bastante más?",
     opts: [
       "Porque Binance paga las comisiones de todos",
-      "Porque usa una tecnología que Ethereum no puede copiar",
-      "Porque la mantienen unas pocas decenas de validadores, y ponerse de acuerdo entre pocos es rápido y barato",
+      "Porque la mantienen solo 45 validadores, y ponerse de acuerdo entre pocos es rápido y barato",
       "Porque no registra las operaciones en una blockchain",
+      "Porque BNB vale menos que ETH",
     ],
-    ok: 2,
-    exp: "Es un intercambio: comisiones casi nulas a cambio de concentrar el control en pocos validadores. Eso la hace más rápida y también menos resistente.",
-  },
-  {
-    q: "Binance no tiene licencia europea desde julio de 2026. ¿Qué significa para quien tiene BNB en una cartera propia?",
-    opts: [
-      "Que sus BNB han dejado de existir",
-      "Que tiene que enviarlos a Binance antes de fin de año",
-      "Nada en cuanto a tenerlos: BNB Chain no es una empresa ni necesita licencia",
-      "Que Hacienda los considera ilegales",
-    ],
-    ok: 2,
-    exp: "La norma afecta a las empresas que dan servicio, no a la red ni a quien guarda sus monedas. Lo que se pierde en España son las ventajas dentro del exchange.",
+    ok: 1,
+    exp: "Es un intercambio: comisiones casi nulas a cambio de concentrar el control en pocos validadores. Rápida y barata, y también una red que unos pocos pueden parar, como en 2022.",
   },
 ];
 
