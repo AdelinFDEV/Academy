@@ -42,12 +42,18 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 - [ ] **Revisar cifras en marzo de 2027**: QRL 2.0 (versión candidata anunciada el 4-12-2026), Cellframe 5.9 y 6.0, el desbloqueo de Quantus (septiembre de 2027).
 
-### 00t. Tanda 3 de borradores (Uniswap, Canton y Sui), rehechos el 19-12-2026: lo que queda
+### 00t. Tanda 3 de borradores (Uniswap, Canton y Sui), rehechos el 19 y el 20-12-2026: lo que queda
 
 **Uniswap** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (volumen y depósitos en DefiLlama y en su web, UNI emitidos y quemados leídos en el contrato, CoinGecko, gobernanza, API de las plataformas; piezas comunes y preguntas; tres capturas). La hoja de datos, en `informes/guia-uniswap-hoja-de-datos.md`. No se creó ninguna ficha.
 
 - [ ] **Uniswap: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
 - [ ] **Uniswap, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas `amm`, `liquidity-pool` y `perdida-impermanente`, que ya la nombran. Rain y Aave la enlazan desde sus borradores. Después, `npm run check:seo -- guias/uniswap "qué es uniswap"`.
+
+**Canton** se rehízo y reauditó el 20-12-2026 con el mismo método (CoinGecko y el par CC/EUR de Kraken; oferta real frente a la curva oficial; firmas poscuánticas del 19-12-2026; estado de JPM Coin y de DTCC; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-canton-hoja-de-datos.md`, apunta también lo que se dejó fuera por no tener fuente primaria (USDC nativo, CCIL). No se creó ninguna ficha.
+
+- [ ] **Canton: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Canton, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`daml`, `repo`, `token-de-deposito` y `capa-1`). Hedera y Quant la enlazan desde sus borradores. Después, `npm run check:seo -- guias/canton "qué es canton network"`.
+- [ ] **Canton, al revisarla**: `OFERTA_HOY` y `FECHA_HOY` de `GuideCantonEmision`, el ritmo real de emisión del texto y del quiz, y si JPM Coin ya funciona en Canton.
 
 ### 00s. Tanda 2 de borradores (NEAR, Bitcoin Cash y Avalanche), rehechos el 19-12-2026: lo que queda
 

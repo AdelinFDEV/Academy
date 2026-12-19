@@ -103,6 +103,34 @@
     "selector": "div:has(> h1)",
     "alt": "Titular de CoinDesk del 30 de octubre de 2026: Binance reúne 6.340 millones de dólares para cubrir el mayor robo de criptomonedas de la historia"
   },
+  "/capturas/canton/dtcc-tokenizacion.webp": {
+    "guia": "canton",
+    "fuente": "https://www.dtcc.com/news/2026/july/15/dtcc-turns-tokenization-into-reality",
+    "titulo": "DTC-Tokenized Assets Power Successful U.S. Trades | DTCC",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Comunicado de DTCC del 15 de julio de 2026: sus primeras operaciones tokenizadas, antes de abrir el servicio en octubre"
+  },
+  "/capturas/canton/fundacion-firma-poscuantica.webp": {
+    "guia": "canton",
+    "fuente": "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
+    "titulo": "Accelerating Canton Network’s Post-Quantum Roadmap: ML-DSA Activation in December 2026 - Canton Foundation",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Comunicado de la Canton Foundation sobre la activación de las firmas poscuánticas ML-DSA en diciembre de 2026"
+  },
+  "/capturas/canton/theblock-jpm-coin-canton.webp": {
+    "guia": "canton",
+    "fuente": "https://www.theblock.co/news/business/2026-01-07-jpmorgan-jpm-coin-canton-384575",
+    "titulo": "JPMorgan brings JPM Coin to Canton, its second extension after launching on Base | The Block",
+    "capturada": "2026-12-19",
+    "ancho": 1164,
+    "alto": 300,
+    "selector": "h1",
+    "alt": "Titular de The Block del 7 de enero de 2026: JPMorgan lleva JPM Coin a Canton"
+  },
   "/capturas/chainlink/chainlink-reserve-link-acumulados.webp": {
     "guia": "chainlink",
     "fuente": "https://metrics.chain.link/reserve",

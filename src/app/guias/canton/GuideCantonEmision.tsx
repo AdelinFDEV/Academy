@@ -6,8 +6,8 @@ import Tecla from "@/components/cuaderno/Tecla";
 /**
  * Cuánto puede crecer la oferta de Canton Coin en el plazo que elija el
  * lector. Usa la curva máxima de acuñación del libro blanco MiCA de Canton
- * Coin (notificado el 09-09-2025) y la oferta circulante de CoinGecko a 14 de
- * noviembre de 2026. No consulta nada en vivo.
+ * Coin (notificado el 09-09-2025) y la oferta circulante de CoinGecko a 20 de
+ * diciembre de 2026. No consulta nada en vivo.
  *
  * Fases, en años desde el arranque del Global Synchronizer (1 de julio de
  * 2024): 0-0,5 → 40.000 M/año · 0,5-1,5 → 20.000 M · 1,5-5 → 10.000 M ·
@@ -17,8 +17,8 @@ import Tecla from "@/components/cuaderno/Tecla";
  * Al revisar la guía: actualizar OFERTA_HOY y FECHA_HOY.
  */
 const GENESIS = Date.UTC(2024, 6, 1);
-const FECHA_HOY = Date.UTC(2026, 10, 14);
-const OFERTA_HOY = 40_052; // millones de CC
+const FECHA_HOY = Date.UTC(2026, 11, 20);
+const OFERTA_HOY = 40_250; // millones de CC
 const ANIO_MS = 365.25 * 24 * 3600 * 1000;
 
 const FASES: { desde: number; hasta: number; ritmo: number }[] = [
@@ -55,10 +55,10 @@ export default function GuideCantonEmision() {
 
   return (
     <div className="cc-sim">
-      <p className="cc-sim-titulo">Simulador de emisión de Canton Coin</p>
+      <p className="cc-sim-ayuda-cab">Elige un plazo y cuánto se quema</p>
 
       <div className="cc-sim-campo">
-        <span id="cc-plazo-lbl" className="cc-sim-etiqueta">Plazo desde noviembre de 2026</span>
+        <span id="cc-plazo-lbl" className="cc-sim-etiqueta">Plazo desde diciembre de 2026</span>
         <div className="cc-sim-plazos" role="group" aria-labelledby="cc-plazo-lbl">
           {PLAZOS.map((p) => (
             <Tecla
@@ -109,7 +109,7 @@ export default function GuideCantonEmision() {
       </div>
       <p className="cc-sim-nota">
         Es un techo, no una previsión: lo acuñado de verdad puede quedar por debajo, y los super validadores
-        pueden cambiar la curva por votación. Oferta de partida: CoinGecko, 14 de noviembre de 2026.
+        pueden cambiar la curva por votación. Oferta de partida: CoinGecko, 20 de diciembre de 2026.
       </p>
     </div>
   );

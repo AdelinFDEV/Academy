@@ -1,27 +1,11 @@
 /* Guía «Qué es Canton Network». Prefijo: cc-. Lo común está en ../guias.css.
    Estilo «Cuaderno de estudio» (ESTILO.md): papel sobre lavanda, color cielo de Guías. */
 
-/* ── Simulador de emisión: una hoja de papel ── */
-.cc-sim {
-  margin-top: 24px;
-  padding: 26px;
-  border-radius: 26px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
-}
-.cc-sim-titulo {
-  display: inline-block;
-  margin: 0 0 20px;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: var(--cielo-s);
-  color: var(--cielo-o);
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.cc-sim-campo { display: grid; gap: 10px; margin-bottom: 20px; }
+/* ── Simulador de emisión ── */
+/* La mesa de trabajo la pone <Practica>: dentro, piezas blancas sobre la cuadrícula. */
+.cc-sim { display: grid; color: var(--tinta); color-scheme: light; }
+.cc-sim-ayuda-cab { margin: 0 0 16px; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
+.cc-sim-campo { display: grid; gap: 10px; margin-bottom: 16px; padding: 16px 18px; border-radius: 18px; background: var(--papel); }
 .cc-sim-etiqueta { font-size: 15px; font-weight: 800; color: var(--tinta); }
 .cc-sim-etiqueta strong { font-family: var(--letra-titular); font-size: 20px; font-weight: 800; color: var(--cielo-o); font-variant-numeric: tabular-nums; }
 .cc-sim-ayuda { font-family: var(--letra-mano); font-size: 22px; font-weight: 600; line-height: 1.2; color: var(--tinta-2); }
@@ -39,7 +23,7 @@
   align-content: start;
   padding: 16px 18px;
   border-radius: 18px;
-  background: var(--fondo);
+  background: var(--papel);
   box-shadow: 0 4px 0 var(--gris-o);
 }
 .cc-sim-resultados span { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
@@ -86,10 +70,25 @@
 .cc-puedes-simbolo { --se-tam: 30px; position: absolute; top: 16px; right: 18px; }
 
 @media (max-width: 760px) {
-  .cc-sim { padding: 18px 16px; border-radius: 24px; }
+  .cc-sim-campo { padding: 14px; }
   .cc-sim-plazos .tecla { flex: 1 1 calc(33% - 10px); padding-left: 8px; padding-right: 8px; }
   .cc-sim-resultados { grid-template-columns: 1fr; }
   .cc-sim-resultados strong { font-size: 22px; }
   .cc-puedes { grid-template-columns: 1fr; }
   .cc-puedes-col { padding: 20px 18px; }
+}
+
+/* Listas en tarjetas pastel (gbc-pasteles pone --c-s, --c y --c-o) */
+.cc-lista { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cc-lista li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 6px 16px; padding: 14px 16px; border-radius: 14px; background: var(--c-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)); }
+.cc-lista strong { font-family: var(--letra-titular); font-size: 1rem; font-weight: 800; line-height: 1.3; color: var(--c-o); }
+.cc-lista p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--tinta); }
+.cc-lista small { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 600; color: var(--tinta-2); }
+
+/* Preguntas frecuentes */
+.cc-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.cc-preguntas h3:first-child { margin-top: 0; }
+
+@media (max-width: 760px) {
+  .cc-lista li { grid-template-columns: 1fr; }
 }
