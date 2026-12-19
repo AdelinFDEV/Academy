@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PieChart } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -10,6 +11,10 @@ import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
 import Termino from "@/components/Termino";
+import PanelDatos from "@/components/guias/PanelDatos";
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
+import GuiaCaptura from "@/components/guias/GuiaCaptura";
+import Practica from "@/components/guias/Practica";
 import Anotacion from "@/components/cuaderno/Anotacion";
 import Postit from "@/components/cuaderno/Postit";
 import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
@@ -19,13 +24,15 @@ import GuideRainQuiz from "./GuideRainQuiz";
 import "./rain.css";
 
 /**
- * Guía «Qué es Rain crypto» (14-11-2026). Consulta objetivo: «qué es rain crypto».
+ * Guía «Qué es Rain crypto» (14-11-2026; revisada a fondo el 20-12-2026).
+ * Consulta objetivo: «qué es rain crypto».
  *
  * «Rain» a secas es ambiguo: en Google se mezcla con un exchange de Baréin y
  * con una empresa de tarjetas que sufrió un robo en agosto de 2026. La guía lo
  * aclara primero.
  *
- * Auditada el 14-11-2026 (AUDITORIA-SEO.md). Comprobado en cadena (Arbiscan):
+ * Auditada el 20-12-2026 (AUDITORIA-SEO.md). Comprobado en cadena (RPC de
+ * Arbitrum, ranura ERC-1967 de la implementación, el 20-12-2026):
  * el token es un proxy ERC-1967; su lógica se cambió el 04-11-2025 y la versión
  * vigente (0x4771…3f0b) bloquea nuevas actualizaciones («UUPS upgrades
  * disabled») y emite a la tesorería el 10 % de lo quemado. Si eso cambia, hay
@@ -38,7 +45,9 @@ import "./rain.css";
  * Al revisarla: precio, oferta, TVL y volumen (CoinGecko, DefiLlama); el
  * calendario de liberaciones; la participación de Enlivex y su opción; si la
  * DGOJ ha resuelto los expedientes de Polymarket y Kalshi; y los eventos
- * «Upgraded» del contrato en Arbiscan.
+ * «Upgraded» del contrato en Arbiscan. Ojo con DefiLlama: entre noviembre y
+ * diciembre de 2026 recalculó la serie de Rain (de 6,59 M$ a ~9.000 $ para la
+ * misma fecha). Datos y fuentes: informes/guia-rain-hoja-de-datos.md.
  */
 export const metadata: Metadata = {
   alternates: { canonical: "/guias/rain" },
@@ -48,7 +57,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Qué es Rain crypto (RAIN): mercados de predicción, cifras y riesgos",
     description:
-      "Cómo funciona Rain, para qué sirve el token RAIN, por qué vale 400 veces lo depositado en el protocolo y qué dicen la DGOJ y Hacienda. Con medidor y quiz.",
+      "Cómo funciona Rain, para qué sirve el token RAIN, por qué vale mucho más que lo depositado en el protocolo y qué dicen la DGOJ y Hacienda. Con medidor y quiz.",
     type: "article",
   },
 };
@@ -64,6 +73,7 @@ const SECCIONES = [
   { id: "cronologia", label: "Cronología" },
   { id: "espana", label: "En España" },
   { id: "riesgos", label: "Riesgos" },
+  { id: "preguntas", label: "Preguntas" },
   { id: "quiz", label: "Quiz" },
 ];
 
@@ -95,8 +105,9 @@ const CRONOLOGIA = [
   { cuando: "Febrero y marzo de 2026", que: "La fundación notifica su libro blanco conforme a MiCA el 24 de febrero y lo publica el 26 de marzo" },
   { cuando: "Mayo y junio de 2026", que: "Compromiso de liquidez de 100 millones el 26 de mayo. Kraken retira RAIN el 17 de junio, dentro de su revisión periódica de activos" },
   { cuando: "Julio y agosto de 2026", que: "Primera votación de los titulares, el 29 de julio; el 25 de agosto se queman 7.419 millones de RAIN y el precio marca su máximo: 0,01946 $" },
-  { cuando: "Septiembre a noviembre de 2026", que: "Caída continuada: 0,0114 $ el 4 de octubre, 0,0063 $ el 1 de noviembre" },
-  { cuando: "14 de noviembre de 2026", que: "0,003692 $: un 81 % por debajo del máximo de agosto" },
+  { cuando: "Septiembre a noviembre de 2026", que: "Caída continuada: 0,0114 $ el 4 de octubre, 0,0063 $ el 1 de noviembre. A mediados de noviembre sube más de un 80 % en un día, con muy poco volumen, y lo devuelve" },
+  { cuando: "5 de diciembre de 2026", que: "Nuevo mínimo histórico: 0,001312 $, por debajo del de septiembre de 2025" },
+  { cuando: "20 de diciembre de 2026", que: "0,001683 $: un 91 % por debajo del máximo de agosto" },
 ];
 
 export default async function RainPage() {
@@ -116,19 +127,23 @@ export default async function RainPage() {
         </h1>
         <p className="gbc-respuesta">
           <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Rain es un protocolo para crear <Termino slug="mercado-de-prediccion">mercados de predicción</Termino> y
+          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Rain crypto es un protocolo para crear <Termino slug="mercado-de-prediccion">mercados de predicción</Termino> y
           apostar en ellos, y RAIN es su token.</Anotacion></strong> Funciona en Arbitrum, una red construida sobre Ethereum, y lo emite una fundación
-          registrada en Panamá en 2025. A 14 de noviembre de 2026, el token capitaliza unos 2.640 millones de dólares: <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={1300}>unas
-          400 veces lo depositado en el protocolo</Anotacion>. Y cotiza <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>un 81 % por debajo de su máximo de agosto</Anotacion>.
+          registrada en Panamá en 2025. A 20 de diciembre de 2026, el token capitaliza unos 1.200 millones de dólares, <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={1300}>mientras
+          que el dinero depositado en el protocolo no llega a 10.000</Anotacion>, según DefiLlama. Y cotiza <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>un 91 % por debajo de su máximo de agosto</Anotacion>.
         </p>
-        <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos de mercado: CoinGecko y DefiLlama</p>
+        <p className="gbc-revisado">Revisada el <strong>20 de diciembre de 2026</strong> · Datos de mercado: CoinGecko y DefiLlama</p>
       </header>
 
       {/* ── 1 ── */}
-      <section id="que-es" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo básico</div>
-          <h2 className="gbc-title">Qué es Rain crypto, en pocas palabras</h2>
+      <GuiaSeccion
+        id="que-es"
+        n={1}
+        color="cielo"
+        rotulo="Lo básico"
+        titulo="Qué es Rain crypto, en pocas palabras"
+        enUnaLinea="Rain crypto es un protocolo para crear mercados de predicción y apostar en ellos, en Arbitrum, y RAIN es un token de gobernanza que no hace falta para apostar."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Un mercado de predicción es una apuesta con precio.</Anotacion> Alguien
@@ -173,14 +188,17 @@ export default async function RainPage() {
             Fuentes: libro blanco de RAIN, versión 2.0 (marzo de 2026), redactado conforme al Reglamento (UE)
             2023/1114 (MiCA); ficha de riesgos de RAIN de Kraken (14-01-2026).
           </p>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 2 ── */}
-      <section id="cual-rain" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Antes de seguir</div>
-          <h2 className="gbc-title">¿Qué Rain? Tres empresas con el mismo nombre</h2>
+      <GuiaSeccion
+        id="cual-rain"
+        n={2}
+        color="lila"
+        rotulo="Antes de seguir"
+        titulo="¿Qué Rain? Tres empresas con el mismo nombre"
+        enUnaLinea="Hay al menos tres empresas llamadas Rain; solo la de Rain crypto, en Arbitrum, tiene el token RAIN, con el contrato que termina en …099d."
+      >
           <div className="gbc-body">
             <p>
               <SimboloEstudio tipo="exclamacion" color="naranja" margen semilla={9} />
@@ -214,14 +232,17 @@ export default async function RainPage() {
               <Termino slug="dex">DEX</Termino>, <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>compara la dirección completa con la de la tabla anterior</Anotacion>.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 3 ── */}
-      <section id="como-funciona" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Cómo funciona</div>
-          <h2 className="gbc-title">Cómo funciona un mercado de predicción en Rain</h2>
+      <GuiaSeccion
+        id="como-funciona"
+        n={3}
+        color="amarillo"
+        rotulo="Cómo funciona"
+        titulo="Cómo funciona un mercado de predicción en Rain crypto"
+        enUnaLinea="Cada respuesta tiene acciones que pagan 1 dólar si aciertan; su precio es una probabilidad, y cada mercado deja un 5 % en comisiones."
+      >
           <div className="gbc-body">
             <p>
               Cada respuesta posible tiene sus propias acciones. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>Una acción paga 1 dólar si su respuesta resulta
@@ -278,7 +299,7 @@ export default async function RainPage() {
           </div>
           <p className="gbc-fuente">
             Reparto por defecto según la documentación técnica del protocolo (arquitectura de contratos),
-            consultada el 14-11-2026. Si el mercado lo resuelve el oráculo, se suma una tarifa fija configurable.
+            consultada el 20-12-2026. Si el mercado lo resuelve el oráculo, se suma una tarifa fija configurable.
           </p>
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
@@ -286,17 +307,20 @@ export default async function RainPage() {
               seguidos, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>las comisiones se llevan cerca del 23 % de lo que pusiste al principio</Anotacion>. Es el precio de que los creadores y quienes aportan liquidez tengan un incentivo para hacerlo.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
       <GuiaAnuncio producto="portfolio" variante="compacto" estado={d.estado} />
 
       {/* ── 4 ── */}
-      <section id="token" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">El token</div>
-          <h2 className="gbc-title">Para qué sirve el token RAIN, y para qué no</h2>
+      <GuiaSeccion
+        id="token"
+        n={4}
+        color="menta"
+        rotulo="El token"
+        titulo="Para qué sirve el token RAIN, y para qué no"
+        enUnaLinea="En Rain crypto, el token RAIN sirve para votar y se recompra con parte de las comisiones, pero no da derechos económicos y el 80 % lo controla el proyecto."
+      >
           <div className="gbc-body">
             <p>
               Aquí conviene leer despacio, porque los documentos del proyecto no dicen lo mismo. Hay cuatro piezas.
@@ -328,16 +352,22 @@ export default async function RainPage() {
             </p>
           </div>
 
-          <h3 className="rain-sub">Cómo se repartieron los 1,15 billones de RAIN</h3>
-          <div className="rain-reparto">
-            {REPARTO.map((r) => (
-              <div key={r.parte} className="rain-reparto-fila">
-                <span className="rain-reparto-nombre">{r.parte}</span>
-                <span className="rain-reparto-barra" aria-hidden="true"><span style={{ width: `${(r.pct / 20) * 100}%` }} /></span>
-                <span className="rain-reparto-pct">{r.pct} %</span>
-              </div>
-            ))}
-          </div>
+          <PanelDatos
+            color="menta"
+            icono={<PieChart size={20} strokeWidth={2.6} />}
+            rotulo="El reparto"
+            titulo="Cómo se repartieron los 1,15 billones de RAIN"
+          >
+            <ul className="rain-reparto gbc-pasteles">
+              {REPARTO.map((r) => (
+                <li key={r.parte} className="rain-reparto-fila">
+                  <span className="rain-reparto-nombre">{r.parte}</span>
+                  <span className="rain-reparto-barra" aria-hidden="true"><span style={{ width: `${(r.pct / 20) * 100}%` }} /></span>
+                  <span className="rain-reparto-pct">{r.pct} %</span>
+                </li>
+              ))}
+            </ul>
+          </PanelDatos>
           <p className="gbc-fuente">
             Reparto: ficha de riesgos de Kraken (14-01-2026), que coincide con Tokenomist. Según el libro blanco, los
             calendarios de liberación van de 6 a 24 meses según la partida.
@@ -351,33 +381,35 @@ export default async function RainPage() {
               el precio depende mucho de cuándo y cómo se liberen los tokens del proyecto.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 5 ── */}
-      <section id="cifras" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">El dato propio</div>
-          <h2 className="gbc-title">Las cifras de Rain, puestas una al lado de otra</h2>
+      <GuiaSeccion
+        id="cifras"
+        n={5}
+        color="cielo"
+        rotulo="El dato propio"
+        titulo="Las cifras de Rain crypto, puestas una al lado de otra"
+        enUnaLinea="El token de Rain crypto capitaliza unos 1.200 millones de dólares y DefiLlama le da menos de 10.000 depositados: casi todo su valor es expectativa."
+      >
           <div className="gbc-body">
             <p>
-              Cada cifra de Rain, por separado, suena bien. Puesto 35 por{" "}
-              <Termino slug="market-cap">capitalización</Termino>, miles de millones de dólares, cotiza en más de
+              Cada cifra de Rain, por separado, suena bien. Puesto 60 por{" "}
+              <Termino slug="market-cap">capitalización</Termino>, más de mil millones de dólares, cotiza en más de
               diez exchanges. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El problema aparece al compararlas entre sí.</Anotacion>
             </p>
           </div>
           <div className="gbc-tabla-caja">
             <table className="gbc-tabla">
-              <thead><tr><th>Dato, a 14-11-2026</th><th>Valor</th><th>Fuente</th></tr></thead>
+              <thead><tr><th>Dato, a 20-12-2026</th><th>Valor</th><th>Fuente</th></tr></thead>
               <tbody>
-                <tr><td>Precio</td><td>0,003692 $</td><td>CoinGecko</td></tr>
-                <tr><td>Capitalización</td><td>2.638 millones de $</td><td>CoinGecko</td></tr>
-                <tr><td>Valoración totalmente diluida (<Termino slug="fdv">FDV</Termino>)</td><td>4.218 millones de $</td><td>CoinGecko</td></tr>
-                <tr><td><Termino slug="oferta-circulante">Oferta circulante</Termino></td><td>714.410 millones de RAIN</td><td>CoinGecko</td></tr>
-                <tr><td>Oferta total</td><td>1.142.405 millones de RAIN</td><td>CoinGecko</td></tr>
-                <tr><td><Termino slug="volumen">Volumen</Termino> de 24 horas</td><td>12,16 millones de $</td><td>CoinGecko</td></tr>
-                <tr><td>Dinero depositado en el protocolo (<Termino slug="tvl">TVL</Termino>)</td><td>6,59 millones de $</td><td>DefiLlama</td></tr>
-                <tr><td>TVL máximo</td><td>33,9 millones de $ (26-08-2026)</td><td>DefiLlama</td></tr>
+                <tr><td>Precio</td><td>0,001683 $ (0,001577 €)</td><td>CoinGecko</td></tr>
+                <tr><td>Capitalización</td><td>1.202 millones de $</td><td>CoinGecko</td></tr>
+                <tr><td>Valoración totalmente diluida (<Termino slug="fdv">FDV</Termino>)</td><td>1.922 millones de $</td><td>CoinGecko</td></tr>
+                <tr><td><Termino slug="oferta-circulante">Oferta circulante</Termino></td><td>714.415 millones de RAIN</td><td>CoinGecko</td></tr>
+                <tr><td>Oferta total</td><td>1.142.405 millones de RAIN</td><td>CoinGecko y el contrato</td></tr>
+                <tr><td><Termino slug="volumen">Volumen</Termino> de 24 horas</td><td>4,21 millones de $</td><td>CoinGecko</td></tr>
+                <tr><td>Dinero depositado en el protocolo (<Termino slug="tvl">TVL</Termino>)</td><td>9.166 $, más 8.327 $ en staking</td><td>DefiLlama</td></tr>
               </tbody>
             </table>
           </div>
@@ -387,27 +419,29 @@ export default async function RainPage() {
             <Llave color="azul">
             <ul>
               <li>
-                <strong><Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>El token vale unas 400 veces lo depositado.</Anotacion></strong> 2.638 millones frente a 6,59. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Casi todo el
-                valor de RAIN es expectativa de que el protocolo crezca, no uso actual.</Anotacion>
+                <strong><Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>El token vale más de 100.000 veces lo depositado.</Anotacion></strong> 1.202 millones de dólares frente a
+                9.166. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Casi todo el valor de RAIN es expectativa de que el protocolo crezca, no uso actual.</Anotacion>
               </li>
               <li>
-                <strong>Solo cambia de manos el 0,46 % al día.</strong> De cada 1.000 dólares de capitalización, se
-                negocian 4,6 en una jornada. Con tan poco intercambio, el precio puede moverse mucho con poco dinero,
+                <strong>Solo cambia de manos el 0,35 % al día.</strong> De cada 1.000 dólares de capitalización, se
+                negocian 3,5 en una jornada. Con tan poco intercambio, el precio puede moverse mucho con poco dinero,
                 hacia arriba y hacia abajo.
               </li>
               <li>
                 <strong>Un 37,5 % de la oferta total aún no circula.</strong> Son unos 428.000 millones de RAIN, que
-                al precio de hoy valdrían unos 1.580 millones de dólares.
+                al precio de hoy valdrían unos 720 millones de dólares.
               </li>
               <li>
-                <strong>Absorberlos llevaría unos 130 días de volumen.</strong> Si todo eso saliera a la venta al
-                precio actual, haría falta el volumen de cuatro meses enteros sin un solo comprador más.<SimboloEstudio tipo="flecha" color="cielo" giro={20} className="rain-flecha-medidor" retraso={200} />
+                <strong>Absorberlos llevaría unos 170 días de volumen.</strong> Si todo eso saliera a la venta al
+                precio actual, haría falta el volumen de casi seis meses enteros sin un solo comprador más.<SimboloEstudio tipo="flecha" color="cielo" giro={20} className="rain-flecha-medidor" retraso={200} />
               </li>
             </ul>
             </Llave>
           </div>
 
-          <GuideRainProporciones />
+          <Practica titulo="Medidor de proporciones de un token">
+            <GuideRainProporciones />
+          </Practica>
 
           <div className="gbc-body" style={{ marginTop: 26 }}>
             <p>
@@ -417,24 +451,34 @@ export default async function RainPage() {
             </p>
             <p>
               Una advertencia sobre el TVL: mide lo que hay depositado en los contratos del protocolo, no lo que se
-              apuesta en un día. Aun así es la mejor referencia pública del tamaño real del protocolo. Y llama la
-              atención una cosa: el 26 de mayo de 2026 el proyecto anunció un compromiso de liquidez de 100 millones
-              de dólares, la mitad en USDT y la otra mitad en su propio token. El TVL nunca pasó de 33,9 millones.
+              apuesta en un día. Y en Rain ha cambiado de cálculo. En noviembre de 2026, DefiLlama publicaba 6,59
+              millones depositados y un máximo de 33,9. <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={200}>El 20 de diciembre, su serie recalculada da unos 9.000 dólares
+              también para las fechas de noviembre</Anotacion>, y la cifra más alta que conserva son 18,1 millones en staking, el
+              27 de mayo de 2026.
+            </p>
+            <p>
+              No sabemos por qué cambió el cálculo; el medidor usa la cifra de hoy. Pero el cambio en sí es un aviso:
+              el tamaño real de Rain es difícil de medir desde fuera. Y llama la atención otra cosa: el 26 de mayo de
+              2026 el proyecto anunció un compromiso de liquidez de 100 millones de dólares, la mitad en USDT y la otra
+              mitad en su propio token. Ninguna de las dos series de DefiLlama llegó nunca cerca de esa cifra.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 6 ── */}
-      <section id="cronologia" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">De dónde viene</div>
-          <h2 className="gbc-title">Por qué subió tanto Rain, y qué se sabe de su caída</h2>
+      <GuiaSeccion
+        id="cronologia"
+        n={6}
+        color="lila"
+        rotulo="De dónde viene"
+        titulo="Por qué subió tanto Rain crypto, y qué se sabe de su caída"
+        enUnaLinea="Subió casi nueve veces hasta agosto de 2026 y desde entonces ha perdido el 91 %, hasta un mínimo histórico en diciembre."
+      >
           <div className="gbc-body">
             <p>
               Rain pasó de 0,0022 dólares en septiembre de 2025 a 0,0195 en agosto de 2026: casi nueve veces. <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>Desde
-              entonces ha perdido el 81 %.</Anotacion> Tres hechos acompañaron la subida. La caída tiene una explicación menos
-              clara.
+              entonces ha perdido el 91 %</Anotacion>, y el 5 de diciembre marcó un mínimo por debajo del de su lanzamiento.
+              Tres hechos acompañaron la subida. La caída tiene una explicación menos clara.
             </p>
           </div>
           <div className="rain-crono">
@@ -448,15 +492,22 @@ export default async function RainPage() {
           <p className="gbc-fuente">
             Fuentes: libro blanco (fechas de venta, registro y notificación), Hacken (auditoría de agosto de 2025) y
             Arbiscan (despliegue y cambio del contrato). Además, The Block (24-11-2025), avisos de KuCoin y Kraken,
-            informe de transparencia de Blockworks (votación) y CoinGecko (máximo, mínimo y precios).
+            informe de transparencia de Blockworks (votación), Crypto Times (18-11-2026) y CoinGecko (máximo, mínimos
+            y precios).
           </p>
+          <GuiaCaptura archivo="/capturas/rain/kraken-retirada-rain.webp">
+            El aviso de Kraken sobre la retirada de RAIN, actualizado el 14 de diciembre de 2026: cerró el trading el
+            17 de junio, las retiradas el 15 de septiembre y liquidó lo que quedaba entre el 15 y el 25 de septiembre,
+            avisando de que el precio podía ser muy inferior al de referencia por falta de liquidez.
+          </GuiaCaptura>
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
               <strong>El primer empujón fue Enlivex.</strong> Una biotecnológica israelí de unos 22 millones de
               capitalización anunció en noviembre de 2025 que reuniría 212 millones para comprar RAIN, y la noticia
               más que duplicó el precio. Según sus comunicados, que recoge CoinGecko, tiene 78.820 millones de RAIN:
               el 11 % de lo que circula. Tiene además una opción para comprar a la fundación unos 272.000 millones
-              más a 0,0033 dólares, que en marzo de 2026 se prorrogó hasta el 31 de diciembre de 2027.
+              más a 0,0033 dólares, que en marzo de 2026 se prorrogó hasta el 31 de diciembre de 2027. Hoy el token
+              cotiza a la mitad de ese precio.
             </p>
             <p>
               <strong>El segundo fue la moda.</strong> En 2025 y 2026 los mercados de predicción fueron uno de los
@@ -470,7 +521,7 @@ export default async function RainPage() {
               7.419 millones de RAIN el 25 de agosto, y el precio marcó su máximo ese mismo día.
             </p>
             <p>
-              <strong>La caída no coincidió con una gran liberación.</strong> Fue gradual, de septiembre a noviembre,
+              <strong>La caída no coincidió con una gran liberación.</strong> Fue gradual, de septiembre a diciembre,
               y la oferta circulante que publica CoinGecko apenas cambió: de 709.000 a 714.000 millones de RAIN. No
               hemos encontrado una explicación pública del proyecto. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Lo que sí pesa es lo que queda por llegar.</Anotacion> Tokenomist
               calcula que se ha desbloqueado el 68,3 % de la oferta máxima, unos 786.000 millones, y que
@@ -480,14 +531,17 @@ export default async function RainPage() {
               crezca la demanda.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 7 ── */}
-      <section id="espana" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Desde España</div>
-          <h2 className="gbc-title">¿Es legal usar Rain desde España?</h2>
+      <GuiaSeccion
+        id="espana"
+        n={7}
+        color="amarillo"
+        rotulo="Desde España"
+        titulo="¿Es legal usar Rain crypto desde España?"
+        enUnaLinea="Comprar RAIN es legal; apostar en sus mercados choca con la DGOJ, que ya ha multado a Kalshi, y con las reglas de ESMA sobre opciones binarias."
+      >
           <div className="gbc-body">
             <p>
               Depende de qué hagas, porque <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>comprar el token y apostar en sus mercados son dos cosas distintas ante la
@@ -518,6 +572,18 @@ export default async function RainPage() {
               criterio: <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>los mercados de predicción son juego</Anotacion> cuando se apuesta sobre resultados futuros inciertos, y operarlos
               aquí exige una licencia específica.
             </p>
+          </div>
+          <GuiaCaptura archivo="/capturas/rain/consumo-expediente-polymarket-kalshi.webp">
+            La nota del Ministerio de Consumo del 26 de mayo de 2026: expediente sancionador a Polymarket y Kalshi por
+            operar sin habilitación y bloqueo de sus webs como medida cautelar.
+          </GuiaCaptura>
+          <div className="gbc-body">
+            <p>
+              El caso de Kalshi ya está resuelto. Según iGaming Business y European Gaming, la DGOJ publicó el 4 de
+              diciembre de 2026 una resolución que le impone <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>una multa de 5 millones de euros y cuatro años sin poder
+              operar juego en España</Anotacion>. Los inspectores llegaron a depositar 10 euros, apostar y cobrar. El de Polymarket
+              seguía en trámite.
+            </p>
             <p>
               Conviene leerlo con precisión. La nota no menciona a Rain, y el expediente es contra los operadores, no
               contra quien apuesta. Lo que sí deja claro es que una plataforma sin licencia española no está
@@ -533,6 +599,10 @@ export default async function RainPage() {
               predicción».
             </p>
           </div>
+          <GuiaCaptura archivo="/capturas/rain/esma-mercados-prediccion.webp">
+            El comunicado de ESMA del 3 de julio de 2026. No crea normas nuevas: recuerda a las empresas que deben
+            comprobar si sus contratos sobre eventos caen bajo las restricciones a las opciones binarias.
+          </GuiaCaptura>
           <Postit color="amarillo" giro={-2}>
             <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" retraso={400} />
             <div className="postit-titulo">Y Hacienda, por dos caminos</div>
@@ -547,14 +617,17 @@ export default async function RainPage() {
               </p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 8 ── */}
-      <section id="riesgos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo que puede salir mal</div>
-          <h2 className="gbc-title">Los riesgos de Rain, sin maquillaje</h2>
+      <GuiaSeccion
+        id="riesgos"
+        n={8}
+        color="coral"
+        rotulo="Lo que puede salir mal"
+        titulo="Los riesgos de Rain crypto, sin maquillaje"
+        enUnaLinea="Concentración, liberaciones pendientes, liquidez escasa, un contrato que ya cambió y una regulación en contra: demasiadas señales juntas."
+      >
           <div className="gbc-body">
             <p>
               <SimboloEstudio tipo="exclamacion" color="coral" margen />
@@ -577,7 +650,7 @@ export default async function RainPage() {
                 <strong>Liquidez real escasa.</strong> Kraken retiró el token en junio de 2026 y liquidó en septiembre
                 los saldos que nadie retiró, avisando de que podían venderse muy por debajo de los precios de
                 referencia recientes.
-                Con una rotación del 0,46 % diario, salir con una cantidad grande puede costar caro.
+                Con una rotación del 0,35 % diario, salir con una cantidad grande puede costar caro.
               </li>
               <li>
                 <strong>El contrato ya cambió una vez.</strong> El libro blanco dice que el contrato del token no es
@@ -600,7 +673,7 @@ export default async function RainPage() {
                 erróneo es definitivo</Anotacion>. Y disputar exige poner dinero dentro de un plazo muy corto.
               </li>
               <li>
-                <strong>Regulación.</strong> En España, sus mercados chocan con el criterio de la DGOJ. En Europa,
+                <strong>Regulación.</strong> En España, sus mercados chocan con el criterio de la DGOJ, que ya ha multado a Kalshi. En Europa,
                 ESMA recuerda que muchos contratos sobre eventos son derivados. Un bloqueo o una retirada de exchanges reduciría aún más la liquidez.
               </li>
               <li>
@@ -609,17 +682,40 @@ export default async function RainPage() {
                 miles de millones, eso obliga a comprobar cada dato en la fuente.
               </li>
               <li>
-                <strong>El precio.</strong> Ha subido casi nueve veces y caído un 81 % en catorce meses. Esa{" "}
+                <strong>El precio.</strong> Ha subido casi nueve veces y caído un 91 % en quince meses. Esa{" "}
                 <Termino slug="volatilidad">volatilidad</Termino> es la norma, no la excepción.
               </li>
             </ul>
           </div>
           <DisclaimerRiesgo variante="general" />
+      </GuiaSeccion>
+
+      {/* ── 9 ── */}
+      <GuiaSeccion
+        id="preguntas"
+        n={9}
+        color="menta"
+        rotulo="Dudas sueltas"
+        titulo="Preguntas frecuentes sobre Rain crypto"
+      >
+        <div className="gbc-body rain-preguntas">
+          <h3>¿Qué es Rain crypto?</h3>
+          <p>Rain crypto es un protocolo de mercados de predicción en Arbitrum, donde cualquiera crea mercados y apuesta en ellos. RAIN es su token de gobernanza.</p>
+          <h3>¿Necesito RAIN para apostar en Rain crypto?</h3>
+          <p>No, según su libro blanco. Se apuesta sobre todo con stablecoins. RAIN sirve para votar y se recompra con parte de las comisiones.</p>
+          <h3>¿Cómo sé que compro el RAIN correcto?</h3>
+          <p>El único token del proyecto es el contrato de Arbitrum 0x25118290e6A5f4139381D072181157035864099d. Compara la dirección completa antes de comprar.</p>
+          <h3>¿Es legal apostar en Rain crypto desde España?</h3>
+          <p>Para la DGOJ, los mercados de predicción son juego y exigen licencia española, que Rain no anuncia. Ya ha multado a Kalshi. Comprar el token, en cambio, es legal.</p>
+          <h3>¿Por qué ha caído tanto el token de Rain crypto?</h3>
+          <p>No hay una explicación pública del proyecto. Cotiza un 91 % por debajo de su máximo de agosto de 2026, con poco volumen y un 37,5 % de la oferta aún sin circular.</p>
+          <h3>¿Cómo tributa en España?</h3>
+          <p>Vender RAIN con ganancia va a la base del ahorro. Lo ganado apostando va a la base general, y las pérdidas de juego solo compensan ganancias de juego del mismo año.</p>
         </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio final ── */}
-      <GuiaAnuncio producto="premium" estado={d.estado} />
+      <GuiaAnuncio producto="cursos" estado={d.estado} />
 
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">

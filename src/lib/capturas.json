@@ -239,6 +239,33 @@
     "alto": 1067,
     "alt": "Notas de la versión 2.14.0 de nearcore en GitHub, que deja a cero la parte de la comisión para los contratos"
   },
+  "/capturas/rain/consumo-expediente-polymarket-kalshi.webp": {
+    "guia": "rain",
+    "fuente": "https://www.dsca.gob.es/es/comunicacion/notas-prensa/consumo-abre-expediente-sancionador-plataformas-polymarket-kalshi-ordena",
+    "titulo": "Consumo abre expediente sancionador a las plataformas Polymarket y Kalshi y ordena el bloqueo de sus webs | Ministerio de Derechos Sociales, Consumo y Agenda 2030",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Nota de prensa del Ministerio de Consumo del 26 de mayo de 2026: expediente sancionador a Polymarket y Kalshi y bloqueo de sus webs"
+  },
+  "/capturas/rain/esma-mercados-prediccion.webp": {
+    "guia": "rain",
+    "fuente": "https://www.esma.europa.eu/press-news/esma-news/esma-reminds-firms-existing-rules-and-obligations-under-binary-option-measures",
+    "titulo": "ESMA reminds firms of existing rules and obligations under binary option measures amid growing popularity of prediction markets globally",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Comunicado de ESMA de julio de 2026: los contratos sobre eventos que son instrumentos financieros caen bajo las restricciones a las opciones binarias"
+  },
+  "/capturas/rain/kraken-retirada-rain.webp": {
+    "guia": "rain",
+    "fuente": "https://support.kraken.com/articles/rain-delisting",
+    "titulo": "Aviso sobre la eliminación del listado de Rain (RAIN) | Atención al cliente de Kraken",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Aviso de Kraken: retirada del token RAIN, con el cierre del trading el 17 de junio de 2026"
+  },
   "/capturas/stellar/cryptonomist-fondos-tokenizados-stellar.webp": {
     "guia": "stellar",
     "fuente": "https://en.cryptonomist.ch/2026/12/19/stellar-tokenized-funds-growth/",

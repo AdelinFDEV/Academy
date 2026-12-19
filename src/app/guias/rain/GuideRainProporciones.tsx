@@ -7,18 +7,18 @@ import Tecla from "@/components/cuaderno/Tecla";
 /**
  * Las proporciones que dicen si las cifras de un token se sostienen: precio,
  * oferta, TVL y volumen, puestos unos frente a otros. Viene rellenada con los
- * datos de Rain del 14-11-2026 (CoinGecko y DefiLlama), pero sirve para
+ * datos de Rain del 20-12-2026 (CoinGecko y DefiLlama), pero sirve para
  * cualquier token: basta con cambiar las casillas.
  *
  * No consulta nada en vivo. Al revisar la guía, se actualiza INICIAL con las
  * mismas fuentes y la misma fecha que cita el texto.
  */
 const INICIAL = {
-  precio: "0,003692",
-  circulante: "714,41",
+  precio: "0,001683",
+  circulante: "714,42",
   total: "1142,40",
-  tvl: "6,59",
-  volumen: "12,16",
+  tvl: "0,00917",
+  volumen: "4,21",
   compra: "5000",
 };
 
@@ -71,7 +71,7 @@ export default function GuideRainProporciones() {
   return (
     <div className="rain-prop">
       <div className="rain-prop-cab">
-        <p className="rain-prop-titulo">Medidor de proporciones de un token</p>
+        <p className="rain-prop-ayuda">Pon las cifras de cualquier token</p>
         <Tecla color="blanca" tamano="peq" onClick={() => setV(INICIAL)}>
           <RotateCcw size={15} aria-hidden="true" /> Datos de Rain
         </Tecla>
@@ -131,7 +131,7 @@ export default function GuideRainProporciones() {
       )}
 
       <p className="rain-prop-nota">
-        Datos iniciales del 14 de noviembre de 2026: precio, ofertas y volumen de CoinGecko; TVL de DefiLlama.
+        Datos iniciales del 20 de diciembre de 2026: precio, ofertas y volumen de CoinGecko; TVL de DefiLlama.
         En coral, las proporciones que merecen una segunda mirada: los umbrales son orientativos, no una regla.
       </p>
     </div>

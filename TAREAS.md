@@ -56,6 +56,12 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 - [ ] **Hedera, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`grafo-aciclico-dirigido`, `tolerancia-a-fallos-bizantinos` y `memo`). Después, `npm run check:seo -- guias/hedera "qué es hedera"`.
 - [ ] **Hedera, a primeros de enero de 2027**: comprobar si se liberaron los ~3.520 millones de HBAR previstos para el cuarto trimestre (nodo espejo, `network/supply`) y corregir la sección `hbar`, los riesgos, las preguntas y el quiz.
 
+**Rain** se rehízo y reauditó el 20-12-2026 con el mismo método (CoinGecko; DefiLlama, que recalculó su serie y la guía lo cuenta; contrato leído por la RPC de Arbitrum, sin cambios de lógica; nota de Consumo, multa a Kalshi, comunicado de ESMA y aviso de Kraken; medidor con las cifras nuevas; piezas comunes, quiz con las respuestas repartidas; preguntas; tres capturas). La hoja de datos, en `informes/guia-rain-hoja-de-datos.md`. No se creó ninguna ficha.
+
+- [ ] **Rain: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Rain, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`ido`, `dao`, `contrato-actualizable` y `auditoria-de-seguridad`). Después, `npm run check:seo -- guias/rain "qué es rain crypto"`.
+- [ ] **Rain, al revisarla**: el TVL de DefiLlama (si vuelve a cambiar de cálculo), la resolución sobre Polymarket y la implementación del contrato (ranura ERC-1967).
+
 ### 00t. Tanda 3 de borradores (Uniswap, Canton y Sui), rehechos el 19 y el 20-12-2026: lo que queda
 
 **Uniswap** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (volumen y depósitos en DefiLlama y en su web, UNI emitidos y quemados leídos en el contrato, CoinGecko, gobernanza, API de las plataformas; piezas comunes y preguntas; tres capturas). La hoja de datos, en `informes/guia-uniswap-hoja-de-datos.md`. No se creó ninguna ficha.

@@ -11,24 +11,25 @@
 .rain-sub { margin: 30px 0 14px; font-family: var(--letra-titular); font-size: 21px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
 
 /* ── Reparto de la oferta: barras gruesas sobre papel ── */
-.rain-reparto { display: grid; gap: 14px; padding: 24px 26px; border-radius: 26px; background: var(--papel); box-shadow: 0 6px 0 var(--gris-o); }
-.rain-reparto-fila { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 60px; gap: 14px; align-items: center; }
+.rain-reparto { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.rain-reparto-fila { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 60px; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--c-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)); }
 .rain-reparto-nombre { font-size: 15px; font-weight: 700; color: var(--tinta); }
-.rain-reparto-barra { display: block; height: 16px; border-radius: 99px; background: var(--gris); overflow: hidden; }
+.rain-reparto-barra { display: block; height: 16px; border-radius: 99px; background: var(--papel); overflow: hidden; }
 .rain-reparto-barra > span {
   display: block; height: 100%; border-radius: 99px;
-  background: var(--cielo);
+  background: var(--c);
   box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.1), inset 0 3px 0 rgba(255, 255, 255, 0.35);
 }
-.rain-reparto-pct { font-family: var(--letra-titular); font-size: 18px; font-weight: 800; color: var(--cielo-o); text-align: right; font-variant-numeric: tabular-nums; }
+.rain-reparto-pct { font-family: var(--letra-titular); font-size: 18px; font-weight: 800; color: var(--c-o); text-align: right; font-variant-numeric: tabular-nums; }
 
-/* ── Medidor de proporciones: una hoja de papel ── */
-.rain-prop { margin-top: 28px; padding: 26px 28px; border-radius: 28px; background: var(--papel); box-shadow: 0 6px 0 var(--gris-o); color: var(--tinta); }
+/* ── Medidor de proporciones ── */
+/* La mesa de trabajo la pone <Practica>: dentro, piezas blancas sobre la cuadrícula. */
+.rain-prop { display: grid; color: var(--tinta); color-scheme: light; }
 .rain-prop-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 16px; margin-bottom: 20px; }
-.rain-prop-titulo { display: inline-block; margin: 0; padding: 6px 12px; border-radius: 10px; background: var(--cielo-s); color: var(--cielo-o); font-size: 13px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
+.rain-prop-ayuda { margin: 0; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
 .rain-prop-cab .tecla { margin-bottom: 6px; min-height: 44px; } /* el dedo: 44px aunque sea peq */
 
-.rain-prop-campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.rain-prop-campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 18px; border-radius: 18px; background: var(--papel); }
 .rain-prop-campos label { display: grid; gap: 7px; align-content: start; }
 .rain-prop-campos label > span { font-size: 14px; font-weight: 800; color: var(--tinta); }
 .rain-prop-campos input {
@@ -49,7 +50,7 @@
   padding: 16px 18px;
   border: 3px solid transparent;
   border-radius: 18px;
-  background: var(--fondo);
+  background: var(--papel);
   box-shadow: 0 4px 0 var(--gris-o);
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -63,6 +64,10 @@
 .rain-prop-resultados > div.es-alerta small { color: var(--coral-o); }
 .rain-prop-aviso { margin: 22px 0 0; padding: 16px 18px; border: 3px solid var(--amarillo); border-radius: 18px; background: var(--amarillo-s); font-size: 15px; font-weight: 700; color: var(--tinta); }
 .rain-prop-nota { margin: 18px 0 0; font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+
+/* Preguntas frecuentes */
+.rain-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.rain-preguntas h3:first-child { margin-top: 0; }
 
 /* ── Cronología: un camino de puntos cielo ── */
 .rain-crono { display: grid; gap: 0; margin-top: 24px; margin-left: 7px; border-left: 4px solid var(--cielo-s); }
@@ -85,10 +90,9 @@
 .rain-crono-estrella { --se-tam: 20px; margin-left: 6px; vertical-align: -4px; }
 
 @media (max-width: 760px) {
-  .rain-reparto { padding: 18px 16px; border-radius: 24px; }
   .rain-reparto-fila { grid-template-columns: minmax(0, 1fr) 54px; gap: 8px 10px; }
   .rain-reparto-barra { grid-column: 1 / -1; grid-row: 2; }
-  .rain-prop { padding: 18px 16px; border-radius: 24px; }
+  .rain-prop-campos { padding: 14px; }
   .rain-prop-campos, .rain-prop-resultados { grid-template-columns: 1fr 1fr; }
   .rain-crono-fila { grid-template-columns: 1fr; gap: 4px; }
 }
