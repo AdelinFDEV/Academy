@@ -2,6 +2,7 @@
 
 import GuideQuizBase, { type PreguntaQuiz } from "@/components/GuideQuizBase";
 
+/** Cifras a 19-12-2026 (informes/guia-near-hoja-de-datos.md). Al revisar la guía, se revisan aquí. */
 const PREGUNTAS: PreguntaQuiz[] = [
   {
     q: "Despliegas en NEAR un contrato que ocupa 300 kB. ¿Qué pasa con tu NEAR?",
@@ -26,7 +27,7 @@ const PREGUNTAS: PreguntaQuiz[] = [
     exp: "Las dos formas de cuenta reciben igual: la de nombre legible y la implícita, que es una cadena hexadecimal. Lo que nunca se da a nadie son las claves ni la frase semilla.",
   },
   {
-    q: "A noviembre de 2026, ¿qué parte de la comisión de una operación se lleva el desarrollador del contrato que usas?",
+    q: "En diciembre de 2026, ¿qué parte de la comisión de una operación se lleva el desarrollador del contrato que usas?",
     opts: [
       "El 30 %, como siempre",
       "El 70 %",

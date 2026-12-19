@@ -101,6 +101,33 @@
     "alto": 1566,
     "alt": "Publicación de Solana en X del 3 de diciembre de 2026 anunciando la seguridad poscuántica de los activos antes del 31 de marzo de 2027"
   },
+  "/capturas/near/blog-near-inflacion-1-6.webp": {
+    "guia": "near",
+    "fuente": "https://near.org/blog/near-inflation-rate-reducing-to-1-6-percent",
+    "titulo": "NEAR Protocol Inflation Rate Reducing to 1.6% | HSP-029",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Artículo del blog oficial de NEAR: la inflación máxima baja al 1,6 %"
+  },
+  "/capturas/near/explorador-near-intents.webp": {
+    "guia": "near",
+    "fuente": "https://explorer.near-intents.org/",
+    "titulo": "Explorer - NEAR Intents",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Explorador de NEAR Intents con su volumen"
+  },
+  "/capturas/near/nearcore-version-2-14.webp": {
+    "guia": "near",
+    "fuente": "https://github.com/near/nearcore/releases/tag/2.14.0",
+    "titulo": "Release 2.14.0 · near/nearcore · GitHub",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Notas de la versión 2.14.0 de nearcore en GitHub, que deja a cero la parte de la comisión para los contratos"
+  },
   "/capturas/stellar/cryptonomist-fondos-tokenizados-stellar.webp": {
     "guia": "stellar",
     "fuente": "https://en.cryptonomist.ch/2026/12/19/stellar-tokenized-funds-growth/",

@@ -42,6 +42,14 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 - [ ] **Revisar cifras en marzo de 2027**: QRL 2.0 (versión candidata anunciada el 4-12-2026), Cellframe 5.9 y 6.0, el desbloqueo de Quantus (septiembre de 2027).
 
+### 00s. Tanda 2 de borradores (NEAR, Bitcoin Cash y Avalanche), rehechos el 19-12-2026: lo que queda
+
+**NEAR** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (la red por su RPC: suministro, inflación, fragmentos, bloque, validadores y almacenamiento; CoinGecko; explorador de NEAR Intents; blog oficial; notas de nearcore; API de las plataformas; secciones nuevas de España y preguntas; tres capturas). La hoja de datos, en `informes/guia-near-hoja-de-datos.md`. No se creó ninguna ficha.
+
+- [ ] **NEAR: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **NEAR, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`sharding`, `abstraccion-de-cadenas`, `epoca` y `delegacion`). Después, `npm run check:seo -- guias/near "qué es near protocol"`.
+- [ ] **NEAR, fechas que obligan a volver**: la activación de HSP-029 (no antes de mediados de febrero de 2027), que cambia las cuentas del staking y el quiz.
+
 ### 00r. Tanda 1 de borradores (BNB, TRON y Stellar), rehechos el 19-12-2026: lo que queda
 
 **BNB** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (cifras releídas en la propia red por su RPC pública, en los avisos oficiales de quema, en la página de staking, en CoinGecko, DefiLlama y las API de las plataformas; calculadora nueva con la fórmula oficial de la quema; secciones nuevas de staking, Binance y España paso a paso, Hacienda y preguntas; cuatro capturas reales). La hoja de datos, en `informes/guia-bnb-hoja-de-datos.md`. No se creó ninguna ficha.

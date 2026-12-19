@@ -13,7 +13,8 @@ import Tecla from "@/components/cuaderno/Tecla";
  *
  * Darse de alta en un token cuesta 0,00125 NEAR en wrap.near y en
  * usdt.tether-token.near (`storage_balance_bounds`, misma fecha): 125 bytes.
- * Al revisar la guía, se vuelven a consultar los dos valores.
+ * Releídos por RPC el 19-12-2026: sin cambios. Al revisar la guía, se vuelven
+ * a consultar los dos valores y el precio de partida.
  */
 const NEAR_POR_BYTE = 1 / 100_000;
 const BYTES_POR_TOKEN = 125;
@@ -36,7 +37,7 @@ const leer = (s: string, max: number) => Math.min(Math.max(Number(s.replace(",",
 export default function GuideNearAlmacenamiento() {
   const [tokens, setTokens] = useState(3);
   const [kb, setKb] = useState("0");
-  const [precio, setPrecio] = useState("3");
+  const [precio, setPrecio] = useState("2,27");
 
   const kbNum = leer(kb, 10_000_000);
   const bytes = tokens * BYTES_POR_TOKEN + kbNum * 1000;
@@ -45,7 +46,7 @@ export default function GuideNearAlmacenamiento() {
 
   return (
     <div className="near-alm">
-      <p className="near-alm-titulo">Calculadora del almacenamiento</p>
+      <p className="near-alm-ayuda-mano">Suma lo que guardas en tu cuenta</p>
 
       <div className="near-alm-campos">
         <div className="near-alm-campo">
@@ -102,7 +103,7 @@ export default function GuideNearAlmacenamiento() {
         </div>
       </div>
       <p className="near-alm-nota">
-        Los 125 bytes por token son lo que piden wNEAR y USDT en noviembre de 2026; otros tokens pueden pedir algo
+        Los 125 bytes por token son lo que piden wNEAR y USDT en diciembre de 2026; otros tokens pueden pedir algo
         distinto. Las comisiones de cada operación se pagan aparte y esas sí se queman.
       </p>
     </div>
