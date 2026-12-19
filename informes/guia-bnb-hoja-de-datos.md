@@ -28,6 +28,7 @@ Revisión a fondo del borrador del 13-11-2026, hecha el 19-12-2026 con el métod
 | BNB con euros en plataformas con licencia | Kraken (BNBEUR), Bitvavo (BNB-EUR), Bitstamp (bnbeur), Bit2Me (BNB/EUR). Coinbase solo en dólares | API públicas, 19-12-2026 |
 | Retirada en Bitvavo | 0,00094 BNB (≈ 0,40 €), solo por la red BSC, 35 confirmaciones para ingresar | API de Bitvavo |
 | Binance y España | Retiró la solicitud MiCA en Grecia el 24-06-2026; desde el 01-07-2026 sin servicio normal; cierre de las cuentas afectadas el 31-12-2026; desde el 29-11 cobra el 0,025 % mensual del saldo, mínimo 10 USDC; quien tenga menos, lo pierde entero; retiradas abiertas | CoinDesk, 07-11-2026, con declaraciones de un portavoz de Binance y los correos a clientes |
+| Robo a Binance | 29-10-2026: unos 6.340 M$ sacados del servicio interno que firma las retiradas; Binance lo cubre con fondos propios y congela unos 3.000 M$; el 12-11 dice haberlo repuesto todo. Autoría sin confirmar | CoinDesk, 30-10-2026; TRM y Elliptic dan 6.360 y 6.430 M$ |
 | Indulto de Changpeng Zhao | 23-10-2025 (firmado el 22) | AP, The Block |
 
 ## Capturas en la guía
@@ -35,6 +36,7 @@ Revisión a fondo del borrador del 13-11-2026, hecha el 19-12-2026 con el métod
 - `aviso-37-quema-bnb`: las cifras del aviso oficial de la 37.ª quema (bnbchain.org).
 - `bnbburn-contador-quemas`: la quema continua y la fórmula trimestral (bnbburn.info).
 - `bnb-staking-validadores`: 45 de 56 validadores, BNB en staking y rendimiento (bnbchain.org).
+- `coindesk-robo-binance-6340-millones`: titular de CoinDesk del 30-10-2026 sobre el robo.
 - `coindesk-binance-cierra-cuentas-espana`: titular y entradilla de CoinDesk del 07-11-2026.
 - **No se pudieron capturar**: BscScan y DefiLlama (control antibots de Cloudflare). Sus datos se dan en texto.
 
@@ -48,6 +50,7 @@ Revisión a fondo del borrador del 13-11-2026, hecha el 19-12-2026 con el métod
 - **Binance en España**: la comisión mensual con su mínimo de 10 USDC y la cuenta de lo que supone en un saldo pequeño; qué hacer antes del 31-12, paso a paso; dónde se compra BNB con euros.
 - **Hacienda**: tabla nueva, con el caso de que Binance convierta el saldo tras el cierre.
 - **Precio**: del máximo de octubre de 2025 a −67 %.
+- **El robo a Binance del 29-10-2026** no aparecía (se vio el 19-12 al preparar TRON). Entra en la historia y en los riesgos, con su captura.
 
 ## Solo por prensa o sin comprobar: dicho con cautela
 

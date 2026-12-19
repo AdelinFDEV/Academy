@@ -37,6 +37,16 @@
     "selector": "div:has(> h1)",
     "alt": "Titular de CoinDesk del 7 de noviembre de 2026: Binance cerrará el 31 de diciembre las cuentas de sus clientes en España, Francia, Italia y Polonia"
   },
+  "/capturas/bnb/coindesk-robo-binance-6340-millones.webp": {
+    "guia": "bnb",
+    "fuente": "https://www.coindesk.com/business/2026/10/30/binance-arranges-usd6-34-billion-to-cover-losses-from-record-crypto-hack",
+    "titulo": "Binance arranges $6.34 billion to cover losses from biggest crypto hack ever",
+    "capturada": "2026-12-19",
+    "ancho": 1360,
+    "alto": 356,
+    "selector": "div:has(> h1)",
+    "alt": "Titular de CoinDesk del 30 de octubre de 2026: Binance reúne 6.340 millones de dólares para cubrir el mayor robo de criptomonedas de la historia"
+  },
   "/capturas/chainlink/chainlink-reserve-link-acumulados.webp": {
     "guia": "chainlink",
     "fuente": "https://metrics.chain.link/reserve",

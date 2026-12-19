@@ -101,6 +101,7 @@ const HISTORIAL = [
   { cuando: "Noviembre de 2023", titulo: "Binance se declara culpable en EE. UU.", texto: "Paga 4.300 millones de dólares por fallos contra el blanqueo. Su fundador, Changpeng Zhao, dimite y pasa cuatro meses en prisión en 2024." },
   { cuando: "Octubre de 2025", titulo: "Máximo histórico e indulto", texto: "El día 13 la moneda marca su precio más alto, 1.369,99 dólares. El 23, el presidente de EE. UU. indulta a Zhao." },
   { cuando: "Julio de 2026", titulo: "Binance se queda fuera de la UE", texto: "Acaba el plazo de la norma europea MiCA sin licencia para Binance, que deja de dar servicio normal a sus clientes de España." },
+  { cuando: "Octubre de 2026", titulo: "El mayor robo de la historia", texto: "El día 29, unos atacantes entran en el sistema que firma las retiradas de Binance y se llevan unos 6.340 millones de dólares. Binance lo cubre con dinero propio." },
 ];
 
 const PASOS = [
@@ -546,7 +547,7 @@ export default async function BnbPage() {
         n={7}
         color="lila"
         rotulo="De dónde viene"
-        titulo="La historia de BNB en siete fechas"
+        titulo="La historia de BNB en ocho fechas"
         enUnaLinea="Ninguna otra moneda grande tiene una historia tan pegada a la de una empresa: sus subidas y sus sustos llevan el nombre de Binance."
       >
         <div className="gbc-body">
@@ -559,7 +560,7 @@ export default async function BnbPage() {
           color="amarillo"
           icono={<History size={20} strokeWidth={2.6} />}
           rotulo="De 2017 a 2026"
-          titulo="Siete fechas que mueven BNB"
+          titulo="Ocho fechas que mueven BNB"
         >
           <ol className="bnb-fichas gbc-pasteles">
             {HISTORIAL.map((h, i) => (
@@ -572,8 +573,13 @@ export default async function BnbPage() {
             ))}
           </ol>
         </PanelDatos>
+        <GuiaCaptura archivo="/capturas/bnb/coindesk-robo-binance-6340-millones.webp">
+          CoinDesk, 30 de octubre de 2026: Binance reserva 6.340 millones de dólares propios para cubrir el robo, y
+          congela unos 3.000 millones de lo robado.
+        </GuiaCaptura>
         <p className="gbc-fuente">
-          Máximo: CoinGecko. Indulto: AP, 23 de octubre de 2025. El resto, de los avisos oficiales y de
+          Máximo: CoinGecko. Indulto: AP, 23 de octubre de 2025. Robo: CoinDesk; el 12 de noviembre Binance dijo
+          haber repuesto todo lo robado. La autoría sigue sin confirmar oficialmente. El resto, de los avisos oficiales y de
           la prensa de cada fecha.
         </p>
       </GuiaSeccion>
@@ -625,13 +631,14 @@ export default async function BnbPage() {
         color="coral"
         rotulo="Lo que puede salir mal"
         titulo="Los riesgos de invertir en BNB"
-        enUnaLinea="BNB vale un 67 % menos que en octubre de 2025, depende de una empresa que ya ha salido de la UE y vive en una red de 45 validadores."
+        enUnaLinea="BNB vale un 67 % menos que en octubre de 2025 y depende de una empresa que ha salido de la UE y sufrió en 2026 el mayor robo de la historia."
       >
         <div className="gbc-body">
           <Llave color="azul" semilla={9}>
           <ul>
             <li><strong>El precio.</strong> BNB marcó su <Termino slug="ath">máximo histórico</Termino>, 1.369,99 dólares, el 13 de octubre de 2025. El 19 de diciembre de 2026 valía 454,55: <Anotacion tipo="circle" junta animar={false}>un 67 % menos</Anotacion>. En el último año ha perdido un 47 %, y su <Termino slug="volatilidad">volatilidad</Termino> sigue siendo alta.</li>
             <li><strong>Depende de una empresa.</strong> Ninguna otra moneda de este tamaño está tan ligada a una compañía. <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={200}>Lo que le pase a Binance con un regulador se nota en el precio de BNB.</Anotacion></li>
+            <li><strong>El exchange puede caer.</strong> El 29 de octubre de 2026 robaron a Binance unos 6.340 millones de dólares, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>el mayor robo de criptomonedas de la historia</Anotacion>. Lo cubrió con su dinero; el siguiente golpe quizá no se pueda cubrir.</li>
             <li><strong>La regulación ya ha golpeado.</strong> <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={400}>La salida de la Unión Europea no es una hipótesis: ha ocurrido.</Anotacion> Nada impide que se repita en otros mercados.</li>
             <li><strong>La red está concentrada.</strong> 45 validadores activos. Eficaz, y un punto de presión: pueden parar la red, como en 2022.</li>
             <li><strong>Su <Termino slug="bridge">puente</Termino> ya falló.</strong> El robo de 2022 creó 2 millones de monedas de la nada. Se contuvo, pero demostró que podía pasar.</li>
