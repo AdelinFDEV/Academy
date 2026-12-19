@@ -1,4 +1,33 @@
 {
+  "/capturas/avalanche/documentacion-helicon.webp": {
+    "guia": "avalanche",
+    "fuente": "https://build.avax.network/docs/primary-network/helicon-upgrade",
+    "titulo": "Helicon Upgrade | Avalanche Builder Hub",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 850,
+    "selector": "div.prose-no-margin:nth-child(7)",
+    "alt": "Tabla oficial de cambios de Helicon: staking renovable, 90 % de tiempo activo, validar desde 48 horas y tasa mínima del 7,5 %"
+  },
+  "/capturas/avalanche/documentacion-token-avax.webp": {
+    "guia": "avalanche",
+    "fuente": "https://build.avax.network/docs/primary-network/avax-token",
+    "titulo": "AVAX Token | Avalanche Builder Hub",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 334,
+    "selector": "div.prose-no-margin:nth-child(23)",
+    "alt": "Tabla oficial de Avalanche: la tasa de emisión por plazo de staking antes de Helicon y después, del 7,525 % a 48 horas al 12 % a un año"
+  },
+  "/capturas/avalanche/explorador-avalanche.webp": {
+    "guia": "avalanche",
+    "fuente": "https://build.avax.network/explorer/mainnet",
+    "titulo": "All Networks | Avalanche Explorer | Avalanche Builder Hub",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Explorador oficial de la red principal de Avalanche"
+  },
   "/capturas/bitcoin-cash/especificacion-mejora-2026.webp": {
     "guia": "bitcoin-cash",
     "fuente": "https://upgradespecs.bitcoincashnode.org/2026-05-15-upgrade/",

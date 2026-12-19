@@ -13,11 +13,11 @@ import Tecla from "@/components/cuaderno/Tecla";
  *
  * Tasa máxima 12 %; mínima 7,5 % desde que ACP-285 (Helicon, 22-09-2026)
  * termina de aplicarse, hacia el 21-12-2026. Oferta actual leída en la P-Chain
- * (platform.getCurrentSupply) el 14-11-2026: 476,56 millones. Al revisar la
+ * (platform.getCurrentSupply) el 19-12-2026: 477,26 millones. Al revisar la
  * guía, se vuelve a leer: cuanto más crece, menos reparte la fórmula.
  */
 const TOPE = 720_000_000;
-const OFERTA_ACTUAL = 476_560_000;
+const OFERTA_ACTUAL = 477_258_000;
 const TASA_MAX = 0.12;
 const TASA_MIN = 0.075;
 
@@ -51,7 +51,7 @@ export default function GuideAvalancheStaking() {
   const [cantidad, setCantidad] = useState("1000");
   const [dias, setDias] = useState(365);
   const [comision, setComision] = useState(5);
-  const [precio, setPrecio] = useState("7,22");
+  const [precio, setPrecio] = useState("5,74");
 
   const minimo = modo === "validar" ? 2000 : 25;
   const deposito = leer(cantidad);
@@ -71,7 +71,7 @@ export default function GuideAvalancheStaking() {
 
   return (
     <div className="avax-calc">
-      <p className="avax-calc-titulo">Calculadora del staking de AVAX</p>
+      <p className="avax-calc-ayuda">Elige cómo y cuánto tiempo bloqueas</p>
 
       <div className="avax-calc-modos" role="group" aria-label="Cómo haces staking">
         <Tecla tamano="peq" color={modo === "delegar" ? "cielo" : "blanca"} aria-pressed={modo === "delegar"} onClick={() => cambiarModo("delegar")}>
@@ -115,7 +115,7 @@ export default function GuideAvalancheStaking() {
         <label htmlFor="avax-precio" className="avax-campo">
           <span>Precio de AVAX, en euros</span>
           <input id="avax-precio" inputMode="decimal" autoComplete="off" value={precio} onChange={(e) => setPrecio(e.target.value)} />
-          <small>7,22 € el 14 de noviembre de 2026</small>
+          <small>5,74 € el 19 de diciembre de 2026</small>
         </label>
       </div>
 
@@ -144,7 +144,7 @@ export default function GuideAvalancheStaking() {
       )}
 
       <p className="avax-calc-nota">
-        Fórmula oficial de Avalanche con la oferta del 14 de noviembre de 2026 (476,56 millones) y la tasa mínima del
+        Fórmula oficial de Avalanche con la oferta del 19 de diciembre de 2026 (477,26 millones) y la tasa mínima del
         7,5 % que deja Helicon desde el 21 de diciembre de 2026. Un bloqueo corto que empiece antes cobra algo más.
         Es una estimación: la cifra baja a medida que se crean más AVAX. Los AVAX quedan
         bloqueados todo el plazo y no se pueden sacar antes.

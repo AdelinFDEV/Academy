@@ -56,6 +56,12 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 - [ ] **Bitcoin Cash, al publicarla**: ascenderla a `GUIDES`, enlazarla desde la ficha `hard-fork` y desde la guía de Litecoin (la frase de la partición de 2017, sección `laboratorio`). Después, `npm run check:seo -- guias/bitcoin-cash "qué es bitcoin cash"`.
 - [ ] **Bitcoin Cash, al revisarla**: los precios de `GuideBitcoinCashReparto`, la mejora de cada 15 de mayo y si la DGT publica una consulta sobre divisiones.
 
+**Avalanche** se rehízo y reauditó el 19-12-2026 con el mismo método (emisión, validadores y staking en la P-Chain; explorador oficial; documentación de Helicon y del token; CoinGecko; API de las plataformas; secciones nuevas de España y preguntas; tres capturas). La hoja de datos, en `informes/guia-avalanche-hoja-de-datos.md`. No se creó ninguna ficha.
+
+- [ ] **Avalanche: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Avalanche, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`staking`, `slashing`, `tokenizacion`, `capa-1`, `mecanismo-de-consenso`). Después, `npm run check:seo -- guias/avalanche "qué es avalanche"`.
+- [ ] **Avalanche, al revisarla**: cambiar las cifras de Blockworks por las del informe del cuarto trimestre de 2026 cuando salga, y `OFERTA_ACTUAL` de `GuideAvalancheStaking`.
+
 ### 00r. Tanda 1 de borradores (BNB, TRON y Stellar), rehechos el 19-12-2026: lo que queda
 
 **BNB** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (cifras releídas en la propia red por su RPC pública, en los avisos oficiales de quema, en la página de staking, en CoinGecko, DefiLlama y las API de las plataformas; calculadora nueva con la fórmula oficial de la quema; secciones nuevas de staking, Binance y España paso a paso, Hacienda y preguntas; cuatro capturas reales). La hoja de datos, en `informes/guia-bnb-hoja-de-datos.md`. No se creó ninguna ficha.
@@ -134,7 +140,7 @@ Cada operación admite dos imágenes opcionales, la del gráfico antes de entrar
 
 ### 00i. Quince guías de criptomonedas más en borrador: lo que queda (14-11-2026)
 
-NEAR, Bitcoin Cash, Avalanche, Uniswap, Canton, Sui, Toncoin (ahora Gram), Hedera, Rain, Bittensor, Quant, Ethena y Aave están escritas, **auditadas enteras (Fases 0-17)** y en `BORRADORES` con `auditada` puesta. Con ellas se vacía la lista de `GUIAS-PENDIENTES.md`. Para que nada enlace a una página en blanco se crearon **76 fichas nuevas del diccionario**, todas ampliadas (`npm run check:glosario` en verde, 199 términos). En producción dan 404 a quien no es admin hasta que se publiquen.
+Uniswap, Canton, Sui, Toncoin (ahora Gram), Hedera, Rain, Bittensor, Quant, Ethena y Aave están escritas, **auditadas enteras (Fases 0-17)** y en `BORRADORES` con `auditada` puesta. Con ellas se vacía la lista de `GUIAS-PENDIENTES.md`. Para que nada enlace a una página en blanco se crearon **76 fichas nuevas del diccionario**, todas ampliadas (`npm run check:glosario` en verde, 199 términos). En producción dan 404 a quien no es admin hasta que se publiquen.
 
 - [ ] **Publicarlas en orden**, porque se enlazan entre sí y un borrador da 404 al público. Antes van las de la tanda del 13-11 (00g). Después (Zcash y Litecoin ya están publicadas, ver 00o y 00p): NEAR (Ethereum, Solana, Cardano), Bitcoin Cash (enlaza a Litecoin), Avalanche, Uniswap, Canton, Sui, Toncoin, Hedera (Canton), Rain (Uniswap), Bittensor, Ethena, Aave (Uniswap, Chainlink) y Quant (Chainlink, Canton). Para comprobar qué enlaza cada una: `grep -o 'href="/guias/[^"]*' src/app/guias/<slug>/page.tsx`.
 - [ ] **Después de publicar cada una**: ascenderla de `BORRADORES` a `GUIDES` (con su `publicadaEl`, el día en que se publicó), colocar sus dos enlaces entrantes (Fase 10) y repetir `npm run check:seo -- guias/<slug> "<nombre>"`. Hoy solo fallan esas dos comprobaciones, enlaces entrantes y sitemap, que un borrador no puede cumplir. Las auditorías dejaron preparadas las frases exactas donde enlazarlas; las más directas están en las fichas nuevas, que ya nombran la moneda (p. ej. `hard-fork` → Bitcoin Cash, `sharding` → NEAR, `amm` → Uniswap, `token-de-deposito` → Quant y Canton, `oraculo` → Aave).
