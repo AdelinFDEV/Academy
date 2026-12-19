@@ -100,5 +100,35 @@
     "ancho": 1096,
     "alto": 1566,
     "alt": "Publicación de Solana en X del 3 de diciembre de 2026 anunciando la seguridad poscuántica de los activos antes del 31 de marzo de 2027"
+  },
+  "/capturas/tron/tether-t3-450-millones-congelados.webp": {
+    "guia": "tron",
+    "fuente": "https://tether.io/news/450-million-frozen-and-counting-t3-financial-crime-unit-continues-global-crackdown-on-illicit-crypto-flows/",
+    "titulo": "$450 Million Frozen And Counting: T3 Financial Crime Unit Continues Global Crackdown on Illicit Crypto Flows - Tether.io",
+    "capturada": "2026-12-19",
+    "ancho": 1540,
+    "alto": 936,
+    "selector": "div.post-title",
+    "alt": "Comunicado de Tether del 14 de mayo de 2026: la unidad T3 de Tether, TRON y TRM Labs ha congelado más de 450 millones de dólares"
+  },
+  "/capturas/tron/tether-transparencia-usdt-por-red.webp": {
+    "guia": "tron",
+    "fuente": "https://tether.to/en/transparency/?tab=usdt",
+    "titulo": "Transparency",
+    "capturada": "2026-12-19",
+    "ancho": 880,
+    "alto": 272,
+    "selector": "div.jss154",
+    "alt": "Página de transparencia de Tether: 88.993 millones de dólares en USDT circulando en TRON"
+  },
+  "/capturas/tron/tron-documentacion-recursos.webp": {
+    "guia": "tron",
+    "fuente": "https://developers.tron.network/docs/resource-model",
+    "titulo": "Resource Model",
+    "capturada": "2026-12-19",
+    "ancho": 1136,
+    "alto": 691,
+    "selector": "table",
+    "alt": "Tabla oficial de TRON con sus tres recursos, ancho de banda, energía y TRON Power, y sus valores actuales en la red"
   }
 }

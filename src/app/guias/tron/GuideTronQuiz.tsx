@@ -2,6 +2,7 @@
 
 import GuideQuizBase, { type PreguntaQuiz } from "@/components/GuideQuizBase";
 
+/** Cifras a 19-12-2026 (informes/guia-tron-hoja-de-datos.md). Al revisar la guía, se revisan aquí. */
 const PREGUNTAS: PreguntaQuiz[] = [
   {
     q: "Alguien te pide que le envíes USDT «por TRC-20». ¿Qué te está pidiendo?",
@@ -26,16 +27,21 @@ const PREGUNTAS: PreguntaQuiz[] = [
     exp: "Enviar USDT consume energía, y sin energía la red quema TRX. Con cero TRX los USDT se quedan bloqueados hasta que alguien te envíe unos pocos.",
   },
   {
-    q: "Enviar 5 USDT por TRON cuesta unos 6,9 TRX. ¿Cuánto cuesta enviar 50.000 USDT a esa misma dirección?",
-    opts: ["Diez mil veces más", "Un porcentaje de lo enviado", "Lo mismo: unos 6,9 TRX", "Nada: los envíos grandes no pagan"],
+    q: "Sin energía, enviar 5 USDT por TRON quema unos 6,77 TRX. ¿Cuánto cuesta enviar 50.000 USDT a esa misma dirección?",
+    opts: ["Diez mil veces más", "Un porcentaje de lo enviado", "Lo mismo: unos 6,77 TRX", "Nada: los envíos grandes no pagan"],
     ok: 2,
     exp: "El coste depende de lo que la operación le exige a la red, no de la cantidad que mueves. Por eso un envío de prueba pequeño sale igual de barato que el definitivo.",
   },
   {
-    q: "¿Cuántos participantes producen los bloques de TRON?",
-    opts: ["Cientos de miles, como en Ethereum", "27 superrepresentantes, elegidos por votación", "Uno solo: la Fundación TRON", "Los mineros, como en Bitcoin"],
+    q: "Entre diciembre de 2025 y diciembre de 2026, ¿qué pasó con la cantidad de TRX que existe?",
+    opts: [
+      "Bajó, porque se quema más de lo que se crea",
+      "Subió un 0,43 %: desde la rebaja de la energía se quema menos de lo que se crea",
+      "No cambió: TRX tiene un tope fijo",
+      "Se redujo a la mitad",
+    ],
     ok: 1,
-    exp: "Son 27, elegidos con los votos de quienes tienen TRX bloqueados. Pocos productores hacen la red rápida y fácil de cambiar, y también más concentrada.",
+    exp: "Cada bloque crea 136 TRX y las comisiones queman otros. Desde que la energía bajó a menos de la mitad en agosto de 2025, cada envío quema la mitad, y en 2026 hubo 411 millones de TRX más.",
   },
   {
     q: "¿Qué puede hacer Tether, la empresa que emite el USDT, con el saldo de una dirección de TRON?",
