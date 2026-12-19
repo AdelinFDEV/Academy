@@ -59,7 +59,7 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 **Avalanche** se rehízo y reauditó el 19-12-2026 con el mismo método (emisión, validadores y staking en la P-Chain; explorador oficial; documentación de Helicon y del token; CoinGecko; API de las plataformas; secciones nuevas de España y preguntas; tres capturas). La hoja de datos, en `informes/guia-avalanche-hoja-de-datos.md`. No se creó ninguna ficha.
 
 - [ ] **Avalanche: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
-- [ ] **Avalanche, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`staking`, `slashing`, `tokenizacion`, `capa-1`, `mecanismo-de-consenso`). Después, `npm run check:seo -- guias/avalanche "qué es avalanche"`.
+- [ ] **Avalanche, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`subred`, `finalidad`, `grafo-aciclico-dirigido` y `mecanismo-de-consenso`). Después, `npm run check:seo -- guias/avalanche "qué es avalanche"`.
 - [ ] **Avalanche, al revisarla**: cambiar las cifras de Blockworks por las del informe del cuarto trimestre de 2026 cuando salga, y `OFERTA_ACTUAL` de `GuideAvalancheStaking`.
 
 ### 00r. Tanda 1 de borradores (BNB, TRON y Stellar), rehechos el 19-12-2026: lo que queda
