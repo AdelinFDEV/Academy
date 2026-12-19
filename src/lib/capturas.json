@@ -252,5 +252,32 @@
     "alto": 691,
     "selector": "table",
     "alt": "Tabla oficial de TRON con sus tres recursos, ancho de banda, energía y TRON Power, y sus valores actuales en la red"
+  },
+  "/capturas/uniswap/blog-unification.webp": {
+    "guia": "uniswap",
+    "fuente": "https://blog.uniswap.org/unification",
+    "titulo": "UNIfication",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Artículo del blog de Uniswap Labs que presenta la propuesta UNIfication"
+  },
+  "/capturas/uniswap/uniswap-explorar.webp": {
+    "guia": "uniswap",
+    "fuente": "https://app.uniswap.org/explore",
+    "titulo": "Explora los principales tokens de Ethereum en Uniswap",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Página de exploración de Uniswap con el volumen y los fondos más grandes"
+  },
+  "/capturas/uniswap/votacion-unification.webp": {
+    "guia": "uniswap",
+    "fuente": "https://vote.uniswapfoundation.org/proposals/93",
+    "titulo": "UNIfication",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Propuesta UNIfication en la web de gobernanza de Uniswap, aprobada en diciembre de 2025"
   }
 }

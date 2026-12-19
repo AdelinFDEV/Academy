@@ -42,6 +42,13 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 - [ ] **Revisar cifras en marzo de 2027**: QRL 2.0 (versión candidata anunciada el 4-12-2026), Cellframe 5.9 y 6.0, el desbloqueo de Quantus (septiembre de 2027).
 
+### 00t. Tanda 3 de borradores (Uniswap, Canton y Sui), rehechos el 19-12-2026: lo que queda
+
+**Uniswap** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (volumen y depósitos en DefiLlama y en su web, UNI emitidos y quemados leídos en el contrato, CoinGecko, gobernanza, API de las plataformas; piezas comunes y preguntas; tres capturas). La hoja de datos, en `informes/guia-uniswap-hoja-de-datos.md`. No se creó ninguna ficha.
+
+- [ ] **Uniswap: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Uniswap, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas `amm`, `liquidity-pool` y `perdida-impermanente`, que ya la nombran. Rain y Aave la enlazan desde sus borradores. Después, `npm run check:seo -- guias/uniswap "qué es uniswap"`.
+
 ### 00s. Tanda 2 de borradores (NEAR, Bitcoin Cash y Avalanche), rehechos el 19-12-2026: lo que queda
 
 **NEAR** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (la red por su RPC: suministro, inflación, fragmentos, bloque, validadores y almacenamiento; CoinGecko; explorador de NEAR Intents; blog oficial; notas de nearcore; API de las plataformas; secciones nuevas de España y preguntas; tres capturas). La hoja de datos, en `informes/guia-near-hoja-de-datos.md`. No se creó ninguna ficha.
@@ -140,7 +147,7 @@ Cada operación admite dos imágenes opcionales, la del gráfico antes de entrar
 
 ### 00i. Quince guías de criptomonedas más en borrador: lo que queda (14-11-2026)
 
-Uniswap, Canton, Sui, Toncoin (ahora Gram), Hedera, Rain, Bittensor, Quant, Ethena y Aave están escritas, **auditadas enteras (Fases 0-17)** y en `BORRADORES` con `auditada` puesta. Con ellas se vacía la lista de `GUIAS-PENDIENTES.md`. Para que nada enlace a una página en blanco se crearon **76 fichas nuevas del diccionario**, todas ampliadas (`npm run check:glosario` en verde, 199 términos). En producción dan 404 a quien no es admin hasta que se publiquen.
+Canton, Sui, Toncoin (ahora Gram), Hedera, Rain, Bittensor, Quant, Ethena y Aave están escritas, **auditadas enteras (Fases 0-17)** y en `BORRADORES` con `auditada` puesta. Con ellas se vacía la lista de `GUIAS-PENDIENTES.md`. Para que nada enlace a una página en blanco se crearon **76 fichas nuevas del diccionario**, todas ampliadas (`npm run check:glosario` en verde, 199 términos). En producción dan 404 a quien no es admin hasta que se publiquen.
 
 - [ ] **Publicarlas en orden**, porque se enlazan entre sí y un borrador da 404 al público. Antes van las de la tanda del 13-11 (00g). Después (Zcash y Litecoin ya están publicadas, ver 00o y 00p): NEAR (Ethereum, Solana, Cardano), Bitcoin Cash (enlaza a Litecoin), Avalanche, Uniswap, Canton, Sui, Toncoin, Hedera (Canton), Rain (Uniswap), Bittensor, Ethena, Aave (Uniswap, Chainlink) y Quant (Chainlink, Canton). Para comprobar qué enlaza cada una: `grep -o 'href="/guias/[^"]*' src/app/guias/<slug>/page.tsx`.
 - [ ] **Después de publicar cada una**: ascenderla de `BORRADORES` a `GUIDES` (con su `publicadaEl`, el día en que se publicó), colocar sus dos enlaces entrantes (Fase 10) y repetir `npm run check:seo -- guias/<slug> "<nombre>"`. Hoy solo fallan esas dos comprobaciones, enlaces entrantes y sitemap, que un borrador no puede cumplir. Las auditorías dejaron preparadas las frases exactas donde enlazarlas; las más directas están en las fichas nuevas, que ya nombran la moneda (p. ej. `hard-fork` → Bitcoin Cash, `sharding` → NEAR, `amm` → Uniswap, `token-de-deposito` → Quant y Canton, `oraculo` → Aave).

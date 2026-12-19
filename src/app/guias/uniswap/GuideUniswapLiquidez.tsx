@@ -40,7 +40,7 @@ export default function GuideUniswapLiquidez() {
 
   return (
     <div className="uni-calc">
-      <p className="uni-calc-titulo">Calculadora de pérdida impermanente</p>
+      <p className="uni-calc-ayuda">Mueve el precio y mira qué te queda</p>
 
       <div className="uni-calc-campos">
         <label htmlFor="uni-aportacion">

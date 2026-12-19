@@ -13,13 +13,20 @@ import Termino from "@/components/Termino";
 import Anotacion from "@/components/cuaderno/Anotacion";
 import Postit from "@/components/cuaderno/Postit";
 import SimboloEstudio from "@/components/cuaderno/SimboloEstudio";
+import PanelDatos from "@/components/guias/PanelDatos";
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
+import GuiaCaptura from "@/components/guias/GuiaCaptura";
+import Practica from "@/components/guias/Practica";
+import { Footprints } from "lucide-react";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideUniswapLiquidez from "./GuideUniswapLiquidez";
 import GuideUniswapQuiz from "./GuideUniswapQuiz";
 import "./uniswap.css";
 
 /**
- * Guía «Qué es Uniswap» (14-11-2026). Consulta objetivo: «qué es uniswap».
+ * Guía «Qué es Uniswap» (14-11-2026; revisada a fondo el 19-12-2026).
+ * Consulta objetivo: «qué es uniswap». Las cifras, su fuente y su fecha, en
+ * informes/guia-uniswap-hoja-de-datos.md.
  *
  * Lo que tiene y las demás no: la fórmula x · y = k con un fondo de ejemplo y
  * tres compras calculadas, una calculadora de pérdida impermanente con las
@@ -52,8 +59,9 @@ const SECCIONES = [
   { id: "liquidez", label: "Aportar liquidez" },
   { id: "versiones", label: "v1 a v4 y Unichain" },
   { id: "token", label: "El token UNI" },
-  { id: "hacienda", label: "Hacienda" },
+  { id: "espana", label: "Desde España" },
   { id: "riesgos", label: "Riesgos" },
+  { id: "preguntas", label: "Preguntas" },
   { id: "quiz", label: "Quiz" },
 ];
 
@@ -99,14 +107,18 @@ export default async function UniswapPage() {
           <Termino slug="token-de-gobernanza">token de gobernanza</Termino>: sirve para votar y, desde diciembre
           de 2025, parte de las comisiones se usa para <Termino slug="quema-de-tokens">quemarlo</Termino>.
         </p>
-        <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos de DefiLlama y de la gobernanza de Uniswap</p>
+        <p className="gbc-revisado">Revisada el <strong>19 de diciembre de 2026</strong> · Datos de DefiLlama, del contrato de UNI y de la gobernanza de Uniswap</p>
       </header>
 
       {/* ── 1 ── */}
-      <section id="que-es" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo básico</div>
-          <h2 className="gbc-title">Qué es Uniswap y para qué sirve</h2>
+      <GuiaSeccion
+        id="que-es"
+        n={1}
+        color="cielo"
+        rotulo="Lo básico"
+        titulo="Qué es Uniswap y para qué sirve"
+        enUnaLinea="Uniswap es el mayor exchange descentralizado: cambia un token por otro desde tu cartera, sin registro, con 55.878 millones de dólares en el último mes."
+      >
           <div className="gbc-body">
             <p>
               Uniswap sirve para una cosa: cambiar un token por otro. Conectas tu{" "}
@@ -123,10 +135,10 @@ export default async function UniswapPage() {
               </Anotacion>
             </p>
             <p>
-              Es grande. Según DefiLlama, a 14 de noviembre de 2026 pasaron por Uniswap unos 63.000 millones de
-              dólares en los últimos 30 días, y más de 4 billones desde que nació en 2018. Los fondos que lo hacen
-              funcionar, su <Termino slug="tvl">valor total bloqueado</Termino>, suman unos 3.200 millones de
-              dólares, repartidos entre Ethereum y más de cuarenta redes.
+              Es grande. Según DefiLlama, a 19 de diciembre de 2026 pasaron por Uniswap unos 55.878 millones de
+              dólares en los últimos 30 días, y 4,1 billones desde que nació en 2018. Los fondos que lo hacen
+              funcionar, su <Termino slug="tvl">valor total bloqueado</Termino>, suman unos 2.600 millones de
+              dólares, repartidos entre Ethereum y otras 49 redes.
             </p>
             <p>
               Su diferencia con un <Termino slug="exchange">exchange</Termino> como los que conoces está en cómo
@@ -136,14 +148,21 @@ export default async function UniswapPage() {
               una fórmula.</Anotacion>
             </p>
           </div>
-        </div>
-      </section>
+          <GuiaCaptura archivo="/capturas/uniswap/uniswap-explorar.webp">
+            La página de exploración de Uniswap el 19 de diciembre de 2026: 1.073 millones de euros cambiados en un día
+            y 2.054 millones depositados, la mitad de ellos en fondos de la versión 3.
+          </GuiaCaptura>
+      </GuiaSeccion>
 
       {/* ── 2 ── */}
-      <section id="formula" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Cómo funciona</div>
-          <h2 className="gbc-title">Cómo funciona Uniswap: un fondo y la fórmula x · y = k</h2>
+      <GuiaSeccion
+        id="formula"
+        n={2}
+        color="lila"
+        rotulo="Cómo funciona"
+        titulo="Cómo funciona Uniswap: un fondo y la fórmula x · y = k"
+        enUnaLinea="Uniswap fija el precio con la fórmula x · y = k: tu propia compra lo mueve, y los arbitrajistas lo devuelven a su sitio."
+      >
           <div className="gbc-body">
             <p>
               Uniswap es un <Termino slug="amm">creador de mercado automático</Termino>. Cada par de tokens tiene
@@ -193,43 +212,59 @@ export default async function UniswapPage() {
               fórmula es la misma idea en todas las versiones, aunque las últimas la aplican por tramos de precio.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 3 ── */}
-      <section id="intercambio" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Paso a paso</div>
-          <h2 className="gbc-title">Cómo usar Uniswap para cambiar un token por otro</h2>
+      <GuiaSeccion
+        id="intercambio"
+        n={3}
+        color="amarillo"
+        rotulo="Paso a paso"
+        titulo="Cómo usar Uniswap para cambiar un token por otro"
+        enUnaLinea="Un cambio son seis pasos; los que más dinero cuestan son entrar por una web falsa, firmar sin leer y subir la tolerancia."
+      >
           <div className="gbc-body">
             <p>Un intercambio son seis pasos. Los tres que más dinero cuestan cuando se hacen deprisa son <Anotacion tipo="circle" junta>el 2, el 4 y el 5</Anotacion>.</p>
           </div>
-          <ol className="uni-pasos">
+          <PanelDatos
+            color="lila"
+            icono={<Footprints size={20} strokeWidth={2.6} />}
+            rotulo="Paso a paso"
+            titulo="Un cambio de token, en seis pasos"
+          >
+          <ol className="uni-pasos gbc-pasteles">
             <li>
-              <strong>Ten una cartera propia con algo para pagar la red.</strong>
+              <span aria-hidden="true">1</span>
+              <h3>Ten una cartera propia con algo para pagar la red.</h3>
               <p>Cada operación paga <Termino slug="gas">gas</Termino> en la moneda de la red: ETH en Ethereum y en sus <Termino slug="capa-2">capas 2</Termino>, BNB en BNB Chain. Sin esa moneda no puedes mover nada, aunque tengas otros tokens.</p>
             </li>
             <li>
-              <strong>Entra escribiendo tú la dirección.</strong>
+              <span aria-hidden="true">2</span>
+              <h3>Entra escribiendo tú la dirección.</h3>
               <p>La web de Uniswap Labs es app.uniswap.org. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Nunca desde un anuncio del buscador ni desde un enlace que te manden</Anotacion>: las copias falsas son el robo más común.</p>
             </li>
             <li>
-              <strong>Elige la red y los dos tokens.</strong>
+              <span aria-hidden="true">3</span>
+              <h3>Elige la red y los dos tokens.</h3>
               <p>El nombre no basta, porque cualquiera puede crear un token llamado igual. Lo que identifica a un token es la dirección de su contrato.</p>
             </li>
             <li>
-              <strong>Autoriza el token que vas a vender.</strong>
+              <span aria-hidden="true">4</span>
+              <h3>Autoriza el token que vas a vender.</h3>
               <p>La primera vez que vendes un token firmas una <Termino slug="aprobacion-de-token">aprobación</Termino>: le das permiso a un contrato para moverlo. Uniswap usa un contrato intermedio, Permit2. Lo apruebas una vez y después cada cambio se autoriza con una firma que caduca.</p>
             </li>
             <li>
-              <strong>Revisa el precio, el impacto y la tolerancia.</strong>
+              <span aria-hidden="true">5</span>
+              <h3>Revisa el precio, el impacto y la tolerancia.</h3>
               <p>La web enseña cuánto vas a recibir, el impacto en el precio y la <Termino slug="slippage">tolerancia de deslizamiento</Termino>: lo máximo que aceptas que empeore el precio mientras la operación espera.</p>
             </li>
             <li>
-              <strong>Firma y espera la confirmación.</strong>
+              <span aria-hidden="true">6</span>
+              <h3>Firma y espera la confirmación.</h3>
               <p><Anotacion tipo="underline" color="var(--lila)" retraso={300}>Si el precio ha empeorado más de tu tolerancia, el contrato rechaza el cambio.</Anotacion> Pierdes el gas consumido, pero no el dinero del intercambio.</p>
             </li>
           </ol>
+          </PanelDatos>
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
               La tolerancia merece un número. Con un 0,5 % en un cambio de 1.000 €, aceptas recibir hasta 5 €
@@ -254,17 +289,20 @@ export default async function UniswapPage() {
               al fondo.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
       <GuiaAnuncio producto="cursos" variante="compacto" estado={d.estado} />
 
       {/* ── 4 ── */}
-      <section id="liquidez" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">El otro lado del fondo</div>
-          <h2 className="gbc-title">Aportar liquidez en Uniswap: comisiones contra pérdida impermanente</h2>
+      <GuiaSeccion
+        id="liquidez"
+        n={4}
+        color="menta"
+        rotulo="El otro lado del fondo"
+        titulo="Aportar liquidez en Uniswap: comisiones contra pérdida impermanente"
+        enUnaLinea="Aportar liquidez cobra comisiones, pero si el precio se mueve te deja por detrás de quien se quedó quieto: es la pérdida impermanente."
+      >
           <div className="gbc-body">
             <p>
               Los fondos no los pone Uniswap. Los pone cualquiera que deposite los dos tokens a partes iguales de
@@ -300,7 +338,9 @@ export default async function UniswapPage() {
             Es «impermanente» porque desaparece si el precio vuelve al punto de partida.
           </p>
 
-          <GuideUniswapLiquidez />
+          <Practica titulo="¿Te compensa aportar liquidez?">
+            <GuideUniswapLiquidez />
+          </Practica>
 
           <div className="gbc-body" style={{ marginTop: 26 }}>
             <p>
@@ -321,14 +361,17 @@ export default async function UniswapPage() {
               una lección entera a calcular estas posiciones.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 5 ── */}
-      <section id="versiones" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">La historia</div>
-          <h2 className="gbc-title">De Uniswap v1 a v4: qué cambió y qué es Unichain</h2>
+      <GuiaSeccion
+        id="versiones"
+        n={5}
+        color="cielo"
+        rotulo="La historia"
+        titulo="De Uniswap v1 a v4: qué cambió y qué es Unichain"
+        enUnaLinea="Cada versión de Uniswap convive con las anteriores; la v4 trajo los hooks y Unichain apenas guarda 18 millones de dólares."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Uniswap no se actualiza: se publica una versión nueva y las anteriores siguen funcionando.</Anotacion> Por eso
@@ -360,18 +403,21 @@ export default async function UniswapPage() {
               Unichain es una capa 2 construida por Uniswap Labs con la tecnología de Optimism. Es un{" "}
               <Termino slug="rollup">rollup</Termino>: agrupa operaciones y las anota en Ethereum, con bloques de
               un segundo. Lo que cobra su <Termino slug="secuenciador">secuenciador</Termino>, después de pagar
-              los datos a Ethereum y el 15 % que se queda Optimism, va a la quema de UNI. Su uso, de momento, es pequeño: según DefiLlama, a 14 de noviembre de 2026
-              tenía depositados unos 23 millones de dólares, frente a más de 5.000 millones en Base.
+              los datos a Ethereum y el 15 % que se queda Optimism, va a la quema de UNI. Su uso, de momento, es pequeño: según DefiLlama, a 19 de diciembre de 2026
+              tenía depositados unos 18 millones de dólares, frente a casi 4.000 millones en Base.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 6 ── */}
-      <section id="token" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">La moneda</div>
-          <h2 className="gbc-title">Para qué sirve el token UNI: votar y, desde 2025, quemarse</h2>
+      <GuiaSeccion
+        id="token"
+        n={6}
+        color="amarillo"
+        rotulo="La moneda"
+        titulo="Para qué sirve el token UNI: votar y, desde 2025, quemarse"
+        enUnaLinea="UNI sirve para votar y, desde diciembre de 2025, parte de las comisiones obliga a quemarlo: ya hay un 11,6 % destruido."
+      >
           <div className="gbc-body">
             <p>
               UNI nació en septiembre de 2020 con uno de los <Termino slug="airdrop">airdrops</Termino> más
@@ -398,9 +444,13 @@ export default async function UniswapPage() {
             <p>
               Desde 2020 los contratos tenían un interruptor para desviar parte de las comisiones al protocolo.
               Nadie lo encendía. El 25 de diciembre de 2025, la gobernanza aprobó la propuesta «UNIfication» con un 99,9 % de
-              los votos, según The Block, y lo activó.
+              los votos, según The Block, y se ejecutó el 29.
             </p>
           </div>
+          <GuiaCaptura archivo="/capturas/uniswap/votacion-unification.webp">
+            La propuesta UNIfication en la web de gobernanza: 125,3 millones de votos a favor, con un quórum de 40
+            millones, ejecutada el 29 de diciembre de 2025.
+          </GuiaCaptura>
           <div className="gbc-tabla-caja">
             <table className="gbc-tabla">
               <thead><tr><th>Fondos</th><th>Comisión que paga quien cambia</th><th>Para quien aporta liquidez</th><th>Para el protocolo</th></tr></thead>
@@ -411,6 +461,10 @@ export default async function UniswapPage() {
               </tbody>
             </table>
           </div>
+          <GuiaCaptura archivo="/capturas/uniswap/blog-unification.webp">
+            El artículo de Uniswap Labs del 10 de noviembre de 2025 que presentó UNIfication: comisiones del protocolo,
+            Unichain y la quema retroactiva.
+          </GuiaCaptura>
           <p className="gbc-fuente">
             Fuente: propuesta UNIfication, blog de Uniswap Labs (10 de noviembre de 2025). Empezó por los fondos
             de Ethereum. En julio de 2026 ya cubría v2 y v3 en once redes, según The Block (18 de julio). El 27
@@ -425,8 +479,9 @@ export default async function UniswapPage() {
             </p>
             <p>
               El efecto se puede comprobar en la cadena. Los UNI quemados no se borran: se envían a una dirección
-              de la que nadie puede sacarlos. A 14 de noviembre de 2026 esa dirección guardaba unos 114 millones
-              de UNI, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>más del 11 % de los 1.000 millones emitidos</Anotacion>. No hay que confundirlo con la{" "}
+              de la que nadie puede sacarlos. El 19 de diciembre de 2026 esa dirección guardaba 116 millones de
+              UNI, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>el 11,6 % de los 1.000 millones emitidos</Anotacion>, unos 2 millones más
+              que a mediados de noviembre. No hay que confundirlo con la{" "}
               <Termino slug="oferta-circulante">oferta circulante</Termino>, que tampoco cuenta los UNI que siguen
               en la tesorería. A cambio, la propuesta reservó 20 millones de UNI al año para financiar el
               desarrollo, desde enero de 2026.
@@ -435,18 +490,26 @@ export default async function UniswapPage() {
               <SimboloEstudio tipo="exclamacion" color="coral" margen animar={false} />
               Lo que UNI no es: <Anotacion tipo="underline" color="var(--coral)" retraso={300}>no es una acción ni paga dividendos</Anotacion>. La quema reduce cuántos UNI hay, y que eso se traduzca en
               precio depende del uso de Uniswap y del mercado. Tampoco es necesario para usar Uniswap: puedes
-              cambiar tokens toda la vida sin tener ni uno.
+              cambiar tokens toda la vida sin tener ni uno. El 19 de diciembre de 2026 un UNI valía 4,24 €, un 88,7 %
+              menos que en su <Termino slug="ath">máximo</Termino> de mayo de 2021 y un 14,7 % menos que un año antes.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 7 ── */}
-      <section id="hacienda" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Desde España</div>
-          <h2 className="gbc-title">Uniswap y Hacienda: cada cambio es una venta</h2>
+      <GuiaSeccion
+        id="espana"
+        n={7}
+        color="lila"
+        rotulo="Desde España"
+        titulo="Uniswap y Hacienda: cada cambio es una venta"
+        enUnaLinea="Cada cambio en Uniswap es una permuta para Hacienda, y lo que cobras por aportar liquidez es rendimiento del capital mobiliario."
+      >
           <div className="gbc-body">
+            <p>
+              <strong>Comprar UNI con euros</strong> es posible en Kraken, Bitvavo y Bit2Me, autorizadas en Europa. Para
+              usar Uniswap no lo necesitas.
+            </p>
             <p>
               Que no haya registro no cambia nada en tu declaración. Para Hacienda, cambiar un token por otro en
               Uniswap es una <strong><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta>permuta</Anotacion></strong>: calculas la ganancia o la pérdida en ese momento, con el
@@ -491,14 +554,17 @@ export default async function UniswapPage() {
               {" "}<Anotacion tipo="underline" color="var(--coral)" retraso={300}>nadie responde si te equivocas de token o firmas lo que no debías</Anotacion>.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 8 ── */}
-      <section id="riesgos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo que puede salir mal</div>
-          <h2 className="gbc-title">Los riesgos de Uniswap: tokens falsos, firmas y bots</h2>
+      <GuiaSeccion
+        id="riesgos"
+        n={8}
+        color="coral"
+        rotulo="Lo que puede salir mal"
+        titulo="Los riesgos de Uniswap: tokens falsos, firmas y bots"
+        enUnaLinea="Los peligros de Uniswap son tokens falsos, firmas trampa, bots que se cuelan delante y que nadie deshace un error."
+      >
           <div className="gbc-body">
             <ul>
               <li><strong>Tokens falsos.</strong> Crear un token y un fondo en Uniswap no exige permiso a nadie. Hay copias de casi todo, con el mismo nombre y el mismo logotipo. El UNI auténtico en Ethereum tiene el contrato 0x1f9840a85d5af5bf1d1762f925bdaddc4201f984: <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>compruébalo siempre en un explorador</Anotacion>.</li>
@@ -511,8 +577,30 @@ export default async function UniswapPage() {
             </ul>
           </div>
           <DisclaimerRiesgo variante="general" />
+      </GuiaSeccion>
+
+      <GuiaSeccion
+        id="preguntas"
+        n={9}
+        color="cielo"
+        rotulo="Dudas sueltas"
+        titulo="Preguntas frecuentes sobre Uniswap"
+      >
+        <div className="gbc-body uni-preguntas">
+          <h3>¿Uniswap es seguro?</h3>
+          <p>Sus contratos principales llevan años en uso y auditados. El peligro está alrededor: webs falsas, tokens copiados, firmas trampa y bots. Y nadie deshace un error.</p>
+          <h3>¿Necesito UNI para usar Uniswap?</h3>
+          <p>No. Pagas el gas de la red y la comisión del fondo. UNI sirve para votar.</p>
+          <h3>¿Qué es la pérdida impermanente?</h3>
+          <p>Lo que deja de ganar quien aporta liquidez frente a haber guardado los dos tokens, porque el fondo va vendiendo lo que sube. Si el precio se duplica, es un 5,7 %.</p>
+          <h3>¿Cuántos UNI hay?</h3>
+          <p>Se crearon 1.000 millones y no se han emitido más. El 19 de diciembre de 2026, 116 millones estaban quemados.</p>
+          <h3>¿Uniswap está autorizado en España?</h3>
+          <p>El protocolo no, porque MiCA deja fuera los servicios totalmente descentralizados. Por eso nadie responde si algo sale mal.</p>
+          <h3>¿Tributa cambiar un token por otro?</h3>
+          <p>Sí: es una permuta. Calculas la ganancia o la pérdida con el valor en euros del momento.</p>
         </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio final ── */}
       <GuiaAnuncio producto="portfolio" estado={d.estado} />
