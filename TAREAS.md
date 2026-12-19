@@ -42,6 +42,12 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 - [ ] **Revisar cifras en marzo de 2027**: QRL 2.0 (versión candidata anunciada el 4-12-2026), Cellframe 5.9 y 6.0, el desbloqueo de Quantus (septiembre de 2027).
 
+### 00q. Capturas reales en las guías ya publicadas (19-12-2026)
+
+Desde el 19-12-2026 toda guía lleva al menos tres capturas reales de sus fuentes clave (skill `capturas-guia`, `<GuiaCaptura>`), y `npm run check` lo exige a las auditadas o publicadas desde esa fecha. Las cinco últimas se cerraron sin ellas.
+
+- [ ] **Ponerles capturas** a Litecoin, Zcash, Monero, Cardano y Chainlink (Chainlink ya tiene alguna: comprobar cuántas). Proponérselo al admin al cerrar la tanda 1 (BNB, TRON y Stellar).
+
 ### 00p. Cardano, Chainlink y Litecoin: publicadas, lo que queda
 
 Las tres las publicó el admin desde `/admin/acciones` y el 19-12-2026 se ascendieron a `GUIDES`. Sus fechas de `publicadaEl` (03-12, 07-12 y 16-12-2026) se dedujeron del orden del listado público, porque la tabla `guias_publicadas` no se pudo leer. Enlaces entrantes nuevos: Litecoin desde `mineria-fusionada`, `segwit`, `confirmacion` y `moneda-de-privacidad`; Chainlink desde `mediana`, `interoperabilidad` y `oraculo` (con una frase nueva y la cifra de DefiLlama del 06-12-2026); Cardano desde `delegacion` y `epoca`. Datos y fuentes: `informes/guia-litecoin-hoja-de-datos.md` y `informes/guia-chainlink-hoja-de-datos.md`.

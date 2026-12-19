@@ -233,6 +233,46 @@ function checkGuideCss() {
   }
 }
 
+// ── 5b) Cada guía enseña sus fuentes: capturas reales ─────────────────────
+// Una guía que dice «BNB Chain publicó la quema» convence menos que una que la
+// enseña. El admin lo pidió como regla y se olvidó en cinco guías seguidas
+// (Litecoin, Zcash, Monero, Cardano y Chainlink); el 19-12-2026 lo llamó «un
+// fallo muy grave». Desde entonces, toda guía auditada o publicada a partir de
+// esa fecha lleva al menos MIN_CAPTURAS <GuiaCaptura> de sus fuentes clave,
+// sacadas con la skill capturas-guia, y cada archivo existe en public/.
+// Las anteriores quedan en TAREAS.md para ponérselas al revisarlas.
+const MIN_CAPTURAS = 3;
+const CAPTURAS_DESDE = "2026-12-19";
+function checkGuiasCapturas() {
+  const fuente = readFileSync(join("src", "lib", "guides.ts"), "utf8");
+  const exigidas = new Set();
+  for (const trozo of fuente.split(/\n  \{\n/).slice(1)) {
+    const slug = trozo.match(/slug: "([^"]*)"/)?.[1];
+    const fechas = [...trozo.matchAll(/\n    (?:auditada|publicadaEl): "(\d{4}-\d{2}-\d{2})"/g)].map((m) => m[1]);
+    if (slug && fechas.some((f) => f >= CAPTURAS_DESDE)) exigidas.add(slug);
+  }
+  const faltas = [];
+  for (const slug of exigidas) {
+    const page = join("src", "app", "guias", slug, "page.tsx");
+    let src = "";
+    try { src = readFileSync(page, "utf8"); } catch { continue; }
+    const archivos = [...src.matchAll(/<GuiaCaptura[^>]*archivo="([^"]+)"/g)].map((m) => m[1]);
+    const rotas = archivos.filter((a) => { try { statSync(join("public", a)); return false; } catch { return true; } });
+    if (archivos.length < MIN_CAPTURAS) faltas.push(`${slug}: ${archivos.length} captura(s), mínimo ${MIN_CAPTURAS}`);
+    rotas.forEach((a) => faltas.push(`${slug}: no existe public${a}`));
+  }
+  if (faltas.length === 0) {
+    console.log(`${GREEN}✓${OFF} guías con capturas reales de sus fuentes ${DIM}— ${exigidas.size} exigidas${OFF}`);
+    return;
+  }
+  console.log(`${RED}✗${OFF} guías sin capturas reales de sus fuentes ${RED}— ${faltas.length} caso(s)${OFF}`);
+  faltas.forEach((f) => console.log(`    ${DIM}· ${f}${OFF}`));
+  problems.push([
+    "capturas",
+    `Toda guía auditada o publicada desde el ${CAPTURAS_DESDE} lleva al menos ${MIN_CAPTURAS} capturas reales de sus fuentes clave con <GuiaCaptura>, sacadas con la skill capturas-guia. Sin ellas no está terminada.`,
+  ]);
+}
+
 // ── 5) Cada guía trae lo que el plan SEO le exige ─────────────────────────
 // Una guía es un componente propio, no una plantilla, así que estas cuatro cosas
 // hay que ponerlas a mano en cada una y nada las cazaba:
@@ -492,6 +532,7 @@ checkMetadata();
 checkDateReparse();
 checkGuideCss();
 checkGuiasSeo();
+checkGuiasCapturas();
 checkForo();
 checkSqlForo();
 checkOpcionesVisibles();

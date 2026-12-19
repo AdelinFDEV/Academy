@@ -405,7 +405,9 @@ Lo que Google mide de la velocidad es la experiencia real: **LCP** (cuándo apar
 
 **12.5 — HTML por debajo de 450 KB.** Lo comprueba el auditor (el límite era 400 hasta el 06-12-2026; se subió porque una guía larga con capturas y citas ya lo rozaba sin tener nada duplicado). Por encima, casi siempre es contenido duplicado en el marcado.
 
-**Criterio para pasar de fase:** portada en WebP dentro de peso, todos los `alt` puestos, HTML dentro de límite.
+**12.6 — 🔴 Las capturas reales de las fuentes clave: tres como mínimo.** Lo más importante de la guía (el anuncio oficial, el dato del explorador o de DefiLlama, el comunicado, la cita) se enseña con su captura, sacada con la skill [`capturas-guia`](./.claude/skills/capturas-guia/SKILL.md) y colocada con `<GuiaCaptura>`. Es prueba, y en YMYL la prueba es confianza (Fase 8). **Una guía sin ellas no pasa esta fase.** Se olvidó en cinco guías seguidas y el admin lo llamó «un fallo muy grave» el 19-12-2026: desde entonces `npm run check` lo exige en toda guía auditada o publicada a partir de esa fecha.
+
+**Criterio para pasar de fase:** portada en WebP dentro de peso, todos los `alt` puestos, HTML dentro de límite y **al menos tres capturas reales de las fuentes clave**.
 
 ---
 
