@@ -46,19 +46,19 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 **BNB** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (cifras releídas en la propia red por su RPC pública, en los avisos oficiales de quema, en la página de staking, en CoinGecko, DefiLlama y las API de las plataformas; calculadora nueva con la fórmula oficial de la quema; secciones nuevas de staking, Binance y España paso a paso, Hacienda y preguntas; cuatro capturas reales). La hoja de datos, en `informes/guia-bnb-hoja-de-datos.md`. No se creó ninguna ficha.
 
-- [ ] **BNB: portada del cuaderno y 2-4 pegatinas.** Sus prompts se dan al cerrar la tanda; hasta tenerlas, no está lista para publicar.
+- [ ] **BNB: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`. Hasta tenerlas, no está lista para publicar.
 - [ ] **BNB, al publicarla**: ascenderla a `GUIDES` con su `publicadaEl` y enlazarla desde las fichas que ya la nombran (`quema-de-tokens`, `evm` y `capa-1`). Después, `npm run check:seo -- guias/bnb "qué es bnb"`.
 - [ ] **BNB, fechas que obligan a volver**: el 31-12-2026 (cierre de las cuentas de Binance en España) y la 38.ª quema (mediados de enero de 2027): actualizar la tabla, `QUEDAN` y `PRECIO_HOY` de `GuideBnbQuema`.
 
 **TRON** se rehízo y reauditó el 19-12-2026 con el mismo método (recibos de 21 envíos reales de USDT leídos por TronGrid; parámetros de la red; suministro, quema, votos y rendimiento por la API de Tronscan; transparencia de Tether; API de las plataformas; sección nueva sobre la emisión, que demuestra que TRX ya no es deflacionario; España y Hacienda; preguntas; tres capturas). La hoja de datos, en `informes/guia-tron-hoja-de-datos.md`. No se creó ninguna ficha.
 
-- [ ] **TRON: portada del cuaderno y 2-4 pegatinas**, con los prompts de la tanda.
+- [ ] **TRON: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
 - [ ] **TRON, al publicarla**: ascenderla a `GUIDES` y enlazarla desde la ficha `quema-de-tokens`, que ya la nombra, y desde la ficha `stablecoin` (añadirle una frase: más de la mitad del USDT circula por TRON). Stellar la enlaza en cuanto se publique. Después, `npm run check:seo -- guias/tron "qué es tron"`.
 - [ ] **TRON, al revisarla**: el precio de la energía (lo votan los superrepresentantes) y el suministro neto, que puede volver a bajar si sube el uso; las constantes de `GuideTronEnvio`.
 
 **Stellar** se rehízo y reauditó el 19-12-2026 con el mismo método (la red por su API Horizon; el reparto de los XLM y el plan poscuántico en el panel oficial; DefiLlama; fondos tokenizados por RWA.xyz citado en prensa; API de las plataformas; secciones nuevas de España y Hacienda y preguntas; tres capturas). La hoja de datos, en `informes/guia-stellar-hoja-de-datos.md`. No se creó ninguna ficha.
 
-- [ ] **Stellar: portada del cuaderno y 2-4 pegatinas**, con los prompts de la tanda.
+- [ ] **Stellar: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
 - [ ] **Stellar, publicarla después de TRON**, que enlaza. Al publicarla: ascenderla a `GUIDES` y enlazarla desde las fichas `memo`, `linea-de-confianza` y `quema-de-tokens`, que ya la nombran, y desde la guía de blockchain. Después, `npm run check:seo -- guias/stellar "qué es stellar"`.
 - [ ] **Stellar, fechas que obligan a volver**: la etapa 2 del plan poscuántico (primer trimestre de 2027). Al revisarla, el reparto de la fundación y los fondos tokenizados.
 
