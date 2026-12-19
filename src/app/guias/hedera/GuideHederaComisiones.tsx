@@ -6,7 +6,7 @@ import Tecla from "@/components/cuaderno/Tecla";
 /**
  * Cuánto cuestan N operaciones en Hedera. Las tarifas están fijadas en dólares
  * (docs.hedera.com, «Fees», tabla de la red principal, consultada el
- * 14-11-2026) y se cobran en HBAR al cambio del momento. El precio del HBAR y
+ * 20-12-2026) y se cobran en HBAR al cambio del momento. El precio del HBAR y
  * el cambio a euros son los de CoinGecko de esa misma fecha; el lector puede
  * cambiar el precio para ver que en dólares no se mueve nada.
  *
@@ -44,7 +44,7 @@ const fmt = (n: number) => {
 export default function GuideHederaComisiones() {
   const [tipoId, setTipoId] = useState("hbar");
   const [cantidad, setCantidad] = useState("1000");
-  const [precio, setPrecio] = useState("0,0582");
+  const [precio, setPrecio] = useState("0,0487");
 
   const tipo = TIPOS.find((t) => t.id === tipoId) ?? TIPOS[0];
   const n = Math.min(Math.max(Math.round(leerEntero(cantidad)) || 0, 0), 1_000_000_000);
@@ -56,7 +56,7 @@ export default function GuideHederaComisiones() {
 
   return (
     <div className="hbar-calc">
-      <p className="hbar-calc-titulo">Calculadora de comisiones</p>
+      <p className="hbar-calc-ayuda">Elige una operación y cuántas veces</p>
 
       <div className="hbar-calc-campos">
         <label className="hbar-calc-campo">
@@ -83,7 +83,7 @@ export default function GuideHederaComisiones() {
         <label className="hbar-calc-campo">
           <span>Precio del HBAR, en dólares</span>
           <input inputMode="decimal" autoComplete="off" value={precio} onChange={(e) => setPrecio(e.target.value)} />
-          <small>El 14-11-2026 estaba en 0,0582 $. Cámbialo y mira qué se mueve.</small>
+          <small>El 20-12-2026 estaba en 0,0487 $. Cámbialo y mira qué se mueve.</small>
         </label>
       </div>
 

@@ -50,6 +50,12 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 - [ ] **Toncoin, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`dilucion`, `staking-liquido`, `ico` y `memo`). Después, `npm run check:seo -- guias/toncoin "qué es toncoin"`.
 - [ ] **Toncoin, fechas que obligan a volver**: el 21-02-2027, cuando pueden moverse los 1.081 millones congelados; y cualquier novedad del caso Durov en Francia.
 
+**Hedera** se rehízo y reauditó el 20-12-2026 con el mismo método (nodo espejo: oferta, staking, 31 nodos, USDC y la suma de los bloques del 19-12-2026; tesorería del consejo con datos del 08-12; tarifas oficiales, sin cambios; CoinGecko y Kraken; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-hedera-hoja-de-datos.md`. No se creó ninguna ficha.
+
+- [ ] **Hedera: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Hedera, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`grafo-aciclico-dirigido`, `tolerancia-a-fallos-bizantinos` y `memo`). Después, `npm run check:seo -- guias/hedera "qué es hedera"`.
+- [ ] **Hedera, a primeros de enero de 2027**: comprobar si se liberaron los ~3.520 millones de HBAR previstos para el cuarto trimestre (nodo espejo, `network/supply`) y corregir la sección `hbar`, los riesgos, las preguntas y el quiz.
+
 ### 00t. Tanda 3 de borradores (Uniswap, Canton y Sui), rehechos el 19 y el 20-12-2026: lo que queda
 
 **Uniswap** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (volumen y depósitos en DefiLlama y en su web, UNI emitidos y quemados leídos en el contrato, CoinGecko, gobernanza, API de las plataformas; piezas comunes y preguntas; tres capturas). La hoja de datos, en `informes/guia-uniswap-hoja-de-datos.md`. No se creó ninguna ficha.

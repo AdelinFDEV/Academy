@@ -3,21 +3,22 @@
    canto, Guías = color cielo. */
 
 /* ── El hashgraph en cuatro pasos ── */
-.hbar-pasos { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 26px 0 0; padding: 0; }
-.hbar-pasos li { position: relative; display: grid; gap: 10px; align-content: start; padding: 22px 20px 20px; border-radius: 20px; background: var(--papel); box-shadow: 0 5px 0 var(--gris-o); color: var(--tinta); }
-.hbar-paso-n { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--cielo); box-shadow: 0 4px 0 var(--cielo-o); font-family: var(--letra-titular); font-size: 18px; font-weight: 800; color: var(--tinta); }
+.hbar-pasos { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; }
+.hbar-pasos li { position: relative; display: grid; gap: 10px; align-content: start; padding: 20px 18px 18px; border-radius: 18px; background: var(--c-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)); color: var(--tinta); }
+.hbar-paso-n { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--c); box-shadow: 0 4px 0 var(--c-o); font-family: var(--letra-titular); font-size: 18px; font-weight: 800; color: var(--tinta); }
 .hbar-pasos strong { font-family: var(--letra-titular); font-size: 19px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
-.hbar-pasos p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+.hbar-pasos p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
 
 /* ── Los nodos del consejo: chips de papel ── */
 .hbar-nodos { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; padding: 0; }
 .hbar-nodos li { padding: 7px 14px; border-radius: 99px; background: var(--papel); box-shadow: 0 3px 0 var(--gris-o); font-size: 14px; font-weight: 800; color: var(--tinta-2); }
 
 /* ── Calculadora de comisiones ── */
-.hbar-calc { margin-top: 24px; padding: 26px; border-radius: 26px; background: var(--papel); box-shadow: 0 6px 0 var(--gris-o); color: var(--tinta); }
-.hbar-calc-titulo { display: inline-block; margin: 0 0 18px; padding: 6px 12px; border-radius: 10px; background: var(--cielo-s); font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cielo-o); }
+/* La mesa de trabajo la pone <Practica>: dentro, piezas blancas sobre la cuadrícula. */
+.hbar-calc { display: grid; color: var(--tinta); color-scheme: light; }
+.hbar-calc-ayuda { margin: 0 0 16px; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
 .hbar-calc-campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.hbar-calc-campo { display: grid; gap: 8px; align-content: start; padding: 16px; border-radius: 18px; background: var(--fondo); box-shadow: 0 4px 0 var(--gris-o); }
+.hbar-calc-campo { display: grid; gap: 8px; align-content: start; padding: 16px; border-radius: 18px; background: var(--papel); }
 .hbar-calc-campo > span, .hbar-calc-campo > label { font-size: 14px; font-weight: 900; color: var(--tinta); }
 .hbar-calc-campo small { font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
 
@@ -32,7 +33,7 @@
 .hbar-calc-atajos .tecla { min-height: 44px; padding: 8px 12px; font-size: 12px; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
 
 .hbar-calc-resultados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
-.hbar-calc-resultados > div { display: grid; gap: 5px; padding: 18px 20px; border-radius: 18px; background: var(--fondo); box-shadow: 0 4px 0 var(--gris-o); }
+.hbar-calc-resultados > div { display: grid; gap: 5px; padding: 18px 20px; border-radius: 18px; background: var(--papel); box-shadow: 0 4px 0 var(--gris-o); }
 .hbar-calc-resultados .es-principal { background: var(--cielo-s); box-shadow: 0 4px 0 var(--cielo-o); }
 .hbar-calc-resultados span { font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-2); }
 .hbar-calc-resultados .es-principal span { color: var(--cielo-o); }
@@ -42,11 +43,15 @@
 .hbar-calc-nota { min-height: 3em; margin: 16px 0 0; font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
 
 /* ── Los tres servicios ── */
-.hbar-servicios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
-.hbar-servicios > div { display: grid; gap: 10px; align-content: start; padding: 22px; border-radius: 20px; background: var(--papel); box-shadow: 0 5px 0 var(--gris-o); color: var(--tinta); }
-.hbar-servicio-sigla { justify-self: start; padding: 5px 11px; border-radius: 10px; background: var(--cielo-s); font-size: 12px; font-weight: 900; letter-spacing: 0.1em; color: var(--cielo-o); }
+.hbar-servicios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.hbar-servicios > li { display: grid; gap: 10px; align-content: start; padding: 20px; border-radius: 18px; background: var(--c-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)); color: var(--tinta); }
+.hbar-servicio-sigla { justify-self: start; padding: 5px 11px; border-radius: 10px; background: var(--papel); font-size: 12px; font-weight: 900; letter-spacing: 0.1em; color: var(--c-o); }
 .hbar-servicios strong { font-family: var(--letra-titular); font-size: 20px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
-.hbar-servicios p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.65; color: var(--tinta-2); }
+.hbar-servicios p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.65; color: var(--tinta); }
+
+/* Preguntas frecuentes */
+.hbar-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.hbar-preguntas h3:first-child { margin-top: 0; }
 .hbar-servicios a { color: var(--azul-o); font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 /* ══ El cuaderno de quien la ha estudiado (17-11-2026) ══
@@ -66,7 +71,6 @@
 }
 @media (max-width: 640px) {
   .hbar-pasos, .hbar-servicios, .hbar-calc-resultados { grid-template-columns: 1fr; }
-  .hbar-calc { padding: 18px 16px; border-radius: 24px; }
   .hbar-calc-resultados strong { font-size: 25px; }
 }
 @media (prefers-reduced-motion: reduce) {

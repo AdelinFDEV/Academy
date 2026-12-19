@@ -185,6 +185,33 @@
     "alto": 1566,
     "alt": "Publicación de Solana en X del 3 de diciembre de 2026 anunciando la seguridad poscuántica de los activos antes del 31 de marzo de 2027"
   },
+  "/capturas/hedera/documentacion-tarifas-hedera.webp": {
+    "guia": "hedera",
+    "fuente": "https://docs.hedera.com/hedera/networks/mainnet/fees",
+    "titulo": "Fees - Hedera",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación oficial de Hedera: tabla de tarifas en dólares de la red principal"
+  },
+  "/capturas/hedera/hashscan-nodos-consejo.webp": {
+    "guia": "hedera",
+    "fuente": "https://hashscan.io/mainnet/nodes",
+    "titulo": "Hedera Network",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "HashScan, el explorador de Hedera: lista de los nodos de la red principal, todos de miembros del consejo"
+  },
+  "/capturas/hedera/tesoreria-consejo-hedera.webp": {
+    "guia": "hedera",
+    "fuente": "https://hederacouncil.org/treasury",
+    "titulo": "Treasury Management | Hedera Council",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Página de tesorería del Consejo de Hedera, con el reparto de los 50.000 millones de HBAR y su calendario de liberación"
+  },
   "/capturas/near/blog-near-inflacion-1-6.webp": {
     "guia": "near",
     "fuente": "https://near.org/blog/near-inflation-rate-reducing-to-1-6-percent",

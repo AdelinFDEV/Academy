@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Layers, MessagesSquare } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -10,6 +11,10 @@ import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
 import Termino from "@/components/Termino";
+import PanelDatos from "@/components/guias/PanelDatos";
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
+import GuiaCaptura from "@/components/guias/GuiaCaptura";
+import Practica from "@/components/guias/Practica";
 import Anotacion from "@/components/cuaderno/Anotacion";
 import Postit from "@/components/cuaderno/Postit";
 import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
@@ -19,7 +24,8 @@ import GuideHederaQuiz from "./GuideHederaQuiz";
 import "./hedera.css";
 
 /**
- * Guía «Qué es Hedera» (14-11-2026). Consulta objetivo: «qué es hedera».
+ * Guía «Qué es Hedera» (14-11-2026; revisada a fondo el 20-12-2026). Consulta
+ * objetivo: «qué es hedera».
  *
  * Lo que tiene y las guías en español no: el hashgraph explicado con un
  * ejemplo de cuatro nodos y una marca de tiempo calculada; quién gobierna
@@ -30,15 +36,16 @@ import "./hedera.css";
  * liberación de la tesorería con el salto previsto para el cuarto trimestre de
  * 2026; y lo que pide Hacienda.
  *
- * Datos leídos el 14-11-2026 en el nodo espejo público
- * (mainnet-public.mirrornode.hedera.com): 30 nodos (26 pagan la tasa entera
- * de 4.990 tinybars por HBAR y día, ≈1,82 % anual; Chainlink Labs, 2.434);
- * 13.458 M HBAR en staking; límite de stake premiado de 6.500 M y 450 M por
- * nodo; oferta liberada 44.327 M; 450 M USDC emitidos (token 0.0.456858).
- * Actividad: recuento completo del 13-11-2026 en ese nodo espejo (ver la
- * sección «usos»). Tesorería: hederacouncil.org/treasury, datos del
- * 6-11-2026 (columnas por trimestre; Q4 2026 es previsión). Precio, puesto y
- * capitalización: CoinGecko, 14-11-2026. Tarifas: docs.hedera.com «Fees»;
+ * Datos leídos el 20-12-2026 en el nodo espejo público
+ * (mainnet-public.mirrornode.hedera.com): 31 nodos (28 pagan la tasa entera
+ * de 4.935 tinybars por HBAR y día, ≈1,80 % anual; Chainlink Labs, 2.352);
+ * 13.523 M HBAR en staking, 8.656 M con derecho a recompensa; límite de
+ * stake premiado de 6.500 M y 450 M por nodo; oferta liberada 44.349 M;
+ * 450 M USDC emitidos (token 0.0.456858). Actividad: suma de los bloques del
+ * 19-12-2026 en ese nodo espejo. Tesorería: hederacouncil.org/treasury,
+ * datos del 8-12-2026 (Q4 2026 es previsión). Precio, puesto y
+ * capitalización: CoinGecko, 20-12-2026. Todo, con sus fuentes, en
+ * informes/guia-hedera-hoja-de-datos.md. Tarifas: docs.hedera.com «Fees»;
  * subida de HCS: blog de Hedera de julio de 2025 (v0.69, enero de 2026).
  * Staking: HIP-406. Al revisar la guía se vuelve a leer todo eso.
  */
@@ -50,7 +57,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Qué es Hedera (HBAR): hashgraph, el consejo de empresas y lo que cuesta usarla",
     description:
-      "El hashgraph con un ejemplo, los 30 nodos que deciden, comisiones fijas en dólares, la tesorería que aún se libera, el staking sin bloqueo y Hacienda. Con quiz.",
+      "El hashgraph con un ejemplo, los 31 nodos que deciden, comisiones fijas en dólares, la tesorería que aún se libera, el staking sin bloqueo y Hacienda. Con quiz.",
     type: "article",
   },
 };
@@ -67,6 +74,7 @@ const SECCIONES = [
   { id: "staking", label: "Staking" },
   { id: "espana", label: "Desde España" },
   { id: "riesgos", label: "Riesgos" },
+  { id: "preguntas", label: "Preguntas" },
   { id: "quiz", label: "Quiz" },
 ];
 
@@ -121,14 +129,18 @@ export default async function HederaPage() {
           staking sin bloquearla. La red es rápida y barata; a cambio, solo una treintena de organizaciones
           deciden y validan.
         </p>
-        <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos: nodo espejo de Hedera y CoinGecko, misma fecha</p>
+        <p className="gbc-revisado">Revisada el <strong>20 de diciembre de 2026</strong> · Datos: nodo espejo de Hedera y CoinGecko, misma fecha</p>
       </header>
 
       {/* ── 1 ── */}
-      <section id="que-es" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo básico</div>
-          <h2 className="gbc-title">Qué es Hedera y quién está detrás</h2>
+      <GuiaSeccion
+        id="que-es"
+        n={1}
+        color="cielo"
+        rotulo="Lo básico"
+        titulo="Qué es Hedera y quién está detrás"
+        enUnaLinea="Hedera es una red pública para pagos, tokens y registros, gobernada por un consejo de grandes empresas, y HBAR es su moneda."
+      >
           <div className="gbc-body">
             <p>
               Hedera es una <Termino slug="capa-1">red de capa 1</Termino>: tiene sus propias reglas, sus propios
@@ -147,19 +159,32 @@ export default async function HederaPage() {
             <p>
               El algoritmo lo inventó Leemon Baird, que fundó la empresa Swirlds en 2015 con Mance Harmon. La red
               abrió al público en 2019. Hoy la gobierna el Consejo de Hedera, una sociedad formada por empresas como
-              Google, IBM, Dell o la española Repsol. A 14 de noviembre de 2026, HBAR ocupa el <strong>puesto
-              36</strong> por <Termino slug="market-cap">capitalización</Termino> en CoinGecko, con unos 2.580
-              millones de dólares.
+              Google, IBM, Dell o la española Repsol.
             </p>
           </div>
-        </div>
-      </section>
+          <div className="gbc-tabla-caja">
+            <table className="gbc-tabla">
+              <thead><tr><th>HBAR en cifras</th><th>20 de diciembre de 2026</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Precio de 1 HBAR</strong></td><td>0,046 euros (0,049 dólares)</td></tr>
+                <tr><td><strong><Termino slug="market-cap">Capitalización</Termino></strong></td><td>Unos 2.020 millones de euros, puesto 39</td></tr>
+                <tr><td><strong><Termino slug="ath">Máximo histórico</Termino></strong></td><td>0,569 dólares, el 15 de septiembre de 2021: hoy está <Anotacion tipo="circle" relleno={[4, 8]} junta retraso={300}>un 91 %</Anotacion> por debajo</td></tr>
+                <tr><td><strong>HBAR liberados</strong></td><td>44.349 millones de 50.000, el 88,7 %</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="gbc-fuente">Precio, capitalización, puesto y máximo: CoinGecko. HBAR liberados: nodo espejo de Hedera. Los dos, el 20 de diciembre de 2026.</p>
+      </GuiaSeccion>
 
       {/* ── 2 ── */}
-      <section id="hashgraph" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Cómo funciona</div>
-          <h2 className="gbc-title">¿Hedera es una blockchain? Cómo funciona hashgraph</h2>
+      <GuiaSeccion
+        id="hashgraph"
+        n={2}
+        color="lila"
+        rotulo="Cómo funciona"
+        titulo="¿Hedera es una blockchain? Cómo funciona hashgraph"
+        enUnaLinea="Hedera no encadena bloques: sus nodos se cuentan lo que saben, y con ese historial común calculan el orden sin votar."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>No, Hedera no es una <Termino slug="blockchain">blockchain</Termino>.</Anotacion> En una blockchain, un nodo
@@ -175,15 +200,22 @@ export default async function HederaPage() {
             </p>
           </div>
 
-          <ol className="hbar-pasos gbc-ancho">
-            {PASOS.map((p) => (
-              <li key={p.n}>
-                <span className="hbar-paso-n" aria-hidden="true">{p.n}</span>
-                <strong>{p.titulo}</strong>
-                <p>{p.texto}</p>
-              </li>
-            ))}
-          </ol>
+          <PanelDatos
+            color="lila"
+            icono={<MessagesSquare size={20} strokeWidth={2.6} />}
+            rotulo="Cuatro nodos y un pago"
+            titulo="El hashgraph, paso a paso"
+          >
+            <ol className="hbar-pasos gbc-pasteles">
+              {PASOS.map((p) => (
+                <li key={p.n}>
+                  <span className="hbar-paso-n" aria-hidden="true">{p.n}</span>
+                  <strong>{p.titulo}</strong>
+                  <p>{p.texto}</p>
+                </li>
+              ))}
+            </ol>
+          </PanelDatos>
 
           <div className="gbc-body" style={{ marginTop: 26 }}>
             <p>
@@ -214,19 +246,22 @@ export default async function HederaPage() {
               <p>
                 Si abres HashScan, el <Termino slug="explorador-de-bloques">explorador de bloques</Termino> de
                 Hedera, verás números de bloque. Son un envoltorio: la red agrupa lo ya ordenado cada pocos segundos
-                para que las herramientas de Ethereum lo entiendan. El 14 de noviembre de 2026 iba por el bloque
-                102.328.400. El consenso no depende de ellos.
+                para que las herramientas de Ethereum lo entiendan. El 20 de diciembre de 2026 iba por el bloque
+                103.729.863. El consenso no depende de ellos.
               </p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 3 ── */}
-      <section id="consejo" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">El gobierno</div>
-          <h2 className="gbc-title">Quién gobierna Hedera: un consejo de hasta 39 empresas</h2>
+      <GuiaSeccion
+        id="consejo"
+        n={3}
+        color="amarillo"
+        rotulo="El gobierno"
+        titulo="Quién gobierna Hedera: un consejo de hasta 39 empresas"
+        enUnaLinea="Un consejo de hasta 39 empresas valida, fija las tarifas y reparte la tesorería; hoy tienen nodo 31, entre ellas Repsol."
+      >
           <div className="gbc-body">
             <p>
               El Consejo de Hedera tiene un máximo de 39 miembros. Cada uno tiene un voto igual y mantiene un nodo
@@ -239,8 +274,8 @@ export default async function HederaPage() {
               número total de HBAR hace falta la unanimidad de todos sus miembros.</Anotacion>
             </p>
             <p>
-              A 14 de noviembre de 2026, el nodo espejo público de Hedera, un servidor que guarda una copia de todo el
-              historial y deja consultarlo gratis, lista <strong><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta>30 nodos</Anotacion></strong>, todos de miembros del consejo.
+              A 20 de diciembre de 2026, el nodo espejo público de Hedera, un servidor que guarda una copia de todo el
+              historial y deja consultarlo gratis, lista <strong><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta>31 nodos</Anotacion></strong>, todos de miembros del consejo.
               Entre ellos:
             </p>
           </div>
@@ -248,9 +283,9 @@ export default async function HederaPage() {
             {NODOS.map((n) => <li key={n}>{n}</li>)}
           </ul>
           <p className="gbc-fuente">
-            Fuente: nodo espejo de Hedera (endpoint «network/nodes») y hederacouncil.org, consultados el 14 de
-            noviembre de 2026. La web del consejo muestra 34 organizaciones, entre ellas Swirlds; 30 tienen hoy un
-            nodo.
+            Fuente: nodo espejo de Hedera (endpoint «network/nodes») y hederacouncil.org, consultados el 20 de
+            diciembre de 2026. Entre los 31 nodos también están Swirlds, BitGo, DLA Piper, Tata Communications o
+            la Bolsa de Nairobi.
           </p>
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
@@ -260,7 +295,7 @@ export default async function HederaPage() {
             </p>
             <p>
               ¿Es eso descentralización? <Anotacion tipo="circle" retraso={300} junta>A medias.</Anotacion> A favor: los que <Termino slug="validador">validan</Termino> son organizaciones conocidas, de países
-              y sectores distintos, que responden con su nombre. En contra: son 30, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>ninguno puede entrar sin
+              y sectores distintos, que responden con su nombre. En contra: son 31, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>ninguno puede entrar sin
               invitación y el mismo grupo que valida fija los precios</Anotacion>. Si te suena, es porque{" "}
               <Link href="/guias/canton"> Canton Network</Link> también se gobierna con grandes instituciones. La
               diferencia es que en Hedera cualquiera puede leer todas las operaciones; en Canton, no.
@@ -283,17 +318,20 @@ export default async function HederaPage() {
               </p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
       <GuiaAnuncio producto="cursos" variante="compacto" estado={d.estado} />
 
       {/* ── 4 ── */}
-      <section id="comisiones" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo que cuesta</div>
-          <h2 className="gbc-title">Cuánto cuesta usar Hedera: comisiones fijas en dólares</h2>
+      <GuiaSeccion
+        id="comisiones"
+        n={4}
+        color="menta"
+        rotulo="Lo que cuesta"
+        titulo="Cuánto cuesta usar Hedera: comisiones fijas en dólares"
+        enUnaLinea="Cada operación cuesta un precio fijo en dólares que pagas en HBAR: enviar HBAR, una diezmilésima de dólar. Pero el consejo puede cambiarlo."
+      >
           <div className="gbc-body">
             <p>
               En Ethereum o en Solana, la comisión sube cuando hay atasco: pagas el <Termino slug="gas">gas</Termino>
@@ -316,11 +354,17 @@ export default async function HederaPage() {
             </table>
           </div>
           <p className="gbc-fuente">
-            Fuente: docs.hedera.com, «Fees», tabla de la red principal, consultada el 14 de noviembre de 2026. Son
+            Fuente: docs.hedera.com, «Fees», tabla de la red principal, consultada el 20 de diciembre de 2026. Son
             tarifas base: firmas adicionales y el gas de los contratos las suben.
           </p>
+          <GuiaCaptura archivo="/capturas/hedera/documentacion-tarifas-hedera.webp">
+            La página oficial de tarifas de Hedera. Desde el modelo de «tarifas simples» (HIP-1261), cada operación
+            tiene un precio base en dólares y se le suman extras según lo que haga: más firmas, más datos.
+          </GuiaCaptura>
 
-          <GuideHederaComisiones />
+          <Practica titulo="¿Cuánto te cuestan tus operaciones en Hedera?">
+            <GuideHederaComisiones />
+          </Practica>
 
           <div className="gbc-body" style={{ marginTop: 26 }}>
             <p>
@@ -334,40 +378,51 @@ export default async function HederaPage() {
               consejo quiera que lo sean</Anotacion>.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 5 ── */}
-      <section id="usos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Para qué sirve</div>
-          <h2 className="gbc-title">Para qué se usa Hedera: tokens, mensajes y contratos</h2>
+      <GuiaSeccion
+        id="usos"
+        n={5}
+        color="cielo"
+        rotulo="Para qué sirve"
+        titulo="Para qué se usa Hedera: tokens, mensajes y contratos"
+        enUnaLinea="Sirve para crear tokens, sellar mensajes en el tiempo y ejecutar contratos de Ethereum, aunque su uso real está lejos de su capacidad."
+      >
           <div className="gbc-body">
             <p>Hedera ofrece tres servicios de base. Los dos primeros no necesitan programar un contrato.</p>
           </div>
-          <div className="hbar-servicios">
-            <div>
-              <span className="hbar-servicio-sigla">HTS</span>
-              <strong>Servicio de tokens</strong>
-              <p>Crea monedas, <Termino slug="stablecoin">stablecoins</Termino> o <Termino slug="nft">NFT</Termino> con una sola operación de 1 dólar. Las reglas (quién puede emitir, congelar o cobrar comisiones) vienen de serie.</p>
-            </div>
-            <div>
-              <span className="hbar-servicio-sigla">HCS</span>
-              <strong>Servicio de consenso</strong>
-              <p>Publica mensajes en un «tema» y la red les pone sello de tiempo y orden. Sirve para registros de auditoría: demostrar qué pasó y cuándo sin guardar los datos en la red.</p>
-            </div>
-            <div>
-              <span className="hbar-servicio-sigla">EVM</span>
-              <strong>Contratos inteligentes</strong>
-              <p>Hedera ejecuta la <Termino slug="evm">máquina virtual de Ethereum</Termino>, así que los contratos de <Link href="/guias/ethereum">Ethereum</Link> funcionan con pocos cambios.</p>
-            </div>
-          </div>
+          <PanelDatos
+            color="cielo"
+            icono={<Layers size={20} strokeWidth={2.6} />}
+            rotulo="Los servicios de la red"
+            titulo="Tres servicios de base"
+          >
+            <ul className="hbar-servicios gbc-pasteles">
+              <li>
+                <span className="hbar-servicio-sigla">HTS</span>
+                <strong>Servicio de tokens</strong>
+                <p>Crea monedas, <Termino slug="stablecoin">stablecoins</Termino> o <Termino slug="nft">NFT</Termino> con una sola operación de 1 dólar. Las reglas (quién puede emitir, congelar o cobrar comisiones) vienen de serie.</p>
+              </li>
+              <li>
+                <span className="hbar-servicio-sigla">HCS</span>
+                <strong>Servicio de consenso</strong>
+                <p>Publica mensajes en un «tema» y la red les pone sello de tiempo y orden. Sirve para registros de auditoría: demostrar qué pasó y cuándo sin guardar los datos en la red.</p>
+              </li>
+              <li>
+                <span className="hbar-servicio-sigla">EVM</span>
+                <strong>Contratos inteligentes</strong>
+                <p>Hedera ejecuta la <Termino slug="evm">máquina virtual de Ethereum</Termino>, así que los contratos de <Link href="/guias/ethereum">Ethereum</Link> funcionan con pocos cambios.</p>
+              </li>
+            </ul>
+          </PanelDatos>
           <div className="gbc-body" style={{ marginTop: 26 }}>
             <p>
               ¿Cuánto se usa de verdad? Las guías suelen repetir que Hedera admite «más de 10.000 operaciones por
-              segundo». <Anotacion tipo="circle" retraso={200} junta>Es capacidad, no uso.</Anotacion> Contamos un día entero en el nodo espejo público: el 13 de noviembre
-              de 2026 registró <strong>667.819 operaciones</strong>, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>unas 7,7 por segundo</Anotacion>. La cifra incluye las
-              operaciones internas que lanzan algunos contratos.
+              segundo». <Anotacion tipo="circle" retraso={200} junta>Es capacidad, no uso.</Anotacion> Contamos un día entero en el nodo espejo público: el 19 de diciembre
+              de 2026 registró <strong>862.953 operaciones</strong>, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>unas 10 por segundo</Anotacion>, un milésimo de esa capacidad.
+              La cifra incluye las operaciones internas que lanzan algunos contratos. Así se repartían por tipos en el
+              último recuento detallado, del 13 de noviembre:
             </p>
           </div>
           <div className="gbc-tabla-caja">
@@ -382,26 +437,30 @@ export default async function HederaPage() {
             </table>
           </div>
           <p className="gbc-fuente">
-            Recuento propio del día completo (00:00 a 24:00, hora UTC) en mainnet-public.mirrornode.hedera.com,
-            endpoint «transactions», hecho el 14 de noviembre de 2026. Coincide, salvo por tres operaciones, con la suma de los bloques de ese día.
-            El ritmo no es uniforme: hay minutos con diez veces más operaciones que otros.
+            Recuentos propios de días completos (00:00 a 24:00, hora UTC) en mainnet-public.mirrornode.hedera.com:
+            el del 19 de diciembre de 2026, sumando sus 38.567 bloques; el reparto por tipos, del 13 de noviembre
+            (667.819 operaciones), con el endpoint «transactions». El ritmo no es uniforme: hay minutos con diez veces
+            más operaciones que otros.
           </p>
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
-              Dos datos más, del mismo nodo espejo y del 14 de noviembre de 2026. Hay unos 450 millones de USDC
+              Dos datos más, del mismo nodo espejo y del 20 de diciembre de 2026. Hay unos 450 millones de USDC
               emitidos de forma nativa en Hedera, la versión de la stablecoin de Circle para esta red. Y el uso
               empresarial suele ser discreto: Repsol, por ejemplo, entró para trabajar en identidades digitales
               verificables, que no mueven dinero ni salen en las listas de volumen.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 6 ── */}
-      <section id="hbar" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">La moneda</div>
-          <h2 className="gbc-title">HBAR: 50.000 millones creados de una vez, y aún saliendo de la tesorería</h2>
+      <GuiaSeccion
+        id="hbar"
+        n={6}
+        color="lila"
+        rotulo="La moneda"
+        titulo="HBAR: 50.000 millones creados de una vez, y aún saliendo de la tesorería"
+        enUnaLinea="Los 50.000 millones de HBAR existen desde el principio; circula el 88,7 % y el consejo prevé soltar otro 7 % antes de que acabe 2026."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Todos los HBAR que habrá se crearon al lanzar la red: 50.000 millones.</Anotacion> No hay minería ni emisión
@@ -409,9 +468,9 @@ export default async function HederaPage() {
               <Termino slug="oferta-circulante">oferta circulante</Termino>.
             </p>
             <p>
-              A 14 de noviembre de 2026, el nodo espejo marca <strong>44.327 millones de HBAR liberados</strong>, el
-              88,7 % del total. El informe de la tesorería del consejo, del 6 de noviembre, reparte así los 50.000
-              millones:
+              A 20 de diciembre de 2026, el nodo espejo marca <strong>44.349 millones de HBAR liberados</strong>, el
+              88,7 % del total. El informe de la tesorería del consejo, con datos del 8 de diciembre, reparte así los
+              50.000 millones:
             </p>
           </div>
           <div className="gbc-tabla-caja">
@@ -425,9 +484,14 @@ export default async function HederaPage() {
             </table>
           </div>
           <p className="gbc-fuente">
-            Fuente: hederacouncil.org/treasury, informe del 6 de noviembre de 2026. Oferta liberada: nodo espejo de
-            Hedera, endpoint «network/supply», 14 de noviembre de 2026.
+            Fuente: hederacouncil.org/treasury, datos del 8 de diciembre de 2026. Oferta liberada: nodo espejo de
+            Hedera, endpoint «network/supply», 20 de diciembre de 2026.
           </p>
+          <GuiaCaptura archivo="/capturas/hedera/tesoreria-consejo-hedera.webp">
+            La página de tesorería del Consejo de Hedera, con datos al 8 de diciembre de 2026. Recuerda que el total
+            de 50.000 millones solo puede cambiarse con el voto unánime del consejo, y publica por trimestres lo que
+            sale y lo que prevé soltar.
+          </GuiaCaptura>
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
               Mira ahora el calendario. La <Termino slug="liberacion-de-tokens">liberación</Termino> dio un salto a
@@ -436,25 +500,29 @@ export default async function HederaPage() {
               <strong> <Anotacion tipo="circle" relleno={[4, 8]} animar={false} junta>95,74 %</Anotacion></strong>, es decir, 47.871 millones.
             </p>
             <p>
-              Haz la cuenta. Entre hoy y el 31 de diciembre faltarían por salir <Anotacion tipo="underline" color="var(--coral)" retraso={300}>unos 3.540 millones de HBAR, un 8 %
-              más de lo que ya circula</Anotacion>. Que salgan de la tesorería no significa que se vendan en el mercado: pueden ir
-              a ayudas o a cuentas que no venden. Pero es oferta nueva disponible, y conviene saberlo antes de
-              comprar.
+              Haz la cuenta. A 20 de diciembre, la oferta liberada apenas se ha movido desde noviembre: para cumplir
+              la previsión faltarían por salir <Anotacion tipo="underline" color="var(--coral)" retraso={300}>unos 3.520 millones de HBAR en once días, un 8 % más de lo que
+              ya circula</Anotacion>. Casi todos, 3.828 millones, van al programa de desarrollo del ecosistema. Que salgan de la
+              tesorería no significa que se vendan en el mercado: pueden ir a ayudas o a cuentas que no venden. Pero
+              es oferta nueva disponible, y conviene saberlo antes de comprar.
             </p>
             <p>
-              Con el precio del 14 de noviembre, 0,0582 dólares (unos 0,053 euros), los 50.000 millones valdrían
-              unos 2.910 millones de dólares: es el <Termino slug="fdv">FDV</Termino>. El HBAR llegó a 0,569 dólares el 15 de
-              septiembre de 2021, su <Termino slug="ath">máximo histórico</Termino>. Hoy está un 90 % por debajo.
+              Con el precio del 20 de diciembre, 0,0487 dólares (unos 0,046 euros), los 50.000 millones valdrían
+              unos 2.430 millones de dólares: es el <Termino slug="fdv">FDV</Termino>. El HBAR llegó a 0,569 dólares el 15 de
+              septiembre de 2021, su máximo histórico. Hoy está un 91 % por debajo.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 7 ── */}
-      <section id="staking" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Rendimiento</div>
-          <h2 className="gbc-title">Staking de HBAR sin bloqueo: cuánto da y por qué baja</h2>
+      <GuiaSeccion
+        id="staking"
+        n={7}
+        color="amarillo"
+        rotulo="Rendimiento"
+        titulo="Staking de HBAR sin bloqueo: cuánto da y por qué baja"
+        enUnaLinea="El staking de HBAR no bloquea tus monedas y rinde como mucho un 1,8 % al año, menos si hay demasiados HBAR en staking."
+      >
           <div className="gbc-body">
             <p>
               <SimboloEstudio tipo="estrella" margen semilla={12} />
@@ -473,34 +541,42 @@ export default async function HederaPage() {
             </Llave>
             <p>
               ¿Cuánto rinde? El consejo fija un máximo del 2,5 % anual, pero solo para los primeros 6.500 millones de
-              HBAR que cobran recompensa. Si hay más, el mismo dinero se reparte entre más. El 14 de noviembre de 2026
-              el nodo espejo marcaba una tasa de 4.990 tinybars por HBAR y día; un tinybar es la cien millonésima
-              parte de un HBAR. Pasado a un año, un <strong><Anotacion tipo="circle" retraso={300} junta>1,82 %</Anotacion></strong>. El nodo no se queda comisión.
+              HBAR que cobran recompensa. Si hay más, el mismo dinero se reparte entre más. El 20 de diciembre de 2026
+              el nodo espejo marcaba una tasa máxima de 4.935 tinybars por HBAR y día; un tinybar es la cien millonésima
+              parte de un HBAR. Pasado a un año, un <strong><Anotacion tipo="circle" retraso={300} junta>1,80 %</Anotacion></strong>. El nodo no se queda comisión.
             </p>
             <p>
               <SimboloEstudio tipo="exclamacion" color="coral" margen semilla={5} animar={false} />
               Ojo al elegir nodo. Cada uno tiene un tope de 450 millones de HBAR premiados. Si lo supera, la recompensa
-              de ese nodo se reparte entre más y su tasa baja. Ese día, 26 de los 30 nodos pagaban la tasa entera. El
-              de Chainlink Labs, el más cargado, pagaba 2.434 tinybars: un 0,89 % al año.
+              de ese nodo se reparte entre más y su tasa baja. Ese día, 28 de los 31 nodos pagaban la tasa entera. El
+              de Chainlink Labs, el más cargado, pagaba 2.352 tinybars: un 0,86 % al año.
             </p>
             <p>
-              Con números: 10.000 HBAR en staking todo un año, en un nodo sin tope superado, darían unos 182 HBAR. A
-              0,0582 dólares, unos 10,6 dólares. Y si mañana más gente se suma al staking, esa cifra baja. Es una{" "}
+              Con números: 10.000 HBAR en staking todo un año, en un nodo sin tope superado, darían unos 180 HBAR. A
+              0,0487 dólares, unos 8,8 dólares. Y si mañana más gente se suma al staking, esa cifra baja. Es una{" "}
               <Termino slug="delegacion">delegación</Termino> cómoda, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>pero no un tipo de interés garantizado</Anotacion>.
             </p>
           </div>
+          <GuiaCaptura archivo="/capturas/hedera/hashscan-nodos-consejo.webp">
+            El panel de staking de HashScan, el explorador de Hedera, el 20 de diciembre de 2026: 13.523 millones de
+            HBAR vinculados a nodos, 8.656 millones con derecho a recompensa frente a un máximo premiado de 6.500
+            millones, y una tasa global del 1,684 %, por debajo del máximo del 1,801 %.
+          </GuiaCaptura>
           <p className="gbc-fuente">
-            Fuentes: HIP-406 y docs.hedera.com, «Staking», consultadas el 14 de noviembre de 2026; nodo espejo de
-            Hedera, endpoints «network/stake» y «network/nodes», misma fecha (13.458 millones de HBAR vinculados a nodos).
+            Fuentes: HIP-406 y docs.hedera.com, «Staking», consultadas el 20 de diciembre de 2026; nodo espejo de
+            Hedera, endpoints «network/stake» y «network/nodes», misma fecha.
           </p>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 8 ── */}
-      <section id="espana" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Desde España</div>
-          <h2 className="gbc-title">Hedera desde España: dónde guardar HBAR y qué pide Hacienda</h2>
+      <GuiaSeccion
+        id="espana"
+        n={8}
+        color="menta"
+        rotulo="Desde España"
+        titulo="Hedera desde España: dónde guardar HBAR y qué pide Hacienda"
+        enUnaLinea="Tu cuenta es un número, los tokens se asocian antes de recibirlos y el memo del exchange no se olvida; con Hacienda, HBAR es una criptomoneda más."
+      >
           <div className="gbc-body">
             <p>
               Tienes dos opciones. Dejarlos en un <Termino slug="exchange">exchange</Termino>, que los custodia por
@@ -536,28 +612,54 @@ export default async function HederaPage() {
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 9 ── */}
-      <section id="riesgos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo que puede salir mal</div>
-          <h2 className="gbc-title">Los riesgos de Hedera y de HBAR</h2>
+      <GuiaSeccion
+        id="riesgos"
+        n={9}
+        color="coral"
+        rotulo="Lo que puede salir mal"
+        titulo="Los riesgos de Hedera y de HBAR"
+        enUnaLinea="Pocos deciden mucho, sale oferta nueva de la tesorería y el uso real es modesto frente a lo que se anuncia."
+      >
           <div className="gbc-body">
             <ul>
-              <li><strong>Pocos deciden mucho.</strong> Treinta organizaciones validan, fijan tarifas y reparten la tesorería. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Ya han multiplicado una tarifa por ocho.</Anotacion> Tú no votas.</li>
-              <li><strong>Oferta que todavía sale.</strong> El consejo prevé liberar unos 3.540 millones de HBAR antes de que acabe 2026, un 8 % más de lo que circula hoy.</li>
+              <li><strong>Pocos deciden mucho.</strong> Treinta y una organizaciones validan, fijan tarifas y reparten la tesorería. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Ya han multiplicado una tarifa por ocho.</Anotacion> Tú no votas.</li>
+              <li><strong>Oferta que todavía sale.</strong> El consejo prevé liberar unos 3.520 millones de HBAR antes de que acabe 2026, un 8 % más de lo que circula hoy.</li>
               <li><strong>Las empresas pueden irse.</strong> Los mandatos son de seis años como mucho y algunos miembros ya no tienen nodo. Un nombre conocido en el consejo no es una promesa de uso.</li>
-              <li><strong>Uso real modesto.</strong> Unas 7,7 operaciones por segundo en el día que contamos, frente a una capacidad anunciada de más de 10.000.</li>
+              <li><strong>Uso real modesto.</strong> Unas 10 operaciones por segundo el 19 de diciembre de 2026, frente a una capacidad anunciada de más de 10.000.</li>
               <li><strong>El staking puede rendir menos.</strong> Cuantos más HBAR se vinculan a nodos, menor es la tasa. No hay mínimo garantizado.</li>
               <li><strong>Errores operativos.</strong> Olvidar el memo o enviar un token a una cuenta que no lo ha asociado cuesta tiempo y, a veces, dinero.</li>
-              <li><strong>El precio.</strong> La <Termino slug="volatilidad">volatilidad</Termino> es la de cualquier criptomoneda: <Anotacion tipo="underline" color="var(--coral)" retraso={200}>está un 90 % por debajo de su máximo de 2021</Anotacion>.</li>
+              <li><strong>El precio.</strong> La <Termino slug="volatilidad">volatilidad</Termino> es la de cualquier criptomoneda: <Anotacion tipo="underline" color="var(--coral)" retraso={200}>está un 91 % por debajo de su máximo de 2021</Anotacion>.</li>
             </ul>
           </div>
           <DisclaimerRiesgo variante="general" />
+      </GuiaSeccion>
+
+      {/* ── 10 ── */}
+      <GuiaSeccion
+        id="preguntas"
+        n={10}
+        color="cielo"
+        rotulo="Dudas sueltas"
+        titulo="Preguntas frecuentes sobre Hedera"
+      >
+        <div className="gbc-body hbar-preguntas">
+          <h3>¿Hedera y HBAR son lo mismo?</h3>
+          <p>No. Hedera es la red; HBAR, su moneda. Hashgraph es el algoritmo con el que la red ordena las operaciones.</p>
+          <h3>¿Hedera es una blockchain?</h3>
+          <p>No en sentido estricto. No encadena bloques: ordena las operaciones con un grafo de eventos. Los «bloques» del explorador son un envoltorio para las herramientas de Ethereum.</p>
+          <h3>¿Quién controla Hedera?</h3>
+          <p>El Consejo de Hedera, de hasta 39 empresas. El 20 de diciembre de 2026 tenían nodo 31, entre ellas Google, IBM, Dell y Repsol.</p>
+          <h3>¿Cuántos HBAR hay?</h3>
+          <p>50.000 millones, todos creados al lanzar la red. Circulan 44.349 millones, el 88,7 %, y el consejo prevé soltar unos 3.520 millones más antes de que acabe 2026.</p>
+          <h3>¿Cuánto da el staking de HBAR?</h3>
+          <p>Como mucho un 1,80 % al año, sin bloqueo ni slashing. Si un nodo supera su tope, su tasa baja.</p>
+          <h3>¿Por qué un exchange me pide un memo para enviar HBAR?</h3>
+          <p>Porque recibe los HBAR de muchos clientes en una sola cuenta. Sin el memo, tus monedas llegan, pero nadie sabe que son tuyas.</p>
         </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio final ── */}
       <GuiaAnuncio producto="portfolio" estado={d.estado} />
