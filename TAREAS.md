@@ -50,6 +50,12 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 - [ ] **NEAR, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`sharding`, `abstraccion-de-cadenas`, `epoca` y `delegacion`). Después, `npm run check:seo -- guias/near "qué es near protocol"`.
 - [ ] **NEAR, fechas que obligan a volver**: la activación de HSP-029 (no antes de mediados de febrero de 2027), que cambia las cuentas del staking y el quiz.
 
+**Bitcoin Cash** se rehízo y reauditó el 19-12-2026 con el mismo método (precios de BTC, BCH, BSV y XEC en CoinGecko; operaciones, comisiones, potencia y bloques por las API de Blockchair y mempool.space; especificación oficial de la mejora de 2026; sentencia COPA contra Wright; API de las plataformas; preguntas; tres capturas). La hoja de datos, en `informes/guia-bitcoin-cash-hoja-de-datos.md`. No se creó ninguna ficha.
+
+- [ ] **Bitcoin Cash: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Bitcoin Cash, al publicarla**: ascenderla a `GUIDES`, enlazarla desde la ficha `hard-fork` y desde la guía de Litecoin (la frase de la partición de 2017, sección `laboratorio`). Después, `npm run check:seo -- guias/bitcoin-cash "qué es bitcoin cash"`.
+- [ ] **Bitcoin Cash, al revisarla**: los precios de `GuideBitcoinCashReparto`, la mejora de cada 15 de mayo y si la DGT publica una consulta sobre divisiones.
+
 ### 00r. Tanda 1 de borradores (BNB, TRON y Stellar), rehechos el 19-12-2026: lo que queda
 
 **BNB** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (cifras releídas en la propia red por su RPC pública, en los avisos oficiales de quema, en la página de staking, en CoinGecko, DefiLlama y las API de las plataformas; calculadora nueva con la fórmula oficial de la quema; secciones nuevas de staking, Binance y España paso a paso, Hacienda y preguntas; cuatro capturas reales). La hoja de datos, en `informes/guia-bnb-hoja-de-datos.md`. No se creó ninguna ficha.

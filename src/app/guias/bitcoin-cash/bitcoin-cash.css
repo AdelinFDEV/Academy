@@ -1,104 +1,41 @@
 /* Guía «Qué es Bitcoin Cash». Prefijo: bch-. Lo común está en ../guias.css.
-   Estilo «Cuaderno de estudio» (ESTILO.md): las piezas son hojas de papel
-   con canto sobre el fondo lavanda; Guías = cielo. */
+   Estilo «Cuaderno de estudio» (ESTILO.md). Las cajas (PanelDatos, Practica,
+   GuiaSeccion) las pone guias.css: aquí solo se coloca lo de dentro. */
 
-/* ── Cronología de las divisiones ── */
-.bch-hitos {
-  list-style: none;
-  display: grid;
-  gap: 0;
-  margin: 26px 0 0;
-  padding: 22px 24px 22px 28px;
-  border-radius: 24px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
-  color-scheme: light;
-}
-.bch-hitos li {
+/* ── Tarjetas numeradas dentro de un PanelDatos: la cronología ── */
+.bch-fichas { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.bch-fichas li {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
-  gap: 18px;
-  padding: 14px 0 14px 28px;
-  border-left: 4px solid var(--gris);
+  padding: 16px 18px 16px 64px;
+  border-radius: 18px;
+  background: var(--c-s);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o));
 }
-.bch-hitos li::before {
-  content: "";
-  position: absolute;
-  left: -12px;
-  top: 16px;
-  width: 20px;
-  height: 20px;
-  border: 4px solid var(--papel);
-  border-radius: 50%;
-  background: var(--cielo);
-  box-shadow: 0 3px 0 var(--cielo-o);
+.bch-fichas li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.bch-fichas li > span {
+  position: absolute; top: 16px; left: 16px; display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%; background: var(--c); box-shadow: 0 4px 0 var(--c-o);
+  font-family: var(--letra-titular); font-size: 17px; font-weight: 800; color: var(--tinta);
 }
-.bch-hito-fecha {
-  align-self: start;
-  justify-self: start;
-  padding: 5px 10px;
-  border-radius: 10px;
-  background: var(--cielo-s);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--cielo-o);
-}
-.bch-hitos p { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.65; color: var(--tinta-2); }
+.bch-fichas small { display: block; font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.bch-fichas h3 { margin: 3px 0 6px; font-family: var(--letra-titular); font-size: 18px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+.bch-fichas p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
 
-/* ── Los dos caminos para escalar ── */
-.bch-caminos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
-.bch-caminos > div {
-  display: grid;
-  gap: 8px;
-  align-content: start;
-  padding: 22px 24px;
-  border-radius: 24px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
-  color-scheme: light;
-}
-.bch-camino-red {
-  justify-self: start;
-  padding: 5px 10px;
-  border-radius: 10px;
-  background: var(--cielo-s);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--cielo-o);
-}
-.bch-caminos > div + div .bch-camino-red { background: var(--naranja-s); color: var(--naranja-o); }
-.bch-caminos strong { font-family: var(--letra-titular); font-size: 21px; font-weight: 800; color: var(--tinta); }
-.bch-caminos p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.65; color: var(--tinta-2); }
-.bch-caminos a { color: var(--azul); font-weight: 800; }
+/* ── Las dos formas de crecer, dentro de un PanelDatos ── */
+.bch-caminos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.bch-caminos > li { display: grid; gap: 8px; align-content: start; padding: 18px 20px; border-radius: 18px; background: var(--c-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o)); }
+.bch-caminos small { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.bch-caminos h3 { margin: 0; font-family: var(--letra-titular); font-size: 20px; font-weight: 800; color: var(--tinta); }
+.bch-caminos p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
+
+/* ── Preguntas frecuentes: cada pregunta, un h3 con aire encima ── */
+.bch-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.bch-preguntas h3:first-child { margin-top: 0; }
 
 /* ── Calculadora de las divisiones ── */
-.bch-calc {
-  margin-top: 26px;
-  padding: 26px;
-  border-radius: 26px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
-  color: var(--tinta);
-  color-scheme: light;
-}
-.bch-calc-titulo {
-  display: inline-block;
-  margin: 0 0 20px;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: var(--cielo-s);
-  color: var(--cielo-o);
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.bch-calc-campo { display: grid; gap: 8px; max-width: 360px; }
+.bch-calc { display: grid; color: var(--tinta); color-scheme: light; }
+.bch-calc-ayuda { margin: 0 0 16px; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
+.bch-calc-campo { display: grid; gap: 8px; padding: 16px 18px; border-radius: 16px; background: var(--papel); }
 .bch-calc-campo > span { font-size: 14.5px; font-weight: 900; color: var(--tinta); }
 .bch-calc-campo input {
   width: 100%;
@@ -123,8 +60,10 @@
   /* La fila entera es la diana del dedo: 44 px de alto como mínimo. */
   min-height: 44px;
   box-sizing: border-box;
-  margin-top: 6px;
-  padding: 9px 0;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--papel);
   font-size: 15px;
   font-weight: 700;
   line-height: 1.5;
@@ -162,8 +101,7 @@
   align-items: baseline;
   padding: 14px 18px;
   border-radius: 16px;
-  background: var(--fondo);
-  box-shadow: 0 4px 0 var(--gris-o);
+  background: var(--papel);
   font-variant-numeric: tabular-nums;
   transition: opacity 0.2s ease;
 }
@@ -179,10 +117,9 @@
   align-content: start;
   padding: 16px 18px;
   border-radius: 18px;
-  background: var(--fondo);
-  box-shadow: 0 4px 0 var(--gris-o);
+  background: var(--papel);
 }
-.bch-calc-total .es-principal { background: var(--cielo-s); box-shadow: 0 4px 0 var(--cielo); }
+.bch-calc-total .es-principal { background: var(--cielo-s); box-shadow: inset 0 0 0 2px var(--cielo); }
 .bch-calc-total span { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
 .bch-calc-total strong {
   font-family: var(--letra-titular);
@@ -195,14 +132,12 @@
 }
 .bch-calc-total .es-principal span { color: var(--cielo-o); }
 .bch-calc-total .es-principal strong { font-size: 30px; color: var(--cielo-o); }
-.bch-calc-nota { margin: 16px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+.bch-calc-nota { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--papel); font-size: 13.5px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
 
 @media (max-width: 760px) {
-  .bch-hitos { padding: 18px 16px 18px 22px; }
-  .bch-hitos li { grid-template-columns: 1fr; gap: 8px; padding-left: 22px; }
-  .bch-caminos, .bch-calc-total { grid-template-columns: 1fr; }
-  .bch-calc { padding: 18px 16px; border-radius: 24px; }
-  .bch-calc-campo { max-width: none; }
+  .bch-fichas, .bch-caminos, .bch-calc-total { grid-template-columns: 1fr; }
+  .bch-fichas li { padding: 14px 14px 14px 58px; }
+  .bch-fichas li > span { left: 12px; }
   .bch-calc-filas li { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 14px; }
   .bch-calc-filas strong { grid-column: 1 / -1; grid-row: 2; }
 }

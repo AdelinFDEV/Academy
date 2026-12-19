@@ -1,4 +1,31 @@
 {
+  "/capturas/bitcoin-cash/especificacion-mejora-2026.webp": {
+    "guia": "bitcoin-cash",
+    "fuente": "https://upgradespecs.bitcoincashnode.org/2026-05-15-upgrade/",
+    "titulo": "2026-05-15 Network Upgrade Specification - Bitcoin Cash upgrade specifications",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Especificación oficial de la actualización de Bitcoin Cash del 15 de mayo de 2026"
+  },
+  "/capturas/bitcoin-cash/mempool-lightning-capacidad.webp": {
+    "guia": "bitcoin-cash",
+    "fuente": "https://mempool.space/lightning",
+    "titulo": "Explorador Lightning - mempool - Bitcoin Explorer",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Estadísticas de Lightning Network en mempool.space: capacidad y canales"
+  },
+  "/capturas/bitcoin-cash/sentencia-copa-wright.webp": {
+    "guia": "bitcoin-cash",
+    "fuente": "https://www.judiciary.uk/judgments/copa-v-wright/",
+    "titulo": "COPA -v- Wright - Courts and Tribunals Judiciary",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Página oficial de la sentencia del Tribunal Superior de Inglaterra en el caso COPA contra Craig Wright"
+  },
   "/capturas/bnb/aviso-37-quema-bnb.webp": {
     "guia": "bnb",
     "fuente": "https://www.bnbchain.org/en/blog/37th-bnb-burn",

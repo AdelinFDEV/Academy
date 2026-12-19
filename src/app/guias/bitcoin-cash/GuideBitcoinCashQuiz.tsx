@@ -2,6 +2,7 @@
 
 import GuideQuizBase, { type PreguntaQuiz } from "@/components/GuideQuizBase";
 
+/** Cifras a 19-12-2026 (informes/guia-bitcoin-cash-hoja-de-datos.md). Al revisar la guía, se revisan aquí. */
 const PREGUNTAS: PreguntaQuiz[] = [
   {
     q: "¿Qué discutían en realidad los dos bandos que partieron Bitcoin en agosto de 2017?",
@@ -26,15 +27,15 @@ const PREGUNTAS: PreguntaQuiz[] = [
     exp: "Una división copia el historial hasta ese bloque. Tus monedas existían en las dos cadenas, una por una, y las mismas claves privadas daban acceso a ambas.",
   },
   {
-    q: "Los bloques de Bitcoin Cash admiten 32 MB o más. ¿Qué dicen los datos de noviembre de 2026?",
+    q: "Los bloques de Bitcoin Cash admiten 32 MB o más. ¿Qué dicen los datos de diciembre de 2026?",
     opts: [
       "Van llenos y las comisiones se han disparado",
-      "Se usan en torno al 0,3 % del espacio: la capacidad sobra porque la demanda es baja",
+      "Se usan en torno al 0,26 % del espacio: la capacidad sobra porque la demanda es baja",
       "Están al 50 %, justo lo previsto en 2017",
       "No se pueden medir",
     ],
     ok: 1,
-    exp: "Los últimos cien bloques medían unos 104 KB de media. Eso explica las comisiones mínimas, y también que la apuesta por los bloques grandes no ha atraído el uso que prometía.",
+    exp: "Los últimos cien bloques medían unos 84 KB de media. Eso explica las comisiones mínimas, y también que la apuesta por los bloques grandes no ha atraído el uso que prometía.",
   },
   {
     q: "¿Por qué el hash rate de Bitcoin Cash es un riesgo que no tiene Bitcoin?",
