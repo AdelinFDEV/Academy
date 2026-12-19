@@ -251,6 +251,33 @@
     "alto": 1067,
     "alt": "Panel de RWA.xyz con los activos reales emitidos en Stellar"
   },
+  "/capturas/sui/documentacion-gas-sui.webp": {
+    "guia": "sui",
+    "fuente": "https://docs.sui.io/concepts/tokenomics/gas-pricing",
+    "titulo": "Gas Fees | Sui Documentation",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación oficial de Sui sobre el precio del gas: cálculo, almacenamiento y devolución"
+  },
+  "/capturas/sui/firmas-poscuanticas-sui.webp": {
+    "guia": "sui",
+    "fuente": "https://www.sui.io/blog/post-quantum-signatures-mainnet",
+    "titulo": "Sui Releases Post-Quantum Plans and Signature Support on Sui Mainnet",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Aviso oficial de Sui: firmas poscuánticas activas en su red principal en diciembre de 2026"
+  },
+  "/capturas/sui/votacion-cetus-sui.webp": {
+    "guia": "sui",
+    "fuente": "https://www.sui.io/blog/cetus-incident-response-onchain-community-vote",
+    "titulo": "Response to the Cetus Incident – Onchain Community Vote",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Aviso oficial de Sui del 27 de mayo de 2025: votación entre validadores para recuperar los fondos congelados del hackeo de Cetus"
+  },
   "/capturas/tron/tether-t3-450-millones-congelados.webp": {
     "guia": "tron",
     "fuente": "https://tether.io/news/450-million-frozen-and-counting-t3-financial-crime-unit-continues-global-crackdown-on-illicit-crypto-flows/",

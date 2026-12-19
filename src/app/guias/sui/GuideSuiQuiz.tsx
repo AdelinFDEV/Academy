@@ -19,22 +19,33 @@ const PREGUNTAS: PreguntaQuiz[] = [
     opts: [
       "Nada: las comisiones nunca se devuelven",
       "Se te desbloquea, porque siempre fue tuyo",
-      "Te devuelven el 99,99 % desde el fondo de almacenamiento",
       "Se quema para reducir la oferta",
+      "Te devuelven el 99,99 % desde el fondo de almacenamiento",
     ],
-    ok: 2,
+    ok: 3,
     exp: "Lo pagado por almacenamiento va al fondo común y vuelve casi entero al borrar el objeto. No es un bloqueo como en NEAR: es un pago con devolución.",
   },
   {
     q: "Entras en una aplicación de Sui con zkLogin y tu cuenta de Google. Alguien te roba la contraseña de Google. ¿Puede vaciarte la cartera solo con eso?",
     opts: [
-      "Sí, Google guarda tus fondos",
       "No: para firmar hace falta también la sal, que separa tu cuenta de tu dirección",
+      "Sí, Google guarda tus fondos",
       "Sí, porque zkLogin no usa criptografía",
       "No, porque zkLogin no permite enviar fondos",
     ],
-    ok: 1,
+    ok: 0,
     exp: "zkLogin funciona como un sistema de dos factores: el justificante de Google y la sal. El riesgo real es el contrario: perder la sal es perder la dirección.",
+  },
+  {
+    q: "Sui ya acepta firmas poscuánticas. ¿Qué tienes que hacer con tus SUI para usarlas?",
+    opts: [
+      "Enviarlos a una dirección nueva antes de 2027",
+      "Venderlos y volver a comprarlos",
+      "Nada obligatorio: una cuenta puede cambiar su clave de firma sin cambiar de dirección ni mover sus monedas",
+      "Pedir a un validador que los congele",
+    ],
+    ok: 2,
+    exp: "Desde diciembre de 2026 la red principal acepta ML-DSA-65, y en Sui una cuenta puede rotar su clave sin cambiar de dirección. La amenaza cuántica sigue siendo teórica.",
   },
   {
     q: "¿Qué demostró el caso Cetus de mayo de 2025 sobre Sui?",
@@ -48,14 +59,14 @@ const PREGUNTAS: PreguntaQuiz[] = [
     exp: "El fallo estaba en Cetus, no en la red. Lo llamativo fue la respuesta: los validadores bloquearon al atacante y una votación permitió mover los fondos. Sirvió contra un ladrón, pero la herramienta existe.",
   },
   {
-    q: "El staking de SUI rinde en torno a un 1,35 % al año y la oferta circulante crecerá cerca de un 5 % en el mismo plazo. ¿Qué significa?",
+    q: "El staking de SUI rinde en torno a un 1,34 % al año y la oferta circulante crecerá cerca de un 5 % en el mismo plazo. ¿Qué significa?",
     opts: [
       "Que el staking te protege de los desbloqueos",
-      "Que el precio de SUI subirá un 5 %",
       "Que el staking no compensa la llegada de monedas nuevas al mercado",
+      "Que el precio de SUI subirá un 5 %",
       "Que conviene no hacer staking",
     ],
-    ok: 2,
+    ok: 1,
     exp: "Los desbloqueos meten en circulación monedas que no salen del staking. El staking reparte la subvención, pero no frena los cerca de 20 millones de SUI que se liberan cada mes.",
   },
 ];

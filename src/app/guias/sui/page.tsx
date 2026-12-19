@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Boxes } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -10,6 +11,10 @@ import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
 import Termino from "@/components/Termino";
+import PanelDatos from "@/components/guias/PanelDatos";
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
+import GuiaCaptura from "@/components/guias/GuiaCaptura";
+import Practica from "@/components/guias/Practica";
 import Anotacion from "@/components/cuaderno/Anotacion";
 import Postit from "@/components/cuaderno/Postit";
 import SimboloEstudio from "@/components/cuaderno/SimboloEstudio";
@@ -19,7 +24,8 @@ import GuideSuiQuiz from "./GuideSuiQuiz";
 import "./sui.css";
 
 /**
- * Guía «Qué es Sui» (14-11-2026). Consulta objetivo: «qué es sui».
+ * Guía «Qué es Sui» (14-11-2026; revisada a fondo el 20-12-2026). Consulta
+ * objetivo: «qué es sui».
  *
  * La consulta es ambigua («sui» es también latín jurídico): el H1 y la
  * respuesta dicen desde la primera línea que se habla de la criptomoneda.
@@ -30,13 +36,14 @@ import "./sui.css";
  * calendario oficial de circulación hasta 2030 y la cuenta de lo que rinde el
  * staking frente a lo que crece la oferta.
  *
- * Datos leídos en la red principal por GraphQL el 14-11-2026: versión de
- * protocolo 141, época 1311, precio de referencia del gas 100 MIST, 76 MIST
- * por unidad de almacenamiento, devolución del 99,99 % (9999), 125
- * validadores, 7.071,8 millones de SUI en staking, 261.685 SUI de
- * recompensas en la época 1310 y un fondo de almacenamiento de 2,76 millones
- * de SUI. Circulación: API oficial sui-circulation.suiexplorer.com. Precio:
- * CoinGecko, misma fecha. Al revisar la guía se vuelve a leer todo eso.
+ * Datos leídos en la red principal por GraphQL el 20-12-2026 (la JSON-RPC
+ * pública ya no responde): versión de protocolo 147, época 1346, precio de
+ * referencia del gas 100 MIST, 76 MIST por unidad de almacenamiento,
+ * devolución del 99,99 % (9999), 121 validadores, 7.008,5 millones de SUI en
+ * staking, 257.327 SUI de recompensas en la época 1345 y un fondo de
+ * almacenamiento de 2,70 millones de SUI. Circulación: API oficial
+ * sui-circulation.suiexplorer.com/api. Precio: CoinGecko y Kraken, misma
+ * fecha. Todo, con sus fuentes, en informes/guia-sui-hoja-de-datos.md.
  */
 export const metadata: Metadata = {
   alternates: { canonical: "/guias/sui" },
@@ -61,8 +68,9 @@ const SECCIONES = [
   { id: "zklogin", label: "Entrar con Google" },
   { id: "cetus", label: "El caso Cetus" },
   { id: "token", label: "Desbloqueos y staking" },
-  { id: "hacienda", label: "Hacienda" },
+  { id: "espana", label: "Desde España" },
   { id: "riesgos", label: "Riesgos" },
+  { id: "preguntas", label: "Preguntas" },
   { id: "quiz", label: "Quiz" },
 ];
 
@@ -106,14 +114,18 @@ export default async function SuiPage() {
           Diem. Su idea central es guardarlo todo como <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={1300}>objetos con dueño</Anotacion>, de modo que lo que solo es tuyo se mueve
           sin esperar turno, en menos de un segundo.
         </p>
-        <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos leídos en la propia red ese día</p>
+        <p className="gbc-revisado">Revisada el <strong>20 de diciembre de 2026</strong> · Datos leídos en la propia red ese día</p>
       </header>
 
       {/* ── 1 ── */}
-      <section id="que-es" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo básico</div>
-          <h2 className="gbc-title">Qué es Sui y quién está detrás</h2>
+      <GuiaSeccion
+        id="que-es"
+        n={1}
+        color="cielo"
+        rotulo="Lo básico"
+        titulo="Qué es Sui y quién está detrás"
+        enUnaLinea="Sui es una red propia para aplicaciones, creada por exingenieros de Meta, cuya moneda SUI vale hoy un 89 % menos que en su máximo."
+      >
           <div className="gbc-body">
             <p>
               Sui es una <Termino slug="blockchain">blockchain</Termino> de{" "}
@@ -135,22 +147,30 @@ export default async function SuiPage() {
               programación de Diem. <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Se llevaron esa idea y construyeron Sui encima.</Anotacion> La red principal arrancó el 3
               de mayo de 2023, y la impulsa la Sui Foundation.
             </p>
-            <p>
-              A 14 de noviembre de 2026 había en circulación 4.139 millones de SUI, de un máximo de 10.000 millones,
-              y cada uno cotizaba a 0,69 euros según CoinGecko. Su{" "}
-              <Termino slug="market-cap">capitalización</Termino> rondaba los 2.860 millones de euros, en el puesto
-              28 del mercado. El precio estaba <Anotacion tipo="circle" junta retraso={300}>un 86 %</Anotacion> por debajo de su{" "}
-              <Termino slug="ath">máximo histórico</Termino> de 5,35 dólares, del 4 de enero de 2025.
-            </p>
           </div>
-        </div>
-      </section>
+          <div className="gbc-tabla-caja">
+            <table className="gbc-tabla">
+              <thead><tr><th>Sui en cifras</th><th>20 de diciembre de 2026</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Precio de 1 SUI</strong></td><td>0,57 euros (0,61 dólares)</td></tr>
+                <tr><td><strong><Termino slug="market-cap">Capitalización</Termino></strong></td><td>Unos 2.380 millones de euros, puesto 31</td></tr>
+                <tr><td><strong><Termino slug="ath">Máximo histórico</Termino></strong></td><td>5,35 dólares, el 4 de enero de 2025: hoy está <Anotacion tipo="circle" relleno={[4, 8]} junta retraso={300}>un 89 %</Anotacion> por debajo</td></tr>
+                <tr><td><strong>SUI en circulación</strong></td><td>4.160 millones de un máximo de 10.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="gbc-fuente">Precio, capitalización, puesto y máximo: CoinGecko. Circulación: API oficial de circulación de Sui. Los dos, el 20 de diciembre de 2026.</p>
+      </GuiaSeccion>
 
       {/* ── 2 ── */}
-      <section id="objetos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">La idea que la distingue</div>
-          <h2 className="gbc-title">Cómo funciona Sui: objetos en vez de cuentas</h2>
+      <GuiaSeccion
+        id="objetos"
+        n={2}
+        color="lila"
+        rotulo="La idea que la distingue"
+        titulo="Cómo funciona Sui: objetos en vez de cuentas"
+        enUnaLinea="Sui no guarda saldos en cuentas, sino objetos con dueño, y sus contratos se escriben en Move, que trata cada activo como una cosa física."
+      >
           <div className="gbc-body">
             <p>
               En casi todas las redes, lo que tienes es un número dentro de un registro. Ethereum guarda una lista
@@ -167,17 +187,24 @@ export default async function SuiPage() {
             <p>Hay tres clases principales de objetos, y la diferencia importa porque decide cómo de rápido va cada operación:</p>
           </div>
 
-          <div className="sui-objetos">
-            {TIPOS_OBJETO.map((o) => (
-              <div key={o.tipo} className="sui-objeto">
-                {o.tipo === "Propio" && <SimboloEstudio tipo="estrella" className="sui-objeto-estrella" semilla={8} retraso={400} />}
-                <span className="sui-objeto-tipo">Objeto {o.tipo.toLowerCase()}</span>
-                <strong>{o.ejemplo}</strong>
-                <p>{o.texto}</p>
-              </div>
-            ))}
-          </div>
-          <p className="gbc-fuente">Clasificación de la documentación oficial del proyecto, apartado de objetos, consultada el 14 de noviembre de 2026.</p>
+          <PanelDatos
+            color="lila"
+            icono={<Boxes size={20} strokeWidth={2.6} />}
+            rotulo="El modelo de objetos"
+            titulo="Las tres clases de objetos de Sui"
+          >
+            <ul className="sui-objetos gbc-pasteles">
+              {TIPOS_OBJETO.map((o) => (
+                <li key={o.tipo} className="sui-objeto">
+                  {o.tipo === "Propio" && <SimboloEstudio tipo="estrella" className="sui-objeto-estrella" semilla={8} retraso={400} />}
+                  <span className="sui-objeto-tipo">Objeto {o.tipo.toLowerCase()}</span>
+                  <strong>{o.ejemplo}</strong>
+                  <p>{o.texto}</p>
+                </li>
+              ))}
+            </ul>
+          </PanelDatos>
+          <p className="gbc-fuente">Clasificación de la documentación oficial del proyecto, apartado de objetos, consultada el 20 de diciembre de 2026.</p>
 
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <h3 className="gbc-sub">Move, el lenguaje que heredó de Diem</h3>
@@ -209,14 +236,17 @@ export default async function SuiPage() {
             Simplificación propia. Ethereum puede funcionar en paralelo en algunos casos, y la comparación detallada
             de su modelo está en la guía de <Link href="/guias/ethereum">Ethereum</Link>.
           </p>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 3 ── */}
-      <section id="velocidad" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">La consecuencia</div>
-          <h2 className="gbc-title">Por qué Sui es tan rápida: lo tuyo no espera turno</h2>
+      <GuiaSeccion
+        id="velocidad"
+        n={3}
+        color="amarillo"
+        rotulo="La consecuencia"
+        titulo="Por qué Sui es tan rápida: lo tuyo no espera turno"
+        enUnaLinea="Lo que solo es tuyo no compite con nadie por el turno, y por eso una operación es definitiva en menos de un segundo."
+      >
           <div className="gbc-body">
             <p>
               Una blockchain necesita <Termino slug="mecanismo-de-consenso">consenso</Termino>: que todos los validadores se
@@ -263,20 +293,23 @@ export default async function SuiPage() {
           </div>
           <p className="gbc-fuente">
             Vía rápida y objetos: documentación oficial sobre versiones de objetos. Mysticeti v2: blog oficial, 6 de
-            noviembre de 2025. Finalidad: documentación oficial, ciclo de vida de una transacción, consultada el 14
-            de noviembre de 2026.
+            noviembre de 2025. Finalidad: documentación oficial, ciclo de vida de una transacción, consultada el 20
+            de diciembre de 2026.
           </p>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
       <GuiaAnuncio producto="portfolio" variante="compacto" estado={d.estado} />
 
       {/* ── 4 ── */}
-      <section id="comisiones" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo que casi nadie explica</div>
-          <h2 className="gbc-title">Cuánto cuesta usar Sui, y por qué te devuelven casi todo el almacenamiento</h2>
+      <GuiaSeccion
+        id="comisiones"
+        n={4}
+        color="menta"
+        rotulo="Lo que casi nadie explica"
+        titulo="Cuánto cuesta usar Sui, y por qué te devuelven casi todo el almacenamiento"
+        enUnaLinea="Pagas cálculo y almacenamiento, y te devuelven el 99,99 % de lo almacenado cuando borras: enviar SUI cuesta menos de una décima de céntimo."
+      >
           <div className="gbc-body">
             <p>
               Cada operación paga dos cosas distintas en <Termino slug="gas">gas</Termino>. La primera es
@@ -287,7 +320,7 @@ export default async function SuiPage() {
             <p>
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Lo pagado por almacenamiento no se gasta.</Anotacion> Va a una hucha común, el
                fondo de almacenamiento, y te lo devuelven si
-              borras el objeto. A 14 de noviembre de 2026 la devolución era <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} junta animar={false}>del 99,99 %</Anotacion>; <Anotacion tipo="underline" color="var(--coral)" animar={false}>si lees un 99 % en
+              borras el objeto. A 20 de diciembre de 2026 la devolución era <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} junta animar={false}>del 99,99 %</Anotacion>; <Anotacion tipo="underline" color="var(--coral)" animar={false}>si lees un 99 % en
               otra web, es un dato antiguo</Anotacion>, de los primeros artículos del propio proyecto. Por eso una operación
               puede salirte gratis, o incluso darte dinero: si liberas más de lo que ocupas, la devolución supera lo
               que pagas.
@@ -300,7 +333,14 @@ export default async function SuiPage() {
             </p>
           </div>
 
-          <GuideSuiComisiones />
+          <GuiaCaptura archivo="/capturas/sui/documentacion-gas-sui.webp">
+            La documentación oficial de Sui sobre las comisiones: cada operación paga el trabajo de ejecutarla y el
+            coste de guardar a largo plazo lo que crea o modifica. Esa segunda parte es la que te devuelven al borrar.
+          </GuiaCaptura>
+
+          <Practica titulo="¿Cuánto cuesta una operación en Sui?">
+            <GuideSuiComisiones />
+          </Practica>
 
           <div className="gbc-body" style={{ marginTop: 26 }}>
             <p>
@@ -318,18 +358,18 @@ export default async function SuiPage() {
 
           <div className="gbc-tabla-caja">
             <table className="gbc-tabla">
-              <thead><tr><th>Dato de la red</th><th>Valor, 14 de noviembre de 2026</th></tr></thead>
+              <thead><tr><th>Dato de la red</th><th>Valor, 20 de diciembre de 2026</th></tr></thead>
               <tbody>
-                <tr><td><strong>Fondo de almacenamiento</strong></td><td>2,76 millones de SUI, unos 1,9 millones de euros</td></tr>
-                <tr><td><strong>Operaciones en un día</strong></td><td>16,4 millones (época 1310, del 13 al 14 de noviembre)</td></tr>
-                <tr><td><strong>Comisiones de ese día</strong></td><td>7.498 SUI en total, unos 5.200 euros</td></tr>
+                <tr><td><strong>Fondo de almacenamiento</strong></td><td>2,70 millones de SUI, unos 1,5 millones de euros</td></tr>
+                <tr><td><strong>Operaciones en un día</strong></td><td>13,7 millones (época 1345, del 18 al 19 de diciembre)</td></tr>
+                <tr><td><strong>Comisiones de ese día</strong></td><td>3.141 SUI en total, unos 1.800 euros</td></tr>
                 <tr><td><strong>Precio de referencia del gas</strong></td><td>100 MIST por unidad de cálculo</td></tr>
               </tbody>
             </table>
           </div>
           <p className="gbc-fuente">
-            Parámetros del protocolo (versión 141) y resumen de la época 1310 leídos en la red principal por
-            GraphQL el 14 de noviembre de 2026. Fórmula de comisiones y 100 unidades por byte: documentación oficial
+            Parámetros del protocolo (versión 147) y resumen de la época 1345 leídos en la red principal por
+            GraphQL el 20 de diciembre de 2026. Fórmula de comisiones y 100 unidades por byte: documentación oficial
             sobre el gas. Euros al precio de CoinGecko de ese día.
           </p>
 
@@ -342,14 +382,17 @@ export default async function SuiPage() {
               una devolución, no un desbloqueo. Si nunca borras nada, ese dinero ya no vuelve.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 5 ── */}
-      <section id="zklogin" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Sin frase semilla</div>
-          <h2 className="gbc-title">¿Se puede entrar en Sui con una cuenta de Google? Así funciona zkLogin</h2>
+      <GuiaSeccion
+        id="zklogin"
+        n={5}
+        color="cielo"
+        rotulo="Sin frase semilla"
+        titulo="¿Se puede entrar en Sui con una cuenta de Google? Así funciona zkLogin"
+        enUnaLinea="Puedes tener una cartera de Sui con tu cuenta de Google, siempre que sepas quién guarda la sal; y desde diciembre de 2026 puedes firmar con claves poscuánticas."
+      >
           <div className="gbc-body">
             <p>
               Sí. La función se llama zkLogin y permite tener una dirección de Sui
@@ -384,15 +427,37 @@ export default async function SuiPage() {
               «1 de 2» con dos proveedores: si pierdes uno, entras con el otro.</p>
             </div>
           </Postit>
-          <p className="gbc-fuente">Proveedores, sal y recuperación: documentación oficial de zkLogin, consultada el 14 de noviembre de 2026.</p>
-        </div>
-      </section>
+          <p className="gbc-fuente">Proveedores, sal y recuperación: documentación oficial de zkLogin, consultada el 20 de diciembre de 2026.</p>
+
+          <div className="gbc-body" style={{ marginTop: 24 }}>
+            <h3 className="gbc-sub">Firmas preparadas para los ordenadores cuánticos</h3>
+            <p>
+              El 9 de diciembre de 2026 la Sui Foundation anunció que su red principal ya acepta firmas ML-DSA-65,
+              un estándar del NIST de <Termino slug="criptografia-poscuantica">criptografía poscuántica</Termino>.
+              Llegaron después de pasar por la red de pruebas en octubre y noviembre.
+            </p>
+            <p>
+              Lo útil para ti está en un detalle del diseño. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>Una cuenta puede cambiar su clave de firma sin cambiar de
+              dirección ni mover sus monedas.</Anotacion> En otras redes, protegerse obligará a enviar los fondos a una
+              dirección nueva. La propia fundación recuerda que la amenaza cuántica sigue siendo teórica: no tienes
+              que hacer nada hoy.
+            </p>
+          </div>
+          <GuiaCaptura archivo="/capturas/sui/firmas-poscuanticas-sui.webp">
+            El aviso de la Sui Foundation del 9 de diciembre de 2026: firmas poscuánticas activas en la red principal
+            y una hoja de ruta para el resto del protocolo.
+          </GuiaCaptura>
+      </GuiaSeccion>
 
       {/* ── 6 ── */}
-      <section id="cetus" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">La otra cara</div>
-          <h2 className="gbc-title">El hackeo de Cetus: ¿es Sui descentralizada si sus validadores pueden congelar fondos?</h2>
+      <GuiaSeccion
+        id="cetus"
+        n={6}
+        color="lila"
+        rotulo="La otra cara"
+        titulo="El hackeo de Cetus: ¿es Sui descentralizada si sus validadores pueden congelar fondos?"
+        enUnaLinea="En 2025 los validadores congelaron 162 millones robados a Cetus y luego los movieron sin la firma del ladrón: ayudó a las víctimas y demostró un poder."
+      >
           <div className="gbc-body">
             <p>
               Cetus era el mayor DEX de la red. El 22 de mayo de 2025, un atacante aprovechó un fallo en una biblioteca
@@ -423,6 +488,10 @@ export default async function SuiPage() {
             Votación, umbral y cartera de destino: blog oficial, 27 de mayo de 2025. Cifras congeladas y enviadas a
             Ethereum: The Block, 30 de mayo de 2025.
           </p>
+          <GuiaCaptura archivo="/capturas/sui/votacion-cetus-sui.webp">
+            El aviso oficial de la votación, publicado el 27 de mayo de 2025: Cetus pidió a la comunidad recuperar los
+            fondos congelados tras el hackeo. Votaron los validadores, con el peso de las monedas que respaldan.
+          </GuiaCaptura>
 
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>Hay dos formas de leerlo, y las dos son ciertas.</p>
@@ -432,25 +501,28 @@ export default async function SuiPage() {
             </ul>
             <p>
               La pregunta que deja es la que se hace a cualquier red: ¿quién puede cambiar las reglas, y cuánto le
-              cuesta ponerse de acuerdo? En Sui, a 14 de noviembre de 2026, la respuesta son 125 validadores. Para
+              cuesta ponerse de acuerdo? En Sui, a 20 de diciembre de 2026, la respuesta son 121 validadores. Para
               comparar: en Bitcoin, algo así exigiría poner de acuerdo a miles de <Termino slug="nodo">nodos</Termino> y <Termino slug="minero">mineros</Termino> repartidos por el
               mundo, y su <Termino slug="gobernanza">gobernanza</Termino> es lenta precisamente por eso.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 7 ── */}
-      <section id="token" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">La moneda</div>
-          <h2 className="gbc-title">Para qué sirve el token SUI: desbloqueos, reparto y staking</h2>
+      <GuiaSeccion
+        id="token"
+        n={7}
+        color="amarillo"
+        rotulo="La moneda"
+        titulo="Para qué sirve el token SUI: desbloqueos, reparto y staking"
+        enUnaLinea="Circula el 41,6 % de los SUI, cada mes se liberan unos 20 millones más y el staking rinde en torno al 1,3 % al año."
+      >
           <div className="gbc-body">
             <p>
               SUI tiene tres usos: pagar las comisiones, hacer <Termino slug="staking">staking</Termino> para
               asegurar la red y votar en las decisiones del protocolo. Su oferta tiene tope: nunca habrá más de 10.000
-              millones. Pero en noviembre de 2026 la <Termino slug="oferta-circulante">oferta circulante</Termino> era solo
-              {" "}<Anotacion tipo="circle" junta retraso={200}>el 41,4 %</Anotacion>, y el resto se va soltando en <Termino slug="liberacion-de-tokens">desbloqueos</Termino> mensuales.
+              millones. Pero en diciembre de 2026 la <Termino slug="oferta-circulante">oferta circulante</Termino> era solo
+              {" "}<Anotacion tipo="circle" junta retraso={200}>el 41,6 %</Anotacion>, y el resto se va soltando en <Termino slug="liberacion-de-tokens">desbloqueos</Termino> mensuales.
             </p>
             <h3 className="gbc-sub">Cómo se repartió</h3>
             <p>
@@ -466,18 +538,17 @@ export default async function SuiPage() {
               <tbody>
                 <tr><td><strong>Mayo de 2023</strong> (lanzamiento)</td><td>515 millones</td><td>5,1 %</td></tr>
                 <tr><td><strong>Mayo de 2024</strong></td><td>2.339 millones</td><td>23,4 %</td></tr>
-                <tr className="sui-fila-hoy"><td><strong>Noviembre de 2026</strong> (hoy)</td><td>4.139 millones</td><td>41,4 %</td></tr>
-                <tr><td><strong>Noviembre de 2027</strong></td><td>4.356 millones</td><td>43,6 %</td></tr>
-                <tr><td><strong>Noviembre de 2028</strong></td><td>4.539 millones</td><td>45,4 %</td></tr>
+                <tr className="sui-fila-hoy"><td><strong>Diciembre de 2026</strong> (hoy)</td><td>4.160 millones</td><td>41,6 %</td></tr>
+                <tr><td><strong>Diciembre de 2027</strong></td><td>4.372 millones</td><td>43,7 %</td></tr>
+                <tr><td><strong>Diciembre de 2028</strong></td><td>4.553 millones</td><td>45,5 %</td></tr>
                 <tr><td><strong>Mayo de 2030</strong> (último dato)</td><td>4.783 millones</td><td>47,8 %</td></tr>
               </tbody>
             </table>
           </div>
           <p className="gbc-fuente">
             Reparto: plan oficial de diciembre de 2022, recogido por CoinGecko. Circulación mes a mes: API oficial
-            de circulación enlazada desde la web oficial, consultada el 14 de noviembre de 2026; de 2027 en adelante
-            es su previsión. Próxima liberación: 1 de diciembre de
-            2026, según Tokenomist.
+            de circulación enlazada desde la web oficial, consultada el 20 de diciembre de 2026; de 2027 en adelante
+            es su previsión.
           </p>
 
           <div className="gbc-body" style={{ marginTop: 24 }}>
@@ -489,8 +560,8 @@ export default async function SuiPage() {
             </p>
             <p>
               <Anotacion tipo="bracket" lados="left" color="var(--azul)" relleno={[2, 6, 2, 6]} iteraciones={1}>Por eso importa distinguir la capitalización del <Termino slug="fdv">FDV</Termino>, el valor si todos
-              los SUI circularan ya.</Anotacion> Con el precio del 14 de noviembre de 2026, la primera eran unos 2.860 millones
-              de euros y el segundo, unos 6.920 millones.
+              los SUI circularan ya.</Anotacion> Con el precio del 20 de diciembre de 2026, la primera eran unos 2.380 millones
+              de euros y el segundo, unos 5.720 millones.
             </p>
           </div>
 
@@ -504,33 +575,34 @@ export default async function SuiPage() {
               recompensas de esa época.
             </p>
             <p>
-              Ahora la cuenta que casi nadie hace. En la época del 13 de noviembre de 2026 se repartieron 261.685 SUI
-              entre 7.072 millones en staking. <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} retraso={300}>Al año, eso da un 1,35 % bruto.</Anotacion> Con un validador que cobre un 10 %, te
-              queda en torno al 1,2 %. Casi todo sale de una subvención que baja un 10 % cada 90 épocas.
+              Ahora la cuenta que casi nadie hace. En la época del 18 de diciembre de 2026 se repartieron 257.327 SUI
+              entre 7.009 millones en staking. <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} retraso={300}>Al año, eso da un 1,34 % bruto.</Anotacion> Con un validador que cobre un 10 %, te
+              queda en torno al 1,2 %. Casi todo sale de una subvención que baja un 10 % cada 90 épocas; el próximo
+              recorte toca hacia mediados de enero de 2027.
             </p>
           </div>
 
           <div className="sui-cuenta">
             <div>
               <span>Lo que rinde el staking</span>
-              <strong>≈ 1,35 %</strong>
+              <strong>≈ 1,34 %</strong>
               <small>Bruto anual, antes de la comisión del validador</small>
             </div>
             <div className="es-contra">
               <span>Lo que crece la oferta circulante</span>
-              <strong>≈ 5,2 %</strong>
-              <small>De noviembre de 2026 a noviembre de 2027, según la previsión oficial</small>
+              <strong>≈ 5,1 %</strong>
+              <small>De diciembre de 2026 a diciembre de 2027, según la previsión oficial</small>
             </div>
           </div>
           <p className="gbc-fuente">
-            Cálculo propio con las recompensas de la época 1310, el stake total y la tasa de recorte de la
-            subvención leídos en la red el 14 de noviembre de 2026. Es una aproximación: baja con cada recorte de la
+            Cálculo propio con las recompensas de la época 1345, el stake total y la tasa de recorte de la
+            subvención leídos en la red el 20 de diciembre de 2026. Es una aproximación: baja con cada recorte de la
             subvención y cambia con el stake total.
           </p>
 
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
-              Fíjate en otro dato raro: hay más SUI en staking (7.072 millones) que en circulación (4.139). Es
+              Fíjate en otro dato raro: hay más SUI en staking (7.009 millones) que en circulación (4.160). Es
               posible porque buena parte de lo que aún no circula también está en staking. La reserva de la
               Sui Foundation, por ejemplo, cobra recompensas, según el blog oficial. Ese peso concentrado es
               el mismo que decide las votaciones, aunque en la de Cetus el de la Fundación quedó fuera.
@@ -542,19 +614,22 @@ export default async function SuiPage() {
             <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" semilla={9} retraso={300} />
             <div className="postit-titulo">El staking no compensa los desbloqueos</div>
             <div className="postit-cuerpo">
-              <p>Un 1,35 % al año protege tu peso frente a la subvención, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>pero no frente a los cerca de 20 millones de
-              SUI que se liberan cada mes</Anotacion>. Y nada de eso decide el precio: en noviembre de 2026 la moneda seguía un 86 % por
+              <p>Un 1,34 % al año protege tu peso frente a la subvención, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>pero no frente a los cerca de 20 millones de
+              SUI que se liberan cada mes</Anotacion>. Y nada de eso decide el precio: en diciembre de 2026 la moneda seguía un 89 % por
               debajo de su máximo de enero de 2025.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 8 ── */}
-      <section id="hacienda" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Desde España</div>
-          <h2 className="gbc-title">SUI y Hacienda: qué declarar si vives en España</h2>
+      <GuiaSeccion
+        id="espana"
+        n={8}
+        color="menta"
+        rotulo="Desde España"
+        titulo="Comprar SUI desde España y qué declarar a Hacienda"
+        enUnaLinea="Tener SUI no tributa; cobrar el staking y cambiarlo por otra moneda, sí. Se compra en euros en exchanges autorizados bajo MiCA."
+      >
           <div className="gbc-body">
             <p><SimboloEstudio tipo="exclamacion" color="naranja" margen semilla={9} /><Anotacion tipo="underline" color="var(--menta)" retraso={200}>Tener SUI guardado no tributa.</Anotacion> Lo que cuenta es lo que haces con él:</p>
             <ul>
@@ -564,19 +639,24 @@ export default async function SuiPage() {
             </ul>
             <p>
               Para comprar, usa un <Termino slug="exchange">exchange</Termino> autorizado en la Unión Europea bajo{" "}
-              <Termino slug="mica">MiCA</Termino>; la CNMV publica los que pueden operar en España. El método de
+              <Termino slug="mica">MiCA</Termino>; la CNMV publica los que pueden operar en España. Kraken, por
+              ejemplo, tiene par directo SUI/EUR: el 20 de diciembre de 2026 cotizaba a 0,57 euros. Si vas a hacer
+              staking, retira las monedas a una cartera de la red, como Slush, y delega desde ahí. El método de
               cálculo, los tramos y la forma de presentarlo están en la guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana"> fiscalidad de las criptomonedas en España</Link>.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 9 ── */}
-      <section id="riesgos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo que puede salir mal</div>
-          <h2 className="gbc-title">Los riesgos de Sui</h2>
+      <GuiaSeccion
+        id="riesgos"
+        n={9}
+        color="coral"
+        rotulo="Lo que puede salir mal"
+        titulo="Los riesgos de Sui"
+        enUnaLinea="Los riesgos principales son los desbloqueos, el poder concentrado en pocos validadores y los fallos de las aplicaciones."
+      >
           <div className="gbc-body">
             <ul>
               <li><strong>Los desbloqueos.</strong> <Anotacion tipo="underline" color="var(--coral)" retraso={200}>Cada mes entran unos 20 millones de SUI más en circulación</Anotacion>, y más de la mitad del total seguirá bloqueada en 2030. Son monedas nuevas que alguien puede vender.</li>
@@ -584,12 +664,35 @@ export default async function SuiPage() {
               <li><strong>Las aplicaciones fallan.</strong> Que Move evite ciertos errores no evita todos: Cetus perdió 223 millones por un fallo en su código.</li>
               <li><strong>zkLogin te ata a terceros.</strong> Si pierdes la sal o la cuenta del proveedor sin una vía de respaldo, pierdes la dirección.</li>
               <li><strong>La competencia.</strong> Solana, Ethereum, Aptos y otras redes buscan a los mismos usuarios y desarrolladores, y varias prometen lo mismo: rápida y barata.</li>
-              <li><strong>El precio.</strong> Su <Termino slug="volatilidad">volatilidad</Termino> es la de cualquier <Termino slug="altcoin">altcoin</Termino>: en noviembre de 2026 estaba un 86 % por debajo de su máximo de enero de 2025.</li>
+              <li><strong>El precio.</strong> Su <Termino slug="volatilidad">volatilidad</Termino> es la de cualquier <Termino slug="altcoin">altcoin</Termino>: en diciembre de 2026 estaba un 89 % por debajo de su máximo de enero de 2025, y un 59 % por debajo de hace un año.</li>
             </ul>
           </div>
           <DisclaimerRiesgo variante="general" />
+      </GuiaSeccion>
+
+      {/* ── 10 ── */}
+      <GuiaSeccion
+        id="preguntas"
+        n={10}
+        color="cielo"
+        rotulo="Dudas sueltas"
+        titulo="Preguntas frecuentes sobre Sui"
+      >
+        <div className="gbc-body sui-preguntas">
+          <h3>¿Sui y SUI son lo mismo?</h3>
+          <p>Sui es la red; SUI, su moneda. Con ella se pagan las comisiones, se hace staking y se vota.</p>
+          <h3>¿Cuántos SUI habrá?</h3>
+          <p>Como máximo 10.000 millones. El 20 de diciembre de 2026 circulaban 4.160 millones, el 41,6 %, y cada mes se liberan unos 20 millones más.</p>
+          <h3>¿Cuánto cuesta enviar SUI?</h3>
+          <p>Unos 0,0011 SUI, menos de una décima de céntimo. Si borras objetos que ya no usas, te devuelven el 99,99 % de lo que pagaste por guardarlos.</p>
+          <h3>¿Puedo perder mis SUI haciendo staking?</h3>
+          <p>No por la red: si el validador falla, como mucho pierdes las recompensas de esa época. Sí puedes perder por lo que haga el precio.</p>
+          <h3>¿Es seguro entrar con Google?</h3>
+          <p>Google no puede mover tus fondos, pero si pierdes la sal o la cuenta sin una vía de respaldo, pierdes la dirección. Pregunta quién guarda tu sal.</p>
+          <h3>¿Sui es descentralizada?</h3>
+          <p>Menos que Bitcoin o Ethereum. Tiene 121 validadores, y el caso Cetus demostró que, si se coordinan, pueden congelar y mover fondos.</p>
         </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio final ── */}
       <GuiaAnuncio producto="cursos" estado={d.estado} />

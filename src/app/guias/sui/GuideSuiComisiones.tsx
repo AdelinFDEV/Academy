@@ -8,8 +8,8 @@ import Tecla from "@/components/cuaderno/Tecla";
  * Lo que cuesta una operación en Sui, con la fórmula del protocolo:
  * cálculo + almacenamiento − devolución.
  *
- * Parámetros leídos en la red principal por GraphQL el 14-11-2026 (versión de
- * protocolo 141, época 1311):
+ * Parámetros leídos en la red principal por GraphQL el 20-12-2026 (versión de
+ * protocolo 147, época 1346):
  *   · precio de referencia del gas: 100 MIST por unidad de cálculo
  *   · `storage_gas_price`: 76 MIST por unidad de almacenamiento
  *   · 100 unidades de almacenamiento por byte (documentación oficial)
@@ -49,7 +49,7 @@ export default function GuideSuiComisiones() {
   const [crea, setCrea] = useState("260");
   const [libera, setLibera] = useState("130");
   const [unidades, setUnidades] = useState(1_000);
-  const [precio, setPrecio] = useState("0,69");
+  const [precio, setPrecio] = useState("0,57");
 
   const elegir = (e: Ejemplo) => {
     setEjemplo(e.id);
@@ -69,7 +69,7 @@ export default function GuideSuiComisiones() {
 
   return (
     <div className="sui-calc">
-      <p className="sui-calc-titulo">Calculadora de comisiones en Sui</p>
+      <p className="sui-calc-ayuda-cab">Elige una operación o pon tus bytes</p>
 
       <div className="sui-calc-ejemplos" role="group" aria-label="Elige un ejemplo">
         {EJEMPLOS.map((e) => (
@@ -142,7 +142,7 @@ export default function GuideSuiComisiones() {
       <p className="sui-calc-nota">
         Si algún día borras lo que creas ahora, recuperas {sui(futura)} SUI. El cálculo se cobra por tramos:
         el mínimo son 1.000 unidades, y una operación sencilla no pasa de ahí. Ejemplos orientativos, con los
-        parámetros de la red principal del 14 de noviembre de 2026; la devolución asume que lo liberado se guardó
+        parámetros de la red principal del 20 de diciembre de 2026; la devolución asume que lo liberado se guardó
         al mismo precio que hoy.
       </p>
     </div>

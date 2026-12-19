@@ -55,6 +55,12 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 - [ ] **Canton, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`daml`, `repo`, `token-de-deposito` y `capa-1`). Hedera y Quant la enlazan desde sus borradores. Después, `npm run check:seo -- guias/canton "qué es canton network"`.
 - [ ] **Canton, al revisarla**: `OFERTA_HOY` y `FECHA_HOY` de `GuideCantonEmision`, el ritmo real de emisión del texto y del quiz, y si JPM Coin ya funciona en Canton.
 
+**Sui** se rehízo y reauditó el 20-12-2026 con el mismo método (la red por GraphQL, porque su JSON-RPC pública ya no responde: protocolo, gas, validadores, staking, época y fondo de almacenamiento; API oficial de circulación; CoinGecko y Kraken; firmas poscuánticas del 09-12-2026; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-sui-hoja-de-datos.md`. No se creó ninguna ficha.
+
+- [ ] **Sui: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Sui, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`modelo-de-objetos`, `lenguaje-move`, `finalidad` y `multifirma`). Después, `npm run check:seo -- guias/sui "qué es sui"`.
+- [ ] **Sui, al revisarla**: el recorte de la subvención (hacia el 12-01-2027) baja el rendimiento del staking del texto, del recuadro y del quiz; `useState("0,57")` de `GuideSuiComisiones`.
+
 ### 00s. Tanda 2 de borradores (NEAR, Bitcoin Cash y Avalanche), rehechos el 19-12-2026: lo que queda
 
 **NEAR** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (la red por su RPC: suministro, inflación, fragmentos, bloque, validadores y almacenamiento; CoinGecko; explorador de NEAR Intents; blog oficial; notas de nearcore; API de las plataformas; secciones nuevas de España y preguntas; tres capturas). La hoja de datos, en `informes/guia-near-hoja-de-datos.md`. No se creó ninguna ficha.
