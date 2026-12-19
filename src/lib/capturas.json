@@ -101,6 +101,45 @@
     "alto": 1566,
     "alt": "Publicación de Solana en X del 3 de diciembre de 2026 anunciando la seguridad poscuántica de los activos antes del 31 de marzo de 2027"
   },
+  "/capturas/stellar/cryptonomist-fondos-tokenizados-stellar.webp": {
+    "guia": "stellar",
+    "fuente": "https://en.cryptonomist.ch/2026/12/19/stellar-tokenized-funds-growth/",
+    "titulo": "Stellar Tokenized Funds Growth Hits $5.04 Billion Value",
+    "capturada": "2026-12-19",
+    "ancho": 1360,
+    "alto": 277,
+    "selector": "h1",
+    "alt": "Titular de The Cryptonomist del 19 de diciembre de 2026 sobre los 5.040 millones de dólares en fondos tokenizados en Stellar"
+  },
+  "/capturas/stellar/panel-plan-poscuantico.webp": {
+    "guia": "stellar",
+    "fuente": "https://dashboard.stellar.org/",
+    "titulo": "Stellar Network Dashboard",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 438,
+    "selector": "#main section:nth-of-type(1)",
+    "alt": "Panel oficial de Stellar con su plan poscuántico en tres etapas: la primera, activa desde noviembre de 2026"
+  },
+  "/capturas/stellar/panel-suministro-lumens.webp": {
+    "guia": "stellar",
+    "fuente": "https://dashboard.stellar.org/",
+    "titulo": "Stellar Network Dashboard",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 269,
+    "selector": "#main section:nth-of-type(3)",
+    "alt": "Panel oficial de Stellar: 50.000 millones de XLM en total, de los que unos 14.300 millones no circulan"
+  },
+  "/capturas/stellar/rwaxyz-activos-reales-stellar.webp": {
+    "guia": "stellar",
+    "fuente": "https://app.rwa.xyz/networks/stellar",
+    "titulo": "RWA.xyz | Stellar",
+    "capturada": "2026-12-19",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Panel de RWA.xyz con los activos reales emitidos en Stellar"
+  },
   "/capturas/tron/tether-t3-450-millones-congelados.webp": {
     "guia": "tron",
     "fuente": "https://tether.io/news/450-million-frozen-and-counting-t3-financial-crime-unit-continues-global-crackdown-on-illicit-crypto-flows/",

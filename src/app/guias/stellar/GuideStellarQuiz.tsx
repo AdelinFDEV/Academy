@@ -2,6 +2,7 @@
 
 import GuideQuizBase, { type PreguntaQuiz } from "@/components/GuideQuizBase";
 
+/** Cifras a 19-12-2026 (informes/guia-stellar-hoja-de-datos.md). Al revisar la guía, se revisan aquí. */
 const PREGUNTAS: PreguntaQuiz[] = [
   {
     q: "Creas una cartera de Stellar y un amigo te envía 0,3 XLM para probar. ¿Qué pasa?",
@@ -43,15 +44,15 @@ const PREGUNTAS: PreguntaQuiz[] = [
     exp: "En Stellar nadie compite por validar y no hay recompensas. La inflación del 1 % se eliminó en 2019. Si alguien ofrece rendimiento por XLM, lo paga una empresa, con su riesgo.",
   },
   {
-    q: "¿Qué hizo la fundación de Stellar con las monedas en noviembre de 2019?",
+    q: "En diciembre de 2026, ¿cuál es el uso de Stellar que más dinero mueve?",
     opts: [
-      "Creó 50.000 millones nuevos",
-      "Las repartió todas entre los usuarios",
-      "Destruyó unos 55.000 millones, más de la mitad de las que existían",
-      "Las vendió a Ripple",
+      "Las stablecoins, con más de 80.000 millones de dólares",
+      "Los fondos de inversión convertidos en fichas, con unos 5.000 millones",
+      "El staking de XLM",
+      "La minería de XLM",
     ],
-    ok: 2,
-    exp: "La oferta total pasó de unos 105.000 millones a unos 50.000 millones, y no se crearán más. Cerca de un tercio de lo que queda sigue en manos de la fundación.",
+    ok: 1,
+    exp: "Stellar guarda más de 5.000 millones de dólares en fondos tokenizados, el mayor de ellos en euros, y apenas 554 millones en stablecoins. No hay minería ni staking en la red.",
   },
 ];
 
