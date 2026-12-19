@@ -9,10 +9,11 @@ import { useState } from "react";
  *   · El servicio de staking se queda una comisión sobre la recompensa.
  *   · Se capitaliza una vez al año (la red paga en cada ronda: es aproximado).
  *
- * Valores de partida, medidos el 14-11-2026: inflación 3,9 % (recompensa de
- * 1,7 + 1 GRAM por bloque, configuración 14, con bloques cada 0,41 s sobre
- * 5.284 millones de monedas) y 23,6 % de la oferta en staking (Staking
- * Rewards: 3,95 % y 23,56 %). Al revisar la guía, se comprueban.
+ * Valores de partida, medidos el 20-12-2026: inflación 4,0 % (recompensa de
+ * 1,7 + 1 GRAM por bloque, configuración 14, con un bloque cada 0,405 s sobre
+ * 5.304 millones de monedas: unos 210 millones nuevos al año) y un 23 % de la
+ * oferta en staking (Staking Rewards da un 22,6 %; Coinbase, entre un 27 y
+ * un 28 %). Al revisar la guía, se comprueban.
  */
 const num = (n: number, dec: number) =>
   n.toLocaleString("es-ES", { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -22,8 +23,8 @@ const signo = (n: number, dec: number) => `${n >= 0 ? "+" : "−"}${num(Math.abs
 export default function GuideGramStaking() {
   const [cantidad, setCantidad] = useState("1000");
   const [anios, setAnios] = useState(3);
-  const [inflacion, setInflacion] = useState(3.9);
-  const [enStaking, setEnStaking] = useState(24);
+  const [inflacion, setInflacion] = useState(4);
+  const [enStaking, setEnStaking] = useState(23);
   const [comision, setComision] = useState(0);
 
   const q = Math.min(Math.max(Number(cantidad.replace(/\./g, "").replace(",", ".")) || 0, 0), 1e10);
@@ -39,7 +40,7 @@ export default function GuideGramStaking() {
 
   return (
     <div className="gram-calc">
-      <p className="gram-calc-titulo">Staking o quieto: qué pasa con tu parte de la red</p>
+      <p className="gram-calc-ayuda">Mueve los controles y compara</p>
 
       <div className="gram-calc-campos">
         <label htmlFor="gram-cantidad">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CalendarClock, Snowflake } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -10,6 +11,10 @@ import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
 import Termino from "@/components/Termino";
+import PanelDatos from "@/components/guias/PanelDatos";
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
+import GuiaCaptura from "@/components/guias/GuiaCaptura";
+import Practica from "@/components/guias/Practica";
 import Anotacion from "@/components/cuaderno/Anotacion";
 import Postit from "@/components/cuaderno/Postit";
 import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
@@ -19,8 +24,8 @@ import GuideGramQuiz from "./GuideGramQuiz";
 import "./toncoin.css";
 
 /**
- * Guía «Qué es Toncoin (ahora Gram)» (14-11-2026). Consulta objetivo: «qué es
- * toncoin». El slug es `toncoin` y no `gram` a propósito: la gente sigue
+ * Guía «Qué es Toncoin (ahora Gram)» (14-11-2026; revisada a fondo el
+ * 20-12-2026). Consulta objetivo: «qué es toncoin». El slug es `toncoin` y no `gram` a propósito: la gente sigue
  * buscando el nombre viejo, y «gram» a secas compite con la unidad de peso.
  *
  * Lo que tiene y las demás no: el cambio de nombre explicado con lo que debe
@@ -31,7 +36,8 @@ import "./toncoin.css";
  *
  * Al revisarla: precio y capitalización (CoinGecko), inflación y parte en
  * staking, número de validadores y de fragmentos, estado del caso Durov en
- * Francia y lo que haya pasado con las monedas descongeladas.
+ * Francia y lo que haya pasado con las monedas descongeladas. Datos y
+ * fuentes: informes/guia-toncoin-hoja-de-datos.md.
  */
 export const metadata: Metadata = {
   alternates: { canonical: "/guias/toncoin" },
@@ -57,6 +63,7 @@ const SECCIONES = [
   { id: "oferta", label: "Quién la tiene" },
   { id: "espana", label: "En España" },
   { id: "riesgos", label: "Riesgos" },
+  { id: "preguntas", label: "Preguntas" },
   { id: "quiz", label: "Quiz" },
 ];
 
@@ -96,14 +103,18 @@ export default async function ToncoinPage() {
           tienes los mismos Gram sin hacer nada</Anotacion>. Sirve para pagar comisiones, hacer staking y comprar dentro de
           Telegram, y su valor depende mucho de lo que decida la empresa de Pavel Durov.
         </p>
-        <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos de red medidos ese día</p>
+        <p className="gbc-revisado">Revisada el <strong>20 de diciembre de 2026</strong> · Datos de red medidos ese día</p>
       </header>
 
       {/* ── 1 ── */}
-      <section id="que-es" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Lo básico</div>
-          <h2 className="gbc-title">Qué es Toncoin y por qué ahora se llama Gram</h2>
+      <GuiaSeccion
+        id="que-es"
+        n={1}
+        color="cielo"
+        rotulo="Lo básico"
+        titulo="Qué es Toncoin y por qué ahora se llama Gram"
+        enUnaLinea="Toncoin es la moneda de la red TON, nacida en Telegram, y desde junio de 2026 se llama Gram; si tenías TON, no tienes que hacer nada."
+      >
           <div className="gbc-body">
             <p>
               TON es una <Termino slug="capa-1">capa 1</Termino>: una <Termino slug="blockchain">blockchain</Termino>{" "}
@@ -129,9 +140,14 @@ export default async function ToncoinPage() {
               La red sigue llamándose TON, o The Open Network. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Lo que cambió el 15 de junio a las 12:00 UTC fue el
               nombre de la moneda, su ticker y su logotipo.</Anotacion> Exchanges, carteras y webs de datos tuvieron hasta el 22
               de junio para actualizarse, y durante tres meses podían mostrarla como «Gram (prev. Toncoin)», que es
-              como la sigue listando CoinGecko en noviembre de 2026.
+              como la sigue listando CoinGecko en diciembre de 2026.
             </p>
           </div>
+          <GuiaCaptura archivo="/capturas/toncoin/durov-cambio-nombre-gram.webp" estrecha>
+            El anuncio de Pavel Durov en su canal, el 1 de junio de 2026: la moneda de TON pasa a llamarse Gram, el
+            nombre del documento técnico original, y la red sigue llamándose TON. Lo presentó como el paso 4 de 7 de
+            su plan.
+          </GuiaCaptura>
           <Postit color="coral" giro={1.5}>
             <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
             <div className="postit-titulo">Si tenías TON, no tienes que hacer nada</div>
@@ -144,14 +160,17 @@ export default async function ToncoinPage() {
               </p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 2 ── */}
-      <section id="historia" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">De dónde viene</div>
-          <h2 className="gbc-title">De Gram a Toncoin y vuelta a Gram: la historia en once fechas</h2>
+      <GuiaSeccion
+        id="historia"
+        n={2}
+        color="lila"
+        rotulo="De dónde viene"
+        titulo="De Gram a Toncoin y vuelta a Gram: la historia en once fechas"
+        enUnaLinea="Telegram la creó en 2018, la SEC la tumbó en 2020, la comunidad la relanzó y en 2026 Telegram volvió a tomar el mando."
+      >
           <div className="gbc-body">
             <p>
               La moneda ha dado una vuelta completa. Nació como el proyecto estrella de Telegram, Estados Unidos
@@ -159,14 +178,21 @@ export default async function ToncoinPage() {
               el mando y le ha devuelto el nombre de origen.
             </p>
           </div>
-          <ol className="gram-hitos">
-            {HITOS.map((h) => (
-              <li key={h.fecha}>
-                <span className="gram-hito-fecha">{h.fecha}</span>
-                <p>{h.texto}</p>
-              </li>
-            ))}
-          </ol>
+          <PanelDatos
+            color="lila"
+            icono={<CalendarClock size={20} strokeWidth={2.6} />}
+            rotulo="De 2018 a hoy"
+            titulo="La historia de la moneda en once fechas"
+          >
+            <ol className="gram-hitos gbc-pasteles">
+              {HITOS.map((h) => (
+                <li key={h.fecha}>
+                  <span className="gram-hito-fecha">{h.fecha}</span>
+                  <p>{h.texto}</p>
+                </li>
+              ))}
+            </ol>
+          </PanelDatos>
           <p className="gbc-fuente">
             Fuentes: comunicados de la SEC de octubre de 2019 y del 26 de junio de 2020. Canal oficial de Pavel
             Durov, mensajes del 12-05-2020, 14-09-2023, 21-01-2025, 09-04-2026, 04-05-2026 y 31-08-2026. Canal
@@ -179,6 +205,12 @@ export default async function ToncoinPage() {
               y que <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>eso la convertía en un valor</Anotacion>. Telegram devolvió el dinero y se apartó. Entre 2020 y 2026, la
               red de Toncoin la impulsó la TON Foundation, una fundación independiente con sede en Suiza.
             </p>
+          </div>
+          <GuiaCaptura archivo="/capturas/toncoin/durov-fin-proyecto-2020.webp" estrecha>
+            El mensaje de Durov del 12 de mayo de 2020: Telegram abandona su proyecto de blockchain, el que iba a
+            emitir una moneda llamada Gram. Seis años después, el nombre volvió.
+          </GuiaCaptura>
+          <div className="gbc-body">
             <p>
               Ese reparto de papeles terminó en mayo de 2026. Durov anunció que <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Telegram sustituía a la fundación
               como «fuerza motriz» de la red y se convertía en su mayor validador</Anotacion>. Lo presentó como el tercero de
@@ -186,14 +218,17 @@ export default async function ToncoinPage() {
               de nombre fue el cuarto.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 3 ── */}
-      <section id="telegram" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">La relación con Telegram</div>
-          <h2 className="gbc-title">Qué tiene que ver Toncoin con Telegram, y qué cartera te conviene</h2>
+      <GuiaSeccion
+        id="telegram"
+        n={3}
+        color="amarillo"
+        rotulo="La relación con Telegram"
+        titulo="Qué tiene que ver Toncoin con Telegram, y qué cartera te conviene"
+        enUnaLinea="Telegram usa la red para casi todo su dinero, y te deja elegir entre una cartera con custodia y la Gram Wallet, en la que la clave es tuya."
+      >
           <div className="gbc-body">
             <p>
               Más que ninguna otra criptomoneda con una empresa. TON no es Telegram, pero desde enero de 2025 es su
@@ -230,9 +265,13 @@ export default async function ToncoinPage() {
           </div>
           <p className="gbc-fuente">
             Canal de Pavel Durov, 31 de agosto de 2026: la Gram Wallet empezó a llegar a «un grupo selecto» de
-            usuarios. En noviembre escribió que se habían activado más de un millón en 48 horas. El detalle
+            usuarios. El 11 de noviembre escribió que se habían activado más de un millón en 48 horas. El detalle
             del modelo 721 está más abajo, en la sección de España.
           </p>
+          <GuiaCaptura archivo="/capturas/toncoin/durov-gram-wallet.webp" estrecha>
+            El aviso del 31 de agosto de 2026: la Gram Wallet, sin custodia, empieza a llegar a un grupo de usuarios
+            de Telegram. Los validadores aprobaron el contrato que la hace funcionar.
+          </GuiaCaptura>
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
               Ninguna de las dos es la buena para todo el mundo. La <Termino slug="autocustodia">autocustodia</Termino>{" "}
@@ -241,17 +280,20 @@ export default async function ToncoinPage() {
               antes de recibir nada</Anotacion>, porque Telegram no puede devolvértela.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
       <GuiaAnuncio producto="portfolio" variante="compacto" estado={d.estado} />
 
       {/* ── 4 ── */}
-      <section id="red" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Por dentro</div>
-          <h2 className="gbc-title">Cómo funciona la red TON: fragmentos que se abren solos y validadores</h2>
+      <GuiaSeccion
+        id="red"
+        n={4}
+        color="menta"
+        rotulo="Por dentro"
+        titulo="Cómo funciona la red TON: fragmentos que se abren solos y validadores"
+        enUnaLinea="Una cadena maestra coordina, las de trabajo se parten en fragmentos según la demanda, y 390 validadores cierran un bloque cada 0,4 segundos."
+      >
           <div className="gbc-body">
             <p>
               TON funciona con <Termino slug="prueba-de-participacion">prueba de participación</Termino>: en vez de
@@ -263,24 +305,25 @@ export default async function ToncoinPage() {
               Cada cadena de trabajo puede partirse en fragmentos cuando se satura y volver a juntarse cuando baja
               la carga. Es el <Termino slug="sharding">sharding</Termino> dinámico, y la diferencia con otras redes
               fragmentadas, como <Link href="/guias/near">NEAR</Link>, es que <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>aquí el número de fragmentos no está
-              fijado: lo decide la demanda de cada momento</Anotacion>. El 14 de noviembre de 2026, con poco tráfico, la cadena
-              principal de trabajo funcionaba con un solo fragmento.
+              fijado: lo decide la demanda de cada momento</Anotacion>. El 20 de diciembre de 2026, con poco tráfico, la cadena
+              principal de trabajo seguía funcionando con un solo fragmento, que pedía juntarse y no partirse.
             </p>
           </div>
           <div className="gbc-tabla-caja">
             <table className="gbc-tabla">
               <thead><tr><th>Dato</th><th>Valor</th><th>De dónde sale</th></tr></thead>
               <tbody>
-                <tr><td><strong>Un bloque cada</strong></td><td>0,41 segundos</td><td>200.000 bloques de la cadena maestra en 82.592 s</td></tr>
+                <tr><td><strong>Un bloque cada</strong></td><td>0,405 segundos</td><td>200.000 bloques de la cadena maestra en 81.019 s</td></tr>
                 <tr><td><strong>Comisión de un envío</strong></td><td>0,00039 GRAM, fija</td><td>Durov, mayo de 2026</td></tr>
-                <tr><td><strong>Validadores elegidos</strong></td><td>380, con un máximo de 400</td><td>Configuración de la red</td></tr>
-                <tr><td><strong>Mínimo para validar</strong></td><td>300.000 GRAM; el validador elegido más pequeño tenía unos 770.000</td><td>Configuración de la red y lista de validadores</td></tr>
+                <tr><td><strong>Validadores elegidos</strong></td><td>390, con un máximo de 400</td><td>Configuración de la red</td></tr>
+                <tr><td><strong>Mínimo para validar</strong></td><td>300.000 GRAM; el validador elegido más pequeño tenía unos 720.700</td><td>Configuración de la red y lista de validadores</td></tr>
+                <tr><td><strong>Bloqueado en la ronda en curso</strong></td><td>702 millones de GRAM, el 13 % de las monedas</td><td>Contrato del elector</td></tr>
                 <tr><td><strong>Duración de cada <Termino slug="epoca">turno</Termino></strong></td><td>Unas 18 horas</td><td>Configuración de la red</td></tr>
               </tbody>
             </table>
           </div>
           <p className="gbc-fuente">
-            Medido el 14 de noviembre de 2026 en la configuración pública de la red (parámetros 15, 16, 17 y 34)
+            Medido el 20 de diciembre de 2026 en la configuración pública de la red (parámetros 15, 16, 17 y 34)
             y en su cadena maestra, a través de la interfaz pública de tonapi. La documentación de TON fija el salto de
             abril de 2026 en un bloque cada 2,5 segundos antes y unos 0,4 después.
           </p>
@@ -291,27 +334,31 @@ export default async function ToncoinPage() {
               sección siguiente.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 5 ── */}
-      <section id="staking" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">El rendimiento, sin trampa</div>
-          <h2 className="gbc-title">¿Cuánto da el staking de Toncoin, y de dónde sale?</h2>
+      <GuiaSeccion
+        id="staking"
+        n={5}
+        color="cielo"
+        rotulo="El rendimiento, sin trampa"
+        titulo="¿Cuánto da el staking de Toncoin, y de dónde sale?"
+        enUnaLinea="El staking rinde en torno al 15-17 % porque la red emite cerca de un 4 % al año y lo reparte entre menos de un cuarto de las monedas."
+      >
           <div className="gbc-body">
             <p>
-              En noviembre de 2026, alrededor de un <Anotacion tipo="circle" retraso={200} junta>17 % anual</Anotacion> en monedas, según Staking Rewards. Antes de 2026
-              rondaba el 4-5 %. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={600}>La subida no salió de ningún negocio: salió de los bloques más rápidos.</Anotacion> La red paga
+              En diciembre de 2026, <Anotacion tipo="circle" retraso={200} junta>entre un 15 y un 17 % anual</Anotacion> en monedas: Tonstakers anuncia hasta un 15 % y Staking
+              Rewards da algo más de un 17 %. Antes de 2026 rondaba el 4-5 %. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={600}>La subida no salió de ningún negocio: salió de los bloques más rápidos.</Anotacion> La red paga
               1,7 GRAM por cada bloque de la cadena maestra y 1 por cada bloque de trabajo, la misma cantidad de
               siempre. Al producir unas seis veces más bloques, crea unas seis veces más monedas.
             </p>
             <p>
-              La cuenta es sencilla. Con un bloque cada 0,41 segundos, salen unos 206 millones de monedas nuevas al
-              año sobre 5.284 millones: una <Termino slug="inflacion">inflación</Termino> cercana al 3,9 %. Antes de 2026, los servicios de
+              La cuenta es sencilla. Con un bloque cada 0,405 segundos, salen unos 210 millones de monedas nuevas al
+              año sobre 5.304 millones: una <Termino slug="inflacion">inflación</Termino> cercana al 4 %. Antes de 2026, los servicios de
               staking la daban en torno al 0,6 %, y la misma cuenta con un bloque cada 2,5 segundos da algo más
-              de eso: la emisión se ha multiplicado por seis. Esas monedas se reparten entre el 23,6 % de la oferta
-              que está en staking. Por eso el rendimiento es tan alto: 3,9 dividido entre 0,236 da algo más de un 16 %.
+              de eso: la emisión se ha multiplicado por seis. Esas monedas se reparten entre la parte de la oferta
+              que está en staking, en torno a un 23 %. Por eso el rendimiento es tan alto: 4 dividido entre 0,23 da
+              algo más de un 17 %, antes de la comisión del servicio.
             </p>
             <p>
               <SimboloEstudio tipo="exclamacion" color="coral" margen semilla={6} animar={false} />
@@ -322,12 +369,14 @@ export default async function ToncoinPage() {
             </p>
           </div>
 
-          <GuideGramStaking />
+          <Practica titulo="Staking o quieto: ¿qué pasa con tu parte de la red?">
+            <GuideGramStaking />
+          </Practica>
 
           <div className="gbc-body" style={{ marginTop: 26 }}>
             <p>
-              Pon 1.000 Gram, una emisión del 3,9 % y un 24 % de la oferta en staking. A tres años, sin comisiones,
-              acabas con unos 1.570 Gram y tu parte de la red crece un 40 %. Si no haces nada,
+              Pon 1.000 Gram, una emisión del 4 % y un 23 % de la oferta en staking. A tres años, sin comisiones,
+              acabas con unos 1.620 Gram y tu parte de la red crece un 44 %. Si no haces nada,
               sigues con 1.000 y tu parte baja un 11 %. Ninguna de las dos cifras dice nada del precio: <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>si la
               moneda cae, puedes tener más Gram y menos euros</Anotacion>.
             </p>
@@ -343,26 +392,31 @@ export default async function ToncoinPage() {
             </p>
           </div>
           <p className="gbc-fuente">
-            Rendimiento, inflación y parte en staking: Staking Rewards, 14 de noviembre de 2026 (16,6 %, 3,95 % y
-            23,56 %). La inflación de antes de 2026: documentación de staking de Blockdaemon y de Tonstakers. Recompensa por bloque: parámetro 14 de la configuración de la red. Formas de delegar y
+            Emisión: cálculo propio con la recompensa por bloque (parámetro 14 de la configuración de la red) y el
+            ritmo de bloques medido el 20 de diciembre de 2026. Rendimiento y parte en staking: Tonstakers y Staking
+            Rewards, diciembre de 2026; Coinbase da una parte en staking mayor, de un 27-28 %, y con ella el
+            rendimiento baja. La inflación de antes de 2026: documentación de staking de Blockdaemon y de Tonstakers. Formas de delegar y
             mínimos: documentación oficial de TON.
           </p>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 6 ── */}
-      <section id="oferta" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Concentración</div>
-          <h2 className="gbc-title">Quién tiene los Gram: la mitad de la oferta no circula</h2>
+      <GuiaSeccion
+        id="oferta"
+        n={6}
+        color="lila"
+        rotulo="Concentración"
+        titulo="Quién tiene los Gram: la mitad de la oferta no circula"
+        enUnaLinea="Algo más de la mitad de los Gram circula, y unos 1.081 millones congelados pueden moverse desde el 21 de febrero de 2027."
+      >
           <div className="gbc-body">
             <p>
-              Existen unos 5.284 millones de monedas, pero CoinGecko solo cuenta como{" "}
-              <Termino slug="oferta-circulante">oferta circulante</Termino> 2.857 millones, <Anotacion tipo="circle" retraso={200} junta>el 54 %</Anotacion>. Con un precio
-              de 1,05 dólares, eso da una <Termino slug="market-cap">capitalización</Termino> de unos 3.000 millones,
-              en el puesto 31 del mercado, a 14 de noviembre de 2026. El{" "}
+              Existen unos 5.304 millones de monedas, pero CoinGecko solo cuenta como{" "}
+              <Termino slug="oferta-circulante">oferta circulante</Termino> 2.927 millones, <Anotacion tipo="circle" retraso={200} junta>el 55 %</Anotacion>. Con un precio
+              de 0,72 euros (0,77 dólares), eso da una <Termino slug="market-cap">capitalización</Termino> de unos 2.110
+              millones de euros, en el puesto 38 del mercado, a 20 de diciembre de 2026. El{" "}
               <Termino slug="ath">máximo histórico</Termino> de Toncoin fue de 8,25 dólares, el 14 de junio de 2024:
-              el precio actual está <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>un 87 % por debajo</Anotacion>.
+              el precio actual está <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>un 91 % por debajo</Anotacion>.
             </p>
             <p>
               Casi todas las monedas se repartieron entre 2020 y 2022 por{" "}
@@ -373,20 +427,27 @@ export default async function ToncoinPage() {
               con esos mineros. Lo que no se discute son tres datos públicos:
             </p>
           </div>
-          <div className="gram-datos">
-            <div>
-              <strong>1.081 millones</strong>
-              <p>de monedas en 171 carteras de los primeros mineros, congeladas por votación de los validadores en febrero de 2023. Nunca habían hecho un envío.</p>
-            </div>
-            <div>
-              <strong><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} retraso={300} junta>21-02-2027</Anotacion></strong>
-              <p>es el día en que esas carteras pueden volver a moverse, a las 09:00 UTC. Son cerca de una quinta parte de todas las monedas.</p>
-            </div>
-            <div>
-              <strong>≈ 10 %</strong>
-              <p>de la oferta es el tope que Telegram dijo en 2024 que quería mantener: vendería el excedente a inversores con bloqueos de uno a cuatro años.</p>
-            </div>
-          </div>
+          <PanelDatos
+            color="lila"
+            icono={<Snowflake size={20} strokeWidth={2.6} />}
+            rotulo="Lo que no circula"
+            titulo="Tres datos de la oferta que conviene saber"
+          >
+            <ul className="gram-datos gbc-pasteles">
+              <li>
+                <strong>1.081 millones</strong>
+                <p>de monedas en 171 carteras de los primeros mineros, congeladas por votación de los validadores en febrero de 2023. Nunca habían hecho un envío.</p>
+              </li>
+              <li>
+                <strong><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} retraso={300} junta>21-02-2027</Anotacion></strong>
+                <p>es el día en que esas carteras pueden volver a moverse, a las 09:00 UTC. Son cerca de una quinta parte de todas las monedas.</p>
+              </li>
+              <li>
+                <strong>≈ 10 %</strong>
+                <p>de la oferta es el tope que Telegram dijo en 2024 que quería mantener: vendería el excedente a inversores con bloqueos de uno a cuatro años.</p>
+              </li>
+            </ul>
+          </PanelDatos>
           <p className="gbc-fuente">
             Congelación: canal oficial de The Open Network, mensaje con el resultado de la votación (febrero de
             2023, con el 91,75 % a favor). Análisis de Whiterabbit: ForkLog, 30 de marzo de 2023. Tope del 10 %: canal de Pavel Durov, 29 de febrero de 2024. Precio, oferta y máximo: CoinGecko.
@@ -399,14 +460,17 @@ export default async function ToncoinPage() {
               <Termino slug="liberacion-de-tokens">liberación de tokens</Termino>.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 7 ── */}
-      <section id="espana" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Desde España</div>
-          <h2 className="gbc-title">Toncoin en España: Hacienda, MiCA y la cartera de Telegram</h2>
+      <GuiaSeccion
+        id="espana"
+        n={7}
+        color="amarillo"
+        rotulo="Desde España"
+        titulo="Toncoin en España: Hacienda, MiCA y la cartera de Telegram"
+        enUnaLinea="El cambio de nombre no tributa; el staking y las ventas, sí. Y un saldo en una cartera con custodia cuenta para el modelo 721."
+      >
           <div className="gbc-body">
             <p>
               <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El cambio de nombre no se declara.</Anotacion></strong> Para Hacienda, lo que tributa es vender o
@@ -433,33 +497,60 @@ export default async function ToncoinPage() {
               sueltas. Regula a las empresas que las venden o las guardan. Desde el 1 de julio de 2026 no queda
               periodo transitorio en ningún país de la UE: <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>quien te ofrezca Gram desde España necesita su
               autorización</Anotacion>. Compruébalo en el registro de la CNMV o en el de ESMA antes de mandar dinero, sobre todo
-              si la oferta te llega por un canal o un bot de Telegram.
+              si la oferta te llega por un canal o un bot de Telegram. Kraken, por ejemplo, la tiene en par directo con
+              el euro, todavía con su ticker viejo, TON: el 20 de diciembre de 2026 cotizaba a 0,72 euros.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 8 ── */}
-      <section id="riesgos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo que puede salir mal</div>
-          <h2 className="gbc-title">Los riesgos de Toncoin, ahora Gram</h2>
+      <GuiaSeccion
+        id="riesgos"
+        n={8}
+        color="coral"
+        rotulo="Lo que puede salir mal"
+        titulo="Los riesgos de Toncoin, ahora Gram"
+        enUnaLinea="Depende de una empresa y de una persona, emite más moneda que antes y tiene una quinta parte de la oferta a punto de descongelarse."
+      >
           <div className="gbc-body">
             <ul>
               <li><strong>Depende de una empresa y de una persona.</strong> Telegram es su mayor validador y su principal cliente. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>La detención de Durov en 2024 tumbó el precio en horas.</Anotacion> Francia le levantó las restricciones de viaje en noviembre de 2025, pero la investigación sobre Telegram sigue abierta.</li>
-              <li><strong>La emisión subió de golpe.</strong> Cerca del 3,9 % anual desde 2026. Si no haces staking, pierdes peso cada año; si lo haces, cobras en una moneda que se diluye.</li>
+              <li><strong>La emisión subió de golpe.</strong> Cerca del 4 % anual desde 2026. Si no haces staking, pierdes peso cada año; si lo haces, cobras en una moneda que se diluye.</li>
               <li><strong>La oferta está concentrada.</strong> Casi la mitad no circula, y <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>una quinta parte puede moverse a partir del 21 de febrero de 2027</Anotacion>.</li>
               <li><strong>La red ha cambiado mucho y muy rápido.</strong> Bloques nuevos, comisiones nuevas, <Termino slug="mecanismo-de-consenso">mecanismo de consenso</Termino> nuevo y cartera nueva en seis meses. El código recién estrenado es donde aparecen los fallos.</li>
               <li><strong>Las estafas viven donde vive la moneda.</strong> Bots que «migran» tus TON, falsos <Termino slug="airdrop">airdrops</Termino> y <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>mini apps que piden tu frase de recuperación</Anotacion>. Telegram tiene más de mil millones de usuarios, y los estafadores también lo saben.</li>
-              <li><strong>El precio.</strong> Su <Termino slug="volatilidad">volatilidad</Termino> es alta: cayó un 87 % desde su máximo de 2024, y en noviembre de 2026 llegó a subir un 14 % en un solo día.</li>
+              <li><strong>El precio.</strong> Su <Termino slug="volatilidad">volatilidad</Termino> es alta: cayó un 91 % desde su máximo de 2024, y en noviembre de 2026 llegó a subir un 12 % en un solo día, según el propio Durov.</li>
             </ul>
           </div>
           <DisclaimerRiesgo variante="general" />
+      </GuiaSeccion>
+
+      {/* ── 9 ── */}
+      <GuiaSeccion
+        id="preguntas"
+        n={9}
+        color="menta"
+        rotulo="Dudas sueltas"
+        titulo="Preguntas frecuentes sobre Toncoin y Gram"
+      >
+        <div className="gbc-body gram-preguntas">
+          <h3>¿Toncoin y Gram son la misma moneda?</h3>
+          <p>Sí. El 15 de junio de 2026 la moneda cambió de nombre, de ticker y de logotipo, pero no de red ni de dirección. 10 TON son 10 GRAM.</p>
+          <h3>¿Tengo que hacer algo con mis TON?</h3>
+          <p>Nada. No hubo canje ni migración. Si alguien te pide «reclamar» o «migrar» tus monedas, es una estafa.</p>
+          <h3>¿Qué relación tiene con Telegram?</h3>
+          <p>Telegram diseñó la red, la abandonó en 2020 y desde 2026 es su mayor validador y su principal impulsor. Usa la moneda para pagos, nombres, regalos y anuncios.</p>
+          <h3>¿Cuánto da el staking de Gram?</h3>
+          <p>En diciembre de 2026, entre un 15 y un 17 % anual en monedas, antes de comisiones. Sale de una emisión cercana al 4 %: si no haces staking, tu parte de la red se diluye.</p>
+          <h3>¿Qué pasa el 21 de febrero de 2027?</h3>
+          <p>Pueden volver a moverse 1.081 millones de monedas congeladas desde 2023, cerca de una quinta parte del total. Nadie sabe si sus dueños las venderán.</p>
+          <h3>¿La Gram Wallet de Telegram es segura?</h3>
+          <p>No tiene custodia: la clave vive en tu teléfono. Telegram no puede congelarla, pero tampoco devolvértela si pierdes la frase de recuperación.</p>
         </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio final ── */}
-      <GuiaAnuncio producto="premium" estado={d.estado} />
+      <GuiaAnuncio producto="cursos" estado={d.estado} />
 
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">

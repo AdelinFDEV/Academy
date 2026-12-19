@@ -42,6 +42,14 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 - [ ] **Revisar cifras en marzo de 2027**: QRL 2.0 (versión candidata anunciada el 4-12-2026), Cellframe 5.9 y 6.0, el desbloqueo de Quantus (septiembre de 2027).
 
+### 00u. Tanda 4 de borradores (Toncoin, Hedera y Rain), rehechos el 20-12-2026: lo que queda
+
+**Toncoin** se rehízo y reauditó el 20-12-2026 con el método de diez pasos (configuración de la red, validadores, ritmo de bloques y stake del elector por tonapi; emisión calculada en la red; CoinGecko y Kraken; canal público de Durov; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas de los mensajes de Durov). La hoja de datos, en `informes/guia-toncoin-hoja-de-datos.md`. No se creó ninguna ficha.
+
+- [ ] **Toncoin: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Toncoin, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`dilucion`, `staking-liquido`, `ico` y `memo`). Después, `npm run check:seo -- guias/toncoin "qué es toncoin"`.
+- [ ] **Toncoin, fechas que obligan a volver**: el 21-02-2027, cuando pueden moverse los 1.081 millones congelados; y cualquier novedad del caso Durov en Francia.
+
 ### 00t. Tanda 3 de borradores (Uniswap, Canton y Sui), rehechos el 19 y el 20-12-2026: lo que queda
 
 **Uniswap** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (volumen y depósitos en DefiLlama y en su web, UNI emitidos y quemados leídos en el contrato, CoinGecko, gobernanza, API de las plataformas; piezas comunes y preguntas; tres capturas). La hoja de datos, en `informes/guia-uniswap-hoja-de-datos.md`. No se creó ninguna ficha.

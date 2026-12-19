@@ -4,15 +4,16 @@
 /* ── Historia en fechas: una línea de tiempo con sus puntos ── */
 .gram-hitos { position: relative; list-style: none; display: grid; gap: 12px; margin: 26px 0 0; padding: 0 0 0 30px; }
 .gram-hitos::before { content: ""; position: absolute; left: 9px; top: 14px; bottom: 14px; width: 4px; border-radius: 999px; background: var(--gris); }
-.gram-hitos li { position: relative; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px 18px; border-radius: 18px; background: var(--papel); box-shadow: 0 4px 0 var(--gris-o); }
+.gram-hitos li { position: relative; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px 18px; border-radius: 18px; background: var(--c-s, var(--papel)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c, var(--gris)) 40%, var(--c-s, var(--papel))); }
 .gram-hitos li::before { content: ""; position: absolute; left: -29px; top: 20px; width: 16px; height: 16px; border-radius: 50%; background: var(--cielo); border: 3px solid var(--papel); box-shadow: 0 3px 0 var(--cielo-o); }
-.gram-hito-fecha { justify-self: start; padding: 5px 10px; border-radius: 10px; background: var(--cielo-s); font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cielo-o); }
-.gram-hitos p { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+.gram-hito-fecha { justify-self: start; padding: 5px 10px; border-radius: 10px; background: var(--papel); font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-o, var(--cielo-o)); }
+.gram-hitos p { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
 
-/* ── Calculadora de staking y dilución: una hoja de papel ── */
-.gram-calc { margin-top: 24px; padding: 26px; border-radius: 26px; background: var(--papel); box-shadow: 0 6px 0 var(--gris-o); color: var(--tinta); }
-.gram-calc-titulo { display: inline-block; margin: 0 0 20px; padding: 6px 12px; border-radius: 10px; background: var(--cielo-s); font-size: 13px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cielo-o); }
-.gram-calc-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 26px; align-items: end; }
+/* ── Calculadora de staking y dilución ── */
+/* La mesa de trabajo la pone <Practica>: dentro, piezas blancas sobre la cuadrícula. */
+.gram-calc { display: grid; color: var(--tinta); color-scheme: light; }
+.gram-calc-ayuda { margin: 0 0 16px; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
+.gram-calc-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 26px; align-items: end; padding: 18px; border-radius: 18px; background: var(--papel); }
 .gram-calc-campos label { display: grid; gap: 8px; }
 .gram-calc-campos .gram-calc-ancho { grid-column: 1 / -1; }
 .gram-calc-campos label > span { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; font-weight: 800; color: var(--tinta); }
@@ -23,7 +24,7 @@
 .gram-calc-campos input:not([type="range"]):focus { border-color: var(--azul); box-shadow: 0 0 0 5px var(--azul-s); }
 
 .gram-calc-resultados { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 14px; margin-top: 22px; }
-.gram-calc-resultados > div { display: grid; gap: 6px; align-content: start; padding: 18px; border-radius: 18px; background: var(--fondo); box-shadow: 0 4px 0 var(--gris-o); }
+.gram-calc-resultados > div { display: grid; gap: 6px; align-content: start; padding: 18px; border-radius: 18px; background: var(--papel); box-shadow: 0 4px 0 var(--gris-o); }
 .gram-calc-resultados .es-principal { background: var(--cielo-s); box-shadow: 0 4px 0 var(--cielo-o); }
 .gram-calc-resultados span { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
 .gram-calc-resultados strong { font-family: var(--letra-titular); font-size: 24px; font-weight: 800; line-height: 1.1; color: var(--tinta); font-variant-numeric: tabular-nums; }
@@ -38,17 +39,21 @@
 .gram-calc-nota { margin: 16px 0 0; font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
 
 /* ── Tres datos de la oferta ── */
-.gram-datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
-.gram-datos > div { display: grid; gap: 8px; align-content: start; padding: 22px; border-radius: 20px; background: var(--papel); box-shadow: 0 5px 0 var(--gris-o); }
-.gram-datos strong { font-family: var(--letra-titular); font-size: clamp(26px, 7vw, 30px); overflow-wrap: anywhere; font-weight: 800; line-height: 1.1; color: var(--cielo-o); font-variant-numeric: tabular-nums; }
-.gram-datos p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+.gram-datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.gram-datos > li { display: grid; gap: 8px; align-content: start; padding: 22px; border-radius: 20px; background: var(--c-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)); }
+.gram-datos strong { font-family: var(--letra-titular); font-size: clamp(26px, 7vw, 30px); overflow-wrap: anywhere; font-weight: 800; line-height: 1.1; color: var(--c-o); font-variant-numeric: tabular-nums; }
+.gram-datos p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
+
+/* Preguntas frecuentes */
+.gram-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.gram-preguntas h3:first-child { margin-top: 0; }
 
 @media (max-width: 760px) {
   .gram-hitos { padding-left: 26px; }
   .gram-hitos li { grid-template-columns: 1fr; gap: 8px; padding: 14px 16px; }
   .gram-hitos li::before { left: -25px; }
   .gram-hitos::before { left: 7px; }
-  .gram-calc { padding: 18px 16px; border-radius: 24px; }
+  .gram-calc-campos { padding: 14px; }
   .gram-calc-campos, .gram-calc-resultados, .gram-datos { grid-template-columns: 1fr; }
   .gram-calc-campos label > span { flex-wrap: wrap; }
 }

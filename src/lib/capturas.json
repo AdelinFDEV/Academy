@@ -278,6 +278,36 @@
     "alto": 1067,
     "alt": "Aviso oficial de Sui del 27 de mayo de 2025: votación entre validadores para recuperar los fondos congelados del hackeo de Cetus"
   },
+  "/capturas/toncoin/durov-cambio-nombre-gram.webp": {
+    "guia": "toncoin",
+    "fuente": "https://t.me/durov/521?embed=1&mode=tme",
+    "titulo": "Telegram Widget",
+    "capturada": "2026-12-19",
+    "ancho": 910,
+    "alto": 1441,
+    "selector": ".tgme_widget_message_bubble",
+    "alt": "Mensaje de Pavel Durov del 1 de junio de 2026: la moneda de TON pasa a llamarse Gram"
+  },
+  "/capturas/toncoin/durov-fin-proyecto-2020.webp": {
+    "guia": "toncoin",
+    "fuente": "https://t.me/durov/116?embed=1&mode=tme",
+    "titulo": "Telegram Widget",
+    "capturada": "2026-12-19",
+    "ancho": 910,
+    "alto": 748,
+    "selector": ".tgme_widget_message_bubble",
+    "alt": "Mensaje de Pavel Durov del 12 de mayo de 2020: Telegram abandona su proyecto de blockchain"
+  },
+  "/capturas/toncoin/durov-gram-wallet.webp": {
+    "guia": "toncoin",
+    "fuente": "https://t.me/durov/546?embed=1&mode=tme",
+    "titulo": "Telegram Widget",
+    "capturada": "2026-12-19",
+    "ancho": 910,
+    "alto": 1664,
+    "selector": ".tgme_widget_message_bubble",
+    "alt": "Mensaje de Pavel Durov del 31 de agosto de 2026: la Gram Wallet, sin custodia, llega a Telegram"
+  },
   "/capturas/tron/tether-t3-450-millones-congelados.webp": {
     "guia": "tron",
     "fuente": "https://tether.io/news/450-million-frozen-and-counting-t3-financial-crime-unit-continues-global-crackdown-on-illicit-crypto-flows/",
