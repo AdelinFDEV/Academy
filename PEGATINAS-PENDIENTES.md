@@ -30,6 +30,9 @@ Todas son cuadradas y se ven a unos 112 px. Ninguna va en una sección de riesgo
 | [NEAR Protocol](#near) (borrador, rehecha el 19-12-2026) | 0 | 3 | 3 |
 | [Bitcoin Cash](#bitcoin-cash) (borrador, rehecha el 19-12-2026) | 0 | 3 | 3 |
 | [Avalanche](#avalanche) (borrador, rehecha el 19-12-2026) | 0 | 3 | 3 |
+| [Uniswap](#uniswap) (borrador, rehecha el 19-12-2026) | 0 | 3 | 3 |
+| [Canton Network](#canton) (borrador, rehecha el 20-12-2026) | 0 | 3 | 3 |
+| [Sui](#sui) (borrador, rehecha el 20-12-2026) | 0 | 3 | 3 |
 
 Cardano ya cumple (caracol y urna), Chainlink también (eslabón mensajero, pájaros en el cable y búho), Criptomonedas poscuánticas (candado con pasaporte, llave con lista y camaleón), Zcash (moneda tras la cortina, sobre con sello y cartera con mochila), Monero (moneda bajo la caja, corro de patitos y portátil minero) y Litecoin (hermanas moneda, liebre y tortuga y moneda de laboratorio). Los borradores se añaden aquí cuando se revisen.
 
@@ -1138,3 +1141,258 @@ COMPOSITION: the drawing fills almost the whole canvas, with minimal air around 
 
 DO NOT include: text, logos, any background other than the flat chroma green, a painted "transparency" checkerboard, rectangular frame, 3D style, photorealism, gradients or shine. No chroma green inside the sticker.
 ```
+
+---
+
+<a id="uniswap"></a>
+
+## Uniswap
+
+`src/app/guias/uniswap/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/uniswap.webp`, la 3D antigua).
+
+### Portada
+
+- **Logo para adjuntar:** `disenos/logos/uniswap.png` (sacado de su web oficial el 20-12-2026).
+- **Archivo:** `public/guias/uniswap-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
+
+```
+Use the attached image ONLY as the exact logo to draw on the coin.
+
+Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
+
+BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
+
+LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
+- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
+- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES UNISWAP?», with the word «UNISWAP» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
+- Under it, at half that size: «EL MERCADO SIN INTERMEDIARIO».
+- A small sticky note, slightly tilted and taped, reading exactly «X · Y = K».
+
+RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round pink coin character with the attached logo on its face, happily pouring coins from one huge jar into another on a giant balance scale, while small token characters of different colours queue up to swap places and a little robot with a stopwatch tries to sneak in line. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
+
+STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Uniswap pink (#ff007a) for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
+
+DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
+```
+
+### 1. Una balanza con dos tarros que se equilibran
+
+- **Sección:** «Cómo funciona Uniswap: un fondo y la fórmula x · y = k» (`id="formula"`)
+- **Por qué:** El precio sale del equilibrio entre los dos tokens del fondo.
+
+```
+Create an illustrated sticker, square, on a FLAT CHROMA GREEN BACKGROUND (#00FF00), uniform from edge to edge, with no shadows, gradients or textures in the background (it will be cut out later), with no text, letters or numbers at all.
+
+SCENE: a cute balance-scale character holding two jars full of different coloured coins, keeping them perfectly level with a proud smile
+
+STYLE (very important, it must be exactly this): die-cut sticker illustration, as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if made by hand, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Around the WHOLE silhouette, a THICK, UNIFORM WHITE DIE-CUT BORDER, like the margin of a cut-out sticker, and behind it a soft diffuse lilac shadow (#8f7cff at 25% opacity) shifted slightly downwards. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
+
+COMPOSITION: the drawing fills almost the whole canvas, with minimal air around the white border. Clear silhouette, readable even at a very small size (it will be shown at about 112 px), so avoid fine details, backgrounds, floors, landscapes or loose elements outside the white border of the sticker.
+
+DO NOT include: text, logos, any background other than the flat chroma green, a painted "transparency" checkerboard, rectangular frame, 3D style, photorealism, gradients or shine. No chroma green inside the sticker.
+```
+
+### 2. Una moneda que reparte propinas y se moja
+
+- **Sección:** «Aportar liquidez en Uniswap: comisiones contra pérdida impermanente» (`id="liquidez"`)
+- **Por qué:** Quien aporta liquidez cobra comisiones, pero puede perder frente a guardar sus tokens.
+
+```
+Create an illustrated sticker, square, on a FLAT CHROMA GREEN BACKGROUND (#00FF00), uniform from edge to edge, with no shadows, gradients or textures in the background (it will be cut out later), with no text, letters or numbers at all.
+
+SCENE: a pink coin character collecting small tip coins in a cup while a little rain cloud above it drips on one side
+
+STYLE (very important, it must be exactly this): die-cut sticker illustration, as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if made by hand, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Around the WHOLE silhouette, a THICK, UNIFORM WHITE DIE-CUT BORDER, like the margin of a cut-out sticker, and behind it a soft diffuse lilac shadow (#8f7cff at 25% opacity) shifted slightly downwards. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
+
+COMPOSITION: the drawing fills almost the whole canvas, with minimal air around the white border. Clear silhouette, readable even at a very small size (it will be shown at about 112 px), so avoid fine details, backgrounds, floors, landscapes or loose elements outside the white border of the sticker.
+
+DO NOT include: text, logos, any background other than the flat chroma green, a painted "transparency" checkerboard, rectangular frame, 3D style, photorealism, gradients or shine. No chroma green inside the sticker.
+```
+
+### 3. Un unicornio que vota con su papeleta
+
+- **Sección:** «Para qué sirve el token UNI: votar y, desde 2025, quemarse» (`id="token"`)
+- **Por qué:** UNI sirve para votar, y desde la unificación una parte se quema.
+
+```
+Create an illustrated sticker, square, on a FLAT CHROMA GREEN BACKGROUND (#00FF00), uniform from edge to edge, with no shadows, gradients or textures in the background (it will be cut out later), with no text, letters or numbers at all.
+
+SCENE: a small cute unicorn character dropping a blank ballot into a ballot box, with a tiny friendly flame beside it
+
+STYLE (very important, it must be exactly this): die-cut sticker illustration, as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if made by hand, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Around the WHOLE silhouette, a THICK, UNIFORM WHITE DIE-CUT BORDER, like the margin of a cut-out sticker, and behind it a soft diffuse lilac shadow (#8f7cff at 25% opacity) shifted slightly downwards. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
+
+COMPOSITION: the drawing fills almost the whole canvas, with minimal air around the white border. Clear silhouette, readable even at a very small size (it will be shown at about 112 px), so avoid fine details, backgrounds, floors, landscapes or loose elements outside the white border of the sticker.
+
+DO NOT include: text, logos, any background other than the flat chroma green, a painted "transparency" checkerboard, rectangular frame, 3D style, photorealism, gradients or shine. No chroma green inside the sticker.
+```
+
+
+---
+
+<a id="canton"></a>
+
+## Canton Network
+
+`src/app/guias/canton/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/canton.webp`, la 3D antigua).
+
+### Portada
+
+- **Logo para adjuntar:** `disenos/logos/canton.png` (sacado de su web oficial el 20-12-2026).
+- **Archivo:** `public/guias/canton-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
+
+```
+Use the attached image ONLY as the exact logo to draw on the coin.
+
+Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
+
+BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
+
+LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
+- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
+- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES CANTON NETWORK?», with the word «CANTON NETWORK» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
+- Under it, at half that size: «LA BLOCKCHAIN DE LOS BANCOS».
+- A small sticky note, slightly tilted and taped, reading exactly «CADA UNO VE SOLO LO SUYO».
+
+RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round lime-and-dark coin character with the attached logo on its face, acting as a friendly mail sorter in front of a wall of small sealed envelopes, handing each little bank building character only its own envelope, while the others wear tiny blindfolds and smile. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
+
+STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Canton dark ink (#141420) with its lime accent (#e6f57a) for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
+
+DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
+```
+
+### 1. Un edificio de banco con antifaz
+
+- **Sección:** «Cómo funciona Canton: cada participante solo ve sus contratos» (`id="privacidad"`)
+- **Por qué:** Cada participante solo ve los contratos en los que interviene.
+
+```
+Create an illustrated sticker, square, on a FLAT CHROMA GREEN BACKGROUND (#00FF00), uniform from edge to edge, with no shadows, gradients or textures in the background (it will be cut out later), with no text, letters or numbers at all.
+
+SCENE: a cute small bank building character wearing a little eye mask, peeking at only its own sealed envelope while hiding others behind its back
+
+STYLE (very important, it must be exactly this): die-cut sticker illustration, as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if made by hand, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Around the WHOLE silhouette, a THICK, UNIFORM WHITE DIE-CUT BORDER, like the margin of a cut-out sticker, and behind it a soft diffuse lilac shadow (#8f7cff at 25% opacity) shifted slightly downwards. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
+
+COMPOSITION: the drawing fills almost the whole canvas, with minimal air around the white border. Clear silhouette, readable even at a very small size (it will be shown at about 112 px), so avoid fine details, backgrounds, floors, landscapes or loose elements outside the white border of the sticker.
+
+DO NOT include: text, logos, any background other than the flat chroma green, a painted "transparency" checkerboard, rectangular frame, 3D style, photorealism, gradients or shine. No chroma green inside the sticker.
+```
+
+### 2. Un cartero que ordena sobres cerrados sin abrirlos
+
+- **Sección:** «Qué es el Global Synchronizer y quién gobierna Canton Network» (`id="synchronizer"`)
+- **Por qué:** El sincronizador ordena los mensajes cifrados sin leer su contenido.
+
+```
+Create an illustrated sticker, square, on a FLAT CHROMA GREEN BACKGROUND (#00FF00), uniform from edge to edge, with no shadows, gradients or textures in the background (it will be cut out later), with no text, letters or numbers at all.
+
+SCENE: a cheerful postman character with closed eyes, stacking sealed envelopes in a neat numbered order without opening any
+
+STYLE (very important, it must be exactly this): die-cut sticker illustration, as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if made by hand, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Around the WHOLE silhouette, a THICK, UNIFORM WHITE DIE-CUT BORDER, like the margin of a cut-out sticker, and behind it a soft diffuse lilac shadow (#8f7cff at 25% opacity) shifted slightly downwards. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
+
+COMPOSITION: the drawing fills almost the whole canvas, with minimal air around the white border. Clear silhouette, readable even at a very small size (it will be shown at about 112 px), so avoid fine details, backgrounds, floors, landscapes or loose elements outside the white border of the sticker.
+
+DO NOT include: text, logos, any background other than the flat chroma green, a painted "transparency" checkerboard, rectangular frame, 3D style, photorealism, gradients or shine. No chroma green inside the sticker.
+```
+
+### 3. Una moneda que nace de una llave inglesa
+
+- **Sección:** «Canton Coin (CC): cómo se emite sin preventa» (`id="canton-coin"`)
+- **Por qué:** Cada CC se acuña como pago por prestar un servicio a la red.
+
+```
+Create an illustrated sticker, square, on a FLAT CHROMA GREEN BACKGROUND (#00FF00), uniform from edge to edge, with no shadows, gradients or textures in the background (it will be cut out later), with no text, letters or numbers at all.
+
+SCENE: a tiny new coin character popping out happily from a toolbox next to a wrench and a gear, like a reward for work
+
+STYLE (very important, it must be exactly this): die-cut sticker illustration, as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if made by hand, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Around the WHOLE silhouette, a THICK, UNIFORM WHITE DIE-CUT BORDER, like the margin of a cut-out sticker, and behind it a soft diffuse lilac shadow (#8f7cff at 25% opacity) shifted slightly downwards. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
+
+COMPOSITION: the drawing fills almost the whole canvas, with minimal air around the white border. Clear silhouette, readable even at a very small size (it will be shown at about 112 px), so avoid fine details, backgrounds, floors, landscapes or loose elements outside the white border of the sticker.
+
+DO NOT include: text, logos, any background other than the flat chroma green, a painted "transparency" checkerboard, rectangular frame, 3D style, photorealism, gradients or shine. No chroma green inside the sticker.
+```
+
+
+---
+
+<a id="sui"></a>
+
+## Sui
+
+`src/app/guias/sui/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/sui.webp`, la 3D antigua).
+
+### Portada
+
+- **Logo para adjuntar:** `disenos/logos/sui.png` (sacado de su web oficial el 20-12-2026).
+- **Archivo:** `public/guias/sui-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
+
+```
+Use the attached image ONLY as the exact logo to draw on the coin.
+
+Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
+
+BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
+
+LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
+- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
+- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES SUI?», with the word «SUI» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
+- Under it, at half that size: «UNA RED DE OBJETOS CON DUEÑO».
+- A small sticky note, slightly tilted and taped, reading exactly «4.160 M DE 10.000 M».
+
+RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round blue water-drop coin character with the attached logo on its face, surfing on a fast wave carrying a parade of small box characters each wearing a name tag, while a slow queue of other boxes waits patiently in line and sparkling water splashes fly around. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
+
+STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Sui blue (#4da2ff) for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
+
+DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
+```
+
+### 1. Una caja con su etiqueta de dueño
+
+- **Sección:** «Cómo funciona Sui: objetos en vez de cuentas» (`id="objetos"`)
+- **Por qué:** En Sui cada moneda o NFT es un objeto con su propio dueño.
+
+```
+Create an illustrated sticker, square, on a FLAT CHROMA GREEN BACKGROUND (#00FF00), uniform from edge to edge, with no shadows, gradients or textures in the background (it will be cut out later), with no text, letters or numbers at all.
+
+SCENE: a cute small box character proudly wearing a big name tag on a string, hugging a smaller coin box with the same tag
+
+STYLE (very important, it must be exactly this): die-cut sticker illustration, as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if made by hand, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Around the WHOLE silhouette, a THICK, UNIFORM WHITE DIE-CUT BORDER, like the margin of a cut-out sticker, and behind it a soft diffuse lilac shadow (#8f7cff at 25% opacity) shifted slightly downwards. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
+
+COMPOSITION: the drawing fills almost the whole canvas, with minimal air around the white border. Clear silhouette, readable even at a very small size (it will be shown at about 112 px), so avoid fine details, backgrounds, floors, landscapes or loose elements outside the white border of the sticker.
+
+DO NOT include: text, logos, any background other than the flat chroma green, a painted "transparency" checkerboard, rectangular frame, 3D style, photorealism, gradients or shine. No chroma green inside the sticker.
+```
+
+### 2. Una hucha que devuelve monedas
+
+- **Sección:** «Cuánto cuesta usar Sui, y por qué te devuelven casi todo el almacenamiento» (`id="comisiones"`)
+- **Por qué:** Lo pagado por guardar datos se devuelve casi entero al borrar.
+
+```
+Create an illustrated sticker, square, on a FLAT CHROMA GREEN BACKGROUND (#00FF00), uniform from edge to edge, with no shadows, gradients or textures in the background (it will be cut out later), with no text, letters or numbers at all.
+
+SCENE: a smiling blue piggy bank character giving coins back into a small happy hand, with a tiny trash bin waving nearby
+
+STYLE (very important, it must be exactly this): die-cut sticker illustration, as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if made by hand, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Around the WHOLE silhouette, a THICK, UNIFORM WHITE DIE-CUT BORDER, like the margin of a cut-out sticker, and behind it a soft diffuse lilac shadow (#8f7cff at 25% opacity) shifted slightly downwards. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
+
+COMPOSITION: the drawing fills almost the whole canvas, with minimal air around the white border. Clear silhouette, readable even at a very small size (it will be shown at about 112 px), so avoid fine details, backgrounds, floors, landscapes or loose elements outside the white border of the sticker.
+
+DO NOT include: text, logos, any background other than the flat chroma green, a painted "transparency" checkerboard, rectangular frame, 3D style, photorealism, gradients or shine. No chroma green inside the sticker.
+```
+
+### 3. Una llave que entra con una cuenta de correo
+
+- **Sección:** «¿Se puede entrar en Sui con una cuenta de Google? Así funciona zkLogin» (`id="zklogin"`)
+- **Por qué:** Puedes tener una cartera de Sui entrando con una cuenta de correo, si sabes quién guarda la sal.
+
+```
+Create an illustrated sticker, square, on a FLAT CHROMA GREEN BACKGROUND (#00FF00), uniform from edge to edge, with no shadows, gradients or textures in the background (it will be cut out later), with no text, letters or numbers at all.
+
+SCENE: a cute key character holding hands with a generic envelope character with no logos, while a tiny salt shaker character stands guard
+
+STYLE (very important, it must be exactly this): die-cut sticker illustration, as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, as if made by hand, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, taken from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5). Cheeks with a touch of pink. Around the WHOLE silhouette, a THICK, UNIFORM WHITE DIE-CUT BORDER, like the margin of a cut-out sticker, and behind it a soft diffuse lilac shadow (#8f7cff at 25% opacity) shifted slightly downwards. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
+
+COMPOSITION: the drawing fills almost the whole canvas, with minimal air around the white border. Clear silhouette, readable even at a very small size (it will be shown at about 112 px), so avoid fine details, backgrounds, floors, landscapes or loose elements outside the white border of the sticker.
+
+DO NOT include: text, logos, any background other than the flat chroma green, a painted "transparency" checkerboard, rectangular frame, 3D style, photorealism, gradients or shine. No chroma green inside the sticker.
+```
+
