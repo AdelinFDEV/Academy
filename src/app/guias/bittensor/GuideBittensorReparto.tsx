@@ -39,7 +39,7 @@ function leer(texto: string, min: number, max: number) {
 export default function GuideBittensorReparto() {
   const [epoca, setEpoca] = useState<IdEpoca>("ahora");
   const [cuota, setCuota] = useState(2);
-  const [precio, setPrecio] = useState("176");
+  const [precio, setPrecio] = useState("160");
   const [mineros, setMineros] = useState(100);
 
   const porBloque = EPOCAS.find((e) => e.id === epoca)?.porBloque ?? 0.5;
@@ -56,7 +56,7 @@ export default function GuideBittensorReparto() {
 
   return (
     <div className="tao-reparto">
-      <p className="tao-reparto-titulo">Calculadora del reparto de un día</p>
+      <p className="tao-reparto-ayuda">Elige la época, la parte de la subred y el precio</p>
 
       <div className="tao-epocas" role="group" aria-label="Emisión por bloque">
         {EPOCAS.map((e) => (

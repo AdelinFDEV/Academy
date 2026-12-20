@@ -6,23 +6,23 @@ const PREGUNTAS: PreguntaQuiz[] = [
   {
     q: "En una subred de Bittensor, ¿qué decide cuánto TAO cobra cada minero?",
     opts: [
-      "La potencia de cálculo que demuestra, como en Bitcoin",
       "La nota que le ponen los validadores al trabajo que entrega, combinada por Yuma",
+      "La potencia de cálculo que demuestra, como en Bitcoin",
       "La cantidad de TAO que tiene en staking",
       "El orden de llegada: el primero que se inscribe cobra más",
     ],
-    ok: 1,
+    ok: 0,
     exp: "Los validadores prueban a los mineros y les ponen nota. Yuma junta esas notas, pesando más las de los validadores con más stake, y de ahí sale el reparto. No se paga por gastar energía, sino por lo que el validador considera útil.",
   },
   {
     q: "Tienes TAO y lo pones en staking en la subred 64. ¿Qué ocurre en el momento de hacerlo?",
     opts: [
       "Nada: tu TAO queda bloqueado y lo recuperas igual",
-      "Tu TAO se cambia por el token alfa de esa subred, al precio de su fondo de liquidez",
       "Compras una parte de la empresa que gestiona la subred",
       "Se quema y a cambio recibes intereses fijos",
+      "Tu TAO se cambia por el token alfa de esa subred, al precio de su fondo de liquidez",
     ],
-    ok: 1,
+    ok: 3,
     exp: "Desde dTAO, hacer staking en una subred es un cambio de TAO por su token alfa. Al salir, el cambio es al revés y al precio de ese momento: puedes recuperar más TAO o bastante menos.",
   },
   {
@@ -51,12 +51,23 @@ const PREGUNTAS: PreguntaQuiz[] = [
     q: "Vives en España. Pasas 10 TAO del root a una subred cuando TAO vale más de lo que pagaste. ¿Qué es eso para Hacienda, con el criterio más prudente?",
     opts: [
       "Nada, porque no has pasado a euros",
-      "Una permuta: cambias TAO por otro criptoactivo y declaras la ganancia de ese momento",
       "Un rendimiento del trabajo",
       "Una donación a la subred",
+      "Una permuta: cambias TAO por otro criptoactivo y declaras la ganancia de ese momento",
+    ],
+    ok: 3,
+    exp: "Cambiar una criptomoneda por otra es una permuta (art. 37.1.h de la Ley del IRPF), y el token alfa es otro criptoactivo. Lo que recibes después como recompensa se declara aparte, como rendimiento del capital mobiliario.",
+  },
+  {
+    q: "Desde diciembre de 2026, una tasa sobre los fondos de las subredes quema unos 1.000 TAO al día. ¿Adelanta eso el próximo halving?",
+    opts: [
+      "Sí, lo adelanta un año",
+      "No: el halving se activa con el contador de lo emitido, y esa quema no lo descuenta",
+      "Sí, porque quema la mitad de la emisión",
+      "No hay más halvings en Bittensor",
     ],
     ok: 1,
-    exp: "Cambiar una criptomoneda por otra es una permuta (art. 37.1.h de la Ley del IRPF), y el token alfa es otro criptoactivo. Lo que recibes después como recompensa se declara aparte, como rendimiento del capital mobiliario.",
+    exp: "La quema reduce la oferta neta, según la Opentensor Foundation de unos 3.600 a unos 2.600 TAO al día, pero los halvings dependen de lo emitido (TotalIssuance), que no la resta.",
   },
 ];
 

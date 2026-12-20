@@ -55,6 +55,25 @@
     "alto": 1067,
     "alt": "Página oficial de la sentencia del Tribunal Superior de Inglaterra en el caso COPA contra Craig Wright"
   },
+  "/capturas/bittensor/falconx-estado-bittensor.webp": {
+    "guia": "bittensor",
+    "fuente": "https://falconx.io/newsroom/state-of-bittensor-subnet-adoption-trends-network-mechanics-and-covenants-departure",
+    "titulo": "State of Bittensor: Subnet Adoption Trends, Network Mechanics, and Covenant’s Departure",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Informe de FalconX «State of Bittensor», de mayo de 2026, sobre la adopción de las subredes y la salida de Covenant"
+  },
+  "/capturas/bittensor/theblock-firmas-poscuanticas.webp": {
+    "guia": "bittensor",
+    "fuente": "https://www.theblock.co/news/ecosystems/2026-12-18-bittensor-moves-validators-to-post-quantum-signatures-can-activate-emergency-switch-in-under-five-minutes-456121",
+    "titulo": "Bittensor moves validators to post-quantum signatures, can activate emergency switch in under five minutes | The Block",
+    "capturada": "2026-12-20",
+    "ancho": 1164,
+    "alto": 400,
+    "selector": "h1",
+    "alt": "Titular de The Block del 18 de diciembre de 2026: Bittensor pasa a sus validadores a firmas poscuánticas"
+  },
   "/capturas/bnb/aviso-37-quema-bnb.webp": {
     "guia": "bnb",
     "fuente": "https://www.bnbchain.org/en/blog/37th-bnb-burn",
@@ -418,5 +437,14 @@
     "ancho": 1600,
     "alto": 1067,
     "alt": "Propuesta UNIfication en la web de gobernanza de Uniswap, aprobada en diciembre de 2025"
+  },
+  "/capturas/bittensor/documentacion-oficial-bittensor.webp": {
+    "guia": "bittensor",
+    "fuente": "https://docs.learnbittensor.org/learn/announcements",
+    "titulo": "Bittensor Documentation — Bittensor Docs",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Portada de la documentación oficial de Bittensor, con su propia definición de la red"
   }
 }

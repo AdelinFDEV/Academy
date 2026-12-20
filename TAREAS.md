@@ -42,6 +42,14 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 - [ ] **Revisar cifras en marzo de 2027**: QRL 2.0 (versión candidata anunciada el 4-12-2026), Cellframe 5.9 y 6.0, el desbloqueo de Quantus (septiembre de 2027).
 
+### 00v. Tanda 5 de borradores (Bittensor, Ethena, Aave y Quant), rehechos el 20-12-2026: lo que queda
+
+**Bittensor** se rehízo y reauditó el 20-12-2026 con el método de diez pasos (emisión, staking y redes leídos en la propia cadena por su RPC; CoinGecko, que va retrasado, y Kraken; la quema de la versión 508 y las firmas poscuánticas de diciembre; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-bittensor-hoja-de-datos.md`. No se creó ninguna ficha.
+
+- [ ] **Bittensor: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Bittensor, al publicarla**: ascenderla a `GUIDES` y enlazarla desde la ficha `inferencia`, que ya la nombra. Después, `npm run check:seo -- guias/bittensor "qué es bittensor"`.
+- [ ] **Bittensor, al revisarla**: comprobar en la cadena cuánto quema de verdad la tasa de la versión 508 frente a la estimación de unos 1.000 TAO al día.
+
 ### 00u. Tanda 4 de borradores (Toncoin, Hedera y Rain), rehechos el 20-12-2026: lo que queda
 
 **Toncoin** se rehízo y reauditó el 20-12-2026 con el método de diez pasos (configuración de la red, validadores, ritmo de bloques y stake del elector por tonapi; emisión calculada en la red; CoinGecko y Kraken; canal público de Durov; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas de los mensajes de Durov). La hoja de datos, en `informes/guia-toncoin-hoja-de-datos.md`. No se creó ninguna ficha.
