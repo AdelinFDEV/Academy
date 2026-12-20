@@ -1,4 +1,31 @@
 {
+  "/capturas/aave/app-aave-mercados.webp": {
+    "guia": "aave",
+    "fuente": "https://app.aave.com/markets/",
+    "titulo": "Aave - Open Source Liquidity Protocol",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "La app oficial de Aave: mercados de Aave v3 en Ethereum, con lo depositado y lo prestado en cada activo"
+  },
+  "/capturas/aave/documentacion-aave-v4.webp": {
+    "guia": "aave",
+    "fuente": "https://aave.com/docs/aave-v4",
+    "titulo": "Aave V4 Overview – Aave Docs",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación oficial de Aave v4: el diseño de hubs y spokes"
+  },
+  "/capturas/aave/foro-deficit-weth.webp": {
+    "guia": "aave",
+    "fuente": "https://governance.aave.com/t/direct-to-aip-closing-the-weth-deficit-on-aave-v3-ethereum-core/26798",
+    "titulo": "[Direct-to-AIP] Closing the WETH Deficit on Aave V3 Ethereum Core - Governance - Aave",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Propuesta del foro de gobernanza de Aave del 17 de diciembre de 2026 para cerrar el déficit de WETH en Aave v3 Ethereum Core"
+  },
   "/capturas/avalanche/documentacion-helicon.webp": {
     "guia": "avalanche",
     "fuente": "https://build.avax.network/docs/primary-network/helicon-upgrade",

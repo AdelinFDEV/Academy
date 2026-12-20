@@ -56,7 +56,7 @@ export default function GuideAaveLiquidacion() {
 
   return (
     <div className="aave-calc">
-      <p className="aave-calc-titulo">Calculadora del precio de liquidación</p>
+      <p className="aave-calc-ayuda">Pon tu garantía, tu deuda y el umbral</p>
 
       <div className="aave-calc-campos">
         <label htmlFor="aave-cantidad">

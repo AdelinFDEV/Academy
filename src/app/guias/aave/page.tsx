@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TrendingUp } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -10,6 +11,10 @@ import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
 import Termino from "@/components/Termino";
+import PanelDatos from "@/components/guias/PanelDatos";
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
+import GuiaCaptura from "@/components/guias/GuiaCaptura";
+import Practica from "@/components/guias/Practica";
 import Anotacion from "@/components/cuaderno/Anotacion";
 import Postit from "@/components/cuaderno/Postit";
 import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
@@ -19,7 +24,8 @@ import GuideAaveQuiz from "./GuideAaveQuiz";
 import "./aave.css";
 
 /**
- * Guía «Qué es Aave» (14-11-2026). Consulta objetivo: «qué es aave».
+ * Guía «Qué es Aave» (14-11-2026; revisada a fondo el 20-12-2026). Consulta
+ * objetivo: «qué es aave».
  *
  * Lo que tiene y las demás no: un préstamo seguido de principio a fin en
  * euros, con su factor de salud y su liquidación parcial calculados; una
@@ -30,7 +36,8 @@ import "./aave.css";
  * Al revisarla: TVL de DefiLlama, oferta de GHO y de AAVE (CoinGecko), el
  * estado de las recompras y de Aavenomics 3.0 en el foro de gobernanza, el
  * despliegue de v4 por redes, Umbrella frente a stkAAVE y cualquier consulta
- * nueva de la DGT sobre préstamos con colateral.
+ * nueva de la DGT sobre préstamos con colateral. Datos y fuentes:
+ * informes/guia-aave-hoja-de-datos.md.
  */
 export const metadata: Metadata = {
   alternates: { canonical: "/guias/aave" },
@@ -55,8 +62,9 @@ const SECCIONES = [
   { id: "flash", label: "Préstamos flash" },
   { id: "historia", label: "GHO y versiones" },
   { id: "token", label: "El token AAVE" },
-  { id: "hacienda", label: "Hacienda" },
+  { id: "espana", label: "Desde España" },
   { id: "riesgos", label: "Riesgos" },
+  { id: "preguntas", label: "Preguntas" },
   { id: "quiz", label: "Quiz" },
 ];
 
@@ -100,14 +108,18 @@ export default async function AavePage() {
           garantía, y <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={1300}>si su precio cae demasiado, el protocolo la vende para cobrarse</Anotacion>. AAVE es su token: sirve para
           votar los cambios del protocolo.
         </p>
-        <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos de DefiLlama, CoinGecko y la gobernanza de Aave</p>
+        <p className="gbc-revisado">Revisada el <strong>20 de diciembre de 2026</strong> · Datos de DefiLlama, CoinGecko, la app y la gobernanza de Aave</p>
       </header>
 
       {/* ── 1 ── */}
-      <section id="que-es" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo básico</div>
-          <h2 className="gbc-title">Qué es Aave y para qué sirve</h2>
+      <GuiaSeccion
+        id="que-es"
+        n={1}
+        color="cielo"
+        rotulo="Lo básico"
+        titulo="Qué es Aave y para qué sirve"
+        enUnaLinea="Aave es el mayor protocolo de préstamos de las finanzas descentralizadas: depositas para cobrar intereses o dejas garantía para pedir prestado."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Aave hace lo que hace un banco con los depósitos y los préstamos, pero sin banco.</Anotacion> Unos usuarios
@@ -122,9 +134,10 @@ export default async function AavePage() {
               no devuelves, nadie te reclama: el contrato vende tu garantía.
             </p>
             <p>
-              Es el mayor de su clase. Según DefiLlama, a 14 de noviembre de 2026 Aave tenía depositados unos
-              15.000 millones de dólares, su <Termino slug="tvl">valor total bloqueado</Termino>, repartidos
-              entre Ethereum y una veintena de redes. El segundo de la lista, Morpho, rondaba los 10.000 millones.
+              Es el mayor de su clase. Según DefiLlama, a 20 de diciembre de 2026 Aave tenía depositados unos
+              13.900 millones de dólares, su <Termino slug="tvl">valor total bloqueado</Termino>, repartidos
+              entre Ethereum y una veintena de redes. El segundo de la lista, Morpho, rondaba los 8.600 millones.
+              La propia app de Aave, que suma también lo que está prestado, habla de 25.600 millones en depósitos.
             </p>
             <p>
               Cuando depositas, recibes un aToken: aUSDC si depositas USDC, aWETH si depositas WETH, que es ETH
@@ -134,14 +147,22 @@ export default async function AavePage() {
               ese momento</Anotacion>.
             </p>
           </div>
-        </div>
-      </section>
+          <GuiaCaptura archivo="/capturas/aave/app-aave-mercados.webp">
+            La app oficial de Aave, mercado Core de v3, el 20 de diciembre de 2026: 25.610 millones de dólares en
+            depósitos y 10.200 millones en préstamos en todo Aave. En cada fila, lo depositado y lo prestado de un
+            activo, con el tipo que cobras al depositar y el que pagas al pedir.
+          </GuiaCaptura>
+      </GuiaSeccion>
 
       {/* ── 2 ── */}
-      <section id="prestamo" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Cómo funciona</div>
-          <h2 className="gbc-title">Cómo funciona Aave: un préstamo con colateral, en euros</h2>
+      <GuiaSeccion
+        id="prestamo"
+        n={2}
+        color="lila"
+        rotulo="Cómo funciona"
+        titulo="Cómo funciona Aave: un préstamo con colateral, en euros"
+        enUnaLinea="Depositas una garantía que vale más que lo que pides; el LTV dice cuánto puedes pedir y el umbral, cuándo te liquidan."
+      >
           <div className="gbc-body">
             <p>
               Sigue un préstamo de principio a fin. Tienes 2 ETH y supón que ETH vale 3.000 €: son 6.000 €. No
@@ -185,14 +206,17 @@ export default async function AavePage() {
               casos concretos. Lo segundo multiplica tanto lo que ganas como lo que pierdes.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 3 ── */}
-      <section id="liquidacion" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo que decide todo</div>
-          <h2 className="gbc-title">El factor de salud de Aave: a qué precio te liquidan</h2>
+      <GuiaSeccion
+        id="liquidacion"
+        n={3}
+        color="amarillo"
+        rotulo="Lo que decide todo"
+        titulo="El factor de salud de Aave: a qué precio te liquidan"
+        enUnaLinea="Si el factor de salud baja de 1, un bot devuelve parte de tu deuda y se lleva tu garantía con un premio; sin aviso."
+      >
           <div className="gbc-body">
             <p>
               El <Termino slug="factor-de-salud">factor de salud</Termino> resume tu posición en una cifra. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>Es
@@ -243,7 +267,9 @@ export default async function AavePage() {
             </p>
           </div>
 
-          <GuideAaveLiquidacion />
+          <Practica titulo="¿A qué precio te liquidan?">
+            <GuideAaveLiquidacion />
+          </Practica>
 
           <div className="gbc-body" style={{ marginTop: 26 }}>
             <p>
@@ -262,17 +288,20 @@ export default async function AavePage() {
               precio no se mueva.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
       <GuiaAnuncio producto="cursos" variante="compacto" estado={d.estado} />
 
       {/* ── 4 ── */}
-      <section id="intereses" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">El precio del dinero</div>
-          <h2 className="gbc-title">Por qué cambian los tipos de interés en Aave</h2>
+      <GuiaSeccion
+        id="intereses"
+        n={4}
+        color="menta"
+        rotulo="El precio del dinero"
+        titulo="Por qué cambian los tipos de interés en Aave"
+        enUnaLinea="El tipo depende de qué parte de lo depositado está prestada: sube despacio hasta un codo y luego se dispara."
+      >
           <div className="gbc-body">
             <p>
               En Aave nadie fija el tipo de interés a mano. Lo decide una curva, distinta para cada activo, que
@@ -286,15 +315,22 @@ export default async function AavePage() {
               tipos empuja a los prestatarios a devolver y atrae depósitos nuevos.</Anotacion>
             </p>
           </div>
-          <ul className="aave-curva" aria-label="Tipo que pagas al pedir prestado según la utilización, con parámetros de ejemplo">
-            {CURVA.map((c) => (
-              <li key={c.u}>
-                <span className="aave-curva-u">{c.u} prestado</span>
-                <span className="aave-curva-barra"><span style={{ width: `${c.ancho}%` }} /></span>
-                <span className="aave-curva-tipo">{c.pide}</span>
-              </li>
-            ))}
-          </ul>
+          <PanelDatos
+            color="menta"
+            icono={<TrendingUp size={20} strokeWidth={2.6} />}
+            rotulo="La curva, con números"
+            titulo="Lo que pagas al pedir, según cuánto está prestado"
+          >
+            <ul className="aave-curva" aria-label="Tipo que pagas al pedir prestado según la utilización, con parámetros de ejemplo">
+              {CURVA.map((c) => (
+                <li key={c.u}>
+                  <span className="aave-curva-u">{c.u} prestado</span>
+                  <span className="aave-curva-barra"><span style={{ width: `${c.ancho}%` }} /></span>
+                  <span className="aave-curva-tipo">{c.pide}</span>
+                </li>
+              ))}
+            </ul>
+          </PanelDatos>
           <div className="gbc-tabla-caja">
             <table className="gbc-tabla">
               <thead><tr><th>Utilización</th><th>Pagas al pedir</th><th>Cobras al depositar</th></tr></thead>
@@ -322,19 +358,27 @@ export default async function AavePage() {
               y el mercado se tensa, puedes acabar pagando un 20 % sin haber firmado nada nuevo.
             </p>
             <p>
+              Un ejemplo real. El 20 de diciembre de 2026, en el mercado principal de Aave en Ethereum, depositar USDC
+              rendía un 3,36 % y pedirlo prestado costaba un 4,51 %. En ETH, un 1,41 % y un 1,98 %. Son cifras de ese
+              día, en la app de Aave: mañana serán otras.
+            </p>
+            <p>
               Si quieres practicar estas cuentas con calma, el curso{" "}
               <Link href="/cursos/defi-y-stablecoins">DeFi y stablecoins</Link> de la academia trata los
               préstamos con colateral y las stablecoins paso a paso.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 5 ── */}
-      <section id="flash" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">El invento de Aave</div>
-          <h2 className="gbc-title">Qué son los préstamos flash de Aave</h2>
+      <GuiaSeccion
+        id="flash"
+        n={5}
+        color="cielo"
+        rotulo="El invento de Aave"
+        titulo="Qué son los préstamos flash de Aave"
+        enUnaLinea="Un préstamo flash se pide y se devuelve en la misma transacción; si no se devuelve, la operación entera se anula."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="bracket" lados="left" color="var(--azul)" relleno={[2, 6, 2, 6]} iteraciones={1}>
@@ -361,14 +405,17 @@ export default async function AavePage() {
               estaba en el protocolo atacado, no en Aave, pero el préstamo flash fue la palanca.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 6 ── */}
-      <section id="historia" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">De dónde viene</div>
-          <h2 className="gbc-title">De ETHLend a Aave v4, y qué es GHO</h2>
+      <GuiaSeccion
+        id="historia"
+        n={6}
+        color="lila"
+        rotulo="De dónde viene"
+        titulo="De ETHLend a Aave v4, y qué es GHO"
+        enUnaLinea="Aave nació como ETHLend en 2017; hoy convive v3, que es casi todo, con v4, y tiene su propia stablecoin, GHO."
+      >
           <div className="gbc-body">
             <p>
               Aave empezó en 2017 con otro nombre, ETHLend, creado por el finlandés Stani Kulechov. Entonces
@@ -400,8 +447,8 @@ export default async function AavePage() {
               <strong>GHO</strong> es la stablecoin de Aave. No nace de dólares guardados en un banco: <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={300}>se crea
               cuando alguien la pide prestada contra su colateral en Aave, y se destruye cuando la devuelve.</Anotacion>{" "}
               También hay módulos que la cambian uno a uno por USDC o USDT. Su tipo de interés no sale de la curva
-              de utilización, porque no hay depósitos de GHO que prestar: lo fija la gobernanza. Según CoinGecko, a 14 de noviembre de 2026 había unos 699 millones de GHO en
-              circulación, cotizando a 0,998 dólares.
+              de utilización, porque no hay depósitos de GHO que prestar: lo fija la gobernanza. Según CoinGecko, a 20 de diciembre de 2026 había unos 710 millones de GHO en
+              circulación, cotizando a 0,999 dólares.
             </p>
             <p>
               <strong>Aave v4</strong> se lanzó en Ethereum el 30 de marzo de 2026 con un diseño de «hubs» y
@@ -413,18 +460,29 @@ export default async function AavePage() {
               Desde entonces ha llegado a Avalanche, a Arc, la <Termino slug="capa-1">capa 1</Termino> de
               Circle, y a Base. Aun así, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>v3 sigue siendo
               casi todo Aave</Anotacion>. Según el informe de 180 días de Aave Labs, a 1 de octubre de 2026 había 1.340 millones
-              de dólares depositados en v4, frente a 31.900 millones en v3. Como en{" "}
+              de dólares depositados en v4, frente a 31.900 millones en v3. El 20 de diciembre, DefiLlama daba unos 970
+              millones en v4 y 12.700 millones en v3. Como en{" "}
               <Link href="/guias/uniswap">Uniswap</Link>, las versiones conviven: la nueva no apaga la anterior.
             </p>
           </div>
-        </div>
-      </section>
+          <GuiaCaptura archivo="/capturas/aave/documentacion-aave-v4.webp">
+            La documentación oficial de Aave v4: un «hub» de liquidez reúne el dinero y la contabilidad de todo el
+            protocolo, y cada «spoke» presta con sus propias reglas y su riesgo aislado. Así se añaden mercados sin
+            mover la liquidez.
+          </GuiaCaptura>
+          <div className="gbc-body">
+          </div>
+      </GuiaSeccion>
 
       {/* ── 7 ── */}
-      <section id="token" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">La moneda</div>
-          <h2 className="gbc-title">Para qué sirve el token AAVE: votar, respaldar y, a veces, recomprarse</h2>
+      <GuiaSeccion
+        id="token"
+        n={7}
+        color="amarillo"
+        rotulo="La moneda"
+        titulo="Para qué sirve el token AAVE: votar, respaldar y, a veces, recomprarse"
+        enUnaLinea="AAVE sirve para votar; no hace falta para usar Aave, y sus recompras siguen pendientes de un nuevo plan."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>No necesitas AAVE para usar Aave.</Anotacion> Depositas y pides prestado con cualquier activo admitido. El
@@ -435,9 +493,9 @@ export default async function AavePage() {
             </p>
             <p>
               Hay 16 millones de AAVE como máximo y, según CoinGecko, unos 15,4 millones en{" "}
-              <Termino slug="oferta-circulante">circulación</Termino> a 14 de noviembre de 2026. Ese día cotizaba a
-              unos 93 € (102 dólares), con una <Termino slug="market-cap">capitalización</Termino> cercana a los
-              1.580 millones de dólares. Su <Termino slug="ath">máximo histórico</Termino> fue de 661 dólares, el 18
+              <Termino slug="oferta-circulante">circulación</Termino> a 20 de diciembre de 2026. Ese día cotizaba a
+              unos 89 € (94 dólares), con una <Termino slug="market-cap">capitalización</Termino> cercana a los
+              1.460 millones de dólares, en el puesto 53. Su <Termino slug="ath">máximo histórico</Termino> fue de 661 dólares, el 18
               de mayo de 2021: <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>hoy vale un 85 % menos</Anotacion>.
             </p>
           </div>
@@ -470,20 +528,24 @@ export default async function AavePage() {
             <p>
               En junio de 2026 Kulechov anunció un modelo nuevo, Aavenomics 3.0, con recompras automáticas que no
               dependerían de una votación cada vez. En octubre se abrió en el foro el debate sobre si debe incluir
-              también staking. A 14 de noviembre de 2026 no hemos encontrado en el foro de gobernanza una votación
-              aprobada con su presupuesto y su fecha. Hasta que
-              la haya, es un anuncio. Y aunque llegue, <Anotacion tipo="underline" color="var(--coral)" retraso={300}>una recompra no garantiza que el precio suba</Anotacion>: depende de lo
+              también staking. A 20 de diciembre de 2026 no hemos encontrado en el foro de gobernanza una votación
+              aprobada con su presupuesto y su fecha. La propuesta del 17 de diciembre que cierra el agujero de rsETH
+              promete una actualización de Aavenomics, con recompras y staking, «en las próximas semanas». Hasta que
+              llegue, es un anuncio. Y aunque llegue, <Anotacion tipo="underline" color="var(--coral)" retraso={300}>una recompra no garantiza que el precio suba</Anotacion>: depende de lo
               que gane Aave y de lo que haga el mercado.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 8 ── */}
-      <section id="hacienda" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Desde España</div>
-          <h2 className="gbc-title">Aave y Hacienda: lo que tributa al prestar y al pedir prestado</h2>
+      <GuiaSeccion
+        id="espana"
+        n={8}
+        color="menta"
+        rotulo="Desde España"
+        titulo="Aave y Hacienda: lo que tributa al prestar y al pedir prestado"
+        enUnaLinea="Los intereses que cobras tributan como rendimiento del capital mobiliario; los que pagas no se restan, y una liquidación es una venta."
+      >
           <div className="gbc-body">
             <p>
               Que no haya un banco no cambia tu declaración. Hay un criterio de la Dirección General de Tributos
@@ -539,14 +601,17 @@ export default async function AavePage() {
               al que acudir</Anotacion>.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 9 ── */}
-      <section id="riesgos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo que puede salir mal</div>
-          <h2 className="gbc-title">¿Es fiable Aave? Los riesgos, con un caso de 2026</h2>
+      <GuiaSeccion
+        id="riesgos"
+        n={9}
+        color="coral"
+        rotulo="Lo que puede salir mal"
+        titulo="¿Es fiable Aave? Los riesgos, con un caso de 2026"
+        enUnaLinea="El caso rsETH de 2026 dejó un agujero de 52.964 WETH que la tesorería cierra en diciembre: falló la garantía, no el código."
+      >
           <div className="gbc-body">
             <p>
               El 18 de abril de 2026 alguien atacó el <Termino slug="bridge">puente</Termino> entre redes de
@@ -562,12 +627,30 @@ export default async function AavePage() {
               Umbrella. Por el camino, la confianza se resintió: según el mismo informe, el valor total bloqueado
               en Aave pasó de 26.180 millones de dólares el 1 de abril a 13.930 millones el 1 de julio.
             </p>
+            <p>
+              Quedaba una deuda. Las posiciones respaldadas con aquel rsETH dejaron en Aave v3 Ethereum Core <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={200}>un
+              déficit de 52.964 WETH</Anotacion>, dinero de los depositantes que nadie había devuelto. El 17 de diciembre de 2026,
+              TokenLogic llevó al foro de gobernanza la propuesta para cerrarlo: la DAO aporta hasta 39.639 ETH de su
+              tesorería y DeFi United pone el resto. Sin vender AAVE ni tocar Umbrella, Aave v3 Core acabaría 2026 sin
+              deuda incobrable, ocho meses después del ataque.
+            </p>
+          </div>
+          <GuiaCaptura archivo="/capturas/aave/foro-deficit-weth.webp">
+            La propuesta del foro de gobernanza de Aave del 17 de diciembre de 2026. El déficit de 52.964 WETH que
+            dejó el caso rsETH queda financiado al 100 % entre la DAO y DeFi United, sin vender AAVE ni pedir prestado.
+          </GuiaCaptura>
+          <div className="gbc-body">
+            <p>
+              Hay matices. La propuesta solo cubre el mercado Core de Ethereum: según la prensa del sector, un déficit
+              aparte de unos 29.800 WETH en Arbitrum queda pendiente de procesos judiciales. Y la cuenta la paga la
+              tesorería de la DAO, que en 2026 llevaba ingresados 109 millones de dólares a 14 de diciembre.
+            </p>
           </div>
           <div className="gbc-body">
             <Llave color="coral">
             <ul>
               <li><strong>La liquidación.</strong> Es el riesgo que eliges tú. Una caída rápida, con un factor de salud bajo, te cuesta el bono y te deja con menos garantía.</li>
-              <li><strong>El colateral de otros.</strong> El caso de rsETH lo demostró: si Aave acepta un activo que resulta no valer lo que dice, el agujero afecta a todo el mercado.</li>
+              <li><strong>El colateral de otros.</strong> El caso de rsETH lo demostró: si Aave acepta un activo que resulta no valer lo que dice, el agujero afecta a todo el mercado, y cerrarlo costó ocho meses y casi 53.000 ETH.</li>
               <li><strong>Quedarte sin poder retirar.</strong> Si la utilización llega al 100 %, tu depósito sigue siendo tuyo, pero no puedes sacarlo hasta que alguien devuelva o deposite.</li>
               <li><strong>El oráculo.</strong> Te liquidan por el precio que lee Aave. Un dato erróneo, o un <Termino slug="depeg">depeg</Termino> brusco de una stablecoin, puede disparar liquidaciones.</li>
               <li><strong>El código.</strong> Los contratos llevan años en uso y pasan <Termino slug="auditoria-de-seguridad">auditorías de seguridad</Termino>, pero un <Termino slug="exploit">exploit</Termino> nunca es imposible. Y v4 es código nuevo.</li>
@@ -577,8 +660,31 @@ export default async function AavePage() {
             </Llave>
           </div>
           <DisclaimerRiesgo variante="general" />
+      </GuiaSeccion>
+
+      {/* ── 10 ── */}
+      <GuiaSeccion
+        id="preguntas"
+        n={10}
+        color="cielo"
+        rotulo="Dudas sueltas"
+        titulo="Preguntas frecuentes sobre Aave"
+      >
+        <div className="gbc-body aave-preguntas">
+          <h3>¿Aave y AAVE son lo mismo?</h3>
+          <p>Aave es el protocolo de préstamos; AAVE, su token de gobernanza. No necesitas AAVE para depositar ni para pedir prestado.</p>
+          <h3>¿Cuánto rinde depositar en Aave?</h3>
+          <p>Depende del activo y del momento. El 20 de diciembre de 2026, USDC rendía un 3,36 % en el mercado principal de Ethereum. Cambia con cada operación.</p>
+          <h3>¿Qué es el factor de salud?</h3>
+          <p>Lo que vale tu garantía por su umbral de liquidación, dividido entre lo que debes. Si baja de 1, pueden liquidarte.</p>
+          <h3>¿Puedo perder dinero depositando en Aave?</h3>
+          <p>Sí: por un fallo del código, por una garantía mala de otros, como en el caso rsETH, o por no poder retirar si todo está prestado.</p>
+          <h3>¿Qué es GHO?</h3>
+          <p>La stablecoin de Aave. Se crea cuando alguien la pide prestada contra su garantía y se destruye al devolverla. Circulan unos 710 millones.</p>
+          <h3>¿Cómo tributa en España?</h3>
+          <p>Los intereses que cobras son rendimiento del capital mobiliario (consulta V0648-24). Los que pagas no se restan, y una liquidación es una venta de tu garantía.</p>
         </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio final ── */}
       <GuiaAnuncio producto="portfolio" estado={d.estado} />
