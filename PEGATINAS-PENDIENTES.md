@@ -946,32 +946,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## Avalanche
 
-`src/app/guias/avalanche/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/avalanche.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/avalanche.png` (sacado de su web oficial el 19-12-2026).
-- **Archivo:** `public/guias/avalanche-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES AVALANCHE?», with the word «AVALANCHE» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «TRES CADENAS Y SUS L1».
-- A small sticky note, slightly tilted and taped, reading exactly «720 M COMO MÁXIMO».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round red coin character with the attached logo on its face, snowboarding joyfully down a mountain made of three stacked rounded blocks, while several small mountain-peak characters of different colours (its own little networks) cheer from the slopes and snowflakes and stars fly around. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Avalanche red (#e84142) for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/avalanche/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Tres montañas que se dan la mano
 
@@ -1388,32 +1363,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## Bittensor
 
-`src/app/guias/bittensor/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/bittensor.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/bittensor.png` (sacado de su web oficial el 20-12-2026).
-- **Archivo:** `public/guias/bittensor-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES BITTENSOR?», with the word «BITTENSOR» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «LA RED QUE PAGA POR IA».
-- A small sticky note, slightly tilted and taped, reading exactly «21 M DE TAO».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round black coin character with the attached T logo on its face, acting as a cheerful judge at a talent contest where small friendly robot characters show off their work (a tiny chat bubble, a small brain, a little graphics card), while referee characters hold up blank score cards and small coins rain down on the winners. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Bittensor black (#111111) with white accents for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/bittensor/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Un robot que enseña su trabajo a un jurado
 
@@ -1473,32 +1423,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## Ethena
 
-`src/app/guias/ethena/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/ethena.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/ethena.png` (sacado de su web oficial el 20-12-2026).
-- **Archivo:** `public/guias/ethena-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES ETHENA?», with the word «ETHENA» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «EL DÓLAR SINTÉTICO».
-- A small sticky note, slightly tilted and taped, reading exactly «USDe = 1 $».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round dark coin character with the attached sigma logo on its face, balancing on a seesaw with a small ETH-like crystal on one side and a tiny downward-arrow character on the other so it stays perfectly level, while a big piggy bank full of small stablecoin characters watches from below. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Ethena near-black (#1a1a1a) with white accents for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/ethena/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Un balancín perfectamente nivelado
 

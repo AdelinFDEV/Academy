@@ -46,13 +46,13 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 **Bittensor** se rehízo y reauditó el 20-12-2026 con el método de diez pasos (emisión, staking y redes leídos en la propia cadena por su RPC; CoinGecko, que va retrasado, y Kraken; la quema de la versión 508 y las firmas poscuánticas de diciembre; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-bittensor-hoja-de-datos.md`. No se creó ninguna ficha.
 
-- [ ] **Bittensor: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Bittensor: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
 - [ ] **Bittensor, al publicarla**: ascenderla a `GUIDES` y enlazarla desde la ficha `inferencia`, que ya la nombra. Después, `npm run check:seo -- guias/bittensor "qué es bittensor"`.
 - [ ] **Bittensor, al revisarla**: comprobar en la cadena cuánto quema de verdad la tasa de la versión 508 frente a la estimación de unos 1.000 TAO al día.
 
 **Ethena** se rehízo y reauditó el 20-12-2026 con el mismo método (panel de transparencia y sus API públicas: respaldo por activo y por exchange, fondo de reserva y rendimiento de sUSDe; DefiLlama y CoinGecko; inversión de Tether; dictamen de ESMA; simulador con la cobertura actual; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-ethena-hoja-de-datos.md`. No se creó ninguna ficha.
 
-- [ ] **Ethena: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Ethena: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
 - [ ] **Ethena, al publicarla**: ascenderla a `GUIDES` y enlazarla desde la ficha `delta-neutral`, que ya la nombra. Después, `npm run check:seo -- guias/ethena "qué es ethena"`.
 - [ ] **Ethena, después del 08-01-2027**: comprobar qué han hecho los exchanges con MiCA con USDe al acabar el plazo de ESMA y corregir la sección `espana`, las preguntas y el quiz.
 
@@ -123,7 +123,7 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 **Avalanche** se rehízo y reauditó el 19-12-2026 con el mismo método (emisión, validadores y staking en la P-Chain; explorador oficial; documentación de Helicon y del token; CoinGecko; API de las plataformas; secciones nuevas de España y preguntas; tres capturas). La hoja de datos, en `informes/guia-avalanche-hoja-de-datos.md`. No se creó ninguna ficha.
 
-- [ ] **Avalanche: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Avalanche: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
 - [ ] **Avalanche, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`subred`, `finalidad`, `grafo-aciclico-dirigido` y `mecanismo-de-consenso`). Después, `npm run check:seo -- guias/avalanche "qué es avalanche"`.
 - [ ] **Avalanche, al revisarla**: cambiar las cifras de Blockworks por las del informe del cuarto trimestre de 2026 cuando salga, y `OFERTA_ACTUAL` de `GuideAvalancheStaking`.
 
