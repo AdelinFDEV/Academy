@@ -794,32 +794,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## Stellar
 
-`src/app/guias/stellar/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/stellar.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/stellar.png` (sacado de su web oficial el 19-12-2026).
-- **Archivo:** `public/guias/stellar-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES STELLAR?», with the word «STELLAR» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «Y EN QUÉ SE DIFERENCIA DE XRP».
-- A small sticky note, slightly tilted and taped, reading exactly «5.000 M EN FONDOS».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round cream coin character with the attached logo on its face, flying like a little planet with a ring around it, pulling a string of tiny envelopes, euro notes and folder-shaped fund characters across a starry path between two small cities; a tiny rocket and a smiling comet cheer it on. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Stellar black-and-cream (#1d1b33 on #fff3c4) for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/stellar/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Un planeta con anillo que reparte cartas
 
@@ -1165,32 +1140,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## Canton Network
 
-`src/app/guias/canton/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/canton.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/canton.png` (sacado de su web oficial el 20-12-2026).
-- **Archivo:** `public/guias/canton-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES CANTON NETWORK?», with the word «CANTON NETWORK» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «LA BLOCKCHAIN DE LOS BANCOS».
-- A small sticky note, slightly tilted and taped, reading exactly «CADA UNO VE SOLO LO SUYO».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round lime-and-dark coin character with the attached logo on its face, acting as a friendly mail sorter in front of a wall of small sealed envelopes, handing each little bank building character only its own envelope, while the others wear tiny blindfolds and smile. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Canton dark ink (#141420) with its lime accent (#e6f57a) for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/canton/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Un edificio de banco con antifaz
 
@@ -1250,32 +1200,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## Sui
 
-`src/app/guias/sui/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/sui.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/sui.png` (sacado de su web oficial el 20-12-2026).
-- **Archivo:** `public/guias/sui-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES SUI?», with the word «SUI» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «UNA RED DE OBJETOS CON DUEÑO».
-- A small sticky note, slightly tilted and taped, reading exactly «4.160 M DE 10.000 M».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round blue water-drop coin character with the attached logo on its face, surfing on a fast wave carrying a parade of small box characters each wearing a name tag, while a slow queue of other boxes waits patiently in line and sparkling water splashes fly around. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Sui blue (#4da2ff) for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/sui/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Una caja con su etiqueta de dueño
 
@@ -1334,32 +1259,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## Toncoin (Gram)
 
-`src/app/guias/toncoin/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/toncoin.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/toncoin.png` (sacado de su web oficial el 20-12-2026).
-- **Archivo:** `public/guias/toncoin-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES TONCOIN?», with the word «TONCOIN» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «AHORA SE LLAMA GRAM».
-- A small sticky note, slightly tilted and taped, reading exactly «10 TON = 10 GRAM».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round blue coin character with the attached diamond logo on its face, proudly changing its name tag from a crossed-out blank tag to a new shiny one, while a friendly paper-plane messenger character delivers envelopes and small coins fly out of a smartphone chat bubble. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Gram blue (#3aa3f7) for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/toncoin/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Una moneda que cambia de etiqueta
 
@@ -1504,32 +1404,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## Rain crypto
 
-`src/app/guias/rain/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/rain.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/rain.png` (sacado de su web oficial el 20-12-2026).
-- **Archivo:** `public/guias/rain-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES RAIN CRYPTO?», with the word «RAIN CRYPTO» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «MERCADOS DE PREDICCIÓN».
-- A small sticky note, slightly tilted and taped, reading exactly «SÍ O NO: 1 $ O NADA».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round near-black coin character with the attached yellow drop logo on its face, holding an umbrella under a cloud that rains small blank «yes» and «no» cards, while a crystal-ball character squints at them and a cautious magnifying-glass character inspects the puddles. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Rain neon yellow (#e5ff00) with near-black (#1a1a1a) for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/rain/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Una bola de cristal que duda
 
