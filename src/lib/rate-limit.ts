@@ -114,6 +114,15 @@ const EXENTAS = [
   "/sitemap.xml",
 ];
 
+/**
+ * ¿La llama un sistema externo (Stripe, Vercel, Google)? Lo usan el limitador
+ * y el bloqueo por país (`src/lib/paises-bloqueados.ts`): ninguno de los dos
+ * puede cortar estas rutas.
+ */
+export function esRutaExenta(pathname: string): boolean {
+  return EXENTAS.some((r) => pathname.startsWith(r));
+}
+
 const RUTAS_PAGO = ["/api/checkout", "/api/stripe/portal", "/api/account/delete"];
 
 const RUTAS_EXTERNAS = [
@@ -151,7 +160,7 @@ const RUTAS_ESCRITURA = [
  * queda en el tramo que le toca por ruta.
  */
 export function tramoDe(pathname: string, esPrefetch = false): Tramo | null {
-  if (EXENTAS.some((r) => pathname.startsWith(r))) return null;
+  if (esRutaExenta(pathname)) return null;
 
   if (RUTAS_PAGO.some((r) => pathname.startsWith(r))) return TRAMOS.pago;
   if (RUTAS_EXTERNAS.some((r) => pathname.startsWith(r))) return TRAMOS.externo;

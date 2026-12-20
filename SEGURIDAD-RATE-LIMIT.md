@@ -82,6 +82,17 @@ Que la cabecera se pueda falsificar solo permite usar ese cupo en vez del otro: 
 
 Aquí un falso positivo (echar a un usuario real) es peor que dejar pasar un abuso, porque del abuso volumétrico ya se encarga el firewall.
 
+## Bloqueo por país
+
+Desde el 21-12-2026, [`src/lib/paises-bloqueados.ts`](./src/lib/paises-bloqueados.ts) corta con un **403** las visitas de **China, Hong Kong, Singapur, Líbano y Siria**, según la cabecera `x-vercel-ip-country`. Lo pidió el admin: casi todo ese tráfico eran bots y ensuciaba la medición de visitas. Va **lo primero** en `src/proxy.ts`, antes del limitador.
+
+- **Las rutas exentas pasan siempre** (`esRutaExenta()`, la misma lista de arriba): Stripe, el cron, `robots.txt` y `sitemap.xml`.
+- **Nunca Estados Unidos**: desde allí rastrea Google y llaman Stripe y Vercel. Bloquearlo desindexa la web y pierde pagos.
+- **Ningún país de la UE** (el admin lo valoró con Bélgica y Países Bajos): el Reglamento (UE) 2018/302 prohíbe el bloqueo geográfico injustificado a clientes de otros Estados miembros, y la empresa es rumana.
+- Sin cabecera (en local) no se bloquea nada. Una VPN lo salta: es un filtro de tráfico basura, no una barrera.
+
+Para añadir o quitar un país, se toca solo el `Set` de ese archivo.
+
 ## Lo que este limitador NO puede hacer
 
 El contador vive **en memoria del proceso**. En serverless:

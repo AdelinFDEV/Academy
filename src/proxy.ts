@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { PAGINA_PAIS_BLOQUEADO, paisBloqueado } from "@/lib/paises-bloqueados";
 import { esPrefetchDe, ipDe, registrar, tramoDe } from "@/lib/rate-limit";
 import { PAGINA_RETIRADA, estaRetirada } from "@/lib/retiradas";
 
@@ -21,6 +22,15 @@ const authOnlyRoutes = ["/login", "/register"];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Países bloqueados (src/lib/paises-bloqueados.ts): lo primero de todo, ni
+  // siquiera cuentan para el limitador. Las rutas exentas pasan siempre.
+  if (paisBloqueado(request.headers, pathname)) {
+    return new NextResponse(PAGINA_PAIS_BLOQUEADO, {
+      status: 403,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" },
+    });
+  }
 
   // Límite por IP para TODA la web —páginas incluidas—, con un tramo distinto
   // según lo que cueste cada ruta. Va lo PRIMERO de todo, antes de crear el
