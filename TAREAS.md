@@ -92,7 +92,7 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 **Uniswap** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (volumen y depósitos en DefiLlama y en su web, UNI emitidos y quemados leídos en el contrato, CoinGecko, gobernanza, API de las plataformas; piezas comunes y preguntas; tres capturas). La hoja de datos, en `informes/guia-uniswap-hoja-de-datos.md`. No se creó ninguna ficha.
 
-- [ ] **Uniswap: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Uniswap: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
 - [ ] **Uniswap, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas `amm`, `liquidity-pool` y `perdida-impermanente`, que ya la nombran. Rain y Aave la enlazan desde sus borradores. Después, `npm run check:seo -- guias/uniswap "qué es uniswap"`.
 
 **Canton** se rehízo y reauditó el 20-12-2026 con el mismo método (CoinGecko y el par CC/EUR de Kraken; oferta real frente a la curva oficial; firmas poscuánticas del 19-12-2026; estado de JPM Coin y de DTCC; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-canton-hoja-de-datos.md`, apunta también lo que se dejó fuera por no tener fuente primaria (USDC nativo, CCIL). No se creó ninguna ficha.
@@ -111,7 +111,7 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 **NEAR** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (la red por su RPC: suministro, inflación, fragmentos, bloque, validadores y almacenamiento; CoinGecko; explorador de NEAR Intents; blog oficial; notas de nearcore; API de las plataformas; secciones nuevas de España y preguntas; tres capturas). La hoja de datos, en `informes/guia-near-hoja-de-datos.md`. No se creó ninguna ficha.
 
-- [ ] **NEAR: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **NEAR: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
 - [ ] **NEAR, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`sharding`, `abstraccion-de-cadenas`, `epoca` y `delegacion`). Después, `npm run check:seo -- guias/near "qué es near protocol"`.
 - [ ] **NEAR, fechas que obligan a volver**: la activación de HSP-029 (no antes de mediados de febrero de 2027), que cambia las cuentas del staking y el quiz.
 
@@ -137,7 +137,7 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 **TRON** se rehízo y reauditó el 19-12-2026 con el mismo método (recibos de 21 envíos reales de USDT leídos por TronGrid; parámetros de la red; suministro, quema, votos y rendimiento por la API de Tronscan; transparencia de Tether; API de las plataformas; sección nueva sobre la emisión, que demuestra que TRX ya no es deflacionario; España y Hacienda; preguntas; tres capturas). La hoja de datos, en `informes/guia-tron-hoja-de-datos.md`. No se creó ninguna ficha.
 
-- [ ] **TRON: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **TRON: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
 - [ ] **TRON, al publicarla**: ascenderla a `GUIDES` y enlazarla desde la ficha `quema-de-tokens`, que ya la nombra, y desde la ficha `stablecoin` (añadirle una frase: más de la mitad del USDT circula por TRON). Stellar la enlaza en cuanto se publique. Después, `npm run check:seo -- guias/tron "qué es tron"`.
 - [ ] **TRON, al revisarla**: el precio de la energía (lo votan los superrepresentantes) y el suministro neto, que puede volver a bajar si sube el uso; las constantes de `GuideTronEnvio`.
 

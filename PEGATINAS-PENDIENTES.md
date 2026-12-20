@@ -735,32 +735,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## TRON
 
-`src/app/guias/tron/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/tron.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/tron.png` (sacado de su web oficial el 19-12-2026).
-- **Archivo:** `public/guias/tron-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES TRON?», with the word «TRON» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «LA RED POR LA QUE VIAJA EL USDT».
-- A small sticky note, slightly tilted and taped, reading exactly «52 % DEL USDT».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round red coin character with the attached logo on its face, driving a speedy little delivery van loaded with a huge stack of green dollar-coin parcels along a road that loops around the globe; a tiny battery character gives it a thumbs-up and lightning sparks, and a little stopwatch character runs alongside. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour TRON red (#eb0029) for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/tron/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Una furgoneta triangular que reparte dólares
 
@@ -903,32 +878,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## NEAR Protocol
 
-`src/app/guias/near/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/near.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/near.png` (sacado de su web oficial el 19-12-2026).
-- **Archivo:** `public/guias/near-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES NEAR?», with the word «NEAR» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «CUENTAS CON NOMBRE».
-- A small sticky note, slightly tilted and taped, reading exactly «45.229 M EN INTENTS».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round black-and-mint coin character with the attached logo on its face, wearing a big blank name tag, juggling three small glowing portals that lead to other little coins without logos (an orange round coin and a lilac diamond coin), while a tiny stack of data boxes rides on its head. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour NEAR black (#1d1b33) with mint green (#2fc488) for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/near/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Una moneda con su etiqueta de nombre
 
@@ -1155,32 +1105,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## Uniswap
 
-`src/app/guias/uniswap/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/uniswap.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/uniswap.png` (sacado de su web oficial el 20-12-2026).
-- **Archivo:** `public/guias/uniswap-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES UNISWAP?», with the word «UNISWAP» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «EL MERCADO SIN INTERMEDIARIO».
-- A small sticky note, slightly tilted and taped, reading exactly «X · Y = K».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round pink coin character with the attached logo on its face, happily pouring coins from one huge jar into another on a giant balance scale, while small token characters of different colours queue up to swap places and a little robot with a stopwatch tries to sneak in line. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Uniswap pink (#ff007a) for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/uniswap/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Una balanza con dos tarros que se equilibran
 
