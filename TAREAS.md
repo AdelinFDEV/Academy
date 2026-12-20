@@ -58,13 +58,13 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 **Aave** se rehízo y reauditó el 20-12-2026 con el mismo método (DefiLlama; la app oficial, con tipos reales del día; CoinGecko; la propuesta del foro de gobernanza del 17-12-2026 que cierra el déficit de rsETH; documentación de v4; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-aave-hoja-de-datos.md`. No se creó ninguna ficha.
 
-- [ ] **Aave: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Aave: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
 - [ ] **Aave, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`ltv`, `factor-de-salud`, `tasa-de-utilizacion`, `prestamo-flash` y `deuda-incobrable`). Después, `npm run check:seo -- guias/aave "qué es aave"`.
 - [ ] **Aave, al revisarla**: si se aprobó en cadena el cierre del déficit de Core, qué pasó con el de Arbitrum y si llegó la actualización de Aavenomics con recompras.
 
 **Quant** se rehízo y reauditó el 20-12-2026 con el mismo método (CoinGecko, Kraken y Ethplorer; comunicado de UK Finance; elección de The Clearing House; simulador de licencias con el precio y el volumen de hoy; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-quant-hoja-de-datos.md`. No se creó ninguna ficha.
 
-- [ ] **Quant: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Quant: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
 - [ ] **Quant, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`erc-20` e `interoperabilidad`). Después, `npm run check:seo -- guias/quant "qué es quant qnt"`.
 - [ ] **Quant, en el primer semestre de 2027**: si arranca la red de The Clearing House y si algún acuerdo menciona QNT.
 
@@ -78,7 +78,7 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 **Hedera** se rehízo y reauditó el 20-12-2026 con el mismo método (nodo espejo: oferta, staking, 31 nodos, USDC y la suma de los bloques del 19-12-2026; tesorería del consejo con datos del 08-12; tarifas oficiales, sin cambios; CoinGecko y Kraken; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-hedera-hoja-de-datos.md`. No se creó ninguna ficha.
 
-- [ ] **Hedera: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Hedera: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
 - [ ] **Hedera, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`grafo-aciclico-dirigido`, `tolerancia-a-fallos-bizantinos` y `memo`). Después, `npm run check:seo -- guias/hedera "qué es hedera"`.
 - [ ] **Hedera, a primeros de enero de 2027**: comprobar si se liberaron los ~3.520 millones de HBAR previstos para el cuarto trimestre (nodo espejo, `network/supply`) y corregir la sección `hbar`, los riesgos, las preguntas y el quiz.
 
@@ -117,7 +117,7 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 **Bitcoin Cash** se rehízo y reauditó el 19-12-2026 con el mismo método (precios de BTC, BCH, BSV y XEC en CoinGecko; operaciones, comisiones, potencia y bloques por las API de Blockchair y mempool.space; especificación oficial de la mejora de 2026; sentencia COPA contra Wright; API de las plataformas; preguntas; tres capturas). La hoja de datos, en `informes/guia-bitcoin-cash-hoja-de-datos.md`. No se creó ninguna ficha.
 
-- [ ] **Bitcoin Cash: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Bitcoin Cash: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
 - [ ] **Bitcoin Cash, al publicarla**: ascenderla a `GUIDES`, enlazarla desde la ficha `hard-fork` y desde la guía de Litecoin (la frase de la partición de 2017, sección `laboratorio`). Después, `npm run check:seo -- guias/bitcoin-cash "qué es bitcoin cash"`.
 - [ ] **Bitcoin Cash, al revisarla**: los precios de `GuideBitcoinCashReparto`, la mejora de cada 15 de mayo y si la DGT publica una consulta sobre divisiones.
 
@@ -131,7 +131,7 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 
 **BNB** se rehízo y reauditó el 19-12-2026 con el método de diez pasos (cifras releídas en la propia red por su RPC pública, en los avisos oficiales de quema, en la página de staking, en CoinGecko, DefiLlama y las API de las plataformas; calculadora nueva con la fórmula oficial de la quema; secciones nuevas de staking, Binance y España paso a paso, Hacienda y preguntas; cuatro capturas reales). La hoja de datos, en `informes/guia-bnb-hoja-de-datos.md`. No se creó ninguna ficha.
 
-- [ ] **BNB: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`. Hasta tenerlas, no está lista para publicar.
+- [ ] **BNB: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada. Hasta tenerlas, no está lista para publicar.
 - [ ] **BNB, al publicarla**: ascenderla a `GUIDES` con su `publicadaEl` y enlazarla desde las fichas que ya la nombran (`quema-de-tokens`, `evm` y `capa-1`). Después, `npm run check:seo -- guias/bnb "qué es bnb"`.
 - [ ] **BNB, fechas que obligan a volver**: el 31-12-2026 (cierre de las cuentas de Binance en España) y la 38.ª quema (mediados de enero de 2027): actualizar la tabla, `QUEDAN` y `PRECIO_HOY` de `GuideBnbQuema`.
 

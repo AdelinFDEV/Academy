@@ -651,32 +651,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## BNB
 
-`src/app/guias/bnb/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/bnb.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/bnb.png` (sacado de su web oficial el 19-12-2026).
-- **Archivo:** `public/guias/bnb-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES BNB?», with the word «BNB» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «Y PARA QUÉ SIRVE SIN BINANCE».
-- A small sticky note, slightly tilted and taped, reading exactly «6,2 M QUEMADOS EN 2026».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round golden coin character with the attached logo on its face, wearing a tiny engine-driver cap, joyfully driving a little steam train made of golden cubes along a winding track; behind it, a cheerful little flame character nibbles the top cube of a shrinking stack, and a small shop counter with its shutter half closed waves goodbye in the distance. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour golden yellow (#f0b90b) for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/bnb/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Un cubo dorado que nace de un vale de descuento
 
@@ -912,32 +887,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## Bitcoin Cash
 
-`src/app/guias/bitcoin-cash/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/bitcoin-cash.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/bitcoin-cash.png` (sacado de su web oficial el 19-12-2026).
-- **Archivo:** `public/guias/bitcoin-cash-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES BITCOIN CASH?», with the word «BITCOIN CASH» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «LA DIVISIÓN DE 2017».
-- A small sticky note, slightly tilted and taped, reading exactly «1 BTC = 1 BCH».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round green coin character with the attached logo on its face, stepping out of a huge golden coin that has split cleanly in two like an egg, waving goodbye, carrying an oversized delivery box that is almost empty; small twin coins and a calendar page cheer from the sides. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Bitcoin Cash green (#0ac18e) for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/bitcoin-cash/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Dos monedas gemelas que se separan
 
@@ -1319,32 +1269,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## Hedera
 
-`src/app/guias/hedera/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/hedera.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/hedera.png` (sacado de su web oficial el 20-12-2026).
-- **Archivo:** `public/guias/hedera-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES HEDERA?», with the word «HEDERA» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «HASHGRAPH Y SU CONSEJO».
-- A small sticky note, slightly tilted and taped, reading exactly «50.000 M DE HBAR».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round black coin character with the attached H logo on its face, sitting at the head of a round meeting table with a row of small friendly office-building characters of different colours, all whispering secrets to each other in a chain, while little speech bubbles with arrows connect them like a web. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Hedera black (#000000) with white accents for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/hedera/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Unos nodos que se cuentan secretos
 
@@ -1633,32 +1558,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## Aave
 
-`src/app/guias/aave/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/aave.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/aave.png` (sacado de su web oficial el 20-12-2026).
-- **Archivo:** `public/guias/aave-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES AAVE?», with the word «AAVE» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «PRÉSTAMOS SIN BANCO».
-- A small sticky note, slightly tilted and taped, reading exactly «FACTOR DE SALUD > 1».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round lilac coin character with the attached arc logo on its face, working as a friendly librarian who lends out coins from a big shelf to small characters that leave colourful boxes as deposits, while a tiny heart-rate monitor character above shows a healthy beating line. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Aave lilac (#9896ff) with near-black (#1a1a1a) accents for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/aave/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Un monitor con un corazón que late
 
@@ -1718,32 +1618,7 @@ DO NOT include: text, logos, any background other than the flat chroma green, a 
 
 ## Quant (QNT)
 
-`src/app/guias/quant/page.tsx` · Tiene 0. Con estas tres llega a 3. Y le falta la **portada del cuaderno** (hoy, `/guias/quant.webp`, la 3D antigua).
-
-### Portada
-
-- **Logo para adjuntar:** `disenos/logos/quant.png` (sacado de su web oficial el 20-12-2026).
-- **Archivo:** `public/guias/quant-cuaderno.webp`, 1600 px de ancho, y cambiar su `portada` en `src/lib/guides.ts`.
-
-```
-Use the attached image ONLY as the exact logo to draw on the coin.
-
-Create a wide illustrated guide cover (1600 × 845 px, about 1.9:1).
-
-BACKGROUND: pure white, or almost white with a very faint notebook grid. No gradients, no vignette.
-
-LEFT HALF — TEXT, hand-lettered in very dark navy ink (#1d1b33), exactly as written, in Spanish, with its accents:
-- Top-left corner, small: a little key-shaped button outlined in marker with a small arrow, reading exactly «LEER GUÍA COMPLETA».
-- Below it, VERY BIG, taking almost the whole height of the left half: «¿QUÉ ES QUANT?», with the word «QUANT» highlighted with a yellow fluorescent marker (#ffd23f). This is the biggest element of the image.
-- Under it, at half that size: «EL SOFTWARE QUE UNE BANCOS».
-- A small sticky note, slightly tilted and taped, reading exactly «14,6 M DE QNT».
-
-RIGHT HALF — DRAWING, spectacular and full of action, filling the right half from top to bottom: a big round black coin character with the attached logo on its face, acting as a friendly translator with headphones between a row of small bank-building characters and several small chain-link characters of different colours, passing blank speech bubbles from one side to the other. Add secondary characters and doodles (stars, sparkles, speed lines, bursts) so the composition feels FULL: no large empty areas anywhere in the image.
-
-STYLE (very important, it must be exactly this): illustration as if hand-drawn with a marker in a notebook. Outline stroke in very dark navy ink (#1d1b33), medium weight and slightly irregular, with rounded ends. FLAT PASTEL colour fills, no gradients, no textures, no realistic shading, from this palette: soft mint (#d9f5e9) with green details (#2fc488); soft coral pink (#ffe2e7) with coral details (#ff6b81); cream (#fff3c4); soft orange (#ffead6) with orange details (#ff8a1f); soft lilac (#ece8ff) with lilac details (#8f7cff); soft sky blue (#d9f3fd) with blue details (#2fbff5); and the project colour Quant black (#111111) with white accents for the coin and its accents. Cheeks with a touch of pink. Each character has a THICK WHITE outline border, like a sticker stuck on the page, with a soft diffuse lilac shadow (#8f7cff at 25% opacity) slightly below. Kawaii aesthetic but funny, rounded proportions and slightly big heads.
-
-DO NOT include: any text other than the exact texts above, any logo other than the attached one, rectangular frame, 3D style, photorealism, gradients, glows or shine. Check that the Spanish accents and the question marks «¿?» come out exactly right.
-```
+`src/app/guias/quant/page.tsx` · Tiene 0. Con estas tres llega a 3. La portada del cuaderno ya está colocada.
 
 ### 1. Un traductor con auriculares
 
