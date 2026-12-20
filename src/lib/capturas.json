@@ -55,6 +55,15 @@
     "alto": 1067,
     "alt": "Página oficial de la sentencia del Tribunal Superior de Inglaterra en el caso COPA contra Craig Wright"
   },
+  "/capturas/bittensor/documentacion-oficial-bittensor.webp": {
+    "guia": "bittensor",
+    "fuente": "https://docs.learnbittensor.org/learn/announcements",
+    "titulo": "Bittensor Documentation — Bittensor Docs",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Portada de la documentación oficial de Bittensor, con su propia definición de la red"
+  },
   "/capturas/bittensor/falconx-estado-bittensor.webp": {
     "guia": "bittensor",
     "fuente": "https://falconx.io/newsroom/state-of-bittensor-subnet-adoption-trends-network-mechanics-and-covenants-departure",
@@ -203,6 +212,34 @@
     "ancho": 1096,
     "alto": 1566,
     "alt": "Publicación de Solana en X del 3 de diciembre de 2026 anunciando la seguridad poscuántica de los activos antes del 31 de marzo de 2027"
+  },
+  "/capturas/ethena/esma-stablecoins-no-autorizadas.webp": {
+    "guia": "ethena",
+    "fuente": "https://esma.europa.eu/press-news/esma-news/esma-sets-out-supervisory-expectations-services-related-unauthorised",
+    "titulo": "ESMA sets out supervisory expectations on services related to unauthorised stablecoins",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Comunicado de ESMA del 8 de octubre de 2026: los proveedores autorizados con MiCA deben dejar de dar servicios con stablecoins no autorizadas"
+  },
+  "/capturas/ethena/panel-transparencia-ethena.webp": {
+    "guia": "ethena",
+    "fuente": "https://app.ethena.fi/dashboards/transparency",
+    "titulo": "Transparency | Ethena",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Panel de transparencia de Ethena, con el respaldo de USDe por tipo de activo y por exchange"
+  },
+  "/capturas/ethena/tether-inversion-ethena.webp": {
+    "guia": "ethena",
+    "fuente": "https://finscans.com/news/2026/12/08/ethena-ena-rallies-7-as-tether-announces-strategic",
+    "titulo": "Ethena ENA Rallies 7% as Tether Announces Strategic Investment Plan — FinScans",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 165,
+    "selector": "h1",
+    "alt": "Titular del 8 de diciembre de 2026: Tether anuncia una inversión estratégica en Ethena"
   },
   "/capturas/hedera/documentacion-tarifas-hedera.webp": {
     "guia": "hedera",
@@ -437,14 +474,5 @@
     "ancho": 1600,
     "alto": 1067,
     "alt": "Propuesta UNIfication en la web de gobernanza de Uniswap, aprobada en diciembre de 2025"
-  },
-  "/capturas/bittensor/documentacion-oficial-bittensor.webp": {
-    "guia": "bittensor",
-    "fuente": "https://docs.learnbittensor.org/learn/announcements",
-    "titulo": "Bittensor Documentation — Bittensor Docs",
-    "capturada": "2026-12-20",
-    "ancho": 1600,
-    "alto": 1067,
-    "alt": "Portada de la documentación oficial de Bittensor, con su propia definición de la red"
   }
 }

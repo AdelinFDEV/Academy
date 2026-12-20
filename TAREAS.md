@@ -50,6 +50,12 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 - [ ] **Bittensor, al publicarla**: ascenderla a `GUIDES` y enlazarla desde la ficha `inferencia`, que ya la nombra. Después, `npm run check:seo -- guias/bittensor "qué es bittensor"`.
 - [ ] **Bittensor, al revisarla**: comprobar en la cadena cuánto quema de verdad la tasa de la versión 508 frente a la estimación de unos 1.000 TAO al día.
 
+**Ethena** se rehízo y reauditó el 20-12-2026 con el mismo método (panel de transparencia y sus API públicas: respaldo por activo y por exchange, fondo de reserva y rendimiento de sUSDe; DefiLlama y CoinGecko; inversión de Tether; dictamen de ESMA; simulador con la cobertura actual; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-ethena-hoja-de-datos.md`. No se creó ninguna ficha.
+
+- [ ] **Ethena: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Ethena, al publicarla**: ascenderla a `GUIDES` y enlazarla desde la ficha `delta-neutral`, que ya la nombra. Después, `npm run check:seo -- guias/ethena "qué es ethena"`.
+- [ ] **Ethena, después del 08-01-2027**: comprobar qué han hecho los exchanges con MiCA con USDe al acabar el plazo de ESMA y corregir la sección `espana`, las preguntas y el quiz.
+
 ### 00u. Tanda 4 de borradores (Toncoin, Hedera y Rain), rehechos el 20-12-2026: lo que queda
 
 **Toncoin** se rehízo y reauditó el 20-12-2026 con el método de diez pasos (configuración de la red, validadores, ritmo de bloques y stake del elector por tonapi; emisión calculada en la red; CoinGecko y Kraken; canal público de Durov; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas de los mensajes de Durov). La hoja de datos, en `informes/guia-toncoin-hoja-de-datos.md`. No se creó ninguna ficha.

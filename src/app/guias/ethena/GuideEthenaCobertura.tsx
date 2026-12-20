@@ -16,9 +16,9 @@ import Tecla from "@/components/cuaderno/Tecla";
  * Es un modelo de enseñanza: no cuenta comisiones, deslizamiento ni el
  * rendimiento del efectivo. Los dos datos del protocolo (respaldo total y
  * fondo de reserva) son los del panel de transparencia de Ethena el
- * 14-11-2026: al revisar la guía, se actualizan aquí y en el texto.
+ * 20-12-2026: al revisar la guía, se actualizan aquí y en el texto.
  */
-const RESPALDO_USD = 4_910_000_000;
+const RESPALDO_USD = 4_837_000_000;
 const FONDO_RESERVA_USD = 62_000_000;
 const NOCIONAL = 1000;
 
@@ -81,7 +81,7 @@ function Precio() {
 
 function Funding() {
   const [funding, setFunding] = useState(8);
-  const [cubierto, setCubierto] = useState(20);
+  const [cubierto, setCubierto] = useState(5);
 
   const anualPorMil = NOCIONAL * (cubierto / 100) * (funding / 100);
   const anualProtocolo = RESPALDO_USD * (cubierto / 100) * (funding / 100);
@@ -123,7 +123,7 @@ function Funding() {
         </div>
       </div>
       <p className="ena-sim-nota">
-        Empieza en el 20 % cubierto, cerca de lo que había el 14-11-2026. Cuenta solo el funding de la parte cubierta. Ni el rendimiento del efectivo ni el del staking de ETH, que suavizan
+        Empieza en el 5 % cubierto, cerca de lo que había el 20-12-2026. Cuenta solo el funding de la parte cubierta. Ni el rendimiento del efectivo ni el del staking de ETH, que suavizan
         las pérdidas, ni el hecho de que Ethena pueda reducir la cobertura cuando el funding se vuelve negativo.
       </p>
     </>
@@ -135,7 +135,7 @@ export default function GuideEthenaCobertura() {
 
   return (
     <div className="ena-sim">
-      <p className="ena-sim-titulo">Simulador de la cobertura de USDe</p>
+      <p className="ena-sim-ayuda">Mueve el precio o el funding y mira el respaldo</p>
       <div className="ena-sim-tabs" role="group" aria-label="Qué quieres simular">
         <Tecla tamano="peq" color={tab === "precio" ? "cielo" : "blanca"} aria-controls="ena-panel" aria-pressed={tab === "precio"} onClick={() => setTab("precio")}>
           Si ETH se mueve
