@@ -7,12 +7,12 @@ import { useState } from "react";
  * más favorable al token: todo lo que pagan los clientes se convierte en QNT y
  * queda retenido durante la licencia.
  *
- * Las cifras por defecto son las del texto (14-11-2026, CoinGecko): precio de
- * unos 138 € y 14,56 millones de QNT en circulación. Al revisar la guía, se
+ * Las cifras por defecto son las del texto (20-12-2026, CoinGecko): precio de
+ * unos 115 € y 14,56 millones de QNT en circulación. Al revisar la guía, se
  * actualizan aquí y en el page.tsx a la vez.
  */
 const CIRCULANTE = 14_556_178;
-const VOLUMEN_DIARIO_EUR = 60_000_000; // mediana de 30 días, CoinGecko
+const VOLUMEN_DIARIO_EUR = 33_000_000; // volumen de 24 horas, CoinGecko, 20-12-2026
 
 const entero = (n: number) => Math.round(n).toLocaleString("es-ES");
 const pct = (n: number) => n.toLocaleString("es-ES", { minimumFractionDigits: n < 10 ? 2 : 1, maximumFractionDigits: n < 10 ? 2 : 1 });
@@ -28,7 +28,7 @@ function leer(texto: string, max: number) {
 export default function GuideQuantLicencias() {
   const [clientes, setClientes] = useState(500);
   const [cuota, setCuota] = useState("100000");
-  const [precio, setPrecio] = useState("138");
+  const [precio, setPrecio] = useState("115");
 
   const cuotaEur = leer(cuota, 100_000_000);
   const precioEur = leer(precio, 1_000_000);
@@ -40,7 +40,7 @@ export default function GuideQuantLicencias() {
 
   return (
     <div className="qnt-calc">
-      <p className="qnt-calc-titulo">Simulador: cuánto QNT retiran las licencias</p>
+      <p className="qnt-calc-ayuda">Pon cuántos clientes, cuánto pagan y el precio</p>
 
       <div className="qnt-calc-campos">
         <label htmlFor="qnt-clientes" className="qnt-calc-campo qnt-calc-campo--ancho">

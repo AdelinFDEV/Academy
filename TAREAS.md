@@ -62,6 +62,12 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 - [ ] **Aave, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`ltv`, `factor-de-salud`, `tasa-de-utilizacion`, `prestamo-flash` y `deuda-incobrable`). Después, `npm run check:seo -- guias/aave "qué es aave"`.
 - [ ] **Aave, al revisarla**: si se aprobó en cadena el cierre del déficit de Core, qué pasó con el de Arbitrum y si llegó la actualización de Aavenomics con recompras.
 
+**Quant** se rehízo y reauditó el 20-12-2026 con el mismo método (CoinGecko, Kraken y Ethplorer; comunicado de UK Finance; elección de The Clearing House; simulador de licencias con el precio y el volumen de hoy; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-quant-hoja-de-datos.md`. No se creó ninguna ficha.
+
+- [ ] **Quant: portada del cuaderno y 3 pegatinas**: sus prompts y el logo, en `PEGATINAS-PENDIENTES.md`.
+- [ ] **Quant, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`erc-20` e `interoperabilidad`). Después, `npm run check:seo -- guias/quant "qué es quant qnt"`.
+- [ ] **Quant, en el primer semestre de 2027**: si arranca la red de The Clearing House y si algún acuerdo menciona QNT.
+
 ### 00u. Tanda 4 de borradores (Toncoin, Hedera y Rain), rehechos el 20-12-2026: lo que queda
 
 **Toncoin** se rehízo y reauditó el 20-12-2026 con el método de diez pasos (configuración de la red, validadores, ritmo de bloques y stake del elector por tonapi; emisión calculada en la red; CoinGecko y Kraken; canal público de Durov; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas de los mensajes de Durov). La hoja de datos, en `informes/guia-toncoin-hoja-de-datos.md`. No se creó ninguna ficha.

@@ -322,6 +322,34 @@
     "alto": 1067,
     "alt": "Notas de la versión 2.14.0 de nearcore en GitHub, que deja a cero la parte de la comisión para los contratos"
   },
+  "/capturas/quant/clearing-house-elige-quant.webp": {
+    "guia": "quant",
+    "fuente": "https://www.pymnts.com/blockchain/2026/the-clearing-house-taps-quant-to-power-tokenized-deposits-network/",
+    "titulo": "PYMNTS | The Clearing House Taps Quant for Tokenized Deposits Network",
+    "capturada": "2026-12-20",
+    "ancho": 1472,
+    "alto": 192,
+    "selector": "h1",
+    "alt": "Titular de PYMNTS de septiembre de 2026: The Clearing House elige a Quant para su red de depósitos tokenizados"
+  },
+  "/capturas/quant/ethplorer-tenedores-qnt.webp": {
+    "guia": "quant",
+    "fuente": "https://ethplorer.io/address/0x4a220e6096b25eadb88358cb44068a3248254675#pageTab=holders",
+    "titulo": "ERC-20 Visor y gráfico de precios de [QNT] Quant Token - Dirección del contrato de Ethereum 0x4a220E6096B25EADb88358cb44068A3248254675 | Ethplorer",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Ethplorer: el contrato de QNT en Ethereum, con su número de tenedores y los mayores"
+  },
+  "/capturas/quant/ukfinance-primeras-operaciones-gbtd.webp": {
+    "guia": "quant",
+    "fuente": "https://www.ukfinance.org.uk/news-and-insight/press-release/uk-banks-complete-first-live-customer-transactions-using-tokenised",
+    "titulo": "UK banks complete first live customer transactions using tokenised sterling deposits | Insights | UK Finance",
+    "capturada": "2026-12-20",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Comunicado de UK Finance del 24 de septiembre de 2026: los bancos británicos cierran las primeras operaciones con clientes en depósitos tokenizados, sobre la plataforma de Quant"
+  },
   "/capturas/rain/consumo-expediente-polymarket-kalshi.webp": {
     "guia": "rain",
     "fuente": "https://www.dsca.gob.es/es/comunicacion/notas-prensa/consumo-abre-expediente-sancionador-plataformas-polymarket-kalshi-ordena",

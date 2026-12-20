@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Layers } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -10,6 +11,10 @@ import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
 import Termino from "@/components/Termino";
+import PanelDatos from "@/components/guias/PanelDatos";
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
+import GuiaCaptura from "@/components/guias/GuiaCaptura";
+import Practica from "@/components/guias/Practica";
 import Anotacion from "@/components/cuaderno/Anotacion";
 import Postit from "@/components/cuaderno/Postit";
 import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
@@ -19,8 +24,8 @@ import GuideQuantQuiz from "./GuideQuantQuiz";
 import "./quant.css";
 
 /**
- * Guía «Qué es Quant (QNT)» (14-11-2026). Consulta objetivo: «qué es quant
- * qnt» (variantes: «qué es quant crypto», «quant criptomoneda»). «Quant» a
+ * Guía «Qué es Quant (QNT)» (14-11-2026; revisada a fondo el 20-12-2026).
+ * Consulta objetivo: «qué es quant qnt» (variantes: «qué es quant crypto», «quant criptomoneda»). «Quant» a
  * secas es ambiguo: también es el analista cuantitativo.
  *
  * El eje de la guía es separar la empresa del token. Lo que tiene y las demás
@@ -30,7 +35,8 @@ import "./quant.css";
  *
  * Al revisar: precio, capitalización, volumen y circulante (CoinGecko, también
  * en GuideQuantLicencias), estado de la red de la Clearing House (prevista
- * para el primer semestre de 2027), del piloto GBTD y de Fusion.
+ * para el primer semestre de 2027), del piloto GBTD y de Fusion. Datos y
+ * fuentes: informes/guia-quant-hoja-de-datos.md.
  */
 export const metadata: Metadata = {
   alternates: { canonical: "/guias/quant" },
@@ -56,6 +62,7 @@ const SECCIONES = [
   { id: "oferta", label: "La oferta" },
   { id: "espana", label: "Desde España" },
   { id: "riesgos", label: "Riesgos" },
+  { id: "preguntas", label: "Preguntas" },
   { id: "quiz", label: "Quiz" },
 ];
 
@@ -94,23 +101,36 @@ export default async function QuantPage() {
           piloto, y The Clearing House, de los grandes bancos de Estados Unidos, la ha elegido para una red de 2027.{" "}
           <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={1300}>Pero ninguno de esos acuerdos dice que tengan que comprar QNT.</Anotacion>
         </p>
-        <p className="gbc-revisado">Revisada el <strong>14 de noviembre de 2026</strong> · Datos de mercado: CoinGecko</p>
+        <p className="gbc-revisado">Revisada el <strong>20 de diciembre de 2026</strong> · Datos de mercado: CoinGecko y Ethplorer</p>
       </header>
 
       {/* ── 1 ── */}
-      <section id="que-es" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo básico</div>
-          <h2 className="gbc-title">Qué es Quant: una empresa, un software y un token</h2>
+      <GuiaSeccion
+        id="que-es"
+        n={1}
+        color="cielo"
+        rotulo="Lo básico"
+        titulo="Qué es Quant: una empresa, un software y un token"
+        enUnaLinea="Quant es una empresa británica que vende software para conectar blockchains con los bancos; QNT es su token, y no es lo mismo."
+      >
           <div className="gbc-body">
             <p>
               Cuando alguien busca «Quant crypto» suele mezclar tres cosas distintas, y conviene separarlas.
             </p>
-            <ul>
-              <li><strong>La empresa.</strong> Quant Network Ltd, registrada en Inglaterra el 28 de septiembre de 2015. Su fundador más conocido, Gilbert Verdian, sigue siendo su director general.</li>
-              <li><strong>El software.</strong> Overledger, que conecta redes distintas y los sistemas que los bancos ya tienen. Es lo que Quant vende.</li>
-              <li><strong>El token.</strong> QNT, un <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}><Termino slug="erc-20">token ERC-20</Termino> que vive en Ethereum</Anotacion>. No tiene una <Termino slug="blockchain">blockchain</Termino> propia de la que sea la moneda principal.</li>
+          </div>
+          <PanelDatos
+            color="cielo"
+            icono={<Layers size={20} strokeWidth={2.6} />}
+            rotulo="Tres cosas distintas"
+            titulo="La empresa, el software y el token"
+          >
+            <ul className="qnt-tres gbc-pasteles">
+              <li><strong>La empresa</strong><p>Quant Network Ltd, registrada en Inglaterra el 28 de septiembre de 2015. Su fundador más conocido, Gilbert Verdian, sigue siendo su director general.</p></li>
+              <li><strong>El software</strong><p>Overledger, que conecta redes distintas y los sistemas que los bancos ya tienen. Es lo que Quant vende.</p></li>
+              <li><strong>El token</strong><p>QNT, un <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}><Termino slug="erc-20">token ERC-20</Termino> que vive en Ethereum</Anotacion>. No tiene una <Termino slug="blockchain">blockchain</Termino> propia de la que sea la moneda principal.</p></li>
             </ul>
+          </PanelDatos>
+          <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
               Ese orden importa. Quant no es una red abierta que se sostiene con su moneda, como{" "}
               <Link href="/guias/ethereum"> Ethereum</Link>. Es una compañía con clientes, contratos y patentes, que
@@ -118,14 +138,17 @@ export default async function QuantPage() {
               El resto de la guía explica por qué.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 2 ── */}
-      <section id="overledger" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Cómo funciona</div>
-          <h2 className="gbc-title">Cómo funciona Overledger, el software de Quant</h2>
+      <GuiaSeccion
+        id="overledger"
+        n={2}
+        color="lila"
+        rotulo="Cómo funciona"
+        titulo="Cómo funciona Overledger, el software de Quant"
+        enUnaLinea="Overledger hace de traductor entre redes y sistemas bancarios, y Fusion es la red propia de Quant desde junio de 2026."
+      >
           <div className="gbc-body">
             <p>
               Cada blockchain habla su propio idioma. Un banco que quiera emitir un bono en una red, cobrarlo en
@@ -161,14 +184,17 @@ export default async function QuantPage() {
               que el banco ya tiene con cualquiera de esas redes.</Anotacion></p>
             </div>
           </Postit>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 3 ── */}
-      <section id="cerrado" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">La gran diferencia</div>
-          <h2 className="gbc-title">Por qué Quant es un proyecto cerrado, y qué significa para ti</h2>
+      <GuiaSeccion
+        id="cerrado"
+        n={3}
+        color="amarillo"
+        rotulo="La gran diferencia"
+        titulo="Por qué Quant es un proyecto cerrado, y qué significa para ti"
+        enUnaLinea="El núcleo del software es cerrado y está patentado: el token no te da voto ni te convierte en accionista."
+      >
           <div className="gbc-body">
             <p>
               En Bitcoin o en Ethereum cualquiera puede leer el código, copiarlo y montar un{" "}
@@ -206,21 +232,24 @@ export default async function QuantPage() {
               lo que decida una sociedad privada que no te debe nada: <Anotacion tipo="underline" color="var(--coral)" retraso={200}>el token no te convierte en accionista</Anotacion>.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
       <GuiaAnuncio producto="portfolio" variante="compacto" estado={d.estado} />
 
       {/* ── 4 ── */}
-      <section id="bancos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo que es real</div>
-          <h2 className="gbc-title">Quién usa Quant: bancos, pilotos y anuncios, por separado</h2>
+      <GuiaSeccion
+        id="bancos"
+        n={4}
+        color="menta"
+        rotulo="Lo que es real"
+        titulo="Quién usa Quant: bancos, pilotos y anuncios, por separado"
+        enUnaLinea="Siete bancos británicos ya usan la plataforma de Quant y The Clearing House la eligió para 2027, pero ningún acuerdo exige comprar QNT."
+      >
           <div className="gbc-body">
             <p>
               Casi todo lo que se publica sobre Quant mezcla tres cosas: lo que funciona, lo que se está probando
-              y lo que se ha anunciado. Aquí van los seis acuerdos más citados, con su estado a noviembre de 2026.
+              y lo que se ha anunciado. Aquí van los seis acuerdos más citados, con su estado a diciembre de 2026.
               Casi todos giran en torno a la <Termino slug="tokenizacion">tokenización</Termino>: convertir el
               dinero de los bancos en tokens que se mueven por una red. <Anotacion tipo="circle" junta>Fíjate en la última columna</Anotacion>.<SimboloEstudio tipo="flecha" color="cielo" giro={20} className="qnt-flecha-tabla" retraso={300} />
             </p>
@@ -244,7 +273,7 @@ export default async function QuantPage() {
             Fuentes: UK Finance (páginas del Regulated Liability Network y de la iniciativa GBTD) y BCE (nota de
             prensa del 5 de mayo de 2025). También el comunicado de Murex del 25 de marzo de 2026, la prensa
             económica sobre la Clearing House (24 y 25 de septiembre de 2026) y los comunicados de Quant.
-            Consultadas el 14-11-2026.
+            Consultadas el 20-12-2026.
           </p>
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
@@ -254,11 +283,24 @@ export default async function QuantPage() {
               que se liberó al entregarse el producto. El dinero era un{" "}
               <Termino slug="token-de-deposito">token de depósito</Termino>: una libra del banco, en formato digital.
             </p>
+          </div>
+          <GuiaCaptura archivo="/capturas/quant/ukfinance-primeras-operaciones-gbtd.webp">
+            El comunicado de UK Finance del 24 de septiembre de 2026: los siete bancos de la iniciativa GBTD cierran
+            sus primeras operaciones con clientes en depósitos tokenizados en libras. La plataforma es de Quant; el
+            comunicado no menciona QNT.
+          </GuiaCaptura>
+          <div className="gbc-body">
             <p>
               El más grande es el estadounidense. The Clearing House, la entidad que compensa y liquida más de 2
               billones de dólares al día entre bancos de Estados Unidos, eligió a Quant para su red de depósitos
               tokenizados. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Todavía no funciona</Anotacion>: está prevista para el primer semestre de 2027.
             </p>
+          </div>
+          <GuiaCaptura archivo="/capturas/quant/clearing-house-elige-quant.webp">
+            El titular de PYMNTS de septiembre de 2026: The Clearing House elige a Quant para su red de depósitos
+            tokenizados. La propia página del anuncio en la web de The Clearing House ya no está disponible.
+          </GuiaCaptura>
+          <div className="gbc-body">
             <p>
               <SimboloEstudio tipo="nb" color="naranja" margen animar={false} />
               Y la pregunta que nadie responde. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>En los comunicados de los bancos no aparece QNT.</Anotacion> Los clientes
@@ -266,14 +308,17 @@ export default async function QuantPage() {
               QNT depende de cómo Quant cobre, y eso no lo detalla en público.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 5 ── */}
-      <section id="token" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">La moneda</div>
-          <h2 className="gbc-title">Para qué sirve el token QNT de Quant</h2>
+      <GuiaSeccion
+        id="token"
+        n={5}
+        color="cielo"
+        rotulo="La moneda"
+        titulo="Para qué sirve el token QNT de Quant"
+        enUnaLinea="QNT paga licencias y comisiones de Fusion, pero ningún mecanismo reparte ingresos ni recompra tokens."
+      >
           <div className="gbc-body">
             <p>
               QNT es un <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}><Termino slug="token-de-utilidad">token de utilidad</Termino></Anotacion>: da acceso a un servicio, no
@@ -293,12 +338,15 @@ export default async function QuantPage() {
             <p>
               Entonces, ¿cuánta demanda pueden crear las licencias? Haz la cuenta en el caso más favorable:
               todo lo que pagan los clientes se convierte en QNT y se queda retenido un año. Con 500 clientes que
-              pagan 100.000 euros cada uno y un QNT a 138 euros, se retienen unos 362.000 QNT. Es <Anotacion tipo="circle" junta retraso={200}>el 2,5 %</Anotacion> de lo que
-              circula. Y esos 50 millones de euros son menos de lo que se negocia de QNT en un solo día.
+              pagan 100.000 euros cada uno y un QNT a 115 euros, se retienen unos 435.000 QNT. Es <Anotacion tipo="circle" junta retraso={200}>el 3 %</Anotacion> de lo que
+              circula. Y esos 50 millones de euros, repartidos en un año, equivalen a día y medio de lo que se
+              negocia de QNT.
             </p>
           </div>
 
-          <GuideQuantLicencias />
+          <Practica titulo="¿Cuánto QNT retiran las licencias?">
+            <GuideQuantLicencias />
+          </Practica>
 
           <div className="gbc-body" style={{ marginTop: 26 }}>
             <p>
@@ -308,14 +356,17 @@ export default async function QuantPage() {
               si crece mucho el número de clientes, pero no lo empuja hacia arriba por sí sola.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 6 ── */}
-      <section id="oferta" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">La oferta</div>
-          <h2 className="gbc-title">Cuántos QNT hay y quién los tiene</h2>
+      <GuiaSeccion
+        id="oferta"
+        n={6}
+        color="lila"
+        rotulo="La oferta"
+        titulo="Cuántos QNT hay y quién los tiene"
+        enUnaLinea="Hay 14,6 millones de QNT y no se crearán más; unas pocas direcciones concentran cerca del 30 %."
+      >
           <div className="gbc-body">
             <p>
               <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Hay 14.612.493 QNT y no se crearán más.</Anotacion> Salieron de una <Termino slug="ico">ICO</Termino> en abril de
@@ -333,21 +384,21 @@ export default async function QuantPage() {
           </div>
           <div className="gbc-tabla-caja">
             <table className="gbc-tabla">
-              <thead><tr><th>Dato</th><th>A 14 de noviembre de 2026</th></tr></thead>
+              <thead><tr><th>Dato</th><th>A 20 de diciembre de 2026</th></tr></thead>
               <tbody>
                 <tr><td><strong><Termino slug="oferta-circulante">En circulación</Termino></strong></td><td>14,56 millones de QNT, el 99,6 % del total</td></tr>
-                <tr><td><strong>Precio de Quant</strong></td><td>152 dólares, unos 138 euros</td></tr>
-                <tr><td><strong><Termino slug="market-cap">Capitalización</Termino></strong></td><td>2.200 millones de dólares, puesto 41</td></tr>
-                <tr><td><strong><Termino slug="volumen">Volumen</Termino> diario</strong></td><td>Unos 60 millones de euros (mediana de los últimos 30 días), cerca del 3 % de la capitalización</td></tr>
-                <tr><td><strong>Máximo histórico (<Termino slug="ath">ATH</Termino>)</strong></td><td>427 dólares, el 11 de septiembre de 2021. Hoy, un 64 % por debajo</td></tr>
-                <tr><td><strong>Direcciones con QNT</strong></td><td>Unas 188.600</td></tr>
+                <tr><td><strong>Precio de Quant</strong></td><td>122 dólares, unos 115 euros</td></tr>
+                <tr><td><strong><Termino slug="market-cap">Capitalización</Termino></strong></td><td>1.780 millones de dólares, puesto 42</td></tr>
+                <tr><td><strong><Termino slug="volumen">Volumen</Termino> diario</strong></td><td>Unos 33 millones de euros en 24 horas, cerca del 2 % de la capitalización</td></tr>
+                <tr><td><strong>Máximo histórico (<Termino slug="ath">ATH</Termino>)</strong></td><td>427 dólares, el 11 de septiembre de 2021. Hoy, un 71 % por debajo</td></tr>
+                <tr><td><strong>Direcciones con QNT</strong></td><td>Unas 192.400</td></tr>
               </tbody>
             </table>
           </div>
           <p className="gbc-fuente">
-            Precio, capitalización, volumen y circulante: CoinGecko, 14-11-2026 (el volumen, mediana del 15-10 al 14-11). Venta, quema y reservas:
-            ficha de transparencia de Quant en Blockworks. Direcciones y mayores tenedores: datos en cadena del
-            contrato en Ethereum (Ethplorer), 14-11-2026.
+            Precio, capitalización, volumen y circulante: CoinGecko, 20-12-2026. Venta, quema y reservas: ficha de
+            transparencia de Quant en Blockworks. Direcciones: Ethplorer, 20-12-2026; mayores tenedores, datos en
+            cadena del contrato en Ethereum, 14-11-2026.
           </p>
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
@@ -364,14 +415,17 @@ export default async function QuantPage() {
               mercado</Anotacion>.
             </p>
           </div>
-        </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── 7 ── */}
-      <section id="espana" className="gbc-section">
-        <div className="gbc-gc gbc-margen">
-          <div className="gbc-ey">Desde España</div>
-          <h2 className="gbc-title">Cómo comprar Quant en España y cómo lo trata Hacienda</h2>
+      <GuiaSeccion
+        id="espana"
+        n={7}
+        color="amarillo"
+        rotulo="Desde España"
+        titulo="Cómo comprar Quant en España y cómo lo trata Hacienda"
+        enUnaLinea="Se compra en exchanges autorizados con MiCA, se retira por la red de Ethereum y tributa como cualquier criptomoneda."
+      >
           <div className="gbc-body">
             <p>
               QNT se compra en exchanges, como casi cualquier criptomoneda
@@ -400,20 +454,27 @@ export default async function QuantPage() {
               <p><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} animar={false}>Comprar QNT después de un titular del tipo «un gran banco elige a Quant».</Anotacion> El 24 de septiembre de
               2026 se anunciaron a la vez la red de la Clearing House y las primeras operaciones del piloto
               británico. Ese día QNT abrió en unos 71 dólares; cuatro días después rozaba los 287: se había
-              multiplicado por cuatro. El 14 de noviembre estaba en 152, poco más de la mitad que en el pico
+              multiplicado por cuatro. El 20 de diciembre estaba en 122, menos de la mitad que en el pico
               (precios diarios de CoinGecko).
               {" "}<Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Antes de comprar por una noticia, pregúntate si ese acuerdo obliga a alguien a usar el token.</Anotacion>{" "}
               Casi nunca lo dice.</p>
             </div>
           </Postit>
-        </div>
-      </section>
+          <GuiaCaptura archivo="/capturas/quant/ethplorer-tenedores-qnt.webp">
+            El precio de QNT en los últimos tres meses, en Ethplorer: el salto del 24 de septiembre hasta un máximo
+            de 291 dólares y la bajada posterior hasta los 122 de diciembre. Es lo que dura el efecto de un titular.
+          </GuiaCaptura>
+      </GuiaSeccion>
 
       {/* ── 8 ── */}
-      <section id="riesgos" className="gbc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Lo que puede salir mal</div>
-          <h2 className="gbc-title">Los riesgos de Quant y de QNT</h2>
+      <GuiaSeccion
+        id="riesgos"
+        n={8}
+        color="coral"
+        rotulo="Lo que puede salir mal"
+        titulo="Los riesgos de Quant y de QNT"
+        enUnaLinea="Depende de una sola empresa, su código es cerrado y los anuncios de bancos no son ingresos para el token."
+      >
           <div className="gbc-body">
             <ul>
               <li><strong>Depende de una sola empresa.</strong> Si Quant Network Ltd cambia de estrategia, se vende o cierra, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>el token no tiene una comunidad ni una fundación que siga sin ella</Anotacion>.</li>
@@ -422,12 +483,35 @@ export default async function QuantPage() {
               <li><strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Los anuncios no son ingresos.</Anotacion></strong> La red de la Clearing House aún no funciona, y un piloto puede quedarse en piloto.</li>
               <li><strong>Competencia.</strong> Chainlink, Canton y la propia red de Swift buscan los mismos clientes. Los bancos no están casados con nadie.</li>
               <li><strong>Grandes tenedores y <Termino slug="liquidez">liquidez</Termino>.</strong> Unas pocas direcciones concentran buena parte de la oferta. En una caída fuerte, vender sin mover el precio puede costar.</li>
-              <li><strong>El precio.</strong> QNT cotiza un 64 % por debajo de su máximo de 2021. Su <Termino slug="volatilidad">volatilidad</Termino> es la de cualquier criptomoneda.</li>
+              <li><strong>El precio.</strong> QNT cotiza un 71 % por debajo de su máximo de 2021, y un 58 % por debajo del pico de septiembre de 2026. Su <Termino slug="volatilidad">volatilidad</Termino> es la de cualquier criptomoneda.</li>
             </ul>
           </div>
           <DisclaimerRiesgo variante="general" />
+      </GuiaSeccion>
+
+      {/* ── 9 ── */}
+      <GuiaSeccion
+        id="preguntas"
+        n={9}
+        color="menta"
+        rotulo="Dudas sueltas"
+        titulo="Preguntas frecuentes sobre Quant (QNT)"
+      >
+        <div className="gbc-body qnt-preguntas">
+          <h3>¿Quant y QNT son lo mismo?</h3>
+          <p>No. Quant es una empresa británica que vende software; QNT, el token del proyecto, que vive en Ethereum.</p>
+          <h3>¿Para qué sirve QNT?</h3>
+          <p>Para pagar licencias de Overledger y comisiones de la red Fusion, y como fianza de sus operadores. No da voto ni parte de los beneficios.</p>
+          <h3>¿Los bancos que usan Quant compran QNT?</h3>
+          <p>Ningún comunicado lo dice. Los bancos pagan a la empresa por un servicio, en dinero normal.</p>
+          <h3>¿Cuántos QNT hay?</h3>
+          <p>14.612.493, y no se crearán más. El contrato muestra 45,47 millones porque los tokens quemados en 2018 siguen apuntados en él.</p>
+          <h3>¿Es Quant de código abierto?</h3>
+          <p>No. El núcleo de Overledger es propiedad de la empresa y está patentado. Solo publica kits y herramientas para conectarse.</p>
+          <h3>¿Por qué subió tanto en septiembre de 2026?</h3>
+          <p>Por el anuncio de The Clearing House y las primeras operaciones del piloto británico. Pasó de 71 a casi 290 dólares en cuatro días y luego devolvió más de la mitad.</p>
         </div>
-      </section>
+      </GuiaSeccion>
 
       {/* ── Anuncio final ── */}
       <GuiaAnuncio producto="cursos" estado={d.estado} />
