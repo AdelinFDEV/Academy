@@ -97,13 +97,11 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 **Canton** se rehízo y reauditó el 20-12-2026 con el mismo método (CoinGecko y el par CC/EUR de Kraken; oferta real frente a la curva oficial; firmas poscuánticas del 19-12-2026; estado de JPM Coin y de DTCC; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-canton-hoja-de-datos.md`, apunta también lo que se dejó fuera por no tener fuente primaria (USDC nativo, CCIL). No se creó ninguna ficha.
 
 - [ ] **Canton: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
-- [ ] **Canton, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`daml`, `repo`, `token-de-deposito` y `capa-1`). Hedera y Quant la enlazan desde sus borradores. Después, `npm run check:seo -- guias/canton "qué es canton network"`.
 - [ ] **Canton, al revisarla**: `OFERTA_HOY` y `FECHA_HOY` de `GuideCantonEmision`, el ritmo real de emisión del texto y del quiz, y si JPM Coin ya funciona en Canton.
 
 **Sui** se rehízo y reauditó el 20-12-2026 con el mismo método (la red por GraphQL, porque su JSON-RPC pública ya no responde: protocolo, gas, validadores, staking, época y fondo de almacenamiento; API oficial de circulación; CoinGecko y Kraken; firmas poscuánticas del 09-12-2026; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-sui-hoja-de-datos.md`. No se creó ninguna ficha.
 
 - [ ] **Sui: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
-- [ ] **Sui, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`modelo-de-objetos`, `lenguaje-move`, `finalidad` y `multifirma`). Después, `npm run check:seo -- guias/sui "qué es sui"`.
 - [ ] **Sui, al revisarla**: el recorte de la subvención (hacia el 12-01-2027) baja el rendimiento del staking del texto, del recuadro y del quiz; `useState("0,57")` de `GuideSuiComisiones`.
 
 ### 00s. Tanda 2 de borradores (NEAR, Bitcoin Cash y Avalanche), rehechos el 19-12-2026: lo que queda
@@ -141,7 +139,6 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 **Stellar** se rehízo y reauditó el 19-12-2026 con el mismo método (la red por su API Horizon; el reparto de los XLM y el plan poscuántico en el panel oficial; DefiLlama; fondos tokenizados por RWA.xyz citado en prensa; API de las plataformas; secciones nuevas de España y Hacienda y preguntas; tres capturas). La hoja de datos, en `informes/guia-stellar-hoja-de-datos.md`. No se creó ninguna ficha.
 
 - [ ] **Stellar: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
-- [ ] **Stellar, publicarla después de TRON**, que enlaza. Al publicarla: ascenderla a `GUIDES` y enlazarla desde las fichas `memo`, `linea-de-confianza` y `quema-de-tokens`, que ya la nombran, y desde la guía de blockchain. Después, `npm run check:seo -- guias/stellar "qué es stellar"`.
 - [ ] **Stellar, fechas que obligan a volver**: la etapa 2 del plan poscuántico (primer trimestre de 2027). Al revisarla, el reparto de la fundación y los fondos tokenizados.
 
 ### 00q. Capturas reales en las guías ya publicadas (19-12-2026)

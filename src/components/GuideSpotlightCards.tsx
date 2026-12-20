@@ -4,7 +4,8 @@ interface GuideSpotlightCardsProps {
     icon: string;
     title: string;
     desc: string;
-    ex: string;
+    /** Texto, o texto con enlaces a otras guías (un fragmento JSX). */
+    ex: React.ReactNode;
   }[];
 }
 
