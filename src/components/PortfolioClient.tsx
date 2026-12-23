@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useMemo, type ReactNode } from "react";
 import {
   Plus, Trash2, RefreshCw, Pencil, Check, X, Wallet, Crown, Coins, Layers, PiggyBank,
-  AlertTriangle, TrendingUp, Clock, PieChart, ArrowDown,
+  AlertTriangle, TrendingUp, PieChart, ArrowDown,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import CifraAnimada from "@/components/CifraAnimada";
@@ -85,14 +85,17 @@ function pctSigno(n: number): string {
   return `${n >= 0 ? "+" : ""}${fmt(n)} %`;
 }
 
-/** Por qué se pueden ordenar las posiciones. */
-type Orden = "peso" | "valor" | "pnl" | "d24";
+/**
+ * Por qué se pueden ordenar las posiciones. Solo dos (pedido por el admin el
+ * 23-12-2026): el peso, que es el orden de siempre (primero donde más dinero
+ * hay y así hacia abajo), y el P&L. «Valor actual» ordenaba igual que el peso
+ * y «24 h» se quitó.
+ */
+type Orden = "peso" | "pnl";
 
 const COLUMNAS_ORDEN: { id: Orden; texto: string; Icono: typeof Wallet }[] = [
-  { id: "valor", texto: "Valor actual", Icono: Wallet },
-  { id: "pnl", texto: "P&L", Icono: TrendingUp },
-  { id: "d24", texto: "24 h", Icono: Clock },
   { id: "peso", texto: "Peso", Icono: PieChart },
+  { id: "pnl", texto: "P&L", Icono: TrendingUp },
 ];
 
 /** Circunferencia de los anillos: r = 15.9155 da 100, así los % son longitudes. */
@@ -219,8 +222,7 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
   const mayor = pesos[0] ?? null;
 
   // Las filas, en el orden elegido. Sin dato (precio aún sin llegar) va al final.
-  const clave = (f: (typeof pesos)[number]): number | null =>
-    orden === "peso" ? f.peso : orden === "valor" ? f.currentValue : orden === "pnl" ? f.pnlPct : f.change24h;
+  const clave = (f: (typeof pesos)[number]): number | null => (orden === "peso" ? f.peso : f.pnlPct);
   const ordenadas = [...pesos].sort((a, b) => {
     const ka = clave(a), kb = clave(b);
     if (ka === null) return 1;
