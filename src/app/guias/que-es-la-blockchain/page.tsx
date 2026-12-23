@@ -147,7 +147,7 @@ const TIMELINE = [
 
 const USES = [
   { icon: "💸", title: "Transferencias globales", desc: "Enviar dinero a cualquier parte del mundo en minutos, sin bancos, con fees de céntimos.", ex: <>Bitcoin Lightning, <Link href="/guias/stellar">Stellar</Link></> },
-  { icon: "🏦", title: "DeFi: Banca sin bancos", desc: "Préstamos, intereses y trading descentralizado. $71.77B en valor bloqueado operando 24/7.", ex: <>Aave, <Link href="/guias/uniswap">Uniswap</Link>, Curve</> },
+  { icon: "🏦", title: "DeFi: Banca sin bancos", desc: "Préstamos, intereses y trading descentralizado. $71.77B en valor bloqueado operando 24/7.", ex: <><Link href="/guias/aave">Aave</Link>, <Link href="/guias/uniswap">Uniswap</Link>, Curve</> },
   { icon: "🏠", title: "Tokenización de activos reales", desc: "Inmuebles, bonos, materias primas y arte tokenizados. El mercado RWA ya supera los $32B.", ex: "Ondo Finance, Maple, RealT" },
   { icon: "🆔", title: "Identidad soberana", desc: "Credenciales digitales que el usuario controla, sin depender de ninguna empresa o gobierno.", ex: "Polygon ID, Sovrin" },
   { icon: "🗳️", title: "Gobernanza y DAOs", desc: "Organizaciones autónomas donde los poseedores de tokens votan decisiones de protocolo.", ex: "MakerDAO, Uniswap DAO" },

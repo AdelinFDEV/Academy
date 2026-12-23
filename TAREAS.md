@@ -59,7 +59,6 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 **Aave** se rehízo y reauditó el 20-12-2026 con el mismo método (DefiLlama; la app oficial, con tipos reales del día; CoinGecko; la propuesta del foro de gobernanza del 17-12-2026 que cierra el déficit de rsETH; documentación de v4; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-aave-hoja-de-datos.md`. No se creó ninguna ficha.
 
 - [ ] **Aave: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
-- [ ] **Aave, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`ltv`, `factor-de-salud`, `tasa-de-utilizacion`, `prestamo-flash` y `deuda-incobrable`). Después, `npm run check:seo -- guias/aave "qué es aave"`.
 - [ ] **Aave, al revisarla**: si se aprobó en cadena el cierre del déficit de Core, qué pasó con el de Arbitrum y si llegó la actualización de Aavenomics con recompras.
 
 **Quant** se rehízo y reauditó el 20-12-2026 con el mismo método (CoinGecko, Kraken y Ethplorer; comunicado de UK Finance; elección de The Clearing House; simulador de licencias con el precio y el volumen de hoy; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-quant-hoja-de-datos.md`. No se creó ninguna ficha.
@@ -73,7 +72,6 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 **Toncoin** se rehízo y reauditó el 20-12-2026 con el método de diez pasos (configuración de la red, validadores, ritmo de bloques y stake del elector por tonapi; emisión calculada en la red; CoinGecko y Kraken; canal público de Durov; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas de los mensajes de Durov). La hoja de datos, en `informes/guia-toncoin-hoja-de-datos.md`. No se creó ninguna ficha.
 
 - [ ] **Toncoin: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
-- [ ] **Toncoin, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`dilucion`, `staking-liquido`, `ico` y `memo`). Después, `npm run check:seo -- guias/toncoin "qué es toncoin"`.
 - [ ] **Toncoin, fechas que obligan a volver**: el 21-02-2027, cuando pueden moverse los 1.081 millones congelados; y cualquier novedad del caso Durov en Francia.
 
 **Hedera** se rehízo y reauditó el 20-12-2026 con el mismo método (nodo espejo: oferta, staking, 31 nodos, USDC y la suma de los bloques del 19-12-2026; tesorería del consejo con datos del 08-12; tarifas oficiales, sin cambios; CoinGecko y Kraken; piezas comunes, quiz con las respuestas repartidas y una pregunta nueva; preguntas; tres capturas). La hoja de datos, en `informes/guia-hedera-hoja-de-datos.md`. No se creó ninguna ficha.
@@ -85,7 +83,6 @@ Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c
 **Rain** se rehízo y reauditó el 20-12-2026 con el mismo método (CoinGecko; DefiLlama, que recalculó su serie y la guía lo cuenta; contrato leído por la RPC de Arbitrum, sin cambios de lógica; nota de Consumo, multa a Kalshi, comunicado de ESMA y aviso de Kraken; medidor con las cifras nuevas; piezas comunes, quiz con las respuestas repartidas; preguntas; tres capturas). La hoja de datos, en `informes/guia-rain-hoja-de-datos.md`. No se creó ninguna ficha.
 
 - [ ] **Rain: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
-- [ ] **Rain, al publicarla**: ascenderla a `GUIDES` y enlazarla desde las fichas que ya la nombran (`ido`, `dao`, `contrato-actualizable` y `auditoria-de-seguridad`). Después, `npm run check:seo -- guias/rain "qué es rain crypto"`.
 - [ ] **Rain, al revisarla**: el TVL de DefiLlama (si vuelve a cambiar de cálculo), la resolución sobre Polymarket y la implementación del contrato (ranura ERC-1967).
 
 ### 00t. Tanda 3 de borradores (Uniswap, Canton y Sui), rehechos el 19 y el 20-12-2026: lo que queda
