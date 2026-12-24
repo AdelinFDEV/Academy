@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * llega ni una línea, aunque se escriba la URL a mano.
  *
  * Estilo «Cuaderno de estudio» (17-11-2026): una hoja de papel con el texto a
- * un ancho de línea cómodo (Fraunces en los títulos, Nunito en el texto), las
+ * un ancho de línea cómodo (la letra de titulares en los títulos, Nunito en el texto), las
  * paradas del módulo como un camino pequeño y, al final, «completar» como una
  * tecla grande.
  */

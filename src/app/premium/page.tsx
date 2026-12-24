@@ -449,7 +449,7 @@ export default async function PremiumPage() {
                 <p className="pm-p">Lo que más me preguntan sobre Premium, contestado sin rodeos.</p>
               </div>
               <div className="pm-faq-lista">
-                {PREGUNTAS_FRECUENTES.filter((f) => !f.soloPortada).map((f, i) => (
+                {PREGUNTAS_FRECUENTES.map((f, i) => (
                   <details key={f.q} className={`pm-pregunta pm-c-${COLORES_PREGUNTA[i % COLORES_PREGUNTA.length]}`}>
                     <summary>
                       <span className="pm-pregunta-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>

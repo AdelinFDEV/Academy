@@ -1,0 +1,365 @@
+/* El hero de la portada para quien entra sin sesión (HeroInicio.tsx,
+   24-12-2026, rama rediseno-conversion). Solo en el ordenador: por debajo de
+   1024 px no se pinta y sigue saliendo HeroCuaderno (hero-cuaderno.css).
+
+   Limpio a propósito: papel blanco, una luz muy suave detrás de las tarjetas,
+   un solo fluorescente en el titular y una sola tecla naranja. El color lo
+   ponen las cuatro piezas, cada una el de su sección (ESTILO.md). */
+
+.hi { display: none; }
+
+@media (min-width: 1024px) {
+  /* Sin sesión, en el ordenador, este hero sustituye al del cuaderno. */
+  .home-page--anonimo > .hc { display: none; }
+
+  .hi {
+    /* Ocupa justo la pantalla: de arriba al borde de abajo, en
+       cualquier monitor (pedido por el admin el 24-12-2026). Lo de arriba se
+       centra en el alto que haya y la tira de lo gratuito se queda al fondo.
+       Si la pantalla es muy baja, crece lo que necesite. */
+    display: flex;
+    flex-direction: column;
+    /* Empieza en lo alto de la pantalla, por debajo de la barra, que aquí es
+       transparente (site-nav-sobria.css): así se ven como una sola pieza. */
+    margin-top: calc(-1 * var(--nav-h));
+    min-height: 100svh;
+    position: relative;
+    padding: calc(var(--nav-h) + clamp(0.75rem, 2.5svh, 2.5rem)) clamp(1.5rem, 4vw, 2.5rem) 0;
+    /* En tinta oscura (24-12-2026, pedido por el admin tras probar el blanco
+       y el crema: «pasemos a colores más oscuros»). El azul marino de la
+       marca, con unas ondas muy tenues que fluyen por detrás (más
+       abajo). El texto va en claro y las tarjetas, en
+       su color sólido. */
+    --hi-fondo: #1d1b33;
+    background: var(--hi-fondo);
+    color: #fff;
+    font-family: var(--letra-texto);
+    color-scheme: dark;
+  }
+
+  /* ── El movimiento de fondo (24-12-2026, pedido por el admin: «una
+     animación por detrás, suave») ──
+     Tres ondas anchas, en lila muy tenue sobre la tinta, que fluyen despacio
+     desde la franja de abajo, cada una a su ritmo y la de en medio al revés.
+     Son planos casi del color del fondo: se nota el movimiento y no estorban
+     la lectura. Cada onda se repite cada 1.600 px y se desplaza justo esa
+     medida, así que el bucle no tiene salto. Solo se anima `transform`. Con
+     «reducir movimiento», quietas. */
+  .hi { overflow: hidden; isolation: isolate; }
+
+  .hi-ondas {
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: min(50%, 520px);
+    pointer-events: none;
+  }
+  .hi-ondas i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(100% + 1600px);
+    background-repeat: repeat-x;
+    background-size: 1600px 100%;
+    animation: hi-onda 48s linear infinite;
+    will-change: transform;
+  }
+  .hi-ondas i:nth-child(1) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' preserveAspectRatio='none'%3E%3Cpath fill='%238f7cff' fill-opacity='.05' d='M0 122.9C33 130.5 67 136.3 100 139.6C133 142.9 167 143.9 200 142.9C233 142.0 267 139.3 300 135.9C333 132.4 367 128.4 400 124.7C433 121.0 467 117.7 500 115.2C533 112.6 567 110.8 600 109.2C633 107.6 667 106.2 700 104.2C733 102.2 767 99.5 800 95.7C833 91.8 867 86.8 900 80.8C933 74.9 967 68.1 1000 61.6C1033 55.0 1067 48.8 1100 44.2C1133 39.7 1167 36.9 1200 36.8C1233 36.7 1267 39.2 1300 44.4C1333 49.5 1367 57.2 1400 66.3C1433 75.3 1467 85.7 1500 95.7C1533 105.7 1567 115.2 1600 122.9V300H0Z'/%3E%3C/svg%3E"); animation-duration: 64s; }
+  .hi-ondas i:nth-child(2) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' preserveAspectRatio='none'%3E%3Cpath fill='%238f7cff' fill-opacity='.06' d='M0 177.6C33 179.7 67 179.2 100 173.9C133 168.7 167 158.7 200 147.1C233 135.5 267 122.6 300 113.4C333 104.2 367 99.1 400 99.1C433 99.2 467 104.3 500 110.6C533 116.9 567 123.9 600 127.9C633 131.8 667 132.4 700 130.5C733 128.5 767 124.4 800 122.4C833 120.3 867 120.8 900 126.1C933 131.3 967 141.3 1000 152.9C1033 164.5 1067 177.4 1100 186.6C1133 195.8 1167 200.9 1200 200.9C1233 200.8 1267 195.7 1300 189.4C1333 183.1 1367 176.1 1400 172.1C1433 168.2 1467 167.6 1500 169.5C1533 171.5 1567 175.6 1600 177.6V300H0Z'/%3E%3C/svg%3E"); animation-direction: reverse; }
+  .hi-ondas i:nth-child(3) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' preserveAspectRatio='none'%3E%3Cpath fill='%238f7cff' fill-opacity='.08' d='M0 192.1C33 186.5 67 180.4 100 177.0C133 173.6 167 173.3 200 177.7C233 182.1 267 191.4 300 202.6C333 213.8 367 226.6 400 235.7C433 244.7 467 249.6 500 247.9C533 246.1 567 237.7 600 225.9C633 214.1 667 199.3 700 187.7C733 176.0 767 167.7 800 165.6C833 163.5 867 167.6 900 175.2C933 182.8 967 193.6 1000 202.9C1033 212.1 1067 219.7 1100 223.6C1133 227.5 1167 228.0 1200 226.6C1233 225.3 1267 222.4 1300 219.9C1333 217.5 1367 215.5 1400 213.5C1433 211.6 1467 209.6 1500 206.2C1533 202.7 1567 197.7 1600 192.1V300H0Z'/%3E%3C/svg%3E"); animation-duration: 36s; }
+
+  @keyframes hi-onda { to { transform: translate3d(-1600px, 0, 0); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hi-ondas i { animation: none; }
+  }
+
+  .hi-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.97fr) minmax(0, 1.03fr);
+    gap: clamp(2.25rem, 4.5vw, 4rem);
+    align-items: center;
+    width: 100%;
+    max-width: 1180px;
+    /* Centrado en vertical en el hueco que quede. */
+    margin: auto;
+  }
+
+  /* ── La columna del texto ── */
+
+  /* La columna mide su propio ancho: el titular se ajusta a ella, no a la
+     ventana, y así sus tres líneas entran siempre enteras. */
+  .hi-texto { container-type: inline-size; }
+
+  .hi-titulo {
+    margin: 0;
+    font-family: var(--letra-titular);
+    /* La línea más larga, «Formación profesional», mide unas 10,2 veces la
+       letra: con 9,5 cqi cabe con margen en cualquier ancho. */
+    font-size: min(4.3rem, 9.5cqi);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+  .hi-titulo-linea { display: block; white-space: nowrap; }
+  .hi-titulo-marca { color: var(--amarillo); }
+
+  .hi-lead {
+    max-width: 30rem;
+    margin: 1.4rem 0 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #fff;
+    /* Líneas parejas: sin una palabra suelta en la última. */
+    text-wrap: balance;
+  }
+
+  .hi-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 25rem;
+    margin-top: 1.9rem;
+  }
+
+  /* Las dos teclas, sobrias (24-12-2026, pedido por el admin): canto de 3 px,
+     sin mayúsculas y sin contorno. Se siguen hundiendo y sonando igual. */
+  .hi-acciones .tecla {
+    --h: 3px;
+    --r: 12px;
+    padding: 16px 20px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .hi-acciones .tecla.tecla--blanca { border: 0; border-radius: var(--r); }
+
+  /* La letra, en tinta: el blanco sobre naranja se queda en unos 2,3:1. */
+  .hi-acciones .hi-cta { --t: var(--tinta); }
+
+  .hi-pie {
+    margin: 1.15rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .hi-pie a {
+    font-weight: 800;
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: var(--puntero-mano, pointer);
+  }
+  .hi-pie a:hover { color: var(--amarillo); }
+  .hi-pie a:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; border-radius: 4px; }
+
+  /* ── Las cuatro piezas ── */
+
+  .hi-piezas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Cada tarjeta es un dibujo: su color de fondo, una mancha grande en la
+     esquina y, encima, su pegatina. El texto, abajo a la izquierda: la
+     etiqueta, el nombre y una línea. Toda la tarjeta es el enlace. */
+  .hi-pieza {
+    --c: var(--lila);
+    --o: var(--lila-o);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    height: 100%;
+    min-height: 204px;
+    padding: 1.2rem 1.25rem 1.15rem;
+    overflow: hidden;
+    /* Su color sólido (24-12-2026, pedido por el admin: «que destaquen más
+       del fondo»): el tono lateral de la paleta, con el que la letra blanca
+       pasa de 4,5:1. Debajo, su canto y una sombra profunda que la despega. */
+    border: 0;
+    border-radius: 24px;
+    background: var(--o);
+    box-shadow:
+      0 5px 0 color-mix(in srgb, var(--o) 58%, #0d0c1d),
+      0 22px 34px -14px rgba(6, 5, 18, 0.75);
+    color: #fff;
+    text-decoration: none;
+    cursor: var(--puntero-mano, pointer);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s, background-color 0.18s;
+  }
+  .hi-pieza--menta { --c: var(--menta); --o: var(--menta-o); }
+  .hi-pieza--azul { --c: var(--azul); --o: var(--azul-o); }
+  .hi-pieza--coral { --c: var(--coral); --o: var(--coral-o); }
+  .hi-pieza--cielo { --c: var(--cielo); --o: var(--cielo-o); }
+
+  .hi-pieza:hover {
+    transform: translateY(-4px);
+    background: color-mix(in srgb, var(--c) 14%, var(--o));
+    box-shadow:
+      0 9px 0 color-mix(in srgb, var(--o) 58%, #0d0c1d),
+      0 30px 40px -14px rgba(6, 5, 18, 0.8);
+  }
+  .hi-pieza:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; }
+
+  /* La mancha: un círculo grande que se sale por la esquina de arriba. */
+  .hi-pieza-mancha {
+    position: absolute;
+    top: -58px;
+    right: -52px;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--c) 45%, var(--o));
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s;
+  }
+  .hi-pieza:hover .hi-pieza-mancha {
+    transform: scale(1.12);
+    background: color-mix(in srgb, var(--c) 65%, var(--o));
+  }
+
+  .hi-pieza-pegatina {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 104px;
+    height: 104px;
+    object-fit: contain;
+    transform: rotate(4deg);
+    filter: drop-shadow(0 6px 8px rgba(13, 12, 29, 0.45));
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .hi-pieza:hover .hi-pieza-pegatina { transform: rotate(-5deg) scale(1.1); }
+
+  /* Arriba a la izquierda, siempre en el mismo sitio en las cuatro. */
+  .hi-pieza-etiqueta {
+    position: absolute;
+    top: 1.05rem;
+    left: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.24rem 0.58rem;
+    border-radius: 999px;
+    background: rgba(29, 27, 51, 0.62);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .hi-pieza-etiqueta--premium { color: var(--amarillo); }
+
+  .hi-pieza-nombre {
+    position: relative;
+    font-family: var(--letra-titular);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .hi-pieza-linea {
+    position: relative;
+    margin-top: 0.3rem;
+    font-size: 0.93rem;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #fff;
+  }
+
+  /* ── La franja de lo gratuito ──
+     Tres columnas centradas en una franja algo más clara que el hero, de lado
+     a lado (24-12-2026, pedido por el admin). Cada una: icono grande a
+     color, el nombre y una línea que dice qué es. Solo
+     informa: no se pulsa ni se selecciona (pedido por el admin). */
+
+  .hi-gratis {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1180px;
+    margin: clamp(1rem, 3svh, 2.5rem) auto 0;
+    padding: 1.4rem 0;
+    list-style: none;
+    color: #fff;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  /* El fondo, de borde a borde: lo que sobra lo recorta el hero. */
+  .hi-gratis::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 -100vw;
+    background: #34315a;
+  }
+
+  .hi-gratis li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.2rem clamp(1.4rem, 3.2vw, 3rem);
+    white-space: nowrap;
+  }
+  .hi-gratis li + li { border-left: 1px solid rgba(255, 255, 255, 0.22); }
+  .hi-gratis img { flex: none; width: 48px; height: 48px; }
+  .hi-gratis strong {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .hi-gratis small {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hi-pieza, .hi-pieza-mancha, .hi-pieza-pegatina { transition: none; }
+    .hi-pieza:hover, .hi-pieza:hover .hi-pieza-mancha { transform: none; }
+    .hi-pieza:hover .hi-pieza-pegatina { transform: rotate(4deg); }
+  }
+}
+
+/* En los ordenadores estrechos (portátiles pequeños) todo cabe igual: la
+   pegatina y el nombre, algo más pequeños. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .hi-pieza { min-height: 188px; }
+  .hi-pieza-pegatina { top: 30px; width: 76px; height: 76px; }
+  .hi-pieza-mancha { top: -40px; right: -56px; width: 180px; height: 180px; }
+  .hi-pieza-nombre { font-size: 1.18rem; }
+  .hi-pieza-linea { font-size: 0.86rem; }
+}
+
+/* En los monitores grandes el contenido crece con la pantalla: si no, quedaba
+   una isla pequeña en mitad de mucho blanco. `zoom` lo agranda todo a la vez
+   (letra, tarjetas, teclas y pegatinas) sin tocar ninguna medida. */
+@media (min-width: 1600px) and (min-height: 920px) {
+  .hi-inner, .hi-gratis { zoom: 1.14; }
+}
+@media (min-width: 1900px) and (min-height: 1040px) {
+  .hi-inner, .hi-gratis { zoom: 1.28; }
+}
+@media (min-width: 2400px) and (min-height: 1250px) {
+  .hi-inner, .hi-gratis { zoom: 1.55; }
+}
+
+/* Hasta 1200 px la barra mide 58 px, no 84 (site-nav.css). Esa medida solo la
+   conoce la barra, así que el hero la repite para acabar justo abajo. */
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .hi { --nav-h: 58px; }
+}

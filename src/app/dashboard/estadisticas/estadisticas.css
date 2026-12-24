@@ -126,7 +126,7 @@
 }
 
 /* En un móvil, dos cifras por fila dejan ~120 px a cada una: un PnL de cinco
-   cifras en Fraunces grande se partía por la mitad. */
+   cifras en la letra de titulares grande se partía por la mitad. */
 @media (max-width: 440px) {
   .es-cifras { gap: 12px; }
   .es-cifra { padding: 14px 14px 13px; }

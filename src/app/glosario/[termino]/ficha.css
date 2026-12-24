@@ -621,7 +621,7 @@
 .fe .termino-body .prose-vs-lado li[data-tono="contra"] { color: var(--coral-o); }
 .fe .termino-body .prose-vs-lado li[data-tono="contra"]::before { content: "−"; }
 
-/* La cifra que para el ojo, en Fraunces y con rotulador. */
+/* La cifra que para el ojo, en la letra de titulares y con rotulador. */
 .fe .termino-body .prose-dato {
   align-items: center;
   gap: 1.2rem;

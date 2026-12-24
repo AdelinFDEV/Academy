@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 /**
  * Estilo «Cuaderno de estudio» (17-11-2026): la página entera es la
- * calculadora de colegio que estrenó la portada (`CalculadoraEscolar`): la
+ * calculadora de colegio: la
  * carcasa de tinta con su pantalla verde y sus teclas, el mercado como un tique
  * de papel y la explicación como una hoja del cuaderno. Los cálculos, el tope
  * sin cuenta y los datos de CoinGecko son los mismos de antes.

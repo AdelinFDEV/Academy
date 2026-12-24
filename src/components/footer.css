@@ -1,6 +1,6 @@
 /* El pie de todas las páginas (Footer.tsx). Estilo «Cuaderno de estudio»
    desde el 17-11-2026 (ESTILO.md): una hoja de papel sobre el fondo lavanda,
-   la marca en Fraunces, cada columna con su etiqueta de color y el aviso de
+   la marca en la letra de titulares, cada columna con su etiqueta de color y el aviso de
    riesgo en amarillo, el color del riesgo en el sistema de diseño. Vivió en
    globals.css hasta ese día; las redes del pie (SocialLinks, variante
    "footer") también se pintan aquí, porque solo salen en él.

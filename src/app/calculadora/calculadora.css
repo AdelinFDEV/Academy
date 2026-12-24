@@ -2,8 +2,7 @@
    /calculadora — Predicción de Precio (page.tsx + CalculadoraClient.tsx)
 
    Estilo «Cuaderno de estudio» (17-11-2026; ESTILO.md, disenos/sistema.html),
-   en la línea de la calculadora de colegio de la portada
-   (`CalculadoraEscolar.tsx`, en home.css): carcasa de tinta con placa solar,
+   una calculadora de colegio: carcasa de tinta con placa solar,
    pantalla de cristal líquido verde y teclas de verdad (Tecla.tsx); al lado,
    el veredicto como un aviso y el mercado en una hoja de papel. El tique de
    la comparación se quitó el 20-11-2026 (pedido por el admin).
@@ -125,10 +124,9 @@
 
 /* ══════════════════════════════════════════════════════════════════════════
    LA MESA (rediseño del 20-11-2026, pedido por el admin: «que se parezca a la
-   calculadora del hero»). A la izquierda, el mismo objeto que la portada
-   (CalculadoraEscolar, home.css): la carcasa de tinta con su placa solar, la
-   pantalla de cristal líquido menta alineada a la derecha y las teclas (sin
-   el tique de la portada: aquí no hacía falta). A la derecha, sobre la mesa,
+   calculadora del hero»). A la izquierda, una calculadora de colegio:
+   la carcasa de tinta con su placa solar, la
+   pantalla de cristal líquido menta alineada a la derecha y las teclas . A la derecha, sobre la mesa,
    el veredicto y el mercado en directo.
    ══════════════════════════════════════════════════════════════════════════ */
 

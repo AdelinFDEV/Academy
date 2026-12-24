@@ -80,7 +80,7 @@
   font-family: var(--letra-titular);
   /* Como mucho 38 px, y menos si la tarjeta es estrecha: «Recompensa», a 38 px,
      no cabía en 250 px y se partía en «Recompe / sa». El 6,7 es lo que ocupa
-     cada px de letra en una palabra de diez letras de Fraunces; 44 px, el
+     cada px de letra en una palabra de diez letras de la letra de titulares; 44 px, el
      relleno de los dos lados. */
   font-size: min(38px, calc((100cqi - 44px) / 6.7));
   font-weight: 800;

@@ -18,7 +18,7 @@ import "./youtube-latest.css";
 const DIA = 24 * 60 * 60 * 1000;
 
 /** «hoy», «hace 3 días», «hace 2 semanas»… o la fecha, si ya es antiguo. */
-function hace(iso: string): string {
+export function hace(iso: string): string {
   const t = Date.parse(iso);
   if (!Number.isFinite(t)) return "";
   const dias = Math.floor((Date.now() - t) / DIA);

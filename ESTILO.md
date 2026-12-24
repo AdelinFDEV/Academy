@@ -11,7 +11,7 @@ deja de ser un equilibrio y pasa a ser una mezcla):
 | De… | Qué | Dónde se usa |
 |---|---|---|
 | **N** (tarjetas de estudio) | Fondo lavanda claro `#f3f5ff`; tarjetas que se giran en 3D (pregunta delante, respuesta detrás); barra de progreso gruesa con relieve; las guías como mazos apilados | Hero, guías, repasos y quiz |
-| **I** (cuaderno) | Titulares en Fraunces 800; notas a mano en Caveat; subrayado de rotulador amarillo (`.fluor`); palabra rodeada a boli que se dibuja sola; botones gordos que se hunden al pulsarlos | Toda la web: es la «letra» de la marca |
+| **I** (cuaderno) | Titulares en la letra de titulares (800); notas a mano en Caveat; subrayado de rotulador amarillo (`.fluor`); palabra rodeada a boli que se dibuja sola; botones gordos que se hunden al pulsarlos | Toda la web: es la «letra» de la marca |
 | **H** (camino tipo Duolingo) | Recorrido de nodos: hecho (verde), actual (naranja que late), examen (lila), bloqueado (gris) y el certificado como meta | Cursos: módulos, exámenes y certificado |
 
 ## Las piezas
@@ -55,8 +55,12 @@ deja de ser un equilibrio y pasa a ser una mezcla):
   `#c1c6dc`, fondo `#f3f5ff`, papel `#fff`. **Cifras con signo** (y solo ellas): sube `#12a36b`, baja
   `#e5484d`. Sobre naranja, azul, lila, coral y tinta, texto blanco; sobre **menta, cielo y amarillo, texto en tinta** (el blanco no llega al contraste mínimo: corregido el 17-11-2026). Premium cierra en un bloque
   de tinta oscura.
-- **Tipografía:** Fraunces (titulares, 800, y números grandes), Nunito (texto y botones, 600-900),
-  Caveat (notas a mano, con moderación: una o dos por sección).
+- **Tipografía:** Bricolage Grotesque (titulares, 800, y números grandes; desde el 24-12-2026, antes
+  Fraunces), Nunito (texto y botones, 600-900), Caveat (notas a mano, con moderación: una o dos por sección).
+  **🔴 Las letras se cambian en un solo archivo, [`src/lib/letras.ts`](./src/lib/letras.ts)**, y cambian en
+  toda la web a la vez; las instrucciones están arriba del archivo. En el CSS nunca se nombra una fuente:
+  `var(--letra-titular)`, `var(--letra-texto)` o `var(--letra-mano)`. `npm run check` lo vigila. El
+  certificado de los cursos conserva Fraunces a propósito (`--letra-certificado`): ya hay descargados.
 - **🔴 TODOS los botones de la web son TECLAS** (pedido por el admin el 17-11-2026: «esa sensación de
   teclado súper satisfactorio»). Sin excepción: CTA, formularios, quiz, paginación, menús, admin.
   Referencia: [`disenos/botones-tecla.html`](./disenos/botones-tecla.html).
@@ -223,8 +227,8 @@ pase sola sin que la persona haya hecho nada.
   silenciarlos tiene que estar **siempre a mano y a la vista**, y la elección se recuerda. Desde el
   17-11-2026 es **una etiqueta que cuelga de la barra con una cuerda trenzada color yute, que sale directamente del borde de la barra, debajo de la marca**: se mece
   despacio y da un balanceo de péndulo al pulsarla. **Encendido es naranja pastel** (las ondas
-  del altavoz laten); **apagado, gris**, tachado y quieta. Al pulsarla sale unos segundos una nota a
-  mano al lado: «sonido activado» o «en silencio». La barra reserva debajo su hueco (56 px), así
+  del altavoz laten); **apagado, gris**, tachado y quieta. **Al pulsarla no sale
+  ningún aviso** (quitado el 24-12-2026, pedido por el admin): lo dice el icono. La barra reserva debajo su hueco (56 px), así
   que nunca tapa la página (`site-nav.css`, `.nav-sonido`). **En el móvil solo cuelga en la portada**: en cualquier
   otra página y con el menú abierto no se ve, y el altavoz está dentro del menú, junto al buscador
   (`SonidoColgante.tsx`).

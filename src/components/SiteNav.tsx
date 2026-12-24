@@ -12,6 +12,7 @@ import { InstagramIcon } from "@/components/SocialLinks";
 import Tecla from "@/components/cuaderno/Tecla";
 import SonidoColgante from "@/components/SonidoColgante";
 import "./site-nav.css";
+import "./site-nav-sobria.css";
 
 import MarcaLogo from "@/components/MarcaLogo";
 interface Props {
@@ -19,13 +20,19 @@ interface Props {
   isPremium?: boolean;
   userName?: string;
   isAdmin?: boolean;
+  /**
+   * La barra «fundida» (24-12-2026, rama rediseno-conversion): en el ordenador,
+   * transparente sobre un hero oscuro y solo con texto (site-nav-sobria.css).
+   * De momento, solo la portada sin sesión. En el móvil no cambia nada.
+   */
+  sobria?: boolean;
 }
 
 // Nav compartido por todas las páginas del sitio (marca, las tres piezas de
 // pago y menú). Antes estaba duplicado línea por línea en 20 archivos.
 //
 // Estilo «Cuaderno de estudio» desde el 17-11-2026 (ESTILO.md): una tira de
-// papel sobre el fondo lavanda, la marca en Fraunces y cada enlace con el
+// papel sobre el fondo lavanda, la marca en la letra de titulares y cada enlace con el
 // color de su sección. Su CSS vive en `site-nav.css`, no en globals.css.
 /**
  * El nombre y el plan del usuario, resueltos una sola vez por petición.
@@ -61,7 +68,7 @@ const perfilDelUsuario = cache(async (): Promise<{ nombre: string; plan: PlanUsu
   };
 });
 
-export default async function SiteNav({ user, isPremium, userName, isAdmin }: Props) {
+export default async function SiteNav({ user, isPremium, userName, isAdmin, sobria = false }: Props) {
   const perfil = user ? await perfilDelUsuario() : { nombre: "", plan: "free" as const, avatar: null };
   const nombre = userName ?? perfil.nombre;
   // Lo mismo con el plan: si la página no lo pasa, manda el perfil. Sin esto,
@@ -74,10 +81,19 @@ export default async function SiteNav({ user, isPremium, userName, isAdmin }: Pr
   const foro = await foroALaVista(user);
 
   return (
-    <nav className="blog-nav">
-      <Link href="/" className="blog-brand">
-        <MarcaLogo prioridad />
-      </Link>
+    <nav className={`blog-nav${sobria ? " blog-nav--sobria" : ""}`}>
+      {/* La marca y, a su lado, el altavoz (24-12-2026, pedido por el admin:
+          «al lado del logo, más minimalista»). En el ordenador es una tecla
+          pequeña junto al logo; en el móvil sigue colgando de la barra, que
+          lo coloca con `position: absolute` (site-nav.css, `.nav-sonido`). */}
+      <div className="blog-nav-inicio">
+        <Link href="/" className="blog-brand">
+          <MarcaLogo prioridad />
+        </Link>
+        {/* Los sonidos vienen encendidos, así que silenciarlos tiene que
+            estar siempre a mano (ESTILO.md, «Los sonidos»). */}
+        {!sobria && <SonidoColgante />}
+      </div>
       <div className="blog-nav-center">
         <NavPrincipal logueado={user} premium={premium} />
         {/* El foro va fuera de la cápsula: dentro están las tres piezas de
@@ -85,6 +101,8 @@ export default async function SiteNav({ user, isPremium, userName, isAdmin }: Pr
         {foro && <NavForo />}
       </div>
       <div className="blog-nav-end">
+        {/* En la barra fundida, el altavoz va con los demás controles. */}
+        {sobria && <SonidoColgante />}
         {/* Contacto directo: un mensaje por Instagram (13-11-2026), y el canal
             de YouTube, su pareja. Solo el icono, en su color de marca: se
             reconocen sin texto. Cuando la barra no tiene sitio, viven en el
@@ -119,11 +137,6 @@ export default async function SiteNav({ user, isPremium, userName, isAdmin }: Pr
             </svg>
           </Tecla>
         </span>
-
-        {/* El altavoz: los sonidos vienen encendidos, así que silenciarlos
-            tiene que estar siempre a mano, en todas las pantallas (ESTILO.md,
-            «Los sonidos»). */}
-        <SonidoColgante />
 
         {/* El foro en móvil: solo se ve por debajo de 1200 px, donde se esconde
             el de escritorio (site-nav.css). Solo con sesión: sin ella, ahí van

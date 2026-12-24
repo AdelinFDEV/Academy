@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Nunito, Caveat } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { CLASES_LETRAS } from "@/lib/letras";
 import { SITE_URL } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
@@ -15,41 +15,7 @@ import AcordeonesSuaves from "@/components/AcordeonesSuaves";
 import SonidosGlobales from "@/components/SonidosGlobales";
 import { GLOSARIO_CON_PAGINA } from "@/lib/glosario";
 
-// Poppins y DM Sans, las letras de la web oscura, se quitaron el 17-11-2026:
-// desde entonces toda la web va con las tres del «Cuaderno de estudio».
-//
-// Fraunces: la serif del certificado de los cursos. Antes llegaba con un
-// @import a fonts.googleapis.com en globals.css: una petición a Google que
-// bloqueaba el pintado de TODAS las páginas, cargaba dos familias que no se
-// usaban (Space Grotesk y Caveat) y mandaba la IP del visitante a Google antes
-// del consentimiento. next/font la sirve desde el propio dominio (08-11-2026).
-// Kalam se quitó a la vez: solo la usaba una clase que ya no existía.
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
-  variable: "--font-fraunces",
-  display: "swap",
-  preload: true,
-});
-
-// Las dos letras del estilo «Cuaderno de estudio» (ESTILO.md, 17-11-2026):
-// Nunito para el texto y los botones, Caveat para las notas a mano. Fraunces
-// (arriba) hace los titulares y las cifras.
-const nunito = Nunito({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
-  variable: "--font-nunito",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-caveat",
-  display: "swap",
-  preload: false,
-});
+// Las letras de la web se eligen en `src/lib/letras.ts`, y solo ahí.
 
 // Las definiciones cortas para el popup del diccionario de toda la web. Solo
 // los términos con ficha propia: el «ver explicación detallada» de los demás
@@ -107,7 +73,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${fraunces.variable} ${nunito.variable} ${caveat.variable}`} style={{ fontFamily: "var(--font-nunito, sans-serif)" }}>
+    <html lang="es" className={CLASES_LETRAS} style={{ fontFamily: "var(--letra-texto)" }}>
       <head>
       </head>
       <body suppressHydrationWarning>

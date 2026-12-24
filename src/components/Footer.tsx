@@ -4,13 +4,35 @@ import SocialLinks from "@/components/SocialLinks";
 import { CoinGeckoGlyph } from "@/components/BrandMarks";
 import TeclaPremium from "@/components/cuaderno/TeclaPremium";
 import { detalleDe, herramienta } from "@/lib/herramientas";
-import "./footer.css";
-
 import MarcaLogo from "@/components/MarcaLogo";
+import PieCuenta from "@/components/PieCuenta";
+import "./footer.css";
+import "./pie.css";
+
+/* El aviso de riesgo, una sola vez para los dos pies: un texto legal repetido
+   a mano acaba diciendo cosas distintas (PLATAFORMA.md). */
+const RIESGO =
+  "El contenido de AdelinBTC Academy tiene fines exclusivamente educativos e informativos y no constituye asesoramiento financiero, de inversión, legal ni fiscal. Las criptomonedas son activos de alto riesgo y alta volatilidad: su valor puede caer drásticamente y podrías perder la totalidad del capital invertido.";
+const RIESGO_SIGUE =
+  "Rentabilidades pasadas no garantizan resultados futuros. Ninguna herramienta, guía o análisis de esta web debe interpretarse como una recomendación de compra o venta. Realiza siempre tu propia investigación (DYOR) y consulta con un asesor financiero cualificado antes de tomar decisiones de inversión.";
+/* Misma cláusula que cierra <DisclaimerRiesgo> en las herramientas. Va también
+   en el pie porque sale en TODAS las páginas: es el único sitio que cubre
+   también las guías y el foro. */
+const RESPONSABILIDAD = (
+  <>
+    <strong>Tú decides y tú respondes.</strong> El uso que hagas de cualquier información publicada en
+    esta web —cifras, operaciones, análisis, estadísticas o herramientas— es responsabilidad
+    exclusivamente tuya. Ninguna decisión de inversión que tomes a partir de este contenido genera
+    responsabilidad alguna para AdelinBTC Academy ni para su autor. <strong>Esto no es un grupo de
+    señales</strong>: no se te dice qué comprar, ni cuándo, ni a qué precio, y no se recomienda copiar
+    ninguna operación.
+  </>
+);
+
 /**
  * El pie de todas las páginas. Estilo «Cuaderno de estudio» desde el
  * 17-11-2026 (ESTILO.md): una hoja de papel sobre el fondo lavanda, la marca
- * en Fraunces, cada columna con su color y el aviso de riesgo en amarillo, que
+ * en la letra de titulares, cada columna con su color y el aviso de riesgo en amarillo, que
  * es el color del riesgo en el sistema de diseño. Su CSS vive en `footer.css`.
  *
  * Las columnas, por lo que busca quien llega al final de una página (repaso
@@ -19,6 +41,10 @@ import MarcaLogo from "@/components/MarcaLogo";
  * herramientas salen del catálogo (`@/lib/herramientas`, fuente única), y
  * van a su ficha pública: el pie no sabe quién mira. El foro no está porque
  * solo existe para quien puede entrar (lo decide la barra).
+ *
+ * Desde el 24-12-2026 (rama rediseno-conversion) son dos: en el ordenador,
+ * `.pie` (pie.css), una sola pieza oscura con los botones de registro; en el
+ * móvil y la tableta, el de siempre, `.site-footer`, hasta que le toque.
  */
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -28,6 +54,54 @@ export default function Footer() {
   const cursos = herramienta("cursos");
 
   return (
+    <>
+    <footer className="pie">
+      <div className="pie-inner">
+        <div className="pie-columnas">
+          <div>
+            <Link href="/" className="pie-marca"><MarcaLogo /></Link>
+            <p className="pie-lema">Formación profesional en criptomonedas, paso a paso.</p>
+            <SocialLinks />
+          </div>
+          <div className="pie-grupo">
+            <span className="pie-rotulo">Gratis</span>
+            <Link href="/guias">Guías</Link>
+            <Link href="/glosario">Diccionario cripto</Link>
+            <Link href={detalleDe(prediccion)}>{prediccion.label}</Link>
+          </div>
+          <div className="pie-grupo">
+            <span className="pie-rotulo">Premium</span>
+            <Link href={detalleDe(cursos)}>{cursos.label}</Link>
+            <Link href={detalleDe(cartera)}>{cartera.label}</Link>
+            <Link href={detalleDe(diario)}>{diario.label}</Link>
+            <Link href="/premium">Hazte Premium</Link>
+          </div>
+          <PieCuenta />
+        </div>
+
+        <div className="pie-aviso">
+          <p><strong>Aviso de riesgo.</strong> {RIESGO} <strong>Esto no es un grupo de señales.</strong></p>
+          <details>
+            <summary>Leer el aviso completo</summary>
+            <div>
+              <p>{RIESGO_SIGUE}</p>
+              <p>{RESPONSABILIDAD}</p>
+            </div>
+          </details>
+        </div>
+
+        <div className="pie-fin">
+          <span>© {year} AdelinBTC Academy</span>
+          <span className="pie-legal">
+            <Link href="/aviso-legal">Aviso legal</Link>
+            <Link href="/privacidad">Privacidad</Link>
+            <Link href="/cookies">Cookies</Link>
+          </span>
+          <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">Datos de mercado de CoinGecko</a>
+        </div>
+      </div>
+    </footer>
+
     <footer className="site-footer">
       <div className="footer-hoja">
         <div className="footer-inner">
@@ -106,26 +180,8 @@ export default function Footer() {
           </span>
           <div>
             <p className="footer-disclaimer-title">Aviso de riesgo</p>
-            <p className="footer-disclaimer-text">
-              El contenido de AdelinBTC Academy tiene fines exclusivamente educativos e informativos y no
-              constituye asesoramiento financiero, de inversión, legal ni fiscal. Las criptomonedas son activos
-              de alto riesgo y alta volatilidad: su valor puede caer drásticamente y podrías perder la totalidad
-              del capital invertido. Rentabilidades pasadas no garantizan resultados futuros. Ninguna herramienta,
-              guía o análisis de esta web debe interpretarse como una recomendación de compra o venta. Realiza
-              siempre tu propia investigación (DYOR) y consulta con un asesor financiero cualificado antes de
-              tomar decisiones de inversión.
-            </p>
-            {/* Misma cláusula que cierra <DisclaimerRiesgo> en las herramientas.
-                Va también aquí porque el pie sale en TODAS las páginas: es el
-                único sitio que cubre también las guías y el foro. */}
-            <p className="footer-disclaimer-text">
-              <strong>Tú decides y tú respondes.</strong> El uso que hagas de cualquier información publicada en
-              esta web —cifras, operaciones, análisis, estadísticas o herramientas— es responsabilidad
-              exclusivamente tuya. Ninguna decisión de inversión que tomes a partir de este contenido genera
-              responsabilidad alguna para AdelinBTC Academy ni para su autor. <strong>Esto no es un grupo de
-              señales</strong>: no se te dice qué comprar, ni cuándo, ni a qué precio, y no se recomienda copiar
-              ninguna operación.
-            </p>
+            <p className="footer-disclaimer-text">{RIESGO} {RIESGO_SIGUE}</p>
+            <p className="footer-disclaimer-text">{RESPONSABILIDAD}</p>
           </div>
         </div>
       </div>
@@ -134,5 +190,6 @@ export default function Footer() {
         <span>© {year} AdelinBTC Academy. Todos los derechos reservados.</span>
       </div>
     </footer>
+    </>
   );
 }

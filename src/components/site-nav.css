@@ -1,7 +1,7 @@
 /* La barra de arriba (SiteNav.tsx y lo que cuelga de ella: NavPrincipal,
    NavForo, NavSaludo, el botón del menú y el altavoz). Estilo «Cuaderno de
    estudio» desde el 17-11-2026: una tira de papel que cuelga sobre el fondo
-   lavanda, con su canto, la marca en Fraunces y cada enlace con el color de su
+   lavanda, con su canto, la marca en la letra de titulares y cada enlace con el color de su
    sección (ESTILO.md). Referencia: disenos/version-o-equilibrio.html.
 
    Vivió en globals.css hasta ese día. Lo importan SiteNav, LegalShell y
@@ -415,7 +415,7 @@
 /* La barra reserva debajo el hueco donde cuelga la etiqueta (cordel +
    etiqueta + canto): así no tapa nada de la página, que empieza debajo. Con el
    menú abierto la barra es fija y el hueco lo deja la propia hoja. */
-.blog-nav:has(> .blog-nav-end > .nav-sonido) { margin-bottom: 56px; }
+.blog-nav:has(.nav-sonido) { margin-bottom: 56px; }
 .blog-nav:has(.btn-hamburger.open) { margin-bottom: 0; }
 
 .nav-sonido {
@@ -506,35 +506,6 @@
 /* Apagado: quieta. */
 .nav-sonido:has(.tecla[aria-pressed="true"]) { animation: none; }
 
-/* La nota a mano que confirma el cambio («sonido activado», «en silencio»):
-   aparece al lado de la etiqueta al pulsarla y se va sola (`con-nota`, la pone
-   InterruptorSonido). Solo existe en la barra; oculta por defecto en
-   interruptor-sonido.css, que viaja con el componente. */
-
-.nav-sonido .sonido-nota {
-  position: absolute;
-  top: calc(var(--cordel) + 14px);
-  left: calc(100% + 10px);
-  display: block;
-  font-family: var(--letra-mano);
-  font-size: 22px;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--naranja-o);
-  opacity: 0;
-  transform: translateX(-6px) rotate(-3deg);
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.nav-sonido:has(.tecla[aria-pressed="true"]) .sonido-nota { color: var(--tinta-2); }
-
-.nav-sonido.con-nota .sonido-nota {
-  opacity: 1;
-  transform: translateX(0) rotate(-3deg);
-}
-
-
 .nav-sonido .tecla--blanca svg { width: 18px; height: 18px; }
 
 /* En el móvil la etiqueta solo cuelga en la portada, y nunca con el menú
@@ -544,7 +515,7 @@
 @media (max-width: 899px) {
   .nav-sonido:not(.es-portada) { display: none; }
 
-  .blog-nav:has(> .blog-nav-end > .nav-sonido:not(.es-portada)) { margin-bottom: 0; }
+  .blog-nav:has(.nav-sonido:not(.es-portada)) { margin-bottom: 0; }
 
   /* Con el menú abierto, la etiqueta se recoge: sube hacia la barra, como si
      se enrollara su cuerda, y se desvanece (0,25 s). Al cerrar, espera a que
@@ -1552,3 +1523,47 @@
   border-radius: 14px 12px 15px 11px / 12px 15px 11px 14px;
 }
 
+/* ══ En el ordenador (24-12-2026, rama rediseno-conversion) ═══════════════
+   Dos cambios pedidos por el admin, solo a partir de 1024 px:
+
+   1. El altavoz deja de colgar: es una tecla pequeña al lado del logo, sin
+      cuerda ni vaivén («más minimalista»). La barra ya no reserva debajo el
+      hueco de 56 px de la etiqueta.
+   2. El borde de abajo de la barra, casi invisible: sin canto, solo una
+      sombra muy difuminada («que no se vea como una tarjeta; muy sutil»). */
+.blog-nav-inicio {
+  grid-column: 1;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .blog-nav {
+    box-shadow: 0 14px 30px -18px rgba(29, 27, 51, 0.13);
+  }
+  .blog-nav:has(.nav-sonido) { margin-bottom: 0; }
+
+  .blog-nav-inicio { gap: 0.85rem; }
+
+  .nav-sonido,
+  .nav-sonido.is-meciendo,
+  .nav-sonido.is-meciendo:has(.tecla[aria-pressed="true"]) {
+    position: relative;
+    top: auto;
+    left: auto;
+    padding-top: 0;
+    animation: none;
+  }
+  .nav-sonido::before { display: none; }
+
+  /* La tecla, pequeña y cuadrada, con poco canto. */
+  .nav-sonido .tecla--blanca {
+    --h: 4px;
+    --r: 11px;
+    width: 34px;
+    height: 34px;
+    padding-top: 0;
+  }
+  .nav-sonido .tecla--blanca svg { width: 16px; height: 16px; }
+}

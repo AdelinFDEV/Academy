@@ -1,0 +1,173 @@
+/* El buscador de guías de la portada y su ventana (BuscadorGuias.tsx). */
+
+/* ── La caja, en la página ── */
+.bg-caja {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  height: 56px;
+  padding: 0 1.1rem;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--papel);
+  color: var(--tinta-2);
+  font-family: var(--letra-texto);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(29, 27, 51, 0.08);
+  cursor: var(--puntero-mano, pointer);
+  transition: border-color 0.15s;
+}
+.bg-caja svg { flex: none; color: #5642d6; }
+.bg-caja:hover { border-color: #a99df0; }
+.bg-caja:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+/* ── La ventana ── El <dialog> es toda la pantalla; la hoja, lo que se ve. */
+.bg-dialogo {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  /* En el centro. La hoja mide lo mismo haya los resultados que haya, para
+     que no baile al escribir. */
+  padding: max(24px, calc(50vh - 310px)) 24px 24px;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--letra-texto);
+}
+/* El fondo se va desenfocando a la vez que la caja viaja. */
+.bg-dialogo::backdrop {
+  background: rgba(20, 18, 38, 0.58);
+  backdrop-filter: blur(18px);
+  animation: bg-velo 0.95s ease-out;
+  transition: opacity 0.75s ease;
+}
+.bg-dialogo[data-cerrando]::backdrop { opacity: 0; }
+/* Solo la opacidad: animar el desenfoque mismo va a tirones. */
+@keyframes bg-velo { from { opacity: 0; } }
+
+.bg-hoja {
+  display: flex;
+  flex-direction: column;
+  width: min(780px, 100%);
+  height: min(620px, calc(100vh - 48px));
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--papel);
+  transform-origin: 0 0;
+  will-change: transform, clip-path;
+}
+
+/* Sus medidas son las de la caja a la escala de la hoja (unas 1,47 veces): así,
+   al salir de su sitio, la letra, la lupa y los márgenes calcan los de la caja. */
+.bg-campo { display: flex; flex: none; align-items: center; gap: 1.1rem; height: 82px; padding: 0 1.1rem 0 1.8rem; }
+.bg-campo > svg { flex: none; color: #5642d6; }
+.bg-campo input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--tinta);
+  font-family: inherit;
+  font-size: 1.47rem;
+  font-weight: 600;
+}
+.bg-campo input::placeholder { color: var(--tinta-2); opacity: 1; }
+.bg-cerrar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--tinta);
+  cursor: var(--puntero-mano, pointer);
+  transition: background-color 0.15s;
+}
+.bg-cerrar:hover { background: var(--lila-s); }
+.bg-cerrar:focus-visible { outline: 3px solid var(--azul); }
+
+/* Lo de debajo entra mientras la hoja se despliega. */
+.bg-cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  border-top: 1px solid var(--gris);
+  animation: bg-entra 0.7s 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.bg-dialogo[data-cerrando] .bg-cuerpo { opacity: 0; transition: opacity 0.25s; animation: none; }
+@keyframes bg-entra { from { opacity: 0; translate: 0 14px; } }
+
+.bg-cuenta { flex: none; margin: 0; padding: 0.95rem 1.8rem 0.5rem; font-size: 0.92rem; font-weight: 700; color: var(--tinta-2); }
+
+.bg-lista {
+  flex: 1;
+  margin: 0;
+  padding: 0 0.75rem 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+.bg-guia {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+  border-radius: 14px;
+  color: var(--tinta);
+  text-decoration: none;
+  cursor: var(--puntero-mano, pointer);
+}
+/* Una sola marca para el ratón y el teclado: la que se abre con Intro. */
+.bg-guia.es-activa { background: var(--lila-s); }
+
+/* El dibujo de la portada, como en las filas de la sección (guias-inicio.css). */
+.bg-dibujo {
+  position: relative;
+  flex: 0 0 60px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--lila) 15%, var(--papel));
+}
+.bg-dibujo img { object-fit: cover; object-position: 100% 50%; scale: 1.08; transform-origin: 100% 50%; mix-blend-mode: multiply; }
+
+.bg-texto { flex: 1; min-width: 0; font-size: 0.96rem; font-weight: 600; line-height: 1.35; }
+.bg-texto strong { display: block; font-family: var(--letra-titular); font-size: 1.16rem; font-weight: 700; letter-spacing: -0.015em; }
+
+.bg-datos { flex: none; padding: 0.2rem 0.65rem; border-radius: 7px; font-size: 0.84rem; font-weight: 800; white-space: nowrap; }
+.bg-datos--basico { background: var(--cielo-s); color: var(--cielo-o); }
+.bg-datos--intermedio { background: var(--naranja-s); color: var(--naranja-o); }
+.bg-datos--avanzado { background: #dcd5ff; color: #5642d6; }
+
+.bg-vacio { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 0 2rem 3rem; text-align: center; }
+.bg-vacio p { margin: 0; font-family: var(--letra-titular); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.015em; }
+.bg-vacio button {
+  padding: 0.8rem 1.3rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--tinta);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: var(--puntero-mano, pointer);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-dialogo::backdrop, .bg-cuerpo { animation: none; transition: none; }
+}

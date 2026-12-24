@@ -4,7 +4,8 @@ import { ArrowRight, Check, HandHelping, MessageCircleQuestionMark, PenLine, Tro
 import Tecla from "@/components/cuaderno/Tecla";
 import Firma from "@/components/foro/Firma";
 import { aspectoDe, colorDe } from "@/components/foro/categorias";
-import { ultimosHilos } from "@/lib/foro/datos/hilos";
+import ForoInicio from "@/components/foro/ForoInicio";
+import { temasDelForo, ultimosHilos } from "@/lib/foro/datos/hilos";
 import { foroALaVista } from "@/lib/foro/permisos";
 import type { HiloEnListado } from "@/lib/foro/tipos";
 // foro.css, por la firma (`Firma`); portada.css, todo lo demás de este bloque.
@@ -26,9 +27,18 @@ import "@/app/foro/portada.css";
  */
 export default async function ForoEnPortada({ conSesion }: { conSesion: boolean }) {
   if (!(await foroALaVista(conSesion))) return null;
-  const hilos = await ultimosHilos(3).catch(() => []);
+  const [hilos, temas] = await Promise.all([
+    ultimosHilos(3).catch(() => []),
+    conSesion ? [] : temasDelForo().catch(() => []),
+  ]);
   if (hilos.length === 0) return null;
-  return <BloqueForoEnPortada hilos={hilos} />;
+  return (
+    <>
+      {/* Sin sesión y en el ordenador, la versión nueva (foro-inicio.css). */}
+      {!conSesion && <ForoInicio ultimo={hilos[0]} temas={temas} />}
+      <BloqueForoEnPortada hilos={hilos} />
+    </>
+  );
 }
 
 /**

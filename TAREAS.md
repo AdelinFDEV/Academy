@@ -235,7 +235,7 @@ Hecho el 10-11-2026: la ficha `/herramientas/diario` tiene título y descripció
 Pedido por el admin el 31-10-2026: grabar un vídeo corto de cada herramienta que enseñe cómo se usa, y colocarlo en el home.
 
 - [ ] **Grabar los vídeos** (los graba el admin): Diario de Trading, Portfolio Adelin, Predicción de Precio y los Cursos.
-- [ ] **Decidir dónde van en el home.** Lo natural es la sección Premium (`PremiumHome`, rehecha el 08-11-2026 como bento con FAQ): cada celda lleva a la ficha de su pieza, y el vídeo podría abrirse desde ella o ir en la propia ficha. La Predicción de Precio solo sale ahí como enlace en la franja «Gratis»: si lleva vídeo, necesita sitio propio.
+- [ ] **Decidir dónde van en el home.** La sección Premium de la portada ya no existe (24-12-2026): pueden ir en las tarjetas del hero o en la ficha de cada pieza. La Predicción de Precio no tiene sección en la portada: si lleva vídeo, necesita sitio propio.
 - [ ] **Al montarlos**: alojarlos en YouTube y servirlos desde `youtube-nocookie.com`, que ya está permitido en la CSP (`next.config.ts`). Ojo: `GuideVideoEmbed` mete el iframe nada más cargar; en el home conviene una portada con botón de play que solo cargue el vídeo al pulsar, para no frenar la página.
 
 

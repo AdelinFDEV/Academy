@@ -5,8 +5,7 @@
    cuaderno, el panel de admin, los avisos y el descargo vestido de aviso
    amarillo. Lo propio de cada cartera: portfolio-spot.css y portfolio-dca.css.
 
-   Referencias: ESTILO.md, disenos/sistema.html y la tarjeta del Portfolio en
-   la portada (src/components/premium-home.css). Color de la sección: MENTA.
+   Referencias: ESTILO.md, disenos/sistema.html. Color de la sección: MENTA.
    Verde y rojo (--sube, --baja) SOLO en cifras con signo.
    Solo lo carga src/app/portfolio/page.tsx.
    ══════════════════════════════════════════════════════════════════════════ */

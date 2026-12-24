@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { Search, X, CornerDownLeft } from "lucide-react";
 import { GUIDES_NEWEST_FIRST } from "@/lib/guides";
 import type { GuiaBuscador } from "@/app/api/guias/publicadas/route";
+import { buscarGuias, plano } from "@/lib/buscarGuias";
 import { bloquearScroll } from "@/lib/bloquearScroll";
 import { sonar } from "@/lib/sonidos";
 import "./guide-search-ventana.css";
@@ -31,11 +32,6 @@ function Resaltado({ texto, q }: { texto: string; q: string }) {
 
 const esCripto = (g: { tags: string[] }) => g.tags.includes("CRIPTOMONEDAS");
 const CRYPTO_GUIDES: GuiaBuscador[] = GUIDES_NEWEST_FIRST.filter(esCripto);
-
-/** Sin tildes ni mayúsculas: «Ripple» y «ripple», «Ondo» y «ondó» son lo mismo. */
-function plano(t: string): string {
-  return t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-}
 
 /**
  * En el móvil el texto de ejemplo tiene que leerse entero (pedido por el admin
@@ -156,12 +152,7 @@ export default function GuideSearch({
   const hasQuery = q.length >= Math.max(2, sugerenciasDesde);
   // Con `sugerenciasDesde`, antes de esas letras no se enseña nada.
   const esperando = sugerenciasDesde > 0 && !hasQuery;
-  // Por título y por nombre corto: «xrp» encuentra «XRP y Ripple» aunque el
-  // título largo empiece por otra cosa. No busca en la descripción, para que
-  // los resultados sean siempre predecibles.
-  const results = hasQuery
-    ? guias.filter((g) => plano(g.title).includes(q) || plano(g.shortTitle).includes(q))
-    : [];
+  const results = hasQuery ? buscarGuias(guias, q) : [];
 
   function ir(slug: string) {
     setOpen(false);
@@ -234,7 +225,7 @@ export default function GuideSearch({
           <span className="guide-search-result-dot" style={{ background: g.color }} />
           <span className="guide-search-result-body">
             <span className="guide-search-result-title">{g.shortTitle}</span>
-            <span className="guide-search-result-desc">{g.description}</span>
+            <span className="guide-search-result-desc">{g.gancho ?? g.description}</span>
           </span>
         </Link>
       ))

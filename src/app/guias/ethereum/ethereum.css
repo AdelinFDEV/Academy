@@ -23,7 +23,7 @@
 .eth-gas-campos input:focus,
 .eth-gas-campos input:focus-visible { border-color: var(--azul); box-shadow: 0 0 0 5px var(--azul-s); }
 
-/* El resultado: aviso cielo con la cifra grande en Fraunces. */
+/* El resultado: aviso cielo con la cifra grande en la letra de titulares. */
 .eth-gas-resultado { display: grid; gap: 4px; margin-top: 22px; padding: 18px 20px; border: 3px solid var(--cielo); border-radius: 18px; background: var(--cielo-s); text-align: center; }
 .eth-gas-resultado span { font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cielo-o); }
 .eth-gas-resultado strong { font-family: var(--letra-titular); font-size: 38px; font-weight: 800; line-height: 1.1; color: var(--tinta); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }

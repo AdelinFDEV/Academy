@@ -10,6 +10,8 @@ export interface GuiaBuscador {
   title: string;
   shortTitle: string;
   description: string;
+  /** Su frase corta: la que enseñan los resultados. */
+  gancho?: string;
   color: string;
   tags: string[];
 }
@@ -29,8 +31,8 @@ export async function GET() {
   const publicados = await borradoresPublicados();
   const guias: GuiaBuscador[] = BORRADORES.filter((b) => publicados.has(b.slug))
     .sort((a, b) => (publicados.get(b.slug) ?? "").localeCompare(publicados.get(a.slug) ?? ""))
-    .map(({ slug, title, shortTitle, description, color, tags }) => ({
-      slug, title, shortTitle, description, color, tags,
+    .map(({ slug, title, shortTitle, description, gancho, color, tags }) => ({
+      slug, title, shortTitle, description, gancho, color, tags,
     }));
 
   return NextResponse.json(guias, {

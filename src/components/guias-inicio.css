@@ -1,0 +1,260 @@
+/* Las guías en la portada para quien entra sin sesión (GuiasInicio.tsx,
+   24-12-2026, rama rediseno-conversion). Solo en el ordenador: por debajo de
+   1024 px sigue saliendo la sección de mazos (GuidesHomeSection, home.css). */
+
+.gi { display: none; }
+
+@media (min-width: 1024px) {
+  .home-page--anonimo > .gh { display: none; }
+
+  .gi {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: clamp(3rem, 4.6vw, 4.5rem) clamp(1.5rem, 4vw, 2.5rem);
+    background: #d9d5f3;
+    color: var(--tinta);
+    font-family: var(--letra-texto);
+    color-scheme: light;
+  }
+  /* Dos círculos grandes y planos, un tono más oscuros que el fondo: el mismo
+     gesto que las tarjetas del hero. Dan forma sin meter dibujo. */
+  .gi::before,
+  .gi::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    background: #cbc5ef;
+    pointer-events: none;
+  }
+  .gi::before { top: -260px; right: -140px; width: 680px; height: 680px; }
+  .gi::after { bottom: -260px; left: -200px; width: 560px; height: 560px; }
+
+  .gi-inner { max-width: 1180px; margin: 0 auto; }
+
+  /* ── Cabecera ── */
+  .gi-cabecera {
+    /* Por encima de las guías: el desplegable del buscador cae sobre ellas. */
+    position: relative;
+    z-index: 2;
+    /* Las mismas columnas que las guías: el buscador mide lo que la lista. */
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.4rem 1.6rem;
+    margin-bottom: 1.5rem;
+  }
+  /* Dos frases, una por línea, a lo grande y por encima de las dos columnas:
+     ocupan el hueco que quedaba sobre el buscador. El tamaño sale del ancho
+     del contenido. */
+  .gi-inner { container-type: inline-size; }
+  .gi-titulo {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-family: var(--letra-titular);
+    font-size: 5.9cqi;
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+  .gi-titulo-color { display: block; color: #5642d6; }
+  .gi-lead { max-width: 36rem; margin: 0; font-size: 1.18rem; font-weight: 600; line-height: 1.5; text-wrap: pretty; }
+  .gi-lead strong { font-weight: 800; }
+  .gi-lead .gi-lead-gratis { color: #5642d6; white-space: nowrap; }
+
+  /* ── La última, en grande ── */
+  .gi-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    gap: 1.6rem;
+  }
+  .gi-grande {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--tinta);
+    color: #fff;
+    box-shadow: 0 24px 44px -26px rgba(29, 27, 51, 0.7);
+    transition: box-shadow 0.25s, translate 0.25s;
+  }
+  .gi-grande:hover { translate: 0 -3px; box-shadow: 0 34px 54px -26px rgba(29, 27, 51, 0.8); }
+  /* La portada, siempre entera, en su proporción (1600 × 845): lleva el
+     titular pegado a la izquierda y recortarla se lo comía. */
+  .gi-grande-portada.guia-portada {
+    position: relative;
+    display: block;
+    flex: none;
+    aspect-ratio: 1600 / 845;
+    overflow: hidden;
+    border-radius: 0;
+    background: var(--papel);
+  }
+  .gi .guia-portada-img { object-fit: cover; }
+
+  .gi-grande-texto {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1.9rem;
+    padding: 1.6rem 1.75rem 1.7rem;
+  }
+  .gi-grande-cual { display: flex; flex-direction: column; }
+  .gi-grande-aviso { margin: 0 0 0.45rem; font-size: 0.98rem; font-weight: 800; color: var(--amarillo); }
+  .gi-grande-titulo {
+    margin: 0;
+    font-family: var(--letra-titular);
+    font-size: 1.95rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .gi-grande-titulo a { color: #fff; text-decoration: none; cursor: var(--puntero-mano, pointer); }
+  .gi-grande-titulo a::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+  .gi-grande-titulo a:focus-visible { outline: none; }
+  .gi-grande-titulo a:focus-visible::after { outline: 3px solid var(--azul); outline-offset: -3px; }
+  .gi-temas {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0 0 0 1.9rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+    list-style: none;
+    font-size: 1.04rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .gi-temas li { display: flex; gap: 0.6rem; }
+  .gi-temas svg { flex: none; margin-top: 0.1em; color: var(--menta); }
+  .gi-grande-pie { display: flex; align-items: center; gap: 0.9rem; margin-top: auto; padding-top: 1.2rem; }
+
+  /* ── El nivel y el tiempo ── Los colores, los de /guias (listado.css). */
+  .gi-datos { padding: 0.2rem 0.65rem; border-radius: 7px; font-size: 0.86rem; font-weight: 800; white-space: nowrap; }
+  .gi-datos--basico { background: var(--cielo-s); color: var(--cielo-o); }
+  .gi-datos--intermedio { background: var(--naranja-s); color: var(--naranja-o); }
+  .gi-datos--avanzado { background: var(--lila-s); color: #5642d6; }
+
+  /* ── Las siguientes, en fichas ── De dos en dos: en una sola columna, el
+     tercio derecho de cada una se quedaba vacío (24-12-2026). */
+  .gi-lado { display: flex; flex-direction: column; gap: 0.75rem; }
+  .gi-lista {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gi-lista li { --pastel: var(--cielo); display: flex; }
+  .gi-lista li:nth-child(2) { --pastel: var(--lila); }
+  .gi-lista li:nth-child(3) { --pastel: var(--menta); }
+  .gi-lista li:nth-child(4) { --pastel: var(--coral); }
+  .gi-lista li:nth-child(5) { --pastel: var(--amarillo); }
+  .gi-lista li:nth-child(6) { --pastel: var(--naranja); }
+
+  /* El dibujo, con el nombre y el nivel al lado; la frase, debajo, a todo el
+     ancho. */
+  .gi-fila {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 74px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-content: center;
+    gap: 0.6rem 0.8rem;
+    padding: 0.65rem;
+    border-radius: 18px;
+    background: var(--papel);
+    color: var(--tinta);
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(29, 27, 51, 0.08);
+    cursor: var(--puntero-mano, pointer);
+    transition: box-shadow 0.2s, translate 0.2s;
+  }
+  .gi-fila:hover { translate: 0 -2px; box-shadow: 0 16px 26px -16px rgba(29, 27, 51, 0.55); }
+  .gi-fila:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+  /* Solo el dibujo de la portada: siempre va en su mitad derecha (ESTILO.md),
+     así que se encuadra ahí y se acerca un poco para que no asome el titular.
+     Se multiplica sobre un pastel muy claro, distinto en cada ficha: el papel
+     toma ese tono y el dibujo conserva sus colores (más fuerte, los teñía). */
+  .gi-fila-portada.guia-portada {
+    position: relative;
+    display: block;
+    width: 74px;
+    height: 74px;
+    aspect-ratio: auto;
+    overflow: hidden;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--pastel) 15%, var(--papel));
+  }
+  .gi-fila .guia-portada-img {
+    object-position: 100% 50%;
+    scale: 1.05;
+    transform-origin: 100% 50%;
+    mix-blend-mode: multiply;
+  }
+
+  .gi-fila-cab { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.35rem; }
+  .gi-fila strong { font-family: var(--letra-titular); font-size: 1.28rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; transition: color 0.15s; }
+  .gi-fila:hover strong { color: #5642d6; }
+  .gi-fila .gi-datos { font-size: 0.82rem; }
+  .gi-fila-desc {
+    display: -webkit-box;
+    grid-column: 1 / -1;
+    align-self: start;
+    padding: 0 0.2rem;
+    overflow: hidden;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.36;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    text-wrap: pretty;
+  }
+
+  /* Las teclas, como las del hero: finas y sin mayúsculas. */
+  .gi .tecla.gi-tecla {
+    --h: 3px;
+    --r: 12px;
+    padding: 15px 22px;
+    border: 0;
+    border-radius: var(--r);
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gi-grande, .gi-fila { transition: none; }
+    .gi-grande:hover, .gi-fila:hover { translate: none; }
+  }
+}
+
+/* En los portátiles estrechos, todo un punto más pequeño. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .gi-grande-texto { gap: 1.2rem; padding: 1.3rem 1.3rem 1.4rem; }
+  .gi-grande-titulo { font-size: 1.55rem; }
+  .gi-temas { padding-left: 1.2rem; font-size: 0.94rem; }
+  .gi-grande-pie { flex-wrap: wrap; gap: 0.7rem; }
+  .gi-fila { grid-template-columns: 50px minmax(0, 1fr); gap: 0.55rem 0.6rem; padding: 0.6rem; }
+  .gi-fila-portada.guia-portada { width: 50px; height: 50px; }
+  .gi-fila strong { font-size: 1.08rem; }
+  .gi-fila .gi-datos { padding-inline: 0.4rem; font-size: 0.72rem; }
+  .gi-fila-desc { font-size: 0.92rem; }
+}
+
+/* En los monitores grandes crece igual que el hero (hero-inicio.css). */
+@media (min-width: 1600px) and (min-height: 920px) { .gi-inner { zoom: 1.14; } }
+@media (min-width: 1900px) and (min-height: 1040px) { .gi-inner { zoom: 1.28; } }
+@media (min-width: 2400px) and (min-height: 1250px) { .gi-inner { zoom: 1.55; } }

@@ -944,7 +944,7 @@
 /* ── Personalidad (30-11-2026, «muy plano») ───────────────────────────────
    Cada dato es una ficha de su color —operaciones lila, acierto menta, días
    en verde cielo, mejor día amarillo, ánimo naranja (el coral es «error»)— con su teclita de icono,
-   la cifra en Fraunces y una nota a mano debajo que la explica con números
+   la cifra en la letra de titulares y una nota a mano debajo que la explica con números
    reales. Las fichas van un pelo ladeadas, como pegadas en el cuaderno, y se
    enderezan al pasar el ratón. */
 .djc-dato--ops { --c: var(--lila); }
@@ -1410,7 +1410,7 @@
 /* ── Las semanas, rehechas de cero (30-11-2026, pedido por el admin) ──────
    Cada semana es una ficha con:
      · su número en una etiqueta («S45») y cuántos días operaste;
-     · el resultado en Fraunces, de su color;
+     · el resultado en la letra de titulares, de su color;
      · una tira de siete puntitos, de lunes a domingo, del color de cada día
        (verde, rojo, cielo si fue breakeven, vacío si no operaste);
      · y abajo, las operaciones y el acierto.

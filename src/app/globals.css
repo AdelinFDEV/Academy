@@ -63,9 +63,15 @@
   --sube: #12a36b;
   --baja: #e5484d;
 
-  --letra-titular: var(--font-fraunces), Georgia, serif;
-  --letra-texto: var(--font-nunito), system-ui, sans-serif;
-  --letra-mano: var(--font-caveat), cursive;
+}
+
+/* Las letras. Cuál es cada una se elige en `src/lib/letras.ts`, y solo ahí. Va
+   en `html` y no en `:root` a secas porque ahí es donde Next pone sus variables. */
+html {
+  --letra-titular: var(--fuente-titular), system-ui, sans-serif;
+  --letra-texto: var(--fuente-texto), system-ui, sans-serif;
+  --letra-mano: var(--fuente-mano), cursive;
+  --letra-certificado: var(--fuente-certificado), Georgia, serif;
 }
 
 /* El rotulador amarillo bajo una palabra de un titular. Para lo que se anima al

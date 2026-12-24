@@ -82,7 +82,7 @@
   scroll-margin-top: 110px;
 }
 
-/* El número, grande, en Fraunces, en el margen de la hoja. */
+/* El número, grande, en la letra de titulares, en el margen de la hoja. */
 .fn-num {
   position: absolute;
   top: 1.15rem;

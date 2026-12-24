@@ -31,6 +31,8 @@ export interface YouTubeVideo {
   thumbnail: string;
   publishedAt: string;
   url: string;
+  /** Lo que dura, en segundos. */
+  segundos: number;
 }
 
 /**
@@ -204,7 +206,10 @@ export async function getLatestVideos(limit = 3, sinCache = false): Promise<YouT
     );
     const xml = await res.text();
 
-    const entries = xml.split("<entry>").slice(1);
+    // Los Shorts vienen marcados en su propio enlace (`/shorts/<id>`): fuera
+    // aquí, sin gastar una consulta en cada uno (24-12-2026). Antes ocupaban
+    // los primeros puestos y la portada se quedaba con menos vídeos.
+    const entries = xml.split("<entry>").slice(1).filter((e) => !e.includes("youtube.com/shorts/"));
     const parsed = entries.map((entry) => {
       const id = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1] ?? "";
       const title = (entry.match(/<title>([^<]+)<\/title>/)?.[1] ?? "")
@@ -224,9 +229,9 @@ export async function getLatestVideos(limit = 3, sinCache = false): Promise<YouT
     }).filter((v) => v.id);
 
     // Solo los vídeos de MIN_DURATION_SECONDS o más, del más nuevo al más
-    // antiguo. Se miran los primeros candidatos y no el feed entero: con
-    // pedir el doble del límite sobra para descartar algún Short.
-    const candidatos = parsed.slice(0, Math.max(limit * 2, 6));
+    // antiguo. Se miran unos pocos más de los pedidos, y no el feed entero,
+    // por si alguno normal es corto o no se le puede leer la duración.
+    const candidatos = parsed.slice(0, limit + 3);
     const duraciones = await getDuraciones(candidatos.map((v) => v.id));
 
     if (duraciones.size === 0 && candidatos.length > 0) {
@@ -240,9 +245,26 @@ export async function getLatestVideos(limit = 3, sinCache = false): Promise<YouT
     }
 
     return candidatos
-      .filter((v) => (duraciones.get(v.id) ?? 0) >= MIN_DURATION_SECONDS)
+      .map((v) => ({ ...v, segundos: duraciones.get(v.id) ?? 0 }))
+      .filter((v) => v.segundos >= MIN_DURATION_SECONDS)
       .slice(0, limit);
   } catch {
     return [];
   }
+}
+
+/**
+ * La miniatura más grande que tenga un vídeo. La de 1280 px (`maxresdefault`)
+ * no existe siempre: YouTube responde 404 y la imagen saldría rota, así que se
+ * comprueba en el servidor y, si no está, se usa la de 640 px.
+ */
+export async function miniaturaGrande(id: string): Promise<string> {
+  const grande = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  try {
+    const res = await fetch(grande, { method: "HEAD", next: { revalidate: REVALIDATE_SECONDS }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    if (res.ok) return grande;
+  } catch {
+    // Sin respuesta, la de siempre.
+  }
+  return `https://i.ytimg.com/vi/${id}/sddefault.jpg`;
 }

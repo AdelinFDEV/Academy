@@ -171,7 +171,7 @@ html:has(.trading-journal) {
   transform: rotate(-2deg);
 }
 
-/* Cifra grande: Fraunces 800. */
+/* Cifra grande: la letra de titulares 800. */
 .dj-cifra {
   font-family: var(--letra-titular);
   font-weight: 800;

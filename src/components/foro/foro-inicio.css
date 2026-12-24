@@ -1,0 +1,140 @@
+/* El foro en la portada para quien entra sin sesión (ForoInicio.tsx,
+   24-12-2026, rama rediseno-conversion). Solo en el ordenador: por debajo de
+   1024 px sigue saliendo el bloque del cuaderno (app/foro/portada.css). */
+
+.fi { display: none; }
+
+@media (min-width: 1024px) {
+  .home-page--anonimo > .fpo { display: none; }
+
+  /* En el coral del foro, oscuro para que el blanco se lea. */
+  .fi {
+    display: block;
+    padding: clamp(2.75rem, 4vw, 3.75rem) clamp(1.5rem, 4vw, 2.5rem);
+    background: #b8334b;
+    color: #fff;
+    font-family: var(--letra-texto);
+    color-scheme: light;
+  }
+  .fi-inner { container-type: inline-size; max-width: 1180px; margin: 0 auto; }
+  .fi a { text-decoration: none; cursor: var(--puntero-mano, pointer); }
+  .fi a:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+
+  .fi-arriba { display: grid; grid-template-columns: minmax(0, 1fr) 31%; align-items: center; gap: 3.5rem; }
+  .fi-titulo {
+    margin: 0;
+    font-family: var(--letra-titular);
+    font-size: 7.3cqi;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+  .fi-titulo-color { display: block; color: var(--amarillo); }
+  .fi-lead { max-width: 35rem; margin: 1.1rem 0 1.5rem; font-size: 1.24rem; font-weight: 600; line-height: 1.4; }
+
+  .fi-lead span { display: block; }
+
+  /* ── La caja ── Entera es un enlace: el «botón» va pintado dentro. */
+  .fi-caja {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.7rem 0.8rem 1.5rem;
+    border-radius: 18px;
+    background: #fff;
+    color: #5d5a75;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: box-shadow 0.2s;
+  }
+  .fi-caja:hover { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.32); }
+  .fi-caja-boton {
+    flex: none;
+    padding: 0.85rem 1.6rem;
+    border-radius: 12px;
+    background: var(--amarillo);
+    box-shadow: 0 3px 0 var(--amarillo-o);
+    color: #1d1b33;
+    font-size: 1.1rem;
+    font-weight: 800;
+    transition: translate 0.12s, box-shadow 0.12s;
+  }
+  .fi-caja:active .fi-caja-boton { translate: 0 3px; box-shadow: 0 0 0 var(--amarillo-o); }
+
+  .fi-temas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+  .fi-temas a {
+    display: block;
+    padding: 0.42rem 0.8rem;
+    border-radius: 9px;
+    background: #8f2339;
+    color: #fff;
+    font-size: 0.98rem;
+    font-weight: 700;
+    transition: background-color 0.18s, color 0.18s;
+  }
+  .fi-temas a:hover { background: #fff; color: #8f2339; }
+
+  .fi-pegatina { width: 100%; height: auto; }
+
+  /* ── El último post ── Una tarjeta blanca de lado a lado: quién, qué y de
+     qué tema. */
+  .fi-ultimo {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.9rem;
+    margin-top: 2.4rem;
+    padding: 1.35rem 1.7rem;
+    border-radius: 22px;
+    background: #fff;
+    color: #1d1b33;
+    transition: translate 0.22s, box-shadow 0.22s;
+  }
+  .fi-ultimo:hover { translate: 0 -4px; box-shadow: 0 24px 32px -16px rgba(50, 6, 18, 0.7); }
+  .fi-ultimo-rotulo { display: block; margin-bottom: 0.6rem; color: #b8334b; font-size: 0.98rem; font-weight: 800; }
+  .fi-ultimo-texto { padding-left: 1.9rem; border-left: 1px solid #d9d6ea; }
+  .fi-ultimo-texto strong {
+    display: block;
+    font-family: var(--letra-titular);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .fi-ultimo-extracto {
+    display: -webkit-box;
+    margin-top: 0.4rem;
+    overflow: hidden;
+    color: #4b4863;
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .fi-ultimo-datos { display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; font-size: 0.96rem; font-weight: 700; white-space: nowrap; }
+  .fi-ultimo-tema { padding: 0.3rem 0.7rem; border-radius: 8px; background: #ffe2e7; color: #8f2339; font-weight: 800; }
+
+  /* La firma del foro (foro.css), en tinta sobre el blanco. */
+  .fi .fo-firma .fo-firma-foto { width: 46px; height: 46px; }
+  .fi .fo-firma-alias { color: #1d1b33; font-size: 1.05rem; font-weight: 800; }
+  .fi .fo-firma-meta { color: #5d5a75; font-size: 0.92rem; }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .fi-ultimo { gap: 1.3rem; padding: 1.2rem 1.3rem; }
+  .fi-ultimo-texto { padding-left: 1.3rem; }
+  .fi-ultimo-texto strong { font-size: 1.32rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fi-ultimo:hover { translate: none; }
+}
+
+/* En los monitores grandes crece igual que el hero (hero-inicio.css). */
+@media (min-width: 1600px) and (min-height: 920px) { .fi-inner { zoom: 1.14; } }
+@media (min-width: 1900px) and (min-height: 1040px) { .fi-inner { zoom: 1.28; } }
+@media (min-width: 2400px) and (min-height: 1250px) { .fi-inner { zoom: 1.55; } }

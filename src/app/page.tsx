@@ -4,13 +4,15 @@ import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
-import PremiumHome from "@/components/PremiumHome";
 import GuidesHomeSection from "@/components/GuidesHomeSection";
 import CursosHome from "@/components/CursosHome";
-import RecursosGratisHome from "@/components/RecursosGratisHome";
+import CursosInicio from "@/components/CursosInicio";
 import ForoEnPortada from "@/components/foro/ForoEnPortada";
 import type { ResumenHero } from "@/lib/portfolio-publico";
 import HeroCuaderno from "@/components/HeroCuaderno";
+import HeroInicio from "@/components/HeroInicio";
+import GuiasInicio from "@/components/GuiasInicio";
+import { foroALaVista } from "@/lib/foro/permisos";
 import YouTubeLatestSection from "@/components/YouTubeLatestSection";
 import { resumenPortfolioPublico } from "@/lib/portfolio-publico";
 import { cursosPublicados, preguntasDeCursos } from "@/lib/cursos";
@@ -56,6 +58,9 @@ export default async function HomePage() {
   const profileData = profileRes?.data ?? null;
   const isPremium = profileData?.role === "premium" || profileData?.role === "admin";
   const isAdmin = profileData?.role === "admin";
+  // Solo para el hero de quien entra sin sesión: si el foro está abierto, es
+  // una de sus cuatro piezas.
+  const foroAbierto = user ? false : await foroALaVista(false);
   const userName = profileData?.full_name || user?.email?.split("@")[0] || "";
 
   // Cifras reales de la cartera para el bloque de Premium. Si falla, el
@@ -75,15 +80,16 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="blog-page home-page">
+    <div className={`blog-page home-page${user ? "" : " home-page--anonimo"}`}>
       {/* ── Nav ── */}
-      <SiteNav user={!!user} isPremium={isPremium} userName={userName} isAdmin={isAdmin} />
+      <SiteNav user={!!user} isPremium={isPremium} userName={userName} isAdmin={isAdmin} sobria={!user} />
 
       {/* El orden de las secciones (03-12-2026, pedido por el admin): hero,
           guías, cursos, el Diario y el Portfolio (solo sin sesión), foro,
-          herramientas gratis (diccionario y calculadora), preguntas
-          frecuentes y, la última, YouTube. Cada sección lleva dentro sus
-          garabatos y pegatinas: se mueven con ella. */}
+          y, la última, YouTube. La del diccionario y la calculadora y la de
+          preguntas frecuentes se quitaron el 24-12-2026 (pedido por el
+          admin). Cada sección lleva dentro sus garabatos y pegatinas: se
+          mueven con ella. */}
 
       {/* ── Hero: estilo «Cuaderno de estudio». Lleva el único <h1>. ── */}
       <HeroCuaderno
@@ -94,12 +100,28 @@ export default async function HomePage() {
         portfolio={user && resumenPortfolio ? { rentabilidadPct: resumenPortfolio.rentabilidadPct, desdeAnio: resumenPortfolio.desdeAnio } : null}
       />
 
+      {/* ── El hero nuevo de quien entra sin sesión (24-12-2026): de momento
+          solo se ve en el ordenador, donde tapa al del cuaderno
+          (hero-inicio.css). ── */}
+      {!user && (
+        <HeroInicio
+          guias={guias.length}
+          terminos={GLOSARIO_CON_PAGINA.length}
+          cursos={cursos.length}
+          foro={foroAbierto}
+        />
+      )}
+
       {/* ── Las guías, justo tras el hero ─────────────────────────────────
           Desde el 10-10-2026 la academia son las guías. */}
+      {/* Sin sesión y en el ordenador, la versión nueva (guias-inicio.css). */}
+      {!user && <GuiasInicio />}
       <GuidesHomeSection />
 
       {/* ── Los cursos: el camino de un curso real y la lista de los publicados.
           Sin cursos publicados, no sale. ── */}
+      {/* Sin sesión y en el ordenador, la versión nueva (cursos-inicio.css). */}
+      {!user && <CursosInicio cursos={cursos} />}
       <CursosHome cursos={cursos} preguntas={preguntasCursos} />
 
       {/* ── Las dos herramientas de pago, el Diario y el Portfolio, justo tras
@@ -110,17 +132,11 @@ export default async function HomePage() {
           Solo sale si el foro existe para quien mira y hay preguntas. */}
       <ForoEnPortada conSesion={!!user} />
 
-      {/* ── Las herramientas gratis: el diccionario y la calculadora (con su boli) ── */}
-      <RecursosGratisHome />
-
-      {/* ── Las preguntas frecuentes y el contacto. ── */}
-      <PremiumHome isPremium={isPremium} />
-
       {/* ── Los últimos vídeos del canal: la última sección ──
           Va a youtube.com (lento y fuera de nuestro control), así que se
           resuelve en su propio <Suspense>, sin frenar la página. */}
       <Suspense key="yt-latest" fallback={null}>
-        <YouTubeLatestSection />
+        <YouTubeLatestSection conSesion={!!user} />
       </Suspense>
 
       <Footer />

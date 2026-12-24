@@ -880,7 +880,7 @@
    móvil. Siete pasos: la dirección va sola, en dos tarjetas grandes. */
 
 /* El rótulo del paso (todas las pantallas): icono en su teclita, la
-   pregunta en Fraunces y la pista a mano debajo. */
+   pregunta en la letra de titulares y la pista a mano debajo. */
 .djf-leyenda > b {
   display: grid;
   place-items: center;

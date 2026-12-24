@@ -1195,7 +1195,7 @@ a.aula-pasos-punto:focus-visible { outline: 3px solid var(--azul); outline-offse
 
 /* ── El texto de la lección ──
    El vocabulario `.prose-*` es el de toda la web (globals.css). Aquí solo se
-   le da el ritmo del aula: tinta sobre papel, Fraunces en los títulos y
+   le da el ritmo del aula: tinta sobre papel, la letra de titulares en los títulos y
    Nunito en el texto, a un ancho de línea cómodo (~68 caracteres), y los
    avisos, tablas y gráficos con los colores del sistema. No se cambia el HTML
    de ninguna lección. */

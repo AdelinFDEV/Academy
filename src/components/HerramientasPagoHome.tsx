@@ -13,8 +13,7 @@ import "./herramientas-pago-home.css";
  *
  * Rehecha de cero el mismo día («falta de personalidad, diseño soso»): la
  * primera versión eran dos tarjetas gemelas con una caja de datos dentro.
- * Ahora cada herramienta se ENSEÑA COMO UN OBJETO DEL CUADERNO, igual que la
- * calculadora y las fichas del diccionario (RecursosGratisHome), y las dos
+ * Ahora cada herramienta se ENSEÑA COMO UN OBJETO DEL CUADERNO, y las dos
  * mitades no son simétricas: a la izquierda el texto va arriba y el objeto
  * debajo; a la derecha, al revés.
  *  · El Diario es una hoja de libreta de anillas, ladeada: una operación

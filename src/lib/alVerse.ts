@@ -23,7 +23,7 @@
  *     dibuja.
  *  4. **La pestaña de fondo.** Si la página carga sin estar delante, se espera
  *     a que la persona vuelva a ella.
- *  5. **Las fuentes.** Dibujar antes de que lleguen Fraunces y Nunito mide el
+ *  5. **Las fuentes.** Dibujar antes de que lleguen la letra de titulares y la de texto mide el
  *     texto con la letra de reserva y el trazo queda torcido o corto.
  *
  * Un elemento más alto que la franja nunca llegaría a su umbral: para esos

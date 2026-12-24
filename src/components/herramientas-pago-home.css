@@ -104,7 +104,7 @@
 .hp-lado--portfolio .hp-etiqueta { left: auto; right: -3px; color: var(--tinta); }
 .hp-lado-titulo {
   margin: 0;
-  max-width: 16ch;
+  max-width: 19ch;
   font-family: var(--letra-titular);
   font-size: clamp(1.75rem, 3.2vw, 2.5rem);
   font-weight: 800;
@@ -435,7 +435,7 @@
   .hp-lado--portfolio { margin-top: 40px; }
   /* En el móvil, el texto primero en las dos. */
   .hp-lado--portfolio .hp-texto { order: -1; }
-  .hp-lado-titulo { max-width: 18ch; }
+  .hp-lado-titulo { max-width: 21ch; }
 }
 @media (max-width: 520px) {
   .hp-libreta { padding: 22px 14px 54px 50px; rotate: -1.2deg; background-size: auto; }
@@ -476,3 +476,9 @@
 @media (prefers-reduced-motion: reduce) {
   .hp-libreta, .hp-album { transition: none; }
 }
+
+/* En el ordenador ya no sale (24-12-2026, pedido por el admin, rama
+   rediseno-conversion): el Diario y el Portfolio están en las tarjetas del
+   hero nuevo. Al rediseñar el móvil, si tampoco va allí, se borra el
+   componente entero con este archivo. */
+@media (min-width: 1024px) { .hp { display: none; } }

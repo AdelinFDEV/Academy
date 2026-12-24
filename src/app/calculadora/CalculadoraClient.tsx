@@ -314,11 +314,10 @@ export default function CalculadoraClient({ isLoggedIn }: { isLoggedIn: boolean 
 
       <div className="pc-mesa">
 
-        {/* ══ El objeto: la calculadora de colegio de la portada, en grande ══
-            Igual que `CalculadoraEscolar` (home.css): la carcasa de tinta con
+        {/* ══ El objeto: la calculadora de colegio, en grande ══
+            La carcasa de tinta con
             su placa solar, la pantalla de cristal líquido menta alineada a la
-            derecha y las teclas. Sin el tique de la portada: aquí no hacía
-            falta (pedido por el admin el 20-11-2026); la pantalla ya dice
+            derecha y las teclas. La pantalla ya dice
             cuántas veces Ethereum y qué parte de Bitcoin. */}
         <div className="pc-objeto">
           <section className="pc-maquina" aria-label="Calculadora">

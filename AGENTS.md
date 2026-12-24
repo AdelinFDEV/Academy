@@ -23,6 +23,7 @@ Todo lo demás vive en archivos que **se leen cuando tocan**. Es deliberado: un 
 | Tocar **muro de pago, portfolios, legal, analítica, sitemap, robots, canónicas, JSON-LD o el catálogo de herramientas** | [`PLATAFORMA.md`](./PLATAFORMA.md) |
 | Escribir **código**: CSS, tipos, hooks, guardarraíles | [`CODIGO.md`](./CODIGO.md) |
 | **Diseñar o rediseñar** cualquier pantalla (aspecto, colores, botones, animaciones) | [`ESTILO.md`](./ESTILO.md) — el estilo «Cuaderno de estudio», elegido el 17-11-2026 |
+| **Cambiar la tipografía** de toda la web (titulares, texto o notas a mano) | [`src/lib/letras.ts`](./src/lib/letras.ts): el único sitio donde se elige, con los pasos escritos arriba |
 | Tocar el **foro** o el **perfil público** (alias, foto, avisos) | [`FORO.md`](./FORO.md) |
 | Saber **qué toca ahora** · y **actualizarlo siempre** al cerrar algo | [`TAREAS.md`](./TAREAS.md) |
 | Una **historia de Instagram** (o cualquier imagen vertical para redes) para anunciar algo de la web | La skill [`historia-instagram`](./.claude/skills/historia-instagram/SKILL.md): en el estilo «Cuaderno de estudio», con la historia de Chainlink (07-12-2026) como modelo aprobado: su prompt y su imagen de referencia, que se adjunta siempre al generador |

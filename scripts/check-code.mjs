@@ -525,6 +525,35 @@ function checkOpcionesVisibles() {
   }
 }
 
+// ── Las letras, en un solo archivo ─────────────────────────────────────────
+// Se eligen en src/lib/letras.ts. Una fuente cargada o nombrada en otro sitio
+// se queda atrás el día que se cambie la letra de toda la web (24-12-2026).
+function checkLetras() {
+  const fallos = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir)) {
+      const p = join(dir, entry);
+      if (statSync(p).isDirectory()) { walk(p); continue; }
+      if (!/\.(css|tsx?)$/.test(entry) || p === join("src", "lib", "letras.ts")) continue;
+      readFileSync(p, "utf8").split("\n").forEach((l, i) => {
+        const carga = /from "next\/font/.test(l);
+        const nombra = /var\(--fuente-/.test(l) && p !== join("src", "app", "globals.css");
+        const directa = /font-?family\s*:/i.test(l) && /(Fraunces|Nunito|Caveat|Bricolage)/.test(l);
+        if (carga || nombra || directa) fallos.push(`${p}:${i + 1}`);
+      });
+    }
+  };
+  walk("src");
+
+  if (fallos.length === 0) {
+    console.log(`${GREEN}✓${OFF} las letras se eligen solo en src/lib/letras.ts ${DIM}— 0 casos${OFF}`);
+  } else {
+    console.log(`${RED}✗${OFF} fuentes fuera de src/lib/letras.ts ${RED}— ${fallos.length} caso(s)${OFF}`);
+    fallos.forEach((f) => console.log(`    ${f}`));
+    problems.push(["Letras", "Usa var(--letra-titular), var(--letra-texto) o var(--letra-mano). La fuente se cambia en src/lib/letras.ts."]);
+  }
+}
+
 // ── Ejecución ─────────────────────────────────────────────────────────────
 console.log("\nComprobaciones de código\n");
 checkEslint();
@@ -536,6 +565,7 @@ checkGuiasCapturas();
 checkForo();
 checkSqlForo();
 checkOpcionesVisibles();
+checkLetras();
 
 if (problems.length) {
   console.log(`\n${RED}Falla la comprobación.${OFF} Qué hacer:\n`);

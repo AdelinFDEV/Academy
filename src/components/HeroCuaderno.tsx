@@ -367,10 +367,10 @@ export default function HeroCuaderno({ guias, terminos, cursos, sesion, portfoli
               </a>
             </li>
             <li>
-              <a href="#diccionario" className="hc-ficha hc-ficha--amarillo">
+              <Link href="/glosario" className="hc-ficha hc-ficha--amarillo">
                 <span className="hc-ficha-icono" aria-hidden="true"><BookA size={20} strokeWidth={2.2} /></span><Image src="/cuaderno/pregunta-pegatina.webp" alt="" width={90} height={120} className="hc-ficha-pegatina" />
                 <span className="hc-ficha-texto"><b>{terminos}</b> <span className="hc-ficha-palabra">términos explicados<span className="hc-ficha-nota">sin jerga, al grano</span></span></span>
-              </a>
+              </Link>
             </li>
             {cursos > 0 && (
               <li>

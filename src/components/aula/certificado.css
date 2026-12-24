@@ -53,9 +53,9 @@
   --cq-o: color-mix(in srgb, var(--cq-acento) 50%, var(--cq-tinta));
   --cq-s: color-mix(in srgb, var(--cq-acento) 18%, #fff);
   --cq-linea: color-mix(in srgb, var(--cq-acento) 55%, #fff);
-  --cq-titular: var(--letra-titular, var(--font-fraunces), Georgia, serif);
-  --cq-texto: var(--letra-texto, var(--font-nunito), system-ui, sans-serif);
-  --cq-mano: var(--letra-mano, var(--font-caveat), cursive);
+  --cq-titular: var(--letra-certificado);
+  --cq-texto: var(--letra-texto);
+  --cq-mano: var(--letra-mano);
   position: absolute;
   inset: 0;
   display: grid;

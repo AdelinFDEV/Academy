@@ -434,6 +434,11 @@ export async function urlsParaSitemap(): Promise<{ path: string; modificada: str
   }
 }
 
+/** Los temas del foro, en su orden y con su nombre: la portada de la web los enlaza. */
+export async function temasDelForo(): Promise<{ slug: string; nombre: string }[]> {
+  return (await categorias(bd())).map((c) => ({ slug: c.slug, nombre: c.nombre }));
+}
+
 /**
  * Las últimas preguntas publicadas, de la más nueva a la más antigua. Para la
  * portada de la web: son las mismas filas del listado, sin el recuento por
