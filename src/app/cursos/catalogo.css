@@ -123,17 +123,7 @@
   .cat-oferta-accion { flex: 0 0 18.5rem; }
 }
 
-/* ── Cómo funciona ── Cuatro pasos numerados, separados por líneas. Cada paso
-   reparte sus tres filas (número, título y texto) con las de sus vecinos
-   (`subgrid`): si un título ocupa dos líneas, los textos siguen empezando a
-   la misma altura. */
-.cat-pasos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 2px solid #1d1b33; list-style: none; }
-.cat-pasos li { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; padding: 1.5rem 1.5rem 0.4rem; border-left: 1px solid #d9d6ea; }
-.cat-pasos li:first-child { padding-left: 0; border-left: 0; }
-.cat-pasos li:last-child { padding-right: 0; }
-.cat-paso-num { display: block; color: #5642d6; font-family: var(--letra-titular); font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
-.cat-paso-titulo { margin: 0.9rem 0 0; font-family: var(--letra-titular); font-size: 1.4rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
-.cat-pasos p { margin: 0.55rem 0 0; color: #4b4863; font-size: 1.02rem; line-height: 1.45; text-wrap: pretty; }
+/* ── Cómo funciona ── Los pasos, `.pb-pasos`. */
 /* Las reglas de los exámenes, en una ficha lila bajo los pasos. */
 .cat-reglas { margin-top: clamp(1.8rem, 3.4cqi, 2.6rem); padding: 1.5rem 1.7rem; border-radius: 22px; background: #ebe7fb; }
 .cat-reglas b { color: #4735b5; white-space: nowrap; }
@@ -183,7 +173,6 @@
   .cat-curso-titulo { font-size: 1.36rem; }
   .cat-curso-datos { font-size: 0.88rem; }
   .cat-curso-datos b { font-size: 1.08rem; }
-  .cat-pasos li { padding-inline: 1.1rem; }
 }
 
 /* ── La tableta ── El hero y el certificado, en una columna; los cursos, de
@@ -193,11 +182,6 @@
   .cat-hero .pb-h1 { font-size: clamp(1.7rem, 7.4cqi, 4.05rem); }
   .cat-hero::before { top: auto; right: -260px; bottom: -380px; }
   .cat-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cat-pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cat-pasos li { padding: 1.4rem 1.5rem 1.5rem; }
-  .cat-pasos li:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .cat-pasos li:nth-child(even) { padding-right: 0; }
-  .cat-pasos li:nth-child(n + 3) { border-top: 1px solid #d9d6ea; }
   .cat-reglas { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; gap: 1.3rem 0; }
   .cat-reglas li:nth-child(odd) { padding-left: 0; border-left: 0; }
 }
@@ -254,12 +238,6 @@
   .cat-curso .cat-curso-entrar { padding-block: 14px; font-size: 1.02rem; }
   .cat-oferta-in { border-radius: 20px; }
   .cat-lista > .cat-oferta--vitrina { display: none; }
-  .cat-pasos { grid-template-columns: minmax(0, 1fr); }
-  .cat-pasos li:nth-child(n) { grid-row: auto; grid-template-rows: none; grid-template-columns: 3.3rem minmax(0, 1fr); gap: 0 0.6rem; padding: 1.2rem 0; border-top: 1px solid #d9d6ea; border-left: 0; }
-  .cat-pasos li:first-child { border-top: 0; }
-  .cat-paso-num { grid-row: 1 / 3; font-size: 2rem; }
-  .cat-paso-titulo { margin-top: 0.2rem; }
-  .cat-pasos p { grid-column: 2; }
   /* Las reglas, una por fila y con su línea: en dos columnas cada texto se
      partía en tres y cuatro renglones. */
   .cat-reglas { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0.5rem 1.2rem; border-radius: 20px; }

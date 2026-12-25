@@ -2,16 +2,16 @@
 
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUp, ArrowDown, RotateCcw, Check } from "lucide-react";
+import { ArrowUp, ArrowDown, RotateCcw } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
-import { Marco, barajarFijo } from "./comun";
+import { Correccion, Marco, barajarFijo } from "./comun";
 
 /**
  * Minijuego de ordenar: los pasos salen desordenados y el alumno los coloca
- * con las flechas (teclas pequeñas). Sirve para procesos (cómo se declara,
- * qué va antes). Al comprobar, cada paso en su sitio se pone menta y el que
- * no, coral; y suena a `acierto` con el orden perfecto o a `fallo` si no.
+ * con las flechas. Sirve para procesos (cómo se declara,
+ * qué va antes). Al comprobar, cada paso en su sitio se marca en verde y el
+ * que no, en coral; y suena a `acierto` con el orden perfecto o a `fallo` si no.
  *
  * datos: { titulo, instrucciones?, pasos: string[] }  ← en el orden CORRECTO
  */
@@ -47,6 +47,7 @@ export default function Ordenar({ datos }: { datos: DatosOrdenar }) {
   function mover(pos: number, delta: -1 | 1) {
     const destino = pos + delta;
     if (destino < 0 || destino >= orden.length) return;
+    sonar("tecla");
     setComprobado(false);
     setOrden((o) => {
       const copia = [...o];
@@ -57,37 +58,31 @@ export default function Ordenar({ datos }: { datos: DatosOrdenar }) {
 
   return (
     <Marco clase="juego" titulo={datos.titulo} subtitulo={datos.instrucciones ?? "Ordena los pasos con las flechas."}>
-      <ol className="aula-orden">
-        {orden.map((paso, pos) => {
-          const estado = comprobado ? (paso === pos ? " is-buena" : " is-mala") : "";
-          return (
-            <motion.li layout key={paso} className={`aula-orden-paso${estado}`} transition={{ type: "spring", stiffness: 500, damping: 38 }}>
-              <span className="aula-orden-num">{pos + 1}</span>
-              <span className="aula-orden-texto">{datos.pasos[paso]}</span>
-              <span className="aula-orden-flechas">
-                <Tecla color="blanca" tamano="peq" icono onClick={() => mover(pos, -1)} disabled={pos === 0} aria-label="Subir">
-                  <ArrowUp size={16} strokeWidth={2.8} aria-hidden="true" />
-                </Tecla>
-                <Tecla color="blanca" tamano="peq" icono onClick={() => mover(pos, 1)} disabled={pos === orden.length - 1} aria-label="Bajar">
-                  <ArrowDown size={16} strokeWidth={2.8} aria-hidden="true" />
-                </Tecla>
-              </span>
-            </motion.li>
-          );
-        })}
+      <ol className="au-orden">
+        {orden.map((paso, pos) => (
+          <motion.li layout key={paso} className={comprobado ? (paso === pos ? "is-buena" : "is-mala") : undefined} transition={{ duration: 0.2 }}>
+            <span className="au-orden-num">{pos + 1}</span>
+            <span className="au-orden-texto">{datos.pasos[paso]}</span>
+            <span className="au-orden-flechas">
+              <button type="button" className="dn-icono" onClick={() => mover(pos, -1)} disabled={pos === 0} aria-label={`Subir: ${datos.pasos[paso]}`}>
+                <ArrowUp size={18} strokeWidth={2.6} aria-hidden="true" />
+              </button>
+              <button type="button" className="dn-icono" onClick={() => mover(pos, 1)} disabled={pos === orden.length - 1} aria-label={`Bajar: ${datos.pasos[paso]}`}>
+                <ArrowDown size={18} strokeWidth={2.6} aria-hidden="true" />
+              </button>
+            </span>
+          </motion.li>
+        ))}
       </ol>
 
       {comprobado && (
-        <div className={`aula-feedback ${aciertos === orden.length ? "is-buena" : "is-mala"}`} role="status">
-          <strong>{aciertos === orden.length ? "Orden perfecto." : `${aciertos} de ${orden.length} en su sitio.`}</strong>{" "}
-          {aciertos === orden.length ? "" : "Mueve las rojas y vuelve a comprobar."}
-        </div>
+        <Correccion bien={aciertos === orden.length} titulo={aciertos === orden.length ? "Orden perfecto" : `${aciertos} de ${orden.length} en su sitio`}>
+          {aciertos < orden.length && <p>Mueve los marcados en rojo y vuelve a comprobar.</p>}
+        </Correccion>
       )}
 
-      <div className="aula-bloque-acciones">
-        <Tecla color="menta" tamano="peq" onClick={comprobar}>
-          <Check size={15} strokeWidth={3} aria-hidden="true" /> Comprobar
-        </Tecla>
+      <div className="au-bloque-acciones">
+        <Tecla color="tinta" tamano="peq" onClick={comprobar}>Comprobar</Tecla>
         <Tecla color="blanca" tamano="peq" onClick={() => { setOrden(inicial); setComprobado(false); }}>
           <RotateCcw size={14} strokeWidth={2.6} aria-hidden="true" /> Empezar de nuevo
         </Tecla>

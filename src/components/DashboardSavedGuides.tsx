@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BookOpen, X } from "lucide-react";
+import { X } from "lucide-react";
+import GuiaPortada from "@/components/GuiaPortada";
 import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
 import type { GuideMeta } from "@/lib/guides";
@@ -13,16 +14,22 @@ type SavedGuide = {
   meta: GuideMeta;
 };
 
+/** Cuántas filas salen de entrada; el resto, con un botón. */
+const A_LA_VISTA = 5;
+
+/** Las guías guardadas, en el panel: una fila por guía, con su portada y el aspa para quitarla. */
 export default function DashboardSavedGuides({ initialGuides }: { initialGuides: SavedGuide[] }) {
   const [guides, setGuides] = useState(initialGuides);
   const [removing, setRemoving] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [todas, setTodas] = useState(false);
 
   /** Se quita al instante; si el servidor no lo confirma, vuelve a su sitio y se avisa. */
   async function unsave(e: React.MouseEvent, slug: string) {
     e.preventDefault();
     e.stopPropagation();
     if (removing) return;
+    sonar("tecla");
     const antes = guides;
     setRemoving(slug);
     setError("");
@@ -44,45 +51,44 @@ export default function DashboardSavedGuides({ initialGuides }: { initialGuides:
 
   if (guides.length === 0) {
     return (
-      <div className="pn-vacio">
-        <span className="pn-vacio-icono tono-cielo" aria-hidden="true"><BookOpen size={22} /></span>
-        <p>No tienes guías guardadas aún.</p>
-        <Tecla href="/guias" color="cielo" tamano="peq">Explorar guías</Tecla>
+      <div className="dn-vacio">
+        <p>No tienes guías guardadas.</p>
+        <Tecla href="/guias" color="blanca" tamano="peq" className="pb-tecla-linea">Explorar guías</Tecla>
       </div>
     );
   }
 
   return (
     <>
-      {error && <p className="pn-error" role="alert">{error}</p>}
-      <ul className="dash-guardadas">
-        {guides.map((g) => (
-          <li key={g.slug} className="dash-guardada">
-            <Link href={`/guias/${g.slug}`} className="dash-guardada-enlace">
-              <span className="dash-guardada-icono tono-cielo" aria-hidden="true"><BookOpen size={20} /></span>
-              <span className="dash-guardada-cuerpo">
-                <span className="pn-etiqueta">Guía · {g.meta.difficulty}</span>
-                <span className="dash-guardada-titulo">{g.meta.title}</span>
-                <span className="dash-guardada-datos">
-                  <span className="pn-chip tono-gris">{g.meta.sections} secciones</span>
-                  <span className="pn-chip tono-gris">{g.meta.readTime}</span>
-                </span>
+      {error && <p className="dn-aviso dn-aviso--error pl-error" role="alert">{error}</p>}
+      <ul className="dn-filas">
+        {(todas ? guides : guides.slice(0, A_LA_VISTA)).map((g) => (
+          <li key={g.slug} className="pl-guardada">
+            <Link href={`/guias/${g.slug}`} className="dn-fila">
+              <GuiaPortada guia={g.meta} className="pl-guardada-portada" sizes="112px" />
+              <span className="dn-crece">
+                <b className="pl-fila-titulo">{g.meta.title}</b>
+                <span className="dn-detalle">Nivel {g.meta.difficulty} · {g.meta.readTime}</span>
               </span>
             </Link>
-            <Tecla
-              color="blanca"
-              tamano="peq"
-              icono
-              className="dash-quitar"
+            <button
+              type="button"
+              className="dn-icono"
               onClick={(e) => unsave(e, g.slug)}
               disabled={removing === g.slug}
               aria-label={`Quitar «${g.meta.title}» de guardados`}
+              title="Quitar de guardados"
             >
-              <X size={14} strokeWidth={2.6} aria-hidden="true" />
-            </Tecla>
+              <X size={17} strokeWidth={2.4} aria-hidden="true" />
+            </button>
           </li>
         ))}
       </ul>
+      {!todas && guides.length > A_LA_VISTA && (
+        <Tecla color="blanca" tamano="peq" className="pb-tecla-linea pl-mas" onClick={() => setTodas(true)}>
+          Ver las {guides.length}
+        </Tecla>
+      )}
     </>
   );
 }

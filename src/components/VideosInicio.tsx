@@ -1,20 +1,30 @@
 import Tecla from "@/components/cuaderno/Tecla";
-import { hace } from "@/components/YouTubeLatest";
 import { YOUTUBE_URL } from "@/lib/contacto";
 import type { YouTubeVideo } from "@/lib/youtube";
 import "./videos-inicio.css";
 
 /**
- * Los vídeos del canal en la portada para quien entra SIN sesión
- * (24-12-2026, rama rediseno-conversion; boceto «La lista», elegido
+ * Los vídeos del canal en la portada (24-12-2026, rama rediseno-conversion; boceto «La lista», elegido
  * por el admin entre cuatro). El último en grande y los cuatro anteriores al
  * lado, todos con la misma lectura que los cursos: tema, gancho, línea y datos.
  *
  * Todo son enlaces a YouTube: no se incrusta ningún reproductor, así que no se
  * carga nada de Google con cookies hasta que el visitante pulsa.
- *
- * Con sesión sale YouTubeLatest.
  */
+
+const DIA = 24 * 60 * 60 * 1000;
+
+/** «hoy», «hace 3 días», «hace 2 semanas»… o la fecha, si ya es antiguo. */
+function hace(iso: string): string {
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t)) return "";
+  const dias = Math.floor((Date.now() - t) / DIA);
+  if (dias <= 0) return "Hoy";
+  if (dias === 1) return "Ayer";
+  if (dias < 7) return `Hace ${dias} días`;
+  if (dias < 28) return dias < 14 ? "Hace 1 semana" : `Hace ${Math.floor(dias / 7)} semanas`;
+  return new Date(t).toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Bucharest" });
+}
 
 /**
  * El título de YouTube en dos niveles: el tema, a lo grande, y el gancho

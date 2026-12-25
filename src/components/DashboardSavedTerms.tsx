@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Tecla from "@/components/cuaderno/Tecla";
 import { X } from "lucide-react";
-import Icon from "@/components/Icon";
 import { sonar } from "@/lib/sonidos";
 
 type SavedTerm = {
@@ -12,6 +11,10 @@ type SavedTerm = {
   category: string;
 };
 
+/** Cuántas filas salen de entrada; el resto, con un botón. */
+const A_LA_VISTA = 4;
+
+/** Los términos guardados del diccionario, en el panel: una fila por término. */
 export default function DashboardSavedTerms({
   initialTerms,
 }: {
@@ -20,10 +23,12 @@ export default function DashboardSavedTerms({
   const [terms, setTerms] = useState(initialTerms);
   const [removing, setRemoving] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [todas, setTodas] = useState(false);
 
   /** Se quita al instante; si el servidor no lo confirma, vuelve a su sitio y se avisa. */
   async function unsave(t: SavedTerm) {
     if (removing) return;
+    sonar("tecla");
     const antes = terms;
     setRemoving(t.term);
     setError("");
@@ -45,40 +50,41 @@ export default function DashboardSavedTerms({
 
   if (terms.length === 0) {
     return (
-      <div className="pn-vacio">
-        <span className="pn-vacio-icono tono-amarillo" aria-hidden="true"><Icon name="book" size={22} /></span>
-        <p>No tienes términos guardados aún.</p>
-        <Tecla href="/glosario" color="amarillo" tamano="peq">Explorar el diccionario</Tecla>
+      <div className="dn-vacio">
+        <p>No tienes términos guardados.</p>
+        <Tecla href="/glosario" color="blanca" tamano="peq" className="pb-tecla-linea">Explorar el diccionario</Tecla>
       </div>
     );
   }
 
   return (
     <>
-      {error && <p className="pn-error" role="alert">{error}</p>}
-      <ul className="dash-terminos">
-        {terms.map((t, i) => (
-          <li key={t.term} className={`dash-termino dash-termino--${i % 3}`}>
-            <div className="dash-termino-cab">
-              <span className="dash-termino-nombre">{t.term}</span>
-              <Tecla
-                color="blanca"
-                tamano="peq"
-                icono
-                className="dash-quitar"
-                onClick={() => unsave(t)}
-                disabled={removing === t.term}
-                aria-label={`Quitar «${t.term}» de guardados`}
-                title="Quitar de guardados"
-              >
-                <X size={14} strokeWidth={2.6} aria-hidden="true" />
-              </Tecla>
-            </div>
-            <span className="pn-chip tono-amarillo">{t.category}</span>
-            <p className="dash-termino-def">{t.definition}</p>
+      {error && <p className="dn-aviso dn-aviso--error pl-error" role="alert">{error}</p>}
+      <ul className="dn-filas">
+        {(todas ? terms : terms.slice(0, A_LA_VISTA)).map((t) => (
+          <li key={t.term} className="dn-fila">
+            <span className="dn-crece">
+              <b className="pl-fila-titulo">{t.term}</b> <span className="pb-suave">{t.category}</span>
+              <span className="dn-detalle pl-definicion">{t.definition}</span>
+            </span>
+            <button
+              type="button"
+              className="dn-icono"
+              onClick={() => unsave(t)}
+              disabled={removing === t.term}
+              aria-label={`Quitar «${t.term}» de guardados`}
+              title="Quitar de guardados"
+            >
+              <X size={17} strokeWidth={2.4} aria-hidden="true" />
+            </button>
           </li>
         ))}
       </ul>
+      {!todas && terms.length > A_LA_VISTA && (
+        <Tecla color="blanca" tamano="peq" className="pb-tecla-linea pl-mas" onClick={() => setTodas(true)}>
+          Ver los {terms.length}
+        </Tecla>
+      )}
     </>
   );
 }

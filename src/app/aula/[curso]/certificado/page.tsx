@@ -1,23 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Award, ShieldCheck } from "lucide-react";
 import AulaShell from "@/components/aula/AulaShell";
 import Certificado from "@/components/aula/Certificado";
 import BotonImprimir from "@/components/aula/BotonImprimir";
 import Tecla from "@/components/cuaderno/Tecla";
 import { exigirAula } from "../../contexto";
+import "@/components/vitrina-certificados.css";
 
 type Props = { params: Promise<{ curso: string }> };
 
 export const metadata: Metadata = { title: "Tu certificado" };
 
 /**
- * El certificado del alumno. Sin certificado, a la portada del aula.
- *
- * El certificado en sí (Certificado.tsx, una hoja de cuaderno con la paleta
- * del curso) aquí solo se enmarca, pegado con cinta sobre la mesa. Al
- * imprimir, la regla de certificado.css deja solo el certificado.
+ * El certificado del alumno, recién ganado o cuando vuelva a verlo. Sin
+ * certificado, a la portada del aula. Al imprimir, certificado.css deja solo el
+ * certificado.
  */
 export default async function CertificadoPage({ params }: Props) {
   const { curso: slug } = await params;
@@ -27,31 +25,30 @@ export default async function CertificadoPage({ params }: Props) {
 
   return (
     <AulaShell ctx={ctx} activo={{ certificado: true }}>
-      <div className="aula-cert-pagina">
-        <header className="aula-hoja aula-cert-cab">
-          <span className="aula-pegatina" aria-hidden="true">
-            <Award size={22} strokeWidth={2.4} />
-          </span>
-          <p className="aula-cert-logro">Logro desbloqueado: {ctx.curso.curso.logro}</p>
-          <h1 className="aula-h1">
-            Tu <span className="fluor">certificado</span>
-          </h1>
-          <p className="aula-lead">
-            Descárgalo en PDF desde el diálogo de impresión. Cualquiera puede comprobar que es auténtico en la
-            dirección que lleva al pie, con su código. Queda guardado en{" "}
-            <Link href="/dashboard/certificados">tu vitrina de certificados</Link>, para descargarlo siempre que quieras.
-          </p>
-          <div className="aula-cert-acciones">
-            <BotonImprimir />
-            <Tecla href={`/cursos/verificar/${cert.codigo}`} color="blanca">
-              <ShieldCheck size={17} strokeWidth={2.4} aria-hidden="true" /> Ver la página de verificación
-            </Tecla>
-          </div>
-        </header>
+      <section className="pb-franja pb-franja--tinta pb-franja--hero">
+        <div className="pb-in">
+          <header className="dn-cab">
+            <div>
+              <h1 className="dn-h1">Tu certificado</h1>
+              <p className="dn-sub">
+                Has ganado el logro <b>{ctx.curso.curso.logro}</b>. Descarga el certificado en PDF desde el diálogo de
+                impresión; también queda guardado en{" "}
+                <Link href="/dashboard/certificados" className="pb-enlace">Mis certificados</Link>.
+              </p>
+            </div>
+            <div className="dn-acciones">
+              <BotonImprimir />
+              <Tecla href={`/cursos/verificar/${cert.codigo}`} color="blanca">Página de verificación</Tecla>
+            </div>
+          </header>
+        </div>
+      </section>
 
-        <div className="aula-cert-mesa">
-          <div className="aula-cert-marco">
+      <section className="pb-franja pb-franja--lila" aria-label="El certificado">
+        <div className="pb-in">
+          <div className="ctv-grande">
             <Certificado
+              completo
               nombre={cert.nombre}
               curso={ctx.curso.curso.titulo}
               logro={ctx.curso.curso.logro}
@@ -61,12 +58,10 @@ export default async function CertificadoPage({ params }: Props) {
               fecha={cert.created_at}
               codigo={cert.codigo}
               color={ctx.curso.curso.color}
-              completo
             />
           </div>
-          <p className="aula-cert-nota" aria-hidden="true">ganado examen a examen</p>
         </div>
-      </div>
+      </section>
     </AulaShell>
   );
 }

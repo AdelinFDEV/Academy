@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { X, AlertTriangle, Trash2 } from "lucide-react";
+import { X } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import { useEnviarALaVista } from "@/components/acceso/EnviarALaVista";
 import { bloquearScroll } from "@/components/trading/useVentanaMovil";
@@ -17,6 +18,10 @@ interface Props {
 
 const CONFIRM_WORD = "ELIMINAR";
 
+/**
+ * Eliminar la cuenta, desde «Mi perfil»: hay que escribir la palabra entera para
+ * poder pulsar. Se pinta en <body>; los estilos, en perfil.css.
+ */
 export default function DeleteAccountModal({ open, onClose, isPremium }: Props) {
   const router = useRouter();
   const [confirmText, setConfirmText] = useState("");
@@ -35,9 +40,14 @@ export default function DeleteAccountModal({ open, onClose, isPremium }: Props) 
   // cero, sin tener que vaciar el estado a mano.
   useEffect(() => {
     if (!open) return;
+    const previo = document.activeElement;
     sonar("abrir");
     const t = window.setTimeout(() => inputRef.current?.focus(), 80);
-    return () => window.clearTimeout(t);
+    return () => {
+      window.clearTimeout(t);
+      // Al cerrarse, el foco vuelve al botón que la abrió.
+      if (previo instanceof HTMLElement) previo.focus();
+    };
   }, [open]);
 
   useEffect(() => {
@@ -86,42 +96,28 @@ export default function DeleteAccountModal({ open, onClose, isPremium }: Props) 
 
   if (!open) return null;
 
-  return (
-    <div
-      className="tool-modal-backdrop"
-      onClick={(e) => { if (e.target === e.currentTarget && !loading) cerrar(); }}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Eliminar cuenta"
-    >
-      <div className="tool-modal" style={{ maxWidth: 440 }}>
-        <Tecla color="blanca" tamano="peq" icono className="tool-modal-close" onClick={cerrar} disabled={loading} aria-label="Cerrar">
-          <X size={18} aria-hidden="true" />
-        </Tecla>
-
-        <div className="tool-modal-icon-wrap tool-modal-icon-wrap--danger">
-          <AlertTriangle size={26} strokeWidth={1.8} aria-hidden="true" />
+  return createPortal(
+    <div className="dn-velo" onClick={(e) => { if (e.target === e.currentTarget && !loading) cerrar(); }}>
+      <div className="dn-ventana" role="dialog" aria-modal="true" aria-labelledby="pf-borrar-titulo">
+        <div className="dn-ventana-cab">
+          <h2 id="pf-borrar-titulo" className="dn-h2">Eliminar la cuenta</h2>
+          <button type="button" className="dn-icono" onClick={cerrar} disabled={loading} aria-label="Cerrar"><X size={19} aria-hidden="true" /></button>
         </div>
 
-        <div className="tool-modal-content">
-          <h2 className="tool-modal-title">Eliminar cuenta</h2>
-          <p className="tool-modal-desc">
-            Esta acción es <strong>irreversible</strong>. Se eliminarán permanentemente:
-          </p>
-
-          <ul className="danger-warning-list">
+        <div className="pf-form">
+          <p>Esta acción es <strong className="dn-baja">irreversible</strong>. Se eliminarán para siempre:</p>
+          <ul className="dn-filas pf-borra">
             <li>Tu perfil, progreso, insignias y racha</li>
             <li>Diario de trading</li>
             <li>Me gustas y términos guardados</li>
             {isPremium && <li><strong>Tu suscripción Premium, cancelada al instante</strong></li>}
           </ul>
 
-          <div className="danger-confirm-field">
-            <label htmlFor="delete-confirm">
-              Escribe <strong>{CONFIRM_WORD}</strong> para confirmar
-            </label>
+          <div className="dn-campo">
+            <label htmlFor="delete-confirm">Escribe {CONFIRM_WORD} para confirmar</label>
             <input
               id="delete-confirm"
+              className="dn-entrada"
               ref={inputRef}
               type="text"
               value={confirmText}
@@ -136,25 +132,17 @@ export default function DeleteAccountModal({ open, onClose, isPremium }: Props) 
             />
           </div>
 
-          {error && <p className="auth-error" role="alert">{error}</p>}
+          {error && <p className="dn-aviso dn-aviso--error" role="alert">{error}</p>}
+        </div>
 
-          <div className="tool-modal-actions">
-            <Tecla
-              color="coral"
-              ancho
-              data-enviar
-              onClick={handleDelete}
-              disabled={confirmText !== CONFIRM_WORD || loading}
-            >
-              <Trash2 size={16} aria-hidden="true" />
-              {loading ? "Eliminando…" : "Eliminar mi cuenta para siempre"}
-            </Tecla>
-            <Tecla color="blanca" ancho onClick={cerrar} disabled={loading}>
-              Cancelar
-            </Tecla>
-          </div>
+        <div className="dn-ventana-pie">
+          <Tecla color="blanca" className="pb-tecla-linea" onClick={cerrar} disabled={loading}>Cancelar</Tecla>
+          <Tecla color="coral" className="pf-tecla-borrar" data-enviar onClick={handleDelete} disabled={confirmText !== CONFIRM_WORD || loading}>
+            {loading ? "Eliminando…" : "Eliminar mi cuenta"}
+          </Tecla>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

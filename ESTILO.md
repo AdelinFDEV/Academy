@@ -1,4 +1,13 @@
-# El estilo de la web — «Cuaderno de estudio»
+# El estilo «Cuaderno de estudio» — lo que sigue vivo de él
+
+> **Desde el 25-12-2026 ninguna pantalla se diseña con este archivo.** Toda la web, la pública y la que
+> pide sesión, va en el estilo de [`ESTILO-PUBLICO.md`](./ESTILO-PUBLICO.md), que es el que manda si los
+> dos se contradicen. Se retiraron las marcas de estudio, los pósits, los trazos a mano, la carita feliz
+> y las pegatinas dentro de las pantallas.
+>
+> De aquí sigue vigente: **las teclas**, **los sonidos**, **el puntero**, **la letra** (`letras.ts`), **la
+> barra y el menú**, **las portadas y pegatinas de cursos y guías** con sus prompts, y las imágenes para
+> redes.
 
 Elegido por el admin el 17-11-2026 entre 15 maquetas. La referencia viva es
 [`disenos/version-o-equilibrio.html`](./disenos/version-o-equilibrio.html): ábrela antes de diseñar
@@ -48,10 +57,10 @@ deja de ser un equilibrio y pasa a ser una mezcla):
   `#e5484d`. Sobre naranja, azul, lila, coral y tinta, texto blanco; sobre **menta, cielo y amarillo, texto en tinta** (el blanco no llega al contraste mínimo: corregido el 17-11-2026). Premium cierra en un bloque
   de tinta oscura.
 - **Tipografía:** Bricolage Grotesque (titulares, 800, y números grandes; desde el 24-12-2026, antes
-  Fraunces), Nunito (texto y botones, 600-900), Caveat (notas a mano, con moderación: una o dos por sección).
+  Fraunces), Nunito (texto y botones, 600-900). No hay letra a mano: se quitó el 25-12-2026.
   **🔴 Las letras se cambian en un solo archivo, [`src/lib/letras.ts`](./src/lib/letras.ts)**, y cambian en
   toda la web a la vez; las instrucciones están arriba del archivo. En el CSS nunca se nombra una fuente:
-  `var(--letra-titular)`, `var(--letra-texto)`, `var(--letra-mano)` o `var(--letra-foro)` (solo el texto de los posts del foro: siempre en cursiva y fino). `npm run check` lo vigila. El
+  `var(--letra-titular)`, `var(--letra-texto)` o `var(--letra-foro)` (solo el texto de los posts del foro: siempre en cursiva y fino). `npm run check` lo vigila. El
   certificado de los cursos conserva Fraunces a propósito (`--letra-certificado`): ya hay descargados.
 - **🔴 TODOS los botones de la web son TECLAS** (pedido por el admin el 17-11-2026: «esa sensación de
   teclado súper satisfactorio»). Sin excepción: CTA, formularios, quiz, paginación, menús, admin.
@@ -98,64 +107,11 @@ deja de ser un equilibrio y pasa a ser una mezcla):
   el admin la quiere sencilla.
 - **Esquinas:** redondeadas y generosas (16-40px). Nada de esquinas rectas ni filetes de lujo.
 - **Verde y rojo de cifras** (`--sube`, `--baja`) solo para cifras con signo; el «hecho» del camino es menta.
-- **Sin emojis** en la web pública. En su lugar existe la **carita feliz dibujada**
-  (`CaritaFeliz.tsx`, 17-11-2026): cara amarilla con contorno naranja, ojos sonrientes, mofletes
-  rosados y sonrisa, que aparece con un saltito al verse y se mece despacio. Al admin le encanta y
-  quiere verla más, **sin exagerar**:
-  - **Una por pantalla como mucho**, y nunca dos seguidas en la misma página si se ven a la vez.
-  - **Solo en momentos amables**: una bienvenida, una pista que ayuda, algo bien hecho (un quiz
-    acertado, una lección terminada, un formulario enviado, un estado vacío que anima a empezar).
-  - **Nunca** junto a un riesgo, un error, una advertencia, el descargo de responsabilidad, precios o
-    dinero: ahí resta seriedad.
-  - Va al lado del texto, como un dibujo al margen; no sustituye palabras ni lleva texto propio.
-  - Primer uso: junto al pósit «Así se aprende aquí» del hero, en el móvil.
+- **Sin emojis** en la web pública.
   - **Las pegatinas del cuaderno**: los dibujos amables que se generan como imagen. Tienen su propio
     apartado, con el prompt base que se usa SIEMPRE: «🔴 Las pegatinas del cuaderno», más abajo.
   - En el **menú del móvil** las teclas llevan nombres de una palabra («Diario», «Guías»…), el pastel
     de su sección y, con sesión, una tecla naranja sólida con tu foto que lleva a tu dashboard.
-
-## 🔴 Las marcas de estudio en TODOS los textos explicativos (decidido el 17-11-2026)
-
-El admin, tras ver la guía de Ethereum: «aplícalo a todas y marca esto como estilo para todos los
-textos explicativos de la web». Cada texto que explica algo (fichas del diccionario,
-lecciones y fichas de los cursos) tiene que parecer **el cuaderno de alguien que lo ha estudiado a
-fondo**: lo importante marcado, lo demás limpio.
-
-- **Nunca se cambia una palabra del texto.** Las marcas son SVG que se pintan encima en el navegador
-  (no las ven Google ni los lectores de pantalla) o envoltorios `<span>`/`<Anotacion>` alrededor de
-  texto que no cambia. Se demuestra comparando el texto visible del HTML antes y después (diff vacío)
-  y con `check:seo` antes y después.
-- **Solo lo más importante de cada sección**: la respuesta, definiciones, cifras clave, advertencias,
-  conclusiones, lo que entra en el quiz o el examen.
-- **Código de colores (con significado, siempre el mismo):**
-  | Marca | Color | Para |
-  |---|---|---|
-  | rotulador (`highlight`) | amarillo | la idea clave |
-  | rodear (`circle`) | naranja | lo que no te puedes saltar |
-  | subrayado a boli (`underline`) | azul | un concepto |
-  | subrayado (`underline` con `error`: una ✕ delante) | coral | un error típico o un riesgo. **Nunca tachado**: se quitó de toda la web el 30-11-2026 porque complicaba la lectura |
-  | subrayado, corchete o check | menta | lo que está bien, la conclusión |
-  | recuadro o subrayado | lila | lo que entra en el quiz o el examen |
-  | corchete al margen (`bracket`) | el que toque | un párrafo que lo resume |
-- **Símbolos de estudio** dibujados (`SimboloEstudio`: estrella, flecha, «!», check, asterisco, «NB»,
-  aro; y `Llave` para agrupar una lista), `aria-hidden`, sin palabras nuevas. Al margen en escritorio,
-  junto a la primera palabra en el móvil.
-- **Pósits** (`Postit`): las cajas de nota, aviso o dato curioso que YA existen se convierten en pósit
-  (amarillo nota o dato, coral riesgo, menta lo que está bien). Mismo texto, palabra por palabra. 🔴 **Siempre justo
-  debajo del párrafo que comentan y a lo ANCHO del texto**, en escritorio y en el móvil; nunca en una
-  columna al margen, estrechos y altos (decidido por el admin el 30-11-2026).
-- **Moderación**: como mucho 2-3 trazos animados por pantalla; el resto aparece ya dibujado
-  (`animar={false}`). Se dibujan al entrar en pantalla, una vez. Con «reducir movimiento», quietos.
-- **🔴 Se dibujan cuando la persona los VE, no cuando rozan la pantalla** (pedido por el admin el
-  17-11-2026: en el móvil se pintaban antes de verse y la animación se perdía). Toda marca que se
-  dibuje sola usa `alVerse` (`src/lib/alVerse.ts`), nunca un `IntersectionObserver` propio: espera a
-  que esté en la franja central (lejos de la barra de arriba y de la del navegador abajo), a que se
-  quede ahí 300 ms (pasar de largo con el dedo no cuenta), a que no esté transparente, a que la
-  pestaña esté delante y a que hayan cargado las fuentes.
-- Piezas en `src/components/cuaderno/`: `Anotacion`, `SimboloEstudio` (+ `Llave`), `TrazoVisible`,
-  `Postit`, `colores.ts`. Referencia visual en `disenos/sistema.html`.
-- **Todo texto explicativo NUEVO** (ficha, lección) se escribe ya con sus marcas.
-- **Las guías ya no llevan estas marcas** (diciembre de 2026): tienen su propio diseño, «Capítulos a color», recto y sin trazos ni pósits, que sale entero de `src/app/guias/guias.css` y `src/components/guias/`. Sus reglas, en `/admin/guias-instrucciones` § «Diseño». Lo de este apartado vale para el diccionario y los cursos.
 
 ## Las librerías del estilo
 
@@ -164,8 +120,6 @@ metas otra que haga lo mismo.** Cualquier componente que las use es de cliente (
 
 | Librería | Para qué, y solo para eso | Notas |
 |---|---|---|
-| `rough-notation` | Los gestos de rotulador y boli sobre el texto: subrayado (`underline`), marcador (`highlight`), rodear (`circle`), recuadro (`box`), con su animación al aparecer. **Sin tachado** (`strike-through`): retirado el 30-11-2026; para un error, `underline` coral con `error` | La forma de la I. Anotar **al entrar en pantalla** (IntersectionObserver), una vez. Con «reducir movimiento», `animate: false`. El `.fluor` de CSS sigue valiendo para titulares fijos que no necesitan animarse |
-| `roughjs` | Dibujar formas «a mano» en SVG o canvas: flechas, cajas, el trazo del camino de los cursos, gráficas esbozadas en guías | Fijar `seed` para que el dibujo no cambie en cada render (y no haya desajuste de hidratación: dibujar en `useEffect`) |
 | `framer-motion` (ya estaba) | Tarjetas que giran, la barra de progreso que se llena, los nodos del camino, transiciones entre pasos | — |
 | `canvas-confetti` (ya estaba) | La celebración: aprobar un examen, terminar una guía, conseguir un logro | Solo en momentos ganados, nunca de adorno. Respeta «reducir movimiento» (`disableForReducedMotion: true`) |
 
@@ -280,37 +234,6 @@ dentro de la pegatina.
 - Valen las reglas de los gestos de calidez (arriba): pocas, en momentos amables y nunca junto a un
   riesgo, un error, el descargo de responsabilidad o el dinero.
 
-## Los trazos siempre en su sitio (18-11-2026)
-
-Subrayados, círculos y corchetes de rotulador (rough-notation) se dibujan **solo** con `Anotacion` o con
-`MarcasEstudio`, y los dos pasan por `src/lib/anclarTrazo.ts`: el trazo se ancla al bloque de su palabra y
-se recoloca si algo se reacomoda (una letra que carga tarde, el zoom, girar el móvil). **Nunca** se llama
-a `annotate()` directamente: sin el ancla, el trazo se queda donde estaba la palabra (pasó con «a fondo»
-en el móvil).
-
-## 🔴 Las tres reglas de todo trazo (18-11-2026)
-
-Pedidas por el admin para **toda la web**: subrayados, círculos, corchetes, recuadros y
-símbolos dibujados. Las tres se cumplen en un solo sitio, `prepararTrazo` (`src/lib/anclarTrazo.ts`),
-que es lo único que llaman `Anotacion` y `MarcasEstudio` después de `annotate()`.
-
-1. **Nunca se salen.** El trazo va anclado a su palabra (apartado anterior) y el aire de los lados se
-   recorta a lo que cabe: hasta el borde de la pantalla o hasta la primera caja que recorta lo que se
-   sale. Se vuelve a medir si cambia el ancho de la ventana.
-2. **Nunca se dibujan antes de verse.** Siempre con `alVerse` (franja central, 300 ms quieto, visible,
-   pestaña delante y letras cargadas), nunca con un `IntersectionObserver` propio ni con una animación
-   CSS que arranca al cargar la página. El subrayado del hero de la portada usa `TrazoVisible`.
-3. **Nunca van con prisa, y van de un solo gesto.**
-   - La duración sale de lo largo que es el trazo (`duracionTrazo`): unos 600 px por segundo, entre
-     0,9 s y 2,6 s; con dos pasadas, un 25 % más. No se pasa `duracion` a mano salvo motivo.
-   - El pulso está en `globals.css` («El pulso de los trazos»): el primer tramo arranca suave, los de
-     en medio van a velocidad constante y el último posa despacio. Sin eso, la librería frenaba en seco
-     en cada tramo.
-   - Los trazos que no se animan (`animar={false}`) no aparecen de golpe: entran con un fundido de 0,5 s.
-   - Los símbolos (`SimboloEstudio`, `Llave`) se trazan en 0,95 s y 1,1 s (`simbolo-estudio.css`).
-
-Con «reducir movimiento», todo aparece ya dibujado, sin fundido ni trazo.
-
 ## El puntero (decidido el 18-11-2026)
 
 Solo con ratón. Punteros **nativos** de 32 px (`public/cuaderno/puntero*`, pegatinas en PNG o SVG; reglas al final de
@@ -332,7 +255,7 @@ inglés, completos y desde cero**, con estas plantillas (solo cambian la escena 
 | Imagen | Dónde se ve | Formato | Archivo |
 |---|---|---|---|
 | Portada grande | `/cursos` (recortada a 20:8, con etiquetas arriba a la izquierda) y la ficha del curso | Apaisada 5:2, fondo de cuaderno en el color del curso, dibujo en la mitad derecha | `public/cursos/<slug>/portada-cuaderno.webp` (1600 px) |
-| Pegatina | El cuadrado de su ficha en la portada de la web (`CursosHome.tsx`) | Cuadrada 1:1, **fondo verde croma liso** (se recorta al subirla), borde blanco troquelado | `public/cursos/<slug>/pegatina.webp` (330 px) |
+| Pegatina | El cuadrado de su ficha en la portada de la web (`CursosInicio.tsx`) | Cuadrada 1:1, **fondo verde croma liso** (se recorta al subirla), borde blanco troquelado | `public/cursos/<slug>/pegatina.webp` (330 px) |
 
 Cómo se convierten y se dan de alta: [`CURSOS.md`](./CURSOS.md) § «Lo único que se hace a mano».
 
@@ -414,11 +337,6 @@ El prompt empieza entonces con: «Use the attached image ONLY as the exact logo 
 El prompt pide el texto **exacto, en español y con sus tildes**; hay que revisar que salgan bien la Ñ,
 las tildes y el logo, y regenerar si no. Se convierte a `public/guias/<slug>-cuaderno.webp` (1600 px de
 ancho, nombre nuevo para no servir la anterior) y se cambia su `portada`.
-
-## Pendiente del nuevo diseño
-
-Lo que está decidido y aún no está hecho vive en [`TAREAS.md`](./TAREAS.md) (apartado «Nuevo diseño»).
-Al terminar cada parte, se borra de allí y lo que cambie del estilo se escribe aquí.
 
 ## Lo que se probó y NO
 El rediseño de lujo negro/naranja del 16-11-2026 se rechazó entero y se borró. Tampoco: editorial

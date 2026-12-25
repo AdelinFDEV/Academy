@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import Grafico, { validarGrafico } from "./bloques/Grafico";
 import Pregunta, { validarPregunta } from "./bloques/Pregunta";
 import VerdaderoFalso, { validarVF } from "./bloques/VerdaderoFalso";
@@ -12,6 +13,13 @@ import Rachas, { validarRachas } from "./bloques/Rachas";
 import CalculadoraR, { validarCalculadoraR } from "./bloques/CalculadoraR";
 import { BloqueRoto } from "./bloques/comun";
 
+interface Props {
+  bloque: string;
+  datos: unknown;
+  error?: string;
+  esAdmin: boolean;
+}
+
 /**
  * El catálogo de bloques del aula. **Es la única lista**: el nombre que va en
  * `data-bloque="…"` dentro del HTML de una lección tiene que estar aquí.
@@ -23,17 +31,17 @@ import { BloqueRoto } from "./bloques/comun";
  * Para añadir uno nuevo: su componente en `bloques/`, su validador, su línea
  * aquí y su ficha en CURSOS.md.
  */
-export default function Bloque({
+export default function Bloque(props: Props) {
+  // Lo que se anima en un bloque respeta «reducir movimiento».
+  return <MotionConfig reducedMotion="user">{elegir(props)}</MotionConfig>;
+}
+
+function elegir({
   bloque,
   datos,
   error,
   esAdmin,
-}: {
-  bloque: string;
-  datos: unknown;
-  error?: string;
-  esAdmin: boolean;
-}) {
+}: Props) {
   if (error) return <BloqueRoto bloque={bloque} motivo={`El JSON no es válido: ${error}`} esAdmin={esAdmin} />;
 
   const invalido = () => <BloqueRoto bloque={bloque} motivo="Los datos no tienen la forma que pide (ver CURSOS.md)." esAdmin={esAdmin} />;

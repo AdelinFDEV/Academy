@@ -63,14 +63,14 @@
 /* ── Los botones ── Son las teclas de siempre (Tecla.tsx), sobrias como en la
    portada: canto de 3 px, sin mayúsculas. Amarillo para la acción principal,
    naranja para el registro, blanco para la secundaria. */
-.pb-main .tecla { --h: 3px; --r: 12px; padding: 15px 22px; font-size: 1.05rem; font-weight: 800; letter-spacing: 0; text-transform: none; }
-.pb-main .tecla.tecla--blanca { border: 0; border-radius: var(--r); }
+:is(.pb-main, .dn-ventana) .tecla { --h: 3px; --r: 12px; padding: 15px 22px; font-size: 1.05rem; font-weight: 800; letter-spacing: 0; text-transform: none; }
+:is(.pb-main, .dn-ventana) .tecla.tecla--blanca { border: 0; border-radius: var(--r); }
 /* La letra, en tinta: el blanco sobre naranja se queda en unos 2,3:1. */
-.pb-main .tecla--naranja { --t: var(--tinta); }
-.pb-main .tecla--grande { --h: 4px; --r: 14px; padding: 19px 30px; font-size: 1.18rem; }
-.pb-main .tecla--peq { --r: 10px; padding: 10px 16px; font-size: 0.95rem; }
+:is(.pb-main, .dn-ventana) .tecla--naranja { --t: var(--tinta); }
+:is(.pb-main, .dn-ventana) .tecla--grande { --h: 4px; --r: 14px; padding: 19px 30px; font-size: 1.18rem; }
+:is(.pb-main, .dn-ventana) .tecla--peq { --r: 10px; padding: 10px 16px; font-size: 0.95rem; }
 /* Sobre blanco, la tecla blanca necesita su contorno. */
-.pb-main .tecla.tecla--blanca.pb-tecla-linea { box-shadow: inset 0 0 0 2px #1d1b33, 0 var(--h) 0 #1d1b33; }
+:is(.pb-main, .dn-ventana) .tecla.tecla--blanca.pb-tecla-linea { box-shadow: inset 0 0 0 2px #1d1b33, 0 var(--h) 0 #1d1b33; }
 
 /* ── El registro (CtaRegistro.tsx) ── Google y el correo, uno sobre otro. */
 .pb-registro { display: flex; flex-direction: column; gap: 0.75rem; width: 100%; max-width: 25rem; }
@@ -118,6 +118,87 @@
 .pb-faq details[open] summary::after { content: "−"; background: #1d1b33; color: #fff; }
 .pb-faq details > :not(summary) { max-width: 60rem; margin: 0; padding: 0 0 1.2rem; color: #38345c; }
 
+/* Las preguntas de una sección: el titular a un lado; la lista (.pb-faq), al otro. */
+.pb-preguntas { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.6fr); align-items: start; gap: clamp(2rem, 5cqi, 4rem); }
+.pb-preguntas-lado p { margin: 0.9rem 0 0; text-wrap: balance; }
+
+/* ── El sello de un hero oscuro ── La etiqueta de encima del titular. */
+.pb-sello { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0 0 1.1rem; padding: 0.3rem 0.8rem; border-radius: 999px; background: #34315a; color: var(--amarillo); font-size: 0.8rem; font-weight: 900; letter-spacing: 0.05em; line-height: 1.4; text-transform: uppercase; }
+.pb-sello--hecho { background: #137a52; color: #fff; }
+
+/* ── El bloque de compra ── El botón y, al lado, el precio; debajo, las
+   salidas discretas (entrar, la cuenta gratis…). */
+.pb-compra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; margin-top: 1.8rem; }
+.pb-precio { max-width: 24rem; margin: 0; line-height: 1.2; }
+.pb-precio strong { font-family: var(--letra-titular); font-size: 2rem; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
+.pb-precio span { font-weight: 800; }
+.pb-precio small { display: block; margin-top: 0.15rem; font-size: 0.98rem; font-weight: 600; line-height: 1.4; text-wrap: balance; }
+.pb-otras { display: flex; flex-wrap: wrap; gap: 0.35rem 1.6rem; margin: 1.35rem 0 0; padding: 0; list-style: none; font-size: 0.98rem; }
+/* La franja violeta que repite la compra al final de una sección. */
+.pb-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2.5rem; margin-top: clamp(2rem, 4cqi, 2.8rem); padding: clamp(1.4rem, 2.8cqi, 2rem) clamp(1.4rem, 2.8cqi, 2.2rem); border-radius: 24px; background: #5642d6; color: #fff; }
+.pb-cta-texto { flex: 1 1 24rem; margin: 0; line-height: 1.45; text-wrap: pretty; }
+.pb-cta-texto b { display: block; margin-bottom: 0.35rem; font-family: var(--letra-titular); font-size: clamp(1.5rem, 2.7cqi, 1.9rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
+.pb-cta .pb-compra { margin-top: 0; }
+.pb-main .pb-cta :is(a, button):focus-visible { outline-color: var(--amarillo); }
+/* Cada enlace, entero en su renglón; y al pasar el ratón, amarillo: el coral
+   no se lee sobre el violeta. */
+.pb-cta-texto .pb-enlace { white-space: nowrap; }
+.pb-cta .pb-enlace:hover { color: var(--amarillo); }
+
+/* ── Pasos numerados ── Separados por líneas. Cada paso reparte sus tres filas
+   (número, título y texto) con las de sus vecinos (`subgrid`): si un título
+   ocupa dos líneas, los textos siguen empezando a la misma altura. */
+.pb-pasos { --p-borde: #1d1b33; --p-raya: #d9d6ea; --p-num: #5642d6; --p-texto: #4b4863; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 2px solid var(--p-borde); list-style: none; }
+.pb-franja--tinta .pb-pasos { --p-borde: #fff; --p-raya: #45416b; --p-num: var(--amarillo); --p-texto: #cbc5ef; }
+.pb-pasos--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pb-pasos li { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; padding: 1.5rem 1.5rem 0.4rem; border-left: 1px solid var(--p-raya); }
+.pb-pasos li:first-child { padding-left: 0; border-left: 0; }
+.pb-pasos li:last-child { padding-right: 0; }
+.pb-paso-num { display: block; color: var(--p-num); font-family: var(--letra-titular); font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.pb-paso-titulo { margin: 0.9rem 0 0; font-family: var(--letra-titular); font-size: 1.4rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
+.pb-pasos p { margin: 0.55rem 0 0; color: var(--p-texto); font-size: 1.02rem; line-height: 1.45; text-wrap: pretty; }
+
+/* ── Lo que da la cuenta ── Una `.pb-tarjeta` con su lista: icono, qué es y para qué. */
+.pb-ventajas ul { margin: 1rem 0 0; padding: 0; list-style: none; }
+.pb-ventajas li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.1rem 0.9rem; padding: 0.95rem 0; border-top: 1px solid #d9d6ea; line-height: 1.35; }
+.pb-ventajas li:last-child { padding-bottom: 0; }
+.pb-ventajas li svg { grid-row: 1 / 3; margin-top: 0.1rem; color: #5642d6; }
+.pb-ventajas li b { font-weight: 800; }
+.pb-ventajas li span:not([class]) { color: #5d5a75; font-size: 1rem; text-wrap: pretty; }
+.pb-ventajas li a { color: #1d1b33; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.pb-ventajas li a:hover { color: #5642d6; }
+
+/* ── Los filtros y la paginación de un listado ── La página pone sus colores:
+   `--pb-chip` (el fondo), `--pb-chip-sobre` (al pasar) y `--pb-chip-on` (el
+   elegido). De serie, para una hoja blanca. */
+.pb-chip, .pb-pag { border: 0; border-radius: 10px; background: var(--pb-chip, #ebe7fb); color: #1d1b33; font: 800 1rem var(--letra-texto); white-space: nowrap; transition: background-color 0.15s, color 0.15s; }
+.pb-chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; }
+.pb-chip small { color: #5d5a75; font-size: 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pb-chip:hover, .pb-pag:hover:not(:disabled) { background: var(--pb-chip-sobre, #d9d5f3); }
+.pb-chip[aria-pressed="true"] { background: var(--pb-chip-on, #5642d6); color: #fff; }
+.pb-chip[aria-pressed="true"] small { color: #fff; }
+.pb-paginas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; padding-top: 1.7rem; }
+.pb-pag-numeros { display: flex; align-items: center; gap: 0.35rem; }
+.pb-pag { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-width: 44px; height: 44px; padding: 0 0.7rem; font-variant-numeric: tabular-nums; }
+/* La página en la que se está no cambia al pasar por encima. */
+.pb-pag[aria-current], .pb-pag[aria-current]:hover:not(:disabled) { background: #1d1b33; color: #fff; }
+.pb-pag--paso { padding: 0 1rem; background: none; box-shadow: inset 0 0 0 2px #1d1b33; }
+.pb-pag--paso:hover:not(:disabled) { background: #1d1b33; color: #fff; }
+.pb-pag--paso:disabled { box-shadow: inset 0 0 0 2px #b9b1e4; color: #7b7797; cursor: default; }
+.pb-pag-elipsis { padding: 0 0.2rem; color: #4b4863; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .pb-chip, .pb-pag { transition: none; } }
+
+/* ── Los pasos, en un ordenador justo y en la tableta ── */
+@media (min-width: 1024px) and (max-width: 1199px) { .pb-pasos li { padding-inline: 1.1rem; } }
+@media (max-width: 1023px) {
+  .pb-preguntas { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .pb-pasos:not(.pb-pasos--3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb-pasos:not(.pb-pasos--3) li { padding: 1.4rem 1.5rem 1.5rem; }
+  .pb-pasos:not(.pb-pasos--3) li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .pb-pasos:not(.pb-pasos--3) li:nth-child(even) { padding-right: 0; }
+  .pb-pasos:not(.pb-pasos--3) li:nth-child(n + 3) { border-top: 1px solid var(--p-raya); }
+}
+
 /* ── El móvil ── */
 @media (max-width: 719px) {
   .pb-franja { --pb-lado: 20px; padding-block: 2.5rem; }
@@ -129,6 +210,26 @@
   .pb-cifras li { padding: 0.1rem 1rem; }
   .pb-cifras li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .pb-faq summary { font-size: 1.18rem; }
+  .pb-sello { margin-bottom: 0.9rem; }
+  .pb-compra { flex-direction: column; align-items: stretch; gap: 0.8rem; margin-top: 1.5rem; }
+  .pb-precio { max-width: none; }
+  /* Cada salida, en su línea y con alto para el dedo. */
+  .pb-otras { flex-direction: column; gap: 0; margin-top: 0.8rem; }
+  .pb-otras li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.35rem; min-height: 2.75rem; }
+  .pb-cta { flex-direction: column; align-items: stretch; margin-top: 2rem; padding: 1.4rem 1.1rem; border-radius: 20px; }
+  .pb-cta-texto { flex: none; }
+  /* Los pasos, uno por fila, con su número a la izquierda. */
+  .pb-pasos.pb-pasos { grid-template-columns: minmax(0, 1fr); }
+  .pb-pasos.pb-pasos.pb-pasos li:nth-child(n) { grid-row: auto; grid-template-rows: none; grid-template-columns: 3.3rem minmax(0, 1fr); gap: 0 0.6rem; padding: 1.2rem 0; border-top: 1px solid var(--p-raya); border-left: 0; }
+  .pb-pasos.pb-pasos.pb-pasos li:first-child { border-top: 0; }
+  .pb-pasos.pb-pasos.pb-pasos li:last-child { padding-bottom: 0; }
+  .pb-paso-num { grid-row: 1 / 3; font-size: 2rem; }
+  .pb-paso-titulo { margin-top: 0.2rem; }
+  .pb-pasos p { grid-column: 2; }
+  .pb-paginas { gap: 0.6rem 0.8rem; padding-top: 1.3rem; }
+  /* Los números, en su fila; debajo, «anterior» y «siguiente» a medias. */
+  .pb-pag-numeros { order: -1; flex: 1 1 100%; flex-wrap: wrap; justify-content: center; }
+  .pb-pag--paso { flex: 1; height: 48px; }
 }
 
 /* En los monitores grandes crece igual que la portada (hero-inicio.css). */

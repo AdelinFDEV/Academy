@@ -11,8 +11,6 @@ import { sonar } from "@/lib/sonidos";
  * a lo siguiente (otra lección o el examen del módulo). Si ya estaba hecha,
  * solo navega.
  *
- * Es la tecla grande del final de la lección: menta mientras falta marcarla
- * (lo «hecho» del sistema de diseño), naranja cuando solo queda seguir.
  * Completarla suena a `avance` (un paso más en el camino); si no se guarda,
  * a `error`, con el aviso a la vista.
  */
@@ -59,13 +57,13 @@ export default function BotonCompletar({
   }
 
   return (
-    <div className="aula-completar">
-      <Tecla color={hecha ? "naranja" : "menta"} tamano="grande" onClick={completar} disabled={enviando}>
+    <div>
+      <Tecla color="amarillo" tamano="grande" onClick={completar} disabled={enviando}>
         {!hecha && <Check size={20} strokeWidth={3} aria-hidden="true" />}
         {enviando ? "Guardando…" : hecha ? etiqueta : `Completar y ${etiqueta.toLowerCase()}`}
         {!enviando && <ArrowRight size={20} strokeWidth={2.6} aria-hidden="true" />}
       </Tecla>
-      {error && <p className="aula-error" role="alert">{error}</p>}
+      {error && <p className="au-error" role="alert">{error}</p>}
     </div>
   );
 }

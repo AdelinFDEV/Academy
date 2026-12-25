@@ -1,0 +1,151 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   LAS PANTALLAS DE DENTRO: lo común a lo que pide sesión (25-12-2026)
+   ══════════════════════════════════════════════════════════════════════════
+   El panel, el Diario, el Portfolio, el aula y los logros usan el mismo
+   aspecto que lo público (`pub.css`, prefijo pb-) y, encima, estas piezas de
+   trabajo: cabecera, hojas, filas, pestañas, campos, barras y ventanas. Aquí
+   solo va lo que comparten VARIAS pantallas; lo de una sola, en su CSS.
+
+   Cómo se usa: se importa `pub.css` y después este archivo.
+     <div className="blog-page pb"> <SiteNav … />
+       <main className="pb-main dn" style={{ "--dn-c": "var(--azul-o)" }}>
+         <section className="pb-franja pb-franja--tinta pb-franja--hero"> <div className="pb-in"> <header className="dn-cab">…
+         <section className="pb-franja pb-franja--lila"> <div className="pb-in"> <div className="dn-hoja">…
+   `--dn-c` es el color de la pieza, siempre un tono en el que se lea el blanco.
+   Prefijo: dn-. */
+
+.dn, .dn-ventana { --dn-linea: #d9d6ea; --dn-suave: #5d5a75; --dn-sube: #137a52; --dn-baja: #b8334b; }
+
+/* ── La cabecera ── En la franja de tinta: título a un lado, acciones al otro.
+   Más baja que un hero: quien entra aquí viene a trabajar. */
+.dn-cab { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.2rem 2rem; }
+.dn-cab > :first-child { flex: 1 1 24rem; min-width: 0; }
+.dn-h1 { margin: 0; font-family: var(--letra-titular); font-size: clamp(2.1rem, 4.6cqi, 3.2rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.045em; overflow-wrap: anywhere; text-wrap: balance; }
+.dn-h2 { margin: 0; font-family: var(--letra-titular); font-size: clamp(1.5rem, 2.8cqi, 2rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
+.dn-h3 { margin: 0; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
+.dn-sub { margin: 0.5rem 0 0; color: var(--dn-suave); font-size: 1.05rem; line-height: 1.45; text-wrap: pretty; }
+.pb-franja--tinta .dn-sub { color: #cbc5ef; }
+.dn-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; }
+
+/* ── La hoja ── Una sección de contenido. Sin hojas dentro de hojas: lo de
+   dentro se separa con líneas. Sobre blanco lleva filo; sobre lila, no. */
+.dn-hoja { container-type: inline-size; padding: clamp(1.25rem, 2.4vw, 2rem); border: 1px solid var(--dn-linea); border-radius: 22px; background: #fff; color: #1d1b33; }
+.pb-franja--lila .dn-hoja { border-color: transparent; }
+.dn-hoja-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.4rem; margin-bottom: 1.3rem; }
+.dn-rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.4rem; align-items: start; }
+.dn-pila { display: grid; gap: 1.4rem; }
+.dn-pila > * { min-width: 0; }
+
+/* ── Las cifras ── Un rótulo y su número, separadas por una línea. */
+.dn-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1.2rem 0; margin: 0; padding: 0; overflow: hidden; list-style: none; }
+.dn-cifras > * { min-width: 0; margin-left: -1px; padding: 0.1rem 1.3rem; border-left: 1px solid var(--dn-linea); }
+.pb-franja--tinta .dn-cifras > * { border-color: #45416b; }
+.dn-rotulo { display: block; margin: 0; color: var(--dn-suave); font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
+.pb-franja--tinta .dn-rotulo { color: #cbc5ef; }
+.dn-numero { display: block; margin: 0.15rem 0 0; font-family: var(--letra-titular); font-size: clamp(1.5rem, 3cqi, 2rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.dn-numero--grande { font-size: clamp(2.6rem, 7cqi, 4.4rem); line-height: 1; letter-spacing: -0.05em; }
+.dn-detalle { display: block; margin: 0.2rem 0 0; color: var(--dn-suave); font-size: 0.95rem; line-height: 1.35; }
+.pb-franja--tinta .dn-detalle { color: #cbc5ef; }
+
+/* El signo: verde lo que sube, coral lo que baja. Sobre tinta, sus tonos claros. */
+.dn-sube { color: var(--dn-sube, #137a52); }
+.dn-baja { color: var(--dn-baja, #b8334b); }
+.pb-franja--tinta .dn-sube { color: #5fe0ac; }
+.pb-franja--tinta .dn-baja { color: #ff9aa9; }
+
+/* ── Las filas ── Una lista de cosas, cada una entre líneas. */
+.dn-filas { margin: 0; padding: 0; border-top: 1px solid var(--dn-linea); list-style: none; }
+.dn-filas > * { border-bottom: 1px solid var(--dn-linea); }
+.dn-fila { display: flex; align-items: center; gap: 0.6rem 1rem; padding: 0.95rem 0; color: inherit; text-decoration: none; }
+.dn-fila > .dn-crece { flex: 1 1 auto; min-width: 0; }
+.dn-fila b, .dn-fila strong { font-weight: 800; }
+a.dn-fila:hover .dn-crece > :first-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* ── Las tablas ── En el móvil se deslizan dentro de su caja, nunca la página. */
+.dn-tabla-caja { overflow-x: auto; }
+.dn-tabla { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.dn-tabla th { padding: 0.6rem 0.8rem; border-bottom: 2px solid #1d1b33; color: var(--dn-suave); font-size: 0.92rem; font-weight: 800; text-align: right; white-space: nowrap; }
+.dn-tabla td { padding: 0.9rem 0.8rem; border-bottom: 1px solid var(--dn-linea); text-align: right; }
+.dn-tabla :is(th, td):first-child { padding-left: 0; text-align: left; }
+.dn-tabla :is(th, td):last-child { padding-right: 0; }
+
+/* ── La barra de avance ── Lisa, sin relieve. */
+.dn-barra { display: block; height: 8px; overflow: hidden; border-radius: 999px; background: #e4e0f5; }
+.dn-barra > i { display: block; height: 100%; border-radius: inherit; background: var(--dn-c, #5642d6); }
+.pb-franja--tinta .dn-barra { background: #45416b; }
+.pb-franja--tinta .dn-barra > i { background: var(--amarillo); }
+
+/* ── Las pestañas ── Cambian de vista. En el móvil se deslizan de lado. */
+.dn-pestanas { display: flex; gap: 0.3rem; margin: 0; padding: 0; overflow-x: auto; border-bottom: 1px solid var(--dn-linea); scrollbar-width: none; }
+.dn-pestanas::-webkit-scrollbar { display: none; }
+.dn-pestana { flex: none; min-height: 48px; padding: 0.7rem 1.1rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--dn-suave); font: 800 1.02rem/1.2 var(--letra-texto); text-decoration: none; white-space: nowrap; }
+.dn-pestana:hover { color: #1d1b33; }
+.dn-pestana:is(.is-on, [aria-selected="true"], [aria-current="page"]) { border-color: var(--dn-c, #5642d6); color: #1d1b33; }
+.dn .dn-pestana:focus-visible { outline-offset: -3px; }
+.pb-franja--tinta .dn-pestanas { border-color: #45416b; }
+.pb-franja--tinta .dn-pestana { color: #cbc5ef; }
+.pb-franja--tinta .dn-pestana:is(:hover, .is-on, [aria-selected="true"], [aria-current="page"]) { color: #fff; }
+.pb-franja--tinta .dn-pestana:is(.is-on, [aria-selected="true"], [aria-current="page"]) { border-color: var(--amarillo); }
+
+/* El conmutador pequeño: dos o tres opciones de lo mismo ($ o R, mes o año). */
+.dn-conmutador { display: inline-flex; padding: 3px; border-radius: 12px; background: #ebe7fb; }
+.dn-conmutador button { min-height: 38px; padding: 0.4rem 0.9rem; border: 0; border-radius: 9px; background: none; color: #1d1b33; font: 800 0.95rem/1 var(--letra-texto); }
+.dn-conmutador button:is(.is-on, [aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]) { background: #1d1b33; color: #fff; }
+
+/* ── Botón de icono ── Cerrar, editar, quitar, pasar página. Con aria-label. */
+.dn-icono { display: inline-grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: #ebe7fb; color: #1d1b33; }
+.dn-icono:hover:not(:disabled) { background: #d9d5f3; }
+.dn-icono:disabled { opacity: 0.4; cursor: default; }
+.pb-franja--tinta .dn-icono { background: #35315a; color: #fff; }
+.pb-franja--tinta .dn-icono:hover:not(:disabled) { background: #45416b; }
+
+/* ── Chips ── Un dato corto junto a otro. Los estados van con .pb-etiqueta. */
+.dn-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.65rem; border-radius: 8px; background: #ebe7fb; color: #1d1b33; font-size: 0.9rem; font-weight: 800; line-height: 1.4; white-space: nowrap; }
+.dn-chip--sube { background: #dcf3e8; color: #0f6845; }
+.dn-chip--baja { background: #fbe3e7; color: #9c2740; }
+
+/* ── Los campos ── */
+.dn-campo { display: grid; gap: 0.4rem; min-width: 0; }
+.dn-campo > :is(label, .dn-campo-rotulo) { font-size: 0.98rem; font-weight: 800; }
+.dn-campo small { color: var(--dn-suave); font-size: 0.92rem; font-weight: 600; }
+.dn-entrada { width: 100%; min-height: 48px; padding: 0.65rem 0.9rem; border: 2px solid #b9b1e4; border-radius: 12px; background: #fff; color: #1d1b33; font: 600 1rem/1.4 var(--letra-texto); }
+.dn-entrada::placeholder { color: #6f6b8a; }
+.dn-entrada:focus { border-color: #5642d6; outline: 3px solid rgba(86, 66, 214, 0.22); outline-offset: 0; }
+.dn-entrada:is([aria-invalid="true"], .is-error) { border-color: #b8334b; }
+textarea.dn-entrada { min-height: 7rem; resize: vertical; }
+
+/* ── Avisos ── */
+.dn-aviso { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.4rem; padding: 1rem 1.2rem; border-radius: 16px; background: #ebe7fb; color: #1d1b33; }
+.pb-franja--lila .dn-aviso:not(.dn-aviso--error, .dn-aviso--bien) { background: #fff; }
+.dn-aviso--error { background: #fbe3e7; color: #8f2339; }
+.dn-aviso--bien { background: #dcf3e8; color: #0f5c3e; }
+
+/* Cuando aún no hay nada: qué saldrá aquí y el botón para empezar. */
+.dn-vacio { display: grid; justify-items: start; gap: 0.9rem; max-width: 40rem; }
+.dn-vacio p { margin: 0; }
+
+/* ── Las ventanas ── El velo y la caja. La lógica (foco, Escape, bloqueo del
+   scroll) la pone cada componente. En el móvil, pegada abajo y a todo lo ancho. */
+.dn-velo { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 20px; overflow-y: auto; background: rgba(29, 27, 51, 0.66); }
+.dn-ventana { position: relative; width: 100%; max-width: 34rem; max-height: calc(100dvh - 40px); padding: clamp(1.3rem, 3vw, 2rem); overflow-y: auto; border-radius: 22px; background: #fff; color: #1d1b33; font: 600 1.02rem/1.5 var(--letra-texto); }
+.dn-ventana--ancha { max-width: 60rem; }
+.dn-ventana :is(a, button, summary) { cursor: var(--puntero-mano, pointer); }
+.dn-ventana :is(a, button, summary, input, select, textarea):focus-visible { outline: 3px solid #5642d6; outline-offset: 2px; }
+.dn-ventana-cab { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.dn-ventana-pie { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.7rem; margin-top: 1.5rem; }
+
+@media (max-width: 719px) {
+  .dn-hoja { padding: 1.2rem 1.1rem; border-radius: 18px; }
+  .dn-cifras { grid-template-columns: 1fr 1fr; }
+  .dn-cifras > * { padding-inline: 1rem; }
+  .dn-cab .tecla { flex: 1 1 100%; }
+  .dn-velo { place-items: end stretch; padding: 24px 0 0; }
+  .dn-ventana { max-width: none; max-height: calc(100dvh - 24px); border-radius: 22px 22px 0 0; }
+  .dn-ventana-pie .tecla { flex: 1 1 100%; }
+}
+
+/* ── La pantalla entera ── El armazón sin pie (el panel): si la página es más
+   corta que la ventana, la última franja la llena y no queda una tira blanca. */
+.dn-pantalla { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.dn-pantalla > .pb-main { display: flex; flex: 1; flex-direction: column; }
+.dn-pantalla > .pb-main > .pb-franja:last-child { flex: 1; }

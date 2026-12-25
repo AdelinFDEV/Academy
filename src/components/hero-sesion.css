@@ -1,0 +1,59 @@
+/* El hero de la portada con sesión (HeroSesion.tsx). La franja, los titulares y
+   las teclas son de pub.css. Prefijo: hs-. */
+
+.hs.pb-franja { padding-bottom: 0; overflow: hidden; }
+.hs-titulo { margin: 0; font-family: var(--letra-titular); font-size: clamp(2.2rem, 4.9cqi, 3.6rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.045em; text-wrap: balance; overflow-wrap: anywhere; }
+
+.hs-cuerpo { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: 1.1rem; margin-top: clamp(1.5rem, 3cqi, 2.2rem); }
+
+/* Lo siguiente que le toca. */
+.hs-principal { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 23rem; padding: clamp(1.4rem, 3cqi, 2.3rem); overflow: hidden; border-radius: 26px; background: #5642d6; isolation: isolate; }
+.hs-principal::before { content: ""; position: absolute; z-index: -1; top: -30%; right: -22%; width: 72%; aspect-ratio: 1; border-radius: 50%; background: #6351dc; }
+.hs-aviso { margin: 0; color: var(--amarillo); font-weight: 800; }
+.hs-nombre { max-width: 15em; margin: 0.5rem 0 0; font-family: var(--letra-titular); font-size: clamp(1.9rem, 4cqi, 2.9rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.045em; text-wrap: balance; }
+.hs-texto { max-width: 32rem; margin: 1rem 0 0; font-size: 1.12rem; line-height: 1.45; }
+.hs-avance { width: 100%; margin-top: auto; padding-top: 2rem; }
+.hs-avance p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1.2rem; margin: 0 0 0.7rem; }
+.hs-barra { display: block; height: 9px; overflow: hidden; border-radius: 999px; background: #8b7de6; }
+.hs-barra i { display: block; height: 100%; border-radius: inherit; background: var(--amarillo); }
+.hs-botones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.3rem; margin-top: 1.4rem; }
+.hs-principal > .hs-texto + .hs-botones { margin-top: auto; padding-top: 1.8rem; }
+.pb .hs-botones .tecla { --h: 3px; --r: 12px; padding: 15px 22px; font-size: 1.05rem; font-weight: 800; letter-spacing: 0; text-transform: none; }
+.pb .hs-botones .hs-premium.tecla { --c: #1d1b33; --o: #0d0c1d; --t: var(--amarillo); }
+
+/* Sus tres herramientas, cada una de su color. */
+.hs-piezas { display: grid; grid-auto-rows: 1fr; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+.hs-pieza { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 1.1rem 1.5rem; border-radius: 22px; color: #fff; text-decoration: none; transition: filter 0.15s; }
+.hs-pieza--azul { background: var(--azul-o); }
+.hs-pieza--menta { background: var(--menta-o); }
+.hs-pieza--coral { background: #b8334b; }
+.hs-pieza:hover { filter: brightness(1.1); }
+.hs-pieza:focus-visible, .hs-cuentas a:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+.hs-pieza-nombre { font-weight: 800; }
+.hs-pieza strong { margin: 0.1rem 0; font-family: var(--letra-titular); font-size: clamp(1.45rem, 2.7cqi, 1.95rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+
+/* Sus cuentas, en una franja al pie, de borde a borde. */
+.hs-cuentas { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1180px; margin: clamp(1.8rem, 3.4vw, 2.8rem) auto 0; padding: 1.1rem 0; list-style: none; isolation: isolate; }
+.hs-cuentas::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vw; background: #34315a; }
+.hs-cuentas li + li { padding-left: 1.6rem; border-left: 1px solid #57528a; }
+.hs-cuentas a { display: inline-flex; align-items: baseline; gap: 0.6rem; min-height: 44px; color: #fff; font-weight: 800; line-height: 1.2; text-decoration: none; }
+.hs-cuentas a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hs-cuentas b { color: var(--amarillo); font-family: var(--letra-titular); font-size: 2rem; font-weight: 800; letter-spacing: -0.04em; }
+
+@media (max-width: 899px) {
+  .hs-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .hs-principal { min-height: 19rem; }
+}
+@media (max-width: 719px) {
+  .hs-piezas, .hs-cuerpo { gap: 0.8rem; }
+  .hs-principal { min-height: 0; border-radius: 22px; }
+  .pb .hs-botones .tecla { flex: 1 1 100%; }
+  .hs-cuentas { grid-template-columns: 1fr 1fr; gap: 0.5rem 0; }
+  .hs-cuentas li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .hs-cuentas li:nth-child(even) { padding-left: 1.1rem; }
+  .hs-cuentas a { gap: 0.45rem; font-size: 0.98rem; }
+}
+/* En los monitores grandes, las cuentas crecen con el resto (pub.css). */
+@media (min-width: 1600px) and (min-height: 920px) { .hs-cuentas { zoom: 1.14; } }
+@media (min-width: 1900px) and (min-height: 1040px) { .hs-cuentas { zoom: 1.28; } }
+@media (min-width: 2400px) and (min-height: 1250px) { .hs-cuentas { zoom: 1.55; } }

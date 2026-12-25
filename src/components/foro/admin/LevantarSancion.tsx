@@ -28,7 +28,7 @@ export default function LevantarSancion({ sancionId }: { sancionId: string }) {
 
   return (
     <>
-      <Tecla color="blanca" tamano="peq" disabled={enviando} onClick={levantar}>
+      <Tecla color="blanca" tamano="peq" className="pb-tecla-linea" disabled={enviando} onClick={levantar}>
         {enviando ? "Levantando…" : "Levantar"}
       </Tecla>
       {error && <span className="fa-error" role="alert">{error}</span>}

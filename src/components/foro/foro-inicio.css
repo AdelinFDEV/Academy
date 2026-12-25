@@ -1,6 +1,5 @@
-/* El foro en la portada para quien entra sin sesión (ForoInicio.tsx,
-   24-12-2026, rama rediseno-conversion). Con sesión sale el
-   bloque del cuaderno (app/foro/portada.css). */
+/* El foro en la portada (ForoInicio.tsx, 24-12-2026, rama
+   rediseno-conversion): el mismo con sesión y sin ella. */
 
 /* En el coral del foro, oscuro para que el blanco se lea. Detrás, una
    conversación: tres bocadillos enormes y lisos que se salen por los bordes, colocados para

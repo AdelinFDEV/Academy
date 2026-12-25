@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -5,11 +6,11 @@ import { redirect } from "next/navigation";
 import TradingJournal from "@/components/TradingJournal";
 import { readDiarioLogros } from "@/lib/diarioLogros";
 import type { DiaDiario } from "@/components/trading/tjDias";
-// El Diario con el estilo «Cuaderno de estudio» (17-11-2026): la base y un
-// archivo por bloque (ver la cabecera de diario.css).
+// El armazón y la portada, y un archivo por bloque.
 import "./diario.css";
 import "./diario-portada.css";
 import "./diario-calendario.css";
+import "./diario-emociones.css";
 import "./diario-formulario.css";
 import "./diario-operaciones.css";
 import "./diario-analisis.css";
@@ -38,7 +39,8 @@ export default async function TradingPage() {
 
   const role = profile?.role ?? "free";
   const isPremium = role === "premium" || role === "admin";
-  if (!isPremium) redirect("/dashboard");
+  // Quien no es Premium va a la ficha del Diario, que le enseña qué es y cómo abrirlo.
+  if (!isPremium) redirect("/herramientas/diario");
 
   const [{ data: trades }, logros, { data: dias }] = await Promise.all([
     supabase
@@ -56,7 +58,7 @@ export default async function TradingPage() {
   const name = profile?.full_name?.trim().split(/\s+/)[0] || profile?.alias || user.email?.split("@")[0] || "trader";
 
   return (
-    <main className="dashboard-main">
+    <main className="pb-main dn dj" style={{ "--dn-c": "var(--azul-o)" } as CSSProperties}>
       <TradingJournal
         initialTrades={trades ?? []}
         userName={name}

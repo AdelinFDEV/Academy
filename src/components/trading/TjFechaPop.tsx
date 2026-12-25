@@ -1,19 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, Clock, X } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
 import { MONTHS, WEEKDAYS, WEEKDAY_NAMES } from "./tjFormat";
+import TjVentanita from "./TjVentanita";
 
 /**
- * Elegir la fecha y la hora de una operación en una ventanita, en dos pasos
- * (pedido por el admin el 30-11-2026): primero el DÍA, en un calendario del
- * mes; al tocarlo, la HORA, con las horas y los minutos en teclas. Trabaja
- * con el mismo texto que el formulario («2026-11-30T15:00», hora de pared).
+ * Elegir la fecha y la hora de una operación en dos pasos: primero el día, en
+ * un calendario del mes; al tocarlo, la hora y los minutos. Trabaja con el mismo
+ * texto que el formulario («2026-11-30T15:00», hora de pared).
  *
  * Los días futuros no se pueden elegir: una operación apuntada ya ha pasado.
- * Va dentro de la ventana de la operación (`.djf`), sobre su propio velo,
- * como la ventanita del par; Esc la cierra sin cerrar la operación.
  */
 
 const dos = (n: number) => String(n).padStart(2, "0");
@@ -86,119 +85,76 @@ export default function TjFechaPop({
   const horaFutura = (h: number) => esHoy && h > hoy.getHours();
   const minFuturo = (m: number) => esHoy && hora === hoy.getHours() && m > hoy.getMinutes();
 
-  return (
-    <div className="djf-par-velo" onClick={onCerrar}>
-      <div
-        className="djf-par-pop djf-fecha-pop" role="dialog" aria-modal="true" aria-labelledby="djf-fecha-tit"
-        onClick={(e) => e.stopPropagation()}
-        onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); onCerrar(); } }}
+  if (fase === "dia") {
+    return (
+      <TjVentanita
+        titulo="¿Qué día fue?" pista="Toca un día y elige después la hora." onCerrar={onCerrar}
+        pie={<Tecla color="blanca" className="pb-tecla-linea" muda onClick={ahora}>Ahora mismo</Tecla>}
       >
-        <header className="djf-par-cab">
-          <div>
-            <span className="dj-etq">{fase === "dia" ? "Paso 1 de 2 · el día" : "Paso 2 de 2 · la hora"}</span>
-            <h3 id="djf-fecha-tit">{fase === "dia" ? "¿Qué día fue?" : "¿A qué hora entraste?"}</h3>
-          </div>
-          <button type="button" className="djf-par-cerrar" onClick={onCerrar} aria-label="Cerrar">
-            <X size={16} strokeWidth={2.8} aria-hidden="true" />
-          </button>
-        </header>
-
-        {fase === "dia" ? (
-          <>
-            <div className="djf-fecha-mes">
-              <button type="button" className="djf-fecha-nav" onClick={() => mover(-1)} aria-label="Mes anterior">
-                <ChevronLeft size={18} strokeWidth={2.8} aria-hidden="true" />
+        <div className="djf-mes">
+          <button type="button" className="dn-icono" onClick={() => mover(-1)} aria-label="Mes anterior"><ChevronLeft size={20} aria-hidden="true" /></button>
+          <b aria-live="polite">{MONTHS[vista.mo]} {vista.y}</b>
+          <button type="button" className="dn-icono" onClick={() => mover(1)} disabled={!puedeAdelante} aria-label="Mes siguiente"><ChevronRight size={20} aria-hidden="true" /></button>
+        </div>
+        <div className="djf-rejilla djf-semana" aria-hidden="true">
+          {WEEKDAYS.map((w) => <span key={w}>{w}</span>)}
+        </div>
+        <div className="djf-rejilla djf-semana-dias">
+          {celdas.map((d, i) => {
+            if (d == null) return <span key={`h${i}`} aria-hidden="true" />;
+            const esHoyCelda = vista.y === hoyY && vista.mo === hoyMo && d === hoyD;
+            return (
+              <button
+                key={d} type="button" className={`djf-tecla${esHoyCelda ? " is-hoy" : ""}`}
+                disabled={esFuturo(vista.y, vista.mo, d)}
+                onClick={() => elegirDia(d)}
+                aria-label={`${d} de ${MONTHS[vista.mo]} de ${vista.y}`}
+                aria-current={esHoyCelda ? "date" : undefined}
+                aria-pressed={dia.y === vista.y && dia.mo === vista.mo && dia.d === d}
+              >
+                {d}
               </button>
-              <b>{MONTHS[vista.mo]} <span>{vista.y}</span></b>
-              <button type="button" className="djf-fecha-nav" onClick={() => mover(1)} disabled={!puedeAdelante} aria-label="Mes siguiente">
-                <ChevronRight size={18} strokeWidth={2.8} aria-hidden="true" />
-              </button>
-            </div>
+            );
+          })}
+        </div>
+      </TjVentanita>
+    );
+  }
 
-            <div className="djf-fecha-semana" aria-hidden="true">
-              {WEEKDAYS.map((w) => <span key={w}>{w}</span>)}
-            </div>
-
-            <div className="djf-fecha-dias">
-              {celdas.map((d, i) => {
-                if (d == null) return <span key={`h${i}`} aria-hidden="true" />;
-                const futuro = esFuturo(vista.y, vista.mo, d);
-                const elegido = dia.y === vista.y && dia.mo === vista.mo && dia.d === d;
-                const esHoyCelda = vista.y === hoyY && vista.mo === hoyMo && d === hoyD;
-                return (
-                  <button
-                    key={d} type="button"
-                    className={`djf-fecha-dia${elegido ? " is-on" : ""}${esHoyCelda ? " is-hoy" : ""}`}
-                    disabled={futuro}
-                    onClick={() => elegirDia(d)}
-                    aria-label={`${d} de ${MONTHS[vista.mo]} de ${vista.y}`}
-                    aria-pressed={elegido}
-                  >
-                    {d}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="djf-fecha-pie">
-              <button type="button" className="djf-fecha-ahora" onClick={ahora}>
-                <Clock size={15} strokeWidth={2.6} aria-hidden="true" /> Ahora mismo
-              </button>
-              <span className="dj-nota">toca un día para elegir la hora</span>
-            </div>
-          </>
-        ) : (
-          <>
-            <p className="djf-fecha-resumen">
-              <span className="cap">{diaSemana}</span>, {dia.d} de {MONTHS[dia.mo]}
-              <b>{dos(hora)}:{dos(min)}</b>
-            </p>
-
-            <div className="djf-fecha-bloque">
-              <span className="dj-etq">La hora</span>
-              <div className="djf-fecha-horas">
-                {Array.from({ length: 24 }, (_, h) => (
-                  <button
-                    key={h} type="button"
-                    className={`djf-fecha-tecla${hora === h ? " is-on" : ""}`}
-                    disabled={horaFutura(h)}
-                    onClick={() => { sonar("elegir"); setHora(h); if (esHoy && h === hoy.getHours() && min > hoy.getMinutes()) setMin(Math.floor(hoy.getMinutes() / 5) * 5); }}
-                    aria-pressed={hora === h}
-                  >
-                    {dos(h)}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="djf-fecha-bloque">
-              <span className="dj-etq">Los minutos</span>
-              <div className="djf-fecha-minutos">
-                {MINUTOS.map((m) => (
-                  <button
-                    key={m} type="button"
-                    className={`djf-fecha-tecla${min === m ? " is-on" : ""}`}
-                    disabled={minFuturo(m)}
-                    onClick={() => { sonar("elegir"); setMin(m); }}
-                    aria-pressed={min === m}
-                  >
-                    :{dos(m)}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="djf-fecha-pie">
-              <button type="button" className="djf-fecha-volver" onClick={() => { sonar("pestana"); setFase("dia"); }}>
-                <ArrowLeft size={15} strokeWidth={2.8} aria-hidden="true" /> Otro día
-              </button>
-              <button type="button" className="djf-par-usar djf-fecha-listo" onClick={() => terminar()}>
-                Listo <Check size={16} strokeWidth={3} aria-hidden="true" />
-              </button>
-            </div>
-          </>
-        )}
+  return (
+    <TjVentanita
+      titulo="¿A qué hora entraste?" onCerrar={onCerrar}
+      pista={<><span className="djf-mayus">{diaSemana}</span>, {dia.d} de {MONTHS[dia.mo]}</>}
+      pie={
+        <>
+          <Tecla color="blanca" className="pb-tecla-linea" sonido="pestana" onClick={() => setFase("dia")}>Otro día</Tecla>
+          <Tecla color="amarillo" muda onClick={() => terminar()}>Listo, {dos(hora)}:{dos(min)}</Tecla>
+        </>
+      }
+    >
+      <div className="djf-bloque" role="group" aria-labelledby="djf-horas">
+        <span className="dn-rotulo" id="djf-horas">Hora</span>
+        <div className="djf-rejilla djf-horas">
+          {Array.from({ length: 24 }, (_, h) => (
+            <button
+              key={h} type="button" className="djf-tecla" aria-pressed={hora === h} disabled={horaFutura(h)}
+              onClick={() => { sonar("elegir"); setHora(h); if (esHoy && h === hoy.getHours() && min > hoy.getMinutes()) setMin(Math.floor(hoy.getMinutes() / 5) * 5); }}
+            >
+              {dos(h)}
+            </button>
+          ))}
+        </div>
       </div>
-    </div>
+      <div className="djf-bloque" role="group" aria-labelledby="djf-minutos">
+        <span className="dn-rotulo" id="djf-minutos">Minutos</span>
+        <div className="djf-rejilla djf-minutos">
+          {MINUTOS.map((m) => (
+            <button key={m} type="button" className="djf-tecla" aria-pressed={min === m} disabled={minFuturo(m)} onClick={() => { sonar("elegir"); setMin(m); }}>
+              {dos(m)}
+            </button>
+          ))}
+        </div>
+      </div>
+    </TjVentanita>
   );
 }

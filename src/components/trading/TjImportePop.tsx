@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Check, X } from "lucide-react";
+import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
+import TjVentanita from "./TjVentanita";
 
 export interface Sugerencia {
-  /** Lo que se lee en la tecla («1 %», «2R»…). */
+  /** Lo que se lee en el atajo («1 %», «2R»…). */
   label: string;
   valor: number;
   /** Debajo, en pequeño: la cifra en dólares. */
@@ -13,33 +14,18 @@ export interface Sugerencia {
 }
 
 /**
- * Poner una cifra del plan (lo que arriesgas o lo que buscas) en una
- * ventanita (pedido por el admin el 30-11-2026: al escribirla dentro del paso
- * aparecía el aviso de riesgo y la ventana se desbordaba). Arriba, la cifra en
- * grande mientras se escribe; debajo, atajos de un toque (un % de tu cuenta
- * para el riesgo, o 1R, 2R… para el objetivo) y «Listo».
- *
- * Va dentro de la ventana de la operación, sobre el mismo velo que la del par
- * y la de la fecha; Esc la cierra sin cerrar la operación.
+ * Poner un importe de la operación: el riesgo, el objetivo o el P&L real. La
+ * cifra en grande mientras se escribe y, debajo, atajos de un toque (un % de la
+ * cuenta para el riesgo; 1R, 2R… para el objetivo).
  */
 export default function TjImportePop({
-  etiqueta,
-  titulo,
-  pista,
-  valor,
-  tono,
-  sugerencias,
-  conSigno = false,
-  onElegir,
-  onCerrar,
+  titulo, pista, valor, sugerencias, conSigno = false, onElegir, onCerrar,
 }: {
-  etiqueta: string;
   titulo: string;
   pista: string;
   valor: string;
-  tono: "riesgo" | "objetivo";
   sugerencias: Sugerencia[];
-  /** Para el P&L real: un selector Ganancia / Pérdida en vez del signo, y «Quitar». */
+  /** Para el P&L real: un selector Gané / Perdí en vez del signo, y «Quitar». */
   conSigno?: boolean;
   onElegir: (v: string) => void;
   onCerrar: () => void;
@@ -58,71 +44,47 @@ export default function TjImportePop({
   }
 
   return (
-    <div className="djf-par-velo" onClick={onCerrar}>
-      <div
-        className={`djf-par-pop djf-importe-pop is-${conSigno ? (negativo ? "riesgo" : "objetivo") : tono}`} role="dialog" aria-modal="true" aria-labelledby="djf-importe-tit"
-        onClick={(e) => e.stopPropagation()}
-        onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); onCerrar(); } }}
-      >
-        <header className="djf-par-cab">
-          <div>
-            <span className="dj-etq">{etiqueta}</span>
-            <h3 id="djf-importe-tit">{titulo}</h3>
-          </div>
-          <button type="button" className="djf-par-cerrar" onClick={onCerrar} aria-label="Cerrar">
-            <X size={16} strokeWidth={2.8} aria-hidden="true" />
-          </button>
-        </header>
-
-        {conSigno && (
-          <div className="djf-importe-signo" role="radiogroup" aria-label="Ganancia o pérdida">
-            <button type="button" role="radio" aria-checked={!negativo} className={`is-gana${!negativo ? " is-on" : ""}`} onClick={() => { sonar("elegir"); setNegativo(false); }}>Gané</button>
-            <button type="button" role="radio" aria-checked={negativo} className={`is-pierde${negativo ? " is-on" : ""}`} onClick={() => { sonar("elegir"); setNegativo(true); }}>Perdí</button>
-          </div>
-        )}
-
-        <form
-          className="djf-importe-campo"
-          onSubmit={(e) => { e.preventDefault(); e.stopPropagation(); listo(); }}
-        >
-          <span aria-hidden="true">{conSigno ? (negativo ? "−" : "+") : ""}$</span>
-          <input
-            type="number" inputMode="decimal" step="any" min="0" autoFocus
-            value={texto} onChange={(e) => setTexto(e.target.value)}
-            placeholder="0" aria-label={titulo}
-          />
-        </form>
-        <p className="dj-nota djf-importe-pista">{pista}</p>
-
-        {sugerencias.length > 0 && (
-          <div className="djf-importe-atajos">
-            <span className="dj-etq">A un toque</span>
-            <div>
-              {sugerencias.map((s) => (
-                <button
-                  key={s.label} type="button"
-                  className={`djf-importe-atajo${ok && Math.abs(n - s.valor) < 0.005 ? " is-on" : ""}`}
-                  onClick={() => { sonar("elegir"); setTexto(String(s.valor)); listo(String(s.valor)); }}
-                >
-                  <b>{s.label}</b>
-                  {s.sub && <small>{s.sub}</small>}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div className="djf-fecha-pie">
-          {conSigno && valor.trim() !== "" ? (
-            <button type="button" className="djf-fecha-volver" onClick={() => { sonar("borrar"); onElegir(""); }}>Quitar el P&L real</button>
-          ) : (
-            <button type="button" className="djf-fecha-volver" onClick={onCerrar}>Cancelar</button>
-          )}
-          <button type="button" className="djf-par-usar djf-fecha-listo" onClick={() => listo()} disabled={!ok}>
-            Listo <Check size={16} strokeWidth={3} aria-hidden="true" />
-          </button>
+    <TjVentanita
+      titulo={titulo} pista={pista} onCerrar={onCerrar}
+      pie={
+        <>
+          {conSigno && valor.trim() !== ""
+            ? <Tecla color="blanca" className="pb-tecla-linea" sonido="borrar" onClick={() => onElegir("")}>Quitar</Tecla>
+            : <Tecla color="blanca" className="pb-tecla-linea" onClick={onCerrar}>Cancelar</Tecla>}
+          <Tecla color="amarillo" muda onClick={() => listo()} disabled={!ok}>Listo</Tecla>
+        </>
+      }
+    >
+      {conSigno && (
+        <div className="djf-signo" role="radiogroup" aria-label="Ganancia o pérdida">
+          <button type="button" role="radio" aria-checked={!negativo} className="is-win" onClick={() => { sonar("elegir"); setNegativo(false); }}>Gané</button>
+          <button type="button" role="radio" aria-checked={negativo} className="is-loss" onClick={() => { sonar("elegir"); setNegativo(true); }}>Perdí</button>
         </div>
-      </div>
-    </div>
+      )}
+
+      <form className="djf-cifra" onSubmit={(e) => { e.preventDefault(); e.stopPropagation(); listo(); }}>
+        {conSigno && <span aria-hidden="true">{negativo ? "−" : "+"}</span>}
+        <input
+          type="number" inputMode="decimal" step="any" min="0" autoFocus
+          value={texto} onChange={(e) => setTexto(e.target.value)}
+          placeholder="0" aria-label={`${titulo} En dólares`}
+        />
+        <span aria-hidden="true">$</span>
+      </form>
+
+      {sugerencias.length > 0 && (
+        <div className="djf-atajos" role="group" aria-label="Importes rápidos">
+          {sugerencias.map((s) => (
+            <button
+              key={s.label} type="button" className="djf-atajo" aria-pressed={ok && Math.abs(n - s.valor) < 0.005}
+              onClick={() => { setTexto(String(s.valor)); listo(String(s.valor)); }}
+            >
+              <b>{s.label}</b>
+              {s.sub && <small>{s.sub}</small>}
+            </button>
+          ))}
+        </div>
+      )}
+    </TjVentanita>
   );
 }

@@ -23,7 +23,7 @@ export interface GuiaBuscador {
 
 /**
  * Los borradores que el admin YA ha publicado desde /admin/acciones, para el
- * buscador de guías (`GuideSearch`).
+ * buscador de guías del menú (`MenuIndice`).
  *
  * El buscador es de cliente y lee `GUIDES`, así que una guía recién publicada
  * no salía en él hasta ascenderla a mano en la siguiente sesión. Esto la

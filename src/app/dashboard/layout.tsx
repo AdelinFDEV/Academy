@@ -1,13 +1,14 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import SiteNav from "@/components/SiteNav";
+import "@/components/pub/pub.css";
+import "@/components/pub/dentro.css";
 import "./dashboard.css";
 
 /**
- * El armazón de todo /dashboard (estilo «Cuaderno de estudio», 17-11-2026):
- * la barra del sitio, tal cual, y debajo el papel lavanda. Sin barras fijas ni
- * rail lateral: el admin no quiere nada que se quede anclado al hacer scroll.
- * La navegación del panel es el índice de /dashboard, que va con la página.
+ * El armazón de todo /dashboard (25-12-2026): la barra del sitio y, debajo, la
+ * página de cada uno, con las franjas de `pub.css` y las piezas de `dentro.css`.
+ * Sin barras fijas ni rail lateral: el admin no quiere nada anclado al hacer scroll.
  */
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -25,7 +26,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const isAdmin = role === "admin";
   const userName = profile?.full_name || user.email?.split("@")[0] || "Usuario";
   return (
-    <div className="dash">
+    <div className="blog-page pb dn-pantalla">
       <SiteNav user={true} isPremium={isPremium} userName={userName} isAdmin={isAdmin} />
 
       {children}

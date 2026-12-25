@@ -16,8 +16,8 @@ const MODOS = [
  * El interruptor del foro (FORO.md §6.1). Cambiarlo es inmediato: las
  * funciones de la base de datos leen el modo en cada acción.
  *
- * Tres teclas: la del modo actual se queda hundida, en menta; la elegida y
- * aún sin confirmar, en amarillo. El cambio confirmado suena `interruptor`.
+ * Un conmutador de tres: el modo actual, en tinta; el elegido y aún sin
+ * confirmar, en amarillo. El cambio confirmado suena `interruptor`.
  */
 export default function ModoForo({ modo, puedeModerar }: { modo: string; puedeModerar: boolean }) {
   const router = useRouter();
@@ -48,23 +48,22 @@ export default function ModoForo({ modo, puedeModerar }: { modo: string; puedeMo
     <div className="fa-modo">
       <div className="fa-modo-opciones" role="group" aria-label="Modo del foro">
         {MODOS.map((m) => (
-          <Tecla
+          <button
             key={m.id}
-            color={m.id === pendiente ? "amarillo" : "blanca"}
-            tamano="peq"
-            className={`fa-modo-opcion${m.id === modo ? " is-actual" : ""}`}
+            type="button"
+            className={`fa-modo-opcion${m.id === pendiente ? " is-elegido" : ""}`}
             aria-pressed={m.id === modo}
             disabled={!puedeModerar || enviando || m.id === modo}
-            onClick={() => setPendiente(m.id)}
+            onClick={() => { sonar("tecla"); setPendiente(m.id); }}
           >
             {m.nombre}
-          </Tecla>
+          </button>
         ))}
       </div>
       <p className="fa-modo-ayuda">{(elegido ?? actual).ayuda}</p>
       {elegido && (
         <div className="fa-botones">
-          <Tecla tamano="peq" disabled={enviando} onClick={confirmar}>
+          <Tecla color="amarillo" tamano="peq" disabled={enviando} onClick={confirmar}>
             {enviando ? "Cambiando…" : `Pasar a «${elegido.nombre}»`}
           </Tecla>
           <Tecla color="blanca" tamano="peq" disabled={enviando} onClick={() => setPendiente(null)}>

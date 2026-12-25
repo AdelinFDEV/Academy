@@ -3,9 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { certificadosDelAlumno, cursoPorSlug, cursosPublicados } from "@/lib/cursos";
 import VitrinaCertificados, { type EjemploVitrina } from "@/components/VitrinaCertificados";
-import Tecla from "@/components/cuaderno/Tecla";
-import { ArrowLeft } from "lucide-react";
-import "./certificados.css";
+import { formatoNota } from "@/lib/cursos-progreso";
 
 export const metadata: Metadata = {
   title: "Mis certificados",
@@ -13,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * La vitrina de certificados: todos los que el alumno ha ganado al aprobar el
+ * Mis certificados: todos los que el alumno ha ganado al aprobar el
  * examen final de un curso, para verlos y descargarlos cuando quiera.
  *
  * Vive en /dashboard y no en /aula a propósito: el aula exige Premium, y un
@@ -39,25 +37,35 @@ export default async function CertificadosPage() {
     if (curso) ejemplo = { titulo: curso.curso.titulo, logro: curso.curso.logro, color: curso.curso.color, fecha: curso.curso.updated_at };
   }
 
-  return (
-    <main className="dashboard-main cv-page">
-      <header className="pn-cab tono-lila">
-        <Tecla href="/dashboard" color="blanca" tamano="peq" className="pn-volver">
-          <ArrowLeft size={14} strokeWidth={2.6} aria-hidden="true" /> Mi panel
-        </Tecla>
-        <p className="pn-mano">tu vitrina</p>
-        <h1 className="pn-titulo">
-          Mis certificados
-          {certificados.length > 0 && <span className="pn-cuenta tono-lila">{certificados.length}</span>}
-        </h1>
-        <p className="pn-lead">
-          <strong>Lo que aprobaste, para siempre.</strong> Cada curso que apruebas deja aquí su certificado.
-          Descárgalo en PDF cuando quieras: se queda en tu cuenta aunque cambies de plan, y cualquiera puede
-          comprobar que es auténtico con su código.
-        </p>
-      </header>
+  const media = certificados.length ? certificados.reduce((t, c) => t + c.nota_final, 0) / certificados.length : 0;
 
-      <VitrinaCertificados certificados={certificados} forma="completa" nombre={nombre} ejemplo={ejemplo} />
+  return (
+    <main className="pb-main dn" style={{ "--dn-c": "var(--lila-o)" } as React.CSSProperties}>
+      <section className="pb-franja pb-franja--tinta pb-franja--hero">
+        <div className="pb-in">
+          <header className="dn-cab">
+            <div>
+              <h1 className="dn-h1">Mis certificados</h1>
+              <p className="dn-sub">
+                Cada curso que apruebas deja aquí el suyo. Se queda en tu cuenta aunque cambies de plan, y cualquiera
+                puede comprobar que es auténtico con su código.
+              </p>
+            </div>
+            {certificados.length > 0 && (
+              <ul className="dn-cifras ctv-cifras">
+                <li><span className="dn-rotulo">Certificados</span><span className="dn-numero">{certificados.length}</span></li>
+                <li><span className="dn-rotulo">Nota media</span><span className="dn-numero">{formatoNota(media)}</span></li>
+              </ul>
+            )}
+          </header>
+        </div>
+      </section>
+
+      <section className="pb-franja pb-franja--lila">
+        <div className="pb-in">
+          <VitrinaCertificados certificados={certificados} nombre={nombre} ejemplo={ejemplo} />
+        </div>
+      </section>
     </main>
   );
 }

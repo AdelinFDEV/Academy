@@ -550,7 +550,7 @@ function checkLetras() {
   } else {
     console.log(`${RED}✗${OFF} fuentes fuera de src/lib/letras.ts ${RED}— ${fallos.length} caso(s)${OFF}`);
     fallos.forEach((f) => console.log(`    ${f}`));
-    problems.push(["Letras", "Usa var(--letra-titular), var(--letra-texto), var(--letra-mano) o var(--letra-foro). La fuente se cambia en src/lib/letras.ts."]);
+    problems.push(["Letras", "Usa var(--letra-titular), var(--letra-texto) o var(--letra-foro). La fuente se cambia en src/lib/letras.ts."]);
   }
 }
 

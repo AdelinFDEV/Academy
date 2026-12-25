@@ -3,9 +3,8 @@ import { Crown } from "lucide-react";
 import Tecla, { type TamanoTecla } from "@/components/cuaderno/Tecla";
 
 /**
- * El botón de hacerse Premium en las páginas públicas del diseño nuevo
- * (24-12-2026): amarillo, con su corona. En el resto de la web (el panel)
- * sigue la tecla lila, `TeclaPremium`.
+ * El botón de hacerse Premium, el mismo en toda la web (24-12-2026):
+ * amarillo, con su corona.
  *
  * Por defecto va a /api/checkout, que manda primero al registro si no hay
  * sesión y vuelve solo al pago. Con `href="/premium"`, a la página que lo

@@ -1,12 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import { Marco, formatear } from "./comun";
+import { Campo, Marco, Resultados, formatear } from "./comun";
 
 /**
  * Calculadora de una escala por tramos (un impuesto progresivo): el alumno
- * mueve la cantidad y ve, tramo a tramo y animado, cuánto paga en cada uno.
+ * mueve la cantidad y ve, tramo a tramo, cuánto paga en cada uno.
  * Sirve para cualquier escala; los tramos vienen en los datos.
  *
  * datos: {
@@ -32,10 +31,6 @@ export function validarTramos(d: unknown): d is DatosTramos {
     && x.tramos.every((t) => typeof t.tipo === "number" && (t.hasta === null || typeof t.hasta === "number"));
 }
 
-// Un color del sistema por tramo, de más suave a más caro (ESTILO.md). Van en
-// hexadecimal porque framer-motion los pinta en línea.
-const COLORES = ["#2fc488", "#2fbff5", "#4f5dff", "#8f7cff", "#ff8a1f", "#ff6b81"];
-
 export default function CalculadoraTramos({ datos }: { datos: DatosTramos }) {
   const [valor, setValor] = useState(datos.valorInicial);
 
@@ -55,20 +50,15 @@ export default function CalculadoraTramos({ datos }: { datos: DatosTramos }) {
 
   return (
     <Marco clase="calculadora" titulo={datos.titulo}>
-      <label className="aula-calc-campo">
-        <span>{datos.etiqueta}</span>
-        <input
-          type="number"
-          inputMode="decimal"
-          min={0}
-          max={datos.max}
-          step={datos.paso ?? 100}
-          value={valor}
-          onChange={(e) => setValor(Math.max(0, Math.min(datos.max, Number(e.target.value) || 0)))}
-        />
-      </label>
+      <Campo
+        rotulo={datos.etiqueta}
+        max={datos.max}
+        step={datos.paso ?? 100}
+        value={valor}
+        onChange={(e) => setValor(Math.max(0, Math.min(datos.max, Number(e.target.value) || 0)))}
+      />
       <input
-        className="aula-calc-slider"
+        className="au-deslizador"
         type="range"
         min={0}
         max={datos.max}
@@ -78,44 +68,37 @@ export default function CalculadoraTramos({ datos }: { datos: DatosTramos }) {
         aria-label={datos.etiqueta}
       />
 
-      <div className="aula-calc-barra" aria-hidden="true">
-        {desglose.map((f, i) =>
-          f.base > 0 ? (
-            <motion.span
-              key={i}
-              style={{ background: COLORES[i % COLORES.length] }}
-              animate={{ flexGrow: f.base }}
-              initial={false}
-              transition={{ type: "spring", stiffness: 160, damping: 24 }}
-            />
-          ) : null,
-        )}
-      </div>
+      <Resultados
+        datos={[
+          { rotulo: "Pagas en total", valor: formatear(Math.round(cuota * 100) / 100, "eur") },
+          { rotulo: "Tipo efectivo", valor: formatear(Math.round(efectivo * 100) / 100, "pct") },
+        ]}
+      />
 
-      <table className="aula-calc-tabla">
-        <thead>
-          <tr><th>Tramo</th><th>Tipo</th><th>Base en el tramo</th><th>Cuota</th></tr>
-        </thead>
-        <tbody>
-          {desglose.map((f, i) => (
-            <tr key={i} className={f.base > 0 ? "is-activo" : undefined}>
-              <td>
-                <i style={{ background: COLORES[i % COLORES.length] }} />
-                {f.hasta === null ? `Más de ${formatear(f.desde, "eur")}` : `${formatear(f.desde, "eur")} – ${formatear(f.hasta, "eur")}`}
-              </td>
-              <td>{formatear(f.tipo, "pct")}</td>
-              <td>{formatear(f.base, "eur")}</td>
-              <td>{formatear(f.cuota, "eur")}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      <div className="aula-calc-total">
-        <div><span>Pagas en total</span><strong>{formatear(Math.round(cuota * 100) / 100, "eur")}</strong></div>
-        <div><span>Tipo efectivo</span><strong>{formatear(Math.round(efectivo * 100) / 100, "pct")}</strong></div>
+      <div className="dn-tabla-caja">
+        <table className="dn-tabla au-tramos">
+          <thead>
+            <tr><th>Tramo</th><th>Tipo</th><th>Base en el tramo</th><th>Cuota</th></tr>
+          </thead>
+          <tbody>
+            {desglose.map((f, i) => (
+              <tr key={i} className={f.base > 0 ? "is-activo" : undefined}>
+                <td>
+                  {f.hasta === null ? `Más de ${formatear(f.desde, "eur")}` : `${formatear(f.desde, "eur")} – ${formatear(f.hasta, "eur")}`}
+                  {/* Cuánto de este tramo se ha llenado. El último no tiene techo: se mide contra el máximo. */}
+                  <span className="dn-barra" aria-hidden="true">
+                    <i style={{ width: `${Math.min(100, (f.base / Math.max(1, (f.hasta ?? datos.max) - f.desde)) * 100)}%` }} />
+                  </span>
+                </td>
+                <td>{formatear(f.tipo, "pct")}</td>
+                <td>{formatear(f.base, "eur")}</td>
+                <td>{formatear(f.cuota, "eur")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-      {datos.nota && <p className="aula-bloque-nota">{datos.nota}</p>}
+      {datos.nota && <p className="au-bloque-nota">{datos.nota}</p>}
     </Marco>
   );
 }

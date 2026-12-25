@@ -1,9 +1,8 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { Bitcoin, Coins } from "lucide-react";
 import { PORTFOLIOS, type PortfolioId } from "@/lib/portfolios";
-import Tecla from "@/components/cuaderno/Tecla";
+import { sonar } from "@/lib/sonidos";
 
 /**
  * El conmutador entre carteras.
@@ -16,27 +15,15 @@ import Tecla from "@/components/cuaderno/Tecla";
  * ni siquiera está en el sitemap, así que no hay nada que indexar por cartera,
  * y un `?tab=` añadiría una URL más que mantener a cambio de nada.
  *
- * Desde el 30-11-2026 (pedido por el admin) el selector ya no va suelto encima
- * de la cartera: vive DENTRO del cuadro de resumen de cada una, en una bandeja
- * conjunta con las dos teclas, junto al estado en vivo y las cifras. Por eso
- * el estado se reparte por contexto y cada cartera pinta su `SelectorCarteras`.
- * Como hay uno por cartera (el de la oculta no se ve), no son pestañas ARIA
- * con id único sino dos botones con `aria-pressed`.
+ * Las pestañas van DENTRO de la franja de tinta de cada cartera (pedido por el
+ * admin el 30-11-2026: el selector no va suelto encima), junto al estado en
+ * vivo. Por eso el estado se reparte por contexto y cada cartera pinta su
+ * `SelectorCarteras`. Como hay uno por cartera (el de la oculta no se ve), no
+ * son pestañas ARIA con id único sino dos botones con `aria-pressed`.
  */
 
-const ICONO: Record<PortfolioId, ReactNode> = {
-  spot: <Coins size={18} strokeWidth={2.4} aria-hidden="true" />,
-  dca: <Bitcoin size={18} strokeWidth={2.4} aria-hidden="true" />,
-};
-
-/** Lo que hay dentro de cada cartera, en dos palabras, bajo su nombre. */
-const SUBTITULO: Record<PortfolioId, string> = {
-  spot: "Altcoins",
-  dca: "Acumulando BTC",
-};
-
 /**
- * La línea que explica la cartera abierta, junto al selector. Es propia del
+ * La línea que explica cada cartera, junto a su resultado. Es propia del
  * panel privado: la `desc` de `portfolios.ts` sigue siendo la de la ficha
  * pública. Lo clave, en negrita, para leerla de un vistazo (30-11-2026).
  * Solo dice lo que el panel hace: el spot refresca los precios cada 30 s
@@ -64,47 +51,43 @@ const CarteraActiva = createContext<{
   elegir: (id: PortfolioId) => void;
 } | null>(null);
 
-/**
- * La bandeja con las dos carteras y la línea que explica la abierta. La pinta
- * cada cartera en la cabecera de su cuadro de resumen.
- */
-export function SelectorCarteras({ en }: { en: PortfolioId }) {
+/** Qué es esta cartera, en una frase. La pinta cada una bajo su rentabilidad. */
+export function ExplicaCartera({ de }: { de: PortfolioId }) {
+  return <p className="pv-explica">{EXPLICA[de]}</p>;
+}
+
+/** Las dos carteras como pestañas y, a su derecha, el estado de los precios. */
+export function SelectorCarteras({ en, children }: { en: PortfolioId; children?: ReactNode }) {
   const ctx = useContext(CarteraActiva);
   if (!ctx) return null;
   const { activa, elegir } = ctx;
 
   function cambiar(id: PortfolioId) {
     if (id === activa) return;
+    sonar("pestana");
     elegir(id);
     // El selector de la cartera que se abre es otro botón: el foco se va con él.
     requestAnimationFrame(() => document.getElementById(`pv-sel-${id}-${id}`)?.focus());
   }
 
   return (
-    <div className="pv-selector-bloque">
-      <div className="pv-selector" role="group" aria-label="Carteras">
-        {PORTFOLIOS.map((p) => {
-          const es = p.id === activa;
-          return (
-            <Tecla
-              key={p.id}
-              id={`pv-sel-${en}-${p.id}`}
-              aria-pressed={es}
-              aria-controls={`pv-panel-${p.id}`}
-              color={es ? (p.id === "dca" ? "naranja" : "menta") : "blanca"}
-              className={`pv-selector-tecla pv-selector-tecla--${p.id}${es ? " is-activa" : ""}`}
-              onClick={() => cambiar(p.id)}
-            >
-              <span className="pv-selector-ic">{ICONO[p.id]}</span>
-              <span className="pv-selector-txt">
-                <span className="pv-selector-nombre">{p.label}</span>
-                <span className="pv-selector-sub">{SUBTITULO[p.id]}</span>
-              </span>
-            </Tecla>
-          );
-        })}
+    <div className="pv-barra">
+      <div className="dn-pestanas" role="group" aria-label="Carteras">
+        {PORTFOLIOS.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            id={`pv-sel-${en}-${p.id}`}
+            className={`dn-pestana${p.id === activa ? " is-on" : ""}`}
+            aria-pressed={p.id === activa}
+            aria-controls={`pv-panel-${p.id}`}
+            onClick={() => cambiar(p.id)}
+          >
+            {p.label}
+          </button>
+        ))}
       </div>
-      <p className="pv-selector-desc">{EXPLICA[activa]}</p>
+      {children}
     </div>
   );
 }
@@ -123,10 +106,10 @@ export default function PortfoliosTabs({
       {/* Las dos se montan siempre y se oculta la que no toca: cambiar de
           cartera no debe volver a pedir precios a CoinGecko ni perder lo que
           hubiera a medio escribir en el formulario de admin. */}
-      <div className="pv-panel" role="region" id="pv-panel-spot" aria-label="Cartera spot" hidden={activa !== "spot"}>
+      <div role="region" id="pv-panel-spot" aria-label="Cartera spot" hidden={activa !== "spot"}>
         {spot}
       </div>
-      <div className="pv-panel" role="region" id="pv-panel-dca" aria-label="DCA de Bitcoin" hidden={activa !== "dca"}>
+      <div role="region" id="pv-panel-dca" aria-label="DCA de Bitcoin" hidden={activa !== "dca"}>
         {dca}
       </div>
     </CarteraActiva.Provider>

@@ -35,8 +35,6 @@
 .gr-rejilla--activa { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5cqi, 4.5rem); max-width: none; }
 
 /* El estado, arriba: confirmando (amarillo sobre tinta) o confirmado (verde). */
-.gr-sello { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0 0 1.1rem; padding: 0.3rem 0.8rem; border-radius: 999px; background: #34315a; color: var(--amarillo); font-size: 0.8rem; font-weight: 900; letter-spacing: 0.05em; line-height: 1.4; text-transform: uppercase; }
-.gr-sello--hecho { background: #137a52; color: #fff; }
 .gr-girando { animation: gr-girar 0.9s linear infinite; }
 @keyframes gr-girar { to { rotate: 360deg; } }
 
@@ -81,7 +79,6 @@
 @media (max-width: 719px) {
   .gr-cabeza { height: 58px; padding: 0 20px; }
   .gr-marca { font-size: 1.3rem; }
-  .gr-sello { margin-bottom: 0.9rem; }
   .gr-acciones { flex-direction: column; margin-top: 1.5rem; }
   .gr-acciones .tecla { width: 100%; }
   .gr-pieza { padding: 1.1rem 1.2rem 1.2rem; border-radius: 20px; }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Tecla, { type ColorTecla } from "@/components/cuaderno/Tecla";
+import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
 
 type Role = "free" | "premium" | "admin";
@@ -10,7 +10,7 @@ type Role = "free" | "premium" | "admin";
 /**
  * El rol de un usuario en la tabla de /admin. Pulsarlo lo pasa entre gratuito
  * y Premium; el admin no se edita. Es una tecla: blanca si es gratuito,
- * naranja (el color de Premium) si es Premium y gris, quieta, si es admin.
+ * amarilla si es Premium y apagada, quieta, si es admin.
  *
  * Es un conmutador: el cambio suena `interruptor` y solo se pinta cuando el
  * servidor lo confirma; si falla, suena `error` y se queda como estaba.
@@ -44,12 +44,12 @@ export default function UserRoleButton({ userId, role }: { userId: string; role:
   }
 
   const label = current === "admin" ? "Admin" : current === "premium" ? "Premium" : "Free";
-  const color: ColorTecla = current === "premium" ? "naranja" : "blanca";
 
   return (
     <span className="admin-rol">
       <Tecla
-        color={color}
+        color={current === "premium" ? "amarillo" : "blanca"}
+        className={current === "premium" ? undefined : "pb-tecla-linea"}
         tamano="peq"
         onClick={cycleRole}
         disabled={loading || current === "admin"}

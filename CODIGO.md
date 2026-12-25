@@ -9,7 +9,7 @@ Son cuatro cosas: dónde va cada estilo, qué no se tipa nunca, qué te bloquea 
 
 El CSS está dividido por módulo para no volver a acumular un `globals.css` gigante:
 
-- `src/app/globals.css` — solo estilos **compartidos** (variables, reset, tarjetas/badges/formularios reutilizados en 2+ secciones) y las fichas del estilo «Cuaderno de estudio» (`ESTILO.md`). Se carga en todas las rutas. La barra, el menú móvil y el pie tienen su propio archivo desde el 17-11-2026: `src/components/site-nav.css`, `menu-indice.css` y `pie.css`; las piezas del estilo, en `src/components/cuaderno/`.
+- `src/app/globals.css` — solo estilos **compartidos** (variables, reset, la marca, el avatar, las portadas de guía) y las variables de color y letra. Se carga en todas las rutas. La barra, el menú móvil y el pie tienen su propio archivo desde el 17-11-2026: `src/components/site-nav.css`, `menu-indice.css` y `pie.css`; las piezas comunes de las pantallas, en `src/components/pub/pub.css` y `dentro.css`; el botón, en `src/components/cuaderno/Tecla.tsx`.
 - `src/app/guias/guias.css` — lo que comparten **todas** las guías. Importado en `src/app/guias/layout.tsx`.
 - `src/app/guias/listado.css` — solo el listado `/guias`. Importado en `src/app/guias/page.tsx`.
 - `src/app/guias/[slug]/[slug].css` — lo de cada guía. Importado en su `page.tsx`.

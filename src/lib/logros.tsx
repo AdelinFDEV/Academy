@@ -1,4 +1,3 @@
-import Image from "next/image";
 import React from "react";
 import {
   Flame, Zap, Gem, Trophy,
@@ -389,21 +388,9 @@ export const DIARIO_ICONS: Record<string, LucideIcon> = {
   semanas: CalendarRange,
   control: Anchor,
   objetivo: Crosshair,
-  // El súper hito («vivir») no lleva icono: lleva su dibujo (SUPERHITO_PEGATINA).
 };
 
-/**
- * La imagen del súper hito (del admin, 23-11-2026): sale en TODOS los sitios
- * que lo nombran (su pegatina de logro, el aviso al conseguirlo, la tarjeta
- * del diario, la ficha del Diario y la página de logros), nunca una corona.
- */
-export const SUPERHITO_PEGATINA = "/cuaderno/superhito-pegatina.webp";
-
-/** El dibujo del súper hito en lugar de un icono. Llena la pegatina que lo lleve (`.icono-superhito`). */
-function IconoSuperHito({ lado }: { lado: number }) {
-  return <Image src={SUPERHITO_PEGATINA} alt="" width={lado} height={Math.round(lado * 1.06)} className="icono-superhito" draggable={false} />;
-}
-
+/** Los hitos del Diario. El súper hito («vivir del trading») lleva el trofeo, como los que no tienen icono propio. */
 export const DIARIO_BADGE_DEFS: BadgeDef[] = MILESTONES.map((m) => {
   const Icon = DIARIO_ICONS[m.id] ?? Trophy;
   if (m.group === "leyenda") {
@@ -411,8 +398,8 @@ export const DIARIO_BADGE_DEFS: BadgeDef[] = MILESTONES.map((m) => {
       id: `diario-${m.id}`,
       label: m.title,
       condition: `${m.desc}. Niveles: ${m.tiers.map(m.format).join(" · ")}.`,
-      icon: <IconoSuperHito lado={96} />,
-      bigIcon: <IconoSuperHito lado={160} />,
+      icon: <Trophy size={24} aria-hidden="true" />,
+      bigIcon: <Trophy size={48} aria-hidden="true" />,
       diario: { family: m.id, levels: m.tiers.length },
       special: true,
     };

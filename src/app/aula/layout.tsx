@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import "@/components/pub/pub.css";
+import "@/components/pub/dentro.css";
 import "./aula.css";
 
 /**

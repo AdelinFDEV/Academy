@@ -7,14 +7,11 @@ import { PEGATINA_CURSO } from "@/lib/cursosPegatinas";
 import "./cursos-inicio.css";
 
 /**
- * Los cursos en la portada para quien entra SIN sesión
- * (24-12-2026, rama rediseno-conversion; boceto «Los ocho a la vista»,
+ * Los cursos en la portada (24-12-2026, rama rediseno-conversion; boceto «Los ocho a la vista»,
  * elegido por el admin entre cuatro). Todo el catálogo de un vistazo: una
  * tarjeta por curso, de su color sólido y con su pegatina, como las del hero.
  *
  * Los módulos, las lecciones y las horas de cada curso salen de la base de datos.
- *
- * Con sesión sale CursosHome.
  */
 
 /**
@@ -71,7 +68,7 @@ function Duracion({ minutos }: { minutos: number }) {
   return <span><b>{h}</b> {h === 1 ? "hora" : "horas"}</span>;
 }
 
-export default function CursosInicio({ cursos }: { cursos: CursoResumen[] }) {
+export default function CursosInicio({ cursos, premium = false }: { cursos: CursoResumen[]; premium?: boolean }) {
   if (cursos.length === 0) return null;
 
   const puesto = (c: CursoResumen) => (ORDEN.includes(c.slug) ? ORDEN.indexOf(c.slug) : ORDEN.length);
@@ -87,7 +84,9 @@ export default function CursosInicio({ cursos }: { cursos: CursoResumen[] }) {
           <span className="ci-titulo-color">con exámenes y certificado verificable.</span>
         </h2>
         <p className="ci-aviso">
-          Todos los cursos entran en la suscripción Premium, <strong>sin pagos adicionales.</strong>
+          {premium
+            ? <>Entran todos en tu Premium: <strong>empieza el que quieras.</strong></>
+            : <>Todos los cursos entran en la suscripción Premium, <strong>sin pagos adicionales.</strong></>}
         </p>
 
         <PaginasCursos total={vistos.length}>

@@ -123,6 +123,7 @@ export default async function GuiasPage() {
     secciones: g.sections,
     logro: g.badge,
     portada: g.portada,
+    encuadre: g.encuadre,
   }));
 
   // Los totales del catálogo de cursos, para el cruce del final.
@@ -261,18 +262,18 @@ export default async function GuiasPage() {
                 invertido, ni comprar nada.
               </p>
             </header>
-            <ol className="gu-pasos">
+            <ol className="pb-pasos">
               <li>
-                <span className="gu-paso-num" aria-hidden="true">01</span>
-                <h3 className="gu-paso-titulo">La lees entera</h3>
+                <span className="pb-paso-num" aria-hidden="true">01</span>
+                <h3 className="pb-paso-titulo">La lees entera</h3>
                 <p>
                   Cómo funciona, para qué sirve y qué puede salir mal. Gratis y sin registrarte
                   {minutos.length > 0 && <>: entre {Math.min(...minutos)} y {Math.max(...minutos)} minutos cada una</>}.
                 </p>
               </li>
               <li>
-                <span className="gu-paso-num" aria-hidden="true">02</span>
-                <h3 className="gu-paso-titulo">Lo pruebas tú</h3>
+                <span className="pb-paso-num" aria-hidden="true">02</span>
+                <h3 className="pb-paso-titulo">Lo pruebas tú</h3>
                 {/* No todas piden números: unas traen una calculadora, otras un
                     simulador y otras un caso que se compara pulsando. */}
                 <p>
@@ -281,16 +282,16 @@ export default async function GuiasPage() {
                 </p>
               </li>
               <li>
-                <span className="gu-paso-num" aria-hidden="true">03</span>
-                <h3 className="gu-paso-titulo">Haces el quiz</h3>
+                <span className="pb-paso-num" aria-hidden="true">03</span>
+                <h3 className="pb-paso-titulo">Haces el quiz</h3>
                 <p>
                   Al final, pregunta a pregunta y con la explicación de cada respuesta. Pide la cuenta gratuita,
                   porque guarda tu resultado.
                 </p>
               </li>
               <li>
-                <span className="gu-paso-num" aria-hidden="true">04</span>
-                <h3 className="gu-paso-titulo">Te llevas su logro</h3>
+                <span className="pb-paso-num" aria-hidden="true">04</span>
+                <h3 className="pb-paso-titulo">Te llevas su logro</h3>
                 <p>
                   Con todas las respuestas acertadas se desbloquea el logro de la guía, que se queda en tu panel.
                   Si fallas alguna, puedes repetirlo.
@@ -318,7 +319,7 @@ export default async function GuiasPage() {
               {/* Lo que da la cuenta gratuita, comprobado en el código: el quiz
                   y su logro (GuideQuizBase), guardar guías (GuideInteractions),
                   y los términos (/api/terms) y la calculadora sin tope. */}
-              <div className="pb-tarjeta gu-ventajas">
+              <div className="pb-tarjeta pb-ventajas">
                 <h3 className="pb-h3">Con tu cuenta gratis</h3>
                 <ul>
                   <li>

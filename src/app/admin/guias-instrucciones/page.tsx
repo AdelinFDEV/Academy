@@ -64,20 +64,22 @@ function Punto({ children }: { children: React.ReactNode }) {
 
 export default function GuiasInstruccionesPage() {
   return (
-    <div className="admin-guide-instructions">
-      <div className="agi-hero">
-        <div className="agi-hero-label">Referencia interna · fuente de verdad</div>
-        <h1 className="agi-hero-title">Cómo se hace <span className="fluor">una guía</span></h1>
-        <p className="agi-hero-sub">
-          Las guías son gratuitas y son lo que Google enseña de la academia. Cada una tiene dos trabajos: responder
-          mejor que nadie a lo que alguien ha buscado, y presentarle, sin estorbar, lo que la academia vende. Léelo
-          entero antes de empezar una guía nueva.
-        </p>
-      </div>
+    <>
+      <section className="pb-franja pb-franja--tinta ad-hero">
+        <div className="pb-in">
+          <h1 className="dn-h1">Cómo se hace una guía</h1>
+          <p className="dn-sub agi-entradilla">
+                Las guías son gratuitas y son lo que Google enseña de la academia. Cada una tiene dos trabajos: responder
+                mejor que nadie a lo que alguien ha buscado, y presentarle, sin estorbar, lo que la academia vende. Léelo
+                entero antes de empezar una guía nueva.
+          </p>
+          <p className="dn-sub">Referencia interna · fuente de verdad</p>
+          <IndiceApuntes items={INDICE} />
+        </div>
+      </section>
 
-      <div className="agi-cuaderno">
-      <IndiceApuntes items={INDICE} />
-      <div className="agi-hojas">
+      <div className="pb-franja agi agi--guias">
+      <div className="pb-in">
 
       <Seccion id="objetivo" n="01" titulo="Para qué sirve una guía">
         <div className="agi-card">
@@ -488,6 +490,6 @@ export default function GuiasInstruccionesPage() {
       </Seccion>
       </div>
       </div>
-    </div>
+    </>
   );
 }

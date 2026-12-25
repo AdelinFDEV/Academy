@@ -5,11 +5,8 @@ import type { DiaTrafico } from "@/lib/analitica";
 
 /**
  * Visitantes únicos por día (barras) y su media de 7 días (línea), en un solo
- * eje. Al pasar el ratón o el dedo, el detalle del día en un globo de papel:
- * visitantes, páginas y registros.
- *
- * Colores del cuaderno, desde analitica.css: cada barra es una tecla naranja
- * con su canto, y la media va a boli azul.
+ * eje. Al pasar el ratón o el dedo, el detalle del día en un globo:
+ * visitantes, páginas y registros. Los colores, en analitica.css.
  *
  * El dibujo se hace al ancho real de su caja (una unidad del SVG = un píxel):
  * con un `viewBox` fijo de 760, en un móvil todo se encogía a un tercio y las
@@ -76,7 +73,6 @@ export default function GraficoVisitas({ serie }: { serie: DiaTrafico[] }) {
     return ventana.reduce((a, d) => a + d.visitantes, 0) / ventana.length;
   });
   const linea = media.map((m, i) => `${x(i).toFixed(1)},${y(m).toFixed(1)}`).join(" ");
-  const area = `${x(0).toFixed(1)},${y(0)} ${linea} ${x(serie.length - 1).toFixed(1)},${y(0)}`;
 
   const cuantas = estrecho ? 3 : 4;
   const marcas =
@@ -121,8 +117,6 @@ export default function GraficoVisitas({ serie }: { serie: DiaTrafico[] }) {
           </g>
         ))}
 
-        <polygon points={area} className="an-grafico-area" />
-
         {serie.map((dia, i) => {
           const alto = y(0) - y(dia.visitantes);
           const a = Math.max(Math.min(ancho * 0.68, 26), 2);
@@ -130,8 +124,6 @@ export default function GraficoVisitas({ serie }: { serie: DiaTrafico[] }) {
           const r = Math.min(5, a / 2, h / 2);
           return (
             <g key={dia.dia} className={`an-grafico-dia${sobre === null || sobre === i ? "" : " is-apagado"}`}>
-              {/* El canto: la misma barra, un poco más abajo y en el tono lateral. */}
-              {h > 0 && <rect x={x(i) - a / 2} y={y(dia.visitantes) + 3} width={a} height={h} rx={r} className="an-grafico-canto" />}
               <rect x={x(i) - a / 2} y={y(dia.visitantes)} width={a} height={h} rx={r} className="an-grafico-barra" />
             </g>
           );

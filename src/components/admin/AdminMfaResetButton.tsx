@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ShieldOff } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
 
@@ -40,7 +39,7 @@ export default function AdminMfaResetButton({ userId }: { userId: string }) {
         <Tecla color="coral" tamano="peq" onClick={handleReset} disabled={loading}>
           {loading ? "Quitando…" : "Quitar 2FA"}
         </Tecla>
-        <Tecla color="blanca" tamano="peq" onClick={() => { setConfirming(false); setFallo(false); }} disabled={loading}>
+        <Tecla color="blanca" tamano="peq" className="pb-tecla-linea" onClick={() => { setConfirming(false); setFallo(false); }} disabled={loading}>
           Cancelar
         </Tecla>
         {fallo && <span className="admin-fallo" role="alert">No se pudo quitar</span>}
@@ -50,12 +49,13 @@ export default function AdminMfaResetButton({ userId }: { userId: string }) {
 
   return (
     <Tecla
-      color="menta"
+      color="blanca"
       tamano="peq"
+      className="pb-tecla-linea"
       onClick={() => setConfirming(true)}
       title="Resetear 2FA — el usuario podrá entrar solo con contraseña"
     >
-      <ShieldOff size={14} aria-hidden="true" /> Activo
+      Activo
     </Tecla>
   );
 }

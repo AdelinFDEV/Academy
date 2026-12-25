@@ -1,42 +1,24 @@
 import { SITE_URL } from "@/lib/site";
-import { fechaLarga, formatoNota } from "@/lib/cursos-progreso";
+import { fechaLarga, formatoNota, PESO_FINAL, PESO_MODULOS } from "@/lib/cursos-progreso";
 import "./certificado.css";
 
 /**
- * El certificado en sí. Lo pintan el aula, la verificación pública, la vitrina
- * del dashboard y, como muestra, la ficha del curso, el catálogo y `/premium`:
- * un cambio aquí cambia todos a la vez.
+ * El certificado en sí. Lo pintan el aula y /dashboard/certificados: un cambio
+ * aquí cambia los dos a la vez.
  *
- * Diseño «Cuaderno» (17-11-2026, el cuarto): una hoja de cuaderno, papel
- * blanco con renglones tenues y la línea de margen del color del curso. El
- * nombre y el curso en Fraunces, el nombre subrayado con rotulador del color
- * del curso, el logro en un pósit escrito a mano y la nota final en una gran
- * pegatina redonda del color del curso, con su texto en círculo como un
- * tampón. El pie, con la fecha, el emisor y el código, como un formulario.
- * El color del curso entra por `--cq-acento` y sus derivados salen solos.
+ * Desde el 25-12-2026 es un documento clásico: papel blanco, un marco doble y
+ * fino del color del curso y todo centrado (quién, qué curso, con qué nota y, al
+ * pie, cuándo, quién lo emite y cómo se comprueba). El color entra por
+ * `--ct-acento`.
  *
  * Tres cosas que no se tocan sin pensar:
- *  · **Solo datos reales.** Nombre, curso, logro, las tres notas, la fecha, el
- *    código y su dirección de verificación. Ni firma de persona, ni horas, ni
- *    un organismo que lo avale: nada de eso existe.
- *  · **Ningún encabezado (`<h1>`, `<h2>`).** Las muestras salen en `/premium`
- *    y en `/cursos`, y un `<h1>` aquí les ponía un segundo título.
- *  · **Las clases son `cq-*` y solo se usan aquí.** Cada diseño estrena
- *    prefijo (`cert-*`, `dp-*`, ahora `cq-*`): con el mismo nombre, el servidor
- *    de desarrollo llegó a mezclar trozos del CSS viejo con el nuevo.
- *
- * `.cq` solo fija la proporción y hace de contenedor; todo lo demás va en
- * `.cq-hoja` y se mide en unidades de `--u` (1cqw, el uno por ciento del
- * ancho), así se ve igual de proporcionado en miniatura que impreso en A4
- * apaisado. Con `completo`, en una pantalla estrecha se recompone en vertical.
+ *  · **Solo datos reales.** Ni firma de persona, ni horas, ni un organismo que
+ *    lo avale: nada de eso existe. Lo «firma» la marca.
+ *  · **Ningún encabezado (`<h1>`, `<h2>`)**: la página que lo enseña ya tiene
+ *    el suyo.
+ *  · **Todo se mide en `--u`** (el uno por ciento del ancho), así se ve igual en
+ *    miniatura que impreso en A4 apaisado.
  */
-
-/**
- * El texto que da la vuelta a la pegatina, letra a letra y a la misma
- * distancia, como en un tampón. Sin `<textPath>`: necesitaría un id, y las
- * muestras de una misma página lo repetirían.
- */
-const GIRO = Array.from("CURSO APROBADO · ADELINBTC ACADEMY · ");
 
 /** El nombre y el curso se encogen si son largos, para que nunca desborden. */
 function cuerpoSegunLargo(texto: string, tramos: [number, number][], base: number): number {
@@ -45,6 +27,8 @@ function cuerpoSegunLargo(texto: string, tramos: [number, number][], base: numbe
   for (const [desde, valor] of tramos) if (largo > desde) cuerpo = valor;
   return cuerpo;
 }
+
+const porCiento = (peso: number) => `${Math.round(peso * 100)}\u00a0% de la nota`;
 
 export default function Certificado({
   nombre,
@@ -68,90 +52,70 @@ export default function Certificado({
   fecha: string;
   codigo: string;
   color: string;
-  /** En las muestras: lleva la marca de agua «Muestra». */
+  /** En las muestras: lleva la etiqueta «Muestra». */
   muestra?: boolean;
   /**
-   * La vista a tamaño completo (el aula, la vitrina, la verificación): en una
-   * pantalla estrecha se recompone en vertical para que se lea entero. Impreso
-   * sale siempre en A4 apaisado. Las miniaturas no lo llevan.
+   * La vista a tamaño completo: en una pantalla estrecha se recompone en
+   * vertical para que se lea entero, y es la que se imprime (siempre en A4
+   * apaisado). Las miniaturas no lo llevan.
    */
   completo?: boolean;
 }) {
-  const verificar = `${SITE_URL.replace(/^https?:\/\//, "")}/cursos/verificar/${codigo}`;
+  const verificar = `${SITE_URL.replace(/^https?:\/\//, "")}/cursos/verificar/`;
   const estilo = {
-    "--cq-acento": color,
-    "--cq-cn": cuerpoSegunLargo(nombre, [[13, 5.4], [18, 4.7], [24, 4.1], [32, 3.5], [44, 2.9]], 6.2),
-    "--cq-cc": cuerpoSegunLargo(curso, [[30, 2.7], [48, 2.3], [70, 2]], 3.2),
+    "--ct-acento": color,
+    "--ct-cn": cuerpoSegunLargo(nombre, [[18, 5.8], [26, 4.7], [36, 3.8], [50, 3]], 6.8),
+    "--ct-cc": cuerpoSegunLargo(curso, [[34, 2.9], [56, 2.4], [80, 2]], 3.5),
   } as React.CSSProperties;
-  const nota = formatoNota(notaFinal);
 
   return (
-    <div className={`cq${muestra ? " cq--muestra" : ""}${completo ? " cq--completo" : ""}`} style={estilo}>
-      <div className="cq-hoja">
-        <div className="cq-cab">
-          <span className="cq-marca">AdelinBTC Academy</span>
-          <span className="cq-tipo">Certificado de aprovechamiento</span>
+    <div className={`ct${completo ? " ct--completo" : ""}`} style={estilo}>
+      <div className="ct-hoja">
+        {muestra && <span className="ct-muestra">Muestra</span>}
+
+        <div className="ct-cab">
+          <p className="ct-marca">AdelinBTC Academy</p>
+          <p className="ct-tipo">Certificado de aprovechamiento</p>
         </div>
 
-        {/* ── El texto ── */}
-        <div className="cq-texto">
-          <p className="cq-rotulo">Se certifica que</p>
-          <p className="cq-nombre"><span>{nombre}</span></p>
-          <p className="cq-rotulo">ha completado y aprobado el curso</p>
-          <p className="cq-curso">{curso}</p>
-          <p className="cq-posit">
-            <span>Logro obtenido</span>
-            <strong>{logro}</strong>
-          </p>
+        <div className="ct-texto">
+          <p>Se certifica que</p>
+          <p className="ct-nombre">{nombre}</p>
+          <p>ha completado y aprobado el curso</p>
+          <p className="ct-curso">{curso}</p>
+          <p>y ha obtenido el logro <b>{logro}</b></p>
         </div>
 
-        {/* ── La pegatina con la nota final, y de dónde sale ── */}
-        <div className="cq-placa">
-          <div className="cq-sello" role="img" aria-label={`Nota final: ${nota} sobre 10`}>
-            <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-              <circle cx="100" cy="100" r="96" className="cq-sello-fondo" />
-              <circle cx="100" cy="100" r="70" className="cq-sello-aro" />
-              <g className="cq-sello-giro">
-                {GIRO.map((letra, i) => (
-                  <text key={i} x="100" y="21" transform={`rotate(${(i * 360) / GIRO.length} 100 100)`}>
-                    {letra}
-                  </text>
-                ))}
-              </g>
-              <text x="100" y="78" className="cq-sello-rotulo">Nota final</text>
-              <text x="100" y="128" className="cq-sello-nota">{nota}</text>
-              <text x="100" y="148" className="cq-sello-rotulo">sobre 10</text>
-            </svg>
+        <dl className="ct-notas">
+          <div>
+            <dt>Media de los módulos<small>{porCiento(PESO_MODULOS)}</small></dt>
+            <dd>{formatoNota(notaModulos)}</dd>
           </div>
+          <div className="ct-nota-final">
+            <dt>Nota final<small>sobre 10</small></dt>
+            <dd>{formatoNota(notaFinal)}</dd>
+          </div>
+          <div>
+            <dt>Examen final<small>{porCiento(PESO_FINAL)}</small></dt>
+            <dd>{formatoNota(notaExamen)}</dd>
+          </div>
+        </dl>
 
-          <div className="cq-parciales">
-            <div className="cq-parcial">
-              <span>Media de los módulos<i>40 % de la nota</i></span>
-              <strong>{formatoNota(notaModulos)}</strong>
-            </div>
-            <div className="cq-parcial">
-              <span>Examen final<i>60 % de la nota</i></span>
-              <strong>{formatoNota(notaExamen)}</strong>
-            </div>
+        <dl className="ct-pie">
+          <div>
+            <dt>Fecha de emisión</dt>
+            <dd>{fechaLarga(new Date(fecha))}</dd>
           </div>
-        </div>
-
-        {/* ── El pie: cuándo, quién y cómo se comprueba ── */}
-        <div className="cq-pie">
-          <div className="cq-dato">
-            <span>Fecha de emisión</span>
-            <strong>{fechaLarga(new Date(fecha))}</strong>
+          <div className="ct-firma">
+            <dt>Emitido por</dt>
+            <dd>AdelinBTC Academy</dd>
           </div>
-          <div className="cq-dato">
-            <span>Emitido por</span>
-            <strong>AdelinBTC Academy</strong>
+          <div>
+            <dt>Código de verificación</dt>
+            <dd className="ct-codigo">{codigo}</dd>
           </div>
-          <div className="cq-dato cq-dato--codigo">
-            <span>Código de verificación</span>
-            <strong>{codigo}</strong>
-          </div>
-          <p className="cq-url">Compruébalo en {verificar}</p>
-        </div>
+        </dl>
+        <p className="ct-url">Compruébalo en {verificar}<wbr />{codigo}</p>
       </div>
     </div>
   );

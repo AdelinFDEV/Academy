@@ -82,20 +82,22 @@ function Punto({ children }: { children: React.ReactNode }) {
 
 export default function SeoInstruccionesPage() {
   return (
-    <div className="admin-guide-instructions agi--seo">
-      <div className="agi-hero">
-        <div className="agi-hero-label">Referencia interna · revisado el {REVISADO}</div>
-        <h1 className="agi-hero-title">Cómo se hace <span className="fluor">SEO</span> aquí</h1>
-        <p className="agi-hero-sub">
-          El método para que cualquier página de la academia aparezca en Google: una guía, un término del diccionario,
-          la ficha de un curso o de una herramienta, un hilo del foro. No son trucos. Es entender qué premia Google
-          hoy y hacerlo siempre igual.
-        </p>
-      </div>
+    <>
+      <section className="pb-franja pb-franja--tinta ad-hero">
+        <div className="pb-in">
+          <h1 className="dn-h1">Cómo se hace SEO aquí</h1>
+          <p className="dn-sub agi-entradilla">
+                El método para que cualquier página de la academia aparezca en Google: una guía, un término del diccionario,
+                la ficha de un curso o de una herramienta, un hilo del foro. No son trucos. Es entender qué premia Google
+                hoy y hacerlo siempre igual.
+          </p>
+          <p className="dn-sub">Referencia interna · revisado el {REVISADO}</p>
+          <IndiceApuntes items={INDICE} />
+        </div>
+      </section>
 
-      <div className="agi-cuaderno">
-      <IndiceApuntes items={INDICE} />
-      <div className="agi-hojas">
+      <div className="pb-franja agi agi--seo">
+      <div className="pb-in">
 
       <Seccion id="google" n="01" titulo="Cómo decide Google hoy">
         <div className="agi-card">
@@ -419,6 +421,6 @@ export default function SeoInstruccionesPage() {
       </Seccion>
       </div>
       </div>
-    </div>
+    </>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
 
@@ -10,8 +10,6 @@ import { sonar } from "@/lib/sonidos";
  * Elegir el ritmo: cuántas horas a la semana. De aquí sale el cronograma.
  * Cada opción enseña la fecha en que terminaría, para que el alumno elija
  * sabiendo qué compromete y no un número abstracto.
- *
- * Cada opción es una tecla blanca; la elegida, lila (el color de Cursos).
  */
 
 const OPCIONES = [
@@ -66,35 +64,31 @@ export default function RitmoSelector({
   }
 
   return (
-    <div className="aula-ritmo">
-      <div className="aula-ritmo-opciones" role="radiogroup" aria-label="Horas a la semana">
-        {OPCIONES.map((o) => {
-          const es = elegido === o.minutos;
-          return (
-            <Tecla
-              key={o.minutos}
-              color={es ? "lila" : "blanca"}
-              role="radio"
-              aria-checked={es}
-              className={`aula-ritmo-opcion${es ? " is-elegida" : ""}`}
-              onClick={() => setElegido(o.minutos)}
-            >
-              {es && <span className="aula-ritmo-check"><Check size={13} strokeWidth={3.4} aria-hidden="true" /></span>}
-              <span className="aula-ritmo-nombre">{o.nombre}</span>
-              <span className="aula-ritmo-detalle">{o.detalle}</span>
-              <span className="aula-ritmo-fin">Terminarías el {fin(o.minutos)}</span>
-            </Tecla>
-          );
-        })}
+    <div>
+      <div className="au-ritmo" role="radiogroup" aria-label="Horas a la semana">
+        {OPCIONES.map((o) => (
+          <button
+            key={o.minutos}
+            type="button"
+            role="radio"
+            aria-checked={elegido === o.minutos}
+            className="au-ritmo-opcion"
+            onClick={() => setElegido(o.minutos)}
+          >
+            <span className="au-ritmo-nombre">{o.nombre}</span>
+            <strong className="au-ritmo-horas">{o.detalle}</strong>
+            <span className="au-ritmo-fin">Terminarías el {fin(o.minutos)}</span>
+          </button>
+        ))}
       </div>
-      {error && <p className="aula-error" role="alert">{error}</p>}
-      <div className="aula-ritmo-accion">
-        <Tecla tamano="grande" onClick={guardar} disabled={enviando || elegido === actual}>
+      {error && <p className="au-error" role="alert">{error}</p>}
+      <div className="au-ritmo-accion">
+        <Tecla color="amarillo" onClick={guardar} disabled={enviando || elegido === actual}>
           {enviando ? "Guardando…" : textoBoton}
           {!enviando && <ArrowRight size={20} strokeWidth={2.6} aria-hidden="true" />}
         </Tecla>
+        <p>Puedes cambiarlo cuando quieras. Lo que lleves hecho no se pierde.</p>
       </div>
-      <p className="aula-ritmo-pie">Puedes cambiarlo cuando quieras. Lo que lleves hecho no se pierde.</p>
     </div>
   );
 }

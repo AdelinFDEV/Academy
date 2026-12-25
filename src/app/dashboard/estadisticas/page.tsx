@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { formatoES } from "@/lib/formato";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { ArrowLeft, BarChart3 } from "lucide-react";
+import Link from "next/link";
 import Tecla from "@/components/cuaderno/Tecla";
 import "./estadisticas.css";
 
@@ -25,6 +26,7 @@ function pct(n: number, total: number) {
   return total === 0 ? 0 : Math.round((n / total) * 100);
 }
 
+/** Las estadísticas del Diario del admin: solo él entra (a los demás los manda al panel). */
 export default async function EstadisticasPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -80,122 +82,88 @@ export default async function EstadisticasPage() {
   const shorts = all.filter((t) => t.direction === "short").length;
 
   const fmtPnl = (n: number) =>
-    `${n >= 0 ? "+" : ""}${n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    `${n >= 0 ? "+" : ""}${formatoES(n, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-  const signo = (n: number) => (n > 0 ? "is-sube" : n < 0 ? "is-baja" : "");
+  const signo = (n: number) => (n > 0 ? "dn-sube" : n < 0 ? "dn-baja" : "");
+
+  const repartos = [
+    { titulo: "Resultado", partes: [
+      { nombre: "Ganadas", n: wins, tono: "es-gana" },
+      { nombre: "Perdidas", n: losses, tono: "es-pierde" },
+      { nombre: "Break even", n: breakevens, tono: "es-neutro" },
+    ] },
+    { titulo: "Dirección", partes: [
+      { nombre: "Long", n: longs, tono: "es-long" },
+      { nombre: "Short", n: shorts, tono: "es-short" },
+    ] },
+  ];
 
   return (
-    <main className="dashboard-main es">
-      <header className="pn-cab tono-azul">
-        <Tecla href="/dashboard" color="blanca" tamano="peq" className="pn-volver">
-          <ArrowLeft size={14} strokeWidth={2.6} aria-hidden="true" /> Mi panel
-        </Tecla>
-        <p className="pn-mano">de tu Diario de Trading</p>
-        <h1 className="pn-titulo">Mis <span className="fluor">estadísticas</span></h1>
-        <p className="pn-lead">
-          {total === 1 ? "Basado en la única operación" : `Basado en las ${total} operaciones`} de tu Diario de Trading.
-        </p>
-      </header>
-
-      {total === 0 ? (
-        <div className="pn-vacio">
-          <span className="pn-vacio-icono tono-azul" aria-hidden="true"><BarChart3 size={22} /></span>
-          <p>Aún no tienes operaciones registradas.</p>
-          <Tecla href="/dashboard/trading" color="azul">Ir al Diario de Trading</Tecla>
+    <main className="pb-main dn" style={{ "--dn-c": "#5642d6" } as React.CSSProperties}>
+      <section className="pb-franja pb-franja--tinta pb-franja--hero">
+        <div className="pb-in">
+          <ol className="pb-migas">
+            <li><Link href="/dashboard">Mi panel</Link></li>
+            <li aria-current="page">Mis estadísticas</li>
+          </ol>
+          <header className="dn-cab">
+            <div>
+              <h1 className="dn-h1">Mis <span className="pb-color">estadísticas</span></h1>
+              <p className="dn-sub">
+                {total === 0
+                  ? "Aún no tienes operaciones registradas."
+                  : `${total === 1 ? "Basado en la única operación" : `Basado en las ${total} operaciones`} de tu Diario de Trading.`}
+              </p>
+            </div>
+            <Tecla href="/dashboard/trading" color="amarillo">Abrir el Diario</Tecla>
+          </header>
+          {total > 0 && (
+            <dl className="dn-cifras es-cifras">
+              <div><dt className="dn-rotulo">PnL total</dt><dd className={`dn-numero ${signo(totalPnl)}`}>{fmtPnl(totalPnl)}</dd></div>
+              <div><dt className="dn-rotulo">Operaciones</dt><dd className="dn-numero">{total}</dd></div>
+              <div><dt className="dn-rotulo">Acierto</dt><dd className="dn-numero">{winRate} %</dd></div>
+              <div><dt className="dn-rotulo">Mejor racha ganadora</dt><dd className="dn-numero">{maxStreak}</dd></div>
+            </dl>
+          )}
         </div>
-      ) : (
-        <>
-          {/* Las cuatro cifras */}
-          <div className="es-cifras">
-            <div className="es-cifra">
-              <span className="es-cifra-valor">{total}</span>
-              <span className="pn-etiqueta">Operaciones</span>
-            </div>
-            <div className="es-cifra">
-              <span className="es-cifra-valor">{winRate} %</span>
-              <span className="pn-etiqueta">Win rate</span>
-            </div>
-            <div className="es-cifra">
-              <span className={`es-cifra-valor ${signo(totalPnl)}`}>{fmtPnl(totalPnl)}</span>
-              <span className="pn-etiqueta">PnL total</span>
-            </div>
-            <div className="es-cifra">
-              <span className="es-cifra-valor">{maxStreak}</span>
-              <span className="pn-etiqueta">Racha de wins</span>
-            </div>
-          </div>
+      </section>
 
-          {/* Repartos y extremos */}
-          <div className="es-rejilla">
-            <section className="pn-hoja es-bloque">
-              <h2 className="pn-etiqueta">Wins / Losses / BE</h2>
-              <div className="es-reparto" role="img" aria-label={`${wins} ganadas, ${losses} perdidas y ${breakevens} sin resultado`}>
-                <i className="es-reparto-a" style={{ width: `${pct(wins, total)}%` }} title={`${wins} wins`} />
-                <i className="es-reparto-b" style={{ width: `${pct(losses, total)}%` }} title={`${losses} losses`} />
-                <i className="es-reparto-c" style={{ width: `${pct(breakevens, total)}%` }} title={`${breakevens} BE`} />
-              </div>
-              <p className="es-leyenda">
-                <span className="es-leyenda-a">{wins} W</span>
-                <span className="es-leyenda-b">{losses} L</span>
-                {breakevens > 0 && <span className="es-leyenda-c">{breakevens} BE</span>}
-              </p>
-            </section>
+      {total > 0 && (
+        <section className="pb-franja pb-franja--lila">
+          <div className="pb-in dn-rejilla es-rejilla">
+            <div className="dn-hoja">
+              {repartos.map((r) => (
+                <div key={r.titulo} className="es-bloque">
+                  <h2 className="dn-h3">{r.titulo}</h2>
+                  <div className="es-reparto" role="img" aria-label={r.partes.map((p) => `${p.nombre}: ${p.n}`).join(", ")}>
+                    {r.partes.map((p) => <i key={p.nombre} className={p.tono} style={{ width: `${pct(p.n, total)}%` }} />)}
+                  </div>
+                  <p className="es-leyenda">
+                    {r.partes.map((p) => <span key={p.nombre}><i className={p.tono} />{p.nombre} <b>{p.n}</b></span>)}
+                  </p>
+                </div>
+              ))}
+              <ul className="dn-filas">
+                {bestTrade && <li className="dn-fila"><b className="dn-crece">Mejor operación</b><span>{bestTrade.pair}</span><b className={signo(bestTrade.pnl)}>{fmtPnl(bestTrade.pnl)}</b></li>}
+                {worstTrade && <li className="dn-fila"><b className="dn-crece">Peor operación</b><span>{worstTrade.pair}</span><b className={signo(worstTrade.pnl)}>{fmtPnl(worstTrade.pnl)}</b></li>}
+                <li className="dn-fila"><b className="dn-crece">PnL medio por operación</b><b className={signo(avgPnl)}>{fmtPnl(avgPnl)}</b></li>
+              </ul>
+            </div>
 
-            <section className="pn-hoja es-bloque">
-              <h2 className="pn-etiqueta">Long vs Short</h2>
-              <div className="es-reparto" role="img" aria-label={`${longs} en largo y ${shorts} en corto`}>
-                <i className="es-reparto-long" style={{ width: `${pct(longs, total)}%` }} />
-                <i className="es-reparto-short" style={{ width: `${pct(shorts, total)}%` }} />
-              </div>
-              <p className="es-leyenda">
-                <span className="es-leyenda-long">{longs} Long</span>
-                <span className="es-leyenda-short">{shorts} Short</span>
-              </p>
-            </section>
-
-            <section className="pn-hoja es-bloque">
-              <h2 className="pn-etiqueta">Mejor operación</h2>
-              {bestTrade && (
-                <p className="es-destacada">
-                  <span className="es-par">{bestTrade.pair}</span>
-                  <span className={`es-pnl ${signo(bestTrade.pnl)}`}>{fmtPnl(bestTrade.pnl)}</span>
-                </p>
-              )}
-            </section>
-            <section className="pn-hoja es-bloque">
-              <h2 className="pn-etiqueta">Peor operación</h2>
-              {worstTrade && (
-                <p className="es-destacada">
-                  <span className="es-par">{worstTrade.pair}</span>
-                  <span className={`es-pnl ${signo(worstTrade.pnl)}`}>{fmtPnl(worstTrade.pnl)}</span>
-                </p>
-              )}
-            </section>
-            <section className="pn-hoja es-bloque">
-              <h2 className="pn-etiqueta">PnL promedio</h2>
-              <p className="es-destacada">
-                <span className={`es-pnl ${signo(avgPnl)}`}>{fmtPnl(avgPnl)}</span>
-                <span className="es-par">por op.</span>
-              </p>
-            </section>
-          </div>
-
-          {/* Desglose por par */}
-          {pairStats.length > 0 && (
-            <section className="pn-hoja">
-              <h2 className="pn-h2">Desglose por par</h2>
-              <ul className="es-pares">
+            <div className="dn-hoja">
+              <h2 className="dn-h3 es-titulo">Por par</h2>
+              <ul className="dn-filas">
                 {pairStats.map(([pair, st]) => (
-                  <li key={pair} className="es-par-fila">
-                    <span className="es-par">{pair}</span>
-                    <span className="pn-chip tono-gris">{st.count} op.</span>
-                    <span className={`es-pnl ${signo(st.pnl)}`}>{fmtPnl(st.pnl)}</span>
+                  <li key={pair} className="dn-fila">
+                    <b className="dn-crece">{pair}</b>
+                    <span className="pb-suave">{st.count} op.</span>
+                    <b className={`es-pnl ${signo(st.pnl)}`}>{fmtPnl(st.pnl)}</b>
                   </li>
                 ))}
               </ul>
-            </section>
-          )}
-        </>
+            </div>
+          </div>
+        </section>
       )}
     </main>
   );

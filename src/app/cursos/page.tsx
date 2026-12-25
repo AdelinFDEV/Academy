@@ -346,11 +346,11 @@ export default async function CursosPage() {
                 <h2 id="cat-como" className="pb-h2">Para que termines <span className="pb-color">lo que empiezas</span></h2>
                 <p className="pb-lead">Así funciona cada curso, del primer módulo al certificado.</p>
               </header>
-              <ol className="cat-pasos">
+              <ol className="pb-pasos">
                 {PASOS.map((p, i) => (
                   <li key={p.titulo}>
-                    <span className="cat-paso-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="cat-paso-titulo">{p.titulo}</h3>
+                    <span className="pb-paso-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="pb-paso-titulo">{p.titulo}</h3>
                     <p>{p.texto}</p>
                   </li>
                 ))}

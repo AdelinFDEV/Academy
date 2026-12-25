@@ -2,26 +2,24 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
-import { Flame, Star, Trophy, Check, Lock, ArrowRight, Zap, BookOpen, NotebookPen, GraduationCap, X, TrendingUp } from "lucide-react";
+import { Star, X } from "lucide-react";
 import {
   BADGE_DEFS, DIARIO_BADGE_DEFS, GUIDE_BADGE_DEFS, coleccionDeLogros, diarioLevel, isEarned, logroDeCurso,
   type BadgeDef, type BadgeStats,
 } from "@/lib/logros";
 import type { UnlockEventDetail } from "@/components/BadgeNotifier";
 import Tecla from "@/components/cuaderno/Tecla";
-import TeclaPremium from "@/components/cuaderno/TeclaPremium";
+import BotonPremium from "@/components/pub/BotonPremium";
 import { bloquearScroll } from "@/lib/bloquearScroll";
 import { MILESTONES, VIVIR_MAX_RED, VIVIR_MIN_OPS, VIVIR_MONTHS } from "@/components/trading/tjStats";
-
-/** El súper hito: el único hito del diario del grupo «leyenda». */
-const SUPER_HITO = MILESTONES.find(m => m.group === "leyenda")?.id ?? "vivir";
-import PegatinaLogro, { colorDeLogro, type ColorPegatina } from "@/components/panel/PegatinaLogro";
+import PegatinaLogro, { colorDeLogro } from "@/components/panel/PegatinaLogro";
 import RachaSemana from "@/components/panel/RachaSemana";
-import GarabatosLogros from "@/components/panel/GarabatosLogros";
 import { semanaDeRacha } from "@/lib/rachaSemana";
 import { todayStr } from "@/lib/streak";
 import { sonar } from "@/lib/sonidos";
+
+/** El súper hito: el único hito del diario del grupo «leyenda». */
+const SUPER_HITO = MILESTONES.find(m => m.group === "leyenda")?.id ?? "vivir";
 
 /** Logros guardados: id → fecha. null = concedido en esta visita, aún sin fecha leída. */
 type Earned = Map<string, string | null>;
@@ -67,41 +65,30 @@ type DatosLogro = {
   notaCurso?: number;
 };
 
-/**
- * Un logro en la rejilla: SOLO su pegatina, con una «i» en la esquina
- * (23-11-2026, pedido por el admin). Toda la pegatina es el botón: al
- * pulsarla se abre su ficha (`FichaLogro`) con lo que pide y cómo va.
- */
-function LogroCard({ badge, ids, indice, onAbrir }: {
-  badge: BadgeDef;
-  ids: Set<string>;
-  /** Su posición en la rejilla: decide cuánto se tuerce la pegatina. */
-  indice: number;
-  onAbrir: () => void;
-}) {
+/** Un logro en la rejilla: su medalla, su nombre y, si lo tiene, cuándo o qué nivel. Al pulsarlo se abre su ficha. */
+function LogroCard({ badge, earned, ids, onAbrir }: Pick<DatosLogro, "badge" | "earned" | "ids"> & { onAbrir: () => void }) {
   const got = isEarned(ids, badge);
-  // Conseguido, se mueve: flota y su icono late (logros.css, «Vivos»).
+  const fecha = earned.get(badge.id);
+  let detalle: string | null = null;
+  if (got && badge.diario) detalle = `Nivel ${diarioLevel(ids, badge)} de ${badge.diario.levels}`;
+  else if (got) detalle = fecha ? dateStr(fecha) : "Recién conseguido";
+
   return (
-    <button
-      type="button"
-      className={`lg-tile pgl-anfitrion${got ? " is-earned" : " is-locked"}${badge.special ? " is-special" : ""}`}
-      style={{ "--i": indice } as React.CSSProperties}
-      onClick={onAbrir}
-      aria-haspopup="dialog"
-      aria-label={`${badge.label}${got ? " (conseguido)" : " (sin conseguir)"}: ver información`}
-      title={badge.label}
-    >
-      <PegatinaLogro icono={badge.icon} color={colorDeLogro(badge)} conseguida={got} especial={badge.special} metal={badge.diario ? diarioLevel(ids, badge) : undefined} />
-      <span className="lg-info" aria-hidden="true">i</span>
-    </button>
+    <li>
+      <button type="button" className={`lo-logro${got ? " is-conseguido" : ""}`} onClick={onAbrir} aria-haspopup="dialog">
+        <PegatinaLogro icono={badge.icon} color={colorDeLogro(badge)} conseguida={got} especial={badge.special} metal={badge.diario ? diarioLevel(ids, badge) : undefined} />
+        <span className="lo-logro-nombre">{badge.label}</span>
+        {!got && <span className="sr-only">(sin conseguir)</span>}
+        {detalle && <span className="lo-logro-detalle">{detalle}</span>}
+      </button>
+    </li>
   );
 }
 
 /**
- * La ficha de un logro, en una ventana que cae en mitad de la pantalla: la
- * pegatina en grande, su nombre, si lo tiene (con la fecha y, en un curso, la
- * nota), cómo va (niveles del diario, barra de la racha), lo que pide, su
- * recompensa y a dónde ir para conseguirlo.
+ * La ficha de un logro, en una ventana: su medalla, si lo tiene (con la fecha y,
+ * en un curso, la nota) o cómo va, lo que pide, su recompensa y a dónde ir para
+ * conseguirlo. Al cerrarla, el foco vuelve al logro que la abrió.
  */
 function FichaLogro({ badge, earned, ids, stats, isPremium, notaCurso, onCerrar }: DatosLogro & { onCerrar: () => void }) {
   const got = isEarned(ids, badge);
@@ -111,77 +98,59 @@ function FichaLogro({ badge, earned, ids, stats, isPremium, notaCurso, onCerrar 
   const cerrar = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    const antes = document.activeElement;
     const soltar = bloquearScroll();
     cerrar.current?.focus({ preventScroll: true });
     const alTeclear = (e: KeyboardEvent) => { if (e.key === "Escape") onCerrar(); };
     document.addEventListener("keydown", alTeclear);
-    return () => { soltar(); document.removeEventListener("keydown", alTeclear); };
+    return () => {
+      soltar();
+      document.removeEventListener("keydown", alTeclear);
+      if (antes instanceof HTMLElement) antes.focus({ preventScroll: true });
+    };
   }, [onCerrar]);
 
-  let estado: React.ReactNode;
+  let estado: string;
+  let pct: number | null = null;
   if (badge.diario) {
-    estado = (
-      <div className="lgf-estado">
-        <span className="lg-niveles" aria-hidden="true">
-          {Array.from({ length: badge.diario.levels }, (_, i) => <i key={i} className={i < level ? "is-on" : undefined} />)}
-        </span>
-        <span className="lgf-estado-texto">
-          {level ? `Nivel ${level} de ${badge.diario.levels}${date ? ` · ${dateStr(date)}` : ""}` : "Aún sin niveles"}
-        </span>
-      </div>
-    );
+    estado = level ? `Nivel ${level} de ${badge.diario.levels}${date ? ` · ${dateStr(date)}` : ""}` : "Aún sin niveles";
+    pct = (level / badge.diario.levels) * 100;
   } else if (got) {
-    estado = (
-      <span className="pn-chip tono-menta">
-        <Check size={13} strokeWidth={3.2} aria-hidden="true" /> Conseguido{date ? ` el ${dateStr(date)}` : " ahora"}
-        {notaCurso !== undefined && ` · nota ${notaTexto(notaCurso)}`}
-      </span>
-    );
+    estado = `Conseguido${date ? ` el ${dateStr(date)}` : " ahora"}${notaCurso !== undefined ? ` · nota ${notaTexto(notaCurso)}` : ""}`;
   } else if (prog) {
-    estado = (
-      <div className="lgf-estado">
-        <span className="pn-barra tono-amarillo"><i style={{ width: `${prog.pct}%` }} /></span>
-        <span className="lgf-estado-texto">{prog.value} de {prog.target} {prog.unit}</span>
-      </div>
-    );
+    // Cuenta el récord, no la racha de hoy: por eso se dice.
+    estado = `Tu récord: ${prog.value} de ${prog.target} ${prog.unit}`;
+    pct = prog.pct;
   } else {
-    estado = <span className="pn-chip tono-gris"><Lock size={12} strokeWidth={3} aria-hidden="true" /> Sin conseguir</span>;
+    estado = "Sin conseguir";
   }
 
   let accion: React.ReactNode = null;
   if (badge.guideSlug) {
-    accion = <Tecla href={`/guias/${badge.guideSlug}`} color="cielo" ancho>{got ? "Volver a la guía" : "Hacer el quiz de la guía"} <ArrowRight size={16} strokeWidth={2.6} aria-hidden="true" /></Tecla>;
+    accion = <Tecla href={`/guias/${badge.guideSlug}`} color="amarillo">{got ? "Volver a la guía" : "Hacer el quiz de la guía"}</Tecla>;
   } else if (badge.cursoSlug) {
-    accion = <Tecla href={`/cursos/${badge.cursoSlug}`} color="lila" ancho>{!got && isPremium ? "Hacer el curso" : "Ver el curso"} <ArrowRight size={16} strokeWidth={2.6} aria-hidden="true" /></Tecla>;
+    accion = <Tecla href={`/cursos/${badge.cursoSlug}`} color="amarillo">{!got && isPremium ? "Hacer el curso" : "Ver el curso"}</Tecla>;
   } else if (badge.diario) {
-    accion = <Tecla href="/dashboard/trading#hitos" color="azul" ancho>Abrir mi diario <ArrowRight size={16} strokeWidth={2.6} aria-hidden="true" /></Tecla>;
+    accion = <Tecla href="/dashboard/trading#hitos" color="amarillo">Abrir mi diario</Tecla>;
   } else if (badge.id === "first-premium" && !isPremium) {
-    accion = <TeclaPremium href="/premium" />;
+    accion = <BotonPremium href="/premium" />;
   }
 
   return createPortal(
-    <div className="lgf-velo" onClick={onCerrar}>
-      <div
-        className={`lgf-hoja tono-${colorDeLogro(badge)}${got ? " is-earned" : ""}`}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="lgf-nombre"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button ref={cerrar} type="button" className="lgf-cerrar" aria-label="Cerrar" onClick={onCerrar}>
-          <X size={18} strokeWidth={2.8} aria-hidden="true" />
-        </button>
-        {badge.special && <span className="lg-especial">Especial</span>}
-        <div className={`lgf-pegatina pgl-anfitrion${got ? " is-viva" : ""}`}>
+    <div className="dn-velo" onClick={onCerrar}>
+      <div className="dn-ventana" role="dialog" aria-modal="true" aria-labelledby="lo-ficha-nombre" onClick={(e) => e.stopPropagation()}>
+        <div className="dn-ventana-cab">
           <PegatinaLogro icono={badge.bigIcon} color={colorDeLogro(badge)} conseguida={got} tamano="grande" especial={badge.special} metal={badge.diario ? level : undefined} />
+          <button ref={cerrar} type="button" className="dn-icono" aria-label="Cerrar" onClick={onCerrar}>
+            <X size={20} strokeWidth={2.4} aria-hidden="true" />
+          </button>
         </div>
-        <h2 id="lgf-nombre" className="lgf-nombre">{badge.label}</h2>
-        {estado}
-        <p className="lgf-cond">{badge.condition}</p>
-        {badge.reward && (
-          <p className="lgf-premio"><Star size={13} fill="currentColor" aria-hidden="true" /> {badge.reward}</p>
-        )}
-        {accion && <div className="lgf-accion">{accion}</div>}
+        <h2 id="lo-ficha-nombre" className="dn-h2">{badge.label}</h2>
+        <p className={`lo-ficha-estado${got ? " dn-sube" : ""}`}>{estado}</p>
+        {pct !== null && <span className="dn-barra" aria-hidden="true"><i style={{ width: `${pct}%` }} /></span>}
+        <p className="lo-ficha-texto">{badge.condition}</p>
+        {badge.reward && <p className="lo-ficha-texto"><b>Recompensa:</b> {badge.reward}</p>}
+        {accion && <div className="dn-ventana-pie">{accion}</div>}
       </div>
     </div>,
     document.body,
@@ -262,27 +231,11 @@ export default function Badges({ initialStreak, initialMax, initialFeatured, ini
   // Sin Premium solo se enseñan los del diario que ya se consiguieron: el resto no se puede ganar.
   const diarioDefs = DIARIO_BADGE_DEFS.filter(b => showDiario || isEarned(ids, b));
 
-  const categories: { id: CategoryId; num: string; title: string; sub: string; icon: React.ReactNode; color: ColorPegatina; defs: BadgeDef[] }[] = [
-    {
-      id: "actividad", num: "01", title: "Actividad", icon: <Zap size={15} />, color: "naranja",
-      sub: "Constancia: entra en la academia varios días seguidos y mantén tu racha.",
-      defs: BADGE_DEFS,
-    },
-    {
-      id: "guias", num: "02", title: "Guías", icon: <BookOpen size={15} />, color: "cielo",
-      sub: "Completa el quiz de cada guía sin un solo fallo y gana su insignia exclusiva.",
-      defs: GUIDE_BADGE_DEFS,
-    },
-    {
-      id: "cursos", num: "03", title: "Cursos", icon: <GraduationCap size={15} />, color: "lila",
-      sub: "Los logros de todos los cursos. Aprueba el examen final de un curso y gana el suyo, con la nota que sacaste.",
-      defs: cursoDefs,
-    },
-    {
-      id: "diario", num: "04", title: "Diario de Trading", icon: <NotebookPen size={15} />, color: "menta",
-      sub: "Hitos que premian la disciplina al operar. Cada uno tiene varios niveles.",
-      defs: diarioDefs,
-    },
+  const categories: { id: CategoryId; title: string; sub: string; defs: BadgeDef[] }[] = [
+    { id: "actividad", title: "Actividad", sub: "Entra en la academia varios días seguidos y mantén tu racha.", defs: BADGE_DEFS },
+    { id: "guias", title: "Guías", sub: "Completa el quiz de cada guía sin un solo fallo y gana su insignia.", defs: GUIDE_BADGE_DEFS },
+    { id: "cursos", title: "Cursos", sub: "Aprueba el examen final de un curso y gana el suyo, con la nota que sacaste.", defs: cursoDefs },
+    { id: "diario", title: "Diario de Trading", sub: "Hitos que premian la disciplina al operar. Cada uno tiene varios niveles.", defs: diarioDefs },
   ];
   const visible = categories.filter(c => c.defs.length > 0).map(c => ({ ...c, done: c.defs.filter(b => isEarned(ids, b)).length }));
   // El total sale de la cuenta única de la web (`coleccionDeLogros`): la misma del dashboard.
@@ -304,183 +257,115 @@ export default function Badges({ initialStreak, initialMax, initialFeatured, ini
   const fichaAbierta = abierto ? visible.flatMap(c => c.defs).find(b => b.id === abierto) ?? null : null;
 
   return (
-    <div className="lg-page">
-      {/* Sin cabecera (23-11-2026, pedido por el admin: la página empieza
-          directamente con los paneles). El título sigue para Google y para el
-          lector de pantalla. */}
-      <h1 className="sr-only">Mis logros</h1>
-      <GarabatosLogros />
+    <>
+      <section className="pb-franja pb-franja--tinta pb-franja--hero" aria-labelledby="lo-titulo">
+        <div className="pb-in">
+          <h1 id="lo-titulo" className="dn-h1">Mis logros</h1>
 
-      {/* ── El progreso: un anillo con el total y una ficha por categoría, en el
-          amarillo de los Logros, con la copa en la esquina (23-11-2026). ── */}
-      <section className="lgh" aria-label="Progreso total">
-        <Image src="/cuaderno/copa-pegatina.webp" alt="" width={240} height={250} className="lgh-copa" draggable={false} />
-
-        <div className="lgh-anillo" style={{ "--pct": pctTotal } as React.CSSProperties}>
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle className="lgh-anillo-fondo" cx="60" cy="60" r="52" />
-            <circle className="lgh-anillo-lleno" cx="60" cy="60" r="52" pathLength={100} />
-          </svg>
-          <div className="lgh-anillo-cifra">
-            <strong>{done}</strong>
-            <span>de {total}</span>
-          </div>
-        </div>
-
-        <div className="lgh-texto">
-          <span className="pn-etiqueta lgh-etiqueta"><Trophy size={14} aria-hidden="true" /> Tus logros</span>
-          <p className="lgh-titulo">
-            {done === total ? "¡Los tienes todos!" : <>Llevas el <span className="fluor">{pctTotal} %</span> de tu colección</>}
-          </p>
-        </div>
-        {/* Fuera del texto: en el móvil va al lado del anillo (logros.css). */}
-        <p className="lgh-sub">
-          {done === total ? "No queda ninguno por desbloquear." : `Te ${total - done === 1 ? "falta" : "faltan"} ${total - done}. Toca una categoría para ir a ella.`}
-        </p>
-
-        <ul className="lgh-cats">
-          {visible.map(c => (
-            <li key={c.id}>
-              <a href={`#logros-${c.id}`} className={`lgh-cat tono-${c.color}`}>
-                <span className="lgh-cat-icono" aria-hidden="true">{c.icon}</span>
-                <span className="lgh-cat-nombre">{c.title}</span>
-                <span className="lgh-cat-cuenta"><b>{c.done}</b>/{c.defs.length}</span>
-                <span className="pn-barra pn-barra--fina"><i style={{ width: `${(c.done / c.defs.length) * 100}%` }} /></span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* ── La racha, en el naranja de la marca: los días que lleva, la semana,
-          el récord y el siguiente logro de racha, medido con la racha de HOY
-          (el anterior medía con el récord y daba dos cifras distintas). ── */}
-      <section className="lgr" aria-label="Racha">
-        <div className="lgr-cifra">
-          {/* Con la racha encendida, un 🔥 que arde (23-11-2026, pedido por el
-              admin; la única excepción a «sin emojis»). Apagada, la llama dibujada. */}
-          <span className={`lgr-llama${streak > 0 ? " is-encendida" : ""}`} aria-hidden="true">
-            {streak > 0 ? <span className="lgr-fuego">🔥</span> : <Flame size={30} />}
-          </span>
-          <div>
-            <strong className="lgr-num">{streak}</strong>
-            <span className="lgr-label">{streak === 1 ? "día seguido" : "días seguidos"}</span>
-          </div>
-        </div>
-
-        <div className="lgr-semana">
-          <span className="pn-etiqueta lgr-etiqueta">Esta semana</span>
-          {semana ? (
-            <RachaSemana dias={semana} etiqueta="Tu racha en los últimos siete días" />
-          ) : (
-            <ol className="rs is-cargando" aria-hidden="true">
-              {Array.from({ length: 7 }, (_, i) => <li key={i} className="rs-dia" />)}
-            </ol>
-          )}
-          <div className="lgr-chips">
-            <span className="lgr-chip"><Trophy size={13} aria-hidden="true" /> Récord: <b>{maxStreak}</b> {maxStreak === 1 ? "día" : "días"}</span>
-            {featured && <span className="lgr-chip"><Star size={12} fill="currentColor" aria-hidden="true" /> Destacado</span>}
-          </div>
-        </div>
-
-        <div className="lgr-meta pgl-anfitrion">
-          {streakGoal ? (
-            <>
-              <PegatinaLogro icono={streakGoal.icon} color="naranja" conseguida={false} tamano="peq" />
-              <div className="lgr-meta-texto">
-                <span className="pn-etiqueta">Tu siguiente logro</span>
-                <strong>{streakGoal.label}</strong>
-                <span className="pn-barra pn-barra--fina tono-naranja"><i style={{ width: `${Math.min(100, (streak / streakGoal.progress!.target) * 100)}%` }} /></span>
-                <span className="lgr-meta-falta">
-                  {streak} de {streakGoal.progress!.target} días · te {daysLeft === 1 ? "falta" : "faltan"} {daysLeft}
-                </span>
-              </div>
-            </>
-          ) : (
-            <div className="lgr-meta-texto">
-              <span className="pn-etiqueta">Racha</span>
-              <strong>Tienes todos los logros de racha</strong>
-              <span className="lgr-meta-falta">Mantenerla sigue sumando días a tu récord.</span>
+          <div className="lo-resumen">
+            <div className="lo-bloque">
+              <span className="dn-rotulo">Conseguidos</span>
+              <strong className="dn-numero dn-numero--grande">{done} <small>de {total}</small></strong>
+              <span className="dn-barra" aria-hidden="true"><i style={{ width: `${pctTotal}%` }} /></span>
+              <p className="dn-detalle">
+                {done === total
+                  ? "Los tienes todos: no queda ninguno por desbloquear."
+                  : `Llevas el ${pctTotal}\u00a0% de tu colección. Te ${total - done === 1 ? "falta" : "faltan"} ${total - done}.`}
+              </p>
             </div>
-          )}
+
+            {/* La racha, medida siempre con la de HOY: con el récord salían dos cifras distintas. */}
+            <div className="lo-bloque">
+              <span className="dn-rotulo">Tu racha</span>
+              <div className="lo-racha">
+                <strong className="dn-numero dn-numero--grande">{streak} <small>{streak === 1 ? "día seguido" : "días seguidos"}</small></strong>
+                {semana ? (
+                  <RachaSemana dias={semana} etiqueta="Tu racha en los últimos siete días" />
+                ) : (
+                  <ol className="rs is-cargando" aria-hidden="true">
+                    {Array.from({ length: 7 }, (_, i) => <li key={i} className="rs-dia" />)}
+                  </ol>
+                )}
+              </div>
+              <p className="dn-detalle">
+                Récord: {maxStreak} {maxStreak === 1 ? "día" : "días"}
+                {featured && <span className="lo-destacado"> · <Star size={14} fill="currentColor" aria-hidden="true" /> Perfil destacado</span>}
+              </p>
+              <p className="dn-detalle">
+                {streakGoal
+                  ? <>Siguiente logro: <b>{streakGoal.label}</b>. Te {daysLeft === 1 ? "falta" : "faltan"} {daysLeft} {daysLeft === 1 ? "día" : "días"}.</>
+                  : "Tienes todos los logros de racha. Mantenerla sigue sumando días a tu récord."}
+              </p>
+            </div>
+          </div>
+
+          <ul className="dn-cifras lo-indice" aria-label="Categorías">
+            {visible.map(c => (
+              <li key={c.id}>
+                <a href={`#logros-${c.id}`}>
+                  <span className="dn-rotulo">{c.title}</span>
+                  <span className="dn-numero">{c.done} <small>de {c.defs.length}</small></span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* ── El súper hito del Diario: la mayor maestría de la web, con su
-          espacio propio (23-11-2026, pedido por el admin). Tinta oscura y oro,
-          como en el diario; cuenta en el Diario de Trading, pero no se repite
-          en su rejilla. ── */}
+      <section className="pb-franja pb-franja--lila" aria-label="Todos los logros">
+        <div className="pb-in dn-pila">
+          {visible.map(c => {
+            // El súper hito cuenta aquí, pero tiene su propia franja: no se repite.
+            const defs = c.defs.filter(b => b.id !== superHito?.id);
+            // Primero los conseguidos; dentro de cada grupo, el orden de siempre.
+            const orden = [...defs.filter(b => isEarned(ids, b)), ...defs.filter(b => !isEarned(ids, b))];
+            return (
+              <section key={c.id} id={`logros-${c.id}`} className="dn-hoja" aria-labelledby={`logros-${c.id}-titulo`}>
+                <div className="lo-categoria">
+                  <header>
+                    <h2 id={`logros-${c.id}-titulo`} className="dn-h2">{c.title}</h2>
+                    <p className="lo-cuenta"><b>{c.done}</b> de {c.defs.length}</p>
+                    <span className="dn-barra" aria-hidden="true"><i style={{ width: `${(c.done / c.defs.length) * 100}%` }} /></span>
+                    <p className="dn-sub">{c.sub}</p>
+                  </header>
+                  <ul className="lo-rejilla">
+                    {orden.map(b => (
+                      <LogroCard key={b.id} badge={b} earned={earned} ids={ids} onAbrir={() => abrir(b.id)} />
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ── El súper hito del Diario, con su espacio propio. ── */}
       {superHito && (
-        <section className={`lgs${superHecho ? " is-hecho" : ""}`} aria-labelledby="lgs-titulo">
-          {/* El fondo: rayos de oro que giran despacio y polvo dorado que sube. */}
-          <span className="lgs-rayos" aria-hidden="true" />
-          <span className="lgs-polvo" aria-hidden="true">
-            {Array.from({ length: 14 }, (_, i) => <i key={i} style={{ "--i": i } as React.CSSProperties} />)}
-          </span>
-
-          <div className="lgs-emblema">
-            {/* La pegatina del súper hito (del admin, 23-11-2026): el trofeo en la
-                cima de las velas, con su corona, su capa y su bandera. */}
-            <Image src="/cuaderno/superhito-pegatina.webp" alt="" width={640} height={678} className="lgs-emblema-dibujo" draggable={false} />
-            {!superHecho && <span className="lgs-candado" aria-hidden="true"><Lock size={18} strokeWidth={3} /></span>}
-          </div>
-
-          <div className="lgs-texto">
-            <span className="lgs-cinta">{superHecho ? "Leyenda de la academia" : "Solo para leyendas"}</span>
-            <span className="lgs-etiqueta">{superHecho ? "Súper hito conseguido" : "El súper hito · la mayor maestría de la web"}</span>
-            <h2 id="lgs-titulo" className="lgs-titulo">
-              Conseguiste <span className="lgs-oro">vivir del trading</span>
-            </h2>
-            <p className="lgs-sub">
-              {superHecho
-                ? "Un año entero viviendo de tu método. Muy pocos llegan aquí, y es tuyo para siempre."
-                : "El reto definitivo del Diario de Trading: un año entero operando con método y en beneficio. Lo que separa a quien prueba de quien vive de esto."}
-            </p>
-            <ul className="lgs-reglas">
-              <li><span className="lgs-regla-cifra">{VIVIR_MONTHS}</span><span>meses seguidos</span></li>
-              <li><span className="lgs-regla-cifra">{VIVIR_MIN_OPS}+</span><span>operaciones cada mes</span></li>
-              <li><span className="lgs-regla-cifra"><TrendingUp className="lgs-regla-icono" size={32} strokeWidth={3} aria-hidden="true" /></span><span>el año en beneficio</span></li>
-              <li><span className="lgs-regla-cifra"><span className="lgs-regla-signo" aria-hidden="true">≤</span><span className="sr-only">como mucho </span>{VIVIR_MAX_RED}</span><span>meses en rojo</span></li>
-            </ul>
-            <div className="lgs-accion">
-              {superHecho ? (
-                <span className="lgs-sello">¡Conseguido!{superFecha ? <small>{dateStr(superFecha)}</small> : null}</span>
-              ) : showDiario ? (
-                <Tecla href="/dashboard/trading#hitos" color="amarillo" tamano="grande">
-                  Empezar mi camino <ArrowRight size={18} strokeWidth={2.8} aria-hidden="true" />
-                </Tecla>
-              ) : (
-                <TeclaPremium href="/premium" tamano="grande" />
+        <section className="pb-franja pb-franja--tinta" aria-labelledby="lo-super-titulo">
+          <div className="pb-in lo-super">
+            <div>
+              <p className="dn-rotulo">{superHecho ? `Súper hito conseguido${superFecha ? ` el ${dateStr(superFecha)}` : ""}` : "El súper hito del Diario de Trading"}</p>
+              <h2 id="lo-super-titulo" className="pb-h2">Conseguiste <span className="pb-color">vivir del trading</span></h2>
+              <p className="dn-sub">
+                {superHecho
+                  ? "Un año entero viviendo de tu método. Muy pocos llegan aquí, y es tuyo para siempre."
+                  : "El reto definitivo: un año entero operando con método y en beneficio. Lo que separa a quien prueba de quien vive de esto."}
+              </p>
+              {!superHecho && (
+                <div className="lo-super-accion">
+                  {showDiario ? <Tecla href="/dashboard/trading#hitos" color="amarillo">Empezar mi camino</Tecla> : <BotonPremium href="/premium" />}
+                </div>
               )}
             </div>
+            <ul className="lo-reglas" aria-label="Lo que pide">
+              <li><b>{VIVIR_MONTHS}</b> meses seguidos, con el año en beneficio</li>
+              <li><b>{VIVIR_MIN_OPS}</b> operaciones o más cada mes</li>
+              <li><b>{VIVIR_MAX_RED}</b> meses en rojo, como mucho</li>
+            </ul>
           </div>
         </section>
       )}
-
-      {visible.map(c => (
-        <section key={c.id} id={`logros-${c.id}`} className={`lg-section tono-${c.color}`} aria-labelledby={`logros-${c.id}-titulo`}>
-          {/* La cabecera de la categoría (23-11-2026): su icono en una tecla de
-              su color, el número a mano, el título grande y, a la derecha, cuántos
-              lleva con su barra. Todo sobre el pastel de la categoría. */}
-          <header className="lg-sechead">
-            <span className="lg-sechead-icono" aria-hidden="true">{c.icon}</span>
-            <div className="lg-sechead-texto">
-              <span className="lg-sechead-num" aria-hidden="true">capítulo {c.num}</span>
-              <h2 id={`logros-${c.id}-titulo`} className="lg-sechead-titulo">{c.title}</h2>
-              <p className="lg-sechead-sub">{c.sub}</p>
-            </div>
-            <div className="lg-sechead-cuenta">
-              <span><b>{c.done}</b> de {c.defs.length}</span>
-              <span className="pn-barra pn-barra--fina"><i style={{ width: `${(c.done / c.defs.length) * 100}%` }} /></span>
-            </div>
-          </header>
-          <div className="lg-grid">
-            {c.defs.filter(b => b.id !== superHito?.id).map((b, i) => (
-              <LogroCard key={b.id} badge={b} ids={ids} indice={i} onAbrir={() => abrir(b.id)} />
-            ))}
-          </div>
-        </section>
-      ))}
 
       {fichaAbierta && (
         <FichaLogro
@@ -489,6 +374,6 @@ export default function Badges({ initialStreak, initialMax, initialFeatured, ini
           onCerrar={cerrarFicha}
         />
       )}
-    </div>
+    </>
   );
 }

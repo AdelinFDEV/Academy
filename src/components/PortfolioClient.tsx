@@ -1,16 +1,14 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo, type ReactNode } from "react";
-import {
-  Plus, Trash2, RefreshCw, Pencil, Check, X, Wallet, Crown, Coins, Layers, PiggyBank,
-  AlertTriangle, TrendingUp, PieChart, ArrowDown,
-} from "lucide-react";
+import { Check, Pencil, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import CifraAnimada from "@/components/CifraAnimada";
 import Tecla from "@/components/cuaderno/Tecla";
-import { SelectorCarteras } from "@/components/PortfoliosTabs";
+import { ExplicaCartera, SelectorCarteras } from "@/components/PortfoliosTabs";
+import VentanaCartera, { VentanaBorrar } from "@/app/portfolio/VentanaCartera";
+import { numero, pctSigno, tono, usd, usdSigno } from "@/app/portfolio/cifras";
 import { sonar } from "@/lib/sonidos";
-import { formatoES } from "@/lib/formato";
 
 interface Position {
   id: string;
@@ -35,7 +33,7 @@ interface Props {
   registro?: ReactNode;
 }
 
-/** El color de marca de cada moneda: su ficha y su tramo en el reparto. */
+/** El color de marca de cada moneda: su punto y su tramo en el reparto. */
 const COIN_COLORS: Record<string, string> = {
   BTC: "#f7931a",
   ETH: "#627eea",
@@ -58,31 +56,11 @@ const COIN_COLORS: Record<string, string> = {
   NEAR: "#00ec97",
 };
 
-/**
- * Colores de reserva para monedas sin color propio, para que no salgan todas
- * iguales: los de la paleta del cuaderno (ESTILO.md), sin el verde ni el rojo
- * de las cifras.
- */
+/** Para las monedas sin color propio, para que no salgan todas iguales. */
 const RESERVA = ["#ff8a1f", "#2fbff5", "#8f7cff", "#2fc488", "#ff6b81", "#ffd23f", "#4f5dff"];
 
 function coinColor(symbol: string, i: number): string {
   return COIN_COLORS[symbol.toUpperCase()] ?? RESERVA[i % RESERVA.length];
-}
-
-/** Siempre con punto de miles: el formato español de serie deja «7500» sin separar. */
-function fmt(n: number, decimals = 2): string {
-  return formatoES(n, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-}
-
-function fmtCurrency(n: number): string {
-  if (Math.abs(n) >= 1000) return `$${fmt(n, 0)}`;
-  if (Math.abs(n) >= 1) return `$${fmt(n, 2)}`;
-  return `$${fmt(n, 4)}`;
-}
-
-/** El porcentaje con su signo delante. Fuera del componente: `CifraAnimada` la necesita estable. */
-function pctSigno(n: number): string {
-  return `${n >= 0 ? "+" : ""}${fmt(n)} %`;
 }
 
 /**
@@ -93,13 +71,10 @@ function pctSigno(n: number): string {
  */
 type Orden = "peso" | "pnl";
 
-const COLUMNAS_ORDEN: { id: Orden; texto: string; Icono: typeof Wallet }[] = [
-  { id: "peso", texto: "Peso", Icono: PieChart },
-  { id: "pnl", texto: "P&L", Icono: TrendingUp },
+const ORDENES: { id: Orden; texto: string }[] = [
+  { id: "peso", texto: "Peso" },
+  { id: "pnl", texto: "P&L" },
 ];
-
-/** Circunferencia de los anillos: r = 15.9155 da 100, así los % son longitudes. */
-const R_DONUT = 15.9155;
 
 const EMPTY_FORM = {
   coin_symbol: "",
@@ -111,28 +86,15 @@ const EMPTY_FORM = {
   notes: "",
 };
 
-/** La ficha redonda de una moneda, en su color de marca. */
-function Moneda({ simbolo, color }: { simbolo: string; color: string }) {
-  return (
-    <span className="pv-moneda-icono" style={{ "--c": color } as React.CSSProperties} aria-hidden="true">
-      {simbolo.slice(0, 4)}
-    </span>
-  );
-}
-
 /**
- * La cartera spot del Portfolio Adelin.
+ * La cartera spot del Portfolio Adelin: el resultado en la franja de tinta;
+ * las destacadas, el reparto y los movimientos en la lila; y las posiciones en
+ * una tabla, que en el móvil pasa a filas (portfolio.css). La página solo la
+ * ve quien es Premium o Admin (`/portfolio` redirige al resto a `/premium`),
+ * así que aquí no hay vista bloqueada.
  *
- * Rehecha el 17-11-2026 con el estilo «Cuaderno de estudio»: la rentabilidad
- * en grande con el color de su signo y las cifras en fichas de papel; la
- * mejor, la peor y la que más pesa con su pegatina; el reparto como un anillo
- * de colores (cada moneda en el suyo) junto al registro de movimientos; y las
- * posiciones como filas de cuaderno, que en el móvil pasan a ser fichas. La
- * página solo la ve quien es Premium o Admin (`/portfolio` redirige al resto a
- * `/premium`), así que aquí no hay vista bloqueada.
- *
- * El formulario de admin y su lógica (la fusión de compras de la misma moneda
- * la decide el servidor) no han cambiado: mismos campos, mismas llamadas.
+ * El admin da de alta, edita y borra desde la propia tabla. La fusión de
+ * compras de la misma moneda la decide el servidor.
  */
 export default function PortfolioClient({ initialPositions, isAdmin, registro }: Props) {
   const router = useRouter();
@@ -149,7 +111,7 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState("");
   // Un borrado que falla lo dice (antes no pasaba nada y no se sabía por qué).
-  const [borrarError, setBorrarError] = useState("");
+  const [aBorrar, setABorrar] = useState<Position | null>(null);
   const [orden, setOrden] = useState<Orden>("peso");
 
   const fetchPrices = useCallback(async (pos: Position[]) => {
@@ -203,7 +165,6 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
   const totalCurrent = filas.reduce((s, f) => s + (f.currentValue ?? f.invested), 0);
   const totalPnl = totalCurrent - totalInvested;
   const totalPnlPct = totalInvested > 0 ? (totalPnl / totalInvested) * 100 : 0;
-  const totalPositive = totalPnl >= 0;
 
   // Peso de cada moneda sobre el valor actual: el reparto y la columna de
   // peso. Ordenadas de más a menos, que es como se lee un reparto.
@@ -230,14 +191,6 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
     return kb - ka;
   });
 
-  // Los tramos del anillo de reparto: cada uno empieza donde acaba el anterior,
-  // con un hueco fino entre ellos, desde arriba.
-  const tramos = pesos.map((f, i) => ({
-    f,
-    largo: Math.max(f.peso - (pesos.length > 1 ? 0.8 : 0), 0.3),
-    desfase: 25 - pesos.slice(0, i).reduce((suma, x) => suma + x.peso, 0),
-  }));
-
   // ── admin CRUD ───────────────────────────────────────────────────
   function openAdd() {
     sonar("abrir");
@@ -248,7 +201,7 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
   }
 
   function openEdit(pos: Position) {
-    if (!showForm) sonar("abrir");
+    sonar("abrir");
     setEditingId(pos.id);
     setForm({
       coin_symbol: pos.coin_symbol,
@@ -261,7 +214,6 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
     });
     setFormError("");
     setShowForm(true);
-    setTimeout(() => document.getElementById("pv-form")?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
   }
 
   /** Cierra el formulario. Suena `cerrar` si lo cierra la persona; tras guardar ya sonó `guardado`. */
@@ -326,476 +278,371 @@ export default function PortfolioClient({ initialPositions, isAdmin, registro }:
     }
   }
 
-  async function deletePosition(id: string) {
-    if (!confirm("¿Eliminar esta posición?")) return;
-    setBorrarError("");
+  async function deletePosition(id: string): Promise<string> {
     const res = await fetch(`/api/portfolio/${id}`, { method: "DELETE" }).catch(() => null);
     if (res?.ok) {
       sonar("borrar");
       setPositions((prev) => prev.filter((p) => p.id !== id));
       router.refresh();
-    } else {
-      sonar("error");
-      setBorrarError(res ? "El servidor no dejó borrarla. Vuelve a intentarlo." : "Sin conexión. Vuelve a intentarlo.");
+      return "";
     }
+    sonar("error");
+    return res ? "El servidor no dejó borrarla. Vuelve a intentarlo." : "Sin conexión. Vuelve a intentarlo.";
   }
 
-  const cargando = <span className="pv-cargando" aria-label="Cargando" />;
-  const tono = (n: number) => (n >= 0 ? "es-sube" : "es-baja");
+  const cargando = <span className="pv-cargando" role="img" aria-label="Cargando" />;
+
+  const botonAnadir = (texto: string) => (
+    <Tecla color="amarillo" tamano="peq" onClick={openAdd}>
+      <Plus size={17} strokeWidth={2.6} aria-hidden="true" /> {texto}
+    </Tecla>
+  );
+
+  const destacadas = !pricesLoading && mejor && peor && mayor ? [
+    { titulo: "Mejor posición", f: mejor },
+    { titulo: "Peor posición", f: peor },
+    { titulo: "Mayor peso", f: mayor },
+  ] : [];
 
   return (
-    <div className="pv-spot">
-      {/* ── El cuadro: selector de carteras, estado en vivo y resumen, en una
-          sola sección (30-11-2026, pedido por el admin) ── */}
-      <section className="pv-cuadro" aria-label="Resumen de la cartera spot">
-      <div className="pv-cuadro-cab">
-      <SelectorCarteras en="spot" />
-      <div className="pv-estado">
-        <span className="pv-vivo">
-          <span className="pv-latido" aria-hidden="true" />
-          En vivo
-          {lastUpdated && (
-            <span className="pv-vivo-hora">
-              · {lastUpdated.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
-            </span>
+    <>
+      {/* ── El resultado ── */}
+      <section className="pb-franja pb-franja--tinta pb-franja--hero" aria-label="Resumen de la cartera spot">
+        <div className="pb-in">
+          <SelectorCarteras en="spot">
+            <div className="pv-estado">
+              <span>
+                En vivo
+                {lastUpdated && ` · ${lastUpdated.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`}
+              </span>
+              <button
+                type="button"
+                className="dn-icono pv-actualizar"
+                onClick={() => { sonar("tecla"); setPricesLoading(true); fetchPrices(positions); }}
+                disabled={pricesLoading}
+                title="Actualizar precios"
+              >
+                <RefreshCw size={16} className={pricesLoading ? "pv-gira" : undefined} aria-hidden="true" />
+                Actualizar
+              </button>
+            </div>
+          </SelectorCarteras>
+
+          {positions.length > 0 ? (
+            <div className="pv-resumen">
+              <div>
+                <h2 className="dn-rotulo">Rentabilidad de la cartera</h2>
+                {/* Mientras llegan los precios no se enseña el resultado: con el
+                    precio de compra como reserva saldría un +0,00 % falso. */}
+                <span className={`dn-numero dn-numero--grande pv-total ${pricesLoading ? "" : tono(totalPnl)}`}>
+                  {pricesLoading ? cargando : <CifraAnimada valor={totalPnlPct} formato={pctSigno} />}
+                </span>
+                <p className="pv-desde">
+                  {pricesLoading ? cargando : <><b>{usdSigno(totalPnl)}</b> desde la compra</>}
+                </p>
+                <ExplicaCartera de="spot" />
+              </div>
+              <dl className="pv-datos">
+                <div>
+                  <dt>Valor actual<small>Lo que vale hoy la cartera</small></dt>
+                  <dd>{pricesLoading ? cargando : <CifraAnimada valor={totalCurrent} formato={usd} />}</dd>
+                </div>
+                <div>
+                  <dt>Invertido<small>Coste de entrada total</small></dt>
+                  <dd>{usd(totalInvested)}</dd>
+                </div>
+                <div>
+                  <dt>
+                    Posiciones
+                    <small>{pricesLoading ? "Calculando…" : `${ganadoras} en ganancias · ${perdedoras} en pérdidas`}</small>
+                  </dt>
+                  <dd>{positions.length}</dd>
+                </div>
+              </dl>
+            </div>
+          ) : (
+            <ExplicaCartera de="spot" />
           )}
-        </span>
-        <Tecla
-          color="blanca"
-          tamano="peq"
-          onClick={() => { setPricesLoading(true); fetchPrices(positions); }}
-          disabled={pricesLoading}
-          title="Actualizar precios"
-        >
-          <RefreshCw size={15} strokeWidth={2.6} className={pricesLoading ? "pv-gira" : ""} aria-hidden="true" />
-          Actualizar
-        </Tecla>
-      </div>
-      </div>
-
-      {/* ── El resumen: la rentabilidad en grande y tres fichas ── */}
-      {positions.length > 0 && (
-          <div className="pv-resumen">
-            <div className={`pv-hoja${pricesLoading ? "" : totalPositive ? " es-sube" : " es-baja"}`}>
-              <span className="pv-hoja-cab">
-                <span className="pv-hoja-ic" aria-hidden="true"><Coins size={22} strokeWidth={2.3} /></span>
-                <span className="pv-etiqueta">Rentabilidad de la cartera</span>
-              </span>
-              {/* Mientras llegan los precios no se enseña el resultado: con el
-                  precio de compra como reserva saldría un +0,00 % falso. */}
-              <span className="pv-grande">
-                {pricesLoading ? cargando : <CifraAnimada valor={totalPnlPct} formato={pctSigno} />}
-              </span>
-              <span className="pv-grande-pie">
-                {pricesLoading ? cargando : (
-                  <>
-                    <b className={`pv-signo ${tono(totalPnl)}`}>
-                      {totalPositive ? "+" : ""}{fmtCurrency(totalPnl)}
-                    </b>{" "}
-                    desde la compra
-                  </>
-                )}
-              </span>
-            </div>
-
-            <div className="pv-datos">
-              <div className="pv-dato pv-dato--menta">
-                <span className="pv-dato-ic" aria-hidden="true"><Wallet size={17} strokeWidth={2.4} /></span>
-                <span className="pv-etiqueta">Valor actual</span>
-                <b>{pricesLoading ? cargando : <CifraAnimada valor={totalCurrent} formato={fmtCurrency} />}</b>
-                <small>Lo que vale hoy la cartera</small>
-              </div>
-              <div className="pv-dato pv-dato--lila">
-                <span className="pv-dato-ic" aria-hidden="true"><PiggyBank size={17} strokeWidth={2.4} /></span>
-                <span className="pv-etiqueta">Invertido</span>
-                <b>{fmtCurrency(totalInvested)}</b>
-                <small>Coste de entrada total</small>
-              </div>
-              <div className="pv-dato pv-dato--cielo">
-                <span className="pv-dato-ic" aria-hidden="true"><Layers size={17} strokeWidth={2.4} /></span>
-                <span className="pv-etiqueta">Posiciones</span>
-                <b>{positions.length}</b>
-                <small>
-                  {pricesLoading ? "Calculando…" : `${ganadoras} en ganancias · ${perdedoras} en pérdidas`}
-                </small>
-              </div>
-            </div>
-          </div>
-      )}
+        </div>
       </section>
 
-      {positions.length > 0 && (
-        <section className="pv-cuadro pv-cuadro--altcoins" aria-labelledby="pv-altcoins-titulo">
-          {/* Las destacadas, el reparto y los movimientos, en un solo cuadro
-              con sus recuadros en pastel (30-11-2026, pedido por el admin). */}
-          <header className="pv-cuadro-cab pv-cuadro-cab--titulo">
-            <div>
-              <span className="pv-etiqueta">Cartera de altcoins</span>
-              <h2 id="pv-altcoins-titulo" className="pv-h2">De un vistazo</h2>
+      {positions.length === 0 ? (
+        <section className="pb-franja">
+          <div className="pb-in dn-pila">
+            <div className="dn-hoja dn-vacio pv-vacio">
+              <h2 className="dn-h2">No hay posiciones todavía</h2>
+              {isAdmin && botonAnadir("Añadir primera posición")}
             </div>
-          </header>
-
-          {/* ── Destacadas: mejor, peor y la que más pesa, con su pegatina ── */}
-          {!pricesLoading && mejor && peor && mayor && (
-            <ul className="pv-destacadas" aria-label="Posiciones destacadas">
-              {[
-                { titulo: "Mejor posición", pegatina: "La mejor", clase: "pv-destacada--menta", f: mejor },
-                { titulo: "Peor posición", pegatina: "La peor", clase: "pv-destacada--coral", f: peor },
-                { titulo: "Mayor peso", pegatina: "La que más pesa", clase: "pv-destacada--amarillo", f: mayor },
-              ].map((d) => (
-                <li key={d.titulo} className={`pv-destacada ${d.clase}`}>
-                  <span className="pv-pegatina-peq" aria-hidden="true">{d.pegatina}</span>
-                  <span className="pv-etiqueta">{d.titulo}</span>
-                  <span className="pv-destacada-moneda">
-                    <Moneda simbolo={d.f.pos.coin_symbol} color={d.f.color} />
-                    <b>{d.f.pos.coin_name}</b>
-                  </span>
-                  {d.titulo === "Mayor peso" ? (
-                    <span className="pv-destacada-cifra">
-                      {fmt(d.f.peso, 1)} %<small>de la cartera</small>
-                    </span>
-                  ) : (
-                    <span className={`pv-destacada-cifra pv-signo ${tono(d.f.pnlPct ?? 0)}`}>
-                      {pctSigno(d.f.pnlPct ?? 0)}
-                      <small>{(d.f.pnl ?? 0) >= 0 ? "+" : ""}{fmtCurrency(d.f.pnl ?? 0)}</small>
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {/* ── El reparto, junto al registro de movimientos ── */}
-          <div className="pv-dos">
-            <section className="pv-reparto" aria-labelledby="pv-reparto-titulo">
-              <header className="pv-bloque-cab">
-                <div>
-                  <span className="pv-etiqueta">Por valor actual</span>
-                  <h2 id="pv-reparto-titulo" className="pv-h2">Reparto de la cartera</h2>
-                </div>
-              </header>
-              <div className="pv-reparto-cuerpo">
-                <div className="pv-donut">
-                  <svg viewBox="0 0 42 42" aria-hidden="true">
-                    <circle cx="21" cy="21" r={R_DONUT} className="pv-donut-fondo" />
-                    {tramos.map((t, i) => (
-                      <circle
-                        key={t.f.pos.id}
-                        cx="21"
-                        cy="21"
-                        r={R_DONUT}
-                        className="pv-donut-tramo"
-                        style={{
-                          "--c": t.f.color,
-                          "--i": i,
-                          strokeDasharray: `${t.largo} ${100 - t.largo}`,
-                          strokeDashoffset: t.desfase,
-                        } as React.CSSProperties}
-                      />
-                    ))}
-                  </svg>
-                  <span className="pv-donut-centro">
-                    <b>{pricesLoading ? "—" : fmtCurrency(totalCurrent)}</b>
-                    <small>{positions.length} {positions.length === 1 ? "moneda" : "monedas"}</small>
-                  </span>
-                </div>
-                <ul className="pv-leyenda">
-                  {pesos.map((f) => (
-                    <li key={f.pos.id} style={{ "--c": f.color } as React.CSSProperties}>
-                      <i aria-hidden="true" />
-                      <b>{f.pos.coin_symbol}</b>
-                      <span className="pv-leyenda-barra"><em style={{ width: `${Math.max(f.peso, 2)}%` }} /></span>
-                      <span className="pv-leyenda-pct">{fmt(f.peso, 1)} %</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-
             {registro}
           </div>
         </section>
-      )}
-
-      {/* ── Las posiciones ── */}
-      {positions.length === 0 ? (
-        <>
-          {registro}
-          <div className="pv-vacio">
-            <span className="pv-vacio-ic" aria-hidden="true"><Wallet size={28} strokeWidth={2.2} /></span>
-            <p>No hay posiciones todavía.</p>
-            {isAdmin && (
-              <Tecla color="menta" onClick={openAdd}>
-                <Plus size={17} strokeWidth={2.8} aria-hidden="true" /> Añadir primera posición
-              </Tecla>
-            )}
-          </div>
-        </>
       ) : (
-        <section className="pv-posiciones pv-cuadro" aria-labelledby="pv-pos-titulo">
-          <header className="pv-bloque-cab">
-            <div>
-              <span className="pv-etiqueta">Cartera de altcoins</span>
-              <h2 id="pv-pos-titulo" className="pv-h2">Las posiciones</h2>
-            </div>
-            <div className="pv-orden" role="group" aria-label="Ordenar las posiciones">
-              <span className="pv-orden-rotulo">Ordenar por</span>
-              {/* Cada criterio con su icono; el elegido, en menta y con la
-                  flecha de «de mayor a menor» (30-11-2026). Ya no se queda
-                  hundido: quedaba más bajo que sus vecinas y la fila se veía
-                  torcida. */}
-              {COLUMNAS_ORDEN.map(({ id, texto, Icono }) => {
-                const es = orden === id;
-                return (
-                  <Tecla
-                    key={id}
-                    tamano="peq"
-                    color={es ? "menta" : "blanca"}
-                    className={`pv-orden-tecla${es ? " is-activa" : ""}`}
-                    aria-pressed={es}
-                    onClick={() => setOrden(id)}
-                  >
-                    <Icono size={15} strokeWidth={2.5} aria-hidden="true" className="pv-orden-ic" />
-                    {texto}
-                    {es && <ArrowDown size={14} strokeWidth={3} aria-label="de mayor a menor" className="pv-orden-flecha" />}
-                  </Tecla>
-                );
-              })}
-            </div>
-          </header>
+        <>
+          {/* ── Las destacadas, el reparto y los movimientos ── */}
+          <section className="pb-franja pb-franja--lila" aria-label="La cartera, de un vistazo">
+            <div className="pb-in dn-pila">
+              {destacadas.length > 0 && (
+                <div className="dn-hoja">
+                  <ul className="dn-cifras pv-destacadas" aria-label="Posiciones destacadas">
+                    {destacadas.map(({ titulo, f }) => (
+                      <li key={titulo}>
+                        <span className="dn-rotulo">{titulo}</span>
+                        <b className="pv-destacada-moneda">{f.pos.coin_name}</b>
+                        {f === mayor && titulo === "Mayor peso" ? (
+                          <>
+                            <span className="dn-numero">{numero(f.peso, 1)} %</span>
+                            <span className="dn-detalle">de la cartera</span>
+                          </>
+                        ) : (
+                          <>
+                            <span className={`dn-numero ${tono(f.pnlPct ?? 0)}`}>{pctSigno(f.pnlPct ?? 0)}</span>
+                            <span className="dn-detalle">{usdSigno(f.pnl ?? 0)}</span>
+                          </>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-          <div className={`pv-libreta${isAdmin ? " con-admin" : ""}`}>
-            {/* La cabecera de columnas solo se ve en pantallas anchas; en cada
-                celda va su rótulo, que el lector de pantalla lee siempre. */}
-            <div className="pv-fila pv-fila--cab" aria-hidden="true">
-              <span>Moneda</span>
-              <span>Compra</span>
-              <span>Hoy</span>
-              <span>Invertido</span>
-              <span>Valor hoy</span>
-              <span>P&amp;L</span>
-              <span>24 h</span>
-              <span>Peso</span>
-              {isAdmin && <span />}
-            </div>
-
-            <ul className="pv-filas">
-              {ordenadas.map((f) => {
-                const positive = f.pnl !== null ? f.pnl >= 0 : null;
-                return (
-                  <li
-                    key={f.pos.id}
-                    className={`pv-fila${pricesLoading || f.currentValue === null ? "" : f.currentValue >= f.invested ? " va-sube" : " va-baja"}`}
-                    style={{ "--c": f.color } as React.CSSProperties}
-                  >
-                    <span className="pv-c pv-c-moneda">
-                      <Moneda simbolo={f.pos.coin_symbol} color={f.color} />
-                      <span className="pv-moneda-texto">
+              <div className="dn-rejilla pv-dos">
+                <section className="dn-hoja pv-reparto-hoja" aria-labelledby="pv-reparto-titulo">
+                  <div className="dn-hoja-cab">
+                    <h2 id="pv-reparto-titulo" className="dn-h2">Reparto de la cartera</h2>
+                  </div>
+                  <div className="pv-reparto" aria-hidden="true">
+                    {pesos.map((f) => (
+                      <i key={f.pos.id} style={{ flexGrow: f.peso, background: f.color }} />
+                    ))}
+                  </div>
+                  <ul className={`dn-filas pv-leyenda${pesos.length > 8 ? " pv-leyenda--doble" : ""}`}>
+                    {pesos.map((f) => (
+                      <li key={f.pos.id}>
+                        <i className="pv-punto" style={{ background: f.color }} aria-hidden="true" />
                         <b>{f.pos.coin_name}</b>
-                        <small>{fmt(f.pos.quantity, f.pos.quantity < 1 ? 6 : 4)} {f.pos.coin_symbol}</small>
-                      </span>
-                    </span>
-                    <span className="pv-c pv-c-compra">
-                      <small className="pv-c-etq">Precio de compra</small>
-                      <span className="es-tenue">{fmtCurrency(f.pos.buy_price)}</span>
-                    </span>
-                    <span className="pv-c pv-c-actual">
-                      <small className="pv-c-etq">Precio actual</small>
-                      <span>{pricesLoading ? cargando : f.currentPrice !== null ? fmtCurrency(f.currentPrice) : "—"}</span>
-                    </span>
-                    <span className="pv-c pv-c-invertido">
-                      <small className="pv-c-etq">Invertido</small>
-                      <span className="es-tenue">{fmtCurrency(f.invested)}</span>
-                    </span>
-                    <span className="pv-c pv-c-valor">
-                      <small className="pv-c-etq">Valor actual</small>
-                      <span className="es-fuerte">
-                        {pricesLoading ? cargando : f.currentValue !== null ? fmtCurrency(f.currentValue) : "—"}
-                      </span>
-                    </span>
-                    <span className="pv-c pv-c-pnl">
-                      <small className="pv-c-etq">P&amp;L</small>
-                      {pricesLoading ? cargando : f.pnl !== null ? (
-                        <span className={`pv-pnl pv-signo ${positive ? "es-sube" : "es-baja"}`}>
-                          <b>{positive ? "+" : ""}{fmt(f.pnlPct ?? 0)} %</b>
-                          <small>{positive ? "+" : ""}{fmtCurrency(f.pnl)}</small>
-                        </span>
-                      ) : <span>—</span>}
-                    </span>
-                    <span className="pv-c pv-c-24h">
-                      <small className="pv-c-etq">24 h</small>
-                      {pricesLoading ? cargando : f.change24h !== null ? (
-                        <span className={`pv-chip-signo ${f.change24h >= 0 ? "es-sube" : "es-baja"}`}>
-                          {f.change24h >= 0 ? "+" : ""}{fmt(f.change24h)} %
-                        </span>
-                      ) : <span>—</span>}
-                    </span>
-                    <span className="pv-c pv-c-peso">
-                      <small className="pv-c-etq">Peso</small>
-                      <span className="pv-peso">
-                        {fmt(f.peso, 1)} %
-                      </span>
-                    </span>
-                    {isAdmin && (
-                      <span className="pv-c-acciones">
-                        <Tecla
-                          color="blanca"
-                          tamano="peq"
-                          icono
-                          onClick={() => openEdit(f.pos)}
-                          title="Editar"
-                          aria-label={`Editar ${f.pos.coin_symbol}`}
+                        <span>{f.pos.coin_symbol}</span>
+                        <strong>{numero(f.peso, 1)} %</strong>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
+                {registro}
+              </div>
+            </div>
+          </section>
+
+          {/* ── Las posiciones ── */}
+          <section className="pb-franja" aria-labelledby="pv-pos-titulo">
+            <div className="pb-in">
+              <div className="dn-hoja-cab">
+                <h2 id="pv-pos-titulo" className="dn-h2">Las posiciones</h2>
+                <div className="dn-acciones">
+                  <div className="pv-orden" role="group" aria-label="Ordenar las posiciones, de mayor a menor">
+                    <span aria-hidden="true">Ordenar por</span>
+                    <div className="dn-conmutador">
+                      {ORDENES.map(({ id, texto }) => (
+                        <button
+                          key={id}
+                          type="button"
+                          aria-pressed={orden === id}
+                          onClick={() => { sonar("elegir"); setOrden(id); }}
                         >
-                          <Pencil size={16} strokeWidth={2.5} aria-hidden="true" />
-                        </Tecla>
-                        <Tecla
-                          color="coral"
-                          tamano="peq"
-                          icono
-                          onClick={() => deletePosition(f.pos.id)}
-                          title="Eliminar"
-                          aria-label={`Eliminar ${f.pos.coin_symbol}`}
-                        >
-                          <Trash2 size={16} strokeWidth={2.5} aria-hidden="true" />
-                        </Tecla>
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
+                          {texto}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  {isAdmin && botonAnadir("Añadir posición")}
+                </div>
+              </div>
+
+
+              {/* Los `role` van a mano: en el móvil las filas dejan de ser
+                  `display: table-row` y el navegador les quitaría el suyo. */}
+              <div className={isAdmin ? "pv-caja-admin" : "dn-tabla-caja"}>
+                <table className="dn-tabla pv-tabla" role="table">
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      <th role="columnheader">Moneda</th>
+                      <th role="columnheader">Compra</th>
+                      <th role="columnheader">Hoy</th>
+                      <th role="columnheader">Invertido</th>
+                      <th role="columnheader">Valor hoy</th>
+                      <th role="columnheader">P&amp;L</th>
+                      <th role="columnheader">24 h</th>
+                      <th role="columnheader">Peso</th>
+                      {isAdmin && <th role="columnheader"><span className="sr-only">Acciones</span></th>}
+                    </tr>
+                  </thead>
+                  <tbody role="rowgroup">
+                    {ordenadas.map((f) => (
+                      <tr key={f.pos.id} role="row">
+                        <td role="cell" className="es-titulo">
+                          <span className="pv-moneda">
+                            <i className="pv-punto" style={{ background: f.color }} aria-hidden="true" />
+                            <span>
+                              <b>{f.pos.coin_name}</b>
+                              <small>{numero(f.pos.quantity, f.pos.quantity < 1 ? 6 : 4)} {f.pos.coin_symbol}</small>
+                            </span>
+                          </span>
+                        </td>
+                        <td role="cell" data-rotulo="Compra">{usd(f.pos.buy_price)}</td>
+                        <td role="cell" data-rotulo="Hoy">
+                          {pricesLoading ? cargando : f.currentPrice !== null ? usd(f.currentPrice) : "—"}
+                        </td>
+                        <td role="cell" data-rotulo="Invertido">{usd(f.invested)}</td>
+                        <td role="cell" className="es-valor">
+                          {pricesLoading ? cargando : f.currentValue !== null ? usd(f.currentValue) : "—"}
+                        </td>
+                        <td role="cell" className="es-resultado">
+                          {pricesLoading ? cargando : f.pnl !== null ? (
+                            <span className={tono(f.pnl)}>
+                              <b>{pctSigno(f.pnlPct ?? 0)}</b>
+                              <small>{usdSigno(f.pnl)}</small>
+                            </span>
+                          ) : "—"}
+                        </td>
+                        <td role="cell" data-rotulo="24 h">
+                          {pricesLoading ? cargando : f.change24h !== null ? (
+                            <span className={tono(f.change24h)}>{pctSigno(f.change24h)}</span>
+                          ) : "—"}
+                        </td>
+                        <td role="cell" data-rotulo="Peso">{numero(f.peso, 1)} %</td>
+                        {isAdmin && (
+                          <td role="cell" className="es-acciones">
+                            <button
+                              type="button"
+                              className="dn-icono"
+                              onClick={() => openEdit(f.pos)}
+                              title="Editar"
+                              aria-label={`Editar ${f.pos.coin_symbol}`}
+                            >
+                              <Pencil size={17} aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              className="dn-icono"
+                              onClick={() => { sonar("abrir"); setABorrar(f.pos); }}
+                              title="Eliminar"
+                              aria-label={`Eliminar ${f.pos.coin_symbol}`}
+                            >
+                              <Trash2 size={17} aria-hidden="true" />
+                            </button>
+                          </td>
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </>
       )}
 
-      {/* ── Panel de admin ── */}
-      {isAdmin && (
-        <section className="pv-admin" aria-label="Panel admin">
-          <div className="pv-admin-cab">
-            <span className="pv-admin-etiqueta">
-              <Crown size={14} strokeWidth={2.5} aria-hidden="true" /> Panel admin
-            </span>
-            {!showForm && (
-              <Tecla color="menta" onClick={openAdd}>
-                <Plus size={17} strokeWidth={2.8} aria-hidden="true" /> Añadir posición
-              </Tecla>
+      {/* ── El formulario del admin ── */}
+      {isAdmin && showForm && (
+        <VentanaCartera titulo={editingId ? "Editar posición" : "Nueva posición"} onCerrar={() => { if (!saving) cancelForm(); }}>
+          <div className="pv-campos">
+            <label className="dn-campo">
+              <span className="dn-campo-rotulo">Símbolo *</span>
+              <input
+                className="dn-entrada" type="text"
+                placeholder="BTC" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false}
+                value={form.coin_symbol}
+                onChange={(e) => setForm((f) => ({ ...f, coin_symbol: e.target.value.toUpperCase() }))}
+              />
+            </label>
+            <label className="dn-campo">
+              <span className="dn-campo-rotulo">Nombre *</span>
+              <input
+                className="dn-entrada" type="text" placeholder="Bitcoin"
+                value={form.coin_name}
+                onChange={(e) => setForm((f) => ({ ...f, coin_name: e.target.value }))}
+              />
+            </label>
+            <label className="dn-campo pv-campo-ancho">
+              <span className="dn-campo-rotulo">CoinGecko ID *</span>
+              <input
+                className="dn-entrada" type="text"
+                placeholder="bitcoin" autoCapitalize="none" autoComplete="off" autoCorrect="off" spellCheck={false}
+                value={form.coingecko_id}
+                onChange={(e) => setForm((f) => ({ ...f, coingecko_id: e.target.value.toLowerCase() }))}
+              />
+              <small>Por ejemplo: bitcoin, ethereum, solana</small>
+            </label>
+            {/* La fusión pasa en el servidor y no se ve venir desde el
+                formulario: se avisa en cuanto el id escrito coincide con una
+                moneda que ya está en cartera. */}
+            {!editingId && yaEnCartera && (
+              <p className="dn-aviso pv-campo-ancho" role="status">
+                <span>
+                  <b>Se sumará a la que ya hay.</b> Ya tienes {yaEnCartera.coin_symbol} en cartera: esta
+                  compra se sumará a esa posición y el precio de compra pasará a ser la media
+                  ponderada de ambas.
+                </span>
+              </p>
             )}
+            <label className="dn-campo">
+              <span className="dn-campo-rotulo">Precio de compra ($) *</span>
+              <input
+                className="dn-entrada" type="number" inputMode="decimal" step="any" placeholder="65000"
+                value={form.buy_price}
+                onChange={(e) => setForm((f) => ({ ...f, buy_price: e.target.value }))}
+              />
+            </label>
+            <label className="dn-campo">
+              <span className="dn-campo-rotulo">Dinero invertido ($) *</span>
+              <input
+                className="dn-entrada" type="number" inputMode="decimal" step="any" placeholder="1000"
+                value={form.invested}
+                onChange={(e) => setForm((f) => ({ ...f, invested: e.target.value }))}
+              />
+            </label>
+            <label className="dn-campo pv-campo-ancho">
+              <span className="dn-campo-rotulo">Fecha de compra *</span>
+              <input
+                className="dn-entrada" type="date"
+                value={form.buy_date}
+                onChange={(e) => setForm((f) => ({ ...f, buy_date: e.target.value }))}
+              />
+            </label>
+            <label className="dn-campo pv-campo-ancho">
+              <span className="dn-campo-rotulo">Notas (opcional)</span>
+              <input
+                className="dn-entrada" type="text" placeholder="DCA mensual, acumulación…"
+                value={form.notes}
+                onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
+              />
+            </label>
           </div>
 
-          {borrarError && (
-            <div className="pv-aviso pv-aviso--coral" role="alert">
-              <span className="pv-aviso-ic" aria-hidden="true"><X size={18} strokeWidth={3} /></span>
-              <span><b>No se pudo eliminar</b>{borrarError}</span>
-            </div>
+          {formError && (
+            <p className="dn-aviso dn-aviso--error pv-aviso" role="alert">
+              <span><b>No se pudo guardar.</b> {formError}</span>
+            </p>
           )}
 
-          {showForm && (
-            <div className="pv-form" id="pv-form">
-              <h3 className="pv-form-titulo">
-                {editingId ? "Editar posición" : "Nueva posición"}
-              </h3>
-              {/* La fusión pasa en el servidor y no se ve venir desde el
-                  formulario: se avisa en cuanto el id escrito coincide con una
-                  moneda que ya está en cartera. */}
-              {!editingId && yaEnCartera && (
-                <div className="pv-aviso pv-aviso--amarillo">
-                  <span className="pv-aviso-ic" aria-hidden="true"><AlertTriangle size={18} strokeWidth={2.6} /></span>
-                  <span>
-                    <b>Se sumará a la que ya hay</b>
-                    Ya tienes {yaEnCartera.coin_symbol} en cartera: esta compra se sumará a esa
-                    posición y el precio de compra pasará a ser la media ponderada de ambas.
-                  </span>
-                </div>
+          <div className="dn-ventana-pie">
+            <Tecla color="blanca" className="pb-tecla-linea" onClick={() => cancelForm()} disabled={saving}>Cancelar</Tecla>
+            <Tecla color="amarillo" onClick={savePosition} disabled={saving}>
+              {saving ? "Guardando…" : (
+                <><Check size={18} strokeWidth={2.6} aria-hidden="true" /> {editingId ? "Guardar cambios" : "Añadir posición"}</>
               )}
-              <div className="pv-form-rejilla">
-                <label className="pv-campo">
-                  <span className="pv-campo-etq">Símbolo *</span>
-                  <input
-                    placeholder="BTC" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false}
-                    value={form.coin_symbol}
-                    onChange={(e) => setForm((f) => ({ ...f, coin_symbol: e.target.value.toUpperCase() }))}
-                  />
-                </label>
-                <label className="pv-campo">
-                  <span className="pv-campo-etq">Nombre *</span>
-                  <input
-                    placeholder="Bitcoin"
-                    value={form.coin_name}
-                    onChange={(e) => setForm((f) => ({ ...f, coin_name: e.target.value }))}
-                  />
-                </label>
-                <label className="pv-campo pv-campo--ancho">
-                  <span className="pv-campo-etq">CoinGecko ID *</span>
-                  <input
-                    placeholder="bitcoin" autoCapitalize="none" autoComplete="off" autoCorrect="off" spellCheck={false}
-                    value={form.coingecko_id}
-                    onChange={(e) => setForm((f) => ({ ...f, coingecko_id: e.target.value.toLowerCase() }))}
-                  />
-                  <span className="pv-campo-ayuda">ej: bitcoin, ethereum, solana</span>
-                </label>
-                <label className="pv-campo">
-                  <span className="pv-campo-etq">Precio de compra (USD) *</span>
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    step="any"
-                    placeholder="65000"
-                    value={form.buy_price}
-                    onChange={(e) => setForm((f) => ({ ...f, buy_price: e.target.value }))}
-                  />
-                </label>
-                <label className="pv-campo">
-                  <span className="pv-campo-etq">Dinero invertido (USD) *</span>
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    step="any"
-                    placeholder="1000"
-                    value={form.invested}
-                    onChange={(e) => setForm((f) => ({ ...f, invested: e.target.value }))}
-                  />
-                </label>
-                <label className="pv-campo">
-                  <span className="pv-campo-etq">Fecha de compra *</span>
-                  <input
-                    type="date"
-                    value={form.buy_date}
-                    onChange={(e) => setForm((f) => ({ ...f, buy_date: e.target.value }))}
-                  />
-                </label>
-                <label className="pv-campo pv-campo--ancho">
-                  <span className="pv-campo-etq">Notas <small>(opcional)</small></span>
-                  <input
-                    placeholder="DCA mensual, acumulación..."
-                    value={form.notes}
-                    onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
-                  />
-                </label>
-              </div>
-
-              {formError && (
-                <div className="pv-aviso pv-aviso--coral" role="alert">
-                  <span className="pv-aviso-ic" aria-hidden="true"><X size={18} strokeWidth={3} /></span>
-                  <span><b>No se pudo guardar</b>{formError}</span>
-                </div>
-              )}
-
-              <div className="pv-form-acciones">
-                <Tecla color="menta" onClick={savePosition} disabled={saving}>
-                  {saving ? "Guardando..." : (
-                    <>
-                      <Check size={17} strokeWidth={2.8} aria-hidden="true" /> {editingId ? "Guardar cambios" : "Añadir posición"}
-                    </>
-                  )}
-                </Tecla>
-                <Tecla color="blanca" onClick={() => cancelForm()} disabled={saving}>
-                  <X size={17} strokeWidth={2.8} aria-hidden="true" /> Cancelar
-                </Tecla>
-              </div>
-            </div>
-          )}
-        </section>
+            </Tecla>
+          </div>
+        </VentanaCartera>
       )}
-    </div>
+
+      {aBorrar && (
+        <VentanaBorrar
+          titulo={`¿Eliminar ${aBorrar.coin_name}?`}
+          texto="La posición sale de la cartera y no se puede deshacer."
+          onBorrar={() => deletePosition(aBorrar.id)}
+          onCerrar={() => setABorrar(null)}
+        />
+      )}
+    </>
   );
 }

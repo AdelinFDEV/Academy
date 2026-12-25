@@ -10,8 +10,6 @@ import { sonar } from "@/lib/sonidos";
  * «Rehacer el curso» para mejorar la nota. Pide confirmación antes, porque
  * borra el progreso y las notas de los módulos de ese curso (el certificado se
  * conserva hasta que se apruebe otra vez el final). Ver api/cursos/rehacer.
- *
- * La confirmación es un aviso amarillo (riesgo) del sistema de diseño.
  */
 export default function BotonRehacer({ curso, notaActual }: { curso: string; notaActual: string }) {
   const router = useRouter();
@@ -43,28 +41,32 @@ export default function BotonRehacer({ curso, notaActual }: { curso: string; not
 
   if (!confirmando) {
     return (
-      <div className="aula-rehacer">
-        <Tecla color="blanca" tamano="peq" onClick={() => { sonar("abrir"); setConfirmando(true); }}>
-          <RotateCcw size={15} strokeWidth={2.6} aria-hidden="true" /> Rehacer el curso para mejorar tu nota
+      <div className="dn-hoja au-rehacer">
+        <div>
+          <h2 className="dn-h3">¿Quieres mejorar tu nota?</h2>
+          <p className="dn-sub">Puedes rehacer el curso desde el principio sin perder tu certificado.</p>
+        </div>
+        <Tecla color="blanca" className="pb-tecla-linea" tamano="peq" onClick={() => { sonar("abrir"); setConfirmando(true); }}>
+          <RotateCcw size={15} strokeWidth={2.6} aria-hidden="true" /> Rehacer el curso
         </Tecla>
       </div>
     );
   }
 
   return (
-    <div className="aula-rehacer-confirmar" role="alertdialog" aria-labelledby="aula-rehacer-titulo">
-      <p id="aula-rehacer-titulo" className="aula-rehacer-titulo">¿Rehacer el curso desde el principio?</p>
-      <ul className="aula-rehacer-lista">
+    <div className="dn-hoja" role="alertdialog" aria-labelledby="au-rehacer-titulo">
+      <h2 id="au-rehacer-titulo" className="dn-h2">¿Rehacer el curso desde el principio?</h2>
+      <ul className="au-lista">
         <li>Se borran tus lecciones completadas y las notas de los exámenes de este curso. Los módulos vuelven a abrirse de uno en uno.</li>
         <li>Tu certificado <strong>sigue siendo tuyo</strong>, con su código y su nota actual ({notaActual}), mientras lo rehaces.</li>
         <li>Al aprobar de nuevo el examen final, el certificado se actualiza con la <strong>nueva nota, aunque sea más baja</strong>, y conserva el mismo código.</li>
       </ul>
-      {error && <p className="aula-error" role="alert">{error}</p>}
-      <div className="aula-rehacer-acciones">
-        <Tecla color="blanca" tamano="peq" onClick={() => { sonar("cerrar"); setConfirmando(false); }} disabled={enviando}>
+      {error && <p className="au-error" role="alert">{error}</p>}
+      <div className="dn-acciones">
+        <Tecla color="blanca" className="pb-tecla-linea" tamano="peq" onClick={() => { sonar("cerrar"); setConfirmando(false); }} disabled={enviando}>
           Cancelar
         </Tecla>
-        <Tecla color="coral" tamano="peq" onClick={rehacer} disabled={enviando}>
+        <Tecla color="tinta" tamano="peq" onClick={rehacer} disabled={enviando}>
           <RotateCcw size={15} strokeWidth={2.6} aria-hidden="true" /> {enviando ? "Reiniciando…" : "Sí, rehacer el curso"}
         </Tecla>
       </div>

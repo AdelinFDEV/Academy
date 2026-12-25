@@ -53,7 +53,7 @@ export default async function NotFound() {
           <div className="pb-in">
             <div className="pe-hero">
               <div className="pe-texto">
-                <p className="pe-sello">Error 404</p>
+                <p className="pb-sello">Error 404</p>
                 <h1 className="pb-h1">
                   Esta página <span className="pb-color pe-linea">no existe</span>
                 </h1>

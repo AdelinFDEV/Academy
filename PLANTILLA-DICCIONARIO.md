@@ -147,7 +147,7 @@ Cuatro que casi siempre aplican:
 
 ## 5 · Las piezas visuales
 
-El vocabulario completo, con el marcado listo para copiar, está en el **anexo** al final de este archivo. Vivía en `/admin/posts-instrucciones`, retirada con las entradas el 10-10-2026; los estilos `.prose-*` siguen en `globals.css`.
+El vocabulario completo, con el marcado listo para copiar, está en el **anexo** al final de este archivo. Vivía en `/admin/posts-instrucciones`, retirada con las entradas el 10-10-2026; los estilos `.prose-*` están en `src/app/glosario/[termino]/ficha.css`.
 
 `prose-resumen` · `prose-vs` · `prose-chart` · `prose-dato` · `prose-hitos` · `prose-pasos` · `prose-callout` · `prose-table`
 
@@ -155,7 +155,7 @@ El vocabulario completo, con el marcado listo para copiar, está en el **anexo**
 
 **La regla que las gobierna: si el bloque no dice nada que el párrafo no diga ya, sobra.** Estructuran, no decoran.
 
-**Las marcas de estudio** (rotulador, pósits, símbolos al margen) siguen [`ESTILO.md`](./ESTILO.md), «Las marcas de estudio en TODOS los textos explicativos». En la ficha no se escriben a mano: las pone `MarcasEstudio` por estructura (el resumen y los avisos como pósits, la primera negrita de cada apartado con rotulador, la cifra de `prose-dato` recuadrada, los pasos con su aro…), así que basta con usar bien las piezas de arriba y poner en `<strong>` la idea clave de cada apartado.
+**Pon en `<strong>` la idea clave de cada apartado.** El diseño de la ficha sale solo de las piezas de arriba: no lleva rotulador, pósits ni símbolos dibujados (retirados el 25-12-2026).
 
 Y una que costó un rehacer: **grafica la diferencia, no el total.** El primer gráfico de `exchange` comparaba «lo que queda de 1.000 €» con comisiones del 1,5 %, 0,5 % y 0,1 %: las tres barras salían casi idénticas —98,5 / 99,5 / 99,9— y escondían justo lo que se quería enseñar. Graficando el coste —15 € / 5 € / 1 €— se ve de un vistazo.
 
@@ -225,7 +225,7 @@ Los tres en verde. Y mirar la página de verdad: hay cosas que solo se ven ahí 
 
 ## Anexo · El marcado de las piezas visuales
 
-Todo va dentro del HTML de `extended`. Los estilos viven en `globals.css` (`.prose-content` y las clases `.prose-*`); cualquier otra etiqueta se pinta, pero sin estilo propio garantizado. **La regla:** si el bloque no dice nada que el párrafo no diga ya, sobra. Sirven para estructurar, no para decorar.
+Todo va dentro del HTML de `extended`. Los estilos viven en `src/app/glosario/[termino]/ficha.css` (las clases `.prose-*`, bajo `.tf-texto`); cualquier otra etiqueta se pinta, pero sin estilo propio garantizado. **La regla:** si el bloque no dice nada que el párrafo no diga ya, sobra. Sirven para estructurar, no para decorar.
 
 ### Gráfico de barras
 

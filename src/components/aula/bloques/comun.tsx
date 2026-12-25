@@ -1,66 +1,46 @@
 "use client";
 
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from "react";
-import { motion } from "framer-motion";
-import { BarChart3, Gamepad2, HelpCircle, Calculator, Check, X, type LucideIcon } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import { Check, X } from "lucide-react";
 import { sonar } from "@/lib/sonidos";
 
 /**
- * Piezas compartidas por todos los bloques del aula: el marco de tarjeta, las
- * opciones-tecla con su letra, las letras del teclado físico, el «¿está a la
- * vista?» que dispara las animaciones y los formatos de número.
+ * Piezas compartidas por todos los bloques del aula: el marco, las respuestas
+ * con su letra, la corrección, las letras del teclado físico, el «¿está a la
+ * vista?» de los gráficos y los formatos de número.
  *
- * Estilo «Cuaderno de estudio» (17-11-2026): cada bloque es una ficha lavanda
- * sobre la hoja de la lección, con una pestaña del color de su familia
- * (comprobar en lila, minijuego en naranja, calculadora en azul, gráfico en
- * cielo). Las respuestas son teclas con su letra: acierto en menta, fallo en
- * coral, como «Quiz» en disenos/sistema.html.
+ * Lo que se toca va en una caja lila suave, para distinguirlo del texto; un
+ * gráfico, que solo se mira, va entre dos líneas.
  */
 
 export type Clase = "grafico" | "juego" | "pregunta" | "calculadora";
 
-const CLASES: Record<Clase, { icono: LucideIcon; etiqueta: string }> = {
-  grafico: { icono: BarChart3, etiqueta: "Gráfico" },
-  juego: { icono: Gamepad2, etiqueta: "Minijuego" },
-  pregunta: { icono: HelpCircle, etiqueta: "Comprueba" },
-  calculadora: { icono: Calculator, etiqueta: "Calculadora" },
+const ETIQUETA: Record<Clase, string> = {
+  grafico: "Gráfico",
+  juego: "Practica",
+  pregunta: "Comprueba",
+  calculadora: "Calcula",
 };
 
-export function Marco({
-  clase,
-  titulo,
-  subtitulo,
-  children,
-}: {
+export function Marco({ clase, titulo, subtitulo, children }: {
   clase: Clase;
   titulo?: string;
   subtitulo?: string;
   children: ReactNode;
 }) {
-  const { icono: Icono, etiqueta } = CLASES[clase];
   return (
-    <motion.section
-      className={`aula-bloque aula-bloque--${clase}`}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ type: "spring", stiffness: 260, damping: 22 }}
-    >
-      <header className="aula-bloque-head">
-        <span className="aula-bloque-kicker">
-          <Icono size={14} strokeWidth={2.4} aria-hidden="true" />
-          {etiqueta}
-        </span>
-        {titulo && <h3 className="aula-bloque-titulo">{titulo}</h3>}
-        {subtitulo && <p className="aula-bloque-sub">{subtitulo}</p>}
+    <section className={`au-bloque${clase === "grafico" ? " au-bloque--grafico" : ""}`}>
+      <header className="au-bloque-cab">
+        {clase !== "grafico" && <p className="au-bloque-tipo">{ETIQUETA[clase]}</p>}
+        {titulo && <h3 className="au-bloque-titulo">{titulo}</h3>}
+        {subtitulo && <p className="au-bloque-sub">{subtitulo}</p>}
       </header>
       {children}
-    </motion.section>
+    </section>
   );
 }
 
-// ── Las respuestas: teclas con su letra ──────────────────────────────────────
+// ── Las respuestas ───────────────────────────────────────────────────────────
 
 export type EstadoOpcion = "buena" | "mala" | "neutra" | "elegida" | undefined;
 
@@ -68,34 +48,59 @@ export type EstadoOpcion = "buena" | "mala" | "neutra" | "elegida" | undefined;
 export const letra = (i: number) => String.fromCharCode(65 + i);
 
 /**
- * Una respuesta: una tecla blanca con su letra en una teclita. Al contestar,
- * la buena pasa a menta y la fallada a coral; las demás se quedan legibles
- * (`neutra`), nunca transparentes.
+ * Una respuesta: una fila grande con su letra. Al contestar, la buena se marca
+ * en verde y la fallada en coral; las demás se quedan legibles (`neutra`),
+ * nunca transparentes. El clic lo pone SonidosGlobales.
  */
-export function Opcion({
-  marca,
-  estado,
-  pulsada,
-  children,
-  ...boton
-}: {
+export function Opcion({ marca, estado, pulsada, children, ...boton }: {
   marca: string;
   estado?: EstadoOpcion;
   pulsada?: boolean;
   children: ReactNode;
 } & Omit<ComponentPropsWithoutRef<"button">, "className" | "children" | "color">) {
   return (
-    <Tecla
-      color="blanca"
-      ancho
-      className={`aula-opcion${estado ? ` is-${estado}` : ""}${pulsada ? " is-pulsada" : ""}`}
-      {...boton}
-    >
-      <kbd className="aula-opcion-letra" aria-hidden="true">{marca}</kbd>
-      <span className="aula-opcion-texto">{children}</span>
-      {estado === "buena" && <Check className="aula-opcion-ic" size={18} strokeWidth={3} aria-hidden="true" />}
-      {estado === "mala" && <X className="aula-opcion-ic" size={18} strokeWidth={3} aria-hidden="true" />}
-    </Tecla>
+    <button type="button" className={`au-opcion${estado ? ` is-${estado}` : ""}${pulsada ? " is-pulsada" : ""}`} {...boton}>
+      <span className="au-opcion-letra" aria-hidden="true">
+        {estado === "buena" ? <Check size={17} strokeWidth={3.2} /> : estado === "mala" ? <X size={17} strokeWidth={3.2} /> : marca}
+      </span>
+      <span>{children}</span>
+    </button>
+  );
+}
+
+/** La corrección: si está bien o mal, y por qué. */
+export function Correccion({ bien, titulo, children }: { bien: boolean; titulo: string; children?: ReactNode }) {
+  return (
+    <div className={`au-correccion ${bien ? "is-buena" : "is-mala"}`} role="status">
+      <p className="au-correccion-titulo">
+        {bien ? <Check size={18} strokeWidth={3.2} aria-hidden="true" /> : <X size={18} strokeWidth={3.2} aria-hidden="true" />} {titulo}
+      </p>
+      {children}
+    </div>
+  );
+}
+
+/** Los resultados de una calculadora: un rótulo y su cifra. */
+export function Resultados({ datos }: { datos: { rotulo: string; valor: string; signo?: "sube" | "baja" }[] }) {
+  return (
+    <dl className="au-resultados">
+      {datos.map((d) => (
+        <div key={d.rotulo}>
+          <dt>{d.rotulo}</dt>
+          <dd className={d.signo && `dn-${d.signo}`}>{d.valor}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Un campo numérico de una calculadora. */
+export function Campo({ rotulo, ...input }: { rotulo: string } & Omit<ComponentPropsWithoutRef<"input">, "className" | "type">) {
+  return (
+    <label className="dn-campo">
+      <span className="dn-campo-rotulo">{rotulo}</span>
+      <input type="number" inputMode="decimal" min={0} className="dn-entrada" {...input} />
+    </label>
   );
 }
 
@@ -129,7 +134,7 @@ function duenoDeLaLetra(): HTMLElement | null {
 }
 
 /**
- * Las respuestas se pulsan también con el teclado físico (ESTILO.md): cada
+ * Las respuestas se pulsan también con el teclado físico: cada
  * tecla de `teclas` («A», «B»… o «V», «F») elige su opción. La opción se hunde
  * un instante, como si se hubiera pulsado con el dedo, y suena.
  *
@@ -236,7 +241,7 @@ export function barajarFijo<T>(lista: T[], semilla: string): T[] {
 export function BloqueRoto({ bloque, motivo, esAdmin }: { bloque: string; motivo: string; esAdmin: boolean }) {
   if (!esAdmin) return null;
   return (
-    <div className="aula-bloque-roto" role="alert">
+    <div className="au-roto" role="alert">
       <strong>Bloque «{bloque}» no se puede pintar.</strong> {motivo}
       <span> (Solo lo ves tú, como admin.)</span>
     </div>

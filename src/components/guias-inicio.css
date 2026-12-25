@@ -1,6 +1,5 @@
-/* Las guías en la portada para quien entra sin sesión (GuiasInicio.tsx,
-   24-12-2026, rama rediseno-conversion). Con sesión sale
-   la sección de mazos (GuidesHomeSection, home.css). */
+/* Las guías en la portada (GuiasInicio.tsx, 24-12-2026, rama
+   rediseno-conversion): la misma con sesión y sin ella. */
 
 .gi {
   position: relative;
@@ -236,7 +235,7 @@
 
 .gi-fila .guia-portada-img {
   object-position: 100% 50%;
-  scale: 1.05;
+  scale: var(--encuadre, 1.05);
   transform-origin: 100% 50%;
   mix-blend-mode: multiply;
 }

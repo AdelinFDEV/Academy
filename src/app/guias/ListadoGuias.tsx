@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useSyncExternalStore, type ReactNode } from "react";
+import { useMemo, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -57,6 +57,8 @@ export interface GuiaListado {
   /** El nombre del logro que da su quiz. */
   logro: string;
   portada?: string;
+  /** El acercamiento de su miniatura en el móvil (GuideMeta.encuadre). */
+  encuadre?: number;
 }
 
 /** Guías por página: tres filas de tres en el ordenador; ocho con dos columnas o una. */
@@ -187,11 +189,11 @@ export default function ListadoGuias({ guias, niveles, oferta }: {
           se vuelve aquí. */}
       <div className="gu-resumen" id={ANCLA}>
         <div className="gu-chips" role="group" aria-label="Filtrar por nivel">
-          <button type="button" className="gu-chip" aria-pressed={!nivel} onClick={() => ver({ nivel: null })}>
+          <button type="button" className="pb-chip" aria-pressed={!nivel} onClick={() => ver({ nivel: null })}>
             Todas <small>{guias.length}</small>
           </button>
           {niveles.map((n) => (
-            <button key={n.id} type="button" className="gu-chip" aria-pressed={nivel?.id === n.id} onClick={() => ver({ nivel: n.id })}>
+            <button key={n.id} type="button" className="pb-chip" aria-pressed={nivel?.id === n.id} onClick={() => ver({ nivel: n.id })}>
               {n.nombre} <small>{n.guias}</small>
             </button>
           ))}
@@ -222,6 +224,7 @@ export default function ListadoGuias({ guias, niveles, oferta }: {
                     src={g.portada}
                     alt=""
                     fill
+                    style={g.encuadre ? ({ "--encuadre": g.encuadre } as CSSProperties) : undefined}
                     sizes="(max-width: 719px) 180px, (max-width: 1023px) 50vw, (min-width: 2400px) 590px, (min-width: 1900px) 490px, (min-width: 1600px) 440px, 380px"
                     // La primera fila asoma sin bajar en el ordenador: sus
                     // portadas no esperan a que alguien se acerque.
@@ -261,23 +264,23 @@ export default function ListadoGuias({ guias, niveles, oferta }: {
       </ul>
 
       {totalPaginas > 1 && (
-        <nav className="gu-paginas" aria-label="Paginación de las guías">
-          <button type="button" className="gu-pag gu-pag--paso" onClick={() => irAPagina(pagina - 1)} disabled={pagina === 1} aria-label="Página anterior">
+        <nav className="pb-paginas" aria-label="Paginación de las guías">
+          <button type="button" className="pb-pag pb-pag--paso" onClick={() => irAPagina(pagina - 1)} disabled={pagina === 1} aria-label="Página anterior">
             <ChevronLeft size={18} strokeWidth={2.8} aria-hidden="true" />
             <span>Anterior</span>
           </button>
-          <div className="gu-pag-numeros">
+          <div className="pb-pag-numeros">
             {paginas.map((n, i) =>
               n === "…" ? (
-                <span key={`e${i}`} className="gu-pag-elipsis" aria-hidden="true">…</span>
+                <span key={`e${i}`} className="pb-pag-elipsis" aria-hidden="true">…</span>
               ) : (
-                <button key={n} type="button" className="gu-pag" onClick={() => irAPagina(n)} aria-current={n === pagina ? "page" : undefined} aria-label={`Página ${n}`}>
+                <button key={n} type="button" className="pb-pag" onClick={() => irAPagina(n)} aria-current={n === pagina ? "page" : undefined} aria-label={`Página ${n}`}>
                   {n}
                 </button>
               ),
             )}
           </div>
-          <button type="button" className="gu-pag gu-pag--paso" onClick={() => irAPagina(pagina + 1)} disabled={pagina === totalPaginas} aria-label="Página siguiente">
+          <button type="button" className="pb-pag pb-pag--paso" onClick={() => irAPagina(pagina + 1)} disabled={pagina === totalPaginas} aria-label="Página siguiente">
             <span>Siguiente</span>
             <ChevronRight size={18} strokeWidth={2.8} aria-hidden="true" />
           </button>

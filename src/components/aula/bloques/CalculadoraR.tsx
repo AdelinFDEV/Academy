@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Marco, formatear } from "./comun";
+import { Campo, Marco, Resultados, formatear } from "./comun";
 
 /**
  * Calculadora del tamaño de posición: con el capital, el % que se quiere
@@ -45,15 +45,12 @@ export default function CalculadoraR({ datos }: { datos: DatosCalculadoraR }) {
   const multiplo = objetivo > 0 && distancia > 0 ? Math.abs(objetivo - entrada) / distancia : null;
 
   const campo = (etiqueta: string, valor: number, set: (n: number) => void, paso = 1) => (
-    <label className="aula-calc-campo">
-      <span>{etiqueta}</span>
-      <input type="number" inputMode="decimal" min={0} step={paso} value={valor} onChange={(e) => set(num(e.target.value))} />
-    </label>
+    <Campo rotulo={etiqueta} step={paso} value={valor} onChange={(e) => set(num(e.target.value))} />
   );
 
   return (
     <Marco clase="calculadora" titulo={datos.titulo} subtitulo="Primero decides cuánto puedes perder. El tamaño sale solo.">
-      <div className="aula-fifo-campos">
+      <div className="au-campos">
         {campo("Capital de la cuenta (€)", capital, setCapital, 100)}
         {campo("Riesgo por operación (%)", riesgo, setRiesgo, 0.25)}
         {campo("Precio de entrada", entrada, setEntrada)}
@@ -61,19 +58,21 @@ export default function CalculadoraR({ datos }: { datos: DatosCalculadoraR }) {
         {datos.objetivo !== undefined && campo("Objetivo (take-profit)", objetivo, setObjetivo)}
       </div>
 
-      <div className="aula-calc-total aula-calc-total--3">
-        <div><span>1R: lo que pierdes si salta el stop</span><strong>{formatear(Math.round(unR * 100) / 100, "eur")}</strong></div>
-        <div><span>Tamaño de la posición</span><strong>{formatear(Math.round(unidades * 1e6) / 1e6)} uds.</strong></div>
-        <div><span>Valor de la posición</span><strong>{formatear(Math.round(posicion), "eur")}</strong></div>
-      </div>
-      <p className="aula-bloque-nota">
+      <Resultados
+        datos={[
+          { rotulo: "1R: lo que pierdes si salta el stop", valor: formatear(Math.round(unR * 100) / 100, "eur") },
+          { rotulo: "Tamaño de la posición", valor: `${formatear(Math.round(unidades * 1e6) / 1e6)} uds.` },
+          { rotulo: "Valor de la posición", valor: formatear(Math.round(posicion), "eur") },
+        ]}
+      />
+      <p className="au-bloque-nota">
         {veces > 1
           ? `La posición vale ${formatear(Math.round(veces * 10) / 10)} veces tu cuenta: para abrirla haría falta apalancamiento, y aun así solo arriesgas ${formatear(riesgo, "pct")} si respetas el stop.`
           : `La posición usa el ${formatear(Math.round(veces * 1000) / 10, "pct")} de tu cuenta, pero lo que arriesgas es el ${formatear(riesgo, "pct")}: el tamaño lo decide la distancia al stop, no el saldo.`}
         {multiplo !== null && ` Si llega al objetivo, la operación vale ${formatear(Math.round(multiplo * 100) / 100)} R.`}
         {riesgo > 2 && " Arriesgar más del 2 % por operación es lo que el Diario marca como agresivo."}
       </p>
-      {datos.nota && <p className="aula-bloque-nota">{datos.nota}</p>}
+      {datos.nota && <p className="au-bloque-nota">{datos.nota}</p>}
     </Marco>
   );
 }

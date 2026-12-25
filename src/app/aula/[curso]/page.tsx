@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ArrowRight, Clock, CalendarCheck, TrendingUp, TrendingDown, Gauge, Award } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import AulaShell from "@/components/aula/AulaShell";
 import BotonRehacer from "@/components/aula/BotonRehacer";
-import CaminoCurso from "@/components/aula/CaminoCurso";
+import { FilasCierre, FilasModulo } from "@/components/aula/FilasModulo";
 import RitmoSelector from "@/components/aula/RitmoSelector";
 import Tecla from "@/components/cuaderno/Tecla";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
@@ -19,12 +19,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * La portada del curso para el alumno: el mapa del curso.
- *
- * Primera vez: elegir el ritmo. Desde ahí, arriba lo que toca ahora y cuánto
- * lleva (la barra gruesa, cuánto le queda, si va por delante o por detrás de
- * su plan y cuándo terminará a este paso), y debajo EL CAMINO (CaminoCurso):
- * cada lección y cada examen como una parada, con su estado real.
+ * La portada del curso para el alumno. La primera vez, elegir el ritmo. Desde
+ * ahí, arriba lo que toca ahora y cuánto lleva, con su plan (cuánto le queda,
+ * si va por delante o por detrás y cuándo terminará a este paso), y debajo el
+ * temario entero: cada módulo con su nota o su fecha prevista, y sus filas.
  */
 export default async function AulaCursoPage({ params }: Props) {
   const { curso: slug } = await params;
@@ -35,17 +33,19 @@ export default async function AulaCursoPage({ params }: Props) {
   if (!datos.inscripcion) {
     return (
       <AulaShell ctx={ctx} activo={{ inicio: true }}>
-        <section className="aula-hoja aula-bienvenida">
-          <p className="aula-nota-mano">Antes de empezar</p>
-          <h1 className="aula-h1">
-            ¿A qué <span className="fluor">ritmo</span> quieres hacer el curso?
-          </h1>
-          <p className="aula-lead">
-            {curso.modulos.length} módulos, {estado.leccionesTotales} lecciones y {duracion(total)} en total, exámenes
-            incluidos. Elige cuántas horas a la semana le dedicas y te armamos un cronograma. Si te adelantas o te
-            retrasas, se recalcula solo.
-          </p>
-          <RitmoSelector curso={slug} minutosTotales={total} />
+        <section className="pb-franja pb-franja--tinta">
+          <div className="pb-in">
+            <p className="au-sobre">{curso.curso.titulo}</p>
+            <h1 className="dn-h1">¿A qué <span className="pb-color">ritmo</span> quieres hacer el curso?</h1>
+            <p className="pb-lead pb-suave">
+              {curso.modulos.length} módulos, {estado.leccionesTotales} lecciones y {duracion(total)} en total, exámenes
+              incluidos. Elige cuántas horas a la semana le dedicas y te armamos un cronograma. Si te adelantas o te
+              retrasas, se recalcula solo.
+            </p>
+          </div>
+        </section>
+        <section className="pb-franja pb-franja--lila">
+          <div className="pb-in"><RitmoSelector curso={slug} minutosTotales={total} /></div>
         </section>
       </AulaShell>
     );
@@ -64,10 +64,11 @@ export default async function AulaCursoPage({ params }: Props) {
   const desfase = plan.desfaseDias;
 
   const continuar =
-    s?.tipo === "leccion" ? { href: `/aula/${slug}/${s.slug}`, titulo: s.titulo, tipo: `Módulo ${s.moduloOrden} · Lección` }
-      : s?.tipo === "examen" ? { href: `/aula/${slug}/examen/${s.moduloOrden}`, titulo: `Examen: ${s.titulo}`, tipo: `Módulo ${s.moduloOrden}` }
-        : s?.tipo === "final" ? { href: `/aula/${slug}/examen/final`, titulo: "Examen final", tipo: "Último paso" }
+    s?.tipo === "leccion" ? { href: `/aula/${slug}/${s.slug}`, titulo: s.titulo, donde: `Módulo ${s.moduloOrden}` }
+      : s?.tipo === "examen" ? { href: `/aula/${slug}/examen/${s.moduloOrden}`, titulo: `Examen: ${s.titulo}`, donde: `Módulo ${s.moduloOrden}` }
+        : s?.tipo === "final" ? { href: `/aula/${slug}/examen/final`, titulo: "Examen final", donde: "Último paso" }
           : null;
+  const situacion = rehaciendo ? "Rehaciendo el curso" : estado.leccionesHechas === 0 ? "Todo listo para empezar" : "Sigue donde lo dejaste";
 
   const examenesTotales = estado.modulos.length + 1;
   const examenesAprobados =
@@ -75,109 +76,131 @@ export default async function AulaCursoPage({ params }: Props) {
 
   return (
     <AulaShell ctx={ctx} activo={{ inicio: true }}>
-      <section className="aula-hoja aula-portada">
-        <div className="aula-portada-texto">
-          <p className="aula-nota-mano">{curso.curso.titulo}</p>
-          <h1 className="aula-h1">
-            {terminado ? (
-              <>Curso <span className="fluor">terminado</span></>
-            ) : rehaciendo ? (
-              <>Rehaciendo <span className="fluor">el curso</span></>
-            ) : estado.leccionesHechas === 0 ? (
-              <>Todo listo para <span className="fluor">empezar</span></>
-            ) : (
-              <>Sigue donde <span className="fluor">lo dejaste</span></>
-            )}
-          </h1>
-          {rehaciendo && datos.certificado && (
-            <p className="aula-lead">
-              Tu certificado sigue vigente con su nota actual ({formatoNota(datos.certificado.nota_final)}). Cuando
-              apruebes de nuevo el examen final, se actualizará con la nueva nota, aunque sea más baja, y conservará el
-              mismo código.
-            </p>
-          )}
+      <section className="pb-franja pb-franja--tinta">
+        <div className="pb-in">
+          <div className="au-hero">
+            <h1 className="dn-h1 au-hero-titulo">{curso.curso.titulo}</h1>
+            <div className="au-hero-paso">
+              {terminado && datos.certificado ? (
+                <>
+                  <p className="au-sobre">Curso terminado</p>
+                  <p className="au-hero-siguiente">Tu certificado y el logro «{curso.curso.logro}» ya son tuyos</p>
+                  <Tecla href={`/aula/${slug}/certificado`} color="amarillo">
+                    Ver mi certificado <ArrowRight size={20} strokeWidth={2.6} aria-hidden="true" />
+                  </Tecla>
+                </>
+              ) : continuar ? (
+                <>
+                  <p className="au-sobre">{situacion} · {continuar.donde}</p>
+                  <p className="au-hero-siguiente">{continuar.titulo}</p>
+                  <Tecla href={continuar.href} color="amarillo">
+                    {estado.leccionesHechas === 0 ? "Empezar" : "Continuar"} <ArrowRight size={20} strokeWidth={2.6} aria-hidden="true" />
+                  </Tecla>
+                </>
+              ) : (
+                <p className="au-sobre">{situacion}</p>
+              )}
+              {rehaciendo && datos.certificado && (
+                <p className="au-hero-nota">
+                  Tu certificado sigue vigente con su nota actual ({formatoNota(datos.certificado.nota_final)}). Cuando
+                  apruebes de nuevo el examen final, se actualizará con la nueva nota, aunque sea más baja, y conservará
+                  el mismo código.
+                </p>
+              )}
+            </div>
 
-          {continuar && (
-            <div className="aula-siguiente">
-              <span className="aula-siguiente-tipo">{continuar.tipo}</span>
-              <span className="aula-siguiente-titulo">{continuar.titulo}</span>
-              <Tecla href={continuar.href} tamano="grande">
-                {estado.leccionesHechas === 0 ? "Empezar" : "Continuar"} <ArrowRight size={20} strokeWidth={2.6} aria-hidden="true" />
-              </Tecla>
+            <div className="au-hero-avance">
+              <span className="dn-rotulo">{terminado ? "Nota final" : "Completado"}</span>
+              <strong className="dn-numero dn-numero--grande">
+                {terminado && datos.certificado ? formatoNota(datos.certificado.nota_final) : `${estado.porcentaje} %`}
+              </strong>
+              <span className="dn-barra" role="img" aria-label={`${estado.porcentaje} % del curso completado`}>
+                <i style={{ width: `${estado.porcentaje}%` }} />
+              </span>
+              <span className="dn-detalle">
+                {estado.leccionesHechas} de {estado.leccionesTotales} lecciones · {examenesAprobados} de {examenesTotales} exámenes aprobados
+              </span>
             </div>
+          </div>
+
+          {!terminado && (
+            <ul className="dn-cifras au-ritmo-cifras" aria-label="Tu ritmo">
+              <li><span className="dn-rotulo">Te quedan</span><strong className="dn-numero">{duracion(plan.minutosRestantes)}</strong></li>
+              <li>
+                <span className="dn-rotulo">{desfase === 0 ? "Con tu plan" : desfase > 0 ? "Por delante de tu plan" : "Por detrás de tu plan"}</span>
+                <strong className="dn-numero">{desfase === 0 ? "Al día" : `${Math.abs(desfase)} ${Math.abs(desfase) === 1 ? "día" : "días"}`}</strong>
+              </li>
+              <li><span className="dn-rotulo">Tu ritmo a la semana</span><strong className="dn-numero">{duracion(datos.inscripcion.minutos_semana)}</strong></li>
+              <li><span className="dn-rotulo">A este paso terminas el</span><strong className="dn-numero">{fechaLarga(plan.finEstimado)}</strong></li>
+            </ul>
           )}
-          {terminado && datos.certificado && (
-            <div className="aula-siguiente aula-siguiente--cert">
-              <span className="aula-siguiente-tipo">Nota final {formatoNota(datos.certificado.nota_final)}</span>
-              <span className="aula-siguiente-titulo">Tu certificado y el logro «{curso.curso.logro}»</span>
-              <Tecla href={`/aula/${slug}/certificado`} color="amarillo" tamano="grande">
-                <Award size={20} aria-hidden="true" /> Ver tu certificado
-              </Tecla>
+        </div>
+      </section>
+
+      <section className="pb-franja" aria-labelledby="au-temario">
+        <div className="pb-in">
+          <h2 id="au-temario" className="pb-h2">Temario</h2>
+          <p className="dn-sub">
+            Empezaste el {fechaLarga(new Date(datos.inscripcion.created_at))}. A tu ritmo, el plan termina el {fechaLarga(plan.finPlaneado)}.
+          </p>
+          {estado.modulos.map((e) => {
+            const { modulo, desbloqueado, hechas, examen } = e;
+            const hito = plan.hitos.find((h) => h.moduloOrden === modulo.orden);
+            return (
+              <section key={modulo.id} className="au-modulo" aria-labelledby={`au-modulo-${modulo.orden}`}>
+                <div>
+                  <p className="au-modulo-num">Módulo {modulo.orden}</p>
+                  <h3 id={`au-modulo-${modulo.orden}`} className="dn-h2">{modulo.titulo}</h3>
+                  {modulo.descripcion && <p className="dn-sub">{modulo.descripcion}</p>}
+                  <p className="au-modulo-estado">
+                    {examen.tipo === "aprobado" ? (
+                      <span className="dn-chip dn-chip--sube">Aprobado con un {formatoNota(examen.nota)}</span>
+                    ) : (
+                      <>
+                        <span className="dn-chip">{desbloqueado ? `${hechas} de ${modulo.lecciones.length} lecciones` : "Bloqueado"}</span>
+                        {hito && <span>Previsto para el {fechaLarga(hito.fecha)}</span>}
+                      </>
+                    )}
+                  </p>
+                </div>
+                <FilasModulo ctx={ctx} e={e} activo={{ inicio: true }} />
+              </section>
+            );
+          })}
+          <section className="au-modulo" aria-labelledby="au-cierre">
+            <div>
+              <p className="au-modulo-num">Para terminar</p>
+              <h3 id="au-cierre" className="dn-h2">Examen final y certificado</h3>
+              <p className="dn-sub">
+                Al aprobarlo ganas el logro «{curso.curso.logro}». La nota del certificado es un 40 % la media de los
+                módulos y un 60 % el examen final.
+              </p>
+              <p className="au-modulo-estado">
+                {datos.certificado
+                  ? <span className="dn-chip dn-chip--sube">Nota final: {formatoNota(datos.certificado.nota_final)}</span>
+                  : <span>Previsto para el {fechaLarga(plan.finPlaneado)}</span>}
+              </p>
             </div>
-          )}
+            <FilasCierre ctx={ctx} activo={{ inicio: true }} />
+          </section>
+        </div>
+      </section>
+
+      <section className="pb-franja pb-franja--lila">
+        <div className="pb-in dn-pila">
           {terminado && datos.certificado && (
             <BotonRehacer curso={slug} notaActual={formatoNota(datos.certificado.nota_final)} />
           )}
-        </div>
-
-        <div className="aula-avance">
-          <p className="aula-avance-cifra">
-            <strong>{estado.porcentaje} %</strong>
-            <span>completado</span>
-          </p>
-          <span className="aula-barra aula-barra--gruesa" role="img" aria-label={`${estado.porcentaje} % del curso completado`}>
-            <i style={{ width: `${estado.porcentaje}%` }} />
-          </span>
-          <ul className="aula-avance-cuentas">
-            <li><b>{estado.leccionesHechas}</b> de {estado.leccionesTotales} lecciones</li>
-            <li><b>{examenesAprobados}</b> de {examenesTotales} exámenes aprobados</li>
-          </ul>
+          <details className="dn-hoja au-cambiar">
+            <summary>
+              <span className="dn-h3">Cambiar mi ritmo</span>
+              <span className="dn-detalle">Ahora, {duracion(datos.inscripcion.minutos_semana)} a la semana</span>
+            </summary>
+            <RitmoSelector curso={slug} minutosTotales={plan.minutosRestantes} actual={datos.inscripcion.minutos_semana} textoBoton="Guardar el nuevo ritmo" />
+          </details>
+          <DisclaimerRiesgo variante={curso.curso.aviso} />
         </div>
       </section>
-
-      {!terminado && (
-        <section className="aula-stats" aria-label="Tu ritmo">
-          <div className="aula-stat">
-            <span className="aula-stat-ic aula-stat-ic--cielo"><Clock size={18} aria-hidden="true" /></span>
-            <span className="aula-stat-valor">{duracion(plan.minutosRestantes)}</span>
-            <span className="aula-stat-label">te quedan</span>
-          </div>
-          <div className={`aula-stat${desfase < 0 ? " is-retraso" : desfase > 0 ? " is-adelanto" : ""}`}>
-            <span className={`aula-stat-ic ${desfase < 0 ? "aula-stat-ic--coral" : "aula-stat-ic--menta"}`}>
-              {desfase < 0 ? <TrendingDown size={18} aria-hidden="true" /> : <TrendingUp size={18} aria-hidden="true" />}
-            </span>
-            <span className="aula-stat-valor">
-              {desfase === 0 ? "Al día" : `${desfase > 0 ? "+" : "−"}${Math.abs(desfase)} ${Math.abs(desfase) === 1 ? "día" : "días"}`}
-            </span>
-            <span className="aula-stat-label">{desfase < 0 ? "por detrás de tu plan" : desfase > 0 ? "por delante de tu plan" : "con tu plan"}</span>
-          </div>
-          <div className="aula-stat">
-            <span className="aula-stat-ic aula-stat-ic--lila"><CalendarCheck size={18} aria-hidden="true" /></span>
-            <span className="aula-stat-valor">{fechaLarga(plan.finEstimado)}</span>
-            <span className="aula-stat-label">terminarás a este paso</span>
-          </div>
-          <div className="aula-stat">
-            <span className="aula-stat-ic aula-stat-ic--naranja"><Gauge size={18} aria-hidden="true" /></span>
-            <span className="aula-stat-valor">{duracion(datos.inscripcion.minutos_semana)}</span>
-            <span className="aula-stat-label">por semana</span>
-          </div>
-        </section>
-      )}
-
-      <section className="aula-seccion" aria-labelledby="aula-camino-titulo">
-        <h2 id="aula-camino-titulo" className="aula-h2">Tu camino</h2>
-        <p className="aula-seccion-sub">
-          Empezaste el {fechaLarga(new Date(datos.inscripcion.created_at))}. A tu ritmo, el plan termina el {fechaLarga(plan.finPlaneado)}.
-        </p>
-        <CaminoCurso ctx={ctx} plan={plan} />
-      </section>
-
-      <details className="aula-hoja aula-cambiar-ritmo">
-        <summary className="tecla tecla--blanca tecla--peq">Cambiar mi ritmo</summary>
-        <RitmoSelector curso={slug} minutosTotales={plan.minutosRestantes} actual={datos.inscripcion.minutos_semana} textoBoton="Guardar el nuevo ritmo" />
-      </details>
-
-      <DisclaimerRiesgo variante={curso.curso.aviso} />
     </AulaShell>
   );
 }

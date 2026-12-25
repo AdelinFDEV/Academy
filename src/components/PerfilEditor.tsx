@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Crown, Loader2, AtSign } from "lucide-react";
 import AvatarUsuario from "@/components/AvatarUsuario";
 import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
@@ -85,112 +84,89 @@ export default function PerfilEditor({
 
   const aliasVista = limpio && !problema ? limpio : aliasInicial || "tu_alias";
 
+  // La foto real del admin solo se le ofrece a él (ver AVATAR_ADMIN). La última, sin foto: su inicial.
+  const fotos: { id: string | null; nombre: string }[] = [
+    ...(esAdmin ? [AVATAR_ADMIN, ...AVATARES] : AVATARES),
+    { id: null, nombre: "Inicial" },
+  ];
+  const avisoAlias = !!problema || (cambiaIdentidad && bloqueadoPorPlazo);
+
   return (
-    <div className="pn-hoja mp-editor">
-      <div className="mp-editor-campos">
-        {/* ── La foto ── */}
-        <fieldset className="mp-campo" disabled={!activo}>
-          <legend className="mp-campo-titulo">Foto de perfil</legend>
-          <div className="mp-fotos" role="radiogroup" aria-label="Foto de perfil">
-            {/* La foto real del admin solo se le ofrece a él (ver AVATAR_ADMIN). */}
-            {(esAdmin ? [AVATAR_ADMIN, ...AVATARES] : AVATARES).map((v) => {
-              const elegida = avatar === v.id;
-              return (
-                <Tecla
-                  key={v.id}
-                  color={elegida ? "menta" : "blanca"}
+    <div className="dn-hoja">
+      <div className="pf-editor">
+        <div className="pf-campos">
+          {/* ── La foto ── */}
+          <fieldset className="pf-foto-campo" disabled={!activo}>
+            <legend>Foto de perfil</legend>
+            <div className="pf-fotos" role="radiogroup" aria-label="Foto de perfil">
+              {fotos.map((v) => (
+                <button
+                  key={v.id ?? "inicial"}
+                  type="button"
                   role="radio"
-                  aria-checked={elegida}
-                  className={`mp-foto${elegida ? " is-elegida" : ""}`}
-                  onClick={() => { setAvatar(v.id); setEstado({ tipo: "nada" }); }}
+                  aria-checked={avatar === v.id}
+                  className="pf-opcion"
+                  onClick={() => { sonar("elegir"); setAvatar(v.id); setEstado({ tipo: "nada" }); }}
                 >
-                  <span className="mp-foto-marco">
-                    <AvatarUsuario avatar={v.id} inicial={inicial} className="mp-foto-img" />
-                    {elegida && <span className="mp-foto-check" aria-hidden="true"><Check size={11} strokeWidth={3.4} /></span>}
-                  </span>
-                  <span className="mp-foto-nombre">{v.nombre}</span>
-                </Tecla>
-              );
-            })}
-            <Tecla
-              color={avatar === null ? "menta" : "blanca"}
-              role="radio"
-              aria-checked={avatar === null}
-              className={`mp-foto${avatar === null ? " is-elegida" : ""}`}
-              onClick={() => { setAvatar(null); setEstado({ tipo: "nada" }); }}
-            >
-              <span className="mp-foto-marco">
-                <AvatarUsuario avatar={null} inicial={inicial} className="mp-foto-img mp-foto-inicial" />
-                {avatar === null && <span className="mp-foto-check" aria-hidden="true"><Check size={11} strokeWidth={3.4} /></span>}
-              </span>
-              <span className="mp-foto-nombre">Inicial</span>
-            </Tecla>
-          </div>
-        </fieldset>
+                  <AvatarUsuario avatar={v.id} inicial={inicial} className="pf-opcion-foto" />
+                  {v.nombre}
+                </button>
+              ))}
+            </div>
+          </fieldset>
 
-        {/* ── El alias ── */}
-        <div className="mp-campo">
-          <label className="mp-campo-titulo" htmlFor="mp-alias">Alias</label>
-          <div className={`mp-alias${problema ? " is-error" : ""}`}>
-            <AtSign size={16} aria-hidden="true" />
-            <input
-              id="mp-alias"
-              type="text"
-              inputMode="text"
-              autoComplete="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              maxLength={ALIAS_MAX}
-              placeholder="satoshi_21"
-              value={alias}
-              disabled={!activo}
-              onChange={(e) => { setAlias(e.target.value.replace(/\s/g, "")); setEstado({ tipo: "nada" }); }}
-              aria-describedby="mp-alias-ayuda"
-              aria-invalid={!!problema}
-            />
-            <span className="mp-alias-cuenta">{limpio.length}/{ALIAS_MAX}</span>
+          {/* ── El alias ── */}
+          <div className="dn-campo">
+            <label htmlFor="pf-alias">Alias</label>
+            <div className="pf-alias">
+              <span aria-hidden="true">@</span>
+              <input
+                id="pf-alias"
+                className="dn-entrada"
+                type="text"
+                inputMode="text"
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                maxLength={ALIAS_MAX}
+                placeholder="satoshi_21"
+                value={alias}
+                disabled={!activo}
+                onChange={(e) => { setAlias(e.target.value.replace(/\s/g, "")); setEstado({ tipo: "nada" }); }}
+                aria-describedby="pf-alias-ayuda"
+                aria-invalid={!!problema}
+              />
+              <small>{limpio.length}/{ALIAS_MAX}</small>
+            </div>
+            <small id="pf-alias-ayuda" className={avisoAlias ? "pf-mal" : undefined}>
+              {problema
+                ?? (cambiaIdentidad && bloqueadoPorPlazo
+                  ? `Podrás cambiarlo dentro de ${diasParaCambiar} ${diasParaCambiar === 1 ? "día" : "días"}.`
+                  : tieneAlias
+                    ? "Puedes cambiarlo una vez cada 30 días."
+                    : "De 3 a 20 caracteres: letras sin tilde, números, _ y punto. Único en toda la web.")}
+            </small>
           </div>
-          <p className={`mp-ayuda${problema || (cambiaIdentidad && bloqueadoPorPlazo) ? " is-error" : ""}`} id="mp-alias-ayuda">
-            {problema
-              ?? (cambiaIdentidad && bloqueadoPorPlazo
-                ? `Podrás cambiarlo dentro de ${diasParaCambiar} ${diasParaCambiar === 1 ? "día" : "días"}.`
-                : tieneAlias
-                  ? "Puedes cambiarlo una vez cada 30 días."
-                  : "De 3 a 20 caracteres: letras sin tilde, números, _ y punto. Único en toda la web.")}
-          </p>
         </div>
-      </div>
 
-      {/* ── La vista previa: así te verán en el foro ── */}
-      <div className="mp-vista" aria-label="Vista previa en el foro">
-        <span className="mp-vista-etiqueta">Vista previa en el foro</span>
-        <div className="mp-vista-mensaje">
-          <div className="mp-vista-autor">
-            <AvatarUsuario avatar={avatar} inicial={(aliasVista.charAt(0) || inicial).toUpperCase()} className="mp-vista-foto" />
-            <span className="mp-vista-quien">
-              <span className="mp-vista-alias">@{aliasVista}</span>
-              {esPremium ? (
-                <span className="pn-chip tono-naranja"><Crown size={11} aria-hidden="true" /> Premium{premiumDesde ? ` · desde ${premiumDesde}` : ""}</span>
-              ) : (
-                <span className="pn-chip tono-gris">Miembro</span>
-              )}
-            </span>
-          </div>
-          <span className="mp-vista-linea" />
-          <span className="mp-vista-linea mp-vista-linea--media" />
-          <span className="mp-vista-linea mp-vista-linea--corta" />
+        {/* ── Así te verán en el foro ── */}
+        <div className="pf-vista">
+          <p className="dn-rotulo">Así te verán en el foro</p>
+          <AvatarUsuario avatar={avatar} inicial={(aliasVista.charAt(0) || inicial).toUpperCase()} className="pf-vista-foto" />
+          <b>@{aliasVista}</b>
+          <span className="dn-detalle">{esPremium ? <>Premium{premiumDesde ? ` desde ${premiumDesde}` : ""}</> : "Miembro"}</span>
         </div>
       </div>
 
       {/* ── Guardar ── */}
-      <div className="mp-editor-pie">
-        <span className="mp-estado" role="status" aria-live="polite">
-          {estado.tipo === "ok" && <span className="is-ok"><Check size={14} strokeWidth={3} aria-hidden="true" /> Cambios guardados</span>}
-          {estado.tipo === "error" && <span className="is-error">{estado.texto}</span>}
-          {estado.tipo === "nada" && hayCambios && <span className="is-pendiente">Tienes cambios sin guardar</span>}
+      <div className="pf-pie">
+        <span role="status" aria-live="polite">
+          {estado.tipo === "ok" && <b className="dn-sube">Cambios guardados</b>}
+          {estado.tipo === "error" && <b className="dn-baja">{estado.texto}</b>}
+          {estado.tipo === "nada" && hayCambios && "Tienes cambios sin guardar"}
         </span>
-        <Tecla onClick={guardar} disabled={!puedeGuardar}>
-          {estado.tipo === "guardando" ? <><Loader2 size={15} className="mp-girando" aria-hidden="true" /> Guardando…</> : "Guardar cambios"}
+        <Tecla color="amarillo" onClick={guardar} disabled={!puedeGuardar}>
+          {estado.tipo === "guardando" ? "Guardando…" : "Guardar cambios"}
         </Tecla>
       </div>
     </div>

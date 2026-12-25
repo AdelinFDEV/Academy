@@ -2,12 +2,14 @@
 
 import { useState, useEffect } from "react";
 import Tecla from "@/components/cuaderno/Tecla";
+import { sonar } from "@/lib/sonidos";
 import { createClient } from "@/lib/supabase/client";
-import { ShieldAlert, X } from "lucide-react";
+import { X } from "lucide-react";
 
 const DISMISS_KEY = "2fa_nudge_dismissed_at";
 const SNOOZE_DAYS = 14;
 
+/** El aviso del panel a quien no tiene la verificación en dos pasos. Al cerrarlo, calla 14 días. */
 export default function TwoFactorNudge() {
   const [visible, setVisible] = useState(false);
 
@@ -36,6 +38,7 @@ export default function TwoFactorNudge() {
   }, []);
 
   function dismiss() {
+    sonar("tecla");
     try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch { /* noop */ }
     setVisible(false);
   }
@@ -43,19 +46,13 @@ export default function TwoFactorNudge() {
   if (!visible) return null;
 
   return (
-    <div className="pn-aviso tono-amarillo dash-2fa" role="status">
-      <span className="pn-aviso-ic" aria-hidden="true"><ShieldAlert size={18} strokeWidth={2.4} /></span>
-      <p className="pn-aviso-texto">
-        <b>Protege tu cuenta</b>
-        Tu cuenta no tiene verificación en dos pasos. Actívala para protegerla mejor.
-      </p>
-      <span className="dash-2fa-acciones">
-        <Tecla href="/dashboard/perfil#seguridad" color="amarillo" tamano="peq">
-          Activar 2FA
-        </Tecla>
-        <Tecla color="blanca" tamano="peq" icono onClick={dismiss} aria-label="Recordar más tarde">
-          <X size={16} strokeWidth={2.6} aria-hidden="true" />
-        </Tecla>
+    <div className="dn-aviso" role="status">
+      <p className="pl-2fa"><b>Protege tu cuenta.</b> No tienes la verificación en dos pasos: actívala para que no baste con tu contraseña.</p>
+      <span className="dn-acciones">
+        <Tecla href="/dashboard/perfil#seguridad" color="tinta" tamano="peq">Activar</Tecla>
+        <button type="button" className="dn-icono" onClick={dismiss} aria-label="Recordar más tarde" title="Recordar más tarde">
+          <X size={17} strokeWidth={2.4} aria-hidden="true" />
+        </button>
       </span>
     </div>
   );

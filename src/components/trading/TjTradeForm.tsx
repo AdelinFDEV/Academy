@@ -1,21 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpDown, ArrowUpRight, Brain, Camera, CalendarDays, Check, ChevronDown, ClipboardCheck, Flag, Minus, PenLine, Tag, Target, TrendingDown, TrendingUp, X } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Check, X } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
-import { useGiro } from "@/components/cuaderno/useGiro";
 import { sonar } from "@/lib/sonidos";
 import TjFechaPop from "./TjFechaPop";
 import TjImportePop, { type Sugerencia } from "./TjImportePop";
-import { dateTime, moneyStr, pctStr, pnlStr, ratioStr, toneOf } from "./tjFormat";
+import { dateTime, moneyStr, pctStr, pnlStr, ratioStr } from "./tjFormat";
 import { RISK_LIMIT_PCT, type Direction, type Trade, type TradeResult } from "./tjStats";
 import TjDayJournal from "./TjDayJournal";
 import { fechaKey, type DiaDiario, type DiasMap } from "./tjDias";
 import { SIN_CAPTURAS, TIPOS_CAPTURA, TjCapturasCampo, capturaDe, type CapturasPendientes } from "./TjCapturas";
+import TjVentanita, { TjCampoBoton } from "./TjVentanita";
 import { bloquearScroll, useAjusteTeclado } from "./useVentanaMovil";
 
-/** Las notas: un párrafo breve (30-11-2026). */
 /** Las estrategias: como mucho tres nombres guardados, cortos. */
 const ESTRATEGIAS_MAX = 3;
 const ESTRATEGIA_LARGO = 24;
@@ -33,10 +32,10 @@ interface FormState {
 }
 
 const RESULT_LABEL: Record<TradeResult, string> = { win: "Ganada", loss: "Perdida", breakeven: "Breakeven" };
-const RESULTADOS: { valor: TradeResult; tono: "win" | "loss" | "be"; icono: typeof TrendingUp }[] = [
-  { valor: "win", tono: "win", icono: TrendingUp },
-  { valor: "loss", tono: "loss", icono: TrendingDown },
-  { valor: "breakeven", tono: "be", icono: Minus },
+const RESULTADOS: { valor: TradeResult; tono: string }[] = [
+  { valor: "win", tono: "is-win" },
+  { valor: "loss", tono: "is-loss" },
+  { valor: "breakeven", tono: "" },
 ];
 const DIRECCIONES: { valor: Direction; titulo: string; ayuda: string; icono: typeof ArrowUpRight }[] = [
   { valor: "long", titulo: "Long", ayuda: "Compras: ganas si sube", icono: ArrowUpRight },
@@ -46,12 +45,6 @@ const DIRECCIONES: { valor: Direction; titulo: string; ayuda: string; icono: typ
 /** Los cuatro pares de la ventanita, a un toque (pedido por el admin el 30-11-2026). */
 const PARES = ["BTC/USDT", "ETH/USDT", "SOL/USDT", "XRP/USDT"];
 const NOMBRE_PAR: Record<string, string> = { "BTC/USDT": "Bitcoin", "ETH/USDT": "Ethereum", "SOL/USDT": "Solana", "XRP/USDT": "XRP" };
-
-/** La moneda de un par, para su color: btc, eth, sol, xrp u otra. */
-const monedaDe = (par: string) => {
-  const base = par.split("/")[0].toLowerCase();
-  return ["btc", "eth", "sol", "xrp"].includes(base) ? base : "otra";
-};
 
 /**
  * Instante real -> texto para el selector de fecha, que trabaja en hora de
@@ -77,6 +70,9 @@ function inputValueToIso(valor: string): string {
 }
 
 const errorMessage = (err: unknown) => (err instanceof Error ? err.message : "Ha ocurrido un error inesperado");
+
+/** El color de una cifra: verde lo que sube, coral lo que baja. */
+const signo = (n: number) => (n > 0 ? "dn-sube" : n < 0 ? "dn-baja" : "");
 
 function fromTrade(t: Trade | null, initialDate?: Date): FormState {
   if (!t) {
@@ -108,35 +104,26 @@ interface Props {
   onSaveDia: (d: DiaDiario, opciones?: { mudo?: boolean }) => Promise<void>;
 }
 
-/**
- * Los pasos, con su icono y la pregunta que responde cada uno (30-11-2026).
- * Desde ese día son siete: la dirección va en su propio paso (dos tarjetas
- * grandes y, al elegir, se avanza solo), para que cada pantalla pida UNA cosa.
- */
-const GUIA: { icono: typeof Tag; pregunta: string; pista: string }[] = [
-  { icono: Tag, pregunta: "¿Qué operaste y cuándo?", pista: "el par y la hora de entrada" },
-  { icono: ArrowUpDown, pregunta: "¿Hacia dónde?", pista: "toca una y pasas al siguiente" },
-  { icono: Target, pregunta: "¿Cuál era tu plan?", pista: "lo que arriesgas frente a lo que buscas" },
-  { icono: Flag, pregunta: "¿Cómo acabó?", pista: "si cerraste distinto, pon el P&L real" },
-  { icono: PenLine, pregunta: "¿Por qué entraste?", pista: "la estrategia que seguiste" },
-  { icono: Camera, pregunta: "El gráfico", pista: "antes de entrar y al salir" },
-  { icono: Brain, pregunta: "Tu cabeza", pista: "cómo estabas ese día" },
-  // Solo en el móvil (30-11-2026): el resguardo, en su propio paso al final.
-  { icono: ClipboardCheck, pregunta: "Tu operación", pista: "repásala antes de guardarla" },
+/** La pregunta de cada paso y su aclaración. Cada pantalla pide UNA cosa. */
+const GUIA: { pregunta: string; pista: string }[] = [
+  { pregunta: "¿Qué operaste y cuándo?", pista: "El par y la hora de entrada." },
+  { pregunta: "¿Hacia dónde?", pista: "Elige una y pasas al siguiente paso." },
+  { pregunta: "¿Cuál era tu plan?", pista: "Lo que arriesgas frente a lo que buscas." },
+  { pregunta: "¿Cómo acabó?", pista: "Si cerraste distinto del plan, pon también el P&L real." },
+  { pregunta: "¿Por qué entraste?", pista: "La estrategia que seguiste." },
+  { pregunta: "Tu gráfico", pista: "Antes de entrar y después de cerrar. Solo lo ves tú." },
+  { pregunta: "¿Cómo estabas ese día?", pista: "Tu ánimo y una nota, si quieres." },
+  // Solo en el móvil: el resumen, en su propio paso al final.
+  { pregunta: "Repasa tu operación", pista: "Esto es lo que se va a guardar." },
 ];
 
-/** El rótulo de cada paso: su icono en una teclita, la pregunta y una pista a mano. */
-function Leyenda({ i, opcional }: { i: number; opcional?: boolean }) {
-  const { icono: Icono, pregunta, pista } = GUIA[i];
+function Paso({ i, children }: { i: number; children: ReactNode }) {
   return (
-    <legend className="djf-leyenda">
-      <b aria-hidden="true"><Icono size={20} strokeWidth={2.6} /></b>
-      <span className="djf-leyenda-txt">
-        <span>{pregunta}</span>
-        <small className="dj-nota">{pista}</small>
-      </span>
-      {opcional && <span className="dj-chip">Opcional</span>}
-    </legend>
+    <fieldset className="djf-paso">
+      <legend className="dn-h2">{GUIA[i].pregunta}</legend>
+      <p className="djf-ayuda">{GUIA[i].pista}</p>
+      {children}
+    </fieldset>
   );
 }
 
@@ -148,9 +135,9 @@ export default function TjTradeForm({ editing, initialDate, pairOptions, strateg
   // En qué paso de la ventana se está (0 = el primero).
   const [paso, setPaso] = useState(0);
   /*
-   * En el móvil (< 900 px) hay un OCTAVO paso, «El repaso», con el resguardo
+   * En el móvil (< 900 px) hay un OCTAVO paso, «El repaso», con el resumen
    * de lo que se va a guardar (30-11-2026, pedido por el admin: debajo de los
-   * otros pasos rompía la ventana). En el escritorio son siete y el resguardo
+   * otros pasos rompía la ventana). En el escritorio son siete y el resumen
    * sigue a la derecha en todos.
    */
   const [esMovil, setEsMovil] = useState(false);
@@ -172,8 +159,6 @@ export default function TjTradeForm({ editing, initialDate, pairOptions, strateg
   const [nuevaEstrategia, setNuevaEstrategia] = useState("");
   // La ventanita de las cifras del plan: el riesgo o el objetivo (30-11-2026).
   const [importeAbierto, setImporteAbierto] = useState<"risk" | "gain" | "real" | null>(null);
-  // El resguardo gira para enseñar los detalles (30-11-2026).
-  const { girada, alternar, claseGiro } = useGiro();
   const ventana = useRef<HTMLElement>(null);
   const velo = useRef<HTMLDivElement>(null);
   // En el móvil, el pie con «Siguiente» y «Guardar» no se esconde bajo el teclado.
@@ -190,6 +175,17 @@ export default function TjTradeForm({ editing, initialDate, pairOptions, strateg
       foco?.focus({ preventScroll: true });
     };
   }, []);
+  // Al cambiar de paso: el contenido empieza por arriba, el paso se ve en el
+  // índice y, si el foco estaba en algo que ya no existe, se queda en la ventana.
+  const cuerpo = useRef<HTMLDivElement>(null);
+  const indice = useRef<HTMLElement>(null);
+  useEffect(() => {
+    cuerpo.current?.scrollTo({ top: 0 });
+    const nav = indice.current;
+    const li = nav?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (nav && li) nav.scrollTo({ left: li.offsetLeft - (nav.clientWidth - li.offsetWidth) / 2 });
+    if (!ventana.current?.contains(document.activeElement)) ventana.current?.focus({ preventScroll: true });
+  }, [paso]);
   // La operación tal como está en el servidor. Una nueva pasa a tener una en
   // cuanto se guardan sus datos: si después falla una captura y se reintenta,
   // se edita esa en vez de crear otra igual.
@@ -262,12 +258,11 @@ export default function TjTradeForm({ editing, initialDate, pairOptions, strateg
     }
   }
 
-  // Para el dibujo del plan: qué parte de la barra es riesgo y cuál objetivo.
+  // Para la barra del plan: qué parte es riesgo y cuál objetivo.
   const hayPlan = hasRisk && !isNaN(gain) && gain > 0;
   const parteRiesgo = hayPlan ? (risk / (risk + gain)) * 100 : 50;
-  const tonoRatio = ratio == null ? "" : ratio >= 2 ? "win" : ratio >= 1 ? "be" : "loss";
   const riesgoAlto = riskPct != null && riskPct > RISK_LIMIT_PCT;
-  const tonoPnl = pnl == null ? "" : toneOf(pnl);
+  const tonoPnl = pnl == null ? "" : signo(pnl);
   const fechaOk = !isNaN(new Date(form.date).getTime());
 
   // Los atajos de las ventanitas del plan (30-11-2026). El riesgo, como un %
@@ -294,7 +289,7 @@ export default function TjTradeForm({ editing, initialDate, pairOptions, strateg
   const objetivoOk = form.expected_gain.trim() !== "" && !isNaN(gain) && gain >= 0;
   const hayCapturas = TIPOS_CAPTURA.some((t) => capturas[t].archivo || (capturaDe(guardada, t) && !capturas[t].quitar));
   const pasos: { titulo: string; opcional: boolean; ok: boolean; vacio: boolean; falta: string }[] = [
-    { titulo: "El activo", opcional: false, ok: form.pair.trim() !== "" && fechaOk, vacio: false, falta: "Escribe el par para seguir" },
+    { titulo: "El activo", opcional: false, ok: form.pair.trim() !== "" && fechaOk, vacio: false, falta: "Elige el par para seguir" },
     { titulo: "Dirección", opcional: false, ok: true, vacio: false, falta: "" },
     { titulo: "El plan", opcional: false, ok: riesgoOk && objetivoOk, vacio: false, falta: "Pon cuánto arriesgas y cuánto quieres ganar" },
     { titulo: "Cómo acabó", opcional: false, ok: !hasReal || Number.isFinite(real), vacio: false, falta: "" },
@@ -319,596 +314,307 @@ export default function TjTradeForm({ editing, initialDate, pairOptions, strateg
    * guardar desde cualquier paso: todo está relleno y recorrerlo entero para
    * cambiar una cifra sería absurdo.
    */
-  const guardarYa = !!editing && paso < ULTIMO && primeroSinHacer === -1;
+  const guardarYa = !!editing && pasoVisible < ULTIMO && primeroSinHacer === -1;
 
   /** Enter o el botón principal: avanza si el paso está completo; en el último, guarda. */
   function alEnviar(e: React.FormEvent) {
     e.preventDefault();
-    if (paso < ULTIMO) {
+    if (pasoVisible < ULTIMO) {
       if (actual.ok) {
         sonar("pestana");
-        setPaso(paso + 1);
+        setPaso(pasoVisible + 1);
       }
       return;
     }
     void submit();
   }
 
+  const usarPar = (p: string) => { sonar("elegir"); set("pair", p); setParAbierto(false); };
+  const usarEstrategia = (e: string) => { sonar("elegir"); set("strategy", e); setNuevaEstrategia(""); setEstrategiaAbierta(false); };
+  const otrosPares = pairOptions.filter((p) => !PARES.includes(p)).slice(0, 6);
+
+  // Lo que se va a guardar: al lado en el escritorio, en su paso en el móvil.
+  const resumen = (
+    <aside className="djf-resumen" aria-label="Resumen de la operación">
+      <p className="djf-resumen-par"><strong>{form.pair || "Sin par"}</strong> {form.direction === "long" ? "Long" : "Short"}</p>
+      <p className="dn-detalle">{fechaOk ? dateTime(inputValueToIso(form.date)) : "Sin fecha"}</p>
+      <div className="djf-resumen-pnl" aria-live="polite">
+        <span className="dn-rotulo">P&L que se registra</span>
+        <strong className={`dn-numero ${tonoPnl}`}>{pnl == null ? "—" : pnlStr(pnl)}</strong>
+        <span className="dn-detalle">
+          {pnl == null ? "Rellena el plan" : !hasReal ? "Según el plan" : planned != null && real !== planned ? `Real; el plan era ${pnlStr(planned)}` : "Real, igual que el plan"}
+        </span>
+      </div>
+      <dl>
+        <div><dt>Resultado</dt><dd>{RESULT_LABEL[result]}</dd></div>
+        <div><dt>Ratio R:R</dt><dd>{ratio != null ? ratioStr(ratio) : "—"}</dd></div>
+        <div><dt>Riesgo</dt><dd>{riesgoOk ? moneyStr(risk) : "—"}</dd></div>
+        <div><dt>De tu cuenta</dt><dd className={riesgoAlto ? "dn-baja" : undefined}>{riskPct != null ? pctStr(riskPct, false, 2) : "—"}</dd></div>
+        {form.strategy && <div><dt>Estrategia</dt><dd>{form.strategy}</dd></div>}
+      </dl>
+      {riesgoAlto && <p className="djf-alerta">Arriesgas más del {RISK_LIMIT_PCT} % de tu cuenta.</p>}
+    </aside>
+  );
+
   /*
-   * El formulario es una ventana en el centro de la pantalla que se recorre
-   * paso a paso con «Atrás» y «Siguiente» (pedido por el admin el 13-11-2026).
-   * Va en un portal y su envoltorio lleva también la clase `trading-journal`:
-   * así heredan sus colores y estilos los campos, los tonos y las caras del
-   * ánimo, que en el CSS cuelgan de esa clase. No se cierra pulsando fuera:
-   * sería muy fácil perder una operación a medio escribir.
-   *
-   * Estilo «Cuaderno de estudio» (17-11-2026): una ficha de papel para apuntar
-   * la operación. Las elecciones son teclas grandes que se quedan hundidas al
-   * elegirlas; a la derecha, el resguardo con lo que se va a guardar.
+   * El formulario es una ventana que se recorre paso a paso con «Atrás» y
+   * «Siguiente» (pedido por el admin el 13-11-2026), en un portal. No se cierra
+   * pulsando fuera: sería muy fácil perder una operación a medio escribir. En el
+   * móvil ocupa toda la pantalla y el pie queda siempre encima del teclado.
    */
   return createPortal(
-    <div className="trading-journal djf-portal">
-      <div className="dj-velo djf-velo" ref={velo}>
-        <section
-          ref={ventana} tabIndex={-1}
-          className="dj-ventana djf" role="dialog" aria-modal="true" aria-labelledby="djf-titulo"
-          onKeyDown={(e) => e.key === "Escape" && onClose()}
+    <div className="dn-velo djf-velo" ref={velo}>
+      <section
+        ref={ventana} tabIndex={-1}
+        className="dn-ventana djf" role="dialog" aria-modal="true" aria-labelledby="djf-titulo"
+        onKeyDown={(e) => e.key === "Escape" && onClose()}
+      >
+        <header className="djf-cab">
+          <h2 className="dn-h3" id="djf-titulo">{editing ? "Editar operación" : "Nueva operación"}</h2>
+          <span className="dn-detalle">Paso {pasoVisible + 1} de {pasos.length}</span>
+          <button type="button" className="dn-icono" onClick={onClose} aria-label="Cerrar sin guardar"><X size={20} aria-hidden="true" /></button>
+        </header>
+        <div
+          className="dn-barra djf-avance" role="progressbar" aria-label="Avance de la operación"
+          aria-valuemin={1} aria-valuemax={pasos.length} aria-valuenow={pasoVisible + 1}
         >
-          <header className="djf-cab">
-            <div className="djf-cab-txt">
-              <span className="dj-etq">Paso {paso + 1} de {pasos.length}{actual.opcional ? " · opcional" : ""}</span>
-              <h2 id="djf-titulo">{editing ? "Editar operación" : "Nueva operación"}</h2>
-              <span className="dj-nota">{actual.titulo}</span>
-            </div>
-            <Tecla color="blanca" tamano="peq" icono className="djf-cerrar" onClick={onClose} aria-label="Cerrar sin guardar">
-              <X size={18} strokeWidth={2.8} aria-hidden="true" />
-            </Tecla>
-          </header>
+          <i style={{ width: `${((pasoVisible + 1) / pasos.length) * 100}%` }} />
+        </div>
 
-          <div
-            className="dj-barra djf-barra" role="progressbar" aria-label="Avance de la operación"
-            aria-valuemin={1} aria-valuemax={pasos.length} aria-valuenow={paso + 1}
-          >
-            <i style={{ width: `${((paso + 1) / pasos.length) * 100}%` }} />
+        <form onSubmit={alEnviar} className="djf-form">
+          {/* El índice: al lado en el escritorio, en fila y deslizable en el móvil. */}
+          <nav className="djf-indice" aria-label="Pasos de la operación" ref={indice}>
+            <ol>
+              {pasos.map((x, i) => (
+                <li key={x.titulo}>
+                  <button
+                    type="button" disabled={i > tope} aria-current={i === pasoVisible ? "step" : undefined}
+                    className={i < pasoVisible ? "is-hecho" : undefined}
+                    onClick={() => { if (i !== pasoVisible) sonar("pestana"); setPaso(i); }}
+                  >
+                    <span className="djf-indice-n" aria-hidden="true">{i < pasoVisible ? <Check size={16} strokeWidth={3} /> : i + 1}</span>
+                    {x.titulo}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          <div className="djf-cuerpo" ref={cuerpo}>
+            <div key={pasoVisible}>
+              {pasoVisible === 0 && (
+                <Paso i={0}>
+                  <TjCampoBoton
+                    rotulo="Par" valor={form.pair} vacio="Elige el par"
+                    abierto={parAbierto} onAbrir={() => { setParOtro(PARES.includes(form.pair) ? "" : form.pair); setParAbierto(true); }}
+                  />
+                  <TjCampoBoton
+                    rotulo="Fecha y hora" valor={fechaOk ? dateTime(inputValueToIso(form.date)) : ""} vacio="Elige el día"
+                    abierto={fechaAbierta} onAbrir={() => setFechaAbierta(true)}
+                  />
+                </Paso>
+              )}
+
+              {pasoVisible === 1 && (
+                <Paso i={1}>
+                  <div className="djf-opciones" role="radiogroup" aria-label="Dirección">
+                    {DIRECCIONES.map(({ valor, titulo, ayuda, icono: Icono }) => (
+                      <button
+                        key={valor} type="button" role="radio" aria-checked={form.direction === valor} className="djf-opcion"
+                        onClick={() => { sonar("elegir"); set("direction", valor); setPaso(2); }}
+                      >
+                        <Icono size={26} aria-hidden="true" />
+                        <strong>{titulo}</strong>
+                        <small>{ayuda}</small>
+                      </button>
+                    ))}
+                  </div>
+                </Paso>
+              )}
+
+              {pasoVisible === 2 && (
+                <Paso i={2}>
+                  <div className="djf-dos">
+                    <TjCampoBoton
+                      cifra rotulo="Cuánto arriesgas" valor={riesgoOk ? moneyStr(risk) : ""} vacio="Poner importe"
+                      ayuda={riskPct != null ? <span className={riesgoAlto ? "dn-baja" : undefined}>{pctStr(riskPct, false, 2)} de tu cuenta{riesgoAlto ? `: más del ${RISK_LIMIT_PCT} %` : ""}</span> : "Lo que pierdes si salta el stop"}
+                      abierto={importeAbierto === "risk"} onAbrir={() => setImporteAbierto("risk")}
+                    />
+                    <TjCampoBoton
+                      cifra rotulo="Cuánto quieres ganar" valor={objetivoOk ? moneyStr(gain) : ""} vacio="Poner importe"
+                      ayuda="Lo que ganas si llega al objetivo"
+                      abierto={importeAbierto === "gain"} onAbrir={() => setImporteAbierto("gain")}
+                    />
+                  </div>
+                  {hayPlan && ratio != null && (
+                    <div className="djf-plan">
+                      <div className="djf-plan-barra" aria-hidden="true"><i style={{ width: `${parteRiesgo}%` }} /><i /></div>
+                      <p>Ratio R:R <strong>{ratioStr(ratio)}</strong></p>
+                    </div>
+                  )}
+                </Paso>
+              )}
+
+              {pasoVisible === 3 && (
+                <Paso i={3}>
+                  <div className="djf-opciones is-tres" role="radiogroup" aria-label="Resultado">
+                    {RESULTADOS.map(({ valor, tono }) => {
+                      const apunta = valor === "win" ? (objetivoOk ? pnlStr(gain) : "tu objetivo") : valor === "loss" ? (riesgoOk ? pnlStr(-risk) : "tu riesgo") : pnlStr(0);
+                      return (
+                        <button
+                          key={valor} type="button" role="radio" aria-checked={result === valor} className={`djf-opcion ${tono}`}
+                          onClick={() => { sonar("elegir"); set("result", valor); }}
+                          disabled={hasReal}
+                        >
+                          <strong>{RESULT_LABEL[valor]}</strong>
+                          {!hasReal && <small>{apunta}</small>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <TjCampoBoton
+                    cifra rotulo="P&L real (opcional)" valor={hasReal ? <span className={signo(real)}>{pnlStr(real)}</span> : ""} vacio="Cerré distinto del plan"
+                    ayuda={hasReal ? "El resultado sale de su signo." : "Lo que ganaste o perdiste de verdad."}
+                    abierto={importeAbierto === "real"} onAbrir={() => setImporteAbierto("real")}
+                  />
+                </Paso>
+              )}
+
+              {/* La nota se apunta UNA vez, en «Tu cabeza»: es la nota del día
+                  (pedido por el admin el 30-11-2026). */}
+              {pasoVisible === 4 && (
+                <Paso i={4}>
+                  <TjCampoBoton rotulo="Estrategia (opcional)" valor={form.strategy} vacio="Sin estrategia" abierto={estrategiaAbierta} onAbrir={() => setEstrategiaAbierta(true)} />
+                </Paso>
+              )}
+
+              {pasoVisible === 5 && <Paso i={5}><TjCapturasCampo editing={guardada} pendientes={capturas} onChange={setCapturas} /></Paso>}
+
+              {/* El ánimo y la nota del día se guardan aparte, en el momento. */}
+              {pasoVisible === 6 && (
+                <Paso i={6}>
+                  <TjDayJournal key={fechaDia} fecha={fechaDia} dia={dias[fechaDia]} isToday={fechaDia === fechaKey(new Date())} onSave={onSaveDia} />
+                </Paso>
+              )}
+
+              {pasoVisible === 7 && <Paso i={7}>{resumen}</Paso>}
+            </div>
           </div>
 
-          <ol className="djf-indice" aria-label="Pasos de la operación">
-            {pasos.map((x, i) => (
-              <li key={x.titulo}>
-                <Tecla
-                  tamano="peq"
-                  color={i === paso ? "azul" : i < paso ? "menta" : "blanca"}
-                  className="djf-indice-tecla"
-                  sonido={i === paso ? undefined : "pestana"}
-                  onClick={() => setPaso(i)}
-                  disabled={i > tope}
-                  aria-current={i === paso ? "step" : undefined}
-                  aria-label={`Paso ${i + 1}: ${x.titulo}${i < paso ? " (hecho)" : ""}`}
-                >
-                  <b aria-hidden="true">{i < paso ? <Check size={14} strokeWidth={3.2} /> : i + 1}</b>
-                  <span aria-hidden="true">{x.titulo}</span>
-                </Tecla>
-              </li>
-            ))}
-          </ol>
+          {!esMovil && resumen}
 
-          <form onSubmit={alEnviar} className="djf-form">
-            <div className="djf-cuerpo">
-              {/* La guía de pasos, en vertical (solo en el ordenador; en el
-                  móvil sigue la fila de teclas de arriba). Cada paso con su
-                  icono; los hechos, con su check; los que aún no se pueden
-                  abrir, apagados. */}
-              <nav className="djf-guia" aria-label="Pasos de la operación">
-                <ol>
-                  {pasos.map((x, i) => {
-                    const Icono = GUIA[i].icono;
-                    const estado = i === paso ? "is-actual" : i < paso ? "is-hecho" : i > tope ? "is-cerrado" : "";
-                    return (
-                      <li key={x.titulo} className={estado}>
-                        <button
-                          type="button"
-                          onClick={() => { if (i <= tope) { sonar("pestana"); setPaso(i); } }}
-                          disabled={i > tope}
-                          aria-current={i === paso ? "step" : undefined}
-                        >
-                          <span className="djf-guia-ic" aria-hidden="true">
-                            {i < paso ? <Check size={15} strokeWidth={3.2} /> : <Icono size={15} strokeWidth={2.6} />}
-                          </span>
-                          <span className="djf-guia-txt">
-                            <span>{x.titulo}</span>
-                            {x.opcional && <small>opcional</small>}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ol>
-                <span className="djf-guia-cuenta" aria-hidden="true"><b>{paso + 1}</b> de {pasos.length}</span>
-              </nav>
-
-              <div className="djf-pasos" key={paso}>
-                {paso === 0 && (
-                <fieldset className="djf-paso">
-                  <Leyenda i={0} />
-                  <div className="djf-fila">
-                    <div className="dj-campo">
-                      <span className="dj-campo-tit">Par</span>
-                      <button type="button" className={`djf-par-boton${form.pair ? "" : " is-vacio"}`} onClick={() => { sonar("pestana"); setParOtro(PARES.includes(form.pair) ? "" : form.pair); setParAbierto(true); }} aria-haspopup="dialog">
-                        {form.pair ? <><span className={`djf-moneda is-${monedaDe(form.pair)}`} aria-hidden="true">{form.pair.split("/")[0].slice(0, 4)}</span><b>{form.pair}</b></> : <span>Elige el par</span>}
-                        <ChevronDown size={18} strokeWidth={2.6} aria-hidden="true" />
-                      </button>
-                      <span className="ayuda">Los cuatro de siempre a un toque; si es otro (oro, un índice, una acción…), lo escribes.</span>
-                    </div>
-                    <div className="dj-campo">
-                      <span className="dj-campo-tit">Fecha y hora</span>
-                      <button type="button" className="djf-par-boton djf-fecha-boton" onClick={() => { sonar("pestana"); setFechaAbierta(true); }} aria-haspopup="dialog">
-                        <span className="djf-fecha-boton-ic" aria-hidden="true"><CalendarDays size={18} strokeWidth={2.5} /></span>
-                        <b>{fechaOk ? dateTime(inputValueToIso(form.date)) : "Elige el día"}</b>
-                        <ChevronDown size={18} strokeWidth={2.6} aria-hidden="true" />
-                      </button>
-                    </div>
-                  </div>
-                </fieldset>
-                )}
-                {/* La dirección, sola en su paso: dos tarjetas grandes; al tocar
-                    una, se pasa al plan (30-11-2026). */}
-                {paso === 1 && (
-                <fieldset className="djf-paso">
-                  <Leyenda i={1} />
-                  <div className="djf-opciones djf-direcciones" role="radiogroup" aria-label="Dirección">
-                    {DIRECCIONES.map(({ valor, titulo, ayuda, icono: Icono }) => {
-                      const on = form.direction === valor;
-                      return (
-                        <Tecla
-                          key={valor} role="radio" aria-checked={on}
-                          color={on ? (valor === "long" ? "azul" : "lila") : "blanca"}
-                          className={`djf-opcion djf-direccion is-${valor}${on ? " is-on" : ""}`}
-                          sonido="elegir"
-                          onClick={() => { set("direction", valor); setPaso(2); }}
-                        >
-                          <span className="djf-opcion-icono" aria-hidden="true"><Icono size={34} strokeWidth={2.6} /></span>
-                          <span className="djf-opcion-txt"><strong>{titulo}</strong><small>{ayuda}</small></span>
-                        </Tecla>
-                      );
-                    })}
-                  </div>
-                </fieldset>
-                )}
-                {paso === 2 && (
-                <fieldset className="djf-paso">
-                  <Leyenda i={2} />
-                  {/* Las dos cifras del plan se ponen en una ventanita
-                      (30-11-2026): aquí solo se ven, en grande, y se tocan. */}
-                  <div className="djf-fila djf-importes">
-                    <div className="dj-campo">
-                      <span className="dj-campo-tit">Cuánto arriesgas</span>
-                      <button type="button" className={`djf-importe is-riesgo${riesgoOk ? "" : " is-vacio"}`} onClick={() => { sonar("pestana"); setImporteAbierto("risk"); }} aria-haspopup="dialog">
-                        {riesgoOk ? <b>{moneyStr(risk)}</b> : <span>Toca para ponerlo</span>}
-                        {riesgoOk && riskPct != null && <small className={riesgoAlto ? "is-alto" : undefined}>{pctStr(riskPct, false, 2)} de tu cuenta</small>}
-                      </button>
-                      <span className="ayuda">lo que pierdes si salta el stop</span>
-                    </div>
-                    <div className="dj-campo">
-                      <span className="dj-campo-tit">Cuánto quieres ganar</span>
-                      <button type="button" className={`djf-importe is-objetivo${objetivoOk ? "" : " is-vacio"}`} onClick={() => { sonar("pestana"); setImporteAbierto("gain"); }} aria-haspopup="dialog">
-                        {objetivoOk ? <b>{moneyStr(gain)}</b> : <span>Toca para ponerlo</span>}
-                        {objetivoOk && hasRisk && gain > 0 && <small>ratio {ratioStr(gain / risk)}</small>}
-                      </button>
-                      <span className="ayuda">lo que ganas si llega al objetivo</span>
-                    </div>
-                  </div>
-                  <div className={`djf-plan${hayPlan ? "" : " is-vacio"}`} aria-hidden="true">
-                    <div className="djf-plan-barra">
-                      <span className="djf-plan-riesgo" style={{ width: `${parteRiesgo}%` }} />
-                      <span className="djf-plan-objetivo" />
-                    </div>
-                    <div className="djf-plan-pie">
-                      <span>Riesgo</span>
-                      <strong className={tonoRatio ? `tone-${tonoRatio}` : undefined}>{ratio != null ? `R:R ${ratioStr(ratio)}` : "Rellena los dos para ver tu ratio"}</strong>
-                      <span>Objetivo</span>
-                    </div>
-                  </div>
-                  {riesgoAlto && (
-                    <p className="djf-riesgo-corto" role="status">
-                      <b aria-hidden="true">!</b> Arriesgas más del {RISK_LIMIT_PCT} % de tu cuenta en esta operación
-                    </p>
-                  )}
-                </fieldset>
-                )}
-                {/* «Cómo acabó», rehecho el 30-11-2026: tres fichas grandes en
-                    vertical que dicen qué se apunta con cada una, y el P&L real
-                    como una tarjeta discreta que abre su ventanita. */}
-                {paso === 3 && (
-                <fieldset className="djf-paso">
-                  <Leyenda i={3} />
-                  <div className="djf-opciones is-tres djf-resultados" role="radiogroup" aria-label="Resultado">
-                    {RESULTADOS.map(({ valor, tono, icono: Icono }) => {
-                      const on = result === valor;
-                      const apunta = valor === "win" ? (objetivoOk ? pnlStr(gain) : "tu objetivo") : valor === "loss" ? (riesgoOk ? pnlStr(-risk) : "tu riesgo") : "0,00 $";
-                      return (
-                        <Tecla
-                          key={valor} role="radio" aria-checked={on}
-                          color="blanca"
-                          className={`djf-opcion djf-res djf-resultado is-${tono}${on ? " is-on" : ""}`}
-                          sonido="elegir"
-                          onClick={() => set("result", valor)}
-                          disabled={hasReal}
-                          title={hasReal ? "Se deduce del signo del P&L real" : undefined}
-                        >
-                          <span className="djf-opcion-icono" aria-hidden="true"><Icono size={28} strokeWidth={2.6} /></span>
-                          <span className="djf-opcion-txt">
-                            <strong>{RESULT_LABEL[valor]}</strong>
-                            <small>{hasReal ? "según tu P&L real" : `se apunta ${apunta}`}</small>
-                          </span>
-                        </Tecla>
-                      );
-                    })}
-                  </div>
-
-                  <button
-                    type="button"
-                    className={`djf-real${hasReal ? ` is-puesto tone-${toneOf(real ?? 0)}` : ""}`}
-                    onClick={() => { sonar("pestana"); setImporteAbierto("real"); }}
-                    aria-haspopup="dialog"
-                  >
-                    <span className="djf-real-ic" aria-hidden="true"><PenLine size={16} strokeWidth={2.6} /></span>
-                    <span className="djf-real-txt">
-                      {hasReal ? (
-                        <>
-                          <b>P&L real: {pnlStr(real ?? 0)}</b>
-                          <small>el resultado sale de su signo · toca para cambiarlo</small>
-                        </>
-                      ) : (
-                        <>
-                          <b>¿Cerraste distinto del plan?</b>
-                          <small>pon lo que ganaste o perdiste de verdad (opcional)</small>
-                        </>
-                      )}
-                    </span>
-                    <ArrowRight size={16} strokeWidth={2.8} aria-hidden="true" />
-                  </button>
-                </fieldset>
-                )}
-                {/* «El porqué»: solo la estrategia, en su tarjeta, que abre su ventanita.
-                    La nota se apunta UNA vez, en «Tu cabeza» (pedido por el admin el
-                    30-11-2026): es la nota del día, la que sale en el calendario,
-                    en Emociones y en Operaciones. */}
-                {paso === 4 && (
-                <fieldset className="djf-paso">
-                  <Leyenda i={4} opcional />
-                  <div className="djf-porque">
-                    <button type="button" className={`djf-real djf-porque-tarjeta${form.strategy ? " is-puesto-azul" : ""}`} onClick={() => { sonar("pestana"); setEstrategiaAbierta(true); }} aria-haspopup="dialog">
-                      <span className="djf-real-ic" aria-hidden="true"><Target size={16} strokeWidth={2.6} /></span>
-                      <span className="djf-real-txt">
-                        <span className="dj-etq">Estrategia</span>
-                        <b>{form.strategy || "Sin estrategia"}</b>
-                        <small>{form.strategy ? "toca para cambiarla" : "elige una o crea la tuya"}</small>
-                      </span>
-                      <ArrowRight size={16} strokeWidth={2.8} aria-hidden="true" />
-                    </button>
-                  </div>
-                </fieldset>
-                )}
-                {paso === 5 && <TjCapturasCampo editing={guardada} pendientes={capturas} onChange={setCapturas} />}
-
-                {/* Emociones del día: se guardan aparte, al pulsar el ánimo o al salir de la nota. */}
-                {paso === 6 && (
-                  <TjDayJournal
-                    key={fechaDia}
-                    fecha={fechaDia}
-                    dia={dias[fechaDia]}
-                    isToday={fechaDia === fechaKey(new Date())}
-                    onSave={onSaveDia}
-                  />
-                )}
-                {/* Solo en el móvil: el repaso, con el resguardo debajo. */}
-                {esMovil && paso === 7 && (
-                  <fieldset className="djf-paso djf-paso-repaso">
-                    <Leyenda i={7} />
-                  </fieldset>
-                )}
-              </div>
-
-              {/* El resguardo: lo que se va a guardar, a la vista en todos los
-                  pasos. Desde el 30-11-2026 es una tarjeta que gira (la misma
-                  que todas las de la web, useGiro): delante, el par, la fecha y
-                  el P&L; detrás, los detalles (resultado, ratio y riesgo). */}
-              <aside className={`djf-resumen-zona${paso < ULTIMO ? " is-antes-del-final" : ""}`} aria-label="Resumen de la operación" aria-live="polite">
-                <button
-                  type="button"
-                  className={`djf-resumen-giro giro-zona ${claseGiro}`}
-                  onClick={alternar}
-                  aria-pressed={girada}
-                  aria-label={girada ? "Ver el resumen de la operación" : "Ver los detalles: resultado, ratio y riesgo"}
-                >
-                  <div className={`dj-ficha djf-resumen djf-resumen-cara is-${form.direction}`}>
-                    <span className="dj-nota djf-resumen-nota">Lo que se va a guardar</span>
-                    {/* El par entero en su línea; debajo, la dirección y la fecha. */}
-                    <strong className={`djf-resumen-nombre${form.pair ? "" : " is-vacio"}`}>{form.pair || "Par"}</strong>
-                    <div className="djf-resumen-linea">
-                      <span className={`dj-dir is-${form.direction}`}>
-                        {form.direction === "long" ? <ArrowUpRight size={12} strokeWidth={3} /> : <ArrowDownRight size={12} strokeWidth={3} />}
-                        {form.direction === "long" ? "Long" : "Short"}
-                      </span>
-                      <span className="djf-resumen-fecha">{fechaOk ? dateTime(inputValueToIso(form.date)) : "Sin fecha"}</span>
-                    </div>
-
-                    <div className={`djf-pnl${tonoPnl ? ` tone-${tonoPnl}` : ""}`}>
-                      <span className="dj-etq">P&L que se registra</span>
-                      <strong className="dj-cifra">{pnl == null ? "—" : pnlStr(pnl)}</strong>
-                      <small>
-                        {pnl == null ? "Rellena el plan" : !hasReal ? "según el plan" : planned != null && real !== planned ? `real · el plan era ${pnlStr(planned)}` : "real, igual que el plan"}
-                      </small>
-                    </div>
-
-                    {/* Los tres datos, también delante, en pastillas. */}
-                    <dl className="djf-resumen-pastillas">
-                      <div className={`tone-${result === "win" ? "win" : result === "loss" ? "loss" : "be"}`}>
-                        <dt>Resultado</dt>
-                        <dd>{RESULT_LABEL[result]}</dd>
-                      </div>
-                      <div className={tonoRatio ? `tone-${tonoRatio}` : undefined}>
-                        <dt>R:R</dt>
-                        <dd>{ratio != null ? ratioStr(ratio) : "—"}</dd>
-                      </div>
-                      <div className={riesgoAlto ? "is-alto" : undefined}>
-                        <dt>Riesgo</dt>
-                        <dd>{riskPct != null ? pctStr(riskPct, false, 1) : "—"}</dd>
-                      </div>
-                    </dl>
-
-                    <span className="djf-resumen-girar">
-                      {riesgoAlto && <b className="djf-resumen-alerta" aria-hidden="true">!</b>}
-                      toca para ver los detalles
-                    </span>
-                  </div>
-
-                  <div className={`dj-ficha djf-resumen djf-resumen-cara djf-resumen-detras is-${form.direction}`}>
-                    <span className="dj-nota djf-resumen-nota">Los detalles</span>
-                    <dl className="djf-datos">
-                      <div>
-                        <dt>Resultado</dt>
-                        <dd><span className={`dj-chip tone-${result === "win" ? "win" : result === "loss" ? "loss" : "be"}`}>{RESULT_LABEL[result]}</span></dd>
-                      </div>
-                      <div>
-                        <dt>Ratio R:R</dt>
-                        <dd className={tonoRatio ? `tone-${tonoRatio}` : undefined}>{ratio != null ? ratioStr(ratio) : "—"}</dd>
-                      </div>
-                      <div className={riesgoAlto ? "is-alto" : undefined}>
-                        <dt>Riesgo de la cuenta</dt>
-                        <dd>{riskPct != null ? pctStr(riskPct, false, 2) : "—"}</dd>
-                      </div>
-                    </dl>
-                    {riskPct != null && (
-                      <div className={`dj-barra dj-barra--fina djf-medidor${riesgoAlto ? " is-alto" : ""}`} aria-hidden="true">
-                        <i style={{ width: `${Math.min((riskPct / (RISK_LIMIT_PCT * 2)) * 100, 100)}%` }} />
-                        <b />
-                      </div>
-                    )}
-                    {riesgoAlto && (
-                      <p className="djf-riesgo-corto">
-                        <b aria-hidden="true">!</b> Más del {RISK_LIMIT_PCT} % de tu cuenta
-                      </p>
-                    )}
-                    <span className="djf-resumen-girar">toca para volver</span>
-                  </div>
-                </button>
-              </aside>
-            </div>
-
-            <div className="djf-pie">
-              {error && (
-                <div className="dj-aviso dj-aviso--error dj-aviso--peq djf-error" role="alert">
-                  <span className="ic" aria-hidden="true">×</span>
-                  <span><b>No se pudo guardar</b>{error}</span>
-                </div>
+          <div className="djf-pie">
+            {error && <p className="dn-aviso dn-aviso--error djf-error" role="alert"><span><b>No se pudo guardar.</b> {error}</span></p>}
+            <Tecla color="blanca" className="pb-tecla-linea" sonido={pasoVisible === 0 ? undefined : "pestana"} onClick={() => (pasoVisible === 0 ? onClose() : setPaso(pasoVisible - 1))}>
+              {pasoVisible === 0 ? "Cancelar" : "Atrás"}
+            </Tecla>
+            <p className="djf-pie-nota" aria-live="polite">
+              {!actual.ok ? actual.falta : esMovil && pnl != null && pasoVisible < ULTIMO && (
+                <><strong className={tonoPnl}>{pnlStr(pnl)}</strong>{ratio != null && ` · ${ratioStr(ratio)}`}{riskPct != null && ` · ${pctStr(riskPct, false, 1)} de tu cuenta`}</>
               )}
-              <Tecla color="blanca" className="djf-atras" sonido={paso === 0 ? undefined : "pestana"} onClick={() => (paso === 0 ? onClose() : setPaso(paso - 1))}>
-                {paso === 0 ? "Cancelar" : <><ArrowLeft size={18} strokeWidth={2.8} aria-hidden="true" /> Atrás</>}
+            </p>
+            <Tecla
+              type="submit" color={guardarYa ? "blanca" : "amarillo"} className={guardarYa ? "pb-tecla-linea" : undefined}
+              disabled={submitting || !actual.ok}
+            >
+              {pasoVisible < ULTIMO
+                ? actual.opcional && actual.vacio ? "Omitir" : "Siguiente"
+                : submitting ? "Guardando…" : guardada ? "Guardar cambios" : "Guardar operación"}
+            </Tecla>
+            {guardarYa && (
+              <Tecla color="amarillo" className="djf-guardar" onClick={() => void submit()} disabled={submitting}>
+                {submitting ? "Guardando…" : "Guardar cambios"}
               </Tecla>
-              <span className="djf-pie-nota" aria-live="polite">
-                {!actual.ok
-                  ? <span className="dj-nota">{actual.falta}</span>
-                  : pnl != null ? <>Se registra <strong className={`dj-cifra tone-${tonoPnl}`}>{pnlStr(pnl)}</strong></> : ""}
-              </span>
-              <Tecla
-                type="submit"
-                color={paso < ULTIMO ? (guardarYa ? "blanca" : "azul") : "naranja"}
-                className="djf-seguir"
-                disabled={submitting || !actual.ok}
-              >
-                {paso < ULTIMO
-                  ? <>{actual.opcional && actual.vacio ? "Omitir" : guardarYa ? "Más detalles" : "Siguiente"} <ArrowRight size={18} strokeWidth={2.8} aria-hidden="true" /></>
-                  : <>{submitting ? "Guardando..." : guardada ? "Guardar cambios" : "Guardar operación"}{!submitting && <Check size={18} strokeWidth={3} aria-hidden="true" />}</>}
-              </Tecla>
-              {guardarYa && (
-                <Tecla color="naranja" className="djf-guardar" onClick={() => void submit()} disabled={submitting}>
-                  {submitting ? "Guardando..." : guardada ? "Guardar cambios" : "Guardar ya"}
-                  {!submitting && <Check size={18} strokeWidth={3} aria-hidden="true" />}
-                </Tecla>
-              )}
-            </div>
-          </form>
+            )}
+          </div>
+        </form>
 
-          {/* Elegir el par (30-11-2026): una ventanita sobre la ventana, con los
-              cuatro pares grandes, los que ya usaste y un campo para otro. Esc
-              la cierra sin cerrar la operación. */}
-          {/* La estrategia: como mucho tres nombres guardados (las tres que
-              más usas), «Sin estrategia» y, si aún no tienes tres, una nueva. */}
-          {estrategiaAbierta && (
-            <div className="djf-par-velo" onClick={() => setEstrategiaAbierta(false)}>
-              <div
-                className="djf-par-pop djf-estrategia-pop" role="dialog" aria-modal="true" aria-labelledby="djf-estr-tit"
-                onClick={(e) => e.stopPropagation()}
-                onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); setEstrategiaAbierta(false); } }}
-              >
-                <header className="djf-par-cab">
-                  <div>
-                    <span className="dj-etq">El porqué · la estrategia</span>
-                    <h3 id="djf-estr-tit">¿Con qué estrategia?</h3>
-                  </div>
-                  <button type="button" className="djf-par-cerrar" onClick={() => setEstrategiaAbierta(false)} aria-label="Cerrar">
-                    <X size={16} strokeWidth={2.8} aria-hidden="true" />
+        {/* Las ventanitas, sobre la ventana. Escape las cierra sin cerrar la operación. */}
+        {parAbierto && (
+          <TjVentanita titulo="¿Qué par operaste?" onCerrar={() => setParAbierto(false)}>
+            <ul className="dn-filas djf-lista">
+              {PARES.map((p, i) => (
+                <li key={p}>
+                  <button type="button" autoFocus={i === 0} aria-pressed={form.pair === p} onClick={() => usarPar(p)}>
+                    <b>{p}</b><small>{NOMBRE_PAR[p]}</small>{form.pair === p && <Check size={20} aria-hidden="true" />}
                   </button>
-                </header>
-
-                <div className="djf-estrategias">
-                  {estrategiasGuardadas.map((s, i) => (
-                    <button
-                      key={s} type="button" autoFocus={i === 0}
-                      className={`djf-estrategia${form.strategy === s ? " is-on" : ""}`}
-                      onClick={() => { sonar("elegir"); set("strategy", s); setEstrategiaAbierta(false); }}
-                    >
-                      <span className="djf-estrategia-n" aria-hidden="true">{i + 1}</span>
-                      <b>{s}</b>
-                      {form.strategy === s && <Check size={17} strokeWidth={3} aria-hidden="true" />}
-                    </button>
-                  ))}
-                  <button
-                    type="button"
-                    className={`djf-estrategia is-ninguna${!form.strategy ? " is-on" : ""}`}
-                    onClick={() => { sonar("elegir"); set("strategy", ""); setEstrategiaAbierta(false); }}
-                  >
-                    <span className="djf-estrategia-n" aria-hidden="true"><Minus size={14} strokeWidth={3} /></span>
-                    <b>Sin estrategia</b>
-                    {!form.strategy && <Check size={17} strokeWidth={3} aria-hidden="true" />}
-                  </button>
+                </li>
+              ))}
+            </ul>
+            {otrosPares.length > 0 && (
+              <div className="djf-bloque">
+                <span className="dn-rotulo">Otros pares</span>
+                <div className="djf-usados">
+                  {otrosPares.map((p) => <button key={p} type="button" aria-pressed={form.pair === p} onClick={() => usarPar(p)}>{p}</button>)}
                 </div>
-
-                {estrategiasGuardadas.length < ESTRATEGIAS_MAX ? (
-                  <form
-                    className="djf-par-otro"
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      const v = nuevaEstrategia.trim().slice(0, ESTRATEGIA_LARGO);
-                      if (!v) return;
-                      sonar("elegir");
-                      set("strategy", v);
-                      setNuevaEstrategia("");
-                      setEstrategiaAbierta(false);
-                    }}
-                  >
-                    <label htmlFor="djf-estr-nueva" className="dj-nota">
-                      ¿Una nueva? te quedan {ESTRATEGIAS_MAX - estrategiasGuardadas.length} de {ESTRATEGIAS_MAX}
-                    </label>
-                    <input
-                      id="djf-estr-nueva" value={nuevaEstrategia} onChange={(e) => setNuevaEstrategia(e.target.value)}
-                      placeholder="Scalping, swing, breakout…" maxLength={ESTRATEGIA_LARGO}
-                    />
-                    <button type="submit" className="djf-par-usar" disabled={!nuevaEstrategia.trim()}>Usar</button>
-                  </form>
-                ) : (
-                  <p className="dj-nota djf-estrategia-tope">ya tienes tus {ESTRATEGIAS_MAX} estrategias: trabaja con ellas</p>
-                )}
               </div>
-            </div>
-          )}
+            )}
+            <form
+              className="djf-bloque dn-campo"
+              onSubmit={(e) => { e.preventDefault(); e.stopPropagation(); const v = parOtro.trim().toUpperCase(); if (v) usarPar(v.slice(0, 30)); }}
+            >
+              <label htmlFor="djf-par-otro">Escribe otro</label>
+              <div className="djf-escribir">
+                <input id="djf-par-otro" className="dn-entrada" value={parOtro} onChange={(e) => setParOtro(e.target.value)} placeholder="Oro, un índice, una acción…" maxLength={30} autoComplete="off" />
+                <Tecla type="submit" color="amarillo" muda disabled={!parOtro.trim()}>Usar</Tecla>
+              </div>
+            </form>
+          </TjVentanita>
+        )}
 
+        {fechaAbierta && (
+          <TjFechaPop valor={form.date} onElegir={(v) => { set("date", v); setFechaAbierta(false); }} onCerrar={() => setFechaAbierta(false)} />
+        )}
 
-          {importeAbierto === "real" && (
-            <TjImportePop
-              etiqueta="Cómo acabó · el P&L real"
-              titulo="¿Cuánto fue de verdad?"
-              pista="lo que ganaste o perdiste al cerrar"
-              valor={form.real_pnl}
-              tono="objetivo"
-              conSigno
-              sugerencias={[]}
-              onElegir={(v) => { set("real_pnl", v); setImporteAbierto(null); }}
-              onCerrar={() => setImporteAbierto(null)}
-            />
-          )}
+        {importeAbierto === "real" && (
+          <TjImportePop
+            titulo="¿Cuánto fue de verdad?" pista="Lo que ganaste o perdiste al cerrar." valor={form.real_pnl} conSigno sugerencias={[]}
+            onElegir={(v) => { set("real_pnl", v); setImporteAbierto(null); }} onCerrar={() => setImporteAbierto(null)}
+          />
+        )}
+        {importeAbierto === "risk" && (
+          <TjImportePop
+            titulo="¿Cuánto arriesgas?" pista="Lo que pierdes si salta el stop." valor={form.risk_amount} sugerencias={atajosRiesgo}
+            onElegir={(v) => { set("risk_amount", v); setImporteAbierto(null); }} onCerrar={() => setImporteAbierto(null)}
+          />
+        )}
+        {importeAbierto === "gain" && (
+          <TjImportePop
+            titulo="¿Cuánto quieres ganar?" pista="Lo que ganas si llega al objetivo." valor={form.expected_gain} sugerencias={atajosObjetivo}
+            onElegir={(v) => { set("expected_gain", v); setImporteAbierto(null); }} onCerrar={() => setImporteAbierto(null)}
+          />
+        )}
 
-          {(importeAbierto === "risk" || importeAbierto === "gain") && (
-            <TjImportePop
-              etiqueta={importeAbierto === "risk" ? "El plan · el riesgo" : "El plan · el objetivo"}
-              titulo={importeAbierto === "risk" ? "¿Cuánto arriesgas?" : "¿Cuánto quieres ganar?"}
-              pista={importeAbierto === "risk" ? "lo que pierdes si salta el stop" : "lo que ganas si llega al objetivo"}
-              valor={importeAbierto === "risk" ? form.risk_amount : form.expected_gain}
-              tono={importeAbierto === "risk" ? "riesgo" : "objetivo"}
-              sugerencias={importeAbierto === "risk" ? atajosRiesgo : atajosObjetivo}
-              onElegir={(v) => { set(importeAbierto === "risk" ? "risk_amount" : "expected_gain", v); setImporteAbierto(null); }}
-              onCerrar={() => setImporteAbierto(null)}
-            />
-          )}
-
-          {fechaAbierta && (
-            <TjFechaPop
-              valor={form.date}
-              onElegir={(v) => { set("date", v); setFechaAbierta(false); }}
-              onCerrar={() => setFechaAbierta(false)}
-            />
-          )}
-
-          {parAbierto && (
-            <div className="djf-par-velo" onClick={() => setParAbierto(false)}>
-              <div
-                className="djf-par-pop" role="dialog" aria-modal="true" aria-labelledby="djf-par-tit"
-                onClick={(e) => e.stopPropagation()}
-                onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); setParAbierto(false); } }}
-              >
-                <header className="djf-par-cab">
-                  <div>
-                    <span className="dj-etq">El activo</span>
-                    <h3 id="djf-par-tit">¿Qué par operaste?</h3>
-                  </div>
-                  <button type="button" className="djf-par-cerrar" onClick={() => setParAbierto(false)} aria-label="Cerrar">
-                    <X size={16} strokeWidth={2.8} aria-hidden="true" />
+        {/* Como mucho tres estrategias guardadas (las que más usas) y, si aún no tienes tres, una nueva. */}
+        {estrategiaAbierta && (
+          <TjVentanita titulo="¿Con qué estrategia?" onCerrar={() => setEstrategiaAbierta(false)}>
+            <ul className="dn-filas djf-lista">
+              {[...estrategiasGuardadas, ""].map((e, i) => (
+                <li key={e || "ninguna"}>
+                  <button type="button" autoFocus={i === 0} aria-pressed={form.strategy === e} onClick={() => usarEstrategia(e)}>
+                    <b>{e || "Sin estrategia"}</b>{form.strategy === e && <Check size={20} aria-hidden="true" />}
                   </button>
-                </header>
-
-                <div className="djf-par-rejilla">
-                  {PARES.map((p, i) => (
-                    <button
-                      key={p} type="button" autoFocus={i === 0}
-                      className={`djf-par-opcion is-${monedaDe(p)}${form.pair === p ? " is-on" : ""}`}
-                      onClick={() => { sonar("elegir"); set("pair", p); setParAbierto(false); }}
-                    >
-                      <span className="djf-moneda" aria-hidden="true">{p.split("/")[0]}</span>
-                      <span className="djf-par-opcion-txt"><b>{p}</b><small>{NOMBRE_PAR[p]}</small></span>
-                      {form.pair === p && <Check size={18} strokeWidth={3} className="djf-par-check" aria-hidden="true" />}
-                    </button>
-                  ))}
+                </li>
+              ))}
+            </ul>
+            {estrategiasGuardadas.length < ESTRATEGIAS_MAX ? (
+              <form
+                className="djf-bloque dn-campo"
+                onSubmit={(e) => { e.preventDefault(); e.stopPropagation(); const v = nuevaEstrategia.trim().slice(0, ESTRATEGIA_LARGO); if (v) usarEstrategia(v); }}
+              >
+                <label htmlFor="djf-estr-nueva">Crear una nueva</label>
+                <div className="djf-escribir">
+                  <input id="djf-estr-nueva" className="dn-entrada" value={nuevaEstrategia} onChange={(e) => setNuevaEstrategia(e.target.value)} placeholder="Scalping, swing, breakout…" maxLength={ESTRATEGIA_LARGO} autoComplete="off" />
+                  <Tecla type="submit" color="amarillo" muda disabled={!nuevaEstrategia.trim()}>Usar</Tecla>
                 </div>
-
-                {pairOptions.filter(p => !PARES.includes(p)).length > 0 && (
-                  <div className="djf-par-tuyos">
-                    <span className="dj-etq">Los que ya usaste</span>
-                    <div>
-                      {pairOptions.filter(p => !PARES.includes(p)).slice(0, 6).map(p => (
-                        <button key={p} type="button" className="djf-par-chip" onClick={() => { sonar("elegir"); set("pair", p); setParAbierto(false); }}>
-                          {p}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <form
-                  className="djf-par-otro"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const v = parOtro.trim().toUpperCase();
-                    if (!v) return;
-                    sonar("elegir");
-                    set("pair", v.slice(0, 30));
-                    setParAbierto(false);
-                  }}
-                >
-                  <label htmlFor="djf-par-otro" className="dj-nota">¿Otro? escríbelo</label>
-                  <input
-                    id="djf-par-otro" value={parOtro} onChange={(e) => setParOtro(e.target.value)}
-                    placeholder="Oro, un índice, una acción…" maxLength={30}
-                  />
-                  <button type="submit" className="djf-par-usar" disabled={!parOtro.trim()}>Usar</button>
-                </form>
-              </div>
-            </div>
-          )}
-        </section>
-      </div>
+                <small>Te quedan {ESTRATEGIAS_MAX - estrategiasGuardadas.length} de {ESTRATEGIAS_MAX}.</small>
+              </form>
+            ) : (
+              <p className="djf-ayuda djf-bloque">Ya tienes tus {ESTRATEGIAS_MAX} estrategias: trabaja con ellas.</p>
+            )}
+          </TjVentanita>
+        )}
+      </section>
     </div>,
     document.body,
   );

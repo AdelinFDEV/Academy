@@ -5,16 +5,15 @@ import { motion, LayoutGroup } from "framer-motion";
 import { Check, X, RotateCcw } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
-import { Marco, barajarFijo } from "./comun";
+import { Correccion, Marco, barajarFijo } from "./comun";
 
 /**
  * Minijuego de clasificar: cada tarjeta va a su grupo. Se juega con dos
  * toques —tarjeta y luego grupo—, que funciona igual con el dedo que con el
  * ratón; arrastrar en un móvil es más torpe y peor para la accesibilidad.
  *
- * Cada tarjeta es una tecla (la elegida, lila), metida en una capa de
- * framer-motion que la lleva volando hasta su grupo: la tecla se hunde con su
- * propio CSS y el vuelo va en la capa de fuera, así no se pisan.
+ * Cada tarjeta es una tecla (la elegida, en tinta) dentro de una capa de
+ * framer-motion que la lleva hasta su grupo; pulsarla allí la devuelve.
  *
  * Al comprobar suena a `acierto` si están todas en su sitio y a `fallo` si no.
  *
@@ -50,6 +49,7 @@ export default function Clasificar({ datos }: { datos: DatosClasificar }) {
 
   const pendientes = elementos.filter((e) => colocados[e.i] === undefined);
   const aciertos = elementos.filter((e) => colocados[e.i] === e.grupo).length;
+  const fallosExplicados = elementos.filter((e) => colocados[e.i] !== e.grupo && e.explicacion);
 
   function colocar(grupo: string) {
     if (elegido === null || comprobado) return;
@@ -80,16 +80,14 @@ export default function Clasificar({ datos }: { datos: DatosClasificar }) {
   return (
     <Marco clase="juego" titulo={datos.titulo} subtitulo={datos.instrucciones ?? "Toca una tarjeta y después el grupo al que pertenece."}>
       <LayoutGroup>
-        <div className="aula-clas-mazo" aria-label="Tarjetas por colocar">
-          {pendientes.length === 0 && !comprobado && (
-            <p className="aula-clas-vacio">Todas colocadas. Comprueba si aciertas.</p>
-          )}
+        {!(comprobado && pendientes.length === 0) && <div className="au-clas-mazo" aria-label="Por colocar">
+          {pendientes.length === 0 && <p className="au-suave">Todas colocadas. Comprueba si aciertas.</p>}
           {pendientes.map((e) => (
-            <motion.div layout layoutId={`clas-${datos.titulo}-${e.i}`} key={e.i} className="aula-clas-capa">
+            <motion.div layout layoutId={`clas-${datos.titulo}-${e.i}`} key={e.i}>
               <Tecla
-                color={elegido === e.i ? "lila" : "blanca"}
+                color={elegido === e.i ? "tinta" : "blanca"}
                 tamano="peq"
-                className={`aula-clas-carta${elegido === e.i ? " is-elegida" : ""}`}
+                className="au-carta"
                 onClick={() => setElegido(elegido === e.i ? null : e.i)}
                 aria-pressed={elegido === e.i}
               >
@@ -97,77 +95,72 @@ export default function Clasificar({ datos }: { datos: DatosClasificar }) {
               </Tecla>
             </motion.div>
           ))}
-        </div>
+        </div>}
 
-        <div className="aula-clas-grupos" style={{ "--grupos": datos.grupos.length } as React.CSSProperties}>
-          {datos.grupos.map((g) => (
-            <div
-              key={g.id}
-              className={`aula-clas-grupo${elegido !== null ? " is-destino" : ""}`}
-              onClick={() => colocar(g.id)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(ev) => {
-                if (ev.key !== "Enter" && ev.key !== " ") return;
-                ev.preventDefault();
-                colocar(g.id);
-              }}
-              aria-label={`Colocar en ${g.nombre}`}
-            >
-              <span className="aula-clas-grupo-nombre">{g.nombre}</span>
-              <div className="aula-clas-grupo-cartas">
-                {elementos
-                  .filter((e) => colocados[e.i] === g.id)
-                  .map((e) => {
-                    const bien = e.grupo === g.id;
-                    return (
-                      <motion.div layout layoutId={`clas-${datos.titulo}-${e.i}`} key={e.i} className="aula-clas-capa">
-                        <Tecla
-                          color="blanca"
-                          tamano="peq"
-                          className={`aula-clas-carta is-colocada${comprobado ? (bien ? " is-buena" : " is-mala") : ""}`}
-                          onClick={(ev) => {
-                            ev.stopPropagation();
-                            devolver(e.i);
-                          }}
-                          title={comprobado && !bien && e.explicacion ? e.explicacion : undefined}
-                        >
-                          {comprobado && (bien ? <Check size={14} strokeWidth={3.2} aria-hidden="true" /> : <X size={14} strokeWidth={3.2} aria-hidden="true" />)}
-                          {e.texto}
-                        </Tecla>
-                      </motion.div>
-                    );
-                  })}
+        <div className="au-clas-grupos">
+          {datos.grupos.map((g) => {
+            const dentro = elementos.filter((e) => colocados[e.i] === g.id);
+            return (
+              <div
+                key={g.id}
+                className={`au-clas-grupo${elegido !== null ? " is-destino" : ""}`}
+                onClick={() => colocar(g.id)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(ev) => {
+                  if (ev.target !== ev.currentTarget || (ev.key !== "Enter" && ev.key !== " ")) return;
+                  ev.preventDefault();
+                  colocar(g.id);
+                }}
+                aria-label={`Colocar en ${g.nombre}`}
+              >
+                <span className="au-clas-nombre">{g.nombre}</span>
+                {dentro.length === 0 && <span className="au-suave">{elegido !== null ? "Colocar aquí" : "Vacío"}</span>}
+                {dentro.map((e) => {
+                  const bien = e.grupo === g.id;
+                  return (
+                    <motion.div layout layoutId={`clas-${datos.titulo}-${e.i}`} key={e.i}>
+                      <button
+                        type="button"
+                        className={`au-colocada${comprobado ? (bien ? " is-buena" : " is-mala") : ""}`}
+                        onClick={(ev) => {
+                          ev.stopPropagation();
+                          devolver(e.i);
+                        }}
+                        title={comprobado ? (!bien && e.explicacion ? e.explicacion : undefined) : "Quitar de este grupo"}
+                      >
+                        <span>{e.texto}</span>
+                        {comprobado && (bien
+                          ? <Check size={16} strokeWidth={3.2} aria-label="Bien" />
+                          : <X size={16} strokeWidth={3.2} aria-label="Mal" />)}
+                      </button>
+                    </motion.div>
+                  );
+                })}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </LayoutGroup>
 
       {comprobado && (
-        <div className={`aula-feedback ${aciertos === elementos.length ? "is-buena" : "is-mala"}`} role="status">
-          <strong>{aciertos} de {elementos.length} en su sitio.</strong>{" "}
-          {aciertos === elementos.length ? "Perfecto." : "Las rojas están en el grupo equivocado."}
-          {elementos.filter((e) => colocados[e.i] !== e.grupo && e.explicacion).length > 0 && (
-            <ul className="aula-feedback-lista">
-              {elementos
-                .filter((e) => colocados[e.i] !== e.grupo && e.explicacion)
-                .map((e) => (
-                  <li key={e.i}><strong>{e.texto}:</strong> {e.explicacion}</li>
-                ))}
+        <Correccion bien={aciertos === elementos.length} titulo={`${aciertos} de ${elementos.length} en su sitio`}>
+          {fallosExplicados.length > 0 && (
+            <ul className="au-lista">
+              {fallosExplicados.map((e) => (
+                <li key={e.i}><strong>{e.texto}:</strong> {e.explicacion}</li>
+              ))}
             </ul>
           )}
-        </div>
+        </Correccion>
       )}
 
-      <div className="aula-bloque-acciones">
+      <div className="au-bloque-acciones">
         {!comprobado ? (
-          <Tecla color="menta" tamano="peq" disabled={pendientes.length > 0} onClick={comprobar}>
-            <Check size={15} strokeWidth={3} aria-hidden="true" /> Comprobar
-          </Tecla>
+          <Tecla color="tinta" tamano="peq" disabled={pendientes.length > 0} onClick={comprobar}>Comprobar</Tecla>
         ) : (
           <Tecla color="blanca" tamano="peq" onClick={reiniciar}>
-            <RotateCcw size={14} strokeWidth={2.6} aria-hidden="true" /> Otra vez
+            <RotateCcw size={14} strokeWidth={2.6} aria-hidden="true" /> Empezar de nuevo
           </Tecla>
         )}
       </div>

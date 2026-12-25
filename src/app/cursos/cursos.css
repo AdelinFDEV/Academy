@@ -56,17 +56,9 @@
 /* Lo que se aprende, dentro del titular y en el color del curso. */
 .fc-sub { display: block; margin-top: 0.7rem; color: var(--c); font-size: clamp(1.3rem, 4.5cqi, 1.75rem); line-height: 1.16; letter-spacing: -0.035em; }
 
-/* ── El botón y, al lado, el precio (o por dónde va el alumno) ── */
-.fc-compra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; margin-top: 1.8rem; }
-.fc-precio { max-width: 24rem; margin: 0; line-height: 1.2; }
-.fc-precio strong { font-family: var(--letra-titular); font-size: 2rem; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; }
-.fc-precio span { font-weight: 800; }
-.fc-precio small { display: block; margin-top: 0.15rem; font-size: 0.98rem; font-weight: 600; line-height: 1.4; text-wrap: balance; }
 /* Para quien ya es alumno, bajo el botón: por dónde va. */
 .fc-nota { max-width: 34rem; margin: 1.1rem 0 0; font-size: 1.02rem; line-height: 1.45; text-wrap: pretty; }
 .fc-nota b { font-weight: 800; }
-/* Debajo, las salidas discretas: entrar, la cuenta gratis o el certificado. */
-.fc-otras { display: flex; flex-wrap: wrap; gap: 0.35rem 1.6rem; margin: 1.35rem 0 0; padding: 0; list-style: none; font-size: 0.98rem; }
 
 /* ── El curso, al lado ── Su portada y, sobre su color, sus cifras. */
 .fc-ficha { overflow: hidden; border-radius: 24px; background: var(--fc-o); color: #fff; }
@@ -211,18 +203,6 @@
 .fc-fin p { margin: 0; color: #38345c; line-height: 1.45; text-wrap: pretty; }
 .fc-fin .fc-fin-accion { margin-top: 0.3rem; }
 
-/* ── La llamada de mitad de página ── Una banda en violeta, el color de
-   Premium: el mismo de la tarjeta del cierre (tarjeta-premium.css), para que
-   las dos llamadas se reconozcan como la misma. */
-.fc-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2.5rem; margin-top: clamp(2rem, 4cqi, 2.8rem); padding: clamp(1.4rem, 2.8cqi, 2rem) clamp(1.4rem, 2.8cqi, 2.2rem); border-radius: 24px; background: #5642d6; color: #fff; }
-.fc-cta-texto { flex: 1 1 24rem; margin: 0; line-height: 1.45; text-wrap: pretty; }
-.fc-cta-texto b { display: block; margin-bottom: 0.35rem; font-family: var(--letra-titular); font-size: clamp(1.5rem, 2.7cqi, 1.9rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
-.fc-cta .fc-compra { margin-top: 0; }
-.pb-main .fc-cta :is(a, button):focus-visible { outline-color: var(--amarillo); }
-/* Cada enlace, entero en su renglón: «Ver todo lo que incluye» se partía. */
-.fc-cta-texto .pb-enlace { white-space: nowrap; }
-/* Sobre el violeta, el coral del enlace al pasar el ratón no se leía. */
-.fc-cta .pb-enlace:hover { color: var(--amarillo); }
 
 /* ══ CÓMO SE APRUEBA Y EL CERTIFICADO ══ En tinta: los cuatro pasos a un
    lado y, al otro, lo que ve quien comprueba el certificado. */
@@ -252,12 +232,10 @@ a.fc-muestra-url { text-decoration: underline; text-underline-offset: 3px; }
    verde de pub.css apenas se separaba del fondo. */
 .fc-cert-checks li::before { background: var(--amarillo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1b33' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 62% no-repeat; }
 
-/* ── Las preguntas y el descargo ── Las preguntas, como en las fichas de las
-   herramientas (herramientas/ficha.css, `.ht-faq`): el titular a un lado y la
-   lista (`.pb-faq`) al otro. El descargo es el de toda la web
+/* ── Las preguntas y el descargo ── Las preguntas, con `.pb-preguntas`. El descargo es el de toda la web
    (DisclaimerRiesgo, aviso-riesgo.css); aquí solo su sitio y, en el
    ordenador, el texto en dos columnas: a todo el ancho no se leía. */
-.fc-preguntas { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.6fr); align-items: start; gap: clamp(2rem, 5cqi, 4rem); margin-bottom: clamp(2rem, 4cqi, 3rem); }
+.fc-preguntas { margin-bottom: clamp(2rem, 4cqi, 3rem); }
 /* «sobre el curso de…», bajo el titular y más pequeño: en la columna estrecha,
    al tamaño del titular ocupaba seis renglones. */
 .fc-preguntas-sobre { display: block; margin-top: 0.6rem; font-size: 1.5rem; line-height: 1.14; letter-spacing: -0.035em; }
@@ -321,7 +299,6 @@ a.fc-muestra-url { text-decoration: underline; text-underline-offset: 3px; }
    columna: el texto y, debajo, lo del lado. */
 @media (max-width: 1023px) {
   .fc-hero, .fc-sabras, .fc-cert, .vc-hero { grid-template-columns: minmax(0, 1fr); }
-  .fc-preguntas { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   /* En una columna, los objetivos van justo bajo su titular y la descripción,
      después: delante era un muro de texto (más de una pantalla del móvil en
      los cursos de descripción larga) antes de llegar a lo que el titular
@@ -353,11 +330,7 @@ a.fc-muestra-url { text-decoration: underline; text-underline-offset: 3px; }
   .fc-etiquetas { gap: 0.35rem; margin-bottom: 0.9rem; }
   /* Las tres etiquetas, en una línea: un punto más pequeñas. */
   .fc-etiquetas .pb-etiqueta { padding: 0.2rem 0.5rem; font-size: 0.68rem; }
-  .fc-compra { flex-direction: column; align-items: stretch; gap: 0.8rem; margin-top: 1.5rem; }
-  .fc-precio { max-width: none; }
   /* Cada salida, en su línea y con alto para el dedo. */
-  .fc-otras { flex-direction: column; gap: 0; margin-top: 0.8rem; }
-  .fc-otras li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.35rem; min-height: 2.75rem; }
   .fc-ficha { border-radius: 20px; }
   .fc-ficha-cuerpo { padding: 1.1rem 1.2rem 1.2rem; }
   .fc-cifras li { padding-left: 1rem; }
@@ -380,8 +353,6 @@ a.fc-muestra-url { text-decoration: underline; text-underline-offset: 3px; }
   .fc-fin-parte + .fc-fin-parte { border-top: 1px solid #b9b1e4; border-left: 0; }
   /* La tecla del certificado, de 48 px de alto: con el dedo, la pequeña se queda corta. */
   .pb-main .fc-fin .tecla { padding-block: 14px; font-size: 1.02rem; }
-  .fc-cta { flex-direction: column; align-items: stretch; margin-top: 2rem; padding: 1.4rem 1.1rem; border-radius: 20px; }
-  .fc-cta-texto { flex: none; }
   .fc-muestra, .vc-hoja { border-radius: 20px; }
   .fc-muestra-ruta { display: none; }
   .vc-ok { font-size: 0.95rem; text-wrap: balance; }

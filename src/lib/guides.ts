@@ -28,6 +28,12 @@ export interface GuideMeta {
    * el color de la guía con su título corto.
    */
   portada?: string;
+  /**
+   * Cuánto se acerca la portada en las miniaturas cuadradas, que enseñan solo
+   * el dibujo de la derecha (de serie, 1.06). Se sube cuando por la izquierda
+   * asoma un trozo del rótulo.
+   */
+  encuadre?: number;
   /** Tiene su propio `opengraph-image.tsx` en su carpeta. */
   imagenPropia?: boolean;
   /**
@@ -48,7 +54,7 @@ export interface GuideMeta {
 export const GUIDES: GuideMeta[] = [
   {
     slug: "que-es-la-blockchain",
-    title: "¿Qué es la Blockchain?",
+    title: "¿Qué es la blockchain?",
     shortTitle: "Blockchain",
     description: "De Satoshi al presente: historia, funcionamiento, estado actual y amenaza cuántica.",
     gancho: "De Satoshi a hoy: qué es, cómo funciona y qué la amenaza.",
@@ -64,7 +70,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "worldcoin",
-    title: "¿Qué es Worldcoin? La Criptomoneda que Escanea tu Iris",
+    title: "¿Qué es Worldcoin? La criptomoneda que escanea tu iris",
     shortTitle: "Worldcoin",
     description: "El proyecto de Sam Altman que reparte criptomoneda a cambio de escanear tu iris: cómo funciona el Orb, qué es World ID y por qué ha sido prohibido en varios países.",
     gancho: "Por qué te dan criptomonedas por escanear el iris, y quién lo prohíbe.",
@@ -77,10 +83,11 @@ export const GUIDES: GuideMeta[] = [
     topics: ["El Orb y World ID", "Proof of Personhood", "Tokenomics de WLD", "Controversias y prohibiciones"],
     tags: ["CRIPTOMONEDAS"],
     portada: "/guias/worldcoin-cuaderno.webp",
+    encuadre: 1.1,
   },
   {
     slug: "render",
-    title: "¿Qué es Render (RENDER)? La Red que Alquila la Potencia de tu GPU",
+    title: "¿Qué es Render (RENDER)? La red que alquila la potencia de tu GPU",
     shortTitle: "Render",
     description: "El proyecto que conecta a artistas 3D con GPUs ociosas de todo el mundo: cómo funciona el renderizado descentralizado, su tokenomics Burn-and-Mint, la migración a Solana y por qué es la estrella del sector DePIN.",
     gancho: "Cómo se alquilan tarjetas gráficas paradas a artistas 3D.",
@@ -93,10 +100,11 @@ export const GUIDES: GuideMeta[] = [
     topics: ["GPUs ociosas en red", "Proof of Render", "Burn-and-Mint Equilibrium", "DePIN e IA"],
     tags: ["CRIPTOMONEDAS"],
     portada: "/guias/render-cuaderno.webp",
+    encuadre: 1.16,
   },
   {
     slug: "hyperliquid",
-    title: "¿Qué es Hyperliquid? El Exchange de Perpetuos que Vive On-Chain",
+    title: "¿Qué es Hyperliquid? El exchange de perpetuos que vive on-chain",
     shortTitle: "Hyperliquid",
     description: "El DEX de perpetuos que corre sobre su propia blockchain con un libro de órdenes 100% on-chain: cómo logra velocidad de exchange centralizado sin custodia, qué son HyperBFT y HyperEVM, el vault HLP y el token HYPE del airdrop sin fondos de inversores.",
     gancho: "Un exchange de futuros que funciona dentro de su propia blockchain.",
@@ -109,10 +117,11 @@ export const GUIDES: GuideMeta[] = [
     topics: ["Libro de órdenes on-chain", "HyperBFT y HyperEVM", "El vault HLP", "Token HYPE y buybacks"],
     tags: ["CRIPTOMONEDAS"],
     portada: "/guias/hyperliquid-cuaderno.webp",
+    encuadre: 1.2,
   },
   {
     slug: "xrp",
-    title: "¿Qué es XRP y Ripple? El Activo Puente para Pagos Globales",
+    title: "¿Qué es XRP y Ripple? El activo puente para pagos globales",
     shortTitle: "XRP y Ripple",
     description: "XRP, Ripple y el XRP Ledger explicados a fondo: la diferencia entre la empresa y el activo, cómo funciona el consenso sin minería del XRPL (RPCA y la UNL), su papel como moneda puente en pagos internacionales, el juicio con la SEC, el escrow y los riesgos de centralización. Con simulador de consenso, quiz y logro.",
     gancho: "Qué separa a Ripple de XRP, y qué pasó en el juicio con la SEC.",
@@ -125,10 +134,11 @@ export const GUIDES: GuideMeta[] = [
     topics: ["Ripple vs XRP vs XRPL", "Consenso sin minería (RPCA/UNL)", "Moneda puente y ODL", "El caso SEC y el escrow"],
     tags: ["CRIPTOMONEDAS"],
     portada: "/guias/xrp-cuaderno.webp",
+    encuadre: 1.22,
   },
   {
     slug: "fiscalidad-cripto-espana",
-    title: "Fiscalidad Cripto en España: Modelo 721, Staking, FIFO y Ganancias",
+    title: "Fiscalidad cripto en España: modelo 721, staking, FIFO y ganancias",
     shortTitle: "Fiscalidad cripto",
     description: "Qué tributa y qué no, el método FIFO obligatorio, la escala del ahorro del 19% al 30%, cómo declarar staking, airdrops y minería, el modelo 721 de criptomonedas en el extranjero, el Impuesto sobre el Patrimonio y la compensación de pérdidas. Con simulador FIFO y calculadora de impuestos por tramos.",
     gancho: "Qué se declara, cuánto se paga y cómo se calcula con FIFO.",
@@ -141,6 +151,7 @@ export const GUIDES: GuideMeta[] = [
     topics: ["Hechos imponibles", "FIFO y tramos del ahorro", "Staking, airdrops y minería", "Modelo 721 y Patrimonio"],
     tags: ["EXPLICACIONES"],
     portada: "/guias/fiscalidad-cripto-espana-cuaderno.webp",
+    encuadre: 1.22,
     imagenPropia: true,
   },
   {
@@ -174,6 +185,7 @@ export const GUIDES: GuideMeta[] = [
     topics: ["Contratos inteligentes", "El gas, con números", "Staking y capas 2", "Errores caros"],
     tags: ["CRIPTOMONEDAS"],
     portada: "/guias/ethereum-cuaderno.webp",
+    encuadre: 1.25,
   },
   {
     slug: "solana",
@@ -190,6 +202,7 @@ export const GUIDES: GuideMeta[] = [
     topics: ["Por qué es tan rápida", "Comisiones y depósitos", "Las caídas, una a una", "El staking de SOL"],
     tags: ["CRIPTOMONEDAS"],
     portada: "/guias/solana-cuaderno.webp",
+    encuadre: 1.14,
   },
   {
     slug: "cardano",
@@ -274,6 +287,7 @@ export const GUIDES: GuideMeta[] = [
     topics: ["Transparente o blindada", "El fallo de Orchard", "21 millones y el fondo", "España y Hacienda"],
     tags: ["CRIPTOMONEDAS"],
     portada: "/guias/zcash-cuaderno.webp",
+    encuadre: 1.13,
     publicadaEl: "2026-12-08",
   },
   {
@@ -291,6 +305,7 @@ export const GUIDES: GuideMeta[] = [
     topics: ["Qué oculta y cómo", "¿Es rastreable?", "Cómo se consigue hoy", "España y Hacienda"],
     tags: ["CRIPTOMONEDAS"],
     portada: "/guias/monero-cuaderno.webp",
+    encuadre: 1.11,
     publicadaEl: "2026-12-08",
   },
   {

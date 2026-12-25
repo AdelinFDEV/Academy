@@ -1,6 +1,5 @@
-/* Los cursos en la portada para quien entra sin sesión (CursosInicio.tsx,
-   24-12-2026, rama rediseno-conversion). Con sesión sale
-   la sección del camino (cursos-home.css). */
+/* Los cursos en la portada (CursosInicio.tsx, 24-12-2026, rama
+   rediseno-conversion): la misma con sesión y sin ella. */
 
 /* En tinta, como el hero: entre el lila de las guías y lo que viene. */
 .ci {

@@ -1,13 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import { Marco, formatear } from "./comun";
+import { Campo, Marco, Resultados, formatear } from "./comun";
 
 /**
  * Simulador FIFO: se venden primero las unidades que se compraron primero.
  * El alumno elige cuánto vende y a qué precio, y ve qué lotes se consumen
- * —la barra de cada lote se vacía— y la ganancia que sale.
+ * —la barra de cada lote se llena con lo vendido— y la ganancia que sale.
  *
  * Las comisiones, si las hay, suman al coste de la compra y restan del valor
  * de la venta, que es como se computan.
@@ -55,63 +54,44 @@ export default function SimuladorFifo({ datos }: { datos: DatosFifo }) {
 
   return (
     <Marco clase="calculadora" titulo={datos.titulo} subtitulo="Cambia cuánto vendes y a qué precio: los lotes se consumen del más antiguo al más nuevo.">
-      <div className="aula-fifo-campos">
-        <label className="aula-calc-campo">
-          <span>Vendes ({datos.activo})</span>
-          <input
-            type="number"
-            inputMode="decimal"
-            min={0}
-            max={totalComprado}
-            step="any"
-            value={cantidad}
-            onChange={(e) => setCantidad(Math.max(0, Math.min(totalComprado, Number(e.target.value) || 0)))}
-          />
-        </label>
-        <label className="aula-calc-campo">
-          <span>A (€ por {datos.activo})</span>
-          <input
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step="any"
-            value={precio}
-            onChange={(e) => setPrecio(Math.max(0, Number(e.target.value) || 0))}
-          />
-        </label>
+      <div className="au-campos">
+        <Campo
+          rotulo={`Vendes (${datos.activo})`}
+          max={totalComprado}
+          step="any"
+          value={cantidad}
+          onChange={(e) => setCantidad(Math.max(0, Math.min(totalComprado, Number(e.target.value) || 0)))}
+        />
+        <Campo
+          rotulo={`A (€ por ${datos.activo})`}
+          step="any"
+          value={precio}
+          onChange={(e) => setPrecio(Math.max(0, Number(e.target.value) || 0))}
+        />
       </div>
 
-      <ol className="aula-fifo-lotes">
-        {calculo.lotes.map((l, i) => {
-          const pct = (l.usada / l.cantidad) * 100;
-          return (
-            <li key={i} className={l.usada > 0 ? "is-usado" : undefined}>
-              <div className="aula-fifo-lote-cab">
-                <span className="aula-fifo-lote-num">Lote {i + 1}</span>
-                <span>{l.fecha}</span>
-                <span>{formatear(l.cantidad)} {datos.activo} a {formatear(l.precio, "eur")}</span>
-              </div>
-              <div className="aula-fifo-barra">
-                <motion.span animate={{ width: `${pct}%` }} initial={false} transition={{ duration: 0.5, ease: "easeOut" }} />
-              </div>
-              <span className="aula-fifo-lote-pie">
-                {l.usada > 0
-                  ? `Se venden ${formatear(l.usada)} ${datos.activo} · coste ${formatear(Math.round(l.coste * 100) / 100, "eur")}`
-                  : "No se toca"}
-              </span>
-            </li>
-          );
-        })}
+      <ol className="au-lotes">
+        {calculo.lotes.map((l, i) => (
+          <li key={i}>
+            <p><strong>Lote {i + 1}</strong> · {l.fecha}</p>
+            <p>{formatear(l.cantidad)} {datos.activo} a {formatear(l.precio, "eur")}</p>
+            <span className="dn-barra" aria-hidden="true"><i style={{ width: `${(l.usada / l.cantidad) * 100}%` }} /></span>
+            <p className="au-suave">
+              {l.usada > 0
+                ? `Se venden ${formatear(l.usada)} ${datos.activo} · coste ${formatear(Math.round(l.coste * 100) / 100, "eur")}`
+                : "No se toca"}
+            </p>
+          </li>
+        ))}
       </ol>
 
-      <div className="aula-calc-total aula-calc-total--3">
-        <div><span>Valor de transmisión</span><strong>{formatear(Math.round(calculo.venta * 100) / 100, "eur")}</strong></div>
-        <div><span>Valor de adquisición (FIFO)</span><strong>{formatear(Math.round(calculo.coste * 100) / 100, "eur")}</strong></div>
-        <div className={r >= 0 ? "is-ganancia" : "is-perdida"}>
-          <span>{r >= 0 ? "Ganancia patrimonial" : "Pérdida patrimonial"}</span>
-          <strong>{formatear(r, "eur")}</strong>
-        </div>
-      </div>
+      <Resultados
+        datos={[
+          { rotulo: "Valor de transmisión", valor: formatear(Math.round(calculo.venta * 100) / 100, "eur") },
+          { rotulo: "Valor de adquisición (FIFO)", valor: formatear(Math.round(calculo.coste * 100) / 100, "eur") },
+          { rotulo: r >= 0 ? "Ganancia patrimonial" : "Pérdida patrimonial", valor: formatear(r, "eur"), signo: r >= 0 ? "sube" : "baja" },
+        ]}
+      />
     </Marco>
   );
 }

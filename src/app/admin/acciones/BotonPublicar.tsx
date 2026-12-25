@@ -9,7 +9,7 @@ import { sonar } from "@/lib/sonidos";
  * Publica una guía o un curso, o lo devuelve a borrador. Pide confirmación en
  * el propio botón: publicar es visible para todo el mundo al instante.
  *
- * Teclas del cuaderno: publicar en menta (hecho), devolver a borrador en
+ * Publicar va en amarillo, la acción principal; devolver a borrador, en
  * blanca, y su confirmación en coral, porque lo quita de la web. Hecho, suena
  * `guardado`; si falla, `error`.
  */
@@ -47,7 +47,7 @@ export default function BotonPublicar({ tipo, slug, publicar }: { tipo: "guia" |
   if (paso === "reposo") {
     return (
       <div className="ac-boton-caja">
-        <Tecla color={publicar ? "menta" : "blanca"} tamano="peq" ancho onClick={() => setPaso("confirmar")}>
+        <Tecla color={publicar ? "amarillo" : "blanca"} tamano="peq" className={publicar ? undefined : "pb-tecla-linea"} ancho onClick={() => setPaso("confirmar")}>
           {publicar ? "Publicar" : "Volver a borrador"}
         </Tecla>
         {error && <p className="ac-error" role="alert">{error}</p>}
@@ -61,10 +61,10 @@ export default function BotonPublicar({ tipo, slug, publicar }: { tipo: "guia" |
         {publicar ? "Será visible para todos y Google podrá indexarlo." : "Dejará de verse en la web."}
       </p>
       <div className="ac-confirmar-botones">
-        <Tecla color={publicar ? "menta" : "coral"} tamano="peq" ancho onClick={enviar} disabled={paso === "enviando"}>
+        <Tecla color={publicar ? "amarillo" : "coral"} tamano="peq" ancho onClick={enviar} disabled={paso === "enviando"}>
           {paso === "enviando" ? "Guardando…" : publicar ? "Sí, publicar" : "Sí, retirar"}
         </Tecla>
-        <Tecla color="blanca" tamano="peq" ancho onClick={() => setPaso("reposo")} disabled={paso === "enviando"}>
+        <Tecla color="blanca" tamano="peq" className="pb-tecla-linea" ancho onClick={() => setPaso("reposo")} disabled={paso === "enviando"}>
           Cancelar
         </Tecla>
       </div>

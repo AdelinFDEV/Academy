@@ -10,9 +10,13 @@
    El color de las guías es el CIELO: en su tono oscuro (`--cielo-o`) donde
    lleva letra blanca encima o es letra sobre blanco.
 
-   Lo común (franjas, titulares, teclas, registro, etiquetas) está en pub.css;
+   Lo común (franjas, titulares, teclas, registro, etiquetas, filtros,
+   paginación, pasos y ventajas) está en pub.css;
    el buscador y su ventana, en components/buscador-guias.css. Lo de dentro de
    cada guía, en guias.css. Solo lo carga src/app/guias/page.tsx. Prefijo: gu-. */
+
+/* Los filtros y la paginación, blancos sobre el lila; el elegido, en cielo. */
+.gu-listado { --pb-chip: #fff; --pb-chip-sobre: #f4f2fd; --pb-chip-on: var(--cielo-o); }
 
 /* ── 1 · El hero ── El texto y el buscador a la izquierda; a la derecha, la
    ficha con los totales. */
@@ -82,15 +86,7 @@
    elegido. Al cambiar de página se vuelve aquí: que quede a la vista, con aire. */
 .gu-resumen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem 1.5rem; margin: 1.5rem 0 1.3rem; scroll-margin-top: 1.2rem; }
 .gu-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.gu-chip, .gu-pag { border: 0; color: #1d1b33; font: 800 1rem var(--letra-texto); white-space: nowrap; transition: background-color 0.15s, color 0.15s; }
-/* El aro del foco, con las esquinas de cada botón. */
-.pb-main :is(.gu-chip, .gu-pag):focus-visible { border-radius: 10px; }
 /* Los niveles. El elegido, en el color de las guías. */
-.gu-chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border-radius: 10px; background: #fff; }
-.gu-chip small { color: #5d5a75; font-size: 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.gu-chip:hover { background: #f4f2fd; }
-.gu-chip[aria-pressed="true"] { background: var(--cielo-o); color: #fff; }
-.gu-chip[aria-pressed="true"] small { color: #fff; }
 .gu-conteo { margin: 0; color: #4b4863; }
 .gu-conteo b { color: #1d1b33; font-weight: 800; }
 
@@ -185,30 +181,9 @@
   .gu-oferta .pb-registro .tecla { flex: none; }
 }
 
-/* ── La paginación ── */
-.gu-paginas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; padding-top: 1.8rem; }
-.gu-pag-numeros { display: flex; align-items: center; gap: 0.35rem; }
-.gu-pag { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-width: 44px; height: 44px; padding: 0 0.7rem; border-radius: 10px; background: #fff; font-variant-numeric: tabular-nums; }
-.gu-pag:hover:not(:disabled) { background: #f4f2fd; }
-/* La página en la que se está no cambia al pasar por encima. */
-.gu-pag[aria-current], .gu-pag[aria-current]:hover { background: #1d1b33; color: #fff; }
-.gu-pag--paso { padding: 0 1rem; background: none; box-shadow: inset 0 0 0 2px #1d1b33; }
-.gu-pag--paso:hover:not(:disabled) { background: #1d1b33; color: #fff; }
-.gu-pag--paso:disabled { box-shadow: inset 0 0 0 2px #b9b1e4; color: #7b7797; cursor: default; }
-.gu-pag-elipsis { padding: 0 0.2rem; color: #4b4863; font-weight: 800; }
-
-/* ── 3 · Cómo se aprende con una guía ── Cuatro pasos numerados, separados
-   por líneas. Cada paso reparte sus tres filas (número, título y texto) con
-   las de sus vecinos (`subgrid`): los textos empiezan a la misma altura. */
+/* ── 3 · Cómo se aprende con una guía ── Los pasos, `.pb-pasos`. */
 .gu-como-cab { margin-bottom: clamp(1.6rem, 3cqi, 2.2rem); }
 .gu-como-cab .pb-lead { max-width: 46rem; margin-top: 0.7rem; }
-.gu-pasos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 2px solid #1d1b33; list-style: none; }
-.gu-pasos li { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; padding: 1.5rem 1.5rem 0.4rem; border-left: 1px solid #d9d6ea; }
-.gu-pasos li:first-child { padding-left: 0; border-left: 0; }
-.gu-pasos li:last-child { padding-right: 0; }
-.gu-paso-num { display: block; color: #5642d6; font-family: var(--letra-titular); font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
-.gu-paso-titulo { margin: 0.9rem 0 0; font-family: var(--letra-titular); font-size: 1.4rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
-.gu-pasos p { margin: 0.55rem 0 0; color: #4b4863; font-size: 1.02rem; line-height: 1.45; text-wrap: pretty; }
 
 /* ── 4 · La cuenta ── En tinta. El texto y el registro; al lado, en una
    tarjeta blanca, lo que da. */
@@ -217,14 +192,6 @@
    parte a medias ni deja una palabra suelta. */
 :is(.gu-cuenta, .gu-cursos) .pb-h2 .pb-color { display: block; }
 .gu-cuenta .pb-registro { margin-top: 1.6rem; }
-.gu-ventajas ul { margin: 1rem 0 0; padding: 0; list-style: none; }
-.gu-ventajas li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.1rem 0.9rem; padding: 0.95rem 0; border-top: 1px solid #d9d6ea; line-height: 1.35; }
-.gu-ventajas li:last-child { padding-bottom: 0; }
-.gu-ventajas li svg { grid-row: 1 / 3; margin-top: 0.1rem; color: #5642d6; }
-.gu-ventajas li b { font-weight: 800; }
-.gu-ventajas li span { color: #5d5a75; font-size: 1rem; text-wrap: pretty; }
-.gu-ventajas li a { color: #1d1b33; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.gu-ventajas li a:hover { color: #5642d6; }
 
 /* ── 5 · Los cursos ── Sobre lila, sin caja: el texto a la izquierda y, a la
    derecha, cuatro cursos con su portada. Cada uno lleva a su ficha. */
@@ -256,7 +223,7 @@
 .gu-curso small { color: #4b4863; font-size: 0.92rem; font-weight: 700; line-height: 1.3; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gu-guia, .gu-guia-titulo a, .gu-curso, .gu-curso strong, .gu-chip, .gu-pag { transition: none; }
+  .gu-guia, .gu-guia-titulo a, .gu-curso, .gu-curso strong { transition: none; }
   .gu-guia:hover, .gu-curso:hover { translate: none; }
 }
 
@@ -266,7 +233,6 @@
   .gu-guia-cuerpo { padding: 1rem 1.05rem 1.1rem; }
   .gu-guia-titulo { font-size: 1.26rem; }
   .gu-guia-pie { font-size: 0.9rem; }
-  .gu-pasos li { padding-inline: 1.1rem; }
   .gu-nivel-fila { grid-template-columns: 5.8rem minmax(0, 1fr) 4.8rem; gap: 0.7rem; }
 }
 
@@ -275,11 +241,6 @@
 @media (max-width: 1023px) {
   .gu-hero, .gu-cuenta, .gu-cursos { grid-template-columns: minmax(0, 1fr); }
   .gu-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gu-pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gu-pasos li { padding: 1.4rem 1.5rem 1.5rem; }
-  .gu-pasos li:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .gu-pasos li:nth-child(even) { padding-right: 0; }
-  .gu-pasos li:nth-child(n + 3) { border-top: 1px solid #d9d6ea; }
 }
 
 /* ══ La tableta en vertical ══ Una columna ancha: se aprovecha a lo ancho. */
@@ -336,7 +297,7 @@
   /* Solo el dibujo: va siempre en la mitad derecha de la portada, así que se
      encuadra ahí y se acerca un poco para que no asome el titular. */
   .gu-portada { grid-row: 1 / 3; grid-column: 1; align-self: center; aspect-ratio: 1; border: 0; border-radius: 12px; }
-  .gu-portada img { object-position: 100% 50%; scale: 1.06; transform-origin: 100% 50%; }
+  .gu-portada img { object-position: 100% 50%; scale: var(--encuadre, 1.06); transform-origin: 100% 50%; }
   .gu-portada-letra { font-size: 2.6rem; }
   .gu-guia-cuerpo { display: contents; }
   .gu-guia-datos { grid-row: 1; grid-column: 2; align-self: end; margin-bottom: 0.4rem; }
@@ -354,18 +315,6 @@
   .gu-hueco[data-corta] { display: flex; }
   .gu-oferta { border-radius: 20px; }
 
-  .gu-paginas { gap: 0.6rem 0.8rem; padding-top: 1.3rem; }
-  /* Los números, en su fila; debajo, «anterior» y «siguiente» a medias. */
-  .gu-pag-numeros { order: -1; flex: 1 1 100%; flex-wrap: wrap; justify-content: center; }
-  .gu-pag--paso { flex: 1; height: 48px; }
-
-  .gu-pasos { grid-template-columns: minmax(0, 1fr); }
-  .gu-pasos li:nth-child(n) { grid-row: auto; grid-template-rows: none; grid-template-columns: 3.3rem minmax(0, 1fr); gap: 0 0.6rem; padding: 1.2rem 0; border-top: 1px solid #d9d6ea; border-left: 0; }
-  .gu-pasos li:first-child { border-top: 0; }
-  .gu-pasos li:last-child { padding-bottom: 0; }
-  .gu-paso-num { grid-row: 1 / 3; font-size: 2rem; }
-  .gu-paso-titulo { margin-top: 0.2rem; }
-  .gu-pasos p { grid-column: 2; }
 
   /* Las cuatro cifras, en una fila de lado a lado. */
   .gu-cursos-cifras { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0; }
@@ -386,5 +335,5 @@
    la pantalla sin nada que avisara de que estaba ahí. */
 @media (max-width: 519px) {
   .gu-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
-  .gu-chip { justify-content: space-between; min-height: 46px; }
+  .gu-chips .pb-chip { justify-content: space-between; min-height: 46px; }
 }

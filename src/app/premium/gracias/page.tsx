@@ -120,7 +120,7 @@ export default function GraciasPage() {
               <div className="gr-texto">
                 {/* Pasados los diez intentos la página deja de preguntar: el
                     sello ya no gira, para no dar a entender que sigue en ello. */}
-                <p className={`gr-sello${active ? " gr-sello--hecho" : ""}`}>
+                <p className={`pb-sello${active ? " pb-sello--hecho" : ""}`}>
                   {active
                     ? <><Check size={15} strokeWidth={3.4} aria-hidden="true" /> Pago confirmado</>
                     : waited

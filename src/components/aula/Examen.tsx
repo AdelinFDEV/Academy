@@ -2,10 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import { formatoNota } from "@/lib/cursos-progreso";
-import { ArrowLeft, ArrowRight, Check, X, ClipboardCheck, AlertTriangle, BookOpen, Award, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
 import { bloquearScroll } from "@/components/trading/useVentanaMovil";
@@ -15,18 +14,16 @@ import { Opcion, letra, useLetras } from "./bloques/comun";
  * El examen, del lado del alumno. **Aquí no hay ninguna respuesta correcta**:
  * las preguntas llegan sin ella y la nota la pone el servidor al entregar.
  *
- * Una pregunta por pantalla, con los puntos de arriba para saltar a cualquiera.
+ * Una pregunta por pantalla, con los números de arriba para saltar a cualquiera.
  * Todas son obligatorias: «Entregar» no se activa hasta tenerlas contestadas.
  * Las respuestas se guardan en el navegador mientras tanto, así que recargar
  * o cerrar la pestaña no las pierde (el intento sigue abierto en el servidor
  * con las mismas preguntas).
  *
- * Estilo «Cuaderno de estudio» (17-11-2026): el color del examen es el lila.
- * Las respuestas son teclas con su letra y se pulsan también con el teclado
- * físico (A, B, C, D); las flechas ← y → pasan de pregunta. Al aprobar, confeti
- * (nunca con «reducir movimiento») y el sonido `logro`; al suspender, `fallo`.
- * La ventana de «¿Entregar?» suena al abrirse y al cerrarse, y se cierra
- * también con Escape.
+ * Se contesta también con el teclado físico (A, B, C, D) y las flechas ← y →
+ * pasan de pregunta. Aprobar suena a `logro` y suspender, a `fallo`; el confeti
+ * se guarda para el examen final (nunca con «reducir movimiento»). La ventana
+ * de «¿Entregar?» suena al abrirse y al cerrarse, y se cierra con Escape.
  */
 
 interface PreguntaVisible {
@@ -165,29 +162,37 @@ export default function Examen(props: PropsExamen) {
   // ── Portada, antes de empezar ──
   if (!intento) {
     return (
-      <div className="aula-hoja aula-examen-intro">
-        <span className="aula-examen-icono"><ClipboardCheck size={30} strokeWidth={2.2} aria-hidden="true" /></span>
-        <h1 className="aula-h1">{props.titulo}</h1>
-        <div className="aula-examen-cifras">
-          <div><strong>{props.numPreguntas}</strong><span>preguntas, todas obligatorias</span></div>
-          <div><strong>{nota(props.notaMinima)}</strong><span>sobre 10 para aprobar</span></div>
-          <div><strong>24 h</strong><span>de espera si suspendes</span></div>
-        </div>
-        <ul className="aula-examen-reglas">
-          <li>Las preguntas salen <strong>al azar de un banco más grande</strong>: cada intento es distinto.</li>
-          <li><strong>Las respuestas incorrectas restan</strong>: cada fallo quita una parte de un acierto, así que contestar al azar no sale a cuenta.</li>
-          <li>Al aprobar{props.examen === "final" ? " ganas el certificado y el logro del curso." : " se abre el módulo siguiente."}</li>
-          <li>Puedes cerrar y volver: el examen sigue abierto y tus respuestas se guardan.</li>
-        </ul>
-        {props.intentosPrevios > 0 && (
-          <p className="aula-examen-previos">Este será tu intento número {props.intentosPrevios + 1}.</p>
-        )}
-        {error && <p className="aula-error" role="alert">{error}</p>}
-        <Tecla color="lila" tamano="grande" onClick={empezar} disabled={enviando}>
-          {enviando ? "Preparando el examen…" : "Empezar el examen"}
-          {!enviando && <ArrowRight size={20} strokeWidth={2.6} aria-hidden="true" />}
-        </Tecla>
-      </div>
+      <>
+        <section className="pb-franja pb-franja--tinta">
+          <div className="pb-in">
+            <h1 className="dn-h1">{props.titulo}</h1>
+            <ul className="dn-cifras au-ex-cifras">
+              <li><strong className="dn-numero">{props.numPreguntas}</strong><span className="dn-detalle">preguntas, todas obligatorias</span></li>
+              <li><strong className="dn-numero">{nota(props.notaMinima)}</strong><span className="dn-detalle">sobre 10 para aprobar</span></li>
+              <li><strong className="dn-numero">24 h</strong><span className="dn-detalle">de espera si suspendes</span></li>
+            </ul>
+            <div className="au-ex-empezar">
+              <Tecla color="amarillo" onClick={empezar} disabled={enviando}>
+                {enviando ? "Preparando el examen…" : "Empezar el examen"}
+                {!enviando && <ArrowRight size={20} strokeWidth={2.6} aria-hidden="true" />}
+              </Tecla>
+              {props.intentosPrevios > 0 && <span>Este será tu intento número {props.intentosPrevios + 1}.</span>}
+            </div>
+            {error && <p className="au-error" role="alert">{error}</p>}
+          </div>
+        </section>
+        <section className="pb-franja">
+          <div className="pb-in">
+            <h2 className="dn-h2">Antes de empezar</h2>
+            <ul className="au-reglas">
+              <li>Las preguntas salen <strong>al azar de un banco más grande</strong>: cada intento es distinto.</li>
+              <li><strong>Las respuestas incorrectas restan</strong>: cada fallo quita una parte de un acierto, así que contestar al azar no sale a cuenta.</li>
+              <li>Al aprobar{props.examen === "final" ? " ganas el certificado y el logro del curso." : " se abre el módulo siguiente."}</li>
+              <li>Puedes cerrar y volver: el examen sigue abierto y tus respuestas se guardan.</li>
+            </ul>
+          </div>
+        </section>
+      </>
     );
   }
 
@@ -289,166 +294,112 @@ function Haciendo({
   }, [confirmar, total, setActual]);
 
   return (
-    <div className="aula-examen">
-      <header className="aula-examen-cab">
-        {/* El único título de la pantalla mientras se hace el examen. */}
-        <h1 className="aula-kicker">{props.titulo}</h1>
-        <span className="aula-examen-contador">{contestadas} de {total} contestadas</span>
-      </header>
-
-      <div className="aula-examen-avance" aria-hidden="true">
-        <span className="aula-barra aula-barra--gruesa"><i style={{ width: `${total ? (contestadas / total) * 100 : 0}%` }} /></span>
-      </div>
-
-      <nav className="aula-examen-puntos" aria-label="Preguntas">
-        {preguntas.map((q, i) => (
-          <Tecla
-            key={q.id}
-            color={i === actual ? "naranja" : respuestas[q.id] !== undefined ? "lila" : "blanca"}
-            tamano="peq"
-            icono
-            className="aula-examen-punto"
-            onClick={() => setActual(i)}
-            aria-label={`Pregunta ${i + 1}${respuestas[q.id] !== undefined ? ", contestada" : ""}`}
-            aria-current={i === actual}
-          >
-            {i + 1}
-          </Tecla>
-        ))}
-      </nav>
-
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={p.id}
-          ref={caja}
-          className="aula-examen-pregunta"
-          initial={{ opacity: 0, x: 28 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -28 }}
-          transition={{ type: "spring", stiffness: 420, damping: 32 }}
-        >
-          <span className="aula-examen-num">Pregunta {actual + 1}</span>
-          <h2 className="aula-examen-enunciado">{p.enunciado}</h2>
-          <div className="aula-opciones" role="radiogroup" aria-label={p.enunciado}>
-            {p.opciones.map((o, i) => (
-              <Opcion
-                key={i}
-                marca={letra(i)}
-                role="radio"
-                aria-checked={respuestas[p.id] === i}
-                estado={respuestas[p.id] === i ? "elegida" : undefined}
-                pulsada={pulsada === i}
-                onClick={() => elegir(p.id, i)}
-              >
-                {o}
-              </Opcion>
-            ))}
+    <>
+      <section className="pb-franja pb-franja--tinta au-ex-cab">
+        <div className="pb-in pb-in--estrecho">
+          {/* El único título de la pantalla mientras se hace el examen. */}
+          <div className="au-ex-titulo">
+            <h1 className="dn-h3">{props.titulo}</h1>
+            <span>{contestadas} de {total} contestadas</span>
           </div>
-          <p className="aula-examen-pista" aria-hidden="true">
-            también con el teclado: {letra(0)}–{letra(p.opciones.length - 1)} para contestar, ← → para moverte
+          <span className="dn-barra" aria-hidden="true"><i style={{ width: `${total ? (contestadas / total) * 100 : 0}%` }} /></span>
+          <nav className="au-ex-numeros" aria-label="Preguntas">
+            {preguntas.map((q, i) => (
+              <button
+                key={q.id}
+                type="button"
+                className={respuestas[q.id] !== undefined ? "is-hecha" : undefined}
+                onClick={() => {
+                  sonar("tecla");
+                  setActual(i);
+                }}
+                aria-label={`Pregunta ${i + 1}${respuestas[q.id] !== undefined ? ", contestada" : ""}`}
+                aria-current={i === actual || undefined}
+              >
+                {i + 1}
+              </button>
+            ))}
+          </nav>
+        </div>
+      </section>
+
+      <section className="pb-franja">
+        <div className="pb-in pb-in--estrecho">
+          <div key={p.id} ref={caja}>
+            <p className="au-ex-num">Pregunta {actual + 1} de {total}</p>
+            <h2 className="au-ex-enunciado">{p.enunciado}</h2>
+            <div className="au-opciones" role="radiogroup" aria-label={p.enunciado}>
+              {p.opciones.map((o, i) => (
+                <Opcion
+                  key={i}
+                  marca={letra(i)}
+                  role="radio"
+                  aria-checked={respuestas[p.id] === i}
+                  estado={respuestas[p.id] === i ? "elegida" : undefined}
+                  pulsada={pulsada === i}
+                  onClick={() => elegir(p.id, i)}
+                >
+                  {o}
+                </Opcion>
+              ))}
+            </div>
+          </div>
+
+          <div className="au-ex-nav">
+            <Tecla color="blanca" className="pb-tecla-linea" onClick={() => setActual((a) => a - 1)} disabled={actual === 0}>
+              <ArrowLeft size={18} strokeWidth={2.6} aria-hidden="true" /> Anterior
+            </Tecla>
+            {actual < total - 1 ? (
+              <Tecla color="tinta" onClick={() => setActual((a) => a + 1)}>
+                Siguiente <ArrowRight size={18} strokeWidth={2.6} aria-hidden="true" />
+              </Tecla>
+            ) : (
+              <Tecla color="amarillo" onClick={abrirConfirmar} disabled={!completo}>Entregar el examen</Tecla>
+            )}
+          </div>
+
+          {!completo && actual === total - 1 && (
+            <p className="dn-aviso au-ex-aviso">
+              {total - contestadas === 1 ? "Te falta 1 pregunta por contestar." : `Te faltan ${total - contestadas} preguntas por contestar.`} Pulsa los números de arriba para ir a ellas.
+            </p>
+          )}
+          {error && <p className="au-error" role="alert">{error}</p>}
+          <p className="au-ex-pista" aria-hidden="true">
+            Con el teclado: {letra(0)}–{letra(p.opciones.length - 1)} para contestar y ← → para cambiar de pregunta.
           </p>
-        </motion.div>
-      </AnimatePresence>
+        </div>
+      </section>
 
-      <div className="aula-examen-nav">
-        <Tecla color="blanca" onClick={() => setActual((a) => a - 1)} disabled={actual === 0}>
-          <ArrowLeft size={17} strokeWidth={2.6} aria-hidden="true" /> Anterior
-        </Tecla>
-        {actual < total - 1 ? (
-          <Tecla onClick={() => setActual((a) => a + 1)}>
-            Siguiente <ArrowRight size={17} strokeWidth={2.6} aria-hidden="true" />
-          </Tecla>
-        ) : (
-          <Tecla color="menta" onClick={abrirConfirmar} disabled={!completo}>
-            Entregar <Check size={17} strokeWidth={3} aria-hidden="true" />
-          </Tecla>
-        )}
-      </div>
-
-      {!completo && actual === total - 1 && (
-        <p className="aula-examen-aviso">
-          Te faltan {total - contestadas} por contestar. Toca los números de arriba para ir a ellas.
-        </p>
-      )}
-      {error && <p className="aula-error" role="alert">{error}</p>}
-
-      <AnimatePresence>
-        {confirmar && (
-          <motion.div
-            className="aula-modal-velo"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            // Tocar fuera de la ficha la cierra, como Escape (no mientras corrige).
-            onClick={() => !enviando && cerrarConfirmar()}
+      {confirmar && (
+        // Tocar fuera de la ventana la cierra, como Escape (no mientras corrige).
+        <div className="dn-velo" onClick={() => !enviando && cerrarConfirmar()}>
+          <div
+            ref={ventana}
+            onClick={(e) => e.stopPropagation()}
+            className="dn-ventana"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="au-entregar"
           >
-            <motion.div
-              ref={ventana}
-              onClick={(e) => e.stopPropagation()}
-              className="aula-modal"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="aula-modal-titulo"
-              initial={{ scale: 0.9, y: 16 }}
-              animate={{ scale: 1, y: 0 }}
-              transition={{ type: "spring", stiffness: 420, damping: 24 }}
-            >
-              <span className="aula-modal-ic"><AlertTriangle size={22} strokeWidth={2.4} aria-hidden="true" /></span>
-              <h2 id="aula-modal-titulo">¿Entregar el examen?</h2>
-              <p>Una vez entregado no se puede cambiar ninguna respuesta. Si suspendes, podrás repetirlo dentro de 24 horas.</p>
-              <div className="aula-modal-acciones">
-                <Tecla color="blanca" onClick={cerrarConfirmar} disabled={enviando}>
-                  Revisar antes
-                </Tecla>
-                <Tecla color="menta" onClick={entregar} disabled={enviando}>
-                  {enviando ? "Corrigiendo…" : "Sí, entregar"}
-                </Tecla>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+            <h2 id="au-entregar" className="dn-h2">¿Entregar el examen?</h2>
+            <p className="dn-sub">Una vez entregado no se puede cambiar ninguna respuesta. Si suspendes, podrás repetirlo dentro de 24 horas.</p>
+            <div className="dn-ventana-pie">
+              <Tecla color="blanca" className="pb-tecla-linea" onClick={cerrarConfirmar} disabled={enviando}>Revisar antes</Tecla>
+              <Tecla color="amarillo" onClick={entregar} disabled={enviando}>{enviando ? "Corrigiendo…" : "Sí, entregar"}</Tecla>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
-/** La celebración de aprobar: confeti con los colores del cuaderno. */
-function celebrar(grande: boolean) {
-  const colors = ["#8f7cff", "#ff8a1f", "#2fc488", "#ffd23f", "#2fbff5", "#ff6b81"];
-  const base = { colors, zIndex: 20000, disableForReducedMotion: true };
-  void confetti({ ...base, particleCount: grande ? 90 : 60, spread: grande ? 110 : 80, startVelocity: 48, origin: { x: 0.5, y: 0.35 } });
-  if (grande) {
-    window.setTimeout(() => {
-      void confetti({ ...base, particleCount: 50, spread: 120, startVelocity: 45, angle: 60, origin: { x: 0.1, y: 0.6 } });
-      void confetti({ ...base, particleCount: 50, spread: 120, startVelocity: 45, angle: 120, origin: { x: 0.9, y: 0.6 } });
-    }, 250);
-  }
-}
-
-function Anillo({ valor, aprobado }: { valor: number; aprobado: boolean }) {
-  const r = 70;
-  const c = 2 * Math.PI * r;
-  return (
-    <div className={`aula-nota-anillo${aprobado ? " is-aprobado" : " is-suspenso"}`}>
-      <svg viewBox="0 0 160 160" aria-hidden="true">
-        <circle cx="80" cy="80" r={r} className="pista" />
-        <motion.circle
-          cx="80"
-          cy="80"
-          r={r}
-          className="relleno"
-          strokeDasharray={c}
-          initial={{ strokeDashoffset: c }}
-          animate={{ strokeDashoffset: c * (1 - valor / 10) }}
-          transition={{ duration: 1.3, ease: [0.3, 1.3, 0.5, 1] }}
-        />
-      </svg>
-      <div className="aula-nota-centro">
-        <strong>{nota(valor)}</strong>
-        <span>sobre 10</span>
-      </div>
-    </div>
-  );
+/** La celebración de terminar el curso, en los colores de la web. */
+function celebrar() {
+  void confetti({
+    colors: ["#5642d6", "#ffd23f", "#d9d5f3"], zIndex: 20000, disableForReducedMotion: true,
+    particleCount: 80, spread: 100, startVelocity: 45, origin: { x: 0.5, y: 0.35 },
+  });
 }
 
 function Resultado({ correccion: c, preguntas, props }: { correccion: Correccion; preguntas: PreguntaVisible[]; props: PropsExamen }) {
@@ -459,106 +410,94 @@ function Resultado({ correccion: c, preguntas, props }: { correccion: Correccion
     return [...vistas];
   }, [c.detalle]);
 
-  // Aprobar se celebra una vez, al llegar el resultado: es un momento ganado.
   useEffect(() => {
-    if (c.aprobado) celebrar(props.examen === "final");
+    if (c.aprobado && props.examen === "final") celebrar();
   }, [c.aprobado, props.examen]);
 
   return (
-    <div className="aula-resultado">
-      <motion.div
-        className={`aula-hoja aula-resultado-cab${c.aprobado ? " is-aprobado" : " is-suspenso"}`}
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ type: "spring", stiffness: 300, damping: 24 }}
-      >
-        <Anillo valor={c.nota} aprobado={c.aprobado} />
-        <div>
-          <motion.span
-            className={`aula-resultado-sello${c.aprobado ? " is-aprobado" : " is-suspenso"}`}
-            initial={{ scale: 0, rotate: -30 }}
-            animate={{ scale: 1, rotate: c.aprobado ? -6 : 4 }}
-            transition={{ type: "spring", stiffness: 380, damping: 14, delay: 0.5 }}
-          >
-            {c.aprobado ? <Check size={16} strokeWidth={3.2} aria-hidden="true" /> : <X size={16} strokeWidth={3.2} aria-hidden="true" />}
-            {c.aprobado ? "Aprobado" : "Suspendido"}
-          </motion.span>
-          <h1 className="aula-h1">
-            {c.aprobado
-              ? props.examen === "final" ? "Has terminado el curso" : "Módulo superado"
-              : `Te faltó llegar al ${nota(c.notaMinima)}`}
-          </h1>
-          <p className="aula-resultado-cifras">
-            {c.aciertos} {c.aciertos === 1 ? "acierto" : "aciertos"} · {c.fallos} {c.fallos === 1 ? "fallo" : "fallos"}
-            {c.fallos > 0 && " (cada fallo resta)"}
-          </p>
-          {c.certificado && (
-            <p className="aula-resultado-cert">
-              <Award size={18} aria-hidden="true" /> Nota final del curso: <strong>{nota(c.certificado.notaFinal)}</strong>. Tu certificado y tu logro ya están listos.
+    <>
+      <section className="pb-franja pb-franja--tinta">
+        <div className="pb-in au-res">
+          <div>
+            <p className="au-estado-sobre">
+              {c.aprobado ? <Check size={20} strokeWidth={3} aria-hidden="true" /> : <X size={20} strokeWidth={3} aria-hidden="true" />}
+              {c.aprobado ? "Aprobado" : "Suspendido"}
             </p>
-          )}
-          <div className="aula-resultado-acciones">
-            {c.aprobado ? (
-              <Tecla href={props.siguiente.href} tamano="grande">
-                {props.siguiente.etiqueta} <ArrowRight size={20} strokeWidth={2.6} aria-hidden="true" />
-              </Tecla>
-            ) : (
-              <Tecla href={`/aula/${props.curso}`} color="blanca" tamano="grande">
-                <RotateCcw size={18} strokeWidth={2.6} aria-hidden="true" /> Volver al curso y repasar
-              </Tecla>
-            )}
+            <h1 className="dn-h1">
+              {c.aprobado
+                ? props.examen === "final" ? "Has terminado el curso" : "Módulo superado"
+                : `Te faltó llegar al ${nota(c.notaMinima)}`}
+            </h1>
+            <p className="pb-lead pb-suave">
+              {c.certificado
+                ? <>Nota final del curso: <strong>{nota(c.certificado.notaFinal)}</strong>. Tu certificado y tu logro ya están listos.</>
+                : c.aprobado ? "Ya puedes seguir con lo siguiente." : "Podrás repetirlo dentro de 24 horas, con otras preguntas del banco."}
+            </p>
+            <div className="au-estado-accion">
+              {c.aprobado ? (
+                <Tecla href={props.siguiente.href} color="amarillo">
+                  {props.siguiente.etiqueta} <ArrowRight size={20} strokeWidth={2.6} aria-hidden="true" />
+                </Tecla>
+              ) : (
+                <Tecla href={`/aula/${props.curso}`} color="amarillo">Volver al curso y repasar</Tecla>
+              )}
+            </div>
           </div>
-          {!c.aprobado && (
-            <p className="aula-resultado-espera">Podrás repetirlo dentro de 24 horas, con otras preguntas del banco.</p>
-          )}
+          <div className="au-hero-avance">
+            <span className="dn-rotulo">Tu nota</span>
+            <strong className="dn-numero dn-numero--grande">{nota(c.nota)} <small>sobre 10</small></strong>
+            <span className="dn-barra" aria-hidden="true"><i style={{ width: `${c.nota * 10}%` }} /></span>
+            <span className="dn-detalle">
+              {c.aciertos} {c.aciertos === 1 ? "acierto" : "aciertos"} · {c.fallos} {c.fallos === 1 ? "fallo" : "fallos"}
+              {c.fallos > 0 && " (cada fallo resta)"}
+            </span>
+          </div>
         </div>
-      </motion.div>
+      </section>
 
       {!c.aprobado && repasar.length > 0 && (
-        <section className="aula-hoja aula-repaso">
-          <h2><BookOpen size={18} aria-hidden="true" /> Lo que conviene repasar</h2>
-          <ul>
-            {repasar.map(([slug, titulo]) => (
-              <li key={slug}>
-                <Tecla href={`/aula/${props.curso}/${slug}`} color="blanca" tamano="peq">
-                  <BookOpen size={14} strokeWidth={2.6} aria-hidden="true" /> {titulo}
-                </Tecla>
-              </li>
-            ))}
-          </ul>
+        <section className="pb-franja pb-franja--lila">
+          <div className="pb-in">
+            <h2 className="dn-h2">Lo que conviene repasar</h2>
+            <ul className="au-repaso">
+              {repasar.map(([slug, titulo]) => (
+                <li key={slug}><Link href={`/aula/${props.curso}/${slug}`} className="pb-enlace">{titulo}</Link></li>
+              ))}
+            </ul>
+          </div>
         </section>
       )}
 
-      <section className="aula-hoja aula-revision">
-        <h2>{c.aprobado ? "La corrección, pregunta a pregunta" : "Qué acertaste y qué no"}</h2>
-        {!c.aprobado && (
-          <p className="aula-revision-nota">Con un suspenso no se enseña la respuesta buena: verías el examen, no la materia. Al aprobar sí sale entera, con su explicación.</p>
-        )}
-        <ol>
-          {c.detalle.map((d, i) => {
-            const p = porId.get(d.id);
-            if (!p) return null;
-            return (
-              <li key={d.id} className={d.acertada ? "is-buena" : "is-mala"}>
-                <span className="aula-revision-icono">{d.acertada ? <Check size={15} strokeWidth={3.2} /> : <X size={15} strokeWidth={3.2} />}</span>
-                <div>
-                  <p className="aula-revision-enunciado">{i + 1}. {p.enunciado}</p>
-                  <p className="aula-revision-resp">Contestaste: <strong>{p.opciones[d.elegida]}</strong></p>
-                  {d.correcta !== undefined && !d.acertada && (
-                    <p className="aula-revision-resp">La correcta: <strong>{p.opciones[d.correcta]}</strong></p>
-                  )}
-                  {d.explicacion && <p className="aula-revision-expl">{d.explicacion}</p>}
-                  {d.repasar && !c.aprobado && (
-                    <Link href={`/aula/${props.curso}/${d.repasar.slug}`} className="aula-revision-link">
-                      Repasar: {d.repasar.titulo}
-                    </Link>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+      <section className="pb-franja">
+        <div className="pb-in">
+          <h2 className="dn-h2">{c.aprobado ? "La corrección, pregunta a pregunta" : "Qué acertaste y qué no"}</h2>
+          {!c.aprobado && (
+            <p className="dn-sub">Con un suspenso no se enseña la respuesta buena: verías el examen, no la materia. Al aprobar sí sale entera, con su explicación.</p>
+          )}
+          <ol className="au-revision">
+            {c.detalle.map((d, i) => {
+              const p = porId.get(d.id);
+              if (!p) return null;
+              return (
+                <li key={d.id} className={d.acertada ? "is-buena" : "is-mala"}>
+                  <span className="au-revision-marca" role="img" aria-label={d.acertada ? "Acertada" : "Fallada"}>
+                    {d.acertada ? <Check size={16} strokeWidth={3.2} /> : <X size={16} strokeWidth={3.2} />}
+                  </span>
+                  <div>
+                    <h3>{i + 1}. {p.enunciado}</h3>
+                    <p>Contestaste: <strong>{p.opciones[d.elegida]}</strong></p>
+                    {d.correcta !== undefined && !d.acertada && <p>La correcta: <strong>{p.opciones[d.correcta]}</strong></p>}
+                    {d.explicacion && <p className="au-suave">{d.explicacion}</p>}
+                    {d.repasar && !c.aprobado && (
+                      <p>Repasar: <Link href={`/aula/${props.curso}/${d.repasar.slug}`} className="pb-enlace">{d.repasar.titulo}</Link></p>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </section>
-    </div>
+    </>
   );
 }

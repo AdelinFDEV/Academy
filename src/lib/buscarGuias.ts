@@ -1,6 +1,6 @@
 /**
- * Cómo se buscan las guías por su nombre. La usan los dos buscadores: el de
- * siempre (`GuideSearch`) y la ventana de la portada (`BuscadorGuias`).
+ * Cómo se buscan las guías por su nombre. La usan la ventana de la portada y la
+ * del menú (`BuscadorGuias`, `MenuIndice`).
  */
 import type { GuideMeta } from "@/lib/guides";
 import type { GuiaEnBuscador } from "@/components/BuscadorGuias";

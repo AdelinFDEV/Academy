@@ -1,25 +1,23 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { formatoES } from "@/lib/formato";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useSonidoVentana } from "./useSonidoVentana";
 import { bloquearScroll } from "./useVentanaMovil";
 import { createPortal } from "react-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Star, TrendingDown, TrendingUp, X, ArrowUpRight, ArrowDownRight, Pencil, Plus, NotebookPen, ListOrdered, Target, CalendarCheck } from "lucide-react";
+import { ChevronLeft, ChevronRight, NotebookPen, Pencil, Plus, Star, X } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
-import { TjSegmented } from "./TjControls";
-import { WEEKDAYS, WEEKDAY_NAMES, MONTHS, pnlStr, rStr, toneOf } from "./tjFormat";
+import { sonar } from "@/lib/sonidos";
+import { WEEKDAYS, WEEKDAY_NAMES, MONTHS, pnlStr, rStr, toneOf, type Tone } from "./tjFormat";
 import { rOf, resultTone, type Trade } from "./tjStats";
 import { animoDeMedia, animoInfo, fechaKey, type DiaDiario, type DiasMap } from "./tjDias";
-import { Cara } from "./TjDayJournal";
 
 /*
- * El calendario del Diario (17-11-2026, estilo «Cuaderno de estudio»): una hoja
- * de calendario de papel, con sus anillas arriba y el mes en grande. Cada día
- * pulsable es una tecla teñida por el signo de su resultado (verde suave si
- * ganó, rojo suave si perdió, gris si quedó en breakeven, papel si no hubo
- * operaciones); los días futuros, apagados; hoy, rodeado a boli. El CSS vive
- * en src/app/dashboard/trading/diario-calendario.css (prefijo djc-).
+ * El calendario del Diario: el resumen del mes (o del año) en una fila de cifras
+ * y, debajo, una rejilla de líneas finas. El fondo de cada día dice si ganó o
+ * perdió; un día con operaciones abre su detalle y uno pasado sin ellas, el
+ * formulario con esa fecha. CSS: diario-calendario.css (prefijo djc-).
  */
 
 interface DayInfo {
@@ -35,14 +33,8 @@ interface DayInfo {
 type Mode = "month" | "year";
 type Unit = "usd" | "r";
 
-/**
- * Puntos de un día: uno por operación, hasta este tope; el resto va como «+n».
- * Cuatro caben siempre en su hueco junto a las marcas, en cualquier ancho.
- */
+/** Puntos de un día: uno por operación, hasta este tope; el resto va como «+n». */
 const MAX_DOTS = 4;
-
-/** Anillas de la hoja (en móvil se esconden las que no caben). */
-const ANILLAS = 14;
 
 function dayKey(d: Date): string {
   return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
@@ -102,26 +94,28 @@ const timeOf = (iso: string) =>
 const isTyping = (el: EventTarget | null) =>
   el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
 
-/** El tono de un día o de un mes, como clase de la tecla (el color lo pone el CSS). */
-const SIGNO = { win: "gana", loss: "pierde", be: "be" } as const;
+/** El fondo de un día o de un mes, y el color de una cifra con signo. */
+const FONDO: Record<Tone, string> = { win: "is-gana", loss: "is-pierde", be: "is-cero" };
+const SIGNO: Record<Tone, string> = { win: "dn-sube", loss: "dn-baja", be: "" };
+
+/** El resultado sin decimales ni moneda, para las casillas estrechas: +123, −1,2k. */
+function corto(n: number, enR: boolean): string {
+  const abs = Math.abs(n);
+  const num = (x: number, d: number) => formatoES(x, { maximumFractionDigits: d });
+  const texto = enR ? num(abs, 1) : abs >= 1000 ? `${num(abs / 1000, abs >= 10000 ? 0 : 1)}k` : num(abs, 0);
+  return `${n > 0 ? "+" : n < 0 ? "−" : ""}${texto}`;
+}
 
 function DayDots({ trades }: { trades: Trade[] }) {
   return (
     <span className="djc-puntos" aria-hidden="true">
-      {trades.slice(0, MAX_DOTS).map(t => <i key={t.id} className={`tone-${resultTone(t.result)}`} />)}
+      {trades.slice(0, MAX_DOTS).map(t => <b key={t.id} className={`is-${resultTone(t.result)}`} />)}
       {trades.length > MAX_DOTS && <em>+{trades.length - MAX_DOTS}</em>}
     </span>
   );
 }
 
-/** La pegatina del mejor día (o mes): una estrella pequeña, ladeada. */
-function Estrella({ className = "" }: { className?: string }) {
-  return (
-    <span className={`djc-estrella ${className}`} aria-hidden="true">
-      <Star size={12} strokeWidth={2.6} />
-    </span>
-  );
-}
+const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
 
 interface Props {
   trades: Trade[];
@@ -142,10 +136,13 @@ export default function TjCalendar({ trades, onEdit, onAdd, dias }: Props) {
   const [direction, setDirection] = useState(1);
   // Día abierto: solo los días con operaciones tienen panel (sus operaciones, para verlas o editarlas).
   const [selected, setSelected] = useState<number | null>(null);
+  /** La casilla que abrió el detalle: al cerrarlo, el foco vuelve a ella. */
+  const casilla = useRef<HTMLButtonElement | null>(null);
 
   const dayMap = useMemo(() => buildDayMap(trades), [trades]);
   const today = dayKey(now);
   const infoOf = (y: number, m: number, d: number) => dayMap.get(dayKey(new Date(y, m, d)));
+  const enR = unit === "r";
   const valueOf = (x: { pnl: number; r: number }) => (unit === "r" ? x.r : x.pnl);
   const fmt = (x: { pnl: number; r: number }) => (unit === "r" ? rStr(x.r) : pnlStr(x.pnl));
   const isFuture = (y: number, m: number, d: number) => new Date(y, m, d).getTime() > now.getTime();
@@ -170,6 +167,11 @@ export default function TjCalendar({ trades, onEdit, onAdd, dias }: Props) {
     setMonth(now.getMonth());
   }
 
+  function cerrarDia() {
+    setSelected(null);
+    casilla.current?.focus({ preventScroll: true });
+  }
+
   /** Desde la vista Año: abre ese mes en el calendario. */
   function openMonth(m: number) {
     setDirection(0);
@@ -177,12 +179,11 @@ export default function TjCalendar({ trades, onEdit, onAdd, dias }: Props) {
     setMode("month");
   }
 
-
   // Flechas del teclado: mes (o año) anterior y siguiente; Escape cierra el detalle.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return;
-      if (e.key === "Escape") setSelected(null);
+      if (e.key === "Escape") { if (selected != null) cerrarDia(); }
       // Con una ventana abierta, las flechas no cambian de mes por detrás.
       else if (selected != null) return;
       else if (e.key === "ArrowLeft") shift(-1);
@@ -205,41 +206,29 @@ export default function TjCalendar({ trades, onEdit, onAdd, dias }: Props) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="dj-hoja djc" aria-label="Calendario de operaciones">
-        {/* Las anillas de la hoja de calendario: puro adorno. */}
-        <div className="djc-anillas" aria-hidden="true">
-          {Array.from({ length: ANILLAS }, (_, i) => <i key={i} />)}
-        </div>
-
+      <section className="dn-hoja djc" aria-label="Calendario de operaciones">
         <header className="djc-cab">
-          <div className="djc-titulo">
-            <span className="dj-etq">{mode === "month" ? "Calendario de operaciones" : "El año, mes a mes"}</span>
-            <h2 className="djc-mes">
-              {mode === "month" ? <><span className="cap">{MONTHS[month]}</span> <span className="djc-anio">{year}</span></> : <>{year}</>}
-            </h2>
-            {mode === "month" && isCurrent && (
-              <div className="djc-avance">
-                <span className="dj-nota">Día {now.getDate()} de {totalDias}</span>
-                <span className="dj-barra dj-barra--fina" aria-hidden="true"><i style={{ width: `${(now.getDate() / totalDias) * 100}%` }} /></span>
-              </div>
-            )}
+          <div>
+            <h2 className="dn-h2 djc-mes" aria-live="polite">{mode === "month" ? <><span>{MONTHS[month]}</span> {year}</> : year}</h2>
+            {isCurrent && <p className="dn-sub">{mode === "month" ? `Día ${now.getDate()} de ${totalDias}` : "Lo que va de año"}</p>}
           </div>
-
           <div className="djc-mandos">
-            <div className="djc-nav">
-              <Tecla color="blanca" tamano="peq" icono sonido="pestana" onClick={() => shift(-1)} aria-label={mode === "year" ? "Año anterior" : "Mes anterior"} title="Flecha izquierda">
-                <ChevronLeft size={18} strokeWidth={2.6} />
-              </Tecla>
-              <Tecla color="azul" tamano="peq" sonido="pestana" onClick={goToday} disabled={isCurrent}>Hoy</Tecla>
-              <Tecla color="blanca" tamano="peq" icono sonido="pestana" onClick={() => shift(1)} aria-label={mode === "year" ? "Año siguiente" : "Mes siguiente"} title="Flecha derecha">
-                <ChevronRight size={18} strokeWidth={2.6} />
-              </Tecla>
+            <div className="dn-conmutador" role="group" aria-label="Unidad">
+              <button type="button" aria-pressed={!enR} aria-label="En dólares" onClick={() => conmutar(() => setUnit("usd"), enR)}>$</button>
+              <button type="button" aria-pressed={enR} aria-label="En múltiplos de riesgo (R)" onClick={() => conmutar(() => setUnit("r"), !enR)}>R</button>
             </div>
-            <div className="djc-vistas">
-              <TjSegmented label="Unidad" value={unit} onChange={setUnit}
-                options={[{ value: "usd", label: "$" }, { value: "r", label: "R" }]} />
-              <TjSegmented label="Vista del calendario" value={mode} onChange={v => { setSelected(null); setMode(v); }}
-                options={[{ value: "month", label: "Mes" }, { value: "year", label: "Año" }]} />
+            <div className="dn-conmutador" role="group" aria-label="Vista del calendario">
+              <button type="button" aria-pressed={mode === "month"} onClick={() => conmutar(() => setMode("month"), mode !== "month")}>Mes</button>
+              <button type="button" aria-pressed={mode === "year"} onClick={() => conmutar(() => setMode("year"), mode !== "year")}>Año</button>
+            </div>
+            <button type="button" className="dn-icono djc-hoy" onClick={() => { sonar("pestana"); goToday(); }} disabled={isCurrent}>Hoy</button>
+            <div className="djc-nav">
+              <button type="button" className="dn-icono" onClick={() => pasar(-1)} aria-label={mode === "year" ? "Año anterior" : "Mes anterior"} title="Flecha izquierda">
+                <ChevronLeft size={20} strokeWidth={2.4} aria-hidden="true" />
+              </button>
+              <button type="button" className="dn-icono" onClick={() => pasar(1)} aria-label={mode === "year" ? "Año siguiente" : "Mes siguiente"} title="Flecha derecha">
+                <ChevronRight size={20} strokeWidth={2.4} aria-hidden="true" />
+              </button>
             </div>
           </div>
         </header>
@@ -248,6 +237,18 @@ export default function TjCalendar({ trades, onEdit, onAdd, dias }: Props) {
       </section>
     </MotionConfig>
   );
+
+  function conmutar(cambio: () => void, cambia: boolean) {
+    if (!cambia) return;
+    sonar("pestana");
+    setSelected(null);
+    cambio();
+  }
+
+  function pasar(delta: number) {
+    sonar("pestana");
+    shift(delta);
+  }
 
   // Vistas como funciones de render, no como componentes: un componente definido
   // aquí dentro sería otro en cada render y React lo remontaría (adiós animaciones).
@@ -275,64 +276,44 @@ export default function TjCalendar({ trades, onEdit, onAdd, dias }: Props) {
 
     return (
       <>
-        {/* El resumen del mes, como un bloque propio (30-11-2026, pedido por
-            el admin): su rótulo, el resultado como protagonista y los demás
-            datos en fila, separados por trazos. Debajo, un renglón a puntos
-            marca dónde empiezan los días del calendario. */}
-        <div className="djc-resumen">
-        <p className="djc-resumen-cab">
-          <span className="dj-etq">Resumen de {MONTHS[month]}</span>
-          {isCurrent && <span className="dj-nota djc-resumen-nota">hasta hoy</span>}
-        </p>
-        <dl className="djc-franja djc-franja--mes">
-          <div className={`djc-dato djc-dato--total djc-${SIGNO[toneOf(valueOf(sum))]}`}>
-            <dt className="dj-etq">
-              <span className="djc-dato-ico" aria-hidden="true">{valueOf(sum) < 0 ? <TrendingDown size={15} /> : <TrendingUp size={15} />}</span>
-              Resultado del mes
-            </dt>
-            <dd className={`dj-cifra djc-dato-grande tone-${toneOf(valueOf(sum))}`}>{sum.count ? fmt(sum) : "—"}</dd>
+        <dl className="dn-cifras dj-cifras djc-resumen" aria-label={`Resumen de ${MONTHS[month]}`}>
+          <div className="djc-total">
+            <dt className="dn-rotulo">Resultado del mes</dt>
+            <dd className={`dn-numero ${SIGNO[toneOf(valueOf(sum))]}`}>{sum.count ? fmt(sum) : "—"}</dd>
             {prev.count > 0 && (
-              <dd className={`dj-chip tone-${toneOf(valueOf(diff))}`}>
-                {valueOf(diff) >= 0 ? <ArrowUpRight size={13} /> : <ArrowDownRight size={13} />}
-                {fmt(diff)} frente a {MONTHS[prevDate.getMonth()]}
-              </dd>
+              <dd className="dn-detalle"><b className={SIGNO[toneOf(valueOf(diff))]}>{fmt(diff)}</b> frente a {MONTHS[prevDate.getMonth()]}</dd>
             )}
           </div>
-          {/* Cada dato con su color, su teclita y una nota a mano que lo explica
-              con números reales del mes (30-11-2026: «muy plano»). */}
-          <div className="djc-dato djc-dato--ops">
-            <dt className="dj-etq"><span className="djc-dato-tecla" aria-hidden="true"><ListOrdered size={14} strokeWidth={2.6} /></span>Operaciones</dt>
-            <dd className="dj-cifra">{sum.count}</dd>
-            {sum.days > 0 && <dd className="djc-dato-mano">en {sum.days} {sum.days === 1 ? "día" : "días"} operados</dd>}
+          <div>
+            <dt className="dn-rotulo">Operaciones</dt>
+            <dd className="dn-numero">{sum.count}</dd>
+            {sum.days > 0 && <dd className="dn-detalle">en {plural(sum.days, "día", "días")}</dd>}
           </div>
-          <div className="djc-dato djc-dato--acierto">
-            <dt className="dj-etq"><span className="djc-dato-tecla" aria-hidden="true"><Target size={14} strokeWidth={2.6} /></span>Acierto</dt>
-            <dd className="dj-cifra">{sum.count ? `${Math.round((sum.wins / sum.count) * 100)} %` : "—"}</dd>
-            {sum.count > 0 && <dd className="dj-barra dj-barra--fina" aria-hidden="true"><i style={{ width: `${(sum.wins / sum.count) * 100}%` }} /></dd>}
-            {sum.count > 0 && <dd className="djc-dato-mano">{sum.wins} de {sum.count} ganadas</dd>}
+          <div>
+            <dt className="dn-rotulo">Acierto</dt>
+            <dd className="dn-numero">{sum.count ? `${Math.round((sum.wins / sum.count) * 100)} %` : "—"}</dd>
+            {sum.count > 0 && <dd className="dn-detalle">{sum.wins} de {sum.count} ganadas</dd>}
           </div>
-          <div className="djc-dato djc-dato--verde">
-            <dt className="dj-etq"><span className="djc-dato-tecla" aria-hidden="true"><CalendarCheck size={14} strokeWidth={2.6} /></span>Días en verde</dt>
-            <dd className="dj-cifra">{sum.days ? `${sum.green}/${sum.days}` : "—"}</dd>
-            {sum.days > 0 && <dd className="dj-barra dj-barra--fina" aria-hidden="true"><i style={{ width: `${(sum.green / sum.days) * 100}%` }} /></dd>}
-            {sum.days > 0 && <dd className="djc-dato-mano">{sum.green === sum.days ? "¡todos en verde!" : `${sum.days - sum.green} en rojo o a cero`}</dd>}
+          <div>
+            <dt className="dn-rotulo">Días en verde</dt>
+            <dd className="dn-numero">{sum.days ? sum.green : "—"}</dd>
+            {sum.days > 0 && <dd className="dn-detalle">de {plural(sum.days, "día operado", "días operados")}</dd>}
           </div>
-          <div className={`djc-dato djc-dato--mejor${best ? " is-mejor" : ""}`}>
-            <dt className="dj-etq">{best ? <Estrella className="djc-estrella--linea" /> : <span className="djc-dato-tecla" aria-hidden="true"><Star size={14} strokeWidth={2.6} /></span>}Mejor día</dt>
-            <dd className="dj-cifra">{best ? `${best.day} de ${MONTHS[month].slice(0, 3)}.` : "—"}</dd>
-            {best && <dd className="djc-dato-sub tone-win">{fmt(best.info)}</dd>}
+          <div>
+            <dt className="dn-rotulo">Mejor día</dt>
+            <dd className="dn-numero">{best ? `${best.day} ${MONTHS[month].slice(0, 3)}` : "—"}</dd>
+            {best && <dd className="dn-detalle"><b className="dn-sube">{fmt(best.info)}</b></dd>}
           </div>
-          <div className={`djc-dato djc-dato--animo${moodAvg ? ` mood-${moodAvg.value}` : ""}`}>
-            <dt className="dj-etq">Ánimo del mes</dt>
-            <dd className="djc-dato-animo">{moodAvg ? <><Cara valor={moodAvg.value} /> {moodAvg.label}</> : "—"}</dd>
-            {moods.length > 0 && <dd className="djc-dato-mano">de {moods.length} {moods.length === 1 ? "día apuntado" : "días apuntados"}</dd>}
+          <div>
+            <dt className="dn-rotulo">Ánimo del mes</dt>
+            <dd className="dn-numero djc-animo">{moodAvg ? <><span aria-hidden="true">{moodAvg.emoji}</span> {moodAvg.label}</> : "—"}</dd>
+            {moods.length > 0 && <dd className="dn-detalle">en {plural(moods.length, "día apuntado", "días apuntados")}</dd>}
           </div>
         </dl>
-        </div>
 
-        <div>
+        <div className="djc-hoja">
           <div className="djc-cols djc-dias-sem" aria-hidden="true">
-            {WEEKDAYS.map((w, i) => <span key={w} className={i > 4 ? "is-finde" : undefined}>{w}</span>)}
+            {WEEKDAYS.map((w, i) => <span key={w} title={WEEKDAY_NAMES[i]}>{w}</span>)}
             <span className="djc-dias-sem-tot">Semana</span>
           </div>
 
@@ -359,14 +340,10 @@ export default function TjCalendar({ trades, onEdit, onAdd, dias }: Props) {
                         const dia = diaOf(year, month, day);
                         const mood = dia?.animo ? animoInfo(dia.animo) : null;
                         const isBest = best?.day === day;
-                        const signo = info ? SIGNO[toneOf(valueOf(info))] : null;
                         const cls = [
                           "djc-dia",
-                          i > 4 && "is-finde",
-                          signo ? `djc-${signo}` : "is-vacio",
+                          info ? FONDO[toneOf(valueOf(info))] : "is-vacio",
                           isToday && "is-hoy",
-                          isBest && "is-mejor",
-                          selected === day && "is-pulsada",
                         ].filter(Boolean).join(" ");
                         const label = [
                           `${day} de ${MONTHS[month]}`,
@@ -378,7 +355,7 @@ export default function TjCalendar({ trades, onEdit, onAdd, dias }: Props) {
 
                         if (future) {
                           return (
-                            <div key={i} className={`djc-dia is-futuro${isToday ? " is-hoy" : ""}`}>
+                            <div key={i} className="djc-dia is-futuro">
                               <span className="djc-num">{day}</span>
                             </div>
                           );
@@ -387,61 +364,41 @@ export default function TjCalendar({ trades, onEdit, onAdd, dias }: Props) {
                         // abre el formulario de operación nueva en esa fecha, que ya trae sus sensaciones.
                         const addOn = () => onAdd(isToday ? now : new Date(year, month, day, now.getHours(), now.getMinutes()));
                         return (
-                          <Tecla
+                          <button
                             key={i}
-                            color="blanca"
+                            type="button"
                             className={cls}
-                            onClick={info ? () => setSelected(selected === day ? null : day) : addOn}
-                            aria-pressed={info ? selected === day : undefined}
+                            onClick={info ? e => { casilla.current = e.currentTarget; setSelected(day); } : addOn}
+                            aria-haspopup="dialog"
                             aria-label={info ? label : `${label}. Apuntar una operación este día`}
                           >
-                            {/*
-                              Huecos fijos (rejilla con áreas en diario-calendario.css), uno por
-                              cosa: número · ánimo / resultado / puntos · nota. Nada comparte
-                              hueco, así que nada se pisa. Si el calendario se estrecha (móvil),
-                              la casilla se queda en lo mínimo: número, ánimo y un punto de color.
-                            */}
-                            {isBest && <Estrella />}
                             <span className="djc-num">{day}</span>
-                            {mood && <span className="djc-emoji" title={mood.label} aria-hidden="true"><Cara valor={mood.value} peq /></span>}
-                            {info && <strong className={`djc-pnl tone-${toneOf(valueOf(info))}`}>{fmt(info)}</strong>}
-                            {info && <DayDots trades={info.trades} />}
-                            {info && <i className={`djc-punto tone-${toneOf(valueOf(info))}`} aria-hidden="true" />}
-                            {!info && <span className="djc-mas" aria-hidden="true"><Plus size={14} strokeWidth={3} /></span>}
-                            {dia?.nota && <span className="djc-con-nota" aria-hidden="true"><NotebookPen size={12} /></span>}
-                          </Tecla>
+                            {isBest && <Star className="djc-mejor" size={14} aria-hidden="true" />}
+                            {mood && <span className="djc-emoji" title={mood.label} aria-hidden="true">{mood.emoji}</span>}
+                            {info ? (
+                              <>
+                                <strong className={`djc-pnl ${SIGNO[toneOf(valueOf(info))]}`}>
+                                  <span className="djc-largo">{fmt(info)}</span>
+                                  <span className="djc-corto">{corto(valueOf(info), enR)}</span>
+                                </strong>
+                                <DayDots trades={info.trades} />
+                              </>
+                            ) : (
+                              <Plus className="djc-mas" size={18} strokeWidth={2.4} aria-hidden="true" />
+                            )}
+                            {dia?.nota && <NotebookPen className="djc-con-nota" size={14} aria-hidden="true" />}
+                          </button>
                         );
                       })}
-                      {/* La semana, rehecha el 30-11-2026: una ficha con su número
-                          en una etiqueta, el resultado, una tira de siete puntitos
-                          (de lunes a domingo, del color de cada día) y debajo las
-                          operaciones y el acierto. */}
-                      <div className={`djc-semana${wk.count ? ` djc-${SIGNO[toneOf(valueOf(wk))]}` : " is-quieta"}`}>
-                        <span className="djc-semana-n">
-                          <b>S{isoWeek(new Date(year, month, firstDay))}</b>
-                          {wk.count > 0 && <span className="djc-semana-dias-n">{wk.days} {wk.days === 1 ? "día" : "días"}</span>}
-                        </span>
+                      {/* La semana: una columna en ordenador, una línea bajo sus días en el móvil. */}
+                      <div className="djc-semana">
+                        <span className="djc-semana-n">S{isoWeek(new Date(year, month, firstDay))}</span>
                         {wk.count ? (
-                          <strong className={`djc-semana-pnl tone-${toneOf(valueOf(wk))}`}>{fmt(wk)}</strong>
-                        ) : (
-                          <span className="djc-semana-vacia">semana sin operar</span>
-                        )}
-                        <span className="djc-semana-tira" aria-hidden="true">
-                          {week.map((d, k) => {
-                            const di = d != null ? infoOf(year, month, d) : null;
-                            return (
-                              <i
-                                key={k}
-                                className={d == null ? "is-fuera" : di ? `djc-${SIGNO[toneOf(valueOf(di))]}` : undefined}
-                              />
-                            );
-                          })}
-                        </span>
-                        {wk.count > 0 && (
-                          <span className="djc-semana-meta">
-                            <b>{wk.count}</b> op. · <b>{Math.round((wk.wins / wk.count) * 100)} %</b> acierto
-                          </span>
-                        )}
+                          <>
+                            <strong className={SIGNO[toneOf(valueOf(wk))]}>{fmt(wk)}</strong>
+                            <small>{wk.count} op., {Math.round((wk.wins / wk.count) * 100)} %</small>
+                          </>
+                        ) : <small>Sin operar</small>}
                       </div>
                     </Fragment>
                   );
@@ -451,28 +408,23 @@ export default function TjCalendar({ trades, onEdit, onAdd, dias }: Props) {
           </div>
         </div>
 
-        {/* La leyenda, sutil y corta (30-11-2026, pedido por el admin): una
-            palabra o dos por marca, muestras pequeñas iguales a las del
-            calendario de ahora (el mejor día es dorado, el «+» azul). */}
         <ul className="djc-leyenda" aria-label="Qué significa cada marca">
-          <li><i className="djc-muestra djc-gana" /> Ganancia</li>
-          <li><i className="djc-muestra djc-pierde" /> Pérdida</li>
-          <li><i className="djc-muestra djc-be" /> Breakeven</li>
-          <li><i className="djc-muestra djc-muestra--mejor" /> Mejor día</li>
-          <li><span className="djc-puntos"><i className="tone-win" /><i className="tone-loss" /><i className="tone-be" /></span> Una por operación</li>
-          <li><NotebookPen size={12} aria-hidden="true" /> Con nota</li>
-          <li><span className="djc-leyenda-mas" aria-hidden="true"><Plus size={9} strokeWidth={3.4} /></span> Pulsa para apuntar</li>
+          <li><i className="is-gana" /> Ganancia</li>
+          <li><i className="is-pierde" /> Pérdida</li>
+          <li><i className="is-cero" /> Breakeven</li>
+          <li><Star className="djc-mejor" size={14} aria-hidden="true" /> Mejor día</li>
+          <li className="djc-leyenda-puntos"><span className="djc-puntos"><b className="is-win" /><b className="is-loss" /></span> Una por operación</li>
+          <li><NotebookPen size={14} aria-hidden="true" /> Con nota</li>
+          <li><Plus size={14} strokeWidth={2.6} aria-hidden="true" /> Pulsa para apuntar</li>
         </ul>
 
         {/* Las operaciones del día pulsado: una ventana en el centro de la pantalla
-            (pedido por el admin el 13-11-2026; antes se desplegaba bajo el calendario
-            y había que bajar a buscarla). Va en un portal para quedar por encima de
-            todo; el velo lleva `trading-journal` para heredar las piezas del Diario. */}
+            (pedido por el admin el 13-11-2026). */}
         {selected != null && infoOf(year, month, selected) && createPortal(
-          <div className="dj-velo trading-journal" onClick={() => setSelected(null)}>
+          <div className="dn-velo" onClick={cerrarDia}>
             <div
-              className={`dj-ventana djc-ventana${best?.day === selected ? " is-mejor" : ""}`}
-              role="dialog" aria-modal="true" aria-label={`Operaciones del ${selected} de ${MONTHS[month]}`}
+              className="dn-ventana djc-ventana"
+              role="dialog" aria-modal="true" aria-labelledby="djc-dia-titulo"
               onClick={e => e.stopPropagation()}
             >
               {renderDayDetail(selected, infoOf(year, month, selected)!, best?.day === selected)}
@@ -491,88 +443,80 @@ export default function TjCalendar({ trades, onEdit, onAdd, dias }: Props) {
     const isToday = dayKey(date) === today;
     const dia = diaOf(year, month, day);
     const mood = dia?.animo ? animoInfo(dia.animo) : null;
-    // Su semana: en el móvil no hay fila de semanas, así que se resume aquí.
     const celdas = monthCells(year, month);
     const desde = celdas.indexOf(day) - (celdas.indexOf(day) % 7);
     const semana = sumInfos(celdas.slice(desde, desde + 7).map(d => (d ? infoOf(year, month, d) : undefined)).filter((i): i is DayInfo => !!i));
+    const recuento = [
+      plural(info.trades.length, "operación", "operaciones"),
+      info.wins > 0 && plural(info.wins, "ganada", "ganadas"),
+      info.losses > 0 && plural(info.losses, "perdida", "perdidas"),
+      info.bes > 0 && `${info.bes} breakeven`,
+    ].filter(Boolean).join(", ");
     return (
       <>
-        <Tecla color="blanca" tamano="peq" icono className="dj-ventana-cerrar" onClick={() => setSelected(null)} aria-label="Cerrar el detalle del día" title="Cerrar (Esc)" autoFocus>
-          <X size={18} strokeWidth={2.6} />
-        </Tecla>
-
-        <header className="djc-v-cab">
-          {esMejor && (
-            <span className="djc-v-mejor"><Estrella className="djc-estrella--linea" /> Tu mejor día de {MONTHS[month]}</span>
-          )}
-          <span className="dj-etq">{isToday ? "Hoy" : "El día"}</span>
-          <h3 className="djc-v-fecha"><span className="cap">{weekday}</span> {day} de {MONTHS[month]}</h3>
-          <p className="djc-v-meta">
-            {info.trades.length} {info.trades.length === 1 ? "operación" : "operaciones"}
-            {info.wins > 0 && ` · ${info.wins} ganada${info.wins === 1 ? "" : "s"}`}
-            {info.losses > 0 && ` · ${info.losses} perdida${info.losses === 1 ? "" : "s"}`}
-            {info.bes > 0 && ` · ${info.bes} BE`}
-          </p>
+        <header className="dn-ventana-cab">
+          <div>
+            <h3 id="djc-dia-titulo" className="dn-h2 djc-v-fecha">{weekday} {day} de {MONTHS[month]}</h3>
+            <p className="dn-sub">{isToday && "Hoy. "}{recuento}{esMejor && `. Tu mejor día de ${MONTHS[month]}`}</p>
+          </div>
+          <button type="button" className="dn-icono" onClick={cerrarDia} aria-label="Cerrar el detalle del día" title="Cerrar (Esc)" autoFocus>
+            <X size={20} strokeWidth={2.4} aria-hidden="true" />
+          </button>
         </header>
 
-        <div className={`djc-v-total djc-${SIGNO[toneOf(info.pnl)]}`}>
-          <strong className={`dj-cifra tone-${toneOf(info.pnl)}`}>{pnlStr(info.pnl)}</strong>
-          <span className={`dj-chip tone-${toneOf(info.r)}`}>{rStr(info.r)}</span>
-        </div>
-
-        <p className={`djc-v-semana djc-${SIGNO[toneOf(valueOf(semana))]}`}>
-          <b>S{isoWeek(date)}</b>
-          <span>Tu semana</span>
-          <strong className={`tone-${toneOf(valueOf(semana))}`}>{fmt(semana)}</strong>
-          <small>{semana.count} op. · {Math.round((semana.wins / semana.count) * 100)} %</small>
-        </p>
+        <dl className="dn-cifras dj-cifras djc-v-cifras">
+          <div>
+            <dt className="dn-rotulo">Resultado</dt>
+            <dd className={`dn-numero ${SIGNO[toneOf(info.pnl)]}`}>{pnlStr(info.pnl)}</dd>
+            <dd className="dn-detalle">{rStr(info.r)}</dd>
+          </div>
+          <div>
+            <dt className="dn-rotulo">Su semana (S{isoWeek(date)})</dt>
+            <dd className={`dn-numero ${SIGNO[toneOf(valueOf(semana))]}`}>{fmt(semana)}</dd>
+            <dd className="dn-detalle">{semana.count} op., {Math.round((semana.wins / semana.count) * 100)} % de acierto</dd>
+          </div>
+        </dl>
 
         {(mood || dia?.nota) && (
-          <div className={`djc-v-animo${mood ? ` mood-${mood.value}` : ""}`}>
-            {mood && <span className="djc-v-animo-cara"><Cara valor={mood.value} peq /> {mood.label}</span>}
+          <div className="djc-v-animo">
+            {mood && <p><span aria-hidden="true">{mood.emoji}</span> <b>{mood.label}</b></p>}
             {dia?.nota && <p className="djc-v-nota">{dia.nota}</p>}
           </div>
         )}
 
-        <ul className="djc-v-lista">
+        <ul className="dn-filas">
           {info.trades.map(t => {
             const r = rOf(t);
             return (
-              <li key={t.id} className={`djc-v-op djc-${SIGNO[resultTone(t.result)]}`}>
-                <span className="djc-v-hora">{timeOf(t.date)}</span>
-                <span className="djc-v-par">
-                  {t.pair}
-                  <span className={`dj-dir is-${t.direction}`}>
-                    {t.direction === "long" ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
-                    {t.direction === "long" ? "Long" : "Short"}
-                  </span>
+              <li key={t.id} className="dn-fila">
+                <span className="dn-crece">
+                  <b>{t.pair}</b> <span className={`dn-chip dn-chip--${t.direction === "long" ? "sube" : "baja"}`}>{t.direction === "long" ? "Long" : "Short"}</span>
+                  <span className="dn-detalle">{timeOf(t.date)}{t.strategy && `, ${t.strategy}`}</span>
                 </span>
-                {t.strategy && <span className="djc-v-estrategia">{t.strategy}</span>}
-                <span className={`djc-v-r tone-${toneOf(r ?? 0)}`}>{r != null ? rStr(r) : "—"}</span>
-                <strong className={`djc-v-pnl tone-${toneOf(t.pnl)}`}>{pnlStr(t.pnl)}</strong>
-                <Tecla
-                  color="blanca"
-                  tamano="peq"
-                  icono
-                  className="djc-v-editar"
+                <span className="djc-v-pnl">
+                  <b className={SIGNO[toneOf(t.pnl)]}>{pnlStr(t.pnl)}</b>
+                  <span className="dn-detalle">{r != null ? rStr(r) : "—"}</span>
+                </span>
+                <button
+                  type="button" className="dn-icono"
                   onClick={() => { setSelected(null); onEdit(t); }}
-                  aria-label={`Editar ${t.pair} de las ${timeOf(t.date)}`}
-                  title="Editar"
+                  aria-label={`Editar ${t.pair} de las ${timeOf(t.date)}`} title="Editar"
                 >
-                  <Pencil size={15} />
-                </Tecla>
+                  <Pencil size={16} strokeWidth={2.2} aria-hidden="true" />
+                </button>
               </li>
             );
           })}
         </ul>
 
-        <Tecla
-          color="azul"
-          ancho
-          onClick={() => { setSelected(null); onAdd(isToday ? now : new Date(year, month, day, now.getHours(), now.getMinutes())); }}
-        >
-          <Plus size={16} strokeWidth={3} /> Añadir otra operación
-        </Tecla>
+        <div className="dn-ventana-pie">
+          <Tecla
+            color="amarillo"
+            onClick={() => { setSelected(null); onAdd(isToday ? now : new Date(year, month, day, now.getHours(), now.getMinutes())); }}
+          >
+            <Plus size={18} strokeWidth={3} aria-hidden="true" /> Añadir otra operación
+          </Tecla>
+        </div>
       </>
     );
   }
@@ -580,10 +524,9 @@ export default function TjCalendar({ trades, onEdit, onAdd, dias }: Props) {
   // ─────────────────────────── Año ───────────────────────────
 
   /*
-   * La vista Año, simplificada el 30-11-2026 (pedido por el admin): el resumen
-   * del año arriba, como el del mes, y debajo SOLO los doce meses, cada uno con
-   * sus cuadraditos de color según el resultado de cada día y lo que ganó o
-   * perdió. El mejor mes, en oro. Pulsar un mes lo abre en el calendario.
+   * La vista Año (30-11-2026, pedido por el admin): el resumen arriba, como el
+   * del mes, y debajo SOLO los doce meses, con un cuadradito por día y lo que
+   * ganó o perdió cada uno. Pulsar un mes lo abre en el calendario.
    */
   function renderYear() {
     const months = Array.from({ length: 12 }, (_, m) => {
@@ -605,55 +548,44 @@ export default function TjCalendar({ trades, onEdit, onAdd, dias }: Props) {
 
     return (
       <>
-        <div className="djc-resumen djc-resumen--anio">
-          <p className="djc-resumen-cab">
-            <span className="dj-etq">Resumen de {year}</span>
-            {year === now.getFullYear() && <span className="dj-nota djc-resumen-nota">hasta hoy</span>}
-          </p>
-          <dl className="djc-franja djc-franja--mes">
-            <div className={`djc-dato djc-dato--total djc-${SIGNO[toneOf(valueOf(total))]}`}>
-              <dt className="dj-etq">
-                <span className="djc-dato-ico" aria-hidden="true">{valueOf(total) < 0 ? <TrendingDown size={15} /> : <TrendingUp size={15} />}</span>
-                Resultado del año
-              </dt>
-              <dd className={`dj-cifra djc-dato-grande tone-${toneOf(valueOf(total))}`}>{total.count ? fmt(total) : "—"}</dd>
-              {mediaMes && <dd className="djc-dato-mano">{fmt(mediaMes)} de media por mes</dd>}
-            </div>
-            <div className="djc-dato djc-dato--ops">
-              <dt className="dj-etq"><span className="djc-dato-tecla" aria-hidden="true"><ListOrdered size={14} strokeWidth={2.6} /></span>Operaciones</dt>
-              <dd className="dj-cifra">{total.count}</dd>
-              {total.days > 0 && <dd className="djc-dato-mano">en {total.days} {total.days === 1 ? "día" : "días"} operados</dd>}
-            </div>
-            <div className="djc-dato djc-dato--acierto">
-              <dt className="dj-etq"><span className="djc-dato-tecla" aria-hidden="true"><Target size={14} strokeWidth={2.6} /></span>Acierto</dt>
-              <dd className="dj-cifra">{total.count ? `${Math.round((total.wins / total.count) * 100)} %` : "—"}</dd>
-              {total.count > 0 && <dd className="dj-barra dj-barra--fina" aria-hidden="true"><i style={{ width: `${(total.wins / total.count) * 100}%` }} /></dd>}
-              {total.count > 0 && <dd className="djc-dato-mano">{total.wins} de {total.count} ganadas</dd>}
-            </div>
-            <div className="djc-dato djc-dato--verde">
-              <dt className="dj-etq"><span className="djc-dato-tecla" aria-hidden="true"><CalendarCheck size={14} strokeWidth={2.6} /></span>Meses en verde</dt>
-              <dd className="dj-cifra">{traded.length ? `${greenMonths}/${traded.length}` : "—"}</dd>
-              {traded.length > 0 && <dd className="dj-barra dj-barra--fina" aria-hidden="true"><i style={{ width: `${(greenMonths / traded.length) * 100}%` }} /></dd>}
-              {traded.length > 0 && <dd className="djc-dato-mano">{greenMonths === traded.length ? "¡todos en verde!" : `de ${traded.length} meses operados`}</dd>}
-            </div>
-            <div className={`djc-dato djc-dato--mejor${best ? " is-mejor" : ""}`}>
-              <dt className="dj-etq">{best ? <Estrella className="djc-estrella--linea" /> : <span className="djc-dato-tecla" aria-hidden="true"><Star size={14} strokeWidth={2.6} /></span>}Mejor mes</dt>
-              <dd className="dj-cifra cap djc-dato-mes">{best ? MONTHS[best.m] : "—"}</dd>
-              {best && <dd className="djc-dato-sub tone-win">{fmt(best.sum)} en {best.sum.count} op.</dd>}
-            </div>
-            <div className={`djc-dato djc-dato--animo${yearMood ? ` mood-${yearMood.value}` : ""}`}>
-              <dt className="dj-etq">Ánimo del año</dt>
-              <dd className="djc-dato-animo">{yearMood ? <><Cara valor={yearMood.value} /> {yearMood.label}</> : "—"}</dd>
-              {yearMoods.length > 0 && <dd className="djc-dato-mano">de {yearMoods.length} {yearMoods.length === 1 ? "día apuntado" : "días apuntados"}</dd>}
-            </div>
-          </dl>
-        </div>
+        <dl className="dn-cifras dj-cifras djc-resumen" aria-label={`Resumen de ${year}`}>
+          <div className="djc-total">
+            <dt className="dn-rotulo">Resultado del año</dt>
+            <dd className={`dn-numero ${SIGNO[toneOf(valueOf(total))]}`}>{total.count ? fmt(total) : "—"}</dd>
+            {mediaMes && <dd className="dn-detalle"><b className={SIGNO[toneOf(valueOf(mediaMes))]}>{fmt(mediaMes)}</b> de media al mes</dd>}
+          </div>
+          <div>
+            <dt className="dn-rotulo">Operaciones</dt>
+            <dd className="dn-numero">{total.count}</dd>
+            {total.days > 0 && <dd className="dn-detalle">en {plural(total.days, "día", "días")}</dd>}
+          </div>
+          <div>
+            <dt className="dn-rotulo">Acierto</dt>
+            <dd className="dn-numero">{total.count ? `${Math.round((total.wins / total.count) * 100)} %` : "—"}</dd>
+            {total.count > 0 && <dd className="dn-detalle">{total.wins} de {total.count} ganadas</dd>}
+          </div>
+          <div>
+            <dt className="dn-rotulo">Meses en verde</dt>
+            <dd className="dn-numero">{traded.length ? greenMonths : "—"}</dd>
+            {traded.length > 0 && <dd className="dn-detalle">de {plural(traded.length, "mes operado", "meses operados")}</dd>}
+          </div>
+          <div>
+            <dt className="dn-rotulo">Mejor mes</dt>
+            <dd className="dn-numero djc-mayus">{best ? MONTHS[best.m] : "—"}</dd>
+            {best && <dd className="dn-detalle"><b className="dn-sube">{fmt(best.sum)}</b></dd>}
+          </div>
+          <div>
+            <dt className="dn-rotulo">Ánimo del año</dt>
+            <dd className="dn-numero djc-animo">{yearMood ? <><span aria-hidden="true">{yearMood.emoji}</span> {yearMood.label}</> : "—"}</dd>
+            {yearMoods.length > 0 && <dd className="dn-detalle">en {plural(yearMoods.length, "día apuntado", "días apuntados")}</dd>}
+          </div>
+        </dl>
 
-        <div className="djc-ventanilla">
+        <div className="djc-hoja">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={year}
-              className="djc-hojitas"
+              className="djc-meses"
               initial={{ opacity: 0, x: direction * 24 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -direction * 24 }}
@@ -666,32 +598,30 @@ export default function TjCalendar({ trades, onEdit, onAdd, dias }: Props) {
                   <button
                     key={m}
                     type="button"
-                    className={`djc-hojita${sum.count ? ` djc-${SIGNO[toneOf(valueOf(sum))]}` : " is-quieta"}${isNow ? " is-ahora" : ""}${esMejor ? " is-mejor" : ""}`}
-                    onClick={() => openMonth(m)}
-                    aria-label={`${MONTHS[m]} de ${year}: ${sum.count ? `${fmt(sum)} en ${sum.count} operaciones` : "sin operaciones"}${esMejor ? ". El mejor mes del año" : ""}`}
+                    className={`djc-mini${sum.count ? "" : " is-quieto"}`}
+                    onClick={() => { sonar("pestana"); openMonth(m); }}
+                    aria-label={`${MONTHS[m]} de ${year}: ${sum.count ? `${fmt(sum)} en ${plural(sum.count, "operación", "operaciones")}` : "sin operaciones"}${esMejor ? ". El mejor mes del año" : ""}`}
                   >
-                    {esMejor && <Estrella />}
-                    <span className="djc-hojita-cab">
-                      <span className="djc-hojita-mes cap">{MONTHS[m]}</span>
-                      {isNow && <span className="djc-hojita-ahora">en curso</span>}
+                    <span className="djc-mini-cab">
+                      <b className="djc-mayus">{MONTHS[m]}</b>
+                      {esMejor && <Star className="djc-mejor" size={15} aria-hidden="true" />}
+                      {isNow && <small>En curso</small>}
                     </span>
-                    <span className="djc-hojita-dias" aria-hidden="true">
+                    <span className="djc-mini-dias" aria-hidden="true">
                       {cells.map((d, i) => {
                         const info = infos[i];
                         if (d == null) return <i key={i} className="is-hueco" />;
                         return (
                           <i
                             key={i}
-                            className={info ? `djc-${SIGNO[toneOf(valueOf(info))]}` : undefined}
-                            style={info ? ({ "--intensidad": 0.35 + 0.65 * (Math.abs(valueOf(info)) / maxAbs) } as React.CSSProperties) : undefined}
+                            className={info ? FONDO[toneOf(valueOf(info))] : undefined}
+                            style={info ? ({ "--fuerza": `${Math.round(35 + 65 * (Math.abs(valueOf(info)) / maxAbs))}%` } as React.CSSProperties) : undefined}
                           />
                         );
                       })}
                     </span>
-                    <span className="djc-hojita-pie">
-                      <strong className={`djc-hojita-pnl${sum.count ? ` tone-${toneOf(valueOf(sum))}` : ""}`}>{sum.count ? fmt(sum) : "—"}</strong>
-                      <small>{sum.count ? `${sum.count} op.` : "sin operar"}</small>
-                    </span>
+                    <strong className={`djc-mini-pnl ${sum.count ? SIGNO[toneOf(valueOf(sum))] : ""}`}>{sum.count ? fmt(sum) : "—"}</strong>
+                    <small>{sum.count ? `${sum.count} op.` : "Sin operar"}</small>
                   </button>
                 );
               })}

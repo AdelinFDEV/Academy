@@ -31,7 +31,7 @@ export default async function LogrosPage() {
   ]);
 
   return (
-    <main className="dashboard-main">
+    <main className="pb-main dn">
       <Badges
         initialStreak={profile?.current_streak ?? 0}
         initialMax={profile?.max_streak ?? 0}

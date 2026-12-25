@@ -252,7 +252,7 @@ export default async function PremiumPage() {
               /* Quien ya es Premium: que lo tiene, y por dónde entrar. */
               <div className="pm-hero-rejilla pm-hero-rejilla--socio">
                 <div className="pm-hero-texto">
-                  <p className="pm-sello">
+                  <p className="pb-sello">
                     <Crown size={14} strokeWidth={2.4} fill="currentColor" aria-hidden="true" /> Premium activo
                   </p>
                   <h1 id="pm-titulo" className="pb-h1 pm-titulo pm-titulo--socio">
@@ -287,7 +287,7 @@ export default async function PremiumPage() {
             ) : (
               <div className="pm-hero-rejilla">
                 <div className="pm-hero-texto">
-                  <p className="pm-sello">
+                  <p className="pb-sello">
                     <Crown size={14} strokeWidth={2.4} fill="currentColor" aria-hidden="true" /> Un solo plan
                   </p>
                   {/* Tres líneas fijas: cada una entra entera en su columna (premium.css). */}
@@ -549,11 +549,11 @@ export default async function PremiumPage() {
                     El alta, paso a paso. <span className="pb-color pm-bloque">Y la baja, cuando quieras.</span>
                   </h2>
                 </header>
-                <ol className={`pm-pasos pm-pasos--${pasos.length}`}>
+                <ol className={`pb-pasos pb-pasos--${pasos.length}`}>
                   {pasos.map((p, i) => (
                     <li key={p.titulo}>
-                      <span className="pm-paso-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                      <h3 className="pm-paso-titulo">{p.titulo}</h3>
+                      <span className="pb-paso-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                      <h3 className="pb-paso-titulo">{p.titulo}</h3>
                       <p>{p.texto}</p>
                     </li>
                   ))}
@@ -566,8 +566,8 @@ export default async function PremiumPage() {
         {/* ── 5 · Preguntas frecuentes ── Las de la fuente única, todas. */}
         <section className="pb-franja" aria-labelledby="pm-faq">
           <div className="pb-in">
-            <div className="pm-faq">
-              <div className="pm-faq-lado">
+            <div className="pb-preguntas">
+              <div className="pb-preguntas-lado">
                 <h2 id="pm-faq" className="pb-h2">Preguntas <span className="pb-color">frecuentes</span></h2>
                 <p className="pb-suave">
                   {isPremium ? "Lo que conviene saber de tu suscripción." : "Lo que conviene saber antes de suscribirte."}

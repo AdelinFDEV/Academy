@@ -47,10 +47,10 @@ function Mensaje({ m, puedeModerar }: { m: MensajeModerado; puedeModerar: boolea
   return (
     <article className={`fa-mensaje${estafa ? " is-estafa" : ""}`}>
       <header className="fa-mensaje-cab">
-        <span className="fa-clase">{NOMBRE_CLASE[m.clase]}</span>
-        {m.estado === "oculta" && <span className="fa-chip fa-chip--oculto">Oculto</span>}
-        {estafa && <span className="fa-chip fa-chip--estafa">Posible estafa</span>}
-        {m.imagenes > 0 && <span className="fa-chip">{m.imagenes} {m.imagenes === 1 ? "imagen" : "imágenes"}</span>}
+        <span className="dn-chip">{NOMBRE_CLASE[m.clase]}</span>
+        {m.estado === "oculta" && <span className="pb-etiqueta pb-etiqueta--amarilla">Oculto</span>}
+        {estafa && <span className="pb-etiqueta fa-estafa">Posible estafa</span>}
+        {m.imagenes > 0 && <span className="dn-chip">{m.imagenes} {m.imagenes === 1 ? "imagen" : "imágenes"}</span>}
         <span className="fa-hilo">en «{m.hilo.titulo}»</span>
         <time className="fa-cuando" dateTime={m.fecha}>{cuando(m.fecha)}</time>
       </header>
@@ -99,33 +99,33 @@ export default async function AdminForoPage() {
   const panel = await panelDeModeracion();
 
   return (
-    <div className="admin-page fa">
-      <header className="admin-page-header">
-        <div>
-          <span className="admin-page-nota">moderación</span>
-          <h1><span className="fluor">Foro</span></h1>
-          <p className="admin-page-subtitle">
-            {panel.cifras.preguntas} preguntas · {panel.cifras.respuestas} respuestas · {panel.cifras.participantes} participantes
-          </p>
+    <>
+      <section className="pb-franja pb-franja--tinta ad-hero">
+        <div className="pb-in">
+          <h1 className="dn-h1">Moderación del foro</h1>
+          <dl className="dn-cifras ad-cifras">
+            <div><dt className="dn-rotulo">Reportes abiertos</dt><dd className="dn-numero">{panel.cola.length}</dd></div>
+            <div><dt className="dn-rotulo">Preguntas</dt><dd className="dn-numero">{panel.cifras.preguntas}</dd></div>
+            <div><dt className="dn-rotulo">Respuestas</dt><dd className="dn-numero">{panel.cifras.respuestas}</dd></div>
+            <div><dt className="dn-rotulo">Participantes</dt><dd className="dn-numero">{panel.cifras.participantes}</dd></div>
+          </dl>
+          {!puedeModerar && (
+            <p className="dn-aviso ad-aviso" role="status">
+              <span>Puedes ver el panel, pero para moderar tienes que tener activada la verificación en dos pasos y haberla
+              pasado en esta sesión. Actívala en «Mi perfil» y vuelve a iniciar sesión.</span>
+            </p>
+          )}
         </div>
-      </header>
-
-      {!puedeModerar && (
-        <p className="fa-aviso" role="status">
-          <span className="fa-aviso-ic" aria-hidden="true">!</span>
-          <span>Puedes ver el panel, pero para moderar tienes que tener activada la verificación en dos pasos y haberla
-          pasado en esta sesión. Actívala en «Mi perfil» y vuelve a iniciar sesión.</span>
-        </p>
-      )}
-
-      {/* La palanca de emergencia, arriba y a mano; después, la cola de trabajo. */}
-      <section className="admin-card fa-seccion">
-        <h2 className="fa-titulo">Modo del foro</h2>
-        <ModoForo modo={panel.modo} puedeModerar={puedeModerar} />
       </section>
 
-      <section className="fa-seccion">
-        <h2 className="fa-titulo">
+      {/* La palanca de emergencia, arriba y a mano; después, la cola de trabajo. */}
+      <section className="pb-franja pb-franja--lila"><div className="pb-in">
+        <h2 className="dn-h2 ad-titulo">Modo del foro</h2>
+        <ModoForo modo={panel.modo} puedeModerar={puedeModerar} />
+      </div></section>
+
+      <section className="pb-franja"><div className="pb-in">
+        <h2 className="dn-h2 ad-titulo">
           Reportes abiertos <span className="fa-cuenta">{panel.cola.length}</span>
         </h2>
         {panel.cola.length === 0 ? (
@@ -133,31 +133,31 @@ export default async function AdminForoPage() {
         ) : (
           panel.cola.map((m) => <Mensaje key={m.clave} m={m} puedeModerar={puedeModerar} />)
         )}
-      </section>
+      </div></section>
 
       {panel.ocultos.length > 0 && (
-        <section className="fa-seccion">
-          <h2 className="fa-titulo">
+        <section className="pb-franja pb-franja--lila"><div className="pb-in">
+          <h2 className="dn-h2 ad-titulo">
             Ocultos por moderación <span className="fa-cuenta">{panel.ocultos.length}</span>
           </h2>
           {panel.ocultos.map((m) => <Mensaje key={m.clave} m={m} puedeModerar={puedeModerar} />)}
-        </section>
+        </div></section>
       )}
 
       {panel.alertas.length > 0 && (
-        <section className="admin-card fa-seccion">
-          <h2 className="fa-titulo">Votos cruzados en los últimos 7 días</h2>
+        <section className="pb-franja"><div className="pb-in">
+          <h2 className="dn-h2 ad-titulo">Votos cruzados en los últimos 7 días</h2>
           <p className="fa-nota">Muchos votos de una misma persona a otra. No es una falta por sí solo: es para mirarlo.</p>
           <ul className="fa-lista">
             {panel.alertas.map((a, i) => (
               <li key={i}><b>{a.de}</b> ha votado <b>{a.votos}</b> veces a <b>{a.a}</b></li>
             ))}
           </ul>
-        </section>
+        </div></section>
       )}
 
-      <section className="admin-card fa-seccion">
-        <h2 className="fa-titulo">Sanciones en vigor</h2>
+      <section className="pb-franja pb-franja--lila"><div className="pb-in">
+        <h2 className="dn-h2 ad-titulo">Sanciones en vigor</h2>
         {panel.sanciones.length === 0 ? (
           <p className="fa-vacio">Ninguna.</p>
         ) : (
@@ -174,10 +174,10 @@ export default async function AdminForoPage() {
             ))}
           </ul>
         )}
-      </section>
+      </div></section>
 
-      <section className="admin-card fa-seccion">
-        <h2 className="fa-titulo">Registro</h2>
+      <section className="pb-franja"><div className="pb-in">
+        <h2 className="dn-h2 ad-titulo">Registro</h2>
         <p className="fa-nota">Las últimas acciones. No se puede editar ni borrar.</p>
         {panel.registro.length === 0 ? (
           <p className="fa-vacio">Todavía no hay nada.</p>
@@ -196,7 +196,7 @@ export default async function AdminForoPage() {
             ))}
           </ol>
         )}
-      </section>
-    </div>
+      </div></section>
+    </>
   );
 }

@@ -35,113 +35,69 @@ export interface UnlockEventDetail {
 
 const ALL_BADGE_DEFS: UnlockNotice[] = [...BADGE_DEFS, ...GUIDE_BADGE_DEFS_TODAS].map(b => ({ ...b, tono: colorDeLogro(b) }));
 
-/** Los colores del confeti: la paleta del cuaderno, con el amarillo de los logros delante. */
-const COLORES_CONFETI = ["#ffd23f", "#ff8a1f", "#2fc488", "#8f7cff", "#2fbff5", "#ff6b81"];
+const COLORES_CONFETI = ["#ffd23f", "#5642d6", "#d9d5f3"];
+
+/** Lo que tarda en entrar la ventana: hasta entonces sus botones no responden. */
+const ENTRADA_MS = 600;
 
 /**
- * La celebración: la fanfarria `logro` y confeti por encima del aviso (y, si
- * el logro es especial, también desde los dos lados). Solo en un momento
- * ganado (ESTILO.md); el confeti, nunca con «reducir movimiento»
- * (`disableForReducedMotion`).
+ * El aviso de un logro nuevo: una ventana con su medalla, su nombre, cómo se ha
+ * ganado y dos botones. Suena la fanfarria `logro` y cae un poco de confeti
+ * (nunca con «reducir movimiento»).
+ *
+ * Sale en CUALQUIER página, también en las que no cargan pub.css ni dentro.css:
+ * por eso lleva su propio CSS completo.
  */
-function celebrar(especial: boolean) {
-  // El sonido va al compás de la animación: el «toc» suena cuando la pegatina
-  // se estampa (0,42 s) y el confeti sale justo entonces.
-  sonar("logro", especial ? 2 : 1);
-  const comun = { colors: COLORES_CONFETI, zIndex: 10001, disableForReducedMotion: true } as const;
-  const reloj = window.setTimeout(() => {
-    void confetti({ ...comun, particleCount: especial ? 110 : 70, spread: 90, startVelocity: 46, scalar: 1.05, origin: { x: 0.5, y: 0.36 } });
-    void confetti({ ...comun, particleCount: 26, spread: 360, startVelocity: 22, gravity: 0.6, shapes: ["star"], scalar: 1.3, origin: { x: 0.5, y: 0.3 } });
-    if (especial) {
-      void confetti({ ...comun, particleCount: 55, angle: 60, spread: 70, origin: { x: 0, y: 0.75 } });
-      void confetti({ ...comun, particleCount: 55, angle: 120, spread: 70, origin: { x: 1, y: 0.75 } });
-    }
-  }, 420);
-  return () => window.clearTimeout(reloj);
-}
+function Popup({ badge, quedan, onClose }: { badge: UnlockNotice; quedan: number; onClose: () => void }) {
+  const link = badge.link ?? { href: "/dashboard/logros", label: "Ver mis logros" };
+  const especial = !!badge.special;
 
-/**
- * El aviso de logro, estilo «Cuaderno de estudio» (17-11-2026): una tarjeta de
- * papel sobre la que cae la MEDALLA del logro (desde el 30-11-2026; del color
- * de su categoría o del metal de su nivel) que se estampa girando, con la
- * fanfarria `logro`. Al cerrarlo suena `cerrar`.
- */
-function Popup({ badge, onClose }: { badge: UnlockNotice; onClose: () => void }) {
-  const link = badge.link ?? { href: "/logros", label: "Ver Logros" };
-
+  // Solo se cierra con sus botones (pedido por el admin): ni tocando fuera ni
+  // con Escape, y no responden hasta que la ventana ha entrado, para que un
+  // doble clic sin querer no se la salte.
+  const listo = useRef(false);
   const cerrar = useCallback(() => {
+    if (!listo.current) return false;
     sonar("cerrar");
     onClose();
+    return true;
   }, [onClose]);
 
-  useEffect(() => celebrar(!!badge.special), [badge]);
-
-  // Solo se cierra con «¡Genial!» (23-11-2026, pedido por el admin): ni
-  // tocando fuera ni con Escape, para que un doble clic sin querer no corte la
-  // animación. Y los botones no responden hasta que la animación ha entrado
-  // (1,4 s; al momento con «reducir movimiento»).
-  const [listo, setListo] = useState(false);
   useEffect(() => {
+    sonar("logro", especial ? 2 : 1);
     const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const reloj = window.setTimeout(() => setListo(true), quieto ? 0 : 1400);
+    const reloj = window.setTimeout(() => { listo.current = true; }, quieto ? 0 : ENTRADA_MS);
+    void confetti({
+      colors: COLORES_CONFETI, zIndex: 10001, disableForReducedMotion: true,
+      particleCount: especial ? 60 : 30, spread: 70, startVelocity: 32, scalar: 0.8, origin: { x: 0.5, y: 0.4 },
+    });
     return () => window.clearTimeout(reloj);
-  }, [badge]);
+  }, [especial]);
 
-  // Con el aviso a la vista, la página de detrás no se desplaza: una sola
-  // barra de desplazamiento, la del propio aviso (si no cabe, en el móvil
-  // apaisado). Se bloquea el <html> y no solo el <body>: con `overflow-x`
-  // en los dos (globals.css), bloquear solo el body dejaba dos barras.
+  // La página de detrás no se desplaza; si el aviso no cabe, se desplaza él.
   useEffect(() => bloquearScroll(), []);
 
   return (
-    <div className={`bn-fondo${badge.special ? " is-especial" : ""}`}>
-      {/* Detrás de la tarjeta: rayos que giran y una onda que sale al estamparse. */}
-      <span className="bn-rayos" aria-hidden="true" />
-      <div
-        className={`bn-tarjeta${badge.special ? " bn-tarjeta--especial" : ""}`}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="bn-titulo"
-      >
-        <div className="bn-escena" aria-hidden="true">
-          <span className="bn-onda" />
-          <span className="bn-onda bn-onda--2" />
-          <span className="bn-chispas">
-            {Array.from({ length: 10 }, (_, i) => <i key={i} style={{ "--i": i } as React.CSSProperties} />)}
-          </span>
-          <div className="bn-pegatina">
-            <Medalla icono={badge.bigIcon} tono={badge.tono ?? "oro"} className="bn-medalla" />
-            {badge.special && <span className="bn-estrella">★</span>}
-          </div>
-        </div>
+    <div className="bn-velo">
+      <div className="bn-ventana" role="dialog" aria-modal="true" aria-labelledby="bn-titulo">
+        <Medalla icono={badge.bigIcon} tono={badge.tono ?? "oro"} especial={especial} recien className="bn-medalla" />
+        <p className="bn-antetitulo">{badge.eyebrow ?? "Logro desbloqueado"}</p>
+        <h2 id="bn-titulo" className="bn-titulo">{badge.label}</h2>
+        <p className="bn-texto">{badge.condition}</p>
+        {badge.reward && <p className="bn-texto bn-premio">{badge.reward}</p>}
 
-        <p className="bn-antetitulo">{badge.eyebrow ?? "¡Logro desbloqueado!"}</p>
-        <h3 id="bn-titulo" className="bn-titulo">{badge.label}</h3>
-        <p className="bn-desc">{badge.condition}</p>
-        {badge.reward && (
-          <p className="bn-premio">
-            <span aria-hidden="true">★</span> {badge.reward}
-          </p>
-        )}
-
-        <div className={`bn-acciones${listo ? " is-lista" : ""}`}>
-          <Tecla color={badge.special ? "naranja" : "amarillo"} ancho autoFocus onClick={cerrar}>¡Genial!</Tecla>
+        <div className="bn-acciones">
+          <Tecla color="amarillo" ancho autoFocus onClick={cerrar}>
+            {quedan > 0 ? `Ver el siguiente (${quedan === 1 ? "queda 1" : `quedan ${quedan}`})` : "¡Genial!"}
+          </Tecla>
           {/* Un enlace de solo hash no puede ir por Link (no dispara
               "hashchange"): se cambia el hash a mano. */}
           {link.href.startsWith("#") ? (
-            <Tecla
-              color="blanca"
-              tamano="peq"
-              ancho
-              onClick={() => {
-                cerrar();
-                window.location.hash = link.href.slice(1);
-              }}
-            >
+            <Tecla color="blanca" ancho onClick={() => { if (cerrar()) window.location.hash = link.href.slice(1); }}>
               {link.label}
             </Tecla>
           ) : (
-            <Tecla href={link.href} color="blanca" tamano="peq" ancho onClick={cerrar}>
+            <Tecla href={link.href} color="blanca" ancho onClick={(e) => { if (!cerrar()) e.preventDefault(); }}>
               {link.label}
             </Tecla>
           )}
@@ -153,12 +109,12 @@ function Popup({ badge, onClose }: { badge: UnlockNotice; onClose: () => void })
 
 /**
  * La cola de avisos. Vive en refs y no en estado: el oyente se registra una
- * sola vez y no hay efectos dentro de un `setState`. Antes, con dos logros en
- * cola a la vez, al cerrar el primero se saltaba el segundo (repaso del
- * 17-11-2026).
+ * sola vez y no hay efectos dentro de un `setState`. `quedan` es su tamaño,
+ * para pintarlo en el botón.
  */
 export default function BadgeNotifier() {
   const [current, setCurrent] = useState<UnlockNotice | null>(null);
+  const [quedan, setQuedan] = useState(0);
   const cola = useRef<UnlockNotice[]>([]);
   const ocupado = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -166,6 +122,7 @@ export default function BadgeNotifier() {
   const mostrar = useCallback((aviso: UnlockNotice | null) => {
     ocupado.current = aviso !== null;
     setCurrent(aviso);
+    setQuedan(cola.current.length);
   }, []);
 
   const dismiss = useCallback(() => {
@@ -189,7 +146,8 @@ export default function BadgeNotifier() {
       ];
       if (badges.length === 0) return;
       cola.current.push(...badges);
-      if (!ocupado.current) mostrar(cola.current.shift() ?? null);
+      if (ocupado.current) setQuedan(cola.current.length);
+      else mostrar(cola.current.shift() ?? null);
     }
 
     window.addEventListener("badge-unlocked", onBadge);
@@ -200,5 +158,5 @@ export default function BadgeNotifier() {
   }, [mostrar]);
 
   if (!current) return null;
-  return <Popup badge={current} onClose={dismiss} />;
+  return <Popup key={current.id} badge={current} quedan={quedan} onClose={dismiss} />;
 }

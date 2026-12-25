@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
@@ -10,9 +11,9 @@ import UltimosMovimientos from "@/components/UltimosMovimientos";
 import type { Movimiento } from "@/lib/portfolio-movimientos";
 import { precioBitcoin, type CompraDCA } from "@/lib/dca";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
+import "@/components/pub/pub.css";
+import "@/components/pub/dentro.css";
 import "./portfolio.css";
-import "./portfolio-spot.css";
-import "./portfolio-dca.css";
 
 export const metadata: Metadata = {
   title: "Portfolio Adelin",
@@ -21,18 +22,14 @@ export const metadata: Metadata = {
 };
 
 /**
- * La herramienta Portfolio Adelin, para Premium y Admin.
+ * La herramienta Portfolio Adelin, para Premium y Admin, en el estilo de las
+ * pantallas de dentro (ESTILO-PUBLICO.md).
  *
- * Rehecha el 17-11-2026 con el estilo «Cuaderno de estudio» (ESTILO.md): la
- * cartera real presentada como un cuaderno de inversión, en menta (el color
- * del Portfolio). Desde el 30-11-2026 sin cabecera: abre en las dos carteras,
- * como dos teclas, y en cada una la rentabilidad en grande, las cifras en
- * fichas de papel, las posiciones o compras como filas de cuaderno y el panel
- * de admin con teclas y campos del sistema.
- *
- * Los estilos viven en `./portfolio.css` (la página y lo común),
- * `./portfolio-spot.css` (la cartera spot y sus movimientos) y
- * `./portfolio-dca.css` (el DCA y su gráfico). Solo los carga esta página.
+ * Abre directamente en la cartera: las dos carteras son pestañas dentro de la
+ * franja de tinta y debajo va su resultado. Cada cartera pinta sus propias
+ * franjas (`PortfolioClient` y `DcaClient`); el descargo cierra la página.
+ * Los estilos propios están en `./portfolio.css` (pv- lo común y la cartera
+ * spot, dca- el DCA) y el formato de las cifras, en `./cifras.ts`.
  */
 export default async function PortfolioPage() {
   const supabase = await createClient();
@@ -70,10 +67,10 @@ export default async function PortfolioPage() {
   ]);
 
   return (
-    <div className="blog-page pv-pagina">
+    <div className="blog-page pb">
       <SiteNav user={!!user} isPremium={isPremium} isAdmin={isAdmin} />
 
-      <main className="pv">
+      <main className="pb-main dn" style={{ "--dn-c": "var(--menta-o)" } as CSSProperties}>
         {/* Sin cabecera visible (30-11-2026, pedido por el admin): quien llega
             aquí ya ha pagado y viene a ver la cartera, así que la página abre
             directamente en las pestañas. El título queda para los lectores de
@@ -100,9 +97,10 @@ export default async function PortfolioPage() {
         {/* El descargo va DEBAJO de las posiciones, no encima: aquí es donde
             alguien acaba de ver qué compro y a qué precio, y es el momento en
             que hay que dejar claro que no es una recomendación. Es el mismo
-            componente que la ficha pública, para que no digan cosas distintas;
-            aquí se viste de aviso amarillo (portfolio.css). */}
-        <DisclaimerRiesgo variante="portfolio" />
+            componente que la ficha pública, para que no digan cosas distintas. */}
+        <section className="pb-franja pb-franja--lila pv-descargo">
+          <div className="pb-in"><DisclaimerRiesgo variante="portfolio" /></div>
+        </section>
       </main>
 
       <Footer />

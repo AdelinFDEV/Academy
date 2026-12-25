@@ -46,6 +46,55 @@ export interface CursoSeo {
 }
 
 export const CURSO_SEO: Record<string, CursoSeo> = {
+  "psicologia-del-trading": {
+    title: "Curso de psicología del trading",
+    description:
+      "Curso de psicología del trading con estudios y no con frases motivadoras: aversión a la pérdida, sesgos, tamaño de posición y qué hacer tras una mala racha.",
+    h1: "Curso de psicología del trading",
+    terminos: {
+      "day trading": "day-trading",
+      "aversión a la pérdida": "aversion-a-la-perdida",
+      "sesgo de confirmación": "sesgo-de-confirmacion",
+      "plan de trading": "plan-de-trading",
+    },
+    // Todo sale del temario (scripts/cursos/psicologia-del-trading/curso.json).
+    para: {
+      si: [
+        "Ya operas y sabes qué deberías hacer, pero en el momento haces otra cosa.",
+        "Cortas pronto lo que gana y aguantas lo que pierde.",
+        "Después de una pérdida te cuesta parar y vuelves a entrar para recuperarla.",
+        "Tienes un plan de trading y quieres cumplirlo, con reglas escritas y una revisión semanal.",
+      ],
+      no: [
+        "Buscas una estrategia o señales de compra y venta: el curso no enseña ninguna.",
+        "Quieres que te prometan ganancias. Buena parte de los estudios del primer módulo explican por qué nadie puede hacerlo.",
+      ],
+    },
+    faq: [
+      {
+        q: "¿La psicología basta para ganar dinero con el trading?",
+        a: "No. Explica una parte de las pérdidas, no todas. Sin un método con ventaja, controlar las emociones no te hace ganar: te ayuda a no estropear la ventaja que tengas. El primer módulo está dedicado a esa diferencia.",
+      },
+      {
+        q: "¿Necesito experiencia previa?",
+        a: "Es de nivel intermedio: da por hecho que ya operas, aunque sea poco o en simulado. No hace falta saber de psicología.",
+      },
+      {
+        q: "¿El certificado es un título oficial?",
+        a: "No. Es un certificado de aprovechamiento de AdelinBTC Academy, con tu nombre, tu nota y un código que cualquiera puede comprobar en su página pública. No es un título homologado.",
+      },
+      {
+        q: "¿Cuánto cuesta el curso?",
+        a: "Está incluido en la suscripción Premium, junto con el resto de cursos y las herramientas de la academia. No se paga aparte.",
+        enlace: { href: "/premium", texto: "Ver qué incluye Premium" },
+      },
+      {
+        q: "¿Hay algo gratis para empezar?",
+        a: "Sí. La guía gratuita sobre cómo hacer un diario de trading explica qué apuntar en cada operación, que es la base de los ejercicios de este curso.",
+        enlace: { href: "/guias/como-hacer-un-diario-de-trading", texto: "Leer la guía del diario de trading" },
+      },
+    ],
+  },
   "fiscalidad-cripto-espana": {
     // El año va en el title porque es lo que distingue este curso de los
     // que salen a su lado (de 2022 a 2025). Se cambia con `alDia`, cada campaña.

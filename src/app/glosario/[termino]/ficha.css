@@ -15,15 +15,13 @@
    la tarjeta de la definición, los números y las barras de los gráficos.
 
    Lo común (franjas, titulares, teclas, registro, etiquetas, preguntas) está
-   en pub.css. Aquí van también los estilos de las cuatro piezas que solo usa
-   esta página: `GuardarTermino` (.tf-guardar), `DefinicionRapida` (.tf-pop),
-   `TerminoCta` (.tcta) y `TerminoVideo` (.tvid).
+   en pub.css. Aquí van también los estilos de las tres piezas que solo usa
+   esta página: `GuardarTermino` (.tf-guardar), `TerminoCta` (.tcta) y `TerminoVideo` (.tvid).
 
    El texto de `extended` llega con las clases `.prose-*` (PLANTILLA-DICCIONARIO,
-   «El marcado de las piezas visuales»). Su estilo de siempre vive en
-   globals.css, bajo `.prose-content`, porque lo comparte el aula; aquí el
-   texto NO lleva esa clase y cada pieza se pinta entera en esta hoja, bajo
-   `.tf-texto`.
+   «El marcado de las piezas visuales»). Cada pieza se pinta
+   entera en esta hoja, bajo `.tf-texto`; el aula las viste a su manera en
+   aula.css, bajo `.au-texto`.
 
    Prefijo: tf-. */
 
@@ -156,8 +154,6 @@
 .tf-texto .prose-table { width: 100%; margin: 1.8rem 0; border-collapse: collapse; border-top: 2px solid #1d1b33; font-size: 1rem; line-height: 1.45; }
 .tf-texto .prose-table th { padding: 0.75rem 1.1rem 0.7rem 0; border: 0; border-bottom: 1px solid #d9d6ea; background: none; color: #5d5a75; font-size: 0.82rem; font-weight: 900; letter-spacing: 0.04em; line-height: 1.3; text-align: left; text-transform: uppercase; vertical-align: bottom; }
 .tf-texto .prose-table td { padding: 0.8rem 1.1rem 0.8rem 0; border: 0; border-bottom: 1px solid #d9d6ea; color: #38345c; vertical-align: top; }
-/* Gana a la fila alterna de globals.css (`.prose-table tr:nth-child(even) td`). */
-.tf-texto .prose-table tr:nth-child(n) td { background: none; }
 .tf-texto .prose-table td:first-child { color: #1d1b33; font-weight: 800; }
 .tf-texto .prose-table :is(th, td):last-child { padding-right: 0; }
 
@@ -252,12 +248,6 @@
    lado, en una tarjeta blanca, lo que da. La misma que cierra el listado. */
 .tcta { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; gap: clamp(2rem, 5cqi, 4.5rem); }
 .tcta .pb-registro { margin-top: 1.6rem; }
-.tcta-ventajas ul { margin: 1rem 0 0; padding: 0; list-style: none; }
-.tcta-ventajas li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.1rem 0.9rem; padding: 0.95rem 0; border-top: 1px solid #d9d6ea; line-height: 1.35; }
-.tcta-ventajas li:last-child { padding-bottom: 0; }
-.tcta-ventajas li svg { grid-row: 1 / 3; margin-top: 0.1rem; color: #5642d6; }
-.tcta-ventajas li b { font-weight: 800; }
-.tcta-ventajas li span { color: #5d5a75; font-size: 1rem; text-wrap: pretty; }
 
 /* ══ 4 · POR DÓNDE SEGUIR ══ */
 
@@ -290,26 +280,6 @@
 @media (hover: hover) {
   .tf-sigue li:hover .pb-h3 a { color: #4735b5; }
 }
-
-/* ══ LA DEFINICIÓN AL VUELO (DefinicionRapida.tsx) ══ Lo que se abre al pulsar
-   un término enlazado en el texto: una tarjeta blanca, centrada, sobre la
-   página oscurecida. Es un <dialog> nativo: el velo es su `::backdrop`. */
-.tf-pop { width: min(30rem, calc(100% - 2.5rem)); max-width: none; max-height: calc(100dvh - 2.5rem); margin: auto; padding: 0; overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 24px; background: #fff; color: #1d1b33; }
-.tf-pop::backdrop { background: rgba(29, 27, 51, 0.66); }
-.tf-pop[open] { animation: tf-pop 0.18s ease-out both; }
-@keyframes tf-pop { from { opacity: 0; translate: 0 10px; } }
-.tf-pop-in { display: grid; gap: 0.8rem; padding: 1.4rem 1.6rem 1.6rem; }
-.tf-pop-cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.tf-pop-x { display: grid; flex: none; place-items: center; width: 2.3rem; height: 2.3rem; padding: 0; border: 0; border-radius: 10px; background: #ebe7fb; color: #1d1b33; transition: background-color 0.15s, color 0.15s; }
-.tf-pop-x:hover { background: #1d1b33; color: #fff; }
-.tf-pop-nombre { margin: 0; font-family: var(--letra-titular); font-size: 1.85rem; font-weight: 800; line-height: 1.06; letter-spacing: -0.04em; text-wrap: balance; overflow-wrap: anywhere; }
-.tf-pop-def { margin: 0; color: #38345c; font-size: 1.1rem; line-height: 1.55; text-wrap: pretty; }
-.tf-pop-botones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.55rem; }
-.tf-pop-nota { margin: 0; color: #5d5a75; font-size: 0.95rem; line-height: 1.4; }
-/* En los monitores grandes crece con la página (el `zoom` de `.pb-in`, pub.css). */
-@media (min-width: 1600px) and (min-height: 920px) { .tf-pop { zoom: 1.14; } }
-@media (min-width: 1900px) and (min-height: 1040px) { .tf-pop { zoom: 1.28; } }
-@media (min-width: 2400px) and (min-height: 1250px) { .tf-pop { zoom: 1.55; } }
 
 /* ══ La tableta ══ Las dos columnas pasan a una: el título de cada fila,
    encima de lo suyo. El texto conserva su medida de lectura. */
@@ -388,11 +358,6 @@
   .tf-rel .tf-ir { justify-self: start; }
   .tf-guia { grid-template-columns: 7rem minmax(0, 1fr); gap: 0.95rem; }
 
-  .tf-pop { width: calc(100% - 40px); border-radius: 20px; }
-  .tf-pop-in { padding: 1.15rem 1.2rem 1.3rem; }
-  .tf-pop-nombre { font-size: 1.62rem; }
-  .tf-pop-botones { flex-direction: column; }
-  .tf-pop-botones .tecla { min-height: 48px; }
 
   .tvid { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.3rem; padding: 0.8rem 0.8rem 1.2rem; border-radius: 20px; }
   .tvid-texto { padding: 0 0.4rem; }
@@ -409,6 +374,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tf-indice a, .tf-texto a, .tf-fila .pb-faq p a, .tf-rel-nombre a, .tf-guia-texto strong, .tf-sigue .pb-h3 a, .tf-pop-x { transition: none; }
-  .tf-pop[open] { animation: none; }
+  .tf-indice a, .tf-texto a, .tf-fila .pb-faq p a, .tf-rel-nombre a, .tf-guia-texto strong, .tf-sigue .pb-h3 a { transition: none; }
 }

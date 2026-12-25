@@ -1,6 +1,6 @@
 /**
  * La pegatina de cada curso: el dibujo cuadrado, con fondo transparente, que
- * va en el hueco de la «foto» de su ficha en la portada (CursosHome.tsx). Se
+ * va en el hueco de la «foto» de su ficha en la portada (CursosInicio.tsx). Se
  * genera con el prompt base de las pegatinas (ESTILO.md) y se guarda en
  * `public/cursos/<slug>/pegatina.webp`, recortada y a unos 330 px.
  *

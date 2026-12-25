@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { usd } from "@/app/portfolio/cifras";
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { Crown, Lock } from "lucide-react";
@@ -147,12 +148,6 @@ function pctGrande(n: number): string {
   return pct(n).replace(/^([+−])/, "$1\u200A");
 }
 
-/** Un precio en dólares, con los decimales que le pone la herramienta (PortfolioClient). */
-function usd(n: number): string {
-  const decimales = Math.abs(n) >= 1000 ? 0 : Math.abs(n) >= 1 ? 2 : 4;
-  return `$${formatoES(n, { minimumFractionDigits: decimales, maximumFractionDigits: decimales })}`;
-}
-
 /** Enlaza al diccionario la primera aparición de un término dentro de un texto plano. */
 function ConTermino({ texto, termino, href }: { texto: string; termino: string; href: string }) {
   const i = texto.indexOf(termino);
@@ -180,16 +175,16 @@ function Compra({ premium, tamano = "normal", nota = false }: {
 }) {
   if (premium) {
     return (
-      <div className="ht-compra">
+      <div className="pb-compra">
         <Tecla href={ABRIR} color="amarillo" tamano={tamano}>Abrir el portfolio</Tecla>
-        {nota && <p className="ht-precio"><small>Ya lo tienes: va incluido en tu suscripción.</small></p>}
+        {nota && <p className="pb-precio"><small>Ya lo tienes: va incluido en tu suscripción.</small></p>}
       </div>
     );
   }
   return (
-    <div className="ht-compra">
+    <div className="pb-compra">
       <BotonPremium tamano={tamano} />
-      <p className="ht-precio">
+      <p className="pb-precio">
         <strong>{PRECIO}</strong> <span>al mes</span>
         <small>Sin permanencia. Cancelas cuando quieras.</small>
       </p>
@@ -261,7 +256,7 @@ export default async function FichaPortfolioPage() {
           <div className="pb-in">
             <div className="ht-hero">
               <div className="ht-hero-texto">
-                <p className="ht-sello">
+                <p className="pb-sello">
                   <Crown size={14} strokeWidth={2.4} fill="currentColor" aria-hidden="true" /> Premium
                 </p>
                 {/* Tres líneas fijas: cada una entra entera en su columna (ficha.css). */}
@@ -282,7 +277,7 @@ export default async function FichaPortfolioPage() {
                 {/* Solo para quien no ha entrado: la puerta de quien ya paga y,
                     para quien no se decide, la cuenta gratis. */}
                 {!user && (
-                  <ul className="ht-otras">
+                  <ul className="pb-otras">
                     <li>
                       ¿Ya eres Premium?{" "}
                       <Link href={`/login?next=${encodeURIComponent(ABRIR)}`} className="pb-enlace">Inicia sesión</Link>
@@ -505,8 +500,8 @@ export default async function FichaPortfolioPage() {
             </div>
 
             {/* La llamada de mitad de página. */}
-            <div className="ht-cta">
-              <p className="ht-cta-texto">
+            <div className="pb-cta">
+              <p className="pb-cta-texto">
                 {isPremium ? (
                   <><b>Las dos carteras ya son tuyas.</b> Entran en tu suscripción Premium.</>
                 ) : (
@@ -618,8 +613,8 @@ export default async function FichaPortfolioPage() {
         {/* ── 5 · Preguntas frecuentes ── */}
         <section className="pb-franja" aria-labelledby="pa-faq">
           <div className="pb-in">
-            <div className="ht-faq">
-              <div className="ht-faq-lado">
+            <div className="pb-preguntas">
+              <div className="pb-preguntas-lado">
                 <h2 id="pa-faq" className="pb-h2">Preguntas <span className="pb-color">frecuentes</span></h2>
                 <p className="pb-suave">Lo que conviene saber antes de entrar.</p>
                 <p><Link href="/premium" className="pb-enlace">Todo lo que incluye Premium</Link></p>

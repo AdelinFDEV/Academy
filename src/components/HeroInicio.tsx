@@ -27,7 +27,7 @@ import "./hero-inicio.css";
  * dicen; el foro se lee gratis y publicar es de Premium (/premium, COMPARA).
  * Ninguna cifra se escribe a mano: llegan contadas desde la página.
  *
- * Lleva el único <h1> de la portada. Con sesión sale HeroCuaderno, con el suyo.
+ * Lleva el único <h1> de la portada. Con sesión sale HeroSesion, con el suyo.
  */
 
 type Tono = "lila" | "menta" | "azul" | "coral" | "cielo";

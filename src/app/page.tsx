@@ -3,20 +3,21 @@ import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
-import GuidesHomeSection from "@/components/GuidesHomeSection";
-import CursosHome from "@/components/CursosHome";
 import CursosInicio from "@/components/CursosInicio";
 import ForoEnPortada from "@/components/foro/ForoEnPortada";
-import HeroCuaderno from "@/components/HeroCuaderno";
 import HeroInicio from "@/components/HeroInicio";
+import HeroSesion from "@/components/HeroSesion";
 import GuiasInicio from "@/components/GuiasInicio";
 import { foroALaVista } from "@/lib/foro/permisos";
 import YouTubeLatestSection from "@/components/YouTubeLatestSection";
 import { resumenPortfolioPublico } from "@/lib/portfolio-publico";
-import { cursosPublicados, preguntasDeCursos } from "@/lib/cursos";
-import { guiasVisibles } from "@/lib/guiasVisibles";
+import { certificadosDelAlumno, cursosDelAlumno, cursosPublicados, logrosDeCursos } from "@/lib/cursos";
+import { novedadesDelForo } from "@/lib/foro/datos/mio";
+import { coleccionDeLogros } from "@/lib/logros";
+import { getEffectiveStreak } from "@/lib/streak";
+import { guiasVisibles, guiasVisiblesRecientes } from "@/lib/guiasVisibles";
 import { GLOSARIO_CON_PAGINA } from "@/lib/glosario";
-import "./home.css";
+import "@/components/pub/pub.css";
 
 /**
  * La portada hereda del layout raíz el título, la descripción y el OpenGraph;
@@ -45,52 +46,41 @@ export default async function HomePage() {
     guiasVisibles(),
   ]);
 
-  // Y lo que solo enseña la portada con sesión, solo con ella: el perfil, la
-  // rentabilidad de la cartera y el recuento de preguntas de los cursos.
-  const [profileData, cartera, preguntasCursos] = user
-    ? await Promise.all([
-        supabase.from("profiles").select("role, full_name").eq("id", user.id).single().then((r) => r.data),
-        resumenPortfolioPublico(),
-        preguntasDeCursos(),
-      ])
-    : [null, null, null];
+  const profileData = user
+    ? (await supabase.from("profiles").select("role, full_name, current_streak, last_seen").eq("id", user.id).single()).data
+    : null;
   const isPremium = profileData?.role === "premium" || profileData?.role === "admin";
   const isAdmin = profileData?.role === "admin";
-  // Solo para el hero de quien entra sin sesión: si el foro está abierto, es
-  // una de sus cuatro piezas.
-  const foroAbierto = user ? false : await foroALaVista(false);
+  const foroAbierto = await foroALaVista(!!user);
   const userName = profileData?.full_name || user?.email?.split("@")[0] || "";
 
   return (
-    <div className={`blog-page home-page${user ? "" : " home-page--anonimo"}`}>
+    <div className={`blog-page home-page${user ? " pb" : " home-page--anonimo"}`}>
       {/* ── Nav ── */}
       <SiteNav user={!!user} isPremium={isPremium} userName={userName} isAdmin={isAdmin} />
 
       {/* El orden de las secciones: hero, guías, cursos, foro y, la última,
-          YouTube. Para quien entra sin sesión, cada una tiene su versión nueva
-          (24-12-2026, rama rediseno-conversion); con sesión siguen las del
-          cuaderno. El hero lleva siempre el único <h1>. */}
+          YouTube. Con sesión cambia el hero, que enseña lo suyo; lo demás es
+          igual para todos. El hero lleva siempre el único <h1>. */}
       {user ? (
-        <>
-          <HeroCuaderno
-            sesion={{ nombre: userName.split(" ")[0], premium: isPremium }}
-            portfolio={cartera && { rentabilidadPct: cartera.rentabilidadPct, desdeAnio: cartera.desdeAnio }}
-          />
-          <GuidesHomeSection />
-          <CursosHome cursos={cursos} preguntas={preguntasCursos} />
-        </>
+        <HeroDeQuienHaEntrado
+          userId={user.id}
+          nombre={userName.split(" ")[0]}
+          premium={isPremium}
+          admin={isAdmin}
+          racha={getEffectiveStreak(profileData?.current_streak, profileData?.last_seen)}
+          foro={foroAbierto}
+        />
       ) : (
-        <>
-          <HeroInicio
-            guias={guias.length}
-            terminos={GLOSARIO_CON_PAGINA.length}
-            cursos={cursos.length}
-            foro={foroAbierto}
-          />
-          <GuiasInicio />
-          <CursosInicio cursos={cursos} />
-        </>
+        <HeroInicio
+          guias={guias.length}
+          terminos={GLOSARIO_CON_PAGINA.length}
+          cursos={cursos.length}
+          foro={foroAbierto}
+        />
       )}
+      <GuiasInicio conSesion={!!user} />
+      <CursosInicio cursos={cursos} premium={isPremium} />
 
       {/* ── Lo último del foro ──
           Solo sale si el foro existe para quien mira y hay preguntas. */}
@@ -100,10 +90,56 @@ export default async function HomePage() {
           Va a youtube.com (lento y fuera de nuestro control), así que se
           resuelve en su propio <Suspense>, sin frenar la página. */}
       <Suspense key="yt-latest" fallback={null}>
-        <YouTubeLatestSection conSesion={!!user} />
+        <YouTubeLatestSection />
       </Suspense>
 
       <Footer />
     </div>
+  );
+}
+
+/** Los datos del hero con sesión: todo a la vez, y solo para quien ha entrado. */
+async function HeroDeQuienHaEntrado({ userId, nombre, premium, admin, racha, foro }: {
+  userId: string;
+  nombre: string;
+  premium: boolean;
+  admin: boolean;
+  racha: number;
+  foro: boolean;
+}) {
+  const supabase = await createClient();
+  const [cartera, cursos, guias, novedades, certificados, logrosCursos, { data: insignias }, { data: operaciones }] = await Promise.all([
+    resumenPortfolioPublico(),
+    premium ? cursosDelAlumno(userId, admin) : [],
+    guiasVisiblesRecientes(),
+    foro ? novedadesDelForo(userId, 1) : null,
+    certificadosDelAlumno(userId),
+    logrosDeCursos(userId),
+    supabase.from("user_badges").select("badge_id").eq("user_id", userId),
+    premium
+      ? supabase.from("trades").select("result").eq("user_id", userId).limit(5000)
+      : Promise.resolve({ data: [] as { result: string }[] }),
+  ]);
+  const ganados = new Set<string>([
+    ...(insignias ?? []).map((b) => b.badge_id as string),
+    ...logrosCursos.filter((c) => c.conseguido).map((c) => `curso-${c.slug}`),
+  ]);
+
+  return (
+    <HeroSesion
+      nombre={nombre}
+      premium={premium}
+      curso={cursos.find((c) => !c.terminado) ?? null}
+      guia={guias.find((g) => !ganados.has(g.badgeId)) ?? guias[0] ?? null}
+      diario={{ operaciones: operaciones?.length ?? 0, ganadas: (operaciones ?? []).filter((o) => o.result === "win").length }}
+      rentabilidad={cartera?.rentabilidadPct ?? null}
+      avisos={novedades?.sinLeer ?? null}
+      cuentas={{
+        racha,
+        guias: guias.filter((g) => ganados.has(g.badgeId)).length,
+        logros: coleccionDeLogros(ganados, logrosCursos, premium).conseguidos,
+        certificados: certificados.length,
+      }}
+    />
   );
 }

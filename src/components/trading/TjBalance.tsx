@@ -1,11 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Pencil, RotateCcw, TrendingUp, TrendingDown } from "lucide-react";
+import { Pencil, RotateCcw } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
-import { Sparkline } from "./TjCharts";
-import { moneyStr, pctStr, pnlStr, toneOf } from "./tjFormat";
+import { moneyStr, pctStr, pnlStr } from "./tjFormat";
 import type { EquityPoint } from "./tjStats";
 
 const errorMessage = (err: unknown) => (err instanceof Error ? err.message : "Ha ocurrido un error inesperado");
@@ -37,7 +36,7 @@ export default function TjBalance({ totalPnl, capital, series, editing, onEditin
 
   const current = capital != null ? capital + totalPnl : null;
   const returnPct = capital ? (totalPnl / capital) * 100 : null;
-  const tone = toneOf(totalPnl);
+  const signo = totalPnl > 0 ? "dn-sube" : totalPnl < 0 ? "dn-baja" : "";
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -67,71 +66,85 @@ export default function TjBalance({ totalPnl, capital, series, editing, onEditin
     }
   }
 
-  return (
-    <div className={`djb${obligatorio ? " is-primer-paso" : ""}`}>
-      <div className="djb-cab">
-        <span className="dj-etq">{obligatorio ? "Primer paso" : current != null ? "Balance actual" : "P&L acumulado"}</span>
-        {/* Las dos herramientas, juntas y discretas (30-11-2026): se usan poco
-            y no deben competir con el balance. */}
-        {!obligatorio && <div className="djb-herramientas" role="group" aria-label="Capital y reinicio">
-          <Tecla
-            color="blanca" tamano="peq" icono onClick={() => { onEditingChange(!editing); setError(""); }}
-            aria-label={capital == null ? "Definir capital inicial" : "Cambiar capital inicial"} title="Capital inicial"
-          >
-            <Pencil size={15} strokeWidth={2.4} />
-          </Tecla>
-          <Tecla color="blanca" tamano="peq" icono className="djb-reiniciar" onClick={onReset} aria-label="Reiniciar el diario" title="Reiniciar el diario">
-            <RotateCcw size={15} strokeWidth={2.4} />
-          </Tecla>
-        </div>}
-      </div>
+  const cambiar = () => { onEditingChange(!editing); setError(""); };
 
-      {editing || obligatorio ? (
-        <form className="djb-form" onSubmit={save}>
-          <div className={`dj-campo${error ? " error" : ""}`}>
-            <label htmlFor="tj-capital">{obligatorio ? "¿Con cuánto capital empiezas?" : "Capital inicial"}</label>
-            <div className="djb-dinero">
-              <input
-                id="tj-capital" type="number" step="any" min="0.01" inputMode="decimal" autoFocus required
-                value={input} onChange={(e) => setInput(e.target.value)} placeholder="1000"
-              />
-              <span aria-hidden="true">$</span>
-            </div>
-            {error ? <span className="ayuda">{error}</span> : <span className="ayuda">en dólares; podrás cambiarlo luego</span>}
-          </div>
-          <div className="djb-acciones">
-            <Tecla type="submit" color={obligatorio ? "naranja" : "azul"} disabled={saving} ancho={obligatorio}>
-              {saving ? "Guardando..." : obligatorio ? "Empezar mi diario" : "Guardar"}
-            </Tecla>
-            {!obligatorio && <Tecla color="blanca" onClick={() => onEditingChange(false)}>Cancelar</Tecla>}
-          </div>
-        </form>
-      ) : (
-        <>
-          <div className="djb-cifra">
-            <strong className={`dj-cifra${current == null ? ` tone-${tone}` : ""}`}>
-              {current != null ? moneyStr(current) : pnlStr(totalPnl)}
-            </strong>
-            {returnPct != null && (
-              <span className={`dj-chip tone-${tone}`}>
-                {totalPnl >= 0 ? <TrendingUp size={15} strokeWidth={2.6} /> : <TrendingDown size={15} strokeWidth={2.6} />}
-                {pctStr(returnPct, true, 2)}
-              </span>
-            )}
-          </div>
-          {series.length > 1 && <Sparkline values={series.map(p => p.equity)} base={capital ?? 0} />}
-          {current != null ? (
-            <dl className="djb-pie">
-              <div><dt>Empezaste con</dt><dd>{moneyStr(capital!)}</dd></div>
-              <div><dt>{totalPnl >= 0 ? "Llevas ganado" : "Llevas perdido"}</dt><dd className={`tone-${tone}`}>{pnlStr(totalPnl)}</dd></div>
-            </dl>
-          ) : (
-            <Tecla color="azul" ancho className="dj-llana" onClick={() => onEditingChange(true)}>
-              Define tu capital inicial para ver tu balance y la rentabilidad en %
-            </Tecla>
-          )}
-        </>
-      )}
+  if (editing || obligatorio) {
+    return (
+      <form className="dj-capital" onSubmit={save} noValidate>
+        <div className="dn-campo">
+          <label htmlFor="tj-capital">{obligatorio ? "¿Con cuánto capital empiezas?" : "Capital inicial"}</label>
+          <span className="dj-dinero">
+            <input
+              id="tj-capital" className="dn-entrada" type="number" step="any" min="0.01" inputMode="decimal" autoFocus required
+              value={input} onChange={(e) => setInput(e.target.value)} placeholder="1000"
+              aria-invalid={!!error} aria-describedby="tj-capital-ayuda"
+            />
+            <span aria-hidden="true">$</span>
+          </span>
+        </div>
+        <div className="dn-acciones">
+          <Tecla type="submit" color="amarillo" disabled={saving}>
+            {saving ? "Guardando…" : obligatorio ? "Empezar mi diario" : "Guardar"}
+          </Tecla>
+          {!obligatorio && <Tecla color="blanca" onClick={cambiar}>Cancelar</Tecla>}
+        </div>
+        <p id="tj-capital-ayuda" className={error ? "dn-baja" : "pb-suave"} role={error ? "alert" : undefined}>
+          {error || "En dólares. Podrás cambiarlo luego."}
+        </p>
+      </form>
+    );
+  }
+
+  return (
+    <div className="dj-balance">
+      <div className="dj-balance-datos">
+        <div className="dj-balance-cab">
+          <span className="dn-rotulo">{current != null ? "Balance actual" : "Resultado acumulado"}</span>
+          {/* Se usan poco: juntas y discretas, sin competir con el balance. */}
+          <span className="dj-balance-mandos" role="group" aria-label="Capital y reinicio">
+            <button type="button" className="dn-icono" onClick={cambiar} aria-label={capital == null ? "Definir capital inicial" : "Cambiar capital inicial"} title="Capital inicial">
+              <Pencil size={16} strokeWidth={2.2} aria-hidden="true" />
+            </button>
+            <button type="button" className="dn-icono" onClick={onReset} aria-label="Reiniciar el diario" title="Reiniciar el diario">
+              <RotateCcw size={16} strokeWidth={2.2} aria-hidden="true" />
+            </button>
+          </span>
+        </div>
+        <strong className={`dn-numero dn-numero--grande${current == null ? ` ${signo}` : ""}`}>
+          {current != null ? moneyStr(current) : pnlStr(totalPnl)}
+        </strong>
+        {current != null ? (
+          <p className="dj-balance-pie">
+            {returnPct != null && <b className={signo}>{pctStr(returnPct, true, 2)}</b>}
+            <span>Empezaste con <b>{moneyStr(capital!)}</b> y llevas <b className={signo}>{pnlStr(totalPnl)}</b></span>
+          </p>
+        ) : (
+          <button type="button" className="dj-definir pb-enlace" onClick={cambiar}>
+            Define tu capital inicial para ver tu balance y la rentabilidad en %
+          </button>
+        )}
+      </div>
+      {series.length > 1 && <Curva valores={series.map(p => p.equity)} base={capital ?? 0} />}
+    </div>
+  );
+}
+
+/** La forma de la cuenta, operación a operación, con el capital inicial como línea de referencia. */
+function Curva({ valores, base }: { valores: number[]; base: number }) {
+  const min = Math.min(base, ...valores);
+  const span = Math.max(base, ...valores) - min || 1;
+  const y = (v: number) => 97 - ((v - min) / span) * 94;
+  const ultimo = valores[valores.length - 1];
+  return (
+    <div className="dj-curva" aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <line x1="0" x2="100" y1={y(base)} y2={y(base)} vectorEffect="non-scaling-stroke" />
+        <polyline
+          points={valores.map((v, i) => `${((i / (valores.length - 1)) * 100).toFixed(2)},${y(v).toFixed(2)}`).join(" ")}
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <i style={{ top: `${y(ultimo)}%` }} />
     </div>
   );
 }

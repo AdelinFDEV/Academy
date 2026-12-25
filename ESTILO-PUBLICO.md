@@ -1,9 +1,11 @@
-# El estilo de las páginas públicas — directo y minimalista
+# El estilo de la web — directo y minimalista
 
-**Desde el 24-12-2026 (rama `rediseno-conversion`) todo lo que ve una visita SIN sesión va en este
-estilo.** Nació en la portada sin sesión y en el foro, aprobados por el admin sección a sección. El
-estilo «Cuaderno de estudio» ([`ESTILO.md`](./ESTILO.md)) sigue mandando en el panel, el aula y las
-guías por dentro; aquí no.
+**Toda la web va en este estilo**, la que ve una visita sin sesión (24-12-2026) y la que pide sesión
+(25-12-2026), en la rama `rediseno-conversion`. Nació en la portada sin sesión y en el foro, aprobados
+por el admin sección a sección. Lo propio de una pantalla de trabajo está en «Las pantallas de dentro».
+`/admin` va también en él desde el mismo día. Queda fuera el texto de las guías, que tiene su propio diseño
+(`/admin/guias-instrucciones` § «Diseño»). Las teclas, los sonidos y las portadas se explican en
+[`ESTILO.md`](./ESTILO.md).
 
 **Para qué sirve:** que la visita entienda en cinco segundos qué es la página y dé el paso
 (registrarse o hacerse Premium). Profesional, directo y sin ruido: un sitio serio, no infantil.
@@ -16,7 +18,8 @@ ninguna pieza de `src/components/cuaderno/` excepto el botón (`Tecla`, en su ve
 
 | Qué | Dónde |
 |---|---|
-| Lo común de las páginas públicas | `src/components/pub/pub.css` (clases `pb-`) |
+| Lo común de toda la web | `src/components/pub/pub.css` (clases `pb-`): franjas, titulares, sello (`.pb-sello`), compra (`.pb-compra`), pasos (`.pb-pasos`), ventajas, filtros (`.pb-chip`), paginación (`.pb-paginas`) y preguntas (`.pb-preguntas`) |
+| Lo común de las pantallas de dentro | `src/components/pub/dentro.css` (clases `dn-`) |
 | El hero de la portada | `src/components/HeroInicio.tsx` · `hero-inicio.css` |
 | Guías, cursos, foro y vídeos en la portada | `GuiasInicio` · `CursosInicio` · `foro/ForoInicio` · `VideosInicio` y su CSS |
 | El foro | `src/app/foro/foro.css` · `listado.css` |
@@ -31,6 +34,14 @@ ninguna pieza de `src/components/cuaderno/` excepto el botón (`Tecla`, en su ve
 | Legales | `src/components/LegalShell.tsx` · `IndiceLegal.tsx` · `legal-shell.css` (`lg-`). El texto legal no se reescribe |
 | El aviso de cookies | `src/components/CookieBanner.tsx` · `cookie-banner.css` (`cb-`): dos teclas del mismo peso |
 | La 404 y la página de error | `src/app/not-found.tsx` · `error.tsx` · `DestinosEstado.tsx` · `pagina-estado.css` (`pe-`) |
+| La portada con sesión | `src/components/HeroSesion.tsx` · `hero-sesion.css` (`hs-`); el resto de secciones son las de la portada pública |
+| El panel, el perfil y las estadísticas | `src/app/dashboard/`: `dashboard.css` (`pl-`) · `perfil/perfil.css` (`pf-`) · `estadisticas/estadisticas.css` (`es-`) |
+| Los logros y su aviso | `src/app/dashboard/logros/logros.css` (`lo-`) · `src/components/badge-notifier.css` (`bn-`) |
+| El Diario de Trading | `src/app/dashboard/trading/`: `diario.css` y `diario-portada.css` (`dj-`) · calendario (`djc-`) · emociones (`dje-`) · formulario (`djf-`) · análisis (`dja-`) · operaciones (`djo-`) · hitos (`djt-`) |
+| El Portfolio | `src/app/portfolio/portfolio.css` (`pv-`) · `cifras.ts` · `VentanaCartera.tsx` |
+| El aula | `src/app/aula/aula.css` (`au-`) · `src/components/aula/` |
+| El certificado y su vitrina | `src/components/aula/certificado.css` (`ct-`) · `src/components/vitrina-certificados.css` (`ctv-`) |
+| El panel de administración | `src/app/admin/`: `admin.css` (`ad-`, lo común) · `analitica.css` (`an-`) · `acciones/acciones.css` (`ac-`) · `foro/foro-admin.css` (`fa-`) · `apuntes.css` (`agi-`, las dos páginas de instrucciones) |
 | La barra y el pie | `site-nav.css` · `pie.css` (no se tocan) |
 | El registro y el acceso | `src/components/acceso/` |
 
@@ -75,7 +86,7 @@ la letra va en tinta.
   sobre oscuro, violeta sobre claro. **Nunca un bloque de color detrás de las letras.**
 - Texto: `var(--letra-texto)`, peso 600; 800 para lo destacado. Nunca por debajo de 0,95 rem en móvil.
 - Cursiva fina (`var(--letra-foro)`) solo para citar lo que escribe una persona (un post, una opinión).
-- **La letra a mano (`--letra-mano`) no se usa.** Las letras se eligen solo en `src/lib/letras.ts`.
+- **No hay letra a mano**: se quitó de la web el 25-12-2026. Las letras se eligen solo en `src/lib/letras.ts`.
 
 ## La estructura de una página
 
@@ -160,6 +171,25 @@ reinventan en el CSS de cada página.
 No es una versión reducida: se diseña igual de bien. Una columna, márgenes de 20 px, botones a todo
 el ancho y de 48 px de alto como mínimo, nada que se salga por los lados, tablas que se convierten en
 filas o se deslizan dentro de su caja, y los titulares sin palabras huérfanas.
+
+## Las pantallas de dentro (con sesión)
+
+Desde el 25-12-2026 el panel, el Diario, el Portfolio, el aula, los logros y los certificados van
+también en este estilo. A lo de arriba se suma lo propio de una pantalla de trabajo, en
+`src/components/pub/dentro.css` (prefijo `dn-`): cabecera, hoja, cifras, filas, tablas, pestañas,
+campos, avisos y ventanas. **Se usan esas piezas; no se inventan otras parecidas en cada pantalla.**
+
+- **Arriba, una franja de tinta** pegada a la barra con el título (`.dn-cab`, `.dn-h1`), lo más
+  importante de esa pantalla en grande y su acción principal. Más baja que un hero: aquí se viene a
+  trabajar, no a que te convenzan.
+- **Debajo, franjas blancas y lila.** Las secciones van en hojas (`.dn-hoja`) y, dentro, **filas y
+  líneas**: nunca cajas dentro de cajas ni una rejilla de tarjetas de colores.
+- **Un solo color por pantalla**, el de su pieza (`--dn-c`). El verde y el coral se guardan para lo
+  que sube y lo que baja.
+- **Los datos mandan:** una cifra grande por bloque, su rótulo encima en letra normal (sin
+  mayúsculas pequeñas) y los números alineados (`tabular-nums`).
+- **Todo lo que se podía hacer se sigue pudiendo hacer**: rediseñar no quita funciones, estados
+  vacíos ni accesibilidad (foco, Escape, `aria-*`).
 
 ## Reglas que no cambian
 

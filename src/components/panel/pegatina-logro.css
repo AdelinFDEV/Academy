@@ -1,21 +1,4 @@
-/* El logro (PegatinaLogro.tsx): desde el 30-11-2026 es una MEDALLA, la común
-   de la web (components/cuaderno/Medalla.tsx y su medalla.css). Aquí solo su
-   tamaño (`--lado`, el ancho) y cómo se levanta al pasar el ratón. Quien la
-   contiene puede llevar `pgl-anfitrion` para que responda a toda la ficha. */
-
-.mdl.pgl {
-  --lado: 84px;
-  width: var(--lado);
-  transition: transform 0.35s cubic-bezier(0.34, 1.8, 0.5, 1);
-}
-.mdl.pgl--peq { --lado: 64px; }
-.mdl.pgl--grande { --lado: 112px; }
-
-@media (hover: hover) {
-  .pgl.is-conseguida:hover,
-  .pgl-anfitrion:hover .pgl.is-conseguida { transform: scale(1.07) translateY(-3px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mdl.pgl { transition: none; }
-}
+/* El tamaño de la medalla de un logro (PegatinaLogro.tsx). */
+.mdl.pgl { --lado: 76px; width: var(--lado); }
+.mdl.pgl--peq { --lado: 56px; }
+.mdl.pgl--grande { --lado: 116px; }

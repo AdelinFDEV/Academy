@@ -58,16 +58,12 @@
 .dc-panel { margin-top: 1.5rem; padding: 1.4rem clamp(1.2rem, 2.4cqi, 1.8rem) 1.7rem; border-radius: 24px; background: #fff; }
 .dc-filtros { display: grid; gap: 0.6rem; }
 .dc-temas, .dc-letras { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.dc-chip, .dc-letra-boton, .dc-pag { border: 0; color: #1d1b33; font: 800 1rem var(--letra-texto); white-space: nowrap; transition: background-color 0.15s, color 0.15s; }
+.dc-letra-boton { border: 0; color: #1d1b33; font: 800 1rem var(--letra-texto); white-space: nowrap; transition: background-color 0.15s, color 0.15s; }
 /* El aro del foco, con las esquinas de cada botón (pub.css las pone a 6 px). */
-.pb-main :is(.dc-chip, .dc-letra-boton, .dc-pag, .dc-guardar, .dc-quitar):focus-visible { border-radius: 10px; }
+.pb-main :is(.dc-letra-boton, .dc-guardar, .dc-quitar):focus-visible { border-radius: 10px; }
 
-/* Los temas. El elegido, en el color del diccionario. */
-.dc-chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border-radius: 10px; background: #ebe7fb; }
-.dc-chip small { color: #5d5a75; font-size: 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.dc-chip:hover { background: #d9d5f3; }
-.dc-chip[aria-pressed="true"] { background: var(--naranja-o); color: #fff; }
-.dc-chip[aria-pressed="true"] small { color: #fff; }
+/* Los temas (`.pb-chip`). El elegido, en el color del diccionario. */
+.dc-panel { --pb-chip-on: var(--naranja-o); }
 
 /* El abecedario, entre dos rayas. Las letras sin términos en el tema elegido
    no se pueden pulsar. */
@@ -140,36 +136,19 @@
 .dc-nota p { flex: 1 1 22rem; margin: 0; text-wrap: balance; }
 .dc-nota--mal { background: #ffe2e7; color: #8f2339; }
 
-/* ── La paginación ── Bajo la raya que cierra la lista. */
-.dc-paginas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; padding-top: 1.6rem; }
-.dc-pag-numeros { display: flex; align-items: center; gap: 0.35rem; }
-.dc-pag { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-width: 44px; height: 44px; padding: 0 0.7rem; border-radius: 10px; background: #ebe7fb; font-variant-numeric: tabular-nums; }
-.dc-pag:hover:not(:disabled) { background: #d9d5f3; }
-.dc-pag[aria-current], .dc-pag[aria-current]:hover:not(:disabled) { background: #1d1b33; color: #fff; }
-.dc-pag--paso { padding: 0 1rem; background: #fff; box-shadow: inset 0 0 0 2px #1d1b33; }
-.dc-pag--paso:hover:not(:disabled) { background: #1d1b33; color: #fff; }
-.dc-pag--paso:disabled { box-shadow: inset 0 0 0 2px #cdc8e2; color: #8b88a3; cursor: default; }
-.dc-pag-elipsis { padding: 0 0.2rem; color: #5d5a75; font-weight: 800; }
-
 /* ── 3 · La cuenta ── En tinta. El texto y el registro; al lado, en una
    tarjeta blanca, lo que da (o, con sesión, los términos guardados). */
 .dc-cuenta { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); }
 .dc-cuenta .pb-registro, .dc-cuenta-boton { margin-top: 1.6rem; }
-.dc-ventajas ul { margin: 1rem 0 0; padding: 0; list-style: none; }
-.dc-ventajas li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.1rem 0.9rem; padding: 0.95rem 0; border-top: 1px solid #d9d6ea; line-height: 1.35; }
-.dc-ventajas li:last-child { padding-bottom: 0; }
-.dc-ventajas li svg { grid-row: 1 / 3; margin-top: 0.1rem; color: #5642d6; }
-.dc-ventajas li b { font-weight: 800; }
-.dc-ventajas li span:not(.dc-tema) { color: #5d5a75; font-size: 1rem; text-wrap: pretty; }
 /* Con sesión: sus términos guardados, cada uno a su ficha. */
-.dc-ventajas .dc-ventajas-termino { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-.dc-ventajas-termino :is(a, b) { color: #1d1b33; font-weight: 800; text-decoration: none; overflow-wrap: anywhere; }
-.dc-ventajas-termino a:hover { color: #5642d6; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.dc-ventajas .dc-ventajas-termino .dc-tema { margin: 0; }
-.dc-ventajas .dc-ventajas-mas { display: block; color: #5d5a75; }
+.pb-ventajas .dc-ventajas-termino { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.dc-ventajas-termino .dc-tema { margin: 0; }
+.pb-ventajas .dc-ventajas-mas { display: block; color: #5d5a75; }
+.pb-ventajas .dc-ventajas-termino :is(a, b) { color: #1d1b33; font-weight: 800; text-decoration: none; overflow-wrap: anywhere; }
+.pb-ventajas .dc-ventajas-termino a:hover { color: #5642d6; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 /* La franja es oscura y su aro del foco, amarillo (pub.css): sobre la tarjeta
    blanca no se vería. */
-.pb-main .dc-cuenta .dc-ventajas a:focus-visible { outline-color: #5642d6; }
+.pb-main .dc-cuenta .pb-ventajas a:focus-visible { outline-color: #5642d6; }
 /* Cuántos tiene, junto al título de la tarjeta. */
 .dc-ventajas-cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .dc-ventajas-cab span { display: grid; flex: none; place-items: center; min-width: 2.1rem; height: 2.1rem; padding: 0 0.55rem; border-radius: 10px; background: var(--naranja-o); color: #fff; font: 800 1.05rem/1 var(--letra-texto); letter-spacing: 0; font-variant-numeric: tabular-nums; }
@@ -267,7 +246,7 @@
   .dc-temas::-webkit-scrollbar, .dc-letras::-webkit-scrollbar { display: none; }
   /* El hueco es para que el aro del foco no se corte al deslizarse. */
   .dc-temas { padding-block: 4px; }
-  .dc-chip { flex: none; }
+  .dc-temas .pb-chip { flex: none; }
   .dc-letra-boton { min-width: 44px; height: 44px; }
 
   .dc-resumen { min-height: 44px; }
@@ -287,10 +266,6 @@
   .dc-nota { margin-bottom: 1.1rem; }
   .dc-nota .tecla { flex: 1 1 100%; min-height: 48px; }
 
-  .dc-paginas { gap: 0.6rem 0.8rem; padding-top: 1.3rem; }
-  /* Los números, en su fila; debajo, «anterior» y «siguiente» a medias. */
-  .dc-pag-numeros { order: -1; flex: 1 1 100%; flex-wrap: wrap; justify-content: center; }
-  .dc-pag--paso { flex: 1; height: 48px; }
 
   .dc-cuenta-boton { display: flex; width: 100%; }
 
@@ -303,5 +278,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dc-sugeridos a, .dc-chip, .dc-letra-boton, .dc-pag, .dc-guardar, .dc-quitar, .dc-fila-in, .dc-termino a, .dc-sigue .pb-h3 a { transition: none; }
+  .dc-sugeridos a, .dc-letra-boton, .dc-guardar, .dc-quitar, .dc-fila-in, .dc-termino a, .dc-sigue .pb-h3 a { transition: none; }
 }

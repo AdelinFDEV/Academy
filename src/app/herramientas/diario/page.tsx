@@ -282,17 +282,17 @@ function Compra({ premium, tamano = "normal", nota = false }: {
 }) {
   if (premium) {
     return (
-      <div className="ht-compra">
+      <div className="pb-compra">
         <Tecla href={ABRIR} color="amarillo" tamano={tamano}>Abrir mi diario</Tecla>
         {/* «Va incluido», no «entra en»: en singular se leía como una orden. */}
-        {nota && <p className="ht-precio"><small>Ya lo tienes: va incluido en tu suscripción.</small></p>}
+        {nota && <p className="pb-precio"><small>Ya lo tienes: va incluido en tu suscripción.</small></p>}
       </div>
     );
   }
   return (
-    <div className="ht-compra">
+    <div className="pb-compra">
       <BotonPremium tamano={tamano} />
-      <p className="ht-precio">
+      <p className="pb-precio">
         <strong>{PRECIO}</strong> <span>al mes</span>
         <small>Sin permanencia. Cancelas cuando quieras.</small>
       </p>
@@ -345,7 +345,7 @@ export default async function FichaDiarioPage() {
           <div className="pb-in">
             <div className="ht-hero">
               <div className="ht-hero-texto">
-                <p className="ht-sello">
+                <p className="pb-sello">
                   <Crown size={14} strokeWidth={2.4} fill="currentColor" aria-hidden="true" /> Premium
                 </p>
                 {/* Tres líneas fijas: cada una entra entera en su columna (ficha.css). */}
@@ -356,7 +356,8 @@ export default async function FichaDiarioPage() {
                 </h1>
                 <p className="pb-lead">
                   Apunta cada operación con su plan, su resultado y cómo estabas ese día. El diario calcula
-                  tu <Link href="/glosario/win-rate" className="pb-enlace">win rate</Link>, tu curva de capital,
+                  tu <Link href="/glosario/win-rate" className="pb-enlace">win rate</Link>, tu{" "}
+                  <Link href="/glosario/curva-de-capital" className="pb-enlace">curva de capital</Link>,
                   tu <Link href="/glosario/drawdown" className="pb-enlace">drawdown</Link> y dónde ganas y dónde
                   pierdes.
                 </p>
@@ -366,7 +367,7 @@ export default async function FichaDiarioPage() {
                 {/* Solo para quien no ha entrado: la puerta de quien ya paga y,
                     para quien no se decide, la cuenta gratis. */}
                 {!user && (
-                  <ul className="ht-otras">
+                  <ul className="pb-otras">
                     <li>
                       ¿Ya eres Premium?{" "}
                       <Link href={`/login?next=${encodeURIComponent(ABRIR)}`} className="pb-enlace">Inicia sesión</Link>
@@ -537,7 +538,8 @@ export default async function FichaDiarioPage() {
                     <b>Siete pasos, cuatro obligatorios:</b> el par, si vas{" "}
                     <Link href="/glosario/long-short" className="pb-enlace">long o short</Link>, el plan y cómo acabó.
                   </li>
-                  <li><b>El riesgo, a la vista:</b> al poner el plan ves tu ratio y qué parte de la cuenta arriesgas.</li>
+                  <li><b>El riesgo, a la vista:</b> al poner el plan ves
+                    tu <Link href="/glosario/ratio-riesgo-beneficio" className="pb-enlace">ratio riesgo/beneficio</Link> y qué parte de la cuenta arriesgas.</li>
                   <li>
                     <b>Plan y resultado, por separado:</b> si cerraste distinto del plan, apuntas
                     el <Link href="/glosario/pnl" className="pb-enlace">P&amp;L</Link> real.
@@ -598,7 +600,7 @@ export default async function FichaDiarioPage() {
                     <ul className="dt-leyenda">
                       <li><i className="dt-dia--gana" />Ganancia</li>
                       <li><i className="dt-dia--pierde" />Pérdida</li>
-                      <li><i className="dt-dia--cero" />Breakeven</li>
+                      <li><i className="dt-dia--cero" /><Link href="/glosario/breakeven" className="pb-enlace">Breakeven</Link></li>
                     </ul>
                   </div>
                   <figcaption>
@@ -609,7 +611,7 @@ export default async function FichaDiarioPage() {
                 <ul className="ht-filas">
                   <li><b>De un vistazo:</b> tu balance, tu acierto, tu mejor y tu peor operación, y tu racha.</li>
                   <li>
-                    <b>Calidad del sistema:</b> profit factor,{" "}
+                    <b>Calidad del sistema:</b> <Link href="/glosario/profit-factor" className="pb-enlace">profit factor</Link>,{" "}
                     <Link href="/glosario/esperanza-matematica" className="pb-enlace">esperanza</Link>, caída máxima y
                     ratio ganancia/pérdida.
                   </li>
@@ -621,8 +623,8 @@ export default async function FichaDiarioPage() {
             </div>
 
             {/* La llamada de mitad de página. */}
-            <div className="ht-cta">
-              <p className="ht-cta-texto">
+            <div className="pb-cta">
+              <p className="pb-cta-texto">
                 {isPremium ? (
                   <><b>El diario ya es tuyo.</b> Va incluido en tu suscripción Premium.</>
                 ) : (
@@ -769,8 +771,8 @@ export default async function FichaDiarioPage() {
         {/* ── 5 · Preguntas frecuentes ── */}
         <section className="pb-franja" aria-labelledby="dt-faq">
           <div className="pb-in">
-            <div className="ht-faq">
-              <div className="ht-faq-lado">
+            <div className="pb-preguntas">
+              <div className="pb-preguntas-lado">
                 <h2 id="dt-faq" className="pb-h2">Preguntas <span className="pb-color">frecuentes</span></h2>
                 <p className="pb-suave">Lo que conviene saber antes de empezar.</p>
                 <p><Link href="/premium" className="pb-enlace">Todo lo que incluye Premium</Link></p>

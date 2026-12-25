@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Shuffle } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
-import { Marco, formatear } from "./comun";
+import { Marco, Resultados, formatear } from "./comun";
 
 /**
  * Simulador de rachas: N operaciones al azar con un acierto fijo. Enseña lo
@@ -76,28 +76,30 @@ export default function Rachas({ datos }: { datos: DatosRachas }) {
     >
       {tirada && (
         <>
-          <div className="aula-rachas-serie" aria-label={`Serie de ${datos.operaciones} operaciones`}>
-            {tirada.serie.map((gana, i) => <i key={i} className={gana ? "is-gana" : "is-pierde"} />)}
+          <p className="au-serie-clave"><i /> Gana <i className="is-pierde" /> Pierde</p>
+          <div className="au-serie" role="img" aria-label={`Serie de ${datos.operaciones} operaciones`}>
+            {tirada.serie.map((gana, i) => <i key={i} className={gana ? undefined : "is-pierde"} />)}
           </div>
-          <div className="aula-calc-total aula-calc-total--3">
-            {/* Un recuento, no una cifra con signo: sin el rojo de cifras. */}
-            <div><span>Peor racha de pérdidas</span><strong>{tirada.rachaPerdidas} seguidas</strong></div>
-            <div className="is-perdida"><span>Peor caída desde un máximo</span><strong>{r(tirada.peorR)}</strong></div>
-            <div className={tirada.totalR >= 0 ? "is-ganancia" : "is-perdida"}><span>Resultado de la serie</span><strong>{r(tirada.totalR)}</strong></div>
-          </div>
+          <Resultados
+            datos={[
+              { rotulo: "Peor racha de pérdidas", valor: `${tirada.rachaPerdidas} seguidas` },
+              { rotulo: "Peor caída desde un máximo", valor: r(tirada.peorR), signo: "baja" },
+              { rotulo: "Resultado de la serie", valor: r(tirada.totalR), signo: tirada.totalR >= 0 ? "sube" : "baja" },
+            ]}
+          />
           {historial.length > 1 && (
-            <p className="aula-bloque-nota">
+            <p className="au-bloque-nota">
               Peor racha de pérdidas en tus {historial.length} simulaciones: {historial.join(" · ")}. La más larga, {Math.max(...historial)} seguidas, sin que el método haya cambiado.
             </p>
           )}
         </>
       )}
-      <div className="aula-bloque-acciones">
-        <Tecla tamano="peq" onClick={lanzar}>
+      <div className="au-bloque-acciones">
+        <Tecla color="tinta" tamano="peq" onClick={lanzar}>
           <Shuffle size={15} strokeWidth={2.6} aria-hidden="true" /> {tirada ? "Otra serie" : "Simular"}
         </Tecla>
       </div>
-      {datos.nota && <p className="aula-bloque-nota">{datos.nota}</p>}
+      {datos.nota && <p className="au-bloque-nota">{datos.nota}</p>}
     </Marco>
   );
 }

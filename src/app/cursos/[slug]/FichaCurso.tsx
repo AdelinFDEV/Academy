@@ -273,7 +273,7 @@ export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCurs
     if (premium) {
       return (
         <>
-          <div className="fc-compra">
+          <div className="pb-compra">
             {enHero ? (
               <>
                 <Tecla href={entrar.href} color="amarillo" tamano={tamano}>{entrar.texto}</Tecla>
@@ -305,10 +305,10 @@ export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCurs
       );
     }
     return (
-      <div className="fc-compra">
+      <div className="pb-compra">
         {/* «Para seguir», solo a quien lo dejó a medias: con el curso aprobado no hay nada que seguir. */}
         <BotonPremium tamano={tamano}>{sesion && progreso && !cert ? "Hazte Premium para seguir" : "Hazte Premium"}</BotonPremium>
-        <div className="fc-precio">
+        <div className="pb-precio">
           <strong>{PRECIO}</strong> <span>al mes</span>
           <small>{otrosCursos > 0 ? `Entran los ${totalCursos} cursos. Sin permanencia.` : "Sin permanencia. Cancelas cuando quieras."}</small>
         </div>
@@ -361,7 +361,7 @@ export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCurs
 
                 {/* A quien dejó Premium, lo que ganó sigue a mano. */}
                 {sesion && !premium && cert && (
-                  <ul className="fc-otras">
+                  <ul className="pb-otras">
                     <li>
                       Aprobado con un {formatoNota(cert.nota_final)}.{" "}
                       <Link href={hrefCert} className="pb-enlace">Ver tu certificado</Link>
@@ -371,7 +371,7 @@ export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCurs
                 {/* Solo para quien no ha entrado: la puerta de quien ya paga y,
                     para quien no se decide, la cuenta gratis. Las dos vuelven aquí. */}
                 {!sesion && (
-                  <ul className="fc-otras">
+                  <ul className="pb-otras">
                     <li>
                       ¿Ya eres Premium?{" "}
                       <Link href={`/login?next=${encodeURIComponent(ruta)}`} className="pb-enlace">Inicia sesión</Link>
@@ -393,6 +393,7 @@ export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCurs
                   <PortadaCurso
                     slug={slug}
                     titulo={curso.titulo}
+                    priority
                     sizes="(max-width: 1023px) 100vw, (min-width: 2400px) 980px, (min-width: 1600px) 810px, 640px"
                   />
                 </div>
@@ -642,8 +643,8 @@ export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCurs
             </div>
 
             {/* La llamada de mitad de página. */}
-            <div className="fc-cta">
-              <p className="fc-cta-texto">
+            <div className="pb-cta">
+              <p className="pb-cta-texto">
                 {premium ? (
                   cert ? (
                     <>
@@ -783,7 +784,7 @@ export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCurs
         <div className="pb-franja">
           <div className="pb-in">
             {seo?.faq && seo.faq.length > 0 && (
-              <section className="fc-preguntas" aria-labelledby="fc-faq">
+              <section className="pb-preguntas fc-preguntas" aria-labelledby="fc-faq">
                 {/* El titular a un lado y la lista al otro, como en las fichas de
                     las herramientas. Con el nombre largo del curso, más pequeño:
                     es el <h2> que lleva la consulta (Fase 6.5). */}

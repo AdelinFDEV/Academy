@@ -1,9 +1,9 @@
 import type { DiaRacha } from "@/lib/rachaSemana";
+import "./racha-semana.css";
 
 /**
- * La racha de la semana, como en el sistema de diseño: siete casillas, la de
- * cada día que contó, en naranja. Sin estado: sirve en servidor y en cliente.
- * Los estilos van en dashboard.css (solo sale dentro de /dashboard).
+ * La racha de la semana: siete casillas, una por día, encendida la que contó.
+ * Sin estado: sirve en servidor y en cliente. La usan el panel y /dashboard/logros.
  */
 export default function RachaSemana({ dias, etiqueta }: { dias: DiaRacha[]; etiqueta: string }) {
   return (

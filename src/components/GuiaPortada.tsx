@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { GuideMeta } from "@/lib/guides";
 
@@ -24,7 +25,7 @@ export default function GuiaPortada({ guia, className, sizes = "(max-width: 760p
   return (
     <span className={`guia-portada${className ? ` ${className}` : ""}`}>
       {guia.portada ? (
-        <Image src={guia.portada} alt="" fill sizes={sizes} className="guia-portada-img" />
+        <Image src={guia.portada} alt="" fill sizes={sizes} className="guia-portada-img" style={guia.encuadre ? ({ "--encuadre": guia.encuadre } as CSSProperties) : undefined} />
       ) : (
         <span className="guia-portada-arte" aria-hidden="true">
           <span className="guia-portada-letra">{guia.shortTitle.charAt(0)}</span>

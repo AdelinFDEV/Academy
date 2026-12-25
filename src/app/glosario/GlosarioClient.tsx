@@ -300,11 +300,11 @@ export default function GlosarioClient({ terminos, temas, muestra, isLoggedIn, i
           <div className="dc-panel">
             <div className="dc-filtros" ref={filtros}>
               <div className="dc-temas" role="group" aria-label="Filtrar por tema">
-                <button type="button" className="dc-chip" aria-pressed={!tema} onClick={() => elegirTema(null)}>
+                <button type="button" className="pb-chip" aria-pressed={!tema} onClick={() => elegirTema(null)}>
                   Todos <small>{terminos.length}</small>
                 </button>
                 {temas.map((c) => (
-                  <button key={c.id} type="button" className="dc-chip" aria-pressed={tema === c.id} onClick={() => elegirTema(c.id)}>
+                  <button key={c.id} type="button" className="pb-chip" aria-pressed={tema === c.id} onClick={() => elegirTema(c.id)}>
                     {c.label} <small>{terminos.filter((t) => t.tema === c.id).length}</small>
                   </button>
                 ))}
@@ -413,23 +413,23 @@ export default function GlosarioClient({ terminos, temas, muestra, isLoggedIn, i
             </ul>
 
             {totalPaginas > 1 && (
-              <nav className="dc-paginas" aria-label="Paginación del diccionario">
-                <button type="button" className="dc-pag dc-pag--paso" onClick={() => irAPagina(pagina - 1)} disabled={pagina === 1} aria-label="Página anterior">
+              <nav className="pb-paginas" aria-label="Paginación del diccionario">
+                <button type="button" className="pb-pag pb-pag--paso" onClick={() => irAPagina(pagina - 1)} disabled={pagina === 1} aria-label="Página anterior">
                   <ChevronLeft size={18} strokeWidth={2.8} aria-hidden="true" />
                   <span>Anterior</span>
                 </button>
-                <div className="dc-pag-numeros">
+                <div className="pb-pag-numeros">
                   {paginas.map((n, i) =>
                     n === "…" ? (
-                      <span key={`e${i}`} className="dc-pag-elipsis" aria-hidden="true">…</span>
+                      <span key={`e${i}`} className="pb-pag-elipsis" aria-hidden="true">…</span>
                     ) : (
-                      <button key={n} type="button" className="dc-pag" onClick={() => irAPagina(n)} aria-current={n === pagina ? "page" : undefined} aria-label={`Página ${n}`}>
+                      <button key={n} type="button" className="pb-pag" onClick={() => irAPagina(n)} aria-current={n === pagina ? "page" : undefined} aria-label={`Página ${n}`}>
                         {n}
                       </button>
                     ),
                   )}
                 </div>
-                <button type="button" className="dc-pag dc-pag--paso" onClick={() => irAPagina(pagina + 1)} disabled={pagina === totalPaginas} aria-label="Página siguiente">
+                <button type="button" className="pb-pag pb-pag--paso" onClick={() => irAPagina(pagina + 1)} disabled={pagina === totalPaginas} aria-label="Página siguiente">
                   <span>Siguiente</span>
                   <ChevronRight size={18} strokeWidth={2.8} aria-hidden="true" />
                 </button>
@@ -461,7 +461,7 @@ export default function GlosarioClient({ terminos, temas, muestra, isLoggedIn, i
                 {/* Lo que da la cuenta gratuita, comprobado en el código: guardar
                     términos (/api/terms), el quiz de las guías (GuideQuizCuenta) y
                     la calculadora sin el tope de quien no ha entrado. */}
-                <div className="pb-tarjeta dc-ventajas">
+                <div className="pb-tarjeta pb-ventajas">
                   <h3 className="pb-h3">Con tu cuenta gratis</h3>
                   <ul>
                     <li>
@@ -494,7 +494,7 @@ export default function GlosarioClient({ terminos, temas, muestra, isLoggedIn, i
                   </p>
                   <Tecla href="/dashboard#dh-terminos-titulo" color="amarillo" className="dc-cuenta-boton">Ver mis términos guardados</Tecla>
                 </div>
-                <div className="pb-tarjeta dc-ventajas">
+                <div className="pb-tarjeta pb-ventajas">
                   <h3 className="pb-h3 dc-ventajas-cab">
                     Tus guardados <span>{guardados.length}</span>
                   </h3>

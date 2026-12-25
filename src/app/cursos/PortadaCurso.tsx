@@ -1,9 +1,8 @@
 import Image from "next/image";
 
 /**
- * La portada de cada curso (08-11-2026): la «foto» que va pegada con cinta en
- * su tarjeta del catálogo y en su ficha (estilo «Cuaderno de estudio»,
- * 17-11-2026). El marco, la cinta y el fondo los pone quien la usa.
+ * La portada de cada curso (08-11-2026): en su tarjeta del catálogo, en
+ * su ficha y en el panel. El marco y el fondo los pone quien la usa.
  *
  * Dos capas, y la primera que exista manda:
  *
@@ -232,7 +231,7 @@ function ArteGenerico({ slug }: { slug: string }) {
   );
 }
 
-export default function PortadaCurso({ slug, titulo, sizes = "(max-width: 860px) 100vw, 560px" }: { slug: string; titulo: string; sizes?: string }) {
+export default function PortadaCurso({ slug, titulo, sizes = "(max-width: 860px) 100vw, 560px", priority = false }: { slug: string; titulo: string; sizes?: string; /** La primera imagen de la página: se carga ya, sin esperar. */ priority?: boolean }) {
   const imagen = PORTADA_IMAGEN[slug];
   if (imagen) {
     return (
@@ -241,6 +240,7 @@ export default function PortadaCurso({ slug, titulo, sizes = "(max-width: 860px)
         alt={`Ilustración del curso ${titulo}`}
         fill
         sizes={sizes}
+        priority={priority}
         className="cu-portada-img"
       />
     );

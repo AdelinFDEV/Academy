@@ -2,10 +2,12 @@ import Link from "next/link";
 import Image from "next/image";
 import Firma from "@/components/foro/Firma";
 import type { HiloEnListado } from "@/lib/foro/tipos";
+// foro.css, por la firma (`Firma`); foro-inicio.css, todo lo demás.
+import "@/app/foro/foro.css";
 import "./foro-inicio.css";
 
 /**
- * El foro en la portada para quien entra SIN sesión
+ * El foro en la portada, igual para todos, con sesión o sin ella
  * (24-12-2026, rama rediseno-conversion; boceto «La pregunta», elegido por el
  * admin entre cuatro). La protagonista es la caja para preguntar y, debajo,
  * siempre a la vista, el último post del foro (pedido por el admin).
@@ -13,8 +15,6 @@ import "./foro-inicio.css";
  * La caja es un ENLACE a «Hacer una pregunta», no un campo: preguntar es de
  * Premium, y dejar escribir a quien aún no puede publicar sería hacerle
  * perder lo escrito.
- *
- * Con sesión sale BloqueForoEnPortada.
  */
 export default function ForoInicio({ ultimo, temas }: { ultimo: HiloEnListado; temas: { slug: string; nombre: string }[] }) {
   return (

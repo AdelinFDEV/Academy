@@ -22,9 +22,9 @@ Todo lo demás vive en archivos que **se leen cuando tocan**. Es deliberado: un 
 | Tocar el **limitador por IP**, el **bloqueo por país**, el middleware (`src/proxy.ts`) o **añadir un webhook** | [`SEGURIDAD-RATE-LIMIT.md`](./SEGURIDAD-RATE-LIMIT.md) |
 | Tocar **muro de pago, portfolios, legal, analítica, sitemap, robots, canónicas, JSON-LD o el catálogo de herramientas** | [`PLATAFORMA.md`](./PLATAFORMA.md) |
 | Escribir **código**: CSS, tipos, hooks, guardarraíles | [`CODIGO.md`](./CODIGO.md) |
-| **Diseñar o rediseñar** una página que ve la visita SIN sesión (portada, foro, cursos, fichas de herramienta, diccionario, calculadora, Premium, legales) | [`ESTILO-PUBLICO.md`](./ESTILO-PUBLICO.md) — directo, minimalista y profesional, desde cero: sin pegatinas ni dibujos (24-12-2026) |
-| **Diseñar o rediseñar** una pantalla de dentro (panel, aula, el interior de una guía) | [`ESTILO.md`](./ESTILO.md) — el estilo «Cuaderno de estudio», elegido el 17-11-2026. **Ojo (25-12-2026): el admin quiere pasar también lo de dentro al estilo público; antes de rediseñar una, lee `TAREAS.md` § «RELEVO»** |
-| **Cambiar la tipografía** de toda la web (titulares, texto o notas a mano) | [`src/lib/letras.ts`](./src/lib/letras.ts): el único sitio donde se elige, con los pasos escritos arriba |
+| **Diseñar o rediseñar** cualquier pantalla de la web, la pública o la que pide sesión (panel, Diario, Portfolio, aula, logros) | [`ESTILO-PUBLICO.md`](./ESTILO-PUBLICO.md) — directo, minimalista y profesional, desde cero: sin pegatinas ni dibujos (24 y 25-12-2026). Para lo de dentro, su apartado «Las pantallas de dentro» |
+| Las **teclas**, los **sonidos**, el **puntero** o las portadas: lo que sigue vivo del estilo «Cuaderno de estudio» | [`ESTILO.md`](./ESTILO.md) |
+| **Cambiar la tipografía** de toda la web (titulares o texto) | [`src/lib/letras.ts`](./src/lib/letras.ts): el único sitio donde se elige, con los pasos escritos arriba |
 | Tocar el **foro** o el **perfil público** (alias, foto, avisos) | [`FORO.md`](./FORO.md) |
 | Saber **qué toca ahora** · y **actualizarlo siempre** al cerrar algo | [`TAREAS.md`](./TAREAS.md) · si vienes a **seguir con el rediseño**, su apartado «RELEVO» va primero |
 | Una **historia de Instagram** (o cualquier imagen vertical para redes) para anunciar algo de la web | La skill [`historia-instagram`](./.claude/skills/historia-instagram/SKILL.md): en el estilo «Cuaderno de estudio», con la historia de Chainlink (07-12-2026) como modelo aprobado: su prompt y su imagen de referencia, que se adjunta siempre al generador |

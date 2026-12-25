@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, Check, Clock, ClipboardCheck, Lock, CalendarCheck } from "lucide-react";
+import { Check, Lock } from "lucide-react";
 import AulaShell from "@/components/aula/AulaShell";
 import Tecla from "@/components/cuaderno/Tecla";
-import Anotacion from "@/components/cuaderno/Anotacion";
+import PantallaEstado from "@/components/aula/PantallaEstado";
+import { FilasModulo } from "@/components/aula/FilasModulo";
 import BotonCompletar from "@/components/aula/BotonCompletar";
 import Bloque from "@/components/aula/Bloque";
 import GlosarioPopup, { type TerminoCorto } from "@/components/aula/GlosarioPopup";
-import MarcasEstudio from "@/components/marcas/MarcasEstudio";
-import { vestirTexto } from "@/lib/marcas-texto";
 import { buscarTermino } from "@/lib/glosario";
 import { exigirAula } from "../../contexto";
 import { contenidoLeccion, cursoPorSlug } from "@/lib/cursos";
@@ -30,10 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * comprobar que está abierta**: si el módulo sigue bloqueado, al navegador no
  * llega ni una línea, aunque se escriba la URL a mano.
  *
- * Estilo «Cuaderno de estudio» (17-11-2026): una hoja de papel con el texto a
- * un ancho de línea cómodo (la letra de titulares en los títulos, Nunito en el texto), las
- * paradas del módulo como un camino pequeño y, al final, «completar» como una
- * tecla grande.
+ * Arriba, el título y las paradas de su módulo; después el texto, a un ancho
+ * de línea cómodo, con sus bloques; y al final, completar y seguir.
  */
 export default async function LeccionPage({ params }: Props) {
   const { curso: slug, leccion: leccionSlug } = await params;
@@ -53,21 +50,18 @@ export default async function LeccionPage({ params }: Props) {
     const previo = curso.modulos.find((m) => m.orden === modulo.orden - 1);
     return (
       <AulaShell ctx={ctx} activo={{ leccion: leccionSlug }}>
-        <div className="aula-hoja aula-cerrada">
-          <span className="aula-cerrada-icono"><Lock size={28} strokeWidth={2.4} aria-hidden="true" /></span>
-          <span className="aula-kicker">Módulo {modulo.orden} · {modulo.titulo}</span>
-          <h1 className="aula-h1">{leccion.titulo}</h1>
-          <p className="aula-lead">
-            Esta lección se abre al aprobar el examen del módulo {previo?.orden}
-            {previo ? ` («${previo.titulo}»)` : ""}. Así cada módulo se apoya en el anterior, y el examen final
-            no te pilla con huecos.
-          </p>
-          {previo && (
-            <Tecla href={`/aula/${slug}/examen/${previo.orden}`} color="lila" tamano="grande">
-              Ir al examen del módulo {previo.orden}
-            </Tecla>
+        <PantallaEstado
+          icono={<Lock size={20} strokeWidth={2.4} aria-hidden="true" />}
+          sobre={`Módulo ${modulo.orden}: ${modulo.titulo}`}
+          titulo={leccion.titulo}
+          accion={previo && (
+            <Tecla href={`/aula/${slug}/examen/${previo.orden}`} color="amarillo">Ir al examen del módulo {previo.orden}</Tecla>
           )}
-        </div>
+        >
+          Esta lección se abre al aprobar el examen del módulo {previo?.orden}
+          {previo ? ` («${previo.titulo}»)` : ""}. Así cada módulo se apoya en el anterior, y el examen final no te
+          pilla con huecos.
+        </PantallaEstado>
       </AulaShell>
     );
   }
@@ -89,93 +83,70 @@ export default async function LeccionPage({ params }: Props) {
   const siguiente = modulo.lecciones[indice + 1];
   const destino = siguiente
     ? { href: `/aula/${slug}/${siguiente.slug}`, etiqueta: "Seguir", rotulo: "Siguiente lección", titulo: siguiente.titulo }
-    : { href: `/aula/${slug}/examen/${modulo.orden}`, etiqueta: "Ir al examen", rotulo: "Has llegado al final del módulo", titulo: `Examen del módulo ${modulo.orden}` };
-  const examenModulo = estado.modulos.find((e) => e.modulo.id === modulo.id)?.examen;
+    : { href: `/aula/${slug}/examen/${modulo.orden}`, etiqueta: "Ir al examen", rotulo: "Has terminado las lecciones del módulo", titulo: `Examen del módulo ${modulo.orden}` };
+  const estadoModulo = estado.modulos.find((e) => e.modulo.id === modulo.id);
 
   return (
     <AulaShell ctx={ctx} activo={{ leccion: leccionSlug }}>
-      <article className="aula-hoja aula-leccion">
-        <header className="aula-leccion-cab">
-          <div className="aula-leccion-ruta">
-            <span className="aula-chip aula-chip--acento">Módulo {modulo.orden}</span>
-            <span className="aula-leccion-modtit">{modulo.titulo}</span>
-          </div>
-          <h1 className="aula-h1">
-            <Anotacion tipo="underline" color="var(--aula-acento)" grosor={4} retraso={250}>{leccion.titulo}</Anotacion>
-          </h1>
-          {leccion.resumen && <p className="aula-lead">{leccion.resumen}</p>}
-          <div className="aula-leccion-meta">
-            <span className="aula-chip"><Clock size={13} aria-hidden="true" /> {leccion.minutos} min</span>
-            {curso.curso.revisado && (
-              <span className="aula-chip"><CalendarCheck size={13} aria-hidden="true" /> Revisado el {fechaLarga(new Date(curso.curso.revisado))}</span>
+      <article>
+        <header className="pb-franja pb-franja--tinta">
+          <div className="pb-in au-lec-cab">
+            <div>
+              <p className="au-sobre">Módulo {modulo.orden}: {modulo.titulo}</p>
+              <h1 className="dn-h1">{leccion.titulo}</h1>
+              {leccion.resumen && <p className="pb-lead pb-suave">{leccion.resumen}</p>}
+              <ul className="au-lec-datos">
+                <li>Lección {indice + 1} de {modulo.lecciones.length}</li>
+                <li>{leccion.minutos} min</li>
+                {curso.curso.revisado && <li>Revisado el {fechaLarga(new Date(curso.curso.revisado))}</li>}
+                {hecha && <li className="is-hecha"><Check size={16} strokeWidth={3.2} aria-hidden="true" /> Completada</li>}
+              </ul>
+            </div>
+            {/* Las paradas del módulo. En una pantalla estrecha, en el botón «Temario». */}
+            {estadoModulo && (
+              <nav className="au-lec-modulo" aria-label={`Lecciones del módulo ${modulo.orden}`}>
+                <FilasModulo ctx={ctx} e={estadoModulo} activo={{ leccion: leccionSlug }} />
+              </nav>
             )}
-            {hecha && <span className="aula-chip aula-chip--hecho"><Check size={13} strokeWidth={3} aria-hidden="true" /> Completada</span>}
           </div>
-
-          {/* Las paradas del módulo: en cuál estás, cuáles llevas y el examen al final. */}
-          <ol className="aula-pasos" aria-label={`Lecciones del módulo ${modulo.orden}`}>
-            <li className="aula-pasos-rotulo">Lección {indice + 1} de {modulo.lecciones.length}</li>
-            {modulo.lecciones.map((l, i) => (
-              <li key={l.id} className={datos.completadas.has(l.id) ? (i === indice ? "is-hecho is-actual" : "is-hecho") : i === indice ? "is-actual" : undefined}>
-                <Link
-                  href={`/aula/${slug}/${l.slug}`}
-                  className="aula-pasos-punto"
-                  title={l.titulo}
-                  aria-label={`Lección ${i + 1}: ${l.titulo}`}
-                  aria-current={i === indice ? "page" : undefined}
-                >
-                  {datos.completadas.has(l.id) && i !== indice ? <Check size={14} strokeWidth={3} aria-hidden="true" /> : i + 1}
-                </Link>
-              </li>
-            ))}
-            <li className={`is-examen${examenModulo?.tipo === "aprobado" ? " is-hecho" : examenModulo?.tipo === "bloqueado" ? " is-bloqueado" : ""}`}>
-              {examenModulo && examenModulo.tipo !== "bloqueado" ? (
-                <Link href={`/aula/${slug}/examen/${modulo.orden}`} className="aula-pasos-punto" title="Examen del módulo" aria-label="Examen del módulo">
-                  <ClipboardCheck size={14} aria-hidden="true" />
-                </Link>
-              ) : (
-                <span className="aula-pasos-punto" title="El examen se abre al completar las lecciones" aria-label="Examen del módulo, bloqueado">
-                  <ClipboardCheck size={14} aria-hidden="true" />
-                </span>
-              )}
-            </li>
-          </ol>
         </header>
 
-        <GlosarioPopup terminos={terminos}>
-        <div className="aula-leccion-cuerpo">
-          {trozos.map((t, i) =>
-            t.tipo === "html" ? (
-              <div key={i} className="prose-content aula-prose" dangerouslySetInnerHTML={{ __html: vestirTexto(t.html) }} />
-            ) : (
-              <Bloque key={i} bloque={t.bloque} datos={t.datos} error={t.error} esAdmin={sesion.esAdmin} />
-            ),
-          )}
-          {/* Las marcas de estudio (ESTILO.md): pósits desde el servidor y, en el
-              navegador, los trazos y símbolos por estructura. El texto no cambia. */}
-          <MarcasEstudio selector=".aula-leccion-cuerpo .aula-prose" clave={`${slug}/${leccion.slug}`} />
-          {trozos.length === 0 && sesion.esAdmin && (
-            <p className="aula-bloque-roto">Esta lección todavía no tiene contenido. (Solo lo ves tú, como admin.)</p>
+        <div className="pb-franja">
+          <div className="pb-in">
+            <GlosarioPopup terminos={terminos}>
+              <div className="au-cuerpo">
+                {trozos.map((t, i) =>
+                  t.tipo === "html" ? (
+                    <div key={i} className="au-texto" dangerouslySetInnerHTML={{ __html: t.html }} />
+                  ) : (
+                    <Bloque key={i} bloque={t.bloque} datos={t.datos} error={t.error} esAdmin={sesion.esAdmin} />
+                  ),
+                )}
+                {trozos.length === 0 && sesion.esAdmin && (
+                  <p className="au-roto">Esta lección todavía no tiene contenido. (Solo lo ves tú, como admin.)</p>
+                )}
+              </div>
+            </GlosarioPopup>
+          </div>
+        </div>
+      </article>
+
+      <section className="pb-franja pb-franja--lila" aria-label="Seguir con el curso">
+        <div className="pb-in">
+          <div className="au-lec-fin">
+            <div>
+              <p className="au-sobre">{destino.rotulo}</p>
+              <p className="dn-h1">{destino.titulo}</p>
+            </div>
+            <BotonCompletar curso={slug} leccion={leccion.slug} hecha={hecha} destino={destino.href} etiqueta={destino.etiqueta} />
+          </div>
+          {anterior && (
+            <p className="au-lec-anterior">
+              <Link href={`/aula/${slug}/${anterior.slug}`} className="pb-enlace">Lección anterior</Link> {anterior.titulo}
+            </p>
           )}
         </div>
-        </GlosarioPopup>
-
-        <footer className="aula-leccion-pie">
-          <div className="aula-leccion-pie-texto">
-            <span>{destino.rotulo}</span>
-            <strong>{destino.titulo}</strong>
-          </div>
-          <BotonCompletar curso={slug} leccion={leccion.slug} hecha={hecha} destino={destino.href} etiqueta={destino.etiqueta} />
-        </footer>
-        {anterior && (
-          <div className="aula-leccion-anterior">
-            <Tecla href={`/aula/${slug}/${anterior.slug}`} color="blanca" tamano="peq">
-              <ArrowLeft size={15} strokeWidth={2.6} aria-hidden="true" /> Lección anterior
-            </Tecla>
-            <span>{anterior.titulo}</span>
-          </div>
-        )}
-      </article>
+      </section>
     </AulaShell>
   );
 }

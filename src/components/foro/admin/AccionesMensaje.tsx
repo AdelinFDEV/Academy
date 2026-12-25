@@ -15,9 +15,8 @@ type Panel = null | "ocultar" | "borrar" | "sancionar" | "editar";
  * (FORO.md §7.3). El navegador solo manda qué mensaje y qué acción: quién es
  * su autor lo busca el servidor.
  *
- * Teclas del cuaderno: restaurar en menta, borrar en coral, sancionar en
- * amarillo (riesgo) y lo demás en blanca. En el panel de confirmación, la
- * acción en naranja, o en coral si es borrar o sancionar.
+ * Restaurar en amarillo, borrar en coral y lo demás en blanca. En el panel de
+ * confirmación, la acción en amarillo, o en coral si es borrar o sancionar.
  *
  * Sonidos: el panel suena `abrir` y `cerrar`; lo aplicado, `guardado`; un
  * fallo, `error`.
@@ -97,12 +96,12 @@ export default function AccionesMensaje({
     <div className="fa-acciones">
       <div className="fa-botones">
         {estado === "publicada" && (
-          <Tecla color="blanca" tamano="peq" aria-expanded={panel === "ocultar"} disabled={enviando} onClick={() => alternar("ocultar")}>
+          <Tecla color="blanca" tamano="peq" className="pb-tecla-linea" aria-expanded={panel === "ocultar"} disabled={enviando} onClick={() => alternar("ocultar")}>
             Ocultar
           </Tecla>
         )}
         {estado === "oculta" && (
-          <Tecla color="menta" tamano="peq" disabled={enviando} onClick={() => moderar("restaurar")}>
+          <Tecla color="amarillo" tamano="peq" disabled={enviando} onClick={() => moderar("restaurar")}>
             Restaurar
           </Tecla>
         )}
@@ -112,7 +111,7 @@ export default function AccionesMensaje({
           </Tecla>
         )}
         {conReportes && estado === "publicada" && (
-          <Tecla color="blanca" tamano="peq" disabled={enviando} onClick={() => moderar("desestimar")}>
+          <Tecla color="blanca" tamano="peq" className="pb-tecla-linea" disabled={enviando} onClick={() => moderar("desestimar")}>
             Desestimar reportes
           </Tecla>
         )}
@@ -120,6 +119,7 @@ export default function AccionesMensaje({
           <Tecla
             color="blanca"
             tamano="peq"
+            className="pb-tecla-linea"
             aria-expanded={panel === "editar"}
             disabled={enviando}
             onClick={() => { setCorregido(texto); alternar("editar"); }}
@@ -127,7 +127,7 @@ export default function AccionesMensaje({
             Corregir el texto
           </Tecla>
         )}
-        <Tecla color="amarillo" tamano="peq" aria-expanded={panel === "sancionar"} disabled={enviando} onClick={() => alternar("sancionar")}>
+        <Tecla color="blanca" tamano="peq" className="pb-tecla-linea" aria-expanded={panel === "sancionar"} disabled={enviando} onClick={() => alternar("sancionar")}>
           Sancionar al autor
         </Tecla>
       </div>
@@ -136,18 +136,18 @@ export default function AccionesMensaje({
         <div className="fa-panel">
           {panel === "sancionar" && (
             <div className="fa-panel-fila">
-              <label>
+              <label className="dn-campo">
                 Sanción
-                <select value={tipo} onChange={(e) => setTipo(e.target.value as typeof tipo)}>
+                <select className="dn-entrada" value={tipo} onChange={(e) => setTipo(e.target.value as typeof tipo)}>
                   <option value="aviso">Aviso</option>
                   <option value="suspension">Suspensión</option>
                   <option value="expulsion">Expulsión del foro</option>
                 </select>
               </label>
               {tipo === "suspension" && (
-                <label>
+                <label className="dn-campo">
                   Días
-                  <select value={dias} onChange={(e) => setDias(Number(e.target.value))}>
+                  <select className="dn-entrada" value={dias} onChange={(e) => setDias(Number(e.target.value))}>
                     <option value={7}>7</option>
                     <option value={30}>30</option>
                   </select>
@@ -156,25 +156,25 @@ export default function AccionesMensaje({
             </div>
           )}
           {panel === "editar" && (
-            <label className="fa-panel-motivo">
-              Texto corregido <span>(quedará marcado «editado por moderación»)</span>
-              <textarea value={corregido} onChange={(e) => setCorregido(e.target.value)} rows={6} maxLength={5000} />
+            <label className="dn-campo">
+              <b>Texto corregido <span>(quedará marcado «editado por moderación»)</span></b>
+              <textarea className="dn-entrada" value={corregido} onChange={(e) => setCorregido(e.target.value)} rows={6} maxLength={5000} />
             </label>
           )}
-          <label className="fa-panel-motivo">
-            Motivo <span>{panel === "editar" ? "(queda en el registro)" : "(lo verá el autor)"}</span>
-            <textarea value={motivo} onChange={(e) => setMotivo(e.target.value)} rows={2} maxLength={1000} />
+          <label className="dn-campo">
+            <b>Motivo <span>{panel === "editar" ? "(queda en el registro)" : "(lo verá el autor)"}</span></b>
+            <textarea className="dn-entrada" value={motivo} onChange={(e) => setMotivo(e.target.value)} rows={2} maxLength={1000} />
           </label>
           <div className="fa-botones">
             <Tecla
-              color={panel === "ocultar" || panel === "editar" ? "naranja" : "coral"}
+              color={panel === "ocultar" || panel === "editar" ? "amarillo" : "coral"}
               tamano="peq"
               disabled={enviando || motivo.trim().length < 3 || (panel === "editar" && corregido.trim() === texto.trim())}
               onClick={confirmarPanel}
             >
               {enviando ? "Enviando…" : panel === "ocultar" ? "Ocultar mensaje" : panel === "borrar" ? "Borrar para siempre" : panel === "editar" ? "Guardar corrección" : "Aplicar sanción"}
             </Tecla>
-            <Tecla color="blanca" tamano="peq" disabled={enviando} onClick={cerrarPanel}>
+            <Tecla color="blanca" tamano="peq" className="pb-tecla-linea" disabled={enviando} onClick={cerrarPanel}>
               Cancelar
             </Tecla>
           </div>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
+import { sonar } from "@/lib/sonidos";
 import { Marco, formatear } from "./comun";
 
 /**
@@ -61,36 +62,46 @@ export default function Prospectiva({ datos }: { datos: DatosProspectiva }) {
 
   return (
     <Marco clase="juego" titulo={datos.titulo} subtitulo="Lanzas una moneda. Si sale cruz, pierdes siempre lo mismo. Si sale cara, ganas lo que dice cada fila. ¿Aceptas la apuesta?">
-      <ul className="aula-pros-lista">
+      <ul className="au-pros">
         {datos.ganancias.map((g, i) => (
-          <li key={g} className={respuestas[i] === undefined ? undefined : respuestas[i] ? "is-si" : "is-no"}>
-            <span className="aula-pros-apuesta">
-              Cruz: <b className="aula-pros-pierde">−{formatear(datos.perdida, "eur")}</b> · Cara: <b className="aula-pros-gana">+{formatear(g, "eur")}</b>
+          <li key={g}>
+            <span className="au-pros-apuesta">
+              <span>Cruz <b className="dn-baja">−{formatear(datos.perdida, "eur")}</b></span>
+              <span>Cara <b className="dn-sube">+{formatear(g, "eur")}</b></span>
             </span>
-            <span className="aula-pros-botones">
-              <Tecla color={respuestas[i] === true ? "menta" : "blanca"} tamano="peq" aria-pressed={respuestas[i] === true}
-                onClick={() => setRespuestas((r) => r.map((v, j) => (j === i ? true : v)))}>Acepto</Tecla>
-              <Tecla color={respuestas[i] === false ? "coral" : "blanca"} tamano="peq" aria-pressed={respuestas[i] === false}
-                onClick={() => setRespuestas((r) => r.map((v, j) => (j === i ? false : v)))}>No</Tecla>
+            <span className="dn-conmutador" role="group" aria-label={`Apuesta de ganar ${formatear(g, "eur")}`}>
+              {[true, false].map((v) => (
+                <button
+                  key={String(v)}
+                  type="button"
+                  aria-pressed={respuestas[i] === v}
+                  onClick={() => {
+                    sonar("tecla");
+                    setRespuestas((r) => r.map((x, j) => (j === i ? v : x)));
+                  }}
+                >
+                  {v ? "Acepto" : "No"}
+                </button>
+              ))}
             </span>
           </li>
         ))}
       </ul>
 
       {completas && (
-        <div className="aula-feedback is-buena">
+        <div className="au-lectura" role="status">
           <p>{lectura}</p>
           {incoherente && <p>Ojo: rechazaste alguna apuesta mejor que otra que sí aceptaste. Pasa mucho cuando se decide por intuición y no con una regla.</p>}
           <p>En una moneda justa, toda fila en la que la ganancia supera a la pérdida tiene esperanza positiva: repetida muchas veces, sale a cuenta. Lo que te frena no es la matemática, es lo que duele perder.</p>
         </div>
       )}
 
-      <div className="aula-bloque-acciones">
+      <div className="au-bloque-acciones">
         <Tecla color="blanca" tamano="peq" onClick={() => setRespuestas(datos.ganancias.map(() => undefined))}>
           <RotateCcw size={14} strokeWidth={2.6} aria-hidden="true" /> Empezar de nuevo
         </Tecla>
       </div>
-      {datos.nota && <p className="aula-bloque-nota">{datos.nota}</p>}
+      {datos.nota && <p className="au-bloque-nota">{datos.nota}</p>}
     </Marco>
   );
 }

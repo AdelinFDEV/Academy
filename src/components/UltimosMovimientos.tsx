@@ -1,23 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import Tecla from "@/components/cuaderno/Tecla";
-import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { usd } from "@/app/portfolio/cifras";
+import { sonar } from "@/lib/sonidos";
 import { ETIQUETA_TIPO, textoMovimiento, type Movimiento } from "@/lib/portfolio-movimientos";
 
 /**
- * Los últimos movimientos de la cartera spot de altcoins, como un registro
- * de cuaderno: lo que hice escrito en primera persona, cuánto supuso y cuándo.
+ * Los últimos movimientos de la cartera spot de altcoins: lo que hice, escrito
+ * en primera persona, cuánto supuso y cuándo.
  *
  * No hay que mantenerlo a mano: la API los apunta sola en
  * `portfolio_movimientos` cada vez que se abre, amplía, reduce o cierra una
  * posición (`src/lib/portfolio-movimientos.ts`). Solo el spot; el DCA no.
  *
- * Rehecho el 30-11-2026 (pedido por el admin: con cada compra la lista iba a
- * crecer y romper el cuadro). Ahora cada movimiento es UNA fila compacta —el
- * icono de compra o venta, la frase, la fecha en pequeño y el importe a la
- * derecha— y van por páginas de 4, siempre del más nuevo al más antiguo
- * (la página 1 son los 4 últimos). La página trae hasta 100.
+ * Una fila por movimiento y páginas de 4, siempre del más nuevo al más antiguo
+ * (pedido por el admin el 30-11-2026: con cada compra la lista crecía sin
+ * límite). La página trae hasta 100.
  */
 
 const FECHA = new Intl.DateTimeFormat("es-ES", {
@@ -31,7 +30,6 @@ const HORA = new Intl.DateTimeFormat("es-ES", {
   minute: "2-digit",
   timeZone: "Europe/Madrid",
 });
-const IMPORTE = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0 });
 
 const POR_PAGINA = 4;
 
@@ -46,83 +44,65 @@ export default function UltimosMovimientos({ movimientos }: { movimientos: Movim
   const visibles = ordenados.slice((actual - 1) * POR_PAGINA, actual * POR_PAGINA);
 
   return (
-    <section className="pv-movs" aria-labelledby="pv-movs-titulo">
-      <header className="pv-bloque-cab">
-        <div>
-          <span className="pv-etiqueta">Lo último que he hecho</span>
-          <h2 id="pv-movs-titulo" className="pv-h2">Últimos movimientos</h2>
-        </div>
-        <span className="pv-movs-auto">
-          <span className="pv-latido" aria-hidden="true" />
-          Se actualiza solo
-        </span>
-      </header>
+    <section className="dn-hoja pv-movs" aria-labelledby="pv-movs-titulo">
+      <div className="dn-hoja-cab">
+        <h2 id="pv-movs-titulo" className="dn-h2">Últimos movimientos</h2>
+      </div>
 
       {ordenados.length === 0 ? (
-        <p className="pv-movs-vacio">
+        <p className="pv-nota">
           Todavía no hay movimientos apuntados. En cuanto compre o venda algo, aparecerá aquí.
         </p>
       ) : (
         <>
-        <ol className="pv-movs-lista" aria-label="Movimientos, del más reciente al más antiguo">
-          {visibles.map((m) => {
-            const fecha = new Date(m.created_at);
-            const venta = m.tipo === "reduccion" || m.tipo === "cierre";
-            const importe =
-              m.precio !== null && m.cantidad !== null ? Number(m.precio) * Number(m.cantidad) : null;
-            return (
-              <li key={m.id} className={`pv-mov${venta ? " es-venta" : " es-compra"}`}>
-                <span className="pv-mov-ic" aria-hidden="true">
-                  {venta ? <Minus size={15} strokeWidth={3} /> : <Plus size={15} strokeWidth={3} />}
-                </span>
-                <div className="pv-mov-cuerpo">
+          <ol className="dn-filas" aria-label="Movimientos, del más reciente al más antiguo">
+            {visibles.map((m) => {
+              const fecha = new Date(m.created_at);
+              const venta = m.tipo === "reduccion" || m.tipo === "cierre";
+              const importe =
+                m.precio !== null && m.cantidad !== null ? Number(m.precio) * Number(m.cantidad) : null;
+              return (
+                <li key={m.id} className="pv-mov">
                   <p className="pv-mov-texto">{textoMovimiento(m)}</p>
+                  {importe !== null && (
+                    <span className="pv-mov-importe">{venta ? "−" : "+"}{usd(importe, 0)}</span>
+                  )}
                   <p className="pv-mov-meta">
-                    <span className="pv-mov-tipo">{ETIQUETA_TIPO[m.tipo]}</span>
-                    <time dateTime={m.created_at}>
-                      {FECHA.format(fecha)} · {HORA.format(fecha)}
-                    </time>
+                    <b>{ETIQUETA_TIPO[m.tipo]}</b> ·{" "}
+                    <time dateTime={m.created_at}>{FECHA.format(fecha)}, {HORA.format(fecha)}</time>
+                    {m.nota && <span className="pv-mov-nota">{m.nota}</span>}
                   </p>
-                  {m.nota && <p className="pv-mov-nota">{m.nota}</p>}
-                </div>
-                {importe !== null && (
-                  <span className="pv-mov-importe">
-                    {venta ? "−" : "+"}{IMPORTE.format(importe)} $
-                  </span>
-                )}
-              </li>
-            );
-          })}
-        </ol>
+                </li>
+              );
+            })}
+          </ol>
 
-        {total > 1 && (
-          <nav className="pv-movs-pag" aria-label="Páginas de movimientos">
-            <Tecla
-              color="blanca"
-              tamano="peq"
-              icono
-              onClick={() => setPagina(Math.max(1, actual - 1))}
-              disabled={actual === 1}
-              aria-label="Movimientos más recientes"
-            >
-              <ChevronLeft size={18} strokeWidth={2.8} aria-hidden="true" />
-            </Tecla>
-            <span aria-live="polite">
-              {(actual - 1) * POR_PAGINA + 1}–{Math.min(actual * POR_PAGINA, ordenados.length)}
-              {" "}de {ordenados.length}
-            </span>
-            <Tecla
-              color="blanca"
-              tamano="peq"
-              icono
-              onClick={() => setPagina(Math.min(total, actual + 1))}
-              disabled={actual === total}
-              aria-label="Movimientos más antiguos"
-            >
-              <ChevronRight size={18} strokeWidth={2.8} aria-hidden="true" />
-            </Tecla>
-          </nav>
-        )}
+          {total > 1 && (
+            <nav className="pv-paginas" aria-label="Páginas de movimientos">
+              <button
+                type="button"
+                className="dn-icono"
+                onClick={() => { sonar("tecla"); setPagina(Math.max(1, actual - 1)); }}
+                disabled={actual === 1}
+                aria-label="Movimientos más recientes"
+              >
+                <ChevronLeft size={20} aria-hidden="true" />
+              </button>
+              <span aria-live="polite">
+                {(actual - 1) * POR_PAGINA + 1}–{Math.min(actual * POR_PAGINA, ordenados.length)}
+                {" "}de {ordenados.length}
+              </span>
+              <button
+                type="button"
+                className="dn-icono"
+                onClick={() => { sonar("tecla"); setPagina(Math.min(total, actual + 1)); }}
+                disabled={actual === total}
+                aria-label="Movimientos más antiguos"
+              >
+                <ChevronRight size={20} aria-hidden="true" />
+              </button>
+            </nav>
+          )}
         </>
       )}
     </section>

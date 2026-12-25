@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { ShieldCheck, ShieldOff, X, Check, Loader2 } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
 
@@ -129,103 +128,80 @@ export default function TwoFactorSettings({ onCambio }: { onCambio?: () => void 
     onCambio?.();
   }
 
-  if (status === "loading") {
-    return (
-      <div className="cuenta-2fa-loading" role="status">
-        <Loader2 size={16} className="cuenta-2fa-spin" aria-hidden="true" /> Comprobando…
-      </div>
-    );
-  }
+  const aviso = error && <p className="dn-aviso dn-aviso--error" role="alert">{error}</p>;
+
+  if (status === "loading") return <p className="pf-2fa" role="status">Comprobando…</p>;
 
   if (status === "on") {
     return (
-      <div className="cuenta-2fa">
-        <div className="cuenta-2fa-status cuenta-2fa-status--on">
-          <ShieldCheck size={16} aria-hidden="true" />
-          <span>Verificación en dos pasos activada</span>
-        </div>
-        <p className="cuenta-2fa-hint">
-          Cada vez que inicies sesión te pediremos un código de tu app de autenticación.
-        </p>
-
+      <div className="pf-2fa">
+        <p><b className="dn-sube">Verificación en dos pasos activada.</b> Cada vez que inicies sesión te pediremos un código de tu app de autenticación.</p>
         {!showDisableConfirm ? (
-          <Tecla color="blanca" tamano="peq" onClick={() => setShowDisableConfirm(true)}>
-            <ShieldOff size={14} aria-hidden="true" /> Desactivar
-          </Tecla>
+          <Tecla color="blanca" tamano="peq" className="pb-tecla-linea" onClick={() => setShowDisableConfirm(true)}>Desactivar</Tecla>
         ) : (
-          <div className="cuenta-2fa-confirm">
-            <p>¿Seguro? Tu cuenta quedará protegida solo con la contraseña.</p>
-            <div className="cuenta-2fa-confirm-actions">
-              <Tecla color="coral" tamano="peq" onClick={disable2FA} disabled={busy}>
+          <>
+            <p><b>¿Seguro?</b> Tu cuenta quedará protegida solo con la contraseña.</p>
+            <div className="dn-acciones">
+              <Tecla color="coral" tamano="peq" className="pf-tecla-borrar" onClick={disable2FA} disabled={busy}>
                 {busy ? "Desactivando…" : "Sí, desactivar"}
               </Tecla>
-              <Tecla color="blanca" tamano="peq" onClick={() => setShowDisableConfirm(false)}>
-                Cancelar
-              </Tecla>
+              <Tecla color="blanca" tamano="peq" className="pb-tecla-linea" onClick={() => setShowDisableConfirm(false)}>Cancelar</Tecla>
             </div>
-          </div>
+          </>
         )}
-        {error && <p className="pn-error" role="alert">{error}</p>}
+        {aviso}
       </div>
     );
   }
 
   if (status === "enrolling") {
     return (
-      <div className="cuenta-2fa">
-        <p className="cuenta-2fa-step-title">1. Escanea este código con tu app de autenticación</p>
-        <div className="cuenta-2fa-qr">
-          {/* data.totp.qr_code ya es un data: URI completo y listo para usar
-              como src — así lo documenta Supabase, sin envolverlo de más. */}
-          {/* eslint-disable-next-line @next/next/no-img-element -- un data: URI generado al momento: no hay nada que optimizar */}
-          <img src={qrCode} alt="Código QR para activar la verificación en dos pasos" />
+      <div className="pf-2fa">
+        <div className="pf-2fa-pasos">
+          <div>
+            <p><b>1. Escanea este código con tu app de autenticación</b></p>
+            {/* data.totp.qr_code ya es un data: URI completo y listo para usar
+                como src — así lo documenta Supabase, sin envolverlo de más. */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- un data: URI generado al momento: no hay nada que optimizar */}
+            <img className="pf-2fa-qr" src={qrCode} alt="Código QR para activar la verificación en dos pasos" />
+            <p>¿No puedes escanear? Introduce esta clave a mano:</p>
+            <code className="pf-2fa-clave">{secret}</code>
+          </div>
+          <form onSubmit={confirmEnroll}>
+            <label htmlFor="pf-2fa-codigo"><b>2. Escribe el código de 6 dígitos que te muestra la app</b></label>
+            <input
+              id="pf-2fa-codigo"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              value={code}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+              placeholder="000000"
+              className="dn-entrada pf-2fa-codigo"
+              required
+            />
+            <div className="dn-acciones">
+              <Tecla type="submit" color="amarillo" tamano="peq" disabled={busy || code.length < 6}>{busy ? "Verificando…" : "Activar"}</Tecla>
+              <Tecla color="blanca" tamano="peq" className="pb-tecla-linea" onClick={cancelEnroll}>Cancelar</Tecla>
+            </div>
+          </form>
         </div>
-
-        <p className="cuenta-2fa-step-title">¿No puedes escanear? Introduce esta clave manualmente:</p>
-        <code className="cuenta-2fa-secret">{secret}</code>
-
-        <p className="cuenta-2fa-step-title">2. Introduce el código de 6 dígitos que te muestra la app</p>
-        <form onSubmit={confirmEnroll} className="cuenta-2fa-verify-form">
-          <input
-            type="text"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={6}
-            value={code}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-            placeholder="000000"
-            className="cuenta-2fa-codigo"
-            aria-label="Código de 6 dígitos"
-            required
-          />
-          <Tecla type="submit" color="menta" disabled={busy || code.length < 6}>
-            {busy ? "Verificando…" : <><Check size={15} aria-hidden="true" /> Activar</>}
-          </Tecla>
-        </form>
-        {error && <p className="pn-error" role="alert">{error}</p>}
-
-        <Tecla color="blanca" tamano="peq" onClick={cancelEnroll}>
-          <X size={14} aria-hidden="true" /> Cancelar
-        </Tecla>
+        {aviso}
       </div>
     );
   }
 
   return (
-    <div className="cuenta-2fa">
-      <div className="cuenta-2fa-status">
-        <ShieldOff size={16} aria-hidden="true" />
-        <span>Verificación en dos pasos desactivada</span>
-      </div>
-      <p className="cuenta-2fa-hint">
-        Añade una capa extra de seguridad: además de tu contraseña, pedirá un código
-        de una app como Google Authenticator al iniciar sesión.
+    <div className="pf-2fa">
+      <p>
+        Necesitas una app de autenticación, como Google Authenticator. Escaneas un código con ella y, desde
+        entonces, al iniciar sesión te pediremos los seis dígitos que muestre.
       </p>
-      <Tecla color="amarillo" onClick={startEnroll} disabled={busy}>
-        <ShieldCheck size={15} aria-hidden="true" />
+      <Tecla color="amarillo" tamano="peq" onClick={startEnroll} disabled={busy}>
         {busy ? "Preparando…" : "Activar verificación en dos pasos"}
       </Tecla>
-      {error && <p className="pn-error" role="alert">{error}</p>}
+      {aviso}
     </div>
   );
 }

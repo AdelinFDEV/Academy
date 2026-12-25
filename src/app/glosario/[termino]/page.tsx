@@ -24,7 +24,6 @@ import {
   type GlosarioTerm,
 } from "@/lib/glosario";
 import { CLASE_TEMA } from "../tipos";
-import DefinicionRapida, { type TerminoEnlazado } from "./DefinicionRapida";
 import PreguntaFrecuente from "./PreguntaFrecuente";
 import "@/components/pub/pub.css";
 import "./ficha.css";
@@ -57,8 +56,7 @@ import "./ficha.css";
  * partido por sus `<h2>` para poder colocar cada título en su columna.
  *
  * Los enlaces del texto a otras fichas abren su definición corta sin salir de
- * la página (`DefinicionRapida`, la ventana propia de esta ficha, con el
- * aspecto de las páginas públicas). Los «términos relacionados» del final van
+ * la página (`GlosarioPopupGlobal`, la ventana de toda la web). Los «términos relacionados» del final van
  * directos a su ficha: ahí la definición ya está escrita al lado.
  */
 
@@ -187,20 +185,6 @@ export default async function TerminoPage({
     .map((slug) => guiasPublicas.find((g) => g.slug === slug))
     .filter((g): g is GuideMeta => Boolean(g));
 
-  // Los términos que enlaza el propio texto (o una respuesta): al pulsarlos se
-  // abre su definición corta sin salir de la ficha (`DefinicionRapida`).
-  const enlazados: Record<string, TerminoEnlazado> = {};
-  for (const [, slug] of `${t.extended} ${preguntas.map((f) => f.a).join(" ")}`.matchAll(/href="\/glosario\/([a-z0-9-]+)"/g)) {
-    const r = buscarTermino(slug);
-    if (!r?.extended || r.slug === t.slug) continue;
-    enlazados[slug] = {
-      term: r.term,
-      definition: r.definition,
-      tema: nombreTema.get(r.category) ?? r.category,
-      clase: CLASE_TEMA[r.category],
-    };
-  }
-
   const calculadora = herramienta("prediccion");
 
   return (
@@ -214,10 +198,11 @@ export default async function TerminoPage({
           ...(t.faq?.length
             ? [{
                 "@type": "FAQPage",
+                // El texto, sin las etiquetas de un enlace.
                 mainEntity: t.faq.map((f) => ({
                   "@type": "Question",
                   name: f.q,
-                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                  acceptedAnswer: { "@type": "Answer", text: f.a.replace(/<[^>]+>/g, "") },
                 })),
               }]
             : []),
@@ -446,10 +431,6 @@ export default async function TerminoPage({
             </ul>
           </div>
         </section>
-
-        {/* La definición corta de los términos que enlaza el texto. Dentro de
-            `.pb-main`, para que sus teclas salgan sobrias. */}
-        {Object.keys(enlazados).length > 0 && <DefinicionRapida terminos={enlazados} />}
       </main>
 
       <Footer />

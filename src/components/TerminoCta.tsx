@@ -58,7 +58,7 @@ export default function TerminoCta({
           {/* Lo que da la cuenta gratuita, comprobado en el código: guardar
               términos (/api/terms), el quiz de las guías (GuideQuizCuenta) y la
               calculadora sin el tope de quien no ha entrado (CalculadoraClient). */}
-          <div className="pb-tarjeta tcta-ventajas">
+          <div className="pb-tarjeta pb-ventajas">
             <h3 className="pb-h3">Con tu cuenta gratis</h3>
             <ul>
               <li>

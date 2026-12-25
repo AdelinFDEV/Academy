@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, Caveat, Fraunces, Newsreader, Nunito } from "next/font/google";
+import { Bricolage_Grotesque, Fraunces, Newsreader, Nunito } from "next/font/google";
 
 /**
  * ═══ LAS LETRAS DE TODA LA WEB — SE CAMBIAN AQUÍ Y SOLO AQUÍ ═══
@@ -7,12 +7,12 @@ import { Bricolage_Grotesque, Caveat, Fraunces, Newsreader, Nunito } from "next/
  *   1. Elige la nueva en fonts.google.com.
  *   2. En la línea del `import` de arriba, pon su nombre (los espacios son
  *      guiones bajos: «Space Grotesk» → `Space_Grotesk`).
- *   3. Más abajo, cambia el nombre en su papel (titulares, texto o a mano).
+ *   3. Más abajo, cambia el nombre en su papel (titulares o texto).
  *   4. `npm run check` y un vistazo a la portada, una guía y un curso: cada
  *      letra ocupa un ancho distinto y un titular justo puede partirse.
  *
  * No hay nada más que tocar. Ningún CSS nombra una fuente: todos usan
- * `--letra-titular`, `--letra-texto` y `--letra-mano` (globals.css), que leen
+ * `--letra-titular` y `--letra-texto` (globals.css), que leen
  * las variables `--fuente-…` que se definen aquí. `npm run check` vigila que
  * nadie cargue ni nombre una fuente fuera de este archivo.
  *
@@ -37,15 +37,6 @@ const texto = Nunito({
   weight: ["500", "600", "700", "800", "900"],
   variable: "--fuente-texto",
   display: "swap",
-});
-
-/** Notas A MANO. */
-const mano = Caveat({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--fuente-mano",
-  display: "swap",
-  preload: false,
 });
 
 /**
@@ -76,5 +67,5 @@ const foro = Newsreader({
   preload: false,
 });
 
-/** Las clases que ponen las cinco variables en `<html>` (layout.tsx). */
-export const CLASES_LETRAS = [titular, texto, mano, certificado, foro].map((f) => f.variable).join(" ");
+/** Las clases que ponen las cuatro variables en `<html>` (layout.tsx). */
+export const CLASES_LETRAS = [titular, texto, certificado, foro].map((f) => f.variable).join(" ");

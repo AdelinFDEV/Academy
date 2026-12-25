@@ -1,0 +1,15 @@
+/* La racha de la semana (RachaSemana.tsx): siete casillas lisas. Las que
+   cuentan, en el color de la pantalla; sobre tinta, en amarillo. La de hoy,
+   subrayada. Prefijo: rs-. */
+.rs { display: flex; gap: 5px; min-width: 0; max-width: 100%; margin: 0; padding: 0; list-style: none; }
+.rs-dia { position: relative; display: grid; flex: 0 1 auto; place-items: center; width: 36px; min-width: 24px; height: 36px; border-radius: 9px; background: #ebe7fb; color: #5d5a75; font-size: 0.9rem; font-weight: 800; line-height: 1; }
+.rs-dia.is-on { background: var(--dn-c, #5642d6); color: #fff; }
+.rs-dia.is-hoy::after { content: ""; position: absolute; right: 25%; bottom: -7px; left: 25%; height: 3px; border-radius: 2px; background: currentColor; }
+.rs-dia.is-on.is-hoy::after { background: var(--dn-c, #5642d6); }
+.pb-franja--tinta .rs-dia { background: #35315a; color: #cbc5ef; }
+.pb-franja--tinta .rs-dia.is-on { background: var(--amarillo); color: #1d1b33; }
+.pb-franja--tinta .rs-dia.is-on.is-hoy::after { background: var(--amarillo); }
+/* Una hoja clara dentro de la franja de tinta va como sobre blanco. */
+.pb-franja--tinta .dn-hoja .rs-dia { background: #ebe7fb; color: #5d5a75; }
+.pb-franja--tinta .dn-hoja .rs-dia.is-on { background: var(--dn-c, #5642d6); color: #fff; }
+.pb-franja--tinta .dn-hoja .rs-dia.is-on.is-hoy::after { background: var(--dn-c, #5642d6); }
