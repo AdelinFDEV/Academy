@@ -54,16 +54,13 @@ export default function BlogMobileMenu({ user, isPremium = false, userName, isAd
 
   /** Abre o cierra, con su sonido, desde el centro del botón. */
   const alternar = () => {
-    // Con la página algo desplazada, la barra baja lo mismo para quedar arriba
-    // (site-nav.css), y el círculo sale de donde estará el botón.
+    // Con el menú abierto la barra se fija arriba (site-nav.css): el círculo
+    // sale de donde estará el botón, no de donde está con la página desplazada.
     const bajada = open ? 0 : Math.max(0, Math.round(window.scrollY));
     const r = boton.current?.getBoundingClientRect();
     if (r) setOrigen({ x: `${Math.round(r.left + r.width / 2)}px`, y: `${Math.round(r.top + r.height / 2 + bajada)}px` });
     sonar(open ? "cerrar" : "abrir");
-    if (!open) {
-      boton.current?.closest<HTMLElement>(".blog-nav")?.style.setProperty("--mm-bajada", `${bajada}px`);
-      setMontado(true);
-    }
+    if (!open) setMontado(true);
     setOpen(!open);
   };
 

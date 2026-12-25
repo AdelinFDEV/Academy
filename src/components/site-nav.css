@@ -23,10 +23,13 @@
   color-scheme: dark;
 }
 
-/* Con el menú abierto (BlogMobileMenu), si la página estaba algo desplazada,
-   la barra baja lo mismo (`--mm-bajada`) para quedar arriba. Sigue ocupando su
-   sitio, así que nada de lo de detrás se mueve. */
-.blog-nav:has(.btn-hamburger.open) { top: var(--mm-bajada, 0px); }
+/* Con el menú abierto (BlogMobileMenu) la barra es su cabecera y se queda
+   FIJA arriba: lleva la cruz de cerrar, y no puede depender de dónde esté el
+   scroll (en el móvil la página se mueve aunque esté bloqueada, y la cruz se
+   quedaba fuera de la pantalla: 26-12-2026). Su hueco lo guarda el padre, para
+   que nada de lo de detrás salte. */
+.blog-nav:has(.btn-hamburger.open) { position: fixed; top: 0; right: 0; left: 0; }
+:has(> .blog-nav .btn-hamburger.open) { padding-top: var(--nav-h); }
 
 .blog-nav a:focus-visible,
 .blog-nav button:focus-visible { outline-color: var(--amarillo); }
@@ -275,6 +278,7 @@
 }
 @media (max-width: 1200px) {
   .blog-nav { --nav-h: 58px; padding: 0 1.1rem; }
+  :has(> .blog-nav .btn-hamburger.open) { padding-top: 58px; }
   .blog-brand { font-size: 1.5rem; }
 }
 /* Los enlaces, en el menú. */
