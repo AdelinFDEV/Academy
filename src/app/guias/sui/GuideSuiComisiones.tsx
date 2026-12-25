@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Cpu, Database, Undo2, Receipt } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 
 /**
  * Lo que cuesta una operación en Sui, con la fórmula del protocolo:
@@ -73,16 +73,15 @@ export default function GuideSuiComisiones() {
 
       <div className="sui-calc-ejemplos" role="group" aria-label="Elige un ejemplo">
         {EJEMPLOS.map((e) => (
-          <Tecla
+          <BotonGuia
             key={e.id}
-            tamano="peq"
-            color={ejemplo === e.id ? "cielo" : "blanca"}
+            tipo="opcion"
             className="sui-calc-ejemplo"
             aria-pressed={ejemplo === e.id}
             onClick={() => elegir(e)}
           >
             {e.texto}
-          </Tecla>
+          </BotonGuia>
         ))}
       </div>
 

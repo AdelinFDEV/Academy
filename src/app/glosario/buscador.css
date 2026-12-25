@@ -1,0 +1,190 @@
+/* El buscador del diccionario (BuscadorPopup.tsx): la barra del hero y su
+   ventana. La ventana es la misma que la del buscador de guías de la portada
+   (buscador-guias.css), sin el viaje: una hoja blanca en mitad de la pantalla.
+   La etiqueta del tema (`.dc-tema`) es la del listado: está en glosario.css.
+   Prefijo: db-. */
+
+/* ── La barra, en el hero ── Entera es un botón: «Buscar» va pintado dentro. */
+.db-caja {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 38rem;
+  min-height: 66px;
+  margin-top: 1.7rem;
+  padding: 0.5rem 0.5rem 0.55rem 1.25rem;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  color: #5d5a75;
+  font: 600 1.15rem var(--letra-texto);
+  text-align: left;
+  transition: box-shadow 0.2s;
+}
+.db-caja > svg { flex: none; color: var(--naranja-o); }
+.db-caja-texto { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.db-caja-boton {
+  flex: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  background: var(--amarillo);
+  box-shadow: 0 3px 0 var(--amarillo-o);
+  color: #1d1b33;
+  font-size: 1.08rem;
+  font-weight: 800;
+  transition: translate 0.12s, box-shadow 0.12s;
+}
+@media (hover: hover) {
+  .db-caja:hover { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3); }
+}
+.db-caja:active .db-caja-boton { translate: 0 3px; box-shadow: 0 0 0 var(--amarillo-o); }
+/* El aro del foco, con las esquinas de la barra (pub.css las pone a 6 px). */
+.pb-main .db-caja:focus-visible { border-radius: 18px; }
+
+/* ── La ventana ── El <dialog> es toda la pantalla; la hoja, lo que se ve. */
+.db-dialogo {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  /* En el centro. La hoja mide lo mismo haya los resultados que haya, para
+     que no baile al escribir. */
+  padding: max(24px, calc(50vh - 300px)) 24px 24px;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: #1d1b33;
+  font-family: var(--letra-texto);
+  color-scheme: light;
+}
+.db-dialogo::backdrop { background: rgba(20, 18, 38, 0.6); backdrop-filter: blur(18px); animation: db-velo 0.25s ease-out; }
+/* Solo la opacidad: animar el desenfoque mismo va a tirones. */
+@keyframes db-velo { from { opacity: 0; } }
+
+.db-hoja {
+  display: flex;
+  flex-direction: column;
+  width: min(740px, 100%);
+  height: min(600px, calc(100vh - 48px));
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  animation: db-entra 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes db-entra { from { opacity: 0; translate: 0 12px; } }
+
+.db-campo { display: flex; flex: none; align-items: center; gap: 1rem; height: 78px; padding: 0 1rem 0 1.6rem; }
+.db-campo > svg { flex: none; color: var(--naranja-o); }
+.db-campo input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #1d1b33;
+  font: 600 1.4rem var(--letra-texto);
+}
+.db-campo input::placeholder { color: #6b6884; opacity: 1; }
+.db-cerrar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #1d1b33;
+  cursor: var(--puntero-mano, pointer);
+  transition: background-color 0.15s;
+}
+.db-cerrar:hover { background: #ebe7fb; }
+.db-dialogo button:focus-visible { outline: 3px solid #5642d6; outline-offset: 2px; }
+
+.db-cuerpo { display: flex; flex: 1; flex-direction: column; min-height: 0; border-top: 1px solid #d9d6ea; }
+.db-cuenta { flex: none; margin: 0; padding: 0.95rem 1.6rem 0.5rem; color: #5d5a75; font-size: 0.95rem; font-weight: 700; }
+
+.db-lista { flex: 1; margin: 0; padding: 0 0.75rem 0.75rem; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
+.db-res {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 14px;
+  color: #1d1b33;
+  text-decoration: none;
+  cursor: var(--puntero-mano, pointer);
+}
+/* Una sola marca para el ratón y el teclado: la que se abre con Intro. */
+.db-res.es-activo { background: #ebe7fb; }
+.db-res-texto { flex: 1; min-width: 0; color: #4b4863; font-size: 0.98rem; font-weight: 600; line-height: 1.35; }
+.db-res-texto strong { display: block; color: #1d1b33; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; letter-spacing: -0.025em; }
+.db-res-texto mark { border-radius: 4px; background: var(--naranja-s); color: inherit; }
+.db-res .dc-tema { flex: none; margin: 0; }
+.db-res-intro { flex: none; color: #5642d6; visibility: hidden; }
+.db-res.es-activo .db-res-intro { visibility: visible; }
+
+.db-vacio { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 0 2rem 2rem; text-align: center; }
+.db-vacio p { margin: 0; font-family: var(--letra-titular); font-size: 1.35rem; font-weight: 800; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.db-vacio button {
+  min-height: 48px;
+  padding: 0 1.3rem;
+  border: 0;
+  border-radius: 12px;
+  background: #1d1b33;
+  color: #fff;
+  font: 800 1rem var(--letra-texto);
+  cursor: var(--puntero-mano, pointer);
+}
+
+/* Cómo se maneja con el teclado. Solo donde hay uno. */
+.db-pie { display: none; flex: none; flex-wrap: wrap; gap: 0.3rem 1.3rem; margin: 0; padding: 0.7rem 1.6rem; border-top: 1px solid #d9d6ea; color: #5d5a75; font-size: 0.9rem; font-weight: 700; }
+.db-pie span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.db-pie kbd { display: inline-grid; place-items: center; min-width: 1.7rem; height: 1.6rem; padding: 0 0.4rem; border-radius: 6px; background: #ebe7fb; color: #1d1b33; font: 800 0.82rem var(--letra-texto); }
+@media (hover: hover) and (pointer: fine) {
+  .db-pie { display: flex; }
+}
+
+/* Los ejemplos de la barra solo donde caben enteros: cortados no dicen nada. */
+@media (max-width: 1199px) {
+  .db-caja-ejemplos { display: none; }
+}
+
+/* ══ El móvil ══ La hoja, arriba y de lado a lado: debajo queda el teclado.
+   Mide lo que el teclado deja a la vista (`--a-la-vista`, BuscadorPopup.tsx).
+   El campo, con 16 px o más: con menos, el iPhone acerca la página al escribir. */
+@media (max-width: 719px) {
+  .db-caja { max-width: none; min-height: 60px; margin-top: 1.4rem; padding-left: 1rem; border-radius: 16px; font-size: 1.05rem; }
+  .db-caja-boton { padding: 0.72rem 1.15rem; }
+  .db-dialogo {
+    --vista: var(--a-la-vista, 100dvh);
+    padding: calc(var(--vista-arriba, 0px) + 12px) 12px 0;
+  }
+  .db-hoja { height: min(560px, var(--vista) - 24px); border-radius: 18px; }
+  .db-campo { gap: 0.7rem; height: 62px; padding: 0 0.5rem 0 1.1rem; }
+  .db-campo > svg { width: 22px; height: 22px; }
+  .db-campo input { font-size: 1.12rem; }
+  .db-cuenta { padding: 0.8rem 1.1rem 0.4rem; }
+  .db-lista { padding: 0 0.4rem 0.4rem; }
+  .db-res { gap: 0.7rem; padding: 0.7rem; }
+  .db-res-texto > span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .db-res-intro { display: none; }
+  .db-vacio p { font-size: 1.2rem; }
+}
+
+/* Los móviles más estrechos (320 px): que «Busca un término» entre entero. */
+@media (max-width: 359px) {
+  .db-caja { gap: 0.5rem; padding-left: 0.8rem; font-size: 1rem; }
+  .db-caja > svg { width: 20px; height: 20px; }
+  .db-caja-boton { padding: 0.72rem 0.85rem; font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .db-dialogo::backdrop, .db-hoja { animation: none; }
+  .db-caja, .db-caja-boton { transition: none; }
+}

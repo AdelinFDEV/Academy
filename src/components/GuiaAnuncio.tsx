@@ -1,5 +1,4 @@
-import { ArrowRight } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import Link from "next/link";
 import { HERRAMIENTAS } from "@/lib/herramientas";
 import { PREMIUM_PRICE_EUR, precioEur } from "@/lib/stripe";
 import "./guia-anuncio.css";
@@ -97,47 +96,23 @@ const FICHAS: Record<ProductoAnuncio, Ficha> = {
 };
 
 /**
- * La imagen de cada anuncio: una PEGATINA del cuaderno por pieza (fondo
- * transparente, borde blanco troquelado), en
- * `public/anuncios/<imagen>-pegatina.webp`. Pedidas con el prompt base de
- * ESTILO.md el 30-11-2026; sustituyen a las fotos del diseño antiguo. No
- * llevan texto ni cifras: el titular lo pone el anuncio, y una cifra dibujada
- * sería una promesa de rentabilidad. Para cambiar una, se sube con OTRO
- * nombre (el navegador guarda la anterior por nombre) y se cambia aquí.
+ * El color de cada pieza, el mismo que en la portada. El anuncio entero va en
+ * él: así no se confunde con los apartados blancos de la guía.
  */
-function Figura({ imagen }: { imagen: Imagen }) {
-  return (
-    <div className="gan-figura" aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/anuncios/${imagen}-pegatina.webp`} alt="" width={480} height={480} loading="lazy" decoding="async" />
-    </div>
-  );
-}
-
-/**
- * El color de cada pieza (ESTILO.md, «Cada sección, su color»): el Diario es
- * azul, el Portfolio menta, los cursos lila y Premium el naranja de la marca.
- * El anuncio entero va en el pastel de su color, para que no se confunda con
- * la hoja blanca de la guía; el botón es siempre la tecla naranja.
- */
-// Sobre menta, cielo, amarillo y naranja el texto va en tinta (naranja, 30-11-2026: en blanco no se leía); sobre los demás, en blanco.
-const TINTA_ENCIMA = new Set(["menta", "cielo", "amarillo", "naranja"]);
-
 const COLOR: Record<ProductoAnuncio, string> = {
-  diario: "azul",
-  portfolio: "menta",
-  cursos: "lila",
-  "curso-fiscalidad": "lila",
-  premium: "naranja",
+  diario: "#0f7490",
+  portfolio: "#137a52",
+  cursos: "#5642d6",
+  "curso-fiscalidad": "#5642d6",
+  premium: "#b04a08",
 };
 
 /**
- * Rehecho el 30-11-2026 (pedido por el admin: «no pueden ser tan anchos, más
- * directos»). Una franja estrecha, centrada (como mucho 760 px), en el pastel
- * de su pieza: la pegatina a la izquierda, saliéndose un poco del borde; el
- * nombre de la pieza, el titular y el precio en medio; y la tecla naranja.
- * Sin párrafo ni lista de ventajas: eso lo cuenta la ficha a la que lleva.
- * «tarjeta» (al final) solo es un poco más grande que «compacto».
+ * Una franja del color de su pieza: el nombre, el titular y el precio; el
+ * botón blanco; y la pegatina a la derecha, `public/anuncios/<imagen>-pegatina.webp`
+ * (sin texto ni cifras: una cifra dibujada sería una promesa de rentabilidad;
+ * para cambiar una, se sube con OTRO nombre). Sin lista de ventajas: eso lo
+ * cuenta la ficha a la que lleva. «compacto» es algo más bajo que «tarjeta».
  */
 export default function GuiaAnuncio({
   producto,
@@ -158,25 +133,17 @@ export default function GuiaAnuncio({
   const href = esPremium && f.dentro ? f.dentro : f.destino;
   const boton = esPremium && f.botonDentro ? f.botonDentro : f.boton;
   const nota = esPremium ? "Incluido en tu Premium" : `Premium · ${precioEur(PREMIUM_PRICE_EUR)}/mes · sin permanencia`;
-  const color = COLOR[producto];
 
   return (
-    <aside
-      className={`gan gan--${producto} gan--${variante}`}
-      aria-label={f.etiqueta}
-      style={{ "--c": `var(--${color})`, "--o": `var(--${color}-o)`, "--s": `var(--${color}-s)`, "--t": TINTA_ENCIMA.has(color) ? "var(--tinta)" : "#fff" } as React.CSSProperties}
-    >
-      <div className="gan-tarjeta">
-        <Figura imagen={f.imagen} />
-        <div className="gan-cuerpo">
-          <span className="gan-etiqueta">{f.etiqueta}</span>
-          <p className="gan-titulo">{f.titulo}</p>
-          <span className="gan-nota">{nota}</span>
-        </div>
-        <Tecla href={href} color="naranja" className="gan-boton">
-          {boton} <ArrowRight size={18} strokeWidth={2.8} aria-hidden="true" />
-        </Tecla>
+    <aside className={`gan gan--${variante}`} aria-label={f.etiqueta} style={{ background: COLOR[producto] }}>
+      <div className="gan-cuerpo">
+        <span className="gan-etiqueta">{f.etiqueta}</span>
+        <p className="gan-titulo">{f.titulo}</p>
+        <span className="gan-nota">{nota}</span>
       </div>
+      <Link href={href} className="gan-boton">{boton}</Link>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="gan-figura" src={`/anuncios/${f.imagen}-pegatina.webp`} alt="" width={480} height={480} loading="lazy" decoding="async" />
     </aside>
   );
 }

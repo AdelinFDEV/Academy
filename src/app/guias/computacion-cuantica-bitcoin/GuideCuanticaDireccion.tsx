@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { KeyRound } from "lucide-react";
 import Practica from "@/components/guias/Practica";
 
 /**
@@ -67,7 +66,7 @@ export default function GuideCuanticaDireccion() {
   const preguntaGasto = tipo === "bc1q" || tipo === "legacy";
 
   return (
-    <Practica titulo="¿Está expuesta tu dirección?" icono={<KeyRound size={18} strokeWidth={2.4} />}>
+    <Practica titulo="¿Está expuesta tu dirección?">
       <div className="cq-dir">
         <fieldset className="cq-dir-grupo">
           <legend>¿Cómo empieza la dirección donde tienes tus bitcoin?</legend>

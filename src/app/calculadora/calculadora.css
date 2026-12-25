@@ -1,716 +1,367 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   /calculadora — Predicción de Precio (page.tsx + CalculadoraClient.tsx)
-
-   Estilo «Cuaderno de estudio» (17-11-2026; ESTILO.md, disenos/sistema.html),
-   una calculadora de colegio: carcasa de tinta con placa solar,
-   pantalla de cristal líquido verde y teclas de verdad (Tecla.tsx); al lado,
-   el veredicto como un aviso y el mercado en una hoja de papel. El tique de
-   la comparación se quitó el 20-11-2026 (pedido por el admin).
-
-   Se ve bien por sí sola sin depender de la base de globals.css.
-   ══════════════════════════════════════════════════════════════════════════ */
-
-.cal {
-  position: relative;
-  /* `svh`: en el móvil, `vh` cuenta la barra del navegador escondida. */
-  min-height: 100vh;
-  min-height: 100svh;
-  overflow-x: hidden;
-  background: var(--fondo);
-  color: var(--tinta);
-  font-family: var(--letra-texto);
-}
-
-.cal,
-.cal * { color-scheme: light; }
-
-.cal-main {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem) clamp(3.5rem, 7vw, 5.5rem);
-}
-
-/* Los colores con nombre del veredicto (menta, amarillo, naranja y coral). */
-.pc-c--naranja { --c: var(--naranja); --co: var(--naranja-o); --cs: var(--naranja-s); --ct: #fff; }
-.pc-c--menta { --c: var(--menta); --co: var(--menta-o); --cs: var(--menta-s); --ct: var(--tinta); }
-.pc-c--coral { --c: var(--coral); --co: var(--coral-o); --cs: var(--coral-s); --ct: #fff; }
-.pc-c--amarillo { --c: var(--amarillo); --co: var(--amarillo-o); --cs: var(--amarillo-s); --ct: var(--tinta); }
-
-/* ── Cabecera ─────────────────────────────────────────────────────────────── */
-
-.pc-cab {
-  max-width: 760px;
-  margin-bottom: clamp(1.8rem, 4vw, 2.6rem);
-}
-
-.pc-eyebrow {
-  display: inline-block;
-  margin: 0;
-  font-family: var(--letra-mano);
-  font-size: 26px;
-  color: var(--naranja-o);
-  transform: rotate(-2deg);
-}
-
-.pc-titulo {
-  margin: 0.35rem 0 0;
-  font-family: var(--letra-titular);
-  font-size: clamp(2.5rem, 5.6vw, 4rem);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  color: var(--tinta);
-}
-
-.pc-lead {
-  max-width: 52ch;
-  margin: 1.1rem 0 0;
-  font-size: 1.15rem;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--tinta-2);
-}
-
-/* Los enlaces del TEXTO de la página, subrayados en azul. Solo dentro de
-   `.cal-main`: `.cal` envuelve también la barra de arriba y el pie, y con
-   `.cal a` se subrayaban el logo, el menú y todos sus enlaces (20-11-2026). */
-.cal-main a:not(.tecla) {
-  font-weight: 800;
-  color: var(--azul-o);
-  text-decoration: underline;
-  text-decoration-color: var(--azul);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-.cal-main a:not(.tecla):focus-visible {
-  outline: 3px solid var(--azul);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* ── La explicación: una hoja del cuaderno (page.tsx) ─────────────────────── */
-
-.pc-explica {
-  position: relative;
-  max-width: 820px;
-  margin: clamp(3rem, 7vw, 4.5rem) auto 0;
-  padding: clamp(1.5rem, 5vw, 2.8rem) clamp(1.2rem, 5vw, 3rem) clamp(1.5rem, 5vw, 2.6rem) clamp(2.2rem, 6vw, 4rem);
-  border-radius: 32px;
-  background:
-    linear-gradient(90deg, transparent clamp(1.3rem, 4vw, 2.4rem), var(--coral-s) clamp(1.3rem, 4vw, 2.4rem) calc(clamp(1.3rem, 4vw, 2.4rem) + 2px), transparent calc(clamp(1.3rem, 4vw, 2.4rem) + 2px)),
-    var(--papel);
-  box-shadow: 0 7px 0 var(--gris-o);
-  color: var(--tinta-2);
-  font-size: 1.08rem;
-  font-weight: 500;
-  line-height: 1.75;
-}
-
-.pc-explica-titulo {
-  margin: 2.2rem 0 0.7rem;
-  font-family: var(--letra-titular);
-  font-size: clamp(1.45rem, 3.2vw, 1.85rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--tinta);
-}
-
-.pc-explica-titulo:first-child { margin-top: 0; }
-
-.pc-explica p { margin: 0 0 1.05rem; }
-.pc-explica p:last-child { margin-bottom: 0; }
-
-/* ══════════════════════════════════════════════════════════════════════════
-   LA MESA (rediseño del 20-11-2026, pedido por el admin: «que se parezca a la
-   calculadora del hero»). A la izquierda, una calculadora de colegio:
-   la carcasa de tinta con su placa solar, la
-   pantalla de cristal líquido menta alineada a la derecha y las teclas . A la derecha, sobre la mesa,
-   el veredicto y el mercado en directo.
-   ══════════════════════════════════════════════════════════════════════════ */
-
-.pc-mesa {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: start;
-}
-
-/* El objeto: la calculadora, centrada en su columna. */
-.pc-objeto {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* ── La carcasa ── */
-.pc-maquina {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 520px;
-  padding: 20px 22px 18px;
-  border-radius: 34px;
-  background: var(--tinta);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.12),
-    0 10px 0 #08070f,
-    0 34px 46px -28px rgba(29, 27, 51, 0.6);
-}
-
-.pc-marca {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 4px 14px;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--tinta-3);
-}
-
-/* La placa solar. */
-.pc-solar {
-  display: flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 6px;
-  background: #3a3758;
-}
-
-.pc-solar i {
-  width: 15px;
-  height: 17px;
-  border-radius: 2px;
-  background: #57537c;
-}
-
-/* ── La pantalla de cristal líquido ── */
-.pc-lcd {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 3px;
-  min-height: 176px;
-  padding: 16px 18px;
-  border-radius: 18px;
-  background: var(--menta-s);
-  box-shadow: inset 0 4px 0 rgba(29, 27, 51, 0.14);
-  color: var(--tinta);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.pc-lcd-linea {
-  font-size: 1rem;
-  font-weight: 800;
-}
-
-.pc-lcd-linea b {
-  font-family: var(--letra-titular);
-  font-size: 1.2rem;
-}
-
-.pc-lcd-sub {
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--tinta-2);
-}
-
-.pc-lcd-total {
-  font-family: var(--letra-titular);
-  font-size: clamp(2.2rem, 5vw, 3rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-/* Antes del primer cálculo, el «0» de toda calculadora, apagado. */
-.pc-lcd:not(.is-activo) .pc-lcd-total { color: color-mix(in srgb, var(--tinta) 30%, var(--menta-s)); }
-
-/* El muro, dentro de la pantalla: alineado a la izquierda, que es un texto. */
-.pc-lcd.is-muro { align-items: stretch; text-align: left; }
-
-.pc-muro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-.pc-muro-icono {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-  background: var(--papel);
-  box-shadow: 0 3px 0 var(--menta-o);
-  color: var(--naranja-o);
-}
-
-.pc-muro-titulo {
-  margin: 4px 0 0;
-  font-family: var(--letra-titular);
-  font-size: 1.25rem;
-  font-weight: 800;
-  line-height: 1.15;
-}
-
-.pc-muro-texto {
-  margin: 0 0 6px;
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--tinta-2);
-}
-
-.pc-muro-alt {
-  margin: 2px 0 0;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--tinta-2);
-}
-
-/* La fórmula, grabada en la carcasa bajo la pantalla. */
-.pc-formula {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 4px 8px;
-  margin: 14px 0 0;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--tinta-3);
-}
-
-.pc-formula i {
-  font-style: normal;
-  font-size: 14px;
-  color: var(--amarillo);
-}
-
-/* ── El teclado ── */
-.pc-teclado {
-  display: grid;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.pc-campo {
-  display: grid;
-  gap: 6px;
-  margin-bottom: 6px;
-}
-
-.pc-rotulo,
-.pc-teclado-rotulo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: 2px;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--tinta-3);
-}
-
-.pc-teclado-rotulo { margin-top: 4px; }
-
-.pc-paso {
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 7px;
-  background: var(--amarillo);
-  font-size: 11px;
-  letter-spacing: 0;
-  color: var(--tinta);
-}
-
-/* Cada campo, una pantallita de papel hundida en la carcasa. */
-.pc-visor {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 16px;
-  border-radius: 14px;
-  background: var(--papel);
-  box-shadow: inset 0 4px 0 rgba(29, 27, 51, 0.12), 0 0 0 3px transparent;
-  transition: box-shadow 0.15s;
-}
-
-.pc-visor:focus-within {
-  box-shadow: inset 0 4px 0 rgba(29, 27, 51, 0.12), 0 0 0 3px var(--amarillo);
-}
-
-.pc-visor-prefijo {
-  font-family: var(--letra-titular);
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: var(--tinta-3);
-}
-
-.pc-input {
-  flex: 1;
-  min-width: 0;
-  padding: 13px 0;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: var(--tinta);
-  font-family: var(--letra-titular);
-  font-size: 1.45rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.pc-input::placeholder { color: var(--gris-o); }
-
-.pc-visor-lectura {
-  flex: none;
-  padding: 3px 9px;
-  border-radius: 9px;
-  background: var(--menta-s);
-  font-size: 12px;
-  font-weight: 900;
-  color: var(--menta-o);
-}
-
-.pc-ayuda {
-  margin: 0 0 0 2px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--tinta-3);
-}
-
-/* Los enlaces sobre la carcasa oscura, en amarillo: el azul no se leería. */
-.pc-maquina a:not(.tecla) {
-  color: var(--amarillo);
-  text-decoration-color: var(--amarillo);
-}
-
-/* Y dentro de la pantalla menta (el muro), otra vez en azul. */
-.pc-maquina .pc-lcd a:not(.tecla) {
-  color: var(--azul-o);
-  text-decoration-color: var(--azul);
-}
-
-/* Las filas de teclas, de tres en tres como en la portada. */
-.pc-teclado-fila {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.pc-teclado-fila--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-.pc-teclado-fila .tecla {
-  width: 100%;
-  min-height: 44px;
-  padding-inline: 8px;
-  font-size: 14px;
-}
-
-.pc-restantes {
-  margin: 8px 0 0;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--tinta-3);
-}
-
-/* ══ Al lado, sobre la mesa ══ */
-
-.pc-lado {
-  display: grid;
-  gap: 22px;
-  padding-top: clamp(0px, 4vw, 40px);
-}
-
-/* ── El veredicto: una hoja del color de su dificultad ── */
-.pc-veredicto {
-  padding: 20px 22px 22px;
-  border-radius: 26px;
-  background: var(--cs);
-  box-shadow: 0 7px 0 var(--c);
-  animation: pc-entra 0.45s cubic-bezier(0.34, 1.6, 0.5, 1) both;
-}
-
-@keyframes pc-entra { from { opacity: 0; transform: translateY(14px) rotate(-1deg); } }
-
-.pc-veredicto-cab {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--letra-titular);
-  font-size: 1.35rem;
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--tinta);
-}
-
-.pc-veredicto-icono {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  background: var(--c);
-  box-shadow: 0 3px 0 var(--co);
-  color: var(--ct);
-}
-
-.pc-veredicto-desc {
-  margin: 10px 0 0;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--tinta-2);
-}
-
-.pc-medidor { margin-top: 16px; }
-
-.pc-medidor-pista {
-  position: relative;
-  height: 14px;
-  border-radius: 999px;
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.1), inset 0 2px 0 rgba(255, 255, 255, 0.35);
-}
-
-/* El marcador: una teclita de tinta clavada en la barra. */
-.pc-medidor-marca {
-  position: absolute;
-  top: 50%;
-  width: 14px;
-  height: 26px;
-  border: 3px solid var(--papel);
-  border-radius: 6px;
-  background: var(--tinta);
-  box-shadow: 0 3px 0 rgba(29, 27, 51, 0.3);
-  transform: translate(-50%, -50%);
-  transition: left 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
-}
-
-.pc-medidor-escala {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 8px;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--tinta-2);
-}
-
-.pc-conclusion {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 2px dashed color-mix(in srgb, var(--c) 45%, transparent);
-}
-
-.pc-conclusion p {
-  margin: 0;
-  font-weight: 600;
-  line-height: 1.55;
-  color: var(--tinta-2);
-}
-
-.pc-conclusion strong { color: var(--tinta); }
-
-/* Antes del primer cálculo: una nota a mano. */
-.pc-pista {
-  margin: 0;
-  font-family: var(--letra-mano);
-  font-size: 25px;
-  line-height: 1.2;
-  color: var(--naranja-o);
-  transform: rotate(-1.5deg);
-}
-
-/* ── El mercado en directo: una hoja de papel ── */
-.pc-mercado {
-  padding: 18px 20px 14px;
-  border-radius: 26px;
-  background: var(--papel);
-  box-shadow: 0 7px 0 var(--gris-o);
-}
-
-.pc-mercado-cab {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 6px;
-}
-
-.pc-mercado-tit {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--tinta-2);
-}
-
-.pc-actualizar.tecla { gap: 6px; }
-
-@keyframes pc-gira { to { transform: rotate(360deg); } }
-.pc-gira { animation: pc-gira 0.9s linear infinite; }
-
-.pc-monedas {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pc-moneda {
-  --c: var(--naranja);
-  --co: var(--naranja-o);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-top: 2px dashed var(--gris);
-}
-
-.pc-moneda:first-child { border-top: 0; }
-
-.pc-moneda--ethereum { --c: var(--lila); --co: var(--lila-o); }
-.pc-moneda--solana { --c: var(--menta); --co: var(--menta-o); }
-
-.pc-moneda-icono {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  background: var(--c);
-  box-shadow: 0 3px 0 var(--co);
-  font-family: var(--letra-titular);
-  font-weight: 800;
-  color: #fff;
-}
-
-.pc-moneda--solana .pc-moneda-icono { color: var(--tinta); }
-
-.pc-moneda-nombre,
-.pc-moneda-cifras {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-
-.pc-moneda-nombre { flex: 1; min-width: 0; }
-.pc-moneda-cifras { text-align: right; }
-
-.pc-moneda-nombre strong,
-.pc-moneda-cifras strong {
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-  color: var(--tinta);
-}
-
-.pc-moneda-nombre small,
-.pc-moneda-cifras small {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--tinta-2);
-}
-
-/* Cifras con signo: aquí sí, el verde y el rojo de las cifras. */
-.pc-moneda-cifras small.es-sube { color: var(--sube); }
-.pc-moneda-cifras small.es-baja { color: var(--baja); }
-
-.pc-moneda-cargando {
-  font-family: var(--letra-mano);
-  font-size: 20px;
-  color: var(--tinta-3);
-}
-
-/* ── El ordenador (20-11-2026, pedido por el admin: «tienes más espacio,
-   posiciona mejor los elementos») ──────────────────────────────────────────
-   La calculadora no cambia; cambia lo de alrededor. A la izquierda, el objeto
-   (la calculadora) desde arriba del todo; a la derecha, en una
-   columna, el título y la entradilla, debajo el veredicto (o la nota a mano)
-   y el mercado. `.pc-mesa` se disuelve (`display: contents`) para que sus dos
-   hijos entren en la misma rejilla que la cabecera. La columna de la derecha
-   se queda pegada arriba al hacer scroll, así el veredicto sigue a la vista
-   mientras se usa el teclado. */
-@media (min-width: 961px) {
-  .pc {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      "objeto cab"
-      "objeto lado";
-    grid-template-rows: auto 1fr;
-    column-gap: clamp(2.5rem, 5vw, 4.5rem);
-    align-items: start;
-  }
-
-  .pc-mesa { display: contents; }
-
-  .pc-objeto { grid-area: objeto; padding-top: 10px; }
-
-  .pc-cab {
-    grid-area: cab;
-    max-width: none;
-    margin-bottom: 0;
-    padding-top: 1.2rem;
-  }
-
-  .pc-lado {
-    grid-area: lado;
-    position: sticky;
-    top: 110px;
-    align-self: start;
-    padding-top: 2rem;
-  }
-
-  /* La calculadora llena su columna (hasta su ancho máximo). */
-  .pc-maquina { max-width: 540px; }
-}
-
-/* ── Tableta y móvil ──────────────────────────────────────────────────────── */
-
-@media (max-width: 960px) {
-  .pc-mesa { grid-template-columns: minmax(0, 1fr); }
-  .pc-objeto,
-  .pc-lado { max-width: 560px; width: 100%; margin: 0 auto; }
-  .pc-lado { padding-top: 0; }
-}
-
-@media (max-width: 480px) {
-  .pc-maquina { padding: 16px 14px 14px; border-radius: 30px; }
-  .pc-lcd { min-height: 150px; padding: 14px; }
-  .pc-lcd-total { font-size: clamp(1.7rem, 9vw, 2.2rem); }
-  .pc-teclado-fila { gap: 8px; }
-  .pc-teclado-fila .tecla { padding-inline: 4px; font-size: 13px; }
-  /* La lectura de la oferta («55.50B tokens») baja debajo de la cifra. */
-  .pc-visor { flex-wrap: wrap; column-gap: 8px; }
-  .pc-visor .pc-input { flex: 1 1 8rem; }
-  .pc-visor-lectura { margin: -4px 0 10px; }
+   /calculadora — la calculadora de precio objetivo (page.tsx + CalculadoraClient.tsx)
+   ══════════════════════════════════════════════════════════════════════════
+   Diseño nuevo de las páginas públicas (24-12-2026; ESTILO-PUBLICO.md). Lo
+   común (franjas, titulares, botones, registro) está en components/pub/pub.css;
+   aquí, solo lo de esta página:
+
+     1. El hero: la cabecera y la calculadora, una pieza blanca sobre la tinta
+        con los datos en el cielo de la herramienta.
+     2. Por qué el precio no dice nada: el texto y la cuenta de ejemplo.
+     3. Cómo se usa: los tres pasos y la tabla de veredictos.
+     4. La cuenta gratis.
+     5. Lo siguiente: el curso y las guías.
+
+   Prefijo: cp-. */
+
+/* ══ 1 · EL HERO ══════════════════════════════════════════════════════════ */
+
+/* El titular en una línea y la entradilla en otra, a todo el ancho: la
+   calculadora empieza cuanto antes y entra entera en la primera pantalla de un
+   portátil. La letra mide según el ancho, así que la línea cabe desde la tableta. */
+.cp-cab { margin-bottom: 1.5rem; }
+.pb-h1.cp-h1 { font-size: clamp(2rem, 5.2cqi, 3.7rem); }
+.cp-cab .pb-lead { max-width: none; margin: 0.75rem 0 0; font-size: 1.12rem; text-wrap: balance; }
+
+/* ── La calculadora ── Dos columnas: los datos (cielo) y, a su derecha, la
+   lectura y el detalle (blanco). En el HTML la lectura va primero: es el orden
+   del móvil. */
+.cp-calc { display: grid; grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr); grid-template-rows: auto 1fr; grid-template-areas: "datos lectura" "datos detalle"; overflow: hidden; border-radius: 26px; background: #fff; color: #1d1b33; scroll-margin-top: 1rem; }
+
+/* Dentro de la pieza blanca, el foco vuelve al violeta: el amarillo del hero
+   no se vería. En la columna de color, amarillo. */
+.pb-main .cp-calc :is(.cp-lectura, .cp-detalle) :is(a, button):focus-visible { outline-color: #5642d6; }
+.pb-main .cp-calc .cp-datos :is(a, button):focus-visible { outline-color: var(--amarillo); }
+
+/* ── La lectura ── La cifra, en grande, y su veredicto. */
+.cp-lectura { grid-area: lectura; padding: 1.7rem 2.1rem 0; }
+.cp-lectura-frase { margin: 0; color: #5d5a75; font-size: 1.04rem; line-height: 1.35; }
+.cp-lectura-frase b { color: #1d1b33; font-weight: 800; }
+.cp-cifra { margin: 0.2rem 0 0; font-family: var(--letra-titular); font-size: clamp(3rem, 7.2cqi, 5.2rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -0.045em; overflow-wrap: anywhere; }
+.cp-cifra.is-vacia { color: #8a84b8; }
+.cp-cifra.is-larga { font-size: clamp(1.9rem, 4.4cqi, 3.2rem); line-height: 1.1; }
+.cp-cifra-letra { margin: 0.35rem 0 0; color: #5d5a75; font-size: 1.02rem; font-weight: 700; line-height: 1.3; }
+.cp-veredicto { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.8rem; min-height: 2.3rem; margin-top: 0.85rem; color: #38345c; line-height: 1.35; }
+
+/* El sello del veredicto: aquí y en la tabla que los explica. */
+.cp-sello { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.38rem 0.8rem; border-radius: 999px; font-size: 0.98rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.cp-sello svg { flex: none; }
+.cp-sello--verde { background: #137a52; color: #fff; }
+.cp-sello--amarillo { background: var(--amarillo); color: #1d1b33; }
+.cp-sello--naranja { background: var(--naranja); color: #1d1b33; }
+.cp-sello--coral { background: #b8334b; color: #fff; }
+
+/* ── El muro ── Tras los cálculos sin cuenta: el registro, en el sitio de la cifra. */
+.cp-muro { display: grid; gap: 0.8rem; padding-bottom: 0.4rem; }
+.cp-muro-titulo { margin: 0; font-family: var(--letra-titular); font-size: clamp(1.6rem, 3.4cqi, 2.5rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.04em; text-wrap: balance; }
+.cp-muro-texto { max-width: 36rem; margin: 0; color: #38345c; font-size: 1.1rem; text-wrap: pretty; }
+.cp-muro .pb-registro { margin-top: 0.3rem; }
+/* Con el muro no hay medidor ni conclusión: en dos columnas, el mercado se
+   queda abajo y el registro se centra en el hueco que dejan, en vez de dejar
+   media pieza en blanco al fondo. */
+@media (min-width: 1024px) {
+  .cp-calc:has(.cp-muro) { grid-template-rows: 1fr auto; }
+  .cp-calc:has(.cp-muro) .cp-lectura { display: flex; align-items: center; padding-block: 1.7rem 0.6rem; }
+}
+
+/* ── Los datos ── Sobre el cielo de la pieza: los dos campos, en blanco. */
+.cp-datos { grid-area: datos; display: flex; flex-direction: column; gap: 1.3rem; padding: 1.7rem 1.8rem 1.9rem; background: var(--cielo-o); color: #fff; }
+.cp-campos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
+.cp-campo { min-width: 0; }
+.cp-campo-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; }
+.cp-campo label { display: block; margin-bottom: 0.45rem; font-size: 1.08rem; font-weight: 800; line-height: 1.2; }
+/* Con el mismo interlineado que el rótulo: al aparecer, la fila no crece. */
+.cp-campo-lectura { font-size: 0.95rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.cp-visor { display: flex; align-items: center; gap: 0.5rem; padding: 0 1.1rem; border-radius: 14px; background: #fff; color: #1d1b33; }
+.cp-visor:focus-within { box-shadow: 0 0 0 3px var(--amarillo); }
+.cp-visor-prefijo { color: #5d5a75; font-family: var(--letra-titular); font-size: 1.5rem; font-weight: 800; }
+.cp-input { flex: 1; min-width: 0; height: 60px; padding: 0; border: 0; background: none; color: inherit; font: 800 1.6rem/1 var(--letra-titular); letter-spacing: -0.03em; }
+/* El foco lo pinta la caja entera (arriba), no el campo de dentro. */
+.pb-main .cp-input:focus-visible { outline: 0; }
+.cp-input::placeholder { color: #77729f; opacity: 1; }
+.cp-ayuda { margin: 0.45rem 0 0; font-size: 0.95rem; line-height: 1.35; text-wrap: balance; }
+.cp-ayuda a, .cp-datos-pie a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Los atajos: teclas pequeñas, las de toda la web. La elegida, en amarillo. */
+.cp-atajos-rotulo { margin: 0 0 0.55rem; font-size: 0.95rem; font-weight: 800; line-height: 1.25; }
+.cp-teclas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem 0.5rem; }
+.cp-teclas--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pb-main .cp-teclas .tecla { --r: 10px; padding: 10px 8px; font-size: 0.95rem; }
+.pb-main .cp-teclas .tecla[aria-pressed="true"] { --c: var(--amarillo); --o: var(--amarillo-o); }
+/* El pie de la columna: lo que queda sin cuenta o, si no, de dónde salen los
+   datos. Va abajo del todo y reserva sus dos líneas: la pieza no cambia de alto. */
+.cp-datos-pie { min-height: calc(1.1rem + 2.8em); margin: auto 0 0; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, 0.34); font-size: 0.98rem; line-height: 1.4; text-wrap: pretty; }
+
+/* ── El detalle ── El medidor, el mercado y la conclusión. Con el veredicto
+   más largo (dos líneas) la columna blanca sigue midiendo menos que la de los
+   datos: la pieza no cambia de alto de un cálculo a otro. */
+.cp-detalle { grid-area: detalle; display: flex; flex-direction: column; gap: 1.2rem; padding: 1.2rem 2.1rem 1.6rem; }
+
+/* El medidor: cuatro zonas lisas (los cortes los calcula CalculadoraClient,
+   en escala logarítmica) y un marcador que se desliza. */
+.cp-medidor-pista { position: relative; height: 12px; border-radius: 999px; background: linear-gradient(90deg, #2fc488 0 var(--z1), #ffd23f var(--z1) var(--z2), #ff8a1f var(--z2) var(--z3), #d9475f var(--z3) 100%); }
+.cp-medidor-marca { position: absolute; top: 50%; width: 24px; height: 24px; border: 4px solid #fff; border-radius: 50%; background: #1d1b33; box-shadow: 0 0 0 2px #1d1b33; translate: -50% -50%; transition: left 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); }
+/* La escala: dónde empieza, dónde acaba (lo que vale Bitcoin) y, en medio,
+   cada cifra acabando justo donde cambia el color. */
+.cp-medidor-escala { position: relative; display: flex; justify-content: space-between; margin-top: 0.55rem; color: #5d5a75; font-size: 0.88rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.cp-medidor-corte { position: absolute; top: 0; translate: -100% 0; }
+.cp-medidor-corte--1 { left: var(--z1); }
+.cp-medidor-corte--2 { left: var(--z2); }
+
+/* El mercado: una fila por moneda, con línea. Las mismas columnas en los
+   rótulos y en cada fila. */
+.cp-mercado-cab { display: flex; align-items: center; gap: 0.15rem 1rem; }
+.cp-mercado-tit { margin: 0; font-family: var(--letra-titular); font-size: 1.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; }
+.cp-mercado-hora { margin: 0 0 0 auto; color: #5d5a75; font-size: 0.95rem; font-variant-numeric: tabular-nums; line-height: 1.25; text-align: right; }
+/* Actualizar: una tecla discreta, en lila suave. Mientras refresca (cada
+   minuto) no se vuelve gris: parpadearía. */
+.pb-main .tecla.cp-actualizar { --c: #ebe7fb; --o: #cdc6ee; --t: #1d1b33; gap: 7px; padding: 8px 12px; box-shadow: 0 var(--h) 0 var(--o); font-size: 0.95rem; }
+.pb-main .tecla.cp-actualizar:is(:active, .is-pulsada) { box-shadow: 0 0 0 var(--o); }
+.pb-main .tecla.cp-actualizar:disabled { cursor: progress; }
+.cp-gira { animation: cp-gira 0.9s linear infinite; }
+@keyframes cp-gira { to { rotate: 360deg; } }
+
+.cp-cols, .cp-moneda { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr) minmax(0, 0.75fr) minmax(0, 1.2fr) minmax(0, 1.25fr); align-items: center; column-gap: 0.8rem; }
+.cp-cols { margin-top: 0.7rem; padding-bottom: 0.5rem; border-bottom: 2px solid #1d1b33; color: #5d5a75; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
+.cp-cols > span:not(:first-child), .cp-moneda > span:not(:first-child) { text-align: right; }
+.cp-monedas { margin: 0; padding: 0; list-style: none; }
+.cp-moneda { min-height: 46px; padding: 0.45rem 0; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.cp-moneda + .cp-moneda { border-top: 1px solid #d9d6ea; }
+.cp-moneda-nombre a { color: inherit; font-weight: 800; text-decoration: underline; text-decoration-color: #b9b1e4; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.cp-moneda-nombre a:hover { color: #5642d6; }
+.cp-moneda-nombre small { margin-left: 0.4rem; color: #5d5a75; font-size: 0.85rem; font-weight: 700; }
+.cp-moneda-precio { font-weight: 800; }
+.cp-moneda-cambio { font-size: 0.95rem; font-weight: 800; }
+.cp-moneda-cambio.es-sube { color: #137a52; }
+.cp-moneda-cambio.es-baja { color: #b8334b; }
+.cp-moneda-cap { font-weight: 700; white-space: nowrap; }
+.cp-moneda-rotulo { display: none; color: #5d5a75; }
+.cp-moneda-veces { color: #38345c; white-space: nowrap; }
+.cp-moneda-veces b { color: #4735b5; font-family: var(--letra-titular); font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+.cp-moneda-cargando { grid-column: 2 / -1; color: #5d5a75; }
+
+/* Dos líneas reservadas: la frase cambia de largo y la pieza no salta. */
+.cp-conclusion { min-height: calc(1rem + 2.9em); margin: 0; padding-top: 1rem; border-top: 1px solid #d9d6ea; color: #38345c; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+.cp-conclusion strong { color: #1d1b33; font-weight: 800; }
+/* La frase del veredicto, repetida aquí solo para el móvil. */
+.cp-conclusion-desc { display: none; }
+
+/* La llamada de arriba: una línea bajo la calculadora. Una sola llamada a la
+   vez: en cuanto la pieza avisa de los cálculos que quedan (el pie de los
+   datos) o enseña el muro, esta línea sobra y se quita. */
+.cp-aviso { margin: 1.2rem 0 0; font-size: 1rem; line-height: 1.45; }
+.cp-aviso a { white-space: nowrap; }
+.cp-calc:is(:has(.cp-muro), :has(.cp-datos-pie:not(.cp-datos-pie--fuente))) + .cp-aviso { display: none; }
+
+/* ══ 2 · POR QUÉ EL PRECIO NO DICE NADA ═══════════════════════════════════ */
+.cp-porque { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; gap: clamp(2rem, 5cqi, 4.2rem); }
+.cp-prosa p { max-width: 39rem; margin: 1.1rem 0 0; color: #2c2950; font-size: 1.14rem; line-height: 1.6; text-wrap: pretty; }
+.cp-terminos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+.cp-terminos a { display: block; padding: 0.45rem 0.85rem; border-radius: 9px; background: #fff; color: #1d1b33; font-size: 0.98rem; font-weight: 800; text-decoration: none; transition: background-color 0.15s, color 0.15s; }
+.cp-terminos a:hover { background: #1d1b33; color: #fff; }
+
+/* La cuenta, hecha: tres filas con línea y el total en amarillo. */
+.cp-ejemplo { margin: 0; padding: clamp(1.5rem, 3.2cqi, 2.3rem); border-radius: 26px; background: #1d1b33; color: #fff; }
+.cp-ejemplo figcaption { display: grid; justify-items: start; gap: 0.8rem; }
+.cp-ejemplo figcaption strong { font-family: var(--letra-titular); font-size: 1.45rem; font-weight: 800; line-height: 1.14; letter-spacing: -0.035em; text-wrap: balance; }
+.cp-suma { margin: 1.3rem 0 0; }
+.cp-suma > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; padding: 0.85rem 0; border-top: 1px solid #45416b; }
+.cp-suma dt { color: #cbc5ef; }
+.cp-suma dd { margin: 0; font-family: var(--letra-titular); font-size: 1.7rem; font-weight: 800; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
+.cp-suma > .cp-suma-total { border-top: 2px solid #fff; }
+.cp-suma-total dt { color: #fff; font-weight: 800; }
+.cp-suma-total dd { color: var(--amarillo); font-size: clamp(2rem, 4.2cqi, 2.9rem); }
+.cp-ejemplo > p { margin: 0.5rem 0 0; color: #cbc5ef; text-align: right; }
+
+/* ══ 3 · CÓMO SE USA ══════════════════════════════════════════════════════ */
+.cp-pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 2.4rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.cp-pasos li { padding-top: 1.1rem; border-top: 2px solid #1d1b33; }
+.cp-paso-n { display: block; color: #5642d6; font-family: var(--letra-titular); font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.cp-pasos .pb-h3 { margin-top: 0.6rem; }
+.cp-pasos p { margin: 0.55rem 0 0; color: #38345c; line-height: 1.5; text-wrap: pretty; }
+
+/* Para qué sirve (y para qué no) y, debajo, los cinco veredictos en fila, de
+   menos a más difícil: la leyenda del medidor. */
+.cp-lee { margin-top: clamp(2.5rem, 5cqi, 3.6rem); }
+.cp-lee-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.4rem 3rem; }
+.cp-lee-cab p { max-width: 47rem; margin: 0.7rem 0 0; color: #38345c; font-size: 1.1rem; line-height: 1.55; text-wrap: pretty; }
+.cp-lee-cab .tecla { flex: none; }
+/* Las tres filas (sello, umbral y qué quiere decir) son las mismas para las
+   cinco columnas (`subgrid`): aunque un umbral ocupe dos líneas, los textos de
+   debajo empiezan todos a la misma altura. */
+.cp-niveles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); row-gap: 0.6rem; margin: 1.7rem 0 0; padding: 0; border-top: 2px solid #1d1b33; list-style: none; }
+.cp-niveles li { display: grid; grid-row: span 3; grid-template-rows: subgrid; justify-items: start; align-content: start; padding: 1.1rem 0.9rem 0.3rem; border-left: 1px solid #d9d6ea; }
+.cp-niveles li:first-child { padding-left: 0; border-left: 0; }
+.cp-niveles li:last-child { padding-right: 0; }
+.cp-niveles .cp-sello { padding: 0.32rem 0.68rem; font-size: 0.9rem; }
+.cp-nivel-umbral { font-family: var(--letra-titular); font-size: 1.15rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
+.cp-nivel-desc { color: #38345c; font-size: 0.98rem; line-height: 1.4; text-wrap: pretty; }
+.cp-niveles-nota { margin: 1.2rem 0 0; color: #5d5a75; font-size: 0.95rem; line-height: 1.4; }
+
+/* ══ 4 · LA CUENTA GRATIS ═════════════════════════════════════════════════ */
+.cp-cuenta { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; gap: clamp(2rem, 5cqi, 4.5rem); }
+.cp-cuenta .pb-checks { margin-top: 1.4rem; font-size: 1.1rem; text-wrap: balance; }
+.cp-cuenta .pb-registro { justify-self: end; }
+
+/* ══ 5 · LO SIGUIENTE ═════════════════════════════════════════════════════ */
+.cp-sigue { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); align-items: stretch; gap: 1.4rem; margin-top: 1.9rem; }
+.cp-sigue--solo { grid-template-columns: minmax(0, 1fr); }
+
+/* El curso: su portada (lo único del estilo anterior que se conserva) y sus datos. */
+.cp-curso { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 26px; background: #fff; }
+/* Si la ficha de las guías es más alta, lo que sobra se lo queda la portada:
+   el texto y el botón no se separan. */
+.cp-curso-portada { position: relative; flex: 1 0 auto; aspect-ratio: 1600 / 500; background: #fde0e0; }
+.cp-curso-portada img { object-fit: cover; object-position: 100% 50%; }
+/* La etiqueta, sobre la portada (su mitad izquierda va libre), como en /cursos. */
+.cp-curso-tipo { position: absolute; top: 0.9rem; left: 0.9rem; margin: 0; }
+.cp-curso-cuerpo { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.3rem, 2.8cqi, 1.9rem); }
+.cp-curso-sub { margin: 0.5rem 0 0; color: #38345c; font-size: 1.1rem; line-height: 1.45; text-wrap: pretty; }
+.cp-curso-datos { display: flex; flex-wrap: wrap; align-self: stretch; gap: 0.4rem 0; margin: 1.2rem 0 1.4rem; padding: 0.9rem 0 0; border-top: 1px solid #d9d6ea; list-style: none; color: #38345c; }
+.cp-curso-datos li { padding: 0 1.2rem; border-left: 1px solid #d9d6ea; }
+.cp-curso-datos li:first-child { padding-left: 0; border-left: 0; }
+.cp-curso-datos b { color: #1d1b33; font-family: var(--letra-titular); font-size: 1.3rem; font-weight: 800; letter-spacing: -0.03em; }
+.cp-curso-acciones { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; }
+.cp-curso-nota { margin: 1rem 0 0; color: #5d5a75; font-size: 0.98rem; line-height: 1.45; }
+.cp-curso-nota a { white-space: nowrap; }
+
+/* Las guías: una ficha en tinta, con una fila por guía. */
+.cp-guias { display: flex; flex-direction: column; padding: clamp(1.3rem, 2.8cqi, 1.9rem); border-radius: 26px; background: #1d1b33; color: #fff; }
+.cp-guias-sub { margin: 0.4rem 0 0.9rem; color: #cbc5ef; }
+.cp-guias-lista { flex: 1; margin: 0 0 1.3rem; padding: 0; list-style: none; }
+.cp-guias-lista li { border-top: 1px solid #45416b; }
+.cp-guia { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 1rem; padding: 0.85rem 0; color: inherit; text-decoration: none; }
+.pb-main .cp-guias :is(a, button):focus-visible { outline-color: var(--amarillo); }
+/* Solo el dibujo de la portada, que va siempre en su mitad derecha. */
+.cp-guia-portada.guia-portada { width: 72px; height: 72px; aspect-ratio: auto; border-radius: 12px; background: #fff; }
+.cp-guia .guia-portada-img { object-position: 100% 50%; scale: 1.3; transform-origin: 100% 50%; }
+.cp-guia-texto { display: grid; gap: 0.15rem; min-width: 0; line-height: 1.35; }
+.cp-guia-texto strong { font-family: var(--letra-titular); font-size: 1.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; transition: color 0.15s; }
+.cp-guia:hover strong { color: var(--amarillo); }
+.cp-guia-texto small { color: #cbc5ef; font-size: 0.95rem; font-weight: 700; }
+
+/* Por debajo de 1.200 px los cinco veredictos no caben en fila: van uno
+   debajo de otro, con su umbral a la derecha. */
+@media (max-width: 1199px) {
+  .cp-niveles { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 0; }
+  .cp-niveles li { grid-row: auto; grid-template-rows: none; grid-template-columns: 13.5rem minmax(0, 1fr) auto; justify-items: stretch; align-items: center; gap: 0.4rem 1.2rem; padding: 0.85rem 0; border-left: 0; border-bottom: 1px solid #d9d6ea; }
+  .cp-niveles .cp-sello { justify-self: start; }
+  .cp-nivel-desc { order: 2; }
+  .cp-nivel-umbral { order: 3; text-align: right; }
+  .cp-niveles-nota { margin-top: 0.8rem; }
+}
+
+/* En los portátiles estrechos la columna de los datos mide unos 300 px:
+   «55.5B (XRP)» necesita la letra un punto más pequeña. Y la blanca, más
+   estrecha, se aprieta un poco: con el veredicto y la conclusión más largos
+   sigue sin pasar del alto de la de los datos. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .pb-main .cp-teclas .tecla { padding-inline: 4px; font-size: 0.88rem; }
+  .cp-detalle { gap: 0.85rem; padding-bottom: 1.3rem; }
+  .cp-moneda { min-height: 38px; }
+  .cp-conclusion { padding-top: 0.85rem; }
+}
+
+/* ══ LA TABLETA ══ La calculadora, en una columna: la lectura arriba, los dos
+   campos uno al lado del otro y el detalle debajo. */
+@media (max-width: 1023px) {
+  .cp-calc { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "lectura" "datos" "detalle"; }
+  .cp-lectura { padding-bottom: 1.5rem; }
+  .cp-campos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cp-detalle { padding-top: 1.5rem; }
+  /* En una columna, el pie de los datos solo sale si avisa de lo que queda. */
+  .cp-datos-pie { min-height: 0; margin-top: 0; }
+  .cp-datos-pie--fuente { display: none; }
+  .cp-porque, .cp-cuenta, .cp-sigue { grid-template-columns: minmax(0, 1fr); }
+  .cp-cuenta .pb-registro { justify-self: start; }
+}
+
+/* ══ EL MÓVIL ══ */
+@media (max-width: 719px) {
+  /* El titular, en dos líneas: la pregunta, en la suya. La más larga
+     («Predicción de precio:») entra entera. */
+  .pb-h1.cp-h1 { font-size: min(2.3rem, 9.3cqi); }
+  .cp-h1 span { display: block; }
+  .cp-cab { margin-bottom: 1.2rem; }
+  .cp-cab .pb-lead { margin-top: 0.6rem; font-size: 1.04rem; }
+  .cp-calc { border-radius: 20px; }
+  .cp-lectura { padding: 1.2rem 1.15rem 1.25rem; }
+  /* La lectura mide lo mismo vacía que con resultado: va encima de los campos
+     y, si creciera al teclear, los empujaría bajo el teclado. Por eso reserva
+     dos líneas para la frase y deja el veredicto en su sello. */
+  .cp-lectura-frase { display: flex; align-items: flex-end; min-height: 2.7em; }
+  .cp-veredicto { min-height: 2.7em; margin-top: 0.7rem; }
+  .cp-veredicto-desc { display: none; }
+  .cp-conclusion-desc { display: inline; }
+  .cp-datos { gap: 1.2rem; padding: 1.3rem 1.15rem 1.4rem; }
+  .cp-campos { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .cp-input { height: 56px; }
+  /* La primera columna, más ancha: «55.5B (XRP)» es la tecla más larga. */
+  .cp-teclas:not(.cp-teclas--dos) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .pb-main .cp-teclas .tecla { padding-inline: 4px; }
+  .cp-detalle { padding: 1.3rem 1.15rem 1.4rem; }
+  /* El título y la tecla, en una línea; la hora, debajo del título. La tecla
+     se queda en su icono (su nombre lo lleva en `aria-label`): con la palabra,
+     el título no cabía en una línea. */
+  .cp-mercado-cab { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .cp-mercado-hora { grid-area: 2 / 1; margin: 0; text-align: left; }
+  .cp-actualizar { grid-area: 1 / 2 / 3 / 3; }
+  .pb-main .tecla.cp-actualizar { width: 44px; height: 44px; padding: 0; }
+  .cp-actualizar-texto { display: none; }
+
+  /* Cada moneda, en dos líneas: arriba, su nombre y lo que sería tu objetivo;
+     debajo, el precio, el cambio y la capitalización. */
+  .cp-cols { display: none; }
+  .cp-monedas { margin-top: 0.7rem; border-top: 2px solid #1d1b33; }
+  .cp-moneda { grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: "nombre nombre veces" "precio cambio cap"; gap: 0.15rem 0.7rem; padding: 0.65rem 0; }
+  .cp-moneda-nombre { grid-area: nombre; }
+  .cp-moneda-veces { grid-area: veces; }
+  .cp-moneda-precio { grid-area: precio; }
+  .cp-moneda-cambio { grid-area: cambio; }
+  .cp-moneda-cap { grid-area: cap; }
+  .cp-moneda > .cp-moneda-precio, .cp-moneda > .cp-moneda-cambio { text-align: left; }
+  .cp-moneda-rotulo { display: inline; }
+  .cp-moneda-nada { display: none; }
+  .cp-moneda-cargando { grid-column: 1 / -1; }
+
+  .cp-prosa p { font-size: 1.08rem; }
+  .cp-ejemplo, .cp-curso, .cp-guias { border-radius: 20px; }
+  .cp-ejemplo figcaption strong { font-size: 1.3rem; }
+  .cp-suma > div { flex-direction: column; align-items: flex-start; }
+  .cp-suma dd { font-size: 1.6rem; }
+  .cp-suma-total dd { font-size: 2.2rem; }
+  .cp-ejemplo > p { text-align: left; }
+  .cp-pasos { grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; }
+  .cp-lee-cab { flex-direction: column; align-items: stretch; }
+  /* Cada veredicto, apilado: el sello, su umbral y lo que quiere decir. Con el
+     umbral a la derecha, los dos más largos se partían en dos líneas. */
+  .cp-niveles li { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; padding: 1rem 0; }
+  .cp-nivel-umbral { order: 0; text-align: left; }
+  .cp-nivel-desc { order: 0; }
+  .cp-lee-cab .tecla { display: flex; }
+  /* El dibujo llena la portada: la etiqueta baja, encima del título. */
+  .cp-curso-portada { aspect-ratio: 1600 / 600; }
+  .cp-curso-tipo { position: static; margin-bottom: 0.7rem; }
+  .cp-curso-acciones { align-self: stretch; }
+  .cp-curso-acciones .tecla { flex: 1 1 100%; }
+  /* Los datos del curso, en tres columnas: la cifra encima de su nombre. */
+  .cp-curso-datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cp-curso-datos li { padding: 0 0 0 0.9rem; line-height: 1.25; }
+  .cp-curso-datos b { display: block; font-size: 1.5rem; line-height: 1.1; }
+}
+
+/* Los teléfonos más estrechos (320 px): todo un punto más pequeño. */
+@media (max-width: 359px) {
+  .pb-main .cp-teclas .tecla { font-size: 0.82rem; }
+  /* Lo que se ha entendido ya lo dice la frase de la lectura: aquí partía el
+     rótulo en dos líneas. Y en la escala, los dos cortes se pisaban. */
+  .cp-campo-lectura, .cp-medidor-corte--1 { display: none; }
+  .cp-moneda { column-gap: 0.45rem; font-size: 0.9rem; }
+  .cp-moneda-veces b { font-size: 1rem; }
+  .cp-mercado-tit { font-size: 1.1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pc-gira,
-  .pc-veredicto { animation: none; }
-  .pc-medidor-marca,
-  .pc-visor { transition: none; }
+  .cp-medidor-marca, .cp-terminos a, .cp-guia-texto strong { transition: none; }
+  .cp-gira { animation: none; }
 }
-

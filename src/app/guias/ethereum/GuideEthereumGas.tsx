@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Tecla from "@/components/cuaderno/Tecla";
-import { Fuel } from "lucide-react";
+import BotonGuia from "@/components/guias/BotonGuia";
 import Practica from "@/components/guias/Practica";
 
 /**
@@ -35,21 +34,20 @@ export default function GuideEthereumGas() {
   const enEuros = enEth * limpiar(precio, 1_000_000);
 
   return (
-    <Practica titulo="Calculadora de comisiones" icono={<Fuel size={18} strokeWidth={2.4} />}>
+    <Practica titulo="Calculadora de comisiones">
     <div className="eth-gas">
 
       <div className="eth-gas-ops" role="group" aria-label="Operación">
         {OPERACIONES.map((o) => (
-          <Tecla
+          <BotonGuia
             key={o.id}
-            tamano="peq"
-            color={o.id === operacion ? "cielo" : "blanca"}
+            tipo="opcion"
             aria-pressed={o.id === operacion}
             onClick={() => setOperacion(o.id)}
           >
             {o.nombre}
             <small>{num(o.gas, 0)} de gas</small>
-          </Tecla>
+          </BotonGuia>
         ))}
       </div>
 

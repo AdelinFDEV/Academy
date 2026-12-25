@@ -1,66 +1,85 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
+import { Crown, Image as ImageIcon } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import {
-  ArrowRight, ShieldCheck, NotebookPen, BarChart3, Search,
-  LineChart, Check, X,
-  Camera, HeartPulse,
-  Smile, Meh, Plus, BookHeart, MapPin, Paperclip, PenLine, Image as ImageIcon,
-} from "lucide-react";
 import SiteNav from "@/components/SiteNav";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
-import { webAppSchema } from "@/lib/schema";
-import { MILESTONES, VIVIR_MAX_RED, VIVIR_MIN_OPS, VIVIR_MONTHS } from "@/components/trading/tjStats";
-import { PREMIUM_PRICE_EUR, precioEur } from "@/lib/stripe";
-import Tecla from "@/components/cuaderno/Tecla";
-import TeclaPremium from "@/components/cuaderno/TeclaPremium";
-import SimboloEstudio from "@/components/cuaderno/SimboloEstudio";
+import Tecla, { type TamanoTecla } from "@/components/cuaderno/Tecla";
+import BotonPremium from "@/components/pub/BotonPremium";
 import TarjetaPremium from "@/components/TarjetaPremium";
+import { animoInfo } from "@/components/trading/tjDias";
+import { factorStr, pctStr, rStr, ratioStr } from "@/components/trading/tjFormat";
+import {
+  MILESTONES, RISK_LIMIT_PCT, VIVIR_MAX_RED, VIVIR_MIN_OPS, VIVIR_MONTHS,
+  accountContext, computeStats, equitySeries, maxDrawdown,
+  type Direction, type Trade, type TradeResult,
+} from "@/components/trading/tjStats";
 import { INSTAGRAM_DM_URL } from "@/lib/contacto";
-import { InstagramIcon } from "@/components/SocialLinks";
-import InfoSuperHito from "./InfoSuperHito";
-import { SUPERHITO_PEGATINA } from "@/lib/logros";
-import Image from "next/image";
+import { formatoES } from "@/lib/formato";
+import { herramienta } from "@/lib/herramientas";
+import { PREGUNTAS_FRECUENTES } from "@/lib/preguntas-frecuentes";
+import { webAppSchema } from "@/lib/schema";
+import { PREMIUM_PRICE_EUR, precioEur } from "@/lib/stripe";
+import "@/components/pub/pub.css";
 import "../ficha.css";
 import "./diario.css";
 
 /**
- * Ficha pública del Diario de Trading — punto 13 del plan SEO.
+ * La ficha de venta del Diario de Trading (punto 13 del plan SEO).
  *
- * Hecha para vender: una hoja del diario en la cabecera, una sección para el
- * riesgo y la ejecución, otra para las sensaciones, el SÚPER HITO como
- * protagonista y la llamada a suscribirse en la cabecera, en el súper hito y en
- * el cierre (la barra fija del móvil se quitó el 17-11-2026: el admin no quiere
- * nada anclado al hacer scroll). Lo común con la ficha del Portfolio sigue en
- * `../ficha.css`; lo propio de esta, en `./diario.css`.
+ * Rehecha desde cero el 25-12-2026 en el estilo de las páginas públicas
+ * (ESTILO-PUBLICO.md), hermana de la del Portfolio (../portfolio/page.tsx):
+ * franjas a todo el ancho, titulares en dos colores, líneas finas y ningún
+ * dibujo. Es UNA página para todo el mundo; lo único que cambia según quién
+ * mira son las llamadas a la acción:
+ *  · sin sesión o sin Premium → el botón de Premium, con el precio al lado
+ *    (y, sin sesión, entrar o la cuenta gratis como salidas discretas);
+ *  · ya Premium → el botón que abre el diario.
+ *
+ * Seis franjas, de arriba abajo:
+ *  1. Hero (tinta): qué es, el botón y, al lado, la cuenta de un vistazo.
+ *  2. Lo que apuntas y lo que te devuelve (lila): una operación y el
+ *     calendario, uno al lado de otro, y la llamada de mitad de página.
+ *  3. Qué es un diario de trading y qué cambia al llevarlo (blanco): la
+ *     definición y sin él frente a con él; al lado, una ficha con para quién
+ *     es, qué no es y la guía gratuita para quien prefiere un Excel.
+ *  4. Lo que mide además del P&L (azul, el color de la pieza): riesgo y
+ *     ejecución, el ánimo, cada periodo frente al anterior, los hitos y, en
+ *     su ficha, el súper hito con sus reglas.
+ *  5. Preguntas frecuentes (blanco): las que declara el JSON-LD, todas, y
+ *     detrás la de Premium sobre quién ve tu diario.
+ *  6. La tarjeta Premium (lila).
  *
  * Escrita sobre lo que la herramienta hace DE VERDAD, revisado en
  * `src/components/TradingJournal.tsx` y `src/components/trading/`: capital
- * inicial, diez estadísticas, curva de capital y drawdown, rendimiento por
- * periodo, calendario, desglose por par/estrategia/dirección/día/hora, riesgo
- * y ejecución en múltiplos de R (`TjAnalysis.tsx`), sensaciones por día (ánimo
- * y nota, `tjDias.ts` y `TjEmotions.tsx`), capturas de antes y después
- * (`TjCapturas.tsx`), filtros, hitos con niveles y el súper hito «Conseguiste
- * vivir del trading» (`tjStats.ts`: sus reglas salen de las mismas constantes,
- * para que no se desincronicen).
+ * inicial; cada operación en pasos (`TjTradeForm.tsx`: el activo, la
+ * dirección, el plan, cómo acabó, el porqué, el gráfico y tu cabeza; los tres
+ * últimos, opcionales); el resumen (`TjSummary.tsx`), el calendario por mes o
+ * por año y en dólares o en R (`TjCalendar.tsx`), la curva de capital y su
+ * drawdown (`TjCharts.tsx`), el análisis con riesgo y ejecución y el desglose
+ * por par, estrategia, dirección, día y hora (`TjAnalysis.tsx`,
+ * `TjBreakdown.tsx`), el ánimo y la nota de cada día cruzados con el resultado
+ * (`tjDias.ts`, `TjEmotions.tsx`), las capturas de antes y después
+ * (`TjCapturas.tsx`) y los hitos con niveles y el súper hito (`tjStats.ts`:
+ * sus reglas y su número salen de las mismas constantes). Si cambian, repasa
+ * esta página.
  *
- * **El diario calcula y enseña; no avisa ni interpreta.** No hay avisos,
- * consejos ni lecturas automáticas de los datos: no los anuncies.
+ * **Lo que NO se anuncia, porque no existe:** avisos, consejos ni señales; un
+ * diario «con IA»; «retos»; conexión con exchanges ni importación; y el
+ * «diario tradicional» con fotos y lugares (TAREAS.md, 00j: sigue por
+ * construir). Del día solo se apuntan el ánimo y una nota, y así se dice.
  *
- * **Hitos, no retos.** No hay "retos" (objetivos que se aceptan o se
- * proponen): no los anuncies.
+ * **Las muestras llevan el rótulo «Ejemplo».** El diario es de cada usuario:
+ * no hay datos reales que enseñar. Salen de dieciséis operaciones inventadas
+ * (`OPS`), pero sus cifras NO están escritas a mano: se calculan con las
+ * mismas funciones que usa el diario (`computeStats`, `equitySeries`,
+ * `maxDrawdown`, `accountContext`), así que cuadran como cuadran las de
+ * verdad.
  *
- * Las maquetas (hoja, ventana del panel, riesgo y ejecución, ánimos, racha del
- * súper hito) son decorativas (`aria-hidden`): el diario es de cada usuario,
- * así que no hay datos reales que enseñar. Sin rótulo de «ejemplo» por
- * decisión del admin (04-11-2026); las cifras son redondas y no se atribuyen a
- * nadie.
- *
- * Estilo «Cuaderno de estudio» desde el 17-11-2026 (ESTILO.md): el Diario es
- * azul; Premium y el pago, naranja; los hitos, amarillo (logros). Todos los
- * botones son `<Tecla>`. Los hitos salen de `MILESTONES` (tjStats.ts): ni la
- * lista ni la cuenta se escriben a mano.
+ * Sin descargo propio (19-11-2026, pedido por el admin): ya lo cubre el aviso
+ * de riesgo del pie.
  */
 // Título y descripción (10-11-2026): delante, lo que se busca.
 const DESCRIPCION =
@@ -74,17 +93,105 @@ export const metadata: Metadata = {
 
 // El precio sale de la misma constante que cobra Stripe: nunca a mano.
 const PRECIO = precioEur(PREMIUM_PRICE_EUR);
-const PRECIO_DIA = precioEur(Math.round((PREMIUM_PRICE_EUR / 30) * 100) / 100);
+
+/** La herramienta, para quien ya la tiene. Del catálogo, que es la fuente única. */
+const ABRIR = herramienta("diario").premiumHref ?? "/dashboard/trading";
 
 /** Los hitos con niveles, de la misma lista que usa el diario (sin el súper hito). */
-const HITOS = MILESTONES.filter((m) => m.group !== "leyenda").map((m) => m.title);
+const HITOS = MILESTONES.filter((m) => m.group !== "leyenda");
 
-/** Lo que trae, en una línea, bajo el botón de la cabecera. */
-const INCLUYE_CORTO = ["10 estadísticas", "Riesgo y ejecución", "Sensaciones", `${HITOS.length} logros + el súper hito`];
+/* ── Las operaciones de EJEMPLO ───────────────────────────────────────────
+   Un mes inventado de una cuenta inventada: no son de nadie, y así se
+   rotulan. Lo único escrito a mano es esto (qué se operó, el plan y cómo
+   acabó); todas las cifras de las muestras se calculan a partir de aquí con
+   las funciones del diario. Acierta menos de la mitad y aun así gana: es
+   justo lo que un win rate solo no cuenta. */
+interface OperacionEjemplo {
+  /** Día del mes de ejemplo (un mes de cuatro semanas que empieza en lunes). */
+  dia: number;
+  par: string;
+  dir: Direction;
+  riesgo: number;
+  objetivo: number;
+  res: TradeResult;
+  /** El P&L real, si se cerró distinto al plan. */
+  real?: number;
+  estrategia: string;
+}
 
-/** La racha de la maqueta del súper hito: 9 meses válidos (uno en rojo) y 3 por llegar. */
-const RACHA: ("ok" | "red" | "pend")[] = ["ok", "ok", "ok", "red", "ok", "ok", "ok", "ok", "ok", "pend", "pend", "pend"];
+const OPS: OperacionEjemplo[] = [
+  { dia: 1, par: "BTC/USDT", dir: "long", riesgo: 50, objetivo: 100, res: "win", estrategia: "Ruptura" },
+  { dia: 2, par: "ETH/USDT", dir: "long", riesgo: 50, objetivo: 100, res: "loss", estrategia: "Retroceso" },
+  { dia: 4, par: "SOL/USDT", dir: "short", riesgo: 40, objetivo: 80, res: "loss", estrategia: "Ruptura" },
+  { dia: 5, par: "BTC/USDT", dir: "long", riesgo: 50, objetivo: 120, res: "win", real: 84, estrategia: "Ruptura" },
+  { dia: 8, par: "BTC/USDT", dir: "short", riesgo: 50, objetivo: 100, res: "loss", estrategia: "Retroceso" },
+  { dia: 10, par: "ETH/USDT", dir: "long", riesgo: 50, objetivo: 100, res: "win", estrategia: "Ruptura" },
+  { dia: 11, par: "SOL/USDT", dir: "long", riesgo: 40, objetivo: 80, res: "loss", real: -52, estrategia: "Retroceso" },
+  { dia: 12, par: "BTC/USDT", dir: "long", riesgo: 50, objetivo: 125, res: "win", estrategia: "Ruptura" },
+  { dia: 15, par: "ETH/USDT", dir: "short", riesgo: 50, objetivo: 100, res: "breakeven", estrategia: "Retroceso" },
+  { dia: 17, par: "BTC/USDT", dir: "long", riesgo: 60, objetivo: 150, res: "win", real: 108, estrategia: "Ruptura" },
+  { dia: 18, par: "SOL/USDT", dir: "long", riesgo: 40, objetivo: 100, res: "loss", estrategia: "Ruptura" },
+  { dia: 20, par: "ETH/USDT", dir: "long", riesgo: 50, objetivo: 100, res: "loss", estrategia: "Retroceso" },
+  { dia: 22, par: "BTC/USDT", dir: "long", riesgo: 50, objetivo: 120, res: "win", estrategia: "Ruptura" },
+  { dia: 24, par: "ETH/USDT", dir: "short", riesgo: 50, objetivo: 100, res: "loss", estrategia: "Retroceso" },
+  { dia: 25, par: "BTC/USDT", dir: "long", riesgo: 50, objetivo: 110, res: "win", real: 88, estrategia: "Ruptura" },
+  { dia: 26, par: "SOL/USDT", dir: "short", riesgo: 40, objetivo: 80, res: "loss", estrategia: "Ruptura" },
+];
 
+/** El capital inicial de la cuenta de ejemplo, en dólares. */
+const CAPITAL = 5000;
+/** Los días del mes de ejemplo: cuatro semanas justas. */
+const DIAS_MES = 28;
+
+/** Las mismas operaciones, con la forma que entienden las funciones del diario. */
+const EJEMPLO: Trade[] = OPS.map((o, i) => {
+  // Como en el diario: sin P&L real, el resultado es el del plan (el objetivo o −el riesgo).
+  const plan = o.res === "win" ? o.objetivo : o.res === "loss" ? -o.riesgo : 0;
+  // La fecha solo sirve para ordenarlas: no es un día de verdad.
+  const fecha = `2000-01-${String(o.dia).padStart(2, "0")}T12:00:00.000Z`;
+  return {
+    id: `ejemplo-${i}`, date: fecha, created_at: fecha, pair: o.par, direction: o.dir,
+    risk_amount: o.riesgo, expected_gain: o.objetivo, pnl: o.real ?? plan, real_pnl: o.real ?? null,
+    result: o.res, strategy: o.estrategia, notes: null,
+  };
+});
+
+// Las cuentas, con las funciones del diario.
+const CUENTA = computeStats(EJEMPLO);
+const CURVA = equitySeries(EJEMPLO, CAPITAL);
+const CAIDA = maxDrawdown(CURVA);
+const CONTEXTO = accountContext(EJEMPLO, CAPITAL);
+const CAPITAL_HOY = CAPITAL + CUENTA.totalPnl;
+
+/* La curva de capital, en tantos por ciento del recuadro (con aire arriba y
+   abajo para que el trazo no se corte): el dibujo se estira al ancho y al
+   alto que le dé el CSS. */
+const CURVA_MIN = Math.min(...CURVA.map((p) => p.equity));
+const CURVA_MAX = Math.max(...CURVA.map((p) => p.equity));
+const cx = (i: number) => +((i * 100) / (CURVA.length - 1)).toFixed(2);
+const cy = (v: number) => +(90 - ((v - CURVA_MIN) / (CURVA_MAX - CURVA_MIN)) * 80).toFixed(2);
+const CURVA_LINEA = CURVA.map((p, i) => `${cx(i)},${cy(p.equity)}`).join(" ");
+
+/* El calendario del mes de ejemplo: el resultado de cada día operado. */
+const POR_DIA = new Map(EJEMPLO.map((t, i) => [OPS[i].dia, t.pnl]));
+const DIAS_VERDES = EJEMPLO.filter((t) => t.pnl > 0).length;
+
+/* La operación que se enseña paso a paso: una ganadora cerrada antes del
+   objetivo, para que se vea la diferencia entre el plan y lo que pasó. */
+const N_MUESTRA = OPS.findIndex((o) => o.real != null && o.real > 0);
+const OP = EJEMPLO[N_MUESTRA];
+const OP_RIESGO_PCT = CONTEXTO.get(OP.id)?.riskPct ?? null;
+/** El ánimo de ese día, con el nombre que le da el diario. */
+const OP_ANIMO = animoInfo(3).label;
+/* La nota de ese día. Cuenta lo mismo que las cifras de la muestra: una
+   ruptura, cerrada antes del objetivo, un viernes (el día 5 del mes de
+   ejemplo). Si cambia la operación que se enseña, se reescribe con ella. */
+const OP_NOTA = "Esperé a la ruptura. Cerré antes del objetivo para no dejarla abierta el fin de semana.";
+
+/** Cómo va la racha del súper hito, dibujada: los meses que caben en rojo, repartidos. */
+const MESES_ROJOS = new Set([Math.floor(VIVIR_MONTHS / 3), Math.floor((VIVIR_MONTHS * 2) / 3)].slice(0, VIVIR_MAX_RED));
+
+/** Lo que pasa sin diario, frente a lo que se ve con él. */
 const COMPARA: { otros: string; aqui: string }[] = [
   { otros: "«Voy más o menos bien»", aqui: "Tu P&L medio, en una cifra" },
   { otros: "Recuerdas los aciertos, olvidas las pérdidas", aqui: "Todas las operaciones, también las malas" },
@@ -93,13 +200,8 @@ const COMPARA: { otros: string; aqui: string }[] = [
   { otros: "No sabes si cumples tu propio plan", aqui: "Lo planeado frente a lo que pasó, medido" },
 ];
 
-const NO_ES = [
-  "No opera por ti",
-  "No se conecta a ningún exchange",
-  "No te dice qué comprar",
-  "No importa tu histórico",
-];
-
+/* Las preguntas que declara el JSON-LD (FAQPage): todas se ven en la página,
+   con el mismo texto. Si se toca una, cambia en los dos sitios a la vez. */
 const FAQ = [
   {
     q: "¿Qué es un diario de trading?",
@@ -139,60 +241,61 @@ const FAQ = [
   },
 ];
 
-function Cta({ premium, grande = false, texto = "Empezar mi diario" }: { premium: boolean; grande?: boolean; texto?: string }) {
-  if (premium) {
-    return (
-      <Tecla href="/dashboard/trading" color="azul" tamano={grande ? "grande" : "normal"}>
-        Abrir mi diario
-        <ArrowRight size={18} strokeWidth={2.6} aria-hidden="true" />
-      </Tecla>
-    );
-  }
-  // /api/checkout manda primero al registro si no hay sesión y vuelve solo
-  // al pago (ver su ruta): un paso menos que pasar por /premium.
-  return (
-    <TeclaPremium tamano={grande ? "grande" : "normal"}>{texto}</TeclaPremium>
-  );
+/**
+ * La pregunta de Premium que también se hace aquí. Sale de la fuente única
+ * (preguntas-frecuentes.ts) para que diga lo mismo que en /premium; si allí
+ * se retira, aquí deja de salir.
+ */
+const DE_PREMIUM = ["¿Mi diario lo ve alguien más?"];
+
+/** Un importe en dólares, sin decimales: «5.353 $». */
+function dolares(n: number): string {
+  return `${formatoES(Math.abs(n), { maximumFractionDigits: 0 })} $`;
+}
+
+/** Lo mismo con su signo de verdad: «+84 $», «−50 $». */
+function conSigno(n: number): string {
+  return `${n > 0 ? "+" : n < 0 ? "−" : ""}${dolares(n)}`;
+}
+
+/** Un porcentaje que no se parte entre la cifra y su signo al saltar de línea. */
+function sinCorte(texto: string): string {
+  return texto.replace(" %", "\u00A0%");
+}
+
+/** Verde si suma, coral si resta; a cero, sin color. */
+function tono(n: number): string {
+  return n > 0 ? "ht-sube" : n < 0 ? "ht-baja" : "";
 }
 
 /**
- * La cabecera: el súper hito, a lo grande (19-11-2026, pedido por el admin;
- * sustituye a la hoja del diario). Una medalla dorada colgada con su cinta,
- * «Conseguiste vivir del trading», la racha de doce meses a medio camino y
- * las tres reglas. Decorativa: la racha es una maqueta (`RACHA`), no de nadie;
- * las reglas reales están en la sección del súper hito, más abajo.
+ * La llamada a la acción, la misma en el hero y a mitad de página. Quien ya es
+ * Premium abre la herramienta; el resto ve el botón de Premium con el precio
+ * al lado. /api/checkout manda primero al registro si no hay sesión y vuelve
+ * solo al pago: un paso menos que pasar por /premium.
  */
-function SuperHitoCabecera() {
-  return (
-    <div className="dj-sh">
-      {/* La «i»: abre la explicación exacta del logro (lo único interactivo). */}
-      <InfoSuperHito meses={VIVIR_MONTHS} minOps={VIVIR_MIN_OPS} maxRojo={VIVIR_MAX_RED} />
-      <div className="dj-sh-dibujo" aria-hidden="true">
-      <span className="dj-sh-cinta" />
-      <span className="dj-sh-medalla"><Image src={SUPERHITO_PEGATINA} alt="" width={240} height={254} className="dj-sh-medalla-dibujo" draggable={false} /></span>
-      <span className="dj-sh-kicker">Súper hito</span>
-      <span className="dj-sh-titulo">Conseguiste <span>vivir del trading</span></span>
-      <span className="dj-sh-mano">el logro más difícil del diario</span>
-
-      <span className="dj-sh-racha">
-        <span className="dj-sh-racha-cab"><span>Tu racha</span><b>9 <i>de {VIVIR_MONTHS} meses</i></b></span>
-        <span className="dj-sh-meses">
-          {RACHA.map((m, i) => (
-            <span key={i} className={`es-${m}`}>
-              {m === "ok" ? <Check size={13} strokeWidth={3.4} /> : m === "red" ? <X size={12} strokeWidth={3.4} /> : null}
-            </span>
-          ))}
-        </span>
-      </span>
-
-      <span className="dj-sh-reglas">
-        <span><b>{VIVIR_MONTHS}</b> meses seguidos</span>
-        <span><b>{VIVIR_MIN_OPS}+</b> operaciones al mes</span>
-        <span><b>{VIVIR_MAX_RED}</b> en rojo como mucho</span>
-      </span>
-
-      <span className="dj-sh-postit">y es tuyo para siempre</span>
+function Compra({ premium, tamano = "normal", nota = false }: {
+  premium: boolean;
+  tamano?: TamanoTecla;
+  /** A quien ya es Premium, la línea que se lo recuerda (en el hero; a mitad de página ya lo dice el texto). */
+  nota?: boolean;
+}) {
+  if (premium) {
+    return (
+      <div className="ht-compra">
+        <Tecla href={ABRIR} color="amarillo" tamano={tamano}>Abrir mi diario</Tecla>
+        {/* «Va incluido», no «entra en»: en singular se leía como una orden. */}
+        {nota && <p className="ht-precio"><small>Ya lo tienes: va incluido en tu suscripción.</small></p>}
       </div>
+    );
+  }
+  return (
+    <div className="ht-compra">
+      <BotonPremium tamano={tamano} />
+      <p className="ht-precio">
+        <strong>{PRECIO}</strong> <span>al mes</span>
+        <small>Sin permanencia. Cancelas cuando quieras.</small>
+      </p>
     </div>
   );
 }
@@ -207,8 +310,14 @@ export default async function FichaDiarioPage() {
   const role = profile?.role ?? "free";
   const isPremium = role === "premium" || role === "admin";
 
+  // Las que declara el JSON-LD y, detrás, la de Premium que también se hace aquí.
+  const preguntas: { q: string; a: ReactNode }[] = [
+    ...FAQ,
+    ...DE_PREMIUM.flatMap((q) => PREGUNTAS_FRECUENTES.filter((f) => f.q === q)),
+  ];
+
   return (
-    <div className="blog-page fh-pagina">
+    <div className="blog-page pb">
       <JsonLd
         data={[
           webAppSchema({
@@ -230,369 +339,472 @@ export default async function FichaDiarioPage() {
 
       <SiteNav user={!!user} isPremium={isPremium} isAdmin={role === "admin"} />
 
-      <main className="fh fh-c-azul dj">
-        {/* Sin «Inicio › Diario de Trading» (19-11-2026, pedido por el admin);
-            con él se fue su JSON-LD: no se declara lo que no se ve. */}
+      <main className="pb-main ht ht--azul dt">
+        {/* ── 1 · El hero: qué es, el botón y, al lado, la cuenta de un vistazo ── */}
+        <section className="pb-franja pb-franja--tinta pb-franja--hero" aria-labelledby="dt-titulo">
+          <div className="pb-in">
+            <div className="ht-hero">
+              <div className="ht-hero-texto">
+                <p className="ht-sello">
+                  <Crown size={14} strokeWidth={2.4} fill="currentColor" aria-hidden="true" /> Premium
+                </p>
+                {/* Tres líneas fijas: cada una entra entera en su columna (ficha.css). */}
+                <h1 id="dt-titulo" className="pb-h1 ht-titulo">
+                  <span className="ht-linea">Diario de Trading:</span>{" "}
+                  <span className="ht-linea pb-color">tú apuntas,</span>{" "}
+                  <span className="ht-linea pb-color">él hace las cuentas</span>
+                </h1>
+                <p className="pb-lead">
+                  Apunta cada operación con su plan, su resultado y cómo estabas ese día. El diario calcula
+                  tu <Link href="/glosario/win-rate" className="pb-enlace">win rate</Link>, tu curva de capital,
+                  tu <Link href="/glosario/drawdown" className="pb-enlace">drawdown</Link> y dónde ganas y dónde
+                  pierdes.
+                </p>
 
-        {/* ── Cabecera: la promesa, el botón y la hoja del diario ── */}
-        <section className="fh-hero dj-hero">
-          {/* Solo en el ordenador (19-11-2026, pedido por el admin): garabatos
-              de tomar notas y de estadísticas detrás de la cabecera. */}
-          {/* Solo en el ordenador (19-11-2026): una flecha roja a mano del
-              título al súper hito, con «¿Lo conseguirás?». */}
-          <span className="dj-hero-reto" aria-hidden="true">
-            <span className="dj-hero-reto-texto">¿Lo conseguirás?</span>
-            <SimboloEstudio tipo="flecha" color="coral" giro={-22} tamano={130} semilla={41} retraso={500} />
-          </span>
-          <span className="dj-hero-garabatos" aria-hidden="true">
-            <svg className="dj-hg dj-hg--libreta" viewBox="0 0 60 70"><path d="M12.4 6.2c12.6-.4 25.6.3 38-.2.5 19.4-.3 39.2.3 58.6-12.6.4-25.4-.2-38 .2-.4-19.6.2-39-.3-58.6zM6.4 14.2c3.8-.2 7.4.1 11.2-.1M6.2 26.6c3.8-.3 7.6.2 11.4-.1M6.6 39.2c3.6-.2 7.4.2 11.2-.1M6.4 51.6c3.8-.2 7.6.2 11.4-.1M24.6 18.4c6.8-.3 13.6.2 20.2-.1M24.4 28.6c5.4-.2 10.8.3 16.2 0M24.8 38.8c6.4-.3 12.6.2 18.8-.1" /></svg>
-            <svg className="dj-hg dj-hg--lapiz" viewBox="0 0 60 60"><path d="M9.6 50.8l3.1-11.9L41.3 9.7c2.6-2.3 6.2-1.8 8.6.9 2.4 2.7 2.2 6.1-.4 8.6L21.1 47.9zM12.9 38.6c3.4.2 6.7 2.9 8.1 9.1M36.6 14.2c3.7.6 7.2 3.7 8.4 8.4" /></svg>
-            <svg className="dj-hg dj-hg--barras" viewBox="0 0 70 60"><path d="M6.2 54.6c19.4-.4 39.2.3 58.4-.2M12.6 54.2c-.4-8.6.2-17.4-.2-26 3.8-.2 7.4.2 11.2-.1.3 8.8-.2 17.4.1 26.2M28.4 54.4c-.3-13.4.2-27-.2-40.4 3.8-.2 7.6.2 11.4-.1.3 13.6-.2 27 .2 40.6M44.6 54.2c-.4-18.4.3-37.2-.2-55.6 3.6-.3 7.4.2 11.2 0 .4 18.6-.2 37 .2 55.6" /></svg>
-            <svg className="dj-hg dj-hg--tarta" viewBox="0 0 60 60"><path d="M30.6 6.1c13.5-.4 24.2 10.9 23.5 24.4-.7 13-11.9 23.6-24.8 22.9C16.2 52.8 5.6 41.6 6.3 28.4 7 16 17.6 6.5 30.6 6.1zM30.2 6.6c.4 8.1-.3 16.1.2 23.9 7.8-.2 15.5.4 23.2-.1M30.4 30.4c-6.4 5.1-12.6 10.6-19.1 15.4" /></svg>
-            <svg className="dj-hg dj-hg--curva" viewBox="0 0 80 60"><path d="M5.3 50.6c8.2-7.4 13-14.7 20.4-11.6 6.6 2.8 9.4 8.3 16.1.7 7.4-8.6 13.6-21.6 30.6-32.4M58.6 6.2c4.6-.5 9.9-.9 14.5-.6.4 4.3-.2 9.2.4 13.4" /></svg>
-            <svg className="dj-hg dj-hg--check" viewBox="0 0 60 60"><path d="M7.4 9.6c3-.4 6 .2 9-.1.4 3 0 6 .3 9-3 .4-6-.2-9 .2-.3-3 .2-6-.3-9.1zM10 14l2.4 2.6 5.8-8M24 13.4c9.4-.4 18.8.3 28.2-.2M7.2 27.6c3-.3 6 .2 9-.1.3 3-.1 6 .2 9-3 .3-6-.2-9 .2-.4-3 .2-6-.2-9.1zM9.8 32.2l2.6 2.6 5.6-8.2M24.2 31.6c8.6.3 16.6-.4 24.4.2M7.2 45.4c3-.3 6 .2 9-.1.3 3-.2 6 .2 9-3 .4-6-.2-9 .2-.3-3 .2-6-.2-9.1zM24 49.6c6.4-.3 11.8.4 18.6-.2" /></svg>
-            <svg className="dj-hg dj-hg--porcentaje" viewBox="0 0 50 60"><path d="M40.3 6.4C30.6 22.4 19.4 38.6 9.6 54.1M13.4 8.2c4.4-.3 7.5 3.3 7.1 7.4-.4 4-4.2 6.6-8 5.8-3.6-.8-5.4-4.6-4.3-7.9 1-2.9 3.1-5.1 5.2-5.3zM37.2 39.4c4.3-.2 7.4 3.5 6.9 7.6-.5 3.8-4.3 6.4-8 5.6-3.6-.7-5.4-4.5-4.2-7.8 1-2.8 3-5.2 5.3-5.4z" /></svg>
-          </span>
-          <div className="fh-hero-texto">
-            {/* La cabecera, rehecha (19-11-2026, pedido por el admin): solo el
-                diario de trading, vendido como uno de los más completos; el
-                diario tradicional se presenta al final de la página. Pósit,
-                título con su frase a mano, tres apuntes, el botón y el precio. */}
-            <span className="dj-cab-posit">
-              <NotebookPen size={15} strokeWidth={2.4} aria-hidden="true" />
-              El diario de trading más completo en español
-            </span>
+                <Compra premium={isPremium} tamano="grande" nota />
 
-            <h1 className="fh-titulo dj-cab-titulo">
-              Diario de <span className="dj-cab-marca">Trading</span>
-              <span className="fh-titulo-2 dj-cab-frase">
-                Tú apuntas la operación. <span className="dj-cab-subraya">Él hace las cuentas.</span>
-              </span>
-            </h1>
+                {/* Solo para quien no ha entrado: la puerta de quien ya paga y,
+                    para quien no se decide, la cuenta gratis. */}
+                {!user && (
+                  <ul className="ht-otras">
+                    <li>
+                      ¿Ya eres Premium?{" "}
+                      <Link href={`/login?next=${encodeURIComponent(ABRIR)}`} className="pb-enlace">Inicia sesión</Link>
+                    </li>
+                    <li>
+                      ¿Aún no te decides?{" "}
+                      <Link href="/register" className="pb-enlace">Crea tu cuenta gratis</Link>
+                    </li>
+                  </ul>
+                )}
+              </div>
 
-            <ul className="dj-cab-apuntes">
-              <li className="dj-cab-apunte dj-cab-apunte--azul">
-                <span className="dj-cab-icono" aria-hidden="true"><NotebookPen size={16} strokeWidth={2.4} /></span>
-                <span>Apunta cada operación <strong>y cómo te sentías</strong>.</span>
-              </li>
-              <li className="dj-cab-apunte dj-cab-apunte--lila">
-                <span className="dj-cab-icono" aria-hidden="true"><BarChart3 size={16} strokeWidth={2.4} /></span>
-                <span>Este diario de trading calcula <strong>diez estadísticas</strong>, tu curva de capital y tu riesgo.</span>
-              </li>
-              <li className="dj-cab-apunte dj-cab-apunte--menta">
-                <span className="dj-cab-icono" aria-hidden="true"><Search size={16} strokeWidth={2.4} /></span>
-                <span>Y te enseña <strong>dónde ganas y dónde pierdes</strong>.</span>
-              </li>
-            </ul>
+              {/* La cuenta de un vistazo, a la derecha: lo primero que se ve al
+                  abrir el diario. Con las cifras del mes de ejemplo, calculadas
+                  con las funciones de la herramienta, y rotulada «Ejemplo». */}
+              <aside className="dt-cuenta" aria-label="Ejemplo de las cifras que calcula el diario">
+                <p className="dt-cuenta-cab">
+                  <span>Tu cuenta, de un vistazo</span>
+                  <span className="ht-ejemplo">Ejemplo</span>
+                </p>
 
-            <div className="fh-cta dj-cab-cta">
-              <Cta premium={isPremium} grande texto="Quiero mi diario" />
-              {!isPremium && (
-                <div className="dj-cab-precio">
-                  <p className="dj-cab-cifra">
-                    <strong>{PRECIO}</strong>
-                    <span>al mes</span>
+                <dl className="dt-grandes">
+                  <div>
+                    <dt>Acierto</dt>
+                    <dd>
+                      <b>{Math.round(CUENTA.winRate)}&nbsp;%</b>
+                      {/* El espacio de antes del salto no sobra: en el móvil el
+                          salto se quita (diario.css) y sin él las dos palabras
+                          se pegaban («ganadasde»). */}
+                      <span>{CUENTA.wins} ganadas{" "}<br />de {CUENTA.count} operaciones</span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Profit factor</dt>
+                    <dd>
+                      <b>{factorStr(CUENTA.profitFactor)}</b>
+                      <span>lo ganado, dividido{" "}<br />entre lo perdido</span>
+                    </dd>
+                  </div>
+                </dl>
+
+                {/* La curva de capital, operación a operación; la línea de
+                    puntos es el capital inicial. */}
+                <div className="dt-curva">
+                  <p className="dt-curva-cab">
+                    <span>Evolución del capital</span>
+                    <b>{pctStr((CUENTA.totalPnl / CAPITAL) * 100)}</b>
                   </p>
-                  <p className="dj-cab-dia">unos {PRECIO_DIA} al día: menos que una mala operación</p>
-                  <ul className="dj-cab-garantias">
-                    <li><ShieldCheck size={14} strokeWidth={2.6} aria-hidden="true" /> Sin permanencia</li>
-                    <li><Check size={14} strokeWidth={3} aria-hidden="true" /> Cancelas cuando quieras</li>
+                  {/* El trazo, en un SVG que se estira; el punto de hoy, aparte,
+                      para que siga redondo al ancho que sea. */}
+                  <div className="dt-curva-lienzo" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                      <line className="dt-curva-base" x1="0" x2="100" y1={cy(CAPITAL)} y2={cy(CAPITAL)} />
+                      <polyline className="dt-curva-linea" points={CURVA_LINEA} />
+                    </svg>
+                    <i className="dt-curva-hoy" style={{ top: `${cy(CAPITAL_HOY)}%` }} />
+                  </div>
+                  <p className="dt-curva-pie">
+                    <span>Inicio: {dolares(CAPITAL)}</span>
+                    <span>Tras {CUENTA.count} operaciones: {dolares(CAPITAL_HOY)}</span>
+                  </p>
+                </div>
+
+                <ul className="pb-cifras dt-recuento">
+                  <li><b>{CUENTA.expectancyR != null ? rStr(CUENTA.expectancyR) : "—"}</b><span>esperanza</span></li>
+                  <li><b>{CAIDA.pct != null ? pctStr(CAIDA.pct) : "—"}</b><span>drawdown máx.</span></li>
+                  <li><b>{CUENTA.payoff != null ? `${formatoES(CUENTA.payoff, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}×` : "—"}</b><span>ganancia / pérdida</span></li>
+                </ul>
+
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 2 · Lo que apuntas y lo que te devuelve ── */}
+        <section className="pb-franja pb-franja--lila ht-formas" aria-labelledby="dt-dentro">
+          <div className="pb-in">
+            <header className="ht-cab">
+              <h2 id="dt-dentro" className="pb-h2">
+                Lo que apuntas,{" "}
+                <span className="pb-color ht-bloque">y lo que el diario te devuelve</span>
+              </h2>
+              <p className="pb-lead">
+                Cada operación se apunta paso a paso. Al guardarla, tus estadísticas, tu calendario y tu curva se
+                recalculan solos, sin fórmulas que mantener.
+              </p>
+            </header>
+
+            <div className="ht-par">
+              {/* ── Lo que se apunta ── */}
+              <article className="ht-pieza">
+                <header className="ht-pieza-cab">
+                  <span className="ht-rotulo">Tú apuntas</span>
+                  <h3 className="pb-h3">Cada operación, con su plan y su porqué</h3>
+                  <p>
+                    Lo que arriesgas, lo que buscas, cómo acabó y por qué entraste. Y, si quieres, el gráfico y cómo
+                    estabas ese día.
+                  </p>
+                </header>
+
+                <figure className="ht-muestra">
+                  <div
+                    className="ht-muestra-marco"
+                    role="img"
+                    aria-label="Ejemplo de una operación apuntada, paso a paso: el activo, la dirección, el plan, cómo acabó, el porqué, el gráfico y el ánimo del día."
+                  >
+                    <p className="ht-muestra-cab">
+                      <span>Una operación</span>
+                      <span className="ht-ejemplo">Ejemplo</span>
+                    </p>
+                    {/* Los pasos del formulario de verdad, con sus nombres. */}
+                    <dl className="dt-op">
+                      <div>
+                        <dt>El activo</dt>
+                        <dd><b>{OP.pair}</b></dd>
+                      </div>
+                      <div>
+                        <dt>Dirección</dt>
+                        <dd><span className="dt-chip dt-chip--azul">{OP.direction === "long" ? "Long" : "Short"}</span></dd>
+                      </div>
+                      <div>
+                        <dt>El plan</dt>
+                        <dd>
+                          <b>{dolares(OP.risk_amount)} → {dolares(OP.expected_gain)}</b>
+                          <span>
+                            ratio {ratioStr(OP.expected_gain / OP.risk_amount)}
+                            {OP_RIESGO_PCT != null && <> · arriesgas el {sinCorte(pctStr(OP_RIESGO_PCT, false, 1))} de la cuenta</>}
+                          </span>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Cómo acabó</dt>
+                        <dd>
+                          <b className={tono(OP.pnl)}>{conSigno(OP.pnl)}</b>
+                          <span>ganada, con el {Math.round((OP.pnl / OP.expected_gain) * 100)}&nbsp;% del objetivo</span>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>El porqué</dt>
+                        <dd><b>{OP.strategy}</b></dd>
+                      </div>
+                      <div>
+                        <dt>El gráfico</dt>
+                        <dd className="dt-op-capturas">
+                          <span className="dt-chip"><ImageIcon size={14} strokeWidth={2.4} aria-hidden="true" />Antes</span>
+                          <span className="dt-chip"><ImageIcon size={14} strokeWidth={2.4} aria-hidden="true" />Después</span>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Tu cabeza</dt>
+                        <dd>
+                          <b>{OP_ANIMO}</b>
+                          <q className="dt-op-nota">{OP_NOTA}</q>
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <figcaption>
+                    Una operación de ejemplo, con los siete pasos del formulario.
+                  </figcaption>
+                </figure>
+
+                {/* No repite los pasos, que ya se ven en la muestra: dice cómo
+                    se apunta (todo comprobado en TjTradeForm.tsx y
+                    TjTradeLog.tsx). */}
+                <ul className="ht-filas">
+                  <li>
+                    <b>Siete pasos, cuatro obligatorios:</b> el par, si vas{" "}
+                    <Link href="/glosario/long-short" className="pb-enlace">long o short</Link>, el plan y cómo acabó.
+                  </li>
+                  <li><b>El riesgo, a la vista:</b> al poner el plan ves tu ratio y qué parte de la cuenta arriesgas.</li>
+                  <li>
+                    <b>Plan y resultado, por separado:</b> si cerraste distinto del plan, apuntas
+                    el <Link href="/glosario/pnl" className="pb-enlace">P&amp;L</Link> real.
+                  </li>
+                  <li><b>El gráfico, guardado:</b> una captura de antes de entrar y otra al salir.</li>
+                  <li><b>Se puede corregir:</b> editas o borras una operación cuando quieras.</li>
+                </ul>
+              </article>
+
+              {/* ── Lo que devuelve ── */}
+              <article className="ht-pieza">
+                <header className="ht-pieza-cab">
+                  <span className="ht-rotulo dt-rotulo--tinta">El diario calcula</span>
+                  <h3 className="pb-h3">Tus cifras, al día con cada operación</h3>
+                  <p>
+                    El resumen de tu cuenta, el calendario, la curva de capital y un análisis que te dice dónde
+                    ganas y dónde pierdes.
+                  </p>
+                </header>
+
+                <figure className="ht-muestra">
+                  <div
+                    className="ht-muestra-marco"
+                    role="img"
+                    aria-label="Ejemplo del calendario del diario: el resultado del mes, el acierto, los días en verde y cada día teñido según su resultado."
+                  >
+                    <p className="ht-muestra-cab">
+                      <span>El calendario</span>
+                      <span className="ht-ejemplo">Ejemplo</span>
+                    </p>
+                    <dl className="dt-mes">
+                      <div>
+                        <dt>Resultado del mes</dt>
+                        <dd className={tono(CUENTA.totalPnl)}>{conSigno(CUENTA.totalPnl)}</dd>
+                      </div>
+                      <div>
+                        <dt>Acierto</dt>
+                        <dd>{Math.round(CUENTA.winRate)} %</dd>
+                      </div>
+                      <div>
+                        <dt>Días en verde</dt>
+                        <dd>{DIAS_VERDES}/{POR_DIA.size}</dd>
+                      </div>
+                    </dl>
+                    <div className="dt-cal">
+                      {["L", "M", "X", "J", "V", "S", "D"].map((d) => <span key={d} className="dt-cal-sem">{d}</span>)}
+                      {Array.from({ length: DIAS_MES }, (_, i) => {
+                        const pnl = POR_DIA.get(i + 1);
+                        const clase = pnl == null ? "" : pnl > 0 ? " dt-dia--gana" : pnl < 0 ? " dt-dia--pierde" : " dt-dia--cero";
+                        return (
+                          <span key={i} className={`dt-dia${clase}`}>
+                            <i>{i + 1}</i>
+                            {pnl != null && <b>{pnl === 0 ? "0" : conSigno(pnl).replace(" $", "")}</b>}
+                          </span>
+                        );
+                      })}
+                    </div>
+                    <ul className="dt-leyenda">
+                      <li><i className="dt-dia--gana" />Ganancia</li>
+                      <li><i className="dt-dia--pierde" />Pérdida</li>
+                      <li><i className="dt-dia--cero" />Breakeven</li>
+                    </ul>
+                  </div>
+                  <figcaption>
+                    Un mes de ejemplo. Al pulsar un día ves sus operaciones.
+                  </figcaption>
+                </figure>
+
+                <ul className="ht-filas">
+                  <li><b>De un vistazo:</b> tu balance, tu acierto, tu mejor y tu peor operación, y tu racha.</li>
+                  <li>
+                    <b>Calidad del sistema:</b> profit factor,{" "}
+                    <Link href="/glosario/esperanza-matematica" className="pb-enlace">esperanza</Link>, caída máxima y
+                    ratio ganancia/pérdida.
+                  </li>
+                  <li><b>Calendario:</b> cada día en verde o en rojo, por mes o por año.</li>
+                  <li><b>Curva de capital:</b> tu cuenta, operación a operación, y su drawdown.</li>
+                  <li><b>Desglose:</b> tu resultado por par, estrategia, dirección, día y hora.</li>
+                </ul>
+              </article>
+            </div>
+
+            {/* La llamada de mitad de página. */}
+            <div className="ht-cta">
+              <p className="ht-cta-texto">
+                {isPremium ? (
+                  <><b>El diario ya es tuyo.</b> Va incluido en tu suscripción Premium.</>
+                ) : (
+                  <>
+                    <b>El diario entero, con una sola suscripción.</b> Premium incluye también el Portfolio Adelin,
+                    todos los cursos y participar en el foro.
+                  </>
+                )}
+              </p>
+              <Compra premium={isPremium} />
+            </div>
+          </div>
+        </section>
+
+        {/* ── 3 · Qué es un diario de trading, y qué cambia al llevarlo ── La
+            respuesta a quien busca «diario de trading» (10-11-2026): qué es,
+            en dos frases, con su ficha del diccionario y la guía gratuita. */}
+        <section className="pb-franja" aria-labelledby="dt-que-es">
+          <div className="pb-in">
+            <header className="ht-cab">
+              <h2 id="dt-que-es" className="pb-h2">
+                Qué es un diario de trading,{" "}
+                <span className="pb-color ht-bloque">y qué cambia al llevarlo</span>
+              </h2>
+            </header>
+
+            {/* Dos columnas desde la definición: a la izquierda, qué es y qué
+                cambia; a la derecha, la ficha de para quién es. Así el texto
+                no deja media franja vacía a su lado. */}
+            <div className="dt-vs">
+              <div>
+                <p className="pb-lead dt-def">
+                  Un <Link href="/glosario/diario-de-trading" className="pb-enlace">diario de trading</Link> (en
+                  inglés, <i lang="en">trading journal</i>) es el registro de todas tus operaciones: qué hiciste,
+                  cuánto arriesgaste, cómo salió y por qué entraste. Sirve para medir cómo operas de verdad: la
+                  memoria recuerda los aciertos y olvida las pérdidas.
+                </p>
+
+                {/* Una lista y no una tabla: en el móvil cada pareja va una
+                    debajo de otra. Los rótulos de arriba son para la vista;
+                    cada frase lleva el suyo para el lector de pantalla. */}
+                <div className="ht-compara">
+                  <p className="ht-compara-cab" aria-hidden="true">
+                    <span>Sin diario</span>
+                    <span>Con el Diario de Trading</span>
+                  </p>
+                  <ul>
+                    {COMPARA.map((c) => (
+                      <li key={c.aqui}>
+                        <span><span className="sr-only">Sin diario: </span>{c.otros}</span>
+                        <span><span className="sr-only">Con el Diario de Trading: </span>{c.aqui}</span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
-              )}
-              {!user && (
-                <p className="fh-cta-login dj-cab-login">
-                  ¿Ya eres Premium?{" "}
-                  <Link href={`/login?next=${encodeURIComponent("/dashboard/trading")}`}>Inicia sesión</Link>
+              </div>
+
+              {/* Para quién es, con la misma claridad lo que no hace y, para
+                  quien prefiere no pagar, la guía gratuita. */}
+              <aside className="dt-encaje" aria-label="Para quién es el diario, qué no es y la guía gratuita">
+                <h3 className="pb-h3">Para quién es</h3>
+                <ul className="pb-checks">
+                  <li>Para quien opera y quiere saber si gana por método o por suerte.</li>
+                  <li>Para cualquier mercado: el par lo escribes tú, sea cripto, un índice o una acción.</li>
+                </ul>
+                <h3 className="pb-h3">Lo que no es</h3>
+                <ul className="pb-checks dt-aspas">
+                  <li>No opera por ti ni te dice qué comprar: no hay señales.</li>
+                  <li>
+                    No se conecta a ningún <Link href="/glosario/exchange" className="pb-enlace">exchange</Link> ni
+                    importa tu histórico: las operaciones las apuntas tú.
+                  </li>
+                </ul>
+                <h3 className="pb-h3">Si prefieres un Excel</h3>
+                <p>
+                  También sirve. La guía gratuita{" "}
+                  <Link href="/guias/como-hacer-un-diario-de-trading" className="pb-enlace">cómo hacer un diario de trading</Link>{" "}
+                  te explica qué apuntar y qué cifras mirar.
                 </p>
-              )}
-            </div>
-
-            <ul className="dj-incluye-corto dj-cab-chips">
-              {INCLUYE_CORTO.map((t) => (
-                <li key={t}><Check size={14} strokeWidth={3} aria-hidden="true" />{t}</li>
-              ))}
-            </ul>
-          </div>
-
-          <SuperHitoCabecera />
-
-          {/* Solo en el ordenador (19-11-2026, pedido por el admin): lo que
-              trae el diario en cuatro fichas a todo el ancho, con su icono y
-              una línea. En el móvil siguen las etiquetas de la columna. */}
-          <ul className="dj-hero-fichas">
-            <li className="dj-hero-ficha dj-hero-ficha--lila">
-              <span className="dj-hero-ficha-icono" aria-hidden="true"><BarChart3 size={22} strokeWidth={2.4} /></span>
-              <strong><b>10</b> estadísticas</strong>
-              <span>Win rate, P&amp;L medio, rachas y tu curva de capital.</span>
-            </li>
-            <li className="dj-hero-ficha dj-hero-ficha--coral">
-              <span className="dj-hero-ficha-icono" aria-hidden="true"><ShieldCheck size={22} strokeWidth={2.4} /></span>
-              <strong>Riesgo y ejecución</strong>
-              <span>Cuánto arriesgas de verdad y si cumples tu plan.</span>
-            </li>
-            <li className="dj-hero-ficha dj-hero-ficha--amarillo">
-              <span className="dj-hero-ficha-icono" aria-hidden="true"><HeartPulse size={22} strokeWidth={2.4} /></span>
-              <strong>Sensaciones</strong>
-              <span>Qué le pasa a tu dinero según tu ánimo.</span>
-            </li>
-            <li className="dj-hero-ficha dj-hero-ficha--menta">
-              <span className="dj-hero-ficha-icono dj-hero-ficha-icono--superhito" aria-hidden="true"><Image src={SUPERHITO_PEGATINA} alt="" width={96} height={102} draggable={false} /></span>
-              <strong><b>{HITOS.length}</b> logros + el súper hito</strong>
-              <span>Premian cómo operas, no cuánto.</span>
-            </li>
-          </ul>
-        </section>
-
-        {/* ── La respuesta, arriba (10-11-2026): quien busca «diario de trading»
-            casi siempre quiere saber qué es antes que comprar. Se le contesta
-            aquí en dos frases, y quien quiere aprender a llevarlo tiene la guía
-            gratuita. ── */}
-        <section className="fh-bloque fh-bloque--estrecho fh-papel dj-que-es">
-          <p className="fh-mano">primero, lo básico</p>
-          <h2 className="fh-h2">Qué es un diario de trading</h2>
-          {/* Mejorada el 19-11-2026 (pedido por el admin): la definición en
-              grande, lo que se apunta en cuatro etiquetas, el porqué en un
-              pósit y la guía al final. Mismas palabras clave (SEO). */}
-          <p className="dj-qe-def">
-            Un <Link href="/glosario/diario-de-trading">diario de trading</Link> es{" "}
-            <span className="dj-qe-marca">el registro de todas tus operaciones</span>:
-          </p>
-          <ul className="dj-qe-chips">
-            <li className="dj-qe-chip dj-qe-chip--azul">qué hiciste</li>
-            <li className="dj-qe-chip dj-qe-chip--coral">cuánto arriesgaste</li>
-            <li className="dj-qe-chip dj-qe-chip--menta">cómo salió</li>
-            <li className="dj-qe-chip dj-qe-chip--lila">por qué entraste</li>
-          </ul>
-          <p className="dj-qe-tambien">
-            En inglés, <em>trading journal</em>; también se le llama registro de operaciones.
-          </p>
-          {/* Solo en el ordenador: el cuaderno abierto, en el hueco de abajo
-              a la izquierda (19-11-2026, pedido por el admin). Decoración. */}
-          <span className="dj-qe-cuaderno-caja" aria-hidden="true">
-            {/* Garabatos de colores detrás: lo que se apunta y se mide. */}
-            <svg className="dj-qg dj-qg--barras" viewBox="0 0 70 60"><path d="M6.2 54.6c19.4-.4 39.2.3 58.4-.2M12.6 54.2c-.4-8.6.2-17.4-.2-26 3.8-.2 7.4.2 11.2-.1.3 8.8-.2 17.4.1 26.2M28.4 54.4c-.3-13.4.2-27-.2-40.4 3.8-.2 7.6.2 11.4-.1.3 13.6-.2 27 .2 40.6M44.6 54.2c-.4-18.4.3-37.2-.2-55.6 3.6-.3 7.4.2 11.2 0 .4 18.6-.2 37 .2 55.6" /></svg>
-            <svg className="dj-qg dj-qg--porcentaje" viewBox="0 0 50 60"><path d="M40.3 6.4C30.6 22.4 19.4 38.6 9.6 54.1M13.4 8.2c4.4-.3 7.5 3.3 7.1 7.4-.4 4-4.2 6.6-8 5.8-3.6-.8-5.4-4.6-4.3-7.9 1-2.9 3.1-5.1 5.2-5.3zM37.2 39.4c4.3-.2 7.4 3.5 6.9 7.6-.5 3.8-4.3 6.4-8 5.6-3.6-.7-5.4-4.5-4.2-7.8 1-2.8 3-5.2 5.3-5.4z" /></svg>
-            <svg className="dj-qg dj-qg--curva" viewBox="0 0 80 60"><path d="M5.3 50.6c8.2-7.4 13-14.7 20.4-11.6 6.6 2.8 9.4 8.3 16.1.7 7.4-8.6 13.6-21.6 30.6-32.4M58.6 6.2c4.6-.5 9.9-.9 14.5-.6.4 4.3-.2 9.2.4 13.4" /></svg>
-            <svg className="dj-qg dj-qg--tarta" viewBox="0 0 60 60"><path d="M30.6 6.1c13.5-.4 24.2 10.9 23.5 24.4-.7 13-11.9 23.6-24.8 22.9C16.2 52.8 5.6 41.6 6.3 28.4 7 16 17.6 6.5 30.6 6.1zM30.2 6.6c.4 8.1-.3 16.1.2 23.9 7.8-.2 15.5.4 23.2-.1M30.4 30.4c-6.4 5.1-12.6 10.6-19.1 15.4" /></svg>
-            <svg className="dj-qg dj-qg--cara" viewBox="0 0 50 50"><path d="M25.2 4.6c11.2-.4 20.4 8.8 20 20-.3 10.8-9.4 20-20.4 19.6C14 43.8 5 35 5.4 24c.4-10.6 9.2-19 19.8-19.4zM16.6 19.2c.2 1.4.2 2.8 0 4.2M33.4 19c.2 1.4.2 2.8 0 4.2M15.8 30.4c5.6 5.4 13.4 5.6 18.8 0" /></svg>
-            <svg className="dj-qg dj-qg--dolar" viewBox="0 0 40 60"><path d="M27.6 14.2c-3.4-3.6-12.6-4.4-15.2.6-2.6 5 3.2 7.6 8.6 9.4 5.6 1.8 10.8 4.6 8.6 10.4-2.2 5.6-12.4 6-17.4 1.6M20.4 6.2c.2 15.8-.3 31.8.2 47.6" /></svg>
-            {/* eslint-disable-next-line @next/next/no-img-element -- pegatina decorativa, ya optimizada */}
-            <img src="/cuaderno/cuaderno-abierto-pegatina.webp" alt="" width={520} height={418} className="dj-qe-cuaderno" loading="lazy" draggable={false} />
-          </span>
-          <p className="dj-qe-posit">
-            Sirve para medir cómo operas <strong>de verdad</strong>: la memoria recuerda los aciertos y olvida las
-            pérdidas. El diario, no.
-          </p>
-          <p className="dj-p dj-qe-guia">
-            Puedes llevarlo en un cuaderno o en un Excel, y en la guía{" "}
-            <Link href="/guias/como-hacer-un-diario-de-trading">cómo hacer un diario de trading</Link> te explico
-            qué apuntar y qué cifras mirar. <strong>Este diario hace las cuentas por ti.</strong>
-          </p>
-        </section>
-
-        {/* ── Los dos diarios y cómo se mezclan (19-11-2026, pedido por el
-            admin; sustituye a «Sensaciones», «Así funciona» y «Y además»).
-            El diario de trading y el diario tradicional, conectados: el día a
-            día entero, documentado. El admin decidió presentarlos ya como
-            disponibles (TAREAS.md, 00j). ── */}
-        <section className="fh-bloque dj-dos" aria-labelledby="dj-dos-titulo">
-          <p className="fh-mano">dos diarios, un solo cuaderno</p>
-          <h2 id="dj-dos-titulo" className="fh-h2 dj-dos-h2">
-            Lo que <span className="dj-dos-marca dj-dos-marca--azul">operas</span> y lo que{" "}
-            <span className="dj-dos-marca dj-dos-marca--coral">vives</span>, en el mismo sitio
-          </h2>
-          <p className="dj-p dj-dos-lead">
-            Tu día a día de trader, <span className="dj-dl-verdad">documentado de verdad</span>:{" "}
-            <span className="dj-dl-azul">las operaciones con sus cifras</span>, y{" "}
-            <span className="dj-dl-coral">lo que pasó alrededor de ellas</span>. Porque cómo duermes, dónde estás y
-            cómo te sientes <span className="dj-dl-mano">también acaban en tu cuenta.</span>
-          </p>
-
-          <div className="dj-dos-par">
-            <article className="dj-dos-ficha dj-dos-ficha--trading">
-              <span className="dj-dos-cinta" aria-hidden="true" />
-              <span className="dj-dos-etiqueta"><NotebookPen size={15} strokeWidth={2.4} aria-hidden="true" /> Diario de trading</span>
-              <h3 className="dj-dos-ficha-titulo">Las cifras de cada operación</h3>
-              {/* Las cifras que más se miran, en grande (19-11-2026, pedido por
-                  el admin). Ejemplo con cifras redondas: todas las calcula el
-                  diario de verdad (win rate, P&L del mes, ratio, rachas). */}
-              <span className="dj-dos-cifras" aria-hidden="true">
-                <span className="dj-dos-cifra dj-dos-cifra--menta"><small>Win rate</small><b>58 %</b></span>
-                <span className="dj-dos-cifra dj-dos-cifra--amarillo"><small>Este mes</small><b className="es-sube">+1.240 $</b></span>
-                <span className="dj-dos-cifra dj-dos-cifra--lila"><small>Ratio R/B</small><b>1 : 2</b></span>
-                <span className="dj-dos-cifra dj-dos-cifra--coral"><small>Racha</small><b>5 <i>ganando</i></b></span>
-              </span>
-              <ul className="dj-dos-lista">
-                <li><BarChart3 size={16} strokeWidth={2.4} aria-hidden="true" /> Par, dirección, riesgo y resultado, en un minuto</li>
-                <li><Smile size={16} strokeWidth={2.4} aria-hidden="true" /> Cómo te sentías al entrar</li>
-                <li><Camera size={16} strokeWidth={2.4} aria-hidden="true" /> El gráfico de antes y el de después</li>
-                <li><LineChart size={16} strokeWidth={2.4} aria-hidden="true" /> Diez estadísticas y tu curva de capital</li>
-                <li><Search size={16} strokeWidth={2.4} aria-hidden="true" /> Dónde ganas y dónde pierdes</li>
-              </ul>
-            </article>
-
-            <span className="dj-dos-mas" aria-hidden="true">+</span>
-
-            <article className="dj-dos-ficha dj-dos-ficha--tradicional">
-              <span className="dj-dos-cinta" aria-hidden="true" />
-              <span className="dj-dos-etiqueta"><BookHeart size={15} strokeWidth={2.4} aria-hidden="true" /> Diario tradicional</span>
-              <h3 className="dj-dos-ficha-titulo">Lo que pasó ese día</h3>
-              <ul className="dj-dos-lista">
-                <li><PenLine size={16} strokeWidth={2.4} aria-hidden="true" /> Escribe tu día, con tus palabras</li>
-                <li><Paperclip size={16} strokeWidth={2.4} aria-hidden="true" /> Adjunta las operaciones de ese día</li>
-                <li><HeartPulse size={16} strokeWidth={2.4} aria-hidden="true" /> Apunta cómo te sientes</li>
-                <li><ImageIcon size={16} strokeWidth={2.4} aria-hidden="true" /> Añade tus fotos</li>
-                <li><MapPin size={16} strokeWidth={2.4} aria-hidden="true" /> Guarda dónde estabas</li>
-              </ul>
-            </article>
-          </div>
-
-          {/* La página de un día: cómo quedan mezclados. Maqueta decorativa. */}
-          <div className="dj-dia" aria-hidden="true">
-            <span className="dj-dia-anillas"><i /><i /><i /><i /><i /></span>
-            <span className="dj-dia-cab">
-              <span className="dj-dia-fecha">martes</span>
-              <span className="dj-dia-nota">así queda un día<svg className="dj-dia-nota-flecha" viewBox="0 0 40 60"><path d="M21.4 3.6c-4.6 9.8 4.4 17.6-.6 27.4-3.4 6.8-2.2 13.4.4 21.6M11.2 42.6c3.4 4.4 6.6 8.6 9.6 12.4 3.2-4.4 6.4-8.4 9.6-12.6" /></svg></span>
-            </span>
-            <span className="dj-dia-texto">
-              Dormí poco y lo noté. Esperé a la ruptura del máximo semanal y entré con la mitad de lo normal.
-            </span>
-            <span className="dj-dia-op">
-              <Paperclip size={15} strokeWidth={2.6} />
-              <b>BTC/USDT · Long</b>
-              <span>riesgo 0,5 %</span>
-              <b className="es-sube">+184 $</b>
-            </span>
-            <span className="dj-dia-chips">
-              <span className="dj-dia-chip dj-dia-chip--animo"><Meh size={14} strokeWidth={2.6} /> cansado</span>
-              <span className="dj-dia-chip dj-dia-chip--lugar"><MapPin size={14} strokeWidth={2.6} /> en casa</span>
-            </span>
-            <span className="dj-dia-foto"><ImageIcon size={26} strokeWidth={2} /></span>
-          </div>
-
-          <ol className="dj-dos-pasos">
-            <li><span className="dj-dos-num">1</span><span><b>Operas y la apuntas</b> en el diario de trading.</span></li>
-            <li><span className="dj-dos-num">2</span><span><b>Escribes tu día</b> y le adjuntas esa operación.</span></li>
-            <li><span className="dj-dos-num">3</span><span><b>Ves qué le pasa a tu dinero</b> según cómo vives.</span></li>
-          </ol>
-        </section>
-
-        {/* ── Frente a lo habitual ── */}
-        <section className="fh-bloque">
-          <h2 className="fh-h2">Sin diario, y con él</h2>
-          {/* En el ordenador (19-11-2026, rehecha de cero a petición del admin):
-              dos páginas enfrentadas. A la izquierda, una hoja arrugada y
-              torcida, en coral, con lo de sin diario tachado; a la derecha, la
-              hoja ordenada del diario, en verde, con su check. En el móvil se
-              usa el acordeón de abajo; cada uno se oculta donde no toca. */}
-          <div className="dj-vs">
-            <div className="dj-vs-hoja dj-vs-hoja--sin">
-              <p className="dj-vs-cab"><span className="dj-vs-nota">Sin diario</span> <span className="dj-vs-mano">todo de memoria</span></p>
-              <ul>
-                {COMPARA.map((c) => (
-                  <li key={c.otros}><span className="dj-vs-aspa" aria-hidden="true"><X size={14} strokeWidth={3.4} /></span><s>{c.otros}</s></li>
-                ))}
-              </ul>
-            </div>
-            <span className="dj-vs-flecha" aria-hidden="true">
-              <svg viewBox="0 0 90 40"><path d="M4.6 22.4c14.2-6.6 36.4-8.2 66.8-3.6M58.2 6.8c7.4 3.8 13.6 7.6 19.4 12.4-6.4 4.2-12.8 8.4-19.8 12.8" /></svg>
-              <span>con él</span>
-            </span>
-            <div className="dj-vs-hoja dj-vs-hoja--con">
-              <p className="dj-vs-cab"><span className="dj-vs-nota">Con el diario</span> <span className="dj-vs-mano">todo apuntado</span></p>
-              <ul>
-                {COMPARA.map((c) => (
-                  <li key={c.aqui}><span className="dj-vs-check" aria-hidden="true"><Check size={14} strokeWidth={3.4} /></span>{c.aqui}</li>
-                ))}
-              </ul>
+              </aside>
             </div>
           </div>
-          {/* En acordeón (19-11-2026, pedido por el admin): cada fila enseña
-              lo de sin diario; al abrirla, lo que cambia con él. */}
-          <div className="dj-sc">
-            {COMPARA.map((c, i) => (
-              <details key={c.aqui} className="dj-sc-item" open={i === 0}>
-                <summary>
-                  <span className="dj-sc-no"><X size={14} strokeWidth={3.2} aria-hidden="true" /></span>
-                  <span className="dj-sc-otros">{c.otros}</span>
-                  <span className="dj-sc-mas" aria-hidden="true"><Plus size={18} strokeWidth={3} /></span>
-                </summary>
-                <p className="dj-sc-aqui">
-                  <span className="dj-sc-si"><Check size={14} strokeWidth={3.4} aria-hidden="true" /></span>
-                  <span><span className="dj-sc-con">Con el diario:</span> {c.aqui}</span>
+        </section>
+
+        {/* ── 4 · Lo que mide además del P&L, en el color de la pieza ── */}
+        <section className="pb-franja pb-franja--color ht-formas" aria-labelledby="dt-mide">
+          <div className="pb-in">
+            <header className="ht-cab">
+              <h2 id="dt-mide" className="pb-h2">
+                No mide solo cuánto ganas. <span className="pb-color ht-bloque">Mide cómo operas.</span>
+              </h2>
+            </header>
+
+            <div className="dt-mas">
+              <ul className="ht-filas">
+                <li>
+                  <b>Riesgo y ejecución</b> Qué parte de tu cuenta arriesgas en cada operación, cuántas pasan
+                  del {RISK_LIMIT_PCT}&nbsp;%, qué parte del objetivo te llevas cuando ganas y cuánto pierdes frente a
+                  tu <Link href="/glosario/stop-loss" className="pb-enlace">stop</Link>. Y tu resultado, también
+                  en <Link href="/glosario/r-multiplo" className="pb-enlace">múltiplos de R</Link>.
+                </li>
+                <li>
+                  <b>Tu ánimo</b> Al apuntar una operación marcas cómo estabas ese día, y el diario lo cruza con tus
+                  resultados: tu acierto y lo que haces de media, según cómo te sentías.
+                </li>
+                <li>
+                  <b>Cada periodo, frente al anterior</b> Tu semana, tu mes, tu trimestre y tu año, comparados con el
+                  periodo de antes: sabes si vas a mejor o a peor.
+                </li>
+                <li>
+                  <b>{HITOS.length} hitos con niveles</b> Premian cómo operas antes que cuánto ganas: arriesgar poco
+                  de forma constante,{" "}
+                  <Link href="/glosario/revenge-trading" className="pb-enlace">esperar después de una pérdida</Link> o
+                  no sobreoperar. Cada nivel que subes se queda guardado como logro.
+                </li>
+              </ul>
+
+              {/* El súper hito, con sus reglas: salen de las mismas constantes
+                  que usa el diario para darlo (tjStats.ts). Los cuadros dibujan
+                  la regla (los meses de la racha y cuántos caben en rojo), no
+                  la racha de nadie. */}
+              <aside className="dt-super" aria-labelledby="dt-super-titulo">
+                <p className="dt-super-sello">Súper hito</p>
+                <h3 id="dt-super-titulo" className="dt-super-titulo">«Conseguiste vivir del trading»</h3>
+                <p className="dt-super-meses" aria-hidden="true">
+                  {Array.from({ length: VIVIR_MONTHS }, (_, i) => (
+                    <i key={i} className={MESES_ROJOS.has(i) ? "dt-rojo" : undefined} />
+                  ))}
                 </p>
-              </details>
-            ))}
+                <ul className="pb-cifras dt-super-reglas">
+                  <li><b>{VIVIR_MONTHS}</b><span>meses cerrados seguidos</span></li>
+                  <li><b>{VIVIR_MIN_OPS}+</b><span>operaciones cada mes</span></li>
+                  <li><b>{VIVIR_MAX_RED}</b><span>meses en rojo, como mucho</span></li>
+                </ul>
+                <p className="dt-super-pie">
+                  El año entero tiene que acabar en beneficio. Un mes que no cumple reinicia la cuenta; una vez
+                  conseguido, es tuyo para siempre.
+                </p>
+              </aside>
+            </div>
           </div>
         </section>
 
-        {/* ── Qué no es ── */}
-        {/* Rediseñada el 19-11-2026 (pedido por el admin), como la del
-            portfolio: un pósit azul con celo, lo que no es en líneas con su
-            aspa a rotulador y la nota final a mano. */}
-        <section className="fh-bloque dj-noes" aria-labelledby="dj-noes-titulo">
-          <h2 id="dj-noes-titulo" className="dj-noes-titulo">
-            Para que nadie se lleve <span className="dj-noes-mano">otra idea</span>
-          </h2>
-          <ul className="dj-noes-lista">
-            {NO_ES.map((n) => (
-              <li key={n}>
-                <span className="dj-noes-aspa" aria-hidden="true"><X size={14} strokeWidth={3.4} /></span>
-                {n}
-              </li>
-            ))}
-          </ul>
-          <p className="dj-noes-nota">
-            Las operaciones las apuntas tú, desde la próxima. El diario mira hacia atrás, no hacia delante:
-            no hay señales.
-          </p>
-        </section>
-
-        {/* ── Precio y llamada final: la tarjeta Premium de toda la web
-            (TarjetaPremium.tsx), con el Diario destacado (19-11-2026). ── */}
-        <TarjetaPremium aqui="diario" esPremium={isPremium} accionPremium={<Cta premium grande />} />
-
-        {/* ── FAQ ── */}
-        {/* Más aire y otro aspecto (19-11-2026, pedido por el admin): nota a
-            mano, título con marca y cada pregunta en una ficha de su color. */}
-        <section className="fh-bloque fh-bloque--estrecho dj-faq">
-          <div className="dj-faq-cab">
-            <p className="fh-mano">las dudas de siempre</p>
-            <h2 className="fh-h2">Preguntas <span className="dj-faq-marca">frecuentes</span></h2>
-            <p className="dj-faq-sub">Si la tuya no está, escríbeme por Instagram.</p>
-            {/* Solo en el ordenador: el botón a Instagram (19-11-2026). */}
-            <Tecla href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" prefetch={false} color="blanca" className="dj-faq-ig">
-              <InstagramIcon size={18} /> Escríbeme por Instagram
-              <ArrowRight size={16} strokeWidth={2.6} aria-hidden="true" />
-            </Tecla>
-            {/* Solo en el ordenador: interrogaciones a mano y un bocadillo. */}
-            <span className="dj-faq-garabatos" aria-hidden="true">
-              <svg className="dj-fg dj-fg--1" viewBox="0 0 40 60"><path d="M9.2 17.6C8.4 9.1 15.3 4.2 21.8 5c7.4.8 11.6 7.9 8.4 14.2-2.8 5.4-9.4 7.4-10 14.6-.2 2.1.3 4.4.1 6.2M19.6 50.4c.9-.6 2.1-.4 2.4.6.3 1.2-.8 2.1-1.9 1.7-1-.4-1.2-1.6-.5-2.3z" /></svg>
-              <svg className="dj-fg dj-fg--2" viewBox="0 0 40 60"><path d="M9.2 17.6C8.4 9.1 15.3 4.2 21.8 5c7.4.8 11.6 7.9 8.4 14.2-2.8 5.4-9.4 7.4-10 14.6-.2 2.1.3 4.4.1 6.2M19.6 50.4c.9-.6 2.1-.4 2.4.6.3 1.2-.8 2.1-1.9 1.7-1-.4-1.2-1.6-.5-2.3z" /></svg>
-              <svg className="dj-fg dj-fg--3" viewBox="0 0 40 60"><path d="M9.2 17.6C8.4 9.1 15.3 4.2 21.8 5c7.4.8 11.6 7.9 8.4 14.2-2.8 5.4-9.4 7.4-10 14.6-.2 2.1.3 4.4.1 6.2M19.6 50.4c.9-.6 2.1-.4 2.4.6.3 1.2-.8 2.1-1.9 1.7-1-.4-1.2-1.6-.5-2.3z" /></svg>
-              <svg className="dj-fg dj-fg--4" viewBox="0 0 40 60"><path d="M9.2 17.6C8.4 9.1 15.3 4.2 21.8 5c7.4.8 11.6 7.9 8.4 14.2-2.8 5.4-9.4 7.4-10 14.6-.2 2.1.3 4.4.1 6.2M19.6 50.4c.9-.6 2.1-.4 2.4.6.3 1.2-.8 2.1-1.9 1.7-1-.4-1.2-1.6-.5-2.3z" /></svg>
-              <svg className="dj-fg dj-fg--5" viewBox="0 0 40 60"><path d="M9.2 17.6C8.4 9.1 15.3 4.2 21.8 5c7.4.8 11.6 7.9 8.4 14.2-2.8 5.4-9.4 7.4-10 14.6-.2 2.1.3 4.4.1 6.2M19.6 50.4c.9-.6 2.1-.4 2.4.6.3 1.2-.8 2.1-1.9 1.7-1-.4-1.2-1.6-.5-2.3z" /></svg>
-              <svg className="dj-fg dj-fg--bocadillo" viewBox="0 0 80 64"><path d="M14.6 8.2c17.6-.6 35.4.4 52.8-.2 5.4.2 8.4 3.4 8.2 8.6-.4 9.2.4 18.4-.2 27.6-.2 5-3.4 7.6-8.4 7.4-12.4-.2-24.6.2-37 0L16.4 59.6l2.2-8.2c-4.6.2-8.6-2.4-8.8-7.2-.4-9.6.4-19-.2-28.6-.2-4.8 2.4-7.4 5-7.4zM28.4 26.4c1.2-4.4 5.6-6.6 9.6-5.6 4.4 1.2 5.8 5.8 3.6 9.2-1.8 2.8-5 3.8-5.4 7.6M36 43.2c.6-.4 1.4-.2 1.6.4.2.8-.6 1.4-1.2 1.2-.6-.2-.8-1-.4-1.6z" /></svg>
-            </span>
-          </div>
-          <div className="fh-faq">
-            {FAQ.map((f, i) => (
-              <details key={f.q} className="fh-faq-item">
-                <summary>
-                  <span className="fh-faq-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="fh-faq-q">{f.q}</span>
-                  <span className="fh-faq-icono" aria-hidden="true"><ArrowRight size={16} strokeWidth={3} /></span>
-                </summary>
-                <div className="fh-faq-respuesta"><p>{f.a}</p></div>
-              </details>
-            ))}
+        {/* ── 5 · Preguntas frecuentes ── */}
+        <section className="pb-franja" aria-labelledby="dt-faq">
+          <div className="pb-in">
+            <div className="ht-faq">
+              <div className="ht-faq-lado">
+                <h2 id="dt-faq" className="pb-h2">Preguntas <span className="pb-color">frecuentes</span></h2>
+                <p className="pb-suave">Lo que conviene saber antes de empezar.</p>
+                <p><Link href="/premium" className="pb-enlace">Todo lo que incluye Premium</Link></p>
+                <p>
+                  <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="pb-enlace">
+                    ¿No está tu duda? Escríbeme por Instagram
+                  </a>
+                </p>
+              </div>
+              <div className="pb-faq">
+                {preguntas.map((f) => (
+                  <details key={f.q}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Sin descargo propio (19-11-2026, pedido por el admin): ya lo cubre
-            el aviso de riesgo del pie de página. */}
-
+        {/* ── 6 · El precio y la llamada final: la tarjeta Premium, la misma
+            que en los cursos y en el portfolio, con el diario destacado. Ya
+            es una <section> con su titular: la franja es solo el fondo. ── */}
+        <div className="pb-franja pb-franja--lila">
+          <div className="pb-in">
+            <TarjetaPremium
+              aqui="diario"
+              esPremium={isPremium}
+              conSesion={!!user}
+              accionPremium={<Tecla href={ABRIR} color="amarillo" tamano="grande" ancho>Abrir mi diario</Tecla>}
+            />
+          </div>
+        </div>
       </main>
 
       <Footer />

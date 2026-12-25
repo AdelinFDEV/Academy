@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Heart } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
 import { pedirForo } from "@/components/foro/pedir";
 import { sonar } from "@/lib/sonidos";
 import { useHilo } from "./ContextoHilo";
@@ -53,28 +52,27 @@ export default function MeGusta({ respuestaId, inicial }: { respuestaId: string;
   if (esMio) {
     return (
       <span className="fp-megusta es-propio" title="Los me gusta de tu mensaje">
-        <Heart size={17} strokeWidth={2.6} aria-hidden="true" />
+        <Heart size={18} strokeWidth={2.6} aria-hidden="true" />
         <b>{cuenta}</b>
-        <span className="fp-megusta-texto">me gusta</span>
+        <span>me gusta</span>
       </span>
     );
   }
 
   return (
     <>
-      <Tecla
-        color={puesto ? "coral" : "blanca"}
-        tamano="peq"
+      <button
+        type="button"
         className={`fp-megusta${puesto ? " is-puesto" : ""}`}
         aria-pressed={puesto}
         aria-label={`${cuenta} me gusta. ${puesto ? "Quitar el mío" : "Dar me gusta"}`}
         disabled={enviando || !mio}
         onClick={alternar}
       >
-        <Heart size={17} strokeWidth={2.6} fill={puesto ? "currentColor" : "none"} aria-hidden="true" />
+        <Heart size={18} strokeWidth={2.6} fill={puesto ? "currentColor" : "none"} aria-hidden="true" />
         <b>{cuenta}</b>
-        <span className="fp-megusta-texto">me gusta</span>
-      </Tecla>
+        <span>me gusta</span>
+      </button>
       {error && <span className="fp-error" role="alert">{error}</span>}
       {invitar !== null && <Invitacion motivo={invitar} onCerrar={() => { sonar("cerrar"); setInvitar(null); }} />}
     </>

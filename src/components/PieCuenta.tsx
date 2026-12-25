@@ -6,7 +6,7 @@ import BotonGoogle from "@/components/BotonGoogle";
 import Tecla from "@/components/cuaderno/Tecla";
 
 /**
- * «Tu cuenta» en el pie del ordenador: los dos botones de registro para quien
+ * «Tu cuenta» en el pie: los dos botones de registro para quien
  * no ha entrado y, para quien sí, sus páginas.
  *
  * La sesión se mira en la cookie «sb-…-auth-token», igual que StreakTracker:

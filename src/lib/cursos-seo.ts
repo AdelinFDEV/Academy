@@ -23,8 +23,8 @@ export interface CursoSeo {
   h1?: string;
   /**
    * Regla del diccionario: cada término técnico, enlazado a su ficha en su
-   * PRIMERA aparición en la página (entradilla, «Para quién es» y objetivos,
-   * en ese orden). Texto exacto tal como sale escrito → slug del glosario,
+   * PRIMERA aparición en la página (descripción, objetivos, «Para quién es»
+   * y «Al día», en ese orden). Texto exacto tal como sale escrito → slug del glosario,
    * que tiene que existir y tener `extended`.
    */
   terminos?: Record<string, string>;

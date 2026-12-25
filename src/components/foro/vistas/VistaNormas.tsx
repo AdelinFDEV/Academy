@@ -1,5 +1,3 @@
-import Link from "next/link";
-import Anotacion from "@/components/cuaderno/Anotacion";
 import MarcoForo from "@/components/foro/MarcoForo";
 import AceptarNormas from "@/components/foro/participar/AceptarNormas";
 import { LIMITES, NORMAS_VERSION } from "@/lib/foro/limites";
@@ -12,10 +10,8 @@ import "@/app/foro/normas.css";
  * aceptada (`NORMAS_VERSION`): si el texto cambia de fondo, se sube el número
  * aquí y en `foro_ajustes`, y todos vuelven a aceptarlas.
  *
- * Estilo «Cuaderno de estudio» (17-11-2026): un índice de fichas a la
- * izquierda, que se queda fijo, y las secciones como hojas numeradas a mano a
- * la derecha. La de lo prohibido va en coral, con un pósit: es la que hay que
- * leer.
+ * Cada sección, con su título a la izquierda y su texto a la derecha. La de lo
+ * prohibido va en coral: es la que hay que leer.
  *
  * ⚠️ El texto es un borrador: falta la revisión legal de la fase 10.
  */
@@ -113,53 +109,26 @@ const SECCIONES: Seccion[] = [
   },
 ];
 
-const dos = (n: number) => String(n).padStart(2, "0");
-
 export default function VistaNormas({ conSesion }: { conSesion: boolean }) {
   return (
-    <MarcoForo conSesion={conSesion}>
-      <nav className="fo-migas" aria-label="Estás en">
-        <Link href="/foro">Foro</Link>
-      </nav>
+    <MarcoForo conSesion={conSesion} sitio="normas">
+      <h1 className="fo-titulo">Un sitio útil y <span className="fo-color">seguro</span></h1>
+      <p className="fo-entradilla">
+        El foro es para resolver dudas reales sobre criptomonedas entre personas que quieren aprender. Estas
+        normas existen para que siga siendo un sitio útil y seguro.
+      </p>
 
-      <header className="fn-cabecera">
-        <p className="fo-nota">Normas · versión {NORMAS_VERSION}</p>
-        <h1 className="fo-titulo">
-          Un sitio útil y <Anotacion tipo="underline" color="var(--coral)" retraso={300}>seguro</Anotacion>.
-        </h1>
-        <p className="fo-entradilla">
-          El foro es para resolver dudas reales sobre criptomonedas entre personas que quieren aprender. Estas
-          normas existen para que siga siendo un sitio útil y seguro.
-        </p>
-      </header>
-
-      <div className="fn-rejilla">
-        <nav className="fn-indice" aria-label="Secciones de las normas">
-          <ol>
-            {SECCIONES.map((s, i) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`}>
-                  <span aria-hidden="true">{dos(i + 1)}</span>
-                  {s.titulo}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <div className="fn-texto">
-          {SECCIONES.map((s, i) => (
-            <section key={s.id} id={s.id} className={`fn-seccion fo-tarjeta${s.prohibido ? " es-prohibido" : ""}`}>
-              <span className="fn-num" aria-hidden="true">{dos(i + 1)}</span>
-              {s.prohibido && <span className="fn-postit" aria-hidden="true">¡Léela!</span>}
-              <h2>{s.titulo}</h2>
-              {s.cuerpo}
-            </section>
-          ))}
-
-          <AceptarNormas version={NORMAS_VERSION} conSesion={conSesion} />
-        </div>
+      <div className="fn-texto">
+        {SECCIONES.map((s) => (
+          <section key={s.id} id={s.id} className={`fn-seccion${s.prohibido ? " es-prohibido" : ""}`}>
+            <h2>{s.titulo}</h2>
+            {s.cuerpo}
+          </section>
+        ))}
       </div>
+
+      <AceptarNormas version={NORMAS_VERSION} conSesion={conSesion} />
+      <p className="fn-version">Normas del foro, versión {NORMAS_VERSION}.</p>
     </MarcoForo>
   );
 }

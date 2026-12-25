@@ -1,46 +1,11 @@
 /* ==========================================================================
    render.css — estilos EXCLUSIVOS de la guía /guias/render
-   Solo clases propias de esta guía (simulador de red + tokenomics BME), en el
-   estilo «Cuaderno de estudio» (ESTILO.md, disenos/sistema.html): cada pieza
-   es una hoja de papel con su canto; Guías = color cielo.
-   Las clases compartidas (gbc-*, wq-*) viven en guias.css.
+   Solo clases propias de esta guía (simulador de red + tokenomics BME).
    ========================================================================== */
 
-/* ── Simulador de renderizado distribuido ───────────────────────────────── */
-.render-sim {
-  margin-top: 28px;
-  padding: 26px;
-  border-radius: 26px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
-  color: var(--tinta);
-  color-scheme: light;
-}
-
-.render-sim-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+.render-sim-progress { 
+  display: block;
   margin-bottom: 18px;
-  flex-wrap: wrap;
-}
-
-.render-sim-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: var(--cielo-s);
-  color: var(--cielo-o);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.render-sim-progress {
   font-family: var(--letra-titular);
   font-size: 18px;
   font-weight: 800;
@@ -62,7 +27,6 @@
   padding: 8px;
   border-radius: 18px;
   background: var(--fondo);
-  box-shadow: inset 0 3px 0 rgba(29, 27, 51, 0.06);
 }
 
 .render-tile {
@@ -78,10 +42,8 @@
 }
 
 .render-nodes-title {
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 800;
   color: var(--tinta-2);
   margin-bottom: 2px;
 }
@@ -93,7 +55,6 @@
   padding: 11px 14px;
   border-radius: 14px;
   background: var(--fondo);
-  box-shadow: 0 4px 0 var(--gris-o);
   transition:
     background-color 0.2s ease,
     box-shadow 0.2s ease,
@@ -102,7 +63,6 @@
 
 .render-node.is-active {
   background: var(--naranja-s);
-  box-shadow: 0 4px 0 var(--naranja-o);
   transform: translateY(-2px);
 }
 
@@ -115,14 +75,14 @@
 }
 
 .render-node-name {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--tinta);
 }
 
 .render-node-load {
   margin-left: auto;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--tinta-2);
   font-variant-numeric: tabular-nums;
@@ -130,12 +90,12 @@
 
 .render-nodes-foot {
   margin-top: 6px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.55;
   color: var(--tinta-2);
 }
-.render-nodes-foot strong { color: var(--tinta); font-weight: 900; }
+.render-nodes-foot strong { color: var(--tinta); font-weight: 800; }
 
 .render-sim-actions {
   display: flex;
@@ -144,34 +104,8 @@
   margin-top: 22px;
   flex-wrap: wrap;
 }
-/* Las teclas pueden partir su texto en móviles estrechos; la peq, 44px para el dedo. */
-.render-sim-actions .tecla { white-space: normal; text-align: center; }
-.render-sim-actions .tecla--peq { min-height: 44px; }
-
-/* ── Tokenomics: Burn-and-Mint Equilibrium ──────────────────────────────── */
-.render-bme {
-  margin-top: 28px;
-  padding: 26px;
-  border-radius: 26px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
-  color: var(--tinta);
-  color-scheme: light;
-}
-
-.render-bme-lbl {
-  display: inline-block;
-  margin-bottom: 20px;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: var(--cielo-s);
-  color: var(--cielo-o);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
+/* Las botones pueden partir su texto en móviles estrechos; la peq, 44px para el dedo. */
+.render-sim-actions .gbc-boton { white-space: normal; text-align: center; }
 
 .render-bme-flow {
   display: grid;
@@ -183,32 +117,18 @@
   padding: 18px;
   border-radius: 18px;
   background: var(--fondo);
-  box-shadow: 0 4px 0 var(--gris-o);
   text-align: center;
-}
-
-.render-bme-side-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 10px;
-  color: #fff;
-}
-.render-bme-side-icon.burn { background: var(--naranja); box-shadow: 0 4px 0 var(--naranja-o); }
-.render-bme-side-icon.mint { background: var(--cielo); box-shadow: 0 4px 0 var(--cielo-o); color: var(--tinta); } /* sobre cielo, tinta */
+} /* sobre cielo, tinta */
 
 .render-bme-side-name {
   font-size: 15px;
-  font-weight: 900;
+  font-weight: 800;
   color: var(--tinta);
   line-height: 1.3;
 }
 
 .render-bme-side-sub {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--tinta-2);
   margin-top: 3px;
@@ -225,7 +145,6 @@
 .render-bme-bar {
   height: 100%;
   border-radius: 99px;
-  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.1), inset 0 3px 0 rgba(255, 255, 255, 0.35);
   transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .render-bme-bar.burn { background: var(--naranja); }
@@ -243,11 +162,9 @@
   display: block;
   margin-top: 4px;
   font-family: var(--letra-texto);
-  font-size: 12px;
-  font-weight: 900;
+  font-size: 15px;
+  font-weight: 800;
   color: var(--tinta-2);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .render-bme-control {
@@ -268,10 +185,8 @@
   display: flex;
   justify-content: space-between;
   margin-top: 8px;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 800;
   color: var(--tinta-2);
 }
 
@@ -281,7 +196,7 @@
   align-items: center;
   gap: 14px;
   padding: 16px 18px;
-  border: 3px solid;
+  border: 2px solid;
   border-radius: 18px;
 }
 .render-bme-result.defl { background: var(--menta-s); border-color: var(--menta); color: var(--menta-o); }
@@ -296,7 +211,7 @@
 }
 
 .render-bme-result-desc {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.55;
   color: var(--tinta-2);
@@ -305,7 +220,7 @@
 
 .render-bme-note {
   margin-top: 14px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--tinta-2);
 }
@@ -316,7 +231,6 @@
   .render-bme-flow { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
-  .render-sim, .render-bme { padding: 18px 16px; border-radius: 24px; }
   .render-canvas { gap: 3px; padding: 6px; border-radius: 14px; }
   .render-tile { border-radius: 5px; }
 }
@@ -328,19 +242,3 @@
   .render-node.is-active { transform: none; }
 }
 
-/* ══ Marcas de estudio (17-11-2026) ══
-   Lo común (margen de los pósits, estrella de la respuesta, símbolos al
-   margen) está en guias.css, «Marcas de estudio». Aquí solo el ancho de los
-   pósits que se quedan en su sitio: el del texto, no el de la página. */
-.render-nota { max-width: 760px; }
-
-/* Nada blanco sobre blanco (30-11-2026, revisión de las guías publicadas): las
-   piezas propias, en el pastel de su papel, con borde y canto de su color. */
-.render-sim {
-  background: color-mix(in srgb, var(--lila) 10%, var(--papel));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lila) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o));
-}
-.render-bme {
-  background: color-mix(in srgb, var(--menta) 10%, var(--papel));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--menta) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--menta) 45%, var(--gris-o));
-}

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Clock, Coins } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 
 /**
  * Cuánto se espera y cuánto cuesta un pago en Litecoin y en Bitcoin, con las
@@ -76,9 +76,9 @@ export default function GuideLitecoinPago() {
 
       <div className="ltc-calc-sitios" role="group" aria-label="Elige quién cobra">
         {SITIOS.map((s) => (
-          <Tecla key={s.id} tamano="peq" color={sitio === s.id ? "cielo" : "blanca"} aria-pressed={sitio === s.id} sonido="elegir" onClick={() => setSitio(s.id)}>{s.nombre}</Tecla>
+          <BotonGuia key={s.id} tipo="opcion" aria-pressed={sitio === s.id} sonido="elegir" onClick={() => setSitio(s.id)}>{s.nombre}</BotonGuia>
         ))}
-        <Tecla tamano="peq" color={!elegido ? "cielo" : "blanca"} aria-pressed={!elegido} sonido="elegir" onClick={() => setSitio("propio")}>Lo elijo yo</Tecla>
+        <BotonGuia tipo="opcion" aria-pressed={!elegido} sonido="elegir" onClick={() => setSitio("propio")}>Lo elijo yo</BotonGuia>
       </div>
 
       {!elegido ? (

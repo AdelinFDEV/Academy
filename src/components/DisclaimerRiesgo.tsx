@@ -217,10 +217,7 @@ export default function DisclaimerRiesgo({ variante }: { variante: Variante }) {
 
   return (
     <aside className="disclaimer aviso-riesgo" role="note" aria-label="Aviso legal y de riesgo">
-      <div className="disclaimer-head">
-        <span className="disclaimer-icon" aria-hidden="true">!</span>
-        <h2 className="disclaimer-title">{titulo}</h2>
-      </div>
+      <h2 className="disclaimer-title">{titulo}</h2>
 
       <div className="disclaimer-body">
         {cuerpo}

@@ -2,10 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Send } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
-import { aspectoDe, colorDe } from "@/components/foro/categorias";
-import CategoriasMovil from "@/components/foro/CategoriasMovil";
+import Boton from "@/components/foro/Boton";
 import { pedirForo } from "@/components/foro/pedir";
 import { LIMITES } from "@/lib/foro/limites";
 import { sonar } from "@/lib/sonidos";
@@ -14,8 +11,7 @@ import PreguntasParecidas from "./PreguntasParecidas";
 import SubirImagenes, { type Subida } from "./SubirImagenes";
 
 /**
- * El formulario de una pregunta, en tres pasos numerados: la categoría (una
- * ficha por cada una, con su color), la pregunta y, si hacen falta, hasta 4
+ * El formulario de una pregunta, en tres pasos: el tema, la pregunta y, si hacen falta, hasta 4
  * imágenes.
  *
  * Las imágenes se suben ANTES de publicar, en dos pasos (FORO.md §6.6): el
@@ -65,61 +61,31 @@ export default function FormPregunta({ categorias }: { categorias: { slug: strin
   return (
     <form className="fp-form fq-form" onSubmit={publicar}>
       <fieldset className="fq-paso">
-        <legend>
-          <span className="fq-paso-num" aria-hidden="true">1</span>
-          ¿De qué va?
-        </legend>
-        {/* En el móvil, la categoría se elige en la misma ventana que en el
-            listado del foro (23-11-2026); en el ordenador, las fichas. */}
-        <div className="fq-cat-movil">
-          <CategoriasMovil
-            etiqueta="Categoría de tu pregunta"
-            nota="¿de qué va tu pregunta?"
-            elegir={(slug) => { if (slug) setCategoria(slug); }}
-            categorias={categorias.map((c) => {
-              const { Icono } = aspectoDe(c.slug);
-              return {
-                slug: c.slug,
-                nombre: c.nombre,
-                activa: c.slug === categoria,
-                estilo: colorDe(c.slug),
-                icono: <Icono size={18} strokeWidth={2.5} />,
-              };
-            })}
-          />
-        </div>
+        <legend>¿De qué va?</legend>
         <div className="fq-fichas">
-          {categorias.map((c) => {
-            const { Icono } = aspectoDe(c.slug);
-            return (
-              <label key={c.slug} className="fq-ficha" style={colorDe(c.slug)}>
-                <input
-                  type="radio"
-                  name="categoria"
-                  value={c.slug}
-                  checked={categoria === c.slug}
-                  onChange={() => {
-                    // Las fichas se hunden como teclas: suenan como ellas.
-                    sonar("tecla");
-                    setCategoria(c.slug);
-                  }}
-                />
-                <span className="fq-ficha-icono" aria-hidden="true"><Icono size={15} strokeWidth={2.5} /></span>
-                {c.nombre}
-              </label>
-            );
-          })}
+          {categorias.map((c) => (
+            <label key={c.slug} className="fq-ficha">
+              <input
+                type="radio"
+                name="categoria"
+                value={c.slug}
+                checked={categoria === c.slug}
+                onChange={() => {
+                  sonar("tecla");
+                  setCategoria(c.slug);
+                }}
+              />
+              {c.nombre}
+            </label>
+          ))}
         </div>
       </fieldset>
 
       <fieldset className="fq-paso">
-        <legend>
-          <span className="fq-paso-num" aria-hidden="true">2</span>
-          Tu pregunta
-        </legend>
+        <legend>Tu pregunta</legend>
 
         <label className="fp-campo">
-          <span>Título <small>— la pregunta, en una frase</small></span>
+          <span>Título <small>La pregunta, en una frase</small></span>
           <input
             type="text"
             className="fq-titulo"
@@ -151,7 +117,7 @@ export default function FormPregunta({ categorias }: { categorias: { slug: strin
           campo={duda}
           valor={cuerpo}
           cambiar={setCuerpo}
-          etiqueta={<>Tu duda <small>— con el contexto que haga falta para entenderla</small></>}
+          etiqueta={<>Tu duda <small>Con el contexto que haga falta para entenderla</small></>}
           filas={10}
           maximo={LIMITES.pregunta.max * 2}
           placeholder="Cuenta qué has hecho, qué esperabas y qué ha pasado. No publiques frases semilla, claves, teléfonos ni correos."
@@ -166,10 +132,7 @@ export default function FormPregunta({ categorias }: { categorias: { slug: strin
       </fieldset>
 
       <fieldset className="fq-paso">
-        <legend>
-          <span className="fq-paso-num" aria-hidden="true">3</span>
-          Imágenes <small>— opcional</small>
-        </legend>
+        <legend>Imágenes <small>Opcional</small></legend>
 
         <div className="fq-imagenes">
           <SubirImagenes
@@ -192,10 +155,9 @@ export default function FormPregunta({ categorias }: { categorias: { slug: strin
 
       <div className="fq-pie fp-fila fp-fila--entre">
         <span className="fq-nota">Se publicará al momento y será visible para cualquiera.</span>
-        <Tecla type="submit" color="coral" tamano="grande" disabled={!listo}>
-          <Send size={18} strokeWidth={2.6} aria-hidden="true" />
+        <Boton type="submit" tono="amarillo" tamano="grande" disabled={!listo}>
           {enviando ? "Publicando…" : "Publicar pregunta"}
-        </Tecla>
+        </Boton>
       </div>
     </form>
   );

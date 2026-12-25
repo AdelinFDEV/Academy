@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { BarChart3, Footprints, Route } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -13,9 +12,7 @@ import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
 import Termino from "@/components/Termino";
 import PanelDatos from "@/components/guias/PanelDatos";
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideCardanoStaking from "./GuideCardanoStaking";
 import GuideCardanoQuiz from "./GuideCardanoQuiz";
@@ -105,7 +102,6 @@ export default async function CardanoPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
@@ -113,14 +109,15 @@ export default async function CardanoPage() {
           <span className="gbc-hero-gold">y cuánto rinde de verdad su staking</span>
         </h1>
         <p className="gbc-respuesta">
-          <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Cardano es una blockchain para crear aplicaciones, construida despacio y a base de investigación
-          revisada por otros científicos.</Anotacion></strong> Su moneda es <strong>ADA</strong>. Quien la tiene puede
-          ponerla a rendir <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={1300}>sin sacarla de su cartera y sin bloquearla</Anotacion>, a cambio de en torno a un 2 % al año.
+          <strong>Cardano es una blockchain para crear aplicaciones, construida despacio y a base de investigación
+          revisada por otros científicos.</strong> Su moneda es <strong>ADA</strong>. Quien la tiene puede
+          ponerla a rendir sin sacarla de su cartera y sin bloquearla, a cambio de en torno a un 2 % al año.
           A Cardano se le reconoce el rigor y se le reprochan la lentitud y el poco uso.
         </p>
         <p className="gbc-revisado">Revisada el <strong>3 de diciembre de 2026</strong> · Datos: cardano.org, Input Output, Koios, DefiLlama y CoinGecko</p>
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       {/* ── 1 ── */}
       <GuiaSeccion
@@ -133,8 +130,8 @@ export default async function CardanoPage() {
       >
         <div className="gbc-body">
           <p>
-            Cardano es una <Termino slug="blockchain">blockchain</Termino> pública, como Ethereum: <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={300}>un registro
-            compartido sobre el que se mueve dinero y se ejecutan programas</Anotacion>. Se lanzó en septiembre de 2017.
+            Cardano es una <Termino slug="blockchain">blockchain</Termino> pública, como Ethereum: un registro
+            compartido sobre el que se mueve dinero y se ejecutan programas. Se lanzó en septiembre de 2017.
           </p>
           <p>
             La puso en marcha Charles Hoskinson, que había sido uno de los fundadores de Ethereum y salió del
@@ -185,9 +182,9 @@ export default async function CardanoPage() {
       >
         <div className="gbc-body">
           <p>
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Porque lo eligió así.</Anotacion> La mayoría de los proyectos programan primero y corrigen después. Cardano
-            hace lo contrario: <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>antes de construir una pieza, publica un estudio que explica cómo debería
-            funcionar, y lo somete a la revisión de otros investigadores</Anotacion>, como se hace en la ciencia.
+            <strong>Porque lo eligió así.</strong> La mayoría de los proyectos programan primero y corrigen después. Cardano
+            hace lo contrario: antes de construir una pieza, publica un estudio que explica cómo debería
+            funcionar, y lo somete a la revisión de otros investigadores, como se hace en la ciencia.
           </p>
           <p>
             Su <Termino slug="mecanismo-de-consenso">sistema para validar bloques</Termino>, <strong>Ouroboros</strong>, se presentó en 2017 en
@@ -195,16 +192,15 @@ export default async function CardanoPage() {
             seguridad. Fue de los primeros de su tipo en pasar ese examen.
           </p>
           <p>
-            El método tiene una ventaja y un coste. La ventaja: <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>en nueve años la red no ha tenido ninguna parada completa</Anotacion>,
+            El método tiene una ventaja y un coste. La ventaja: en nueve años la red no ha tenido ninguna parada completa,
             aunque sí un susto serio, que está en el apartado de riesgos. El
-            coste: <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={600}>los contratos inteligentes llegaron cuatro años después del lanzamiento</Anotacion>, cuando otras redes
+            coste: los contratos inteligentes llegaron cuatro años después del lanzamiento, cuando otras redes
             ya tenían miles de aplicaciones y a sus usuarios. El plan se divide en cinco etapas:
           </p>
         </div>
 
         <PanelDatos
           color="amarillo"
-          icono={<Route size={20} strokeWidth={2.6} />}
           rotulo="La hoja de ruta"
           titulo="Cinco etapas, de 2017 a hoy"
         >
@@ -251,18 +247,16 @@ export default async function CardanoPage() {
             un banco: tu cuenta tiene 100 y, si pagas 30, pasa a tener 70.
           </p>
           <p>
-            Cardano usa <strong><Anotacion tipo="circle" junta retraso={300}>billetes</Anotacion></strong>, como Bitcoin. No tienes «100 ADA»: tienes, por ejemplo, un
+            Cardano usa <strong>billetes</strong>, como Bitcoin. No tienes «100 ADA»: tienes, por ejemplo, un
             billete de 60 y otro de 40. Para pagar 30 entregas el de 40 y recibes 10 de cambio. Cada operación
             gasta unos billetes y crea otros nuevos. A cada uno de esos billetes se le llama{" "}
             <Termino slug="utxo">UTXO</Termino>.
           </p>
           <p>Parece un detalle técnico, pero tiene dos efectos que notas como usuario:</p>
-          <Llave color="azul" semilla={8}>
           <ul>
-            <li><strong><Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Sabes lo que vas a pagar antes de enviar.</Anotacion></strong> La comisión se calcula por adelantado y, si la operación va a fallar, tu cartera lo ve antes de enviarla y no te cuesta nada.</li>
-            <li><strong><Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Programar es más difícil.</Anotacion></strong> Dos personas no pueden gastar el mismo billete a la vez, así que las aplicaciones con mucha gente necesitan un diseño más cuidadoso. Es una de las razones de que tenga menos aplicaciones.</li>
+            <li><strong>Sabes lo que vas a pagar antes de enviar.</strong> La comisión se calcula por adelantado y, si la operación va a fallar, tu cartera lo ve antes de enviarla y no te cuesta nada.</li>
+            <li><strong>Programar es más difícil.</strong> Dos personas no pueden gastar el mismo billete a la vez, así que las aplicaciones con mucha gente necesitan un diseño más cuidadoso. Es una de las razones de que tenga menos aplicaciones.</li>
           </ul>
-          </Llave>
           <p>
             Sobre esa base se ejecutan los <Termino slug="smart-contract">contratos inteligentes</Termino>, y
             con ellos las aplicaciones de finanzas descentralizadas (<Termino slug="defi">DeFi</Termino>) y
@@ -293,7 +287,7 @@ export default async function CardanoPage() {
       >
         <div className="gbc-body">
           <p>
-            El staking de Cardano rinde <strong><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} animar={false}>en torno a un 2 % al año</Anotacion></strong>, cobrado en ADA. Es poco
+            El staking de Cardano rinde <strong>en torno a un 2 % al año</strong>, cobrado en ADA. Es poco
             frente a otras redes, y tiene una explicación: es de los que menos riesgo le piden a quien delega.
           </p>
           <p>
@@ -304,9 +298,9 @@ export default async function CardanoPage() {
           </p>
           <p>Lo que lo distingue de casi todas las demás redes son tres cosas:</p>
           <ul>
-            <li><strong><Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>Tu ADA no sale de tu <Termino slug="wallet">cartera</Termino>.</Anotacion></strong> <Termino slug="delegacion">Delegas</Termino> el derecho a validar, no las monedas. El pool no puede tocarlas.</li>
+            <li><strong>Tu ADA no sale de tu <Termino slug="wallet">cartera</Termino>.</strong> <Termino slug="delegacion">Delegas</Termino> el derecho a validar, no las monedas. El pool no puede tocarlas.</li>
             <li><strong>No hay bloqueo.</strong> Puedes gastar o vender en cualquier momento, sin plazo de espera.</li>
-            <li><strong><Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>No hay castigo.</Anotacion></strong> Si tu pool funciona mal, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={700}>dejas de cobrar esos días, pero no pierdes monedas.</Anotacion> En otras redes, un fallo del <Termino slug="validador">validador</Termino> puede costarte parte de lo delegado: es el <Termino slug="slashing">slashing</Termino>.</li>
+            <li><strong>No hay castigo.</strong> Si tu pool funciona mal, <strong>dejas de cobrar esos días, pero no pierdes monedas.</strong> En otras redes, un fallo del <Termino slug="validador">validador</Termino> puede costarte parte de lo delegado: es el <Termino slug="slashing">slashing</Termino>.</li>
           </ul>
           <p>
             La cifra sale de la propia red. En la <Termino slug="epoca">época</Termino> 669, a finales de
@@ -324,11 +318,10 @@ export default async function CardanoPage() {
             por moneda son unos 13,65 € al año. Lo cobrado se suma solo a lo delegado, así que también rinde.
           </p>
           <p>
-            <SimboloEstudio tipo="estrella" color="naranja" margen semilla={12} animar={false} />
             Y hay una cuenta que casi nunca se enseña. Ese 2,1 % no sale de la nada: son ADA que pasan de la
             reserva a la circulación. La reserva baja unos 9,7 millones de ADA cada época, unos 707 millones al
-            año: un <strong>1,8 %</strong> de todas las monedas emitidas. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>Quien delega gana un 2,1 % en monedas
-            mientras el total crece un 1,8 %</Anotacion>, así que su parte del pastel sube unas tres décimas.
+            año: un <strong>1,8 %</strong> de todas las monedas emitidas. Quien delega gana un 2,1 % en monedas
+            mientras el total crece un 1,8 %, así que su parte del pastel sube unas tres décimas.
             Quien no delega pierde ese 1,8 % de peso cada año: es la <Termino slug="dilucion">dilución</Termino>.
           </p>
         </div>
@@ -337,15 +330,14 @@ export default async function CardanoPage() {
           661 a 671), leídos en Koios el 3 de diciembre de 2026.
         </p>
 
-        <Postit color="amarillo" giro={-1.5}>
-          <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">Lo que la calculadora no puede decirte</div>
-          <div className="postit-cuerpo">
-            <p><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>El rendimiento se cobra en ADA, no en euros.</Anotacion> Si tienes 5.000 ADA y ganas 105 en un año, tienes
-            más monedas. Lo que valgan depende del precio, y <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>ADA valía en diciembre de 2026 un 95 % menos que en
-            su máximo de 2021</Anotacion>. El staking no te protege de eso: un 2 % al año no compensa una caída así.</p>
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">Lo que la calculadora no puede decirte</div>
+          <div className="gbc-nota-cuerpo">
+            <p><strong>El rendimiento se cobra en ADA, no en euros.</strong> Si tienes 5.000 ADA y ganas 105 en un año, tienes
+            más monedas. Lo que valgan depende del precio, y ADA valía en diciembre de 2026 un 95 % menos que en
+            su máximo de 2021. El staking no te protege de eso: un 2 % al año no compensa una caída así.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 5 ── */}
@@ -360,13 +352,12 @@ export default async function CardanoPage() {
         <div className="gbc-body">
           <p>
             Hacer staking de ADA son cinco pasos que se dan una sola vez, desde la propia cartera. El cuarto
-            es el que casi nadie cuenta, y <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>sin él no puedes retirar lo que ganes</Anotacion>.
+            es el que casi nadie cuenta, y <strong>sin él no puedes retirar lo que ganes</strong>.
           </p>
         </div>
 
         <PanelDatos
           color="lila"
-          icono={<Footprints size={20} strokeWidth={2.6} />}
           rotulo="Paso a paso"
           titulo="Delegar tus ADA, en cinco pasos"
         >
@@ -383,8 +374,8 @@ export default async function CardanoPage() {
 
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
-            Sobre el cuarto paso: desde la actualización de enero de 2025, <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>la red solo deja retirar las
-            recompensas a quien ha delegado también su voto</Anotacion>. Las recompensas se acumulan igual mientras
+            Sobre el cuarto paso: desde la actualización de enero de 2025, la red solo deja retirar las
+            recompensas a quien ha delegado también su voto. Las recompensas se acumulan igual mientras
             tanto, y no se pierden. La regla existe para que quien cobra participe, aunque sea absteniéndose,
             en el gobierno de la red. En marzo de 2026 se propuso eliminarla, pero en diciembre seguía en vigor.
           </p>
@@ -413,24 +404,23 @@ export default async function CardanoPage() {
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             El fijo pesa más de lo que parece. Un bloque paga de media unas 285 ADA. Si un pool pequeño produce
-            uno solo en toda la época, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>los 170 del fijo se llevan casi el 60 %</Anotacion> antes de repartir nada. En un
+            uno solo en toda la época, los 170 del fijo se llevan casi el 60 % antes de repartir nada. En un
             pool que produce veinte, ese mismo fijo no llega al 3 %. Por eso un pool diminuto con un porcentaje
             del 0 % puede rendir menos que uno mediano que cobra un 3 %.
           </p>
         </div>
 
-        <Postit color="coral" giro={1.5}>
-          <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" semilla={11} retraso={300} />
-          <div className="postit-titulo">El error típico: hacer staking desde un exchange</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">El error típico: hacer staking desde un exchange</div>
+          <div className="gbc-nota-cuerpo">
             <p>Un <Termino slug="exchange">exchange</Termino> te ofrece «staking de ADA» con un botón, y a veces
             con un porcentaje más alto. Pero ahí las monedas no están en tu cartera: las tiene el exchange, y{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>las ventajas de Cardano desaparecen</Anotacion>. Si el exchange bloquea las retiradas o quiebra, tu ADA va con
-            él. Hacerlo desde tu propia cartera es <Termino slug="autocustodia">autocustodia</Termino>: <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>cuesta
-            diez minutos más y las monedas siguen siendo tuyas.</Anotacion> A cambio, guardar bien
+            las ventajas de Cardano desaparecen. Si el exchange bloquea las retiradas o quiebra, tu ADA va con
+            él. Hacerlo desde tu propia cartera es <Termino slug="autocustodia">autocustodia</Termino>: cuesta
+            diez minutos más y las monedas siguen siendo tuyas. A cambio, guardar bien
             la <Termino slug="seed-phrase">frase de recuperación</Termino> pasa a ser cosa tuya.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 6 ── */}
@@ -449,21 +439,19 @@ export default async function CardanoPage() {
             septiembre de 2024 y enero de 2025, con dos actualizaciones que entregaron el <Termino slug="gobernanza">gobierno</Termino> a la
             comunidad.
           </p>
-          <p>Desde entonces, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>cualquier cambio importante necesita el visto bueno de tres grupos</Anotacion>:</p>
-          <Llave color="azul" semilla={9}>
+          <p>Desde entonces, <strong>cualquier cambio importante necesita el visto bueno de tres grupos</strong>:</p>
           <ul>
             <li><strong>Los representantes.</strong> Cada persona con ADA puede delegar su voto en un representante, llamado DRep, igual que delega su staking. También puede registrarse como representante y votar ella misma.</li>
             <li><strong>Los operadores de pools</strong>, que son quienes hacen funcionar la red.</li>
             <li><strong>Un comité constitucional</strong>, que comprueba que lo aprobado respeta la constitución del proyecto, en vigor desde febrero de 2025.</li>
           </ul>
-          </Llave>
           <p>
             También se vota en qué se gasta la <Termino slug="tesoreria">tesorería</Termino>: un fondo común que
             recibe el 20 % de lo que la red reparte en cada época y paga el desarrollo. En diciembre de 2026
             guardaba 1.437 millones de ADA.
           </p>
           <p>
-            El riesgo es el de cualquier votación: <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>si vota poca gente, deciden unos pocos con mucho ADA.</Anotacion>{" "}
+            El riesgo es el de cualquier votación: si vota poca gente, deciden unos pocos con mucho ADA.{" "}
             Y vota poca. De los 16.092 millones de ADA con el voto delegado, 10.518 millones están en la
             abstención automática: dos de cada tres. Quien de verdad decide son los representantes que suman
             los otros 5.400 millones, en torno al 14 % de todas las monedas emitidas.
@@ -486,14 +474,14 @@ export default async function CardanoPage() {
       >
         <div className="gbc-body">
           <p>
-            ADA tiene un máximo fijado en el protocolo: <strong><Anotacion tipo="circle" junta retraso={300}>45.000 millones</Anotacion></strong>. En diciembre
+            ADA tiene un máximo fijado en el protocolo: <strong>45.000 millones</strong>. En diciembre
             de 2026 ya se habían emitido 39.029 millones, el 87 %, y la mayor parte está{" "}
             <Termino slug="oferta-circulante">en circulación</Termino>. Los 5.971 millones restantes están guardados en una reserva, y de ahí sale lo
             que se paga por el staking.
           </p>
           <p>
             Cada época se libera un 0,3 % de lo que queda en la reserva, así que la cantidad repartida
-            baja poco a poco con los años. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={800}>Por eso el rendimiento del staking de Cardano tiende a ir a menos.</Anotacion>{" "}
+            baja poco a poco con los años. <strong>Por eso el rendimiento del staking de Cardano tiende a ir a menos.</strong>{" "}
             Cuando la reserva se agote, las recompensas saldrán solo de las comisiones.
           </p>
         </div>
@@ -577,7 +565,7 @@ export default async function CardanoPage() {
       >
         <div className="gbc-body">
           <p>
-            La crítica principal a Cardano cabe en una frase: <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>mucho rigor y poco uso</Anotacion>. El dinero depositado en sus
+            La crítica principal a Cardano cabe en una frase: <strong>mucho rigor y poco uso</strong>. El dinero depositado en sus
             aplicaciones, lo que se mide con el <Termino slug="tvl">TVL</Termino>, es una fracción mínima del
             de sus rivales:
           </p>
@@ -585,7 +573,6 @@ export default async function CardanoPage() {
 
         <PanelDatos
           color="amarillo"
-          icono={<BarChart3 size={20} strokeWidth={2.6} />}
           rotulo="Dinero depositado en aplicaciones"
           titulo="Cardano, 42 millones de dólares: el puesto 33"
         >
@@ -606,7 +593,7 @@ export default async function CardanoPage() {
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             La barra de Cardano casi no se ve, y esa es la noticia: Ethereum guarda unas 800 veces más y
-            Solana, unas 100. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Una red segura que se usa poco vale menos de lo que su tecnología promete.</Anotacion>{" "}
+            Solana, unas 100. Una red segura que se usa poco vale menos de lo que su tecnología promete.{" "}
             El resto de críticas y riesgos:
           </p>
           <ul>
@@ -617,11 +604,11 @@ export default async function CardanoPage() {
             <li><strong>Sin fondo cotizado al contado.</strong> A diferencia de Bitcoin y Ethereum, en diciembre de 2026 ADA no tenía ninguno aprobado en Estados Unidos. Grayscale retiró su solicitud en agosto de 2026, según el registro de la SEC.</li>
           </ul>
           <p>
-            <Anotacion tipo="bracket" lados="left" color="var(--menta)" relleno={[2, 6, 2, 6]} iteraciones={1}>
+
               Y lo que tiene a favor, para ser justos: no ha sufrido paradas completas, su staking es de los
               que menos riesgo piden a quien delega, y es de las redes repartidas entre más operadores
               distintos.
-            </Anotacion>
+
           </p>
           <p>
             Tampoco es infalible. El 21 de noviembre de 2025 una operación defectuosa partió la cadena en dos

@@ -5,9 +5,10 @@ import JsonLd from "@/components/JsonLd";
 import HiloCompleto from "@/components/foro/HiloCompleto";
 import ListadoHilos from "@/components/foro/ListadoHilos";
 import { avisoDeModo } from "@/components/foro/modo";
-import { hilo, listado } from "@/lib/foro/datos/hilos";
+import { hilo, listado, preguntasRelacionadas } from "@/lib/foro/datos/hilos";
 import { ranking } from "@/lib/foro/datos/ranking";
 import { entradaAlForo } from "@/lib/foro/permisos";
+import { filtroDe } from "@/lib/foro/tipos";
 import { breadcrumbSchema, qaPageSchema } from "@/lib/schema";
 
 /**
@@ -22,7 +23,7 @@ export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ ref: string }>;
-  searchParams: Promise<{ pagina?: string; orden?: string }>;
+  searchParams: Promise<{ pagina?: string; orden?: string; ver?: string }>;
 };
 
 /** El número de hilo de una ref, o null si es otra cosa. */
@@ -38,10 +39,10 @@ function resumen(texto: string, max = 155): string {
   return `${limpio.slice(0, max).replace(/\s+\S*$/, "")}…`;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { visible, modo } = await entradaAlForo();
   if (!visible) return {};
-  const { ref } = await params;
+  const [{ ref }, { ver }] = await Promise.all([params, searchParams]);
   const noIndexar = { index: false, follow: false };
 
   const id = idDeHilo(ref);
@@ -63,7 +64,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${datos.categoria.nombre} · Foro`,
     description: resumen(datos.categoria.descripcion),
     alternates: { canonical: `/foro/${datos.categoria.slug}` },
-    robots: modo === "abierto" ? undefined : noIndexar,
+    // Un filtro es la misma lista con menos filas: se sigue, no se indexa.
+    robots: modo !== "abierto" ? noIndexar : filtroDe(ver) === "recientes" ? undefined : { index: false, follow: true },
   };
 }
 
@@ -71,7 +73,7 @@ export default async function ForoRefPage({ params, searchParams }: Props) {
   const { visible, usuarioId, modo } = await entradaAlForo();
   if (!visible) notFound();
 
-  const [{ ref }, { pagina, orden }] = await Promise.all([params, searchParams]);
+  const [{ ref }, { pagina, orden, ver }] = await Promise.all([params, searchParams]);
   const aviso = avisoDeModo(modo);
   const conSesion = usuarioId !== null;
 
@@ -83,6 +85,7 @@ export default async function ForoRefPage({ params, searchParams }: Props) {
     if (!h) notFound();
     // Una sola URL por hilo: si el título de la URL no es el suyo, a la buena.
     if (ref !== `${h.id}-${h.slug}`) permanentRedirect(`/foro/${h.id}-${h.slug}`);
+    const relacionadas = await preguntasRelacionadas(h);
     return (
       <>
         {/* Solo con el foro abierto: con él cerrado esta página no existe para
@@ -110,12 +113,12 @@ export default async function ForoRefPage({ params, searchParams }: Props) {
             ]}
           />
         )}
-        <HiloCompleto hilo={h} orden={cual} conSesion={conSesion} aviso={aviso} />
+        <HiloCompleto hilo={h} orden={cual} conSesion={conSesion} aviso={aviso} relacionadas={relacionadas} />
       </>
     );
   }
 
-  const [datos, tablas] = await Promise.all([listado(ref, Number(pagina ?? "1")), ranking()]);
+  const [datos, tablas] = await Promise.all([listado(ref, Number(pagina ?? "1"), filtroDe(ver)), ranking()]);
   if (!datos) notFound();
-  return <ListadoHilos datos={datos} conSesion={conSesion} aviso={aviso} destacados={tablas.puntosDelMes.slice(0, 3)} />;
+  return <ListadoHilos datos={datos} conSesion={conSesion} aviso={aviso} destacados={tablas.puntosDelMes.slice(0, 5)} />;
 }

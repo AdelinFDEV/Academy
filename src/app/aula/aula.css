@@ -677,33 +677,8 @@ a.aula-temario-item:focus-visible { outline: 3px solid var(--azul); outline-offs
 .aula-seccion { margin-top: clamp(2.2rem, 5vw, 3.2rem); }
 .aula-seccion-sub { margin: 0.4rem 0 1.4rem; font-size: 0.98rem; font-weight: 600; line-height: 1.55; color: var(--tinta-2); }
 
-/* El descargo de responsabilidad (DisclaimerRiesgo, compartido): aquí solo se
-   viste de aviso amarillo, el de riesgo del sistema. */
-.aula .disclaimer {
-  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
-  padding: clamp(18px, 3vw, 24px) clamp(18px, 3vw, 26px);
-  border: 3px solid var(--amarillo);
-  border-radius: 24px;
-  background: var(--amarillo-s);
-  color: #7a5d00;
-}
-.aula .disclaimer-head { gap: 14px; }
-.aula .disclaimer-icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--amarillo-o);
-  color: #fff;
-  box-shadow: 0 3px 0 #9a7600;
-}
-.aula .disclaimer-title { font-family: var(--letra-titular); font-size: 20px; font-weight: 800; color: #5c4600; }
-.aula .disclaimer-body p { font-size: 0.95rem; font-weight: 600; color: #6b5200; }
-.aula .disclaimer-body strong { color: #4d3b00; }
-.aula .disclaimer-body a,
-.aula .disclaimer-foot a { color: #4d3b00; font-weight: 800; }
-.aula .disclaimer-foot { border-top: 2px dashed rgba(201, 154, 0, 0.45); font-weight: 700; color: #7a5d00; }
+/* El descargo (aviso-riesgo.css): aquí, solo su sitio. */
+.aula .disclaimer { margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; }
 
 /* ── 4 · Portada del aula y el camino ─────────────────────────────────── */
 
@@ -1078,18 +1053,6 @@ a.aula-nodo:focus-visible { outline: 3px solid var(--azul); outline-offset: 6px;
   /* El bocadillo arranca en el borde izquierdo del nodo: no se sale de la pantalla. */
   .aula-bocadillo { left: calc(var(--borde) + (var(--x) - 26%) * 0.55 - var(--medio)); translate: 0 0; }
   .aula-bocadillo::after { left: var(--medio); }
-}
-
-/* Los nodos aparecen con un saltito al entrar en pantalla, donde el navegador
-   sabe animar con el scroll. Donde no, salen quietos: no se pierde nada. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .aula-nodo {
-      animation: aula-saltar linear both;
-      animation-timeline: view();
-      animation-range: entry 5% entry 80%;
-    }
-  }
 }
 @keyframes aula-saltar {
   0% { opacity: 0; scale: 0.4; }

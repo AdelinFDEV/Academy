@@ -1,4 +1,4 @@
-import { MONTHS, WEEKDAY_NAMES, pctStr, pnlStr, rStr } from "./tjFormat";
+import { MONTHS, WEEKDAY_NAMES, pctStr } from "./tjFormat";
 
 export type Direction = "long" | "short";
 export type TradeResult = "win" | "loss" | "breakeven";
@@ -25,10 +25,6 @@ export interface Trade {
 
 /** Riesgo por encima del cual una operación se considera agresiva. */
 export const RISK_LIMIT_PCT = 2;
-/** Tamaño mínimo de un grupo (un par, un día…) para sacar conclusiones de él. */
-const MIN_GROUP = 5;
-/** Por debajo de esto, cualquier estadística es sobre todo ruido. */
-export const MIN_SAMPLE = 30;
 
 /**
  * Orden cronológico estable. El selector guarda la fecha con precisión de minutos,
@@ -252,34 +248,6 @@ export function periodReads(trades: Trade[], now: Date): PeriodRead[] {
   });
 }
 
-/**
- * Una o dos frases que resumen la operativa: cómo va la semana y cómo encaja
- * en el año. Solo afirma lo que los números dicen; sin consejos.
- */
-export function welcomeReading(reads: PeriodRead[], total: number): string {
-  if (!total) return "Tu diario está listo. Apunta tu primera operación y aquí verás cómo evoluciona tu operativa, de la semana al año.";
-  const [week, month, , year] = reads;
-  const parts: string[] = [];
-
-  if (!week.count) {
-    parts.push(month.count
-      ? `Esta semana no has operado; en los últimos 30 días llevas ${pnlStr(month.pnl)} en ${month.count} ${month.count === 1 ? "operación" : "operaciones"}.`
-      : "Llevas más de un mes sin registrar operaciones.");
-  } else {
-    const verb = week.pnl > 0 ? "va en verde" : week.pnl < 0 ? "va en rojo" : "va plana";
-    parts.push(`Tu semana ${verb}: ${pnlStr(week.pnl)} en ${week.count} ${week.count === 1 ? "operación" : "operaciones"}, con un ${Math.round(week.winRate)} % de acierto.`);
-  }
-
-  if (year.count && year.count > month.count) {
-    if (month.pnl < 0 && year.pnl > 0) parts.push(`El mes cuesta, pero el año sigue en positivo (${pnlStr(year.pnl)}).`);
-    else if (month.pnl > 0 && year.pnl < 0) parts.push(`Buen mes, aunque el año aún va en negativo (${pnlStr(year.pnl)}).`);
-    else if (month.count && month.prevCount && month.pnl > month.prevPnl) parts.push(`Este mes mejora al anterior; el año suma ${pnlStr(year.pnl)}.`);
-    else parts.push(`En los últimos 12 meses: ${pnlStr(year.pnl)} en ${year.count} ${year.count === 1 ? "operación" : "operaciones"}.`);
-  }
-
-  return parts.join(" ");
-}
-
 // ─────────────────────────── Filtros ───────────────────────────
 
 export type RangeId = "all" | "30d" | "90d" | "ytd";
@@ -402,87 +370,6 @@ export const BREAKDOWNS: Record<BreakdownId, { label: string; keyOf: (t: Trade) 
     },
   },
 };
-
-// ─────────────────────────── Observaciones ───────────────────────────
-
-export interface Insight {
-  /** Qué lectura es. */
-  id: string;
-  tone: "win" | "loss" | "be";
-  text: string;
-}
-
-const WEEKDAY_PLURAL = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábados", "domingos"];
-
-/**
- * Lecturas automáticas del diario. Solo se dice algo de un grupo cuando tiene
- * al menos MIN_GROUP operaciones: con tres, cualquier "patrón" es casualidad.
- */
-export function buildInsights(trades: Trade[], stats: Stats, ctx: Map<string, TradeContext>, limite = 5): Insight[] {
-  const out: Insight[] = [];
-  if (!trades.length) return out;
-
-  if (stats.count < MIN_SAMPLE) {
-    out.push({ id: "muestra", tone: "be", text: `Con ${stats.count} ${stats.count === 1 ? "operación" : "operaciones"} aún hay mucho ruido: las conclusiones empiezan a sostenerse a partir de ${MIN_SAMPLE}.` });
-  } else if (stats.expectancyR != null) {
-    out.push(stats.expectancyR > 0
-      ? { id: "esperanza", tone: "win", text: `Tu método tiene ventaja: cada operación deja de media ${rStr(stats.expectancyR)} (${pnlStr(stats.avgPnl)}).` }
-      : { id: "esperanza", tone: "loss", text: `Ahora mismo cada operación resta ${rStr(stats.expectancyR)} de media: revisa entradas o tamaño antes de seguir.` });
-  }
-
-  const { tone, count } = stats.currentStreak;
-  if (tone === "loss" && count >= 3) {
-    out.push({ id: "racha", tone: "loss", text: `Llevas ${count} pérdidas seguidas. Buen momento para bajar tamaño o parar a revisar.` });
-  } else if (tone === "win" && count >= 4) {
-    out.push({ id: "racha", tone: "be", text: `Racha de ${count} ganadas: cuidado con subir el tamaño por euforia.` });
-  }
-
-  const risks = trades.map(t => ctx.get(t.id)?.riskPct).filter((r): r is number => r != null);
-  const risky = risks.filter(r => r > RISK_LIMIT_PCT);
-  if (risky.length) {
-    out.push({ id: "riesgo", tone: "loss", text: `${risky.length} ${risky.length === 1 ? "operación arriesgó" : "operaciones arriesgaron"} más del ${RISK_LIMIT_PCT} % de la cuenta (la mayor, ${pctStr(Math.max(...risky), false)}).` });
-  } else if (risks.length >= MIN_GROUP) {
-    const avg = risks.reduce((s, r) => s + r, 0) / risks.length;
-    out.push({ id: "riesgo", tone: "win", text: `Riesgo bajo control: ninguna operación pasa del ${RISK_LIMIT_PCT} % de la cuenta (media ${pctStr(avg, false, 2)}).` });
-  }
-
-  const exec = executionStats(trades);
-  if (exec.losses >= MIN_GROUP && exec.lossVsStop! > 1.1) {
-    out.push({ id: "stop", tone: "loss", text: `Tus pérdidas superan de media el riesgo planeado en un ${Math.round((exec.lossVsStop! - 1) * 100)} %: revisa si mueves el stop o si el deslizamiento se come tu plan.` });
-  }
-  if (exec.wins >= MIN_GROUP && exec.captured! < 0.7) {
-    out.push({ id: "corta", tone: "loss", text: `Cierras las ganadoras antes de tiempo: te quedas de media con el ${Math.round(exec.captured! * 100)} % del objetivo.` });
-  }
-
-  const pairs = groupStats(trades, BREAKDOWNS.pair.keyOf).filter(g => g.count >= MIN_GROUP).sort((a, b) => b.pnl - a.pnl);
-  if (pairs.length > 1) {
-    const top = pairs[0];
-    const low = pairs[pairs.length - 1];
-    if (top.pnl > 0) out.push({ id: "par-top", tone: "win", text: `Tu mejor par es ${top.label}: ${pnlStr(top.pnl)} en ${top.count} operaciones, con un ${Math.round(top.winRate)} % de acierto.` });
-    if (low.pnl < 0) out.push({ id: "par-low", tone: "loss", text: `${low.label} te resta ${pnlStr(low.pnl)} en ${low.count} operaciones.` });
-  }
-
-  const dirs = groupStats(trades, BREAKDOWNS.direction.keyOf).filter(g => g.count >= MIN_GROUP);
-  if (dirs.length === 2 && Math.sign(dirs[0].pnl) * Math.sign(dirs[1].pnl) < 0) {
-    const [bad, good] = dirs[0].pnl < 0 ? dirs : [dirs[1], dirs[0]];
-    out.push({ id: "direccion", tone: "loss", text: `Tus ${bad.label.toLowerCase()}s restan ${pnlStr(bad.pnl)} mientras los ${good.label.toLowerCase()}s suman ${pnlStr(good.pnl)}.` });
-  }
-
-  const days = groupStats(trades, BREAKDOWNS.weekday.keyOf).filter(g => g.count >= MIN_GROUP && g.pnl < 0).sort((a, b) => a.pnl - b.pnl);
-  if (days.length) {
-    out.push({ id: "dia", tone: "loss", text: `Los ${WEEKDAY_PLURAL[days[0].sort]} son tu peor día: ${pnlStr(days[0].pnl)} en ${days[0].count} operaciones.` });
-  }
-
-  if (stats.count >= 20 && stats.payoff != null) {
-    if (stats.winRate < 50 && stats.payoff >= 1.5) {
-      out.push({ id: "payoff", tone: "win", text: `Aciertas menos de la mitad, pero cada ganancia vale ${stats.payoff.toFixed(1).replace(".", ",")} veces una pérdida: es un perfil rentable.` });
-    } else if (stats.winRate >= 55 && stats.payoff < 0.8) {
-      out.push({ id: "payoff", tone: "loss", text: `Aciertas mucho, pero una pérdida media borra ${(1 / stats.payoff).toFixed(1).replace(".", ",")} ganancias medias.` });
-    }
-  }
-
-  return out.slice(0, limite);
-}
 
 // ─────────────────────────── Hitos ───────────────────────────
 

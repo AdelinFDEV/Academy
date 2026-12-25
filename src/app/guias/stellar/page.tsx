@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { History, Sparkles } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -15,9 +14,7 @@ import PanelDatos from "@/components/guias/PanelDatos";
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import GuiaCaptura from "@/components/guias/GuiaCaptura";
 import Practica from "@/components/guias/Practica";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideStellarReserva from "./GuideStellarReserva";
 import GuideStellarQuiz from "./GuideStellarQuiz";
@@ -97,7 +94,6 @@ export default async function StellarPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
@@ -105,14 +101,15 @@ export default async function StellarPage() {
           <span className="gbc-hero-gold">y en qué se diferencia de XRP</span>
         </h1>
         <p className="gbc-respuesta">
-          <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Stellar es una red para emitir y enviar dinero digital, sea cual sea: dólares, euros o fondos
-          de inversión convertidos en fichas.</Anotacion></strong> Su moneda, el lumen o XLM,{" "}
-          <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={1300}>no es el producto</Anotacion>: es lo que se paga por usar la red y lo que impide que se llene de
+          <strong>Stellar es una red para emitir y enviar dinero digital, sea cual sea: dólares, euros o fondos
+          de inversión convertidos en fichas.</strong> Su moneda, el lumen o XLM,{" "}
+          no es el producto: es lo que se paga por usar la red y lo que impide que se llene de
           basura. Una operación cuesta una millonésima de euro y se confirma en unos cinco segundos.
         </p>
         <p className="gbc-revisado">Revisada el <strong>19 de diciembre de 2026</strong> · Datos: la propia red, el panel oficial de Stellar, CoinGecko y DefiLlama</p>
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       {/* ── 1 ── */}
       <GuiaSeccion
@@ -127,14 +124,14 @@ export default async function StellarPage() {
           <p>
             La mayoría de las <Termino slug="blockchain">blockchains</Termino> nacieron para tener su propia
             moneda.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Stellar nació para mover las de siempre.</Anotacion> La idea es sencilla: que enviar 50 euros de
+            <strong>Stellar nació para mover las de siempre.</strong> La idea es sencilla: que enviar 50 euros de
             Madrid a Manila sea tan rápido y tan barato como enviar un correo.
           </p>
           <p>
             La fundó en 2014 Jed McCaleb, que venía de crear Ripple, la empresa detrás de{" "}
             <Link href="/guias/xrp">XRP</Link>. Se marchó por desacuerdos y montó un proyecto con el mismo objetivo
             y otra filosofía. Detrás no hay una empresa con accionistas, sino una fundación sin ánimo de lucro:{" "}
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>la Stellar Development Foundation</Anotacion>.
+            la Stellar Development Foundation.
           </p>
           <p>
             En Stellar, cualquier entidad puede emitir un activo: un banco, una empresa de pagos o una gestora de
@@ -171,13 +168,12 @@ export default async function StellarPage() {
         <div className="gbc-body">
           <p>
             Quien viene de Bitcoin o de Ethereum se encuentra en Stellar con tres reglas que no esperaba.{" "}
-            <Anotacion tipo="underline" color="var(--menta)" grosor={2} retraso={300}>Ninguna es un fallo.</Anotacion> Las tres salen de la misma decisión de diseño, y conocerlas ahorra el
+            Ninguna es un fallo. Las tres salen de la misma decisión de diseño, y conocerlas ahorra el
             primer susto.
           </p>
         </div>
         <PanelDatos
           color="cielo"
-          icono={<Sparkles size={20} strokeWidth={2.6} />}
           rotulo="Al abrir tu primera cartera"
           titulo="Tres reglas que no esperabas"
         >
@@ -191,17 +187,16 @@ export default async function StellarPage() {
             ))}
           </ol>
         </PanelDatos>
-        <Postit color="coral" giro={-1.5}>
-          <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">El error que más dinero cuesta</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">El error que más dinero cuesta</div>
+          <div className="gbc-nota-cuerpo">
             <p>Enviar XLM a un <Termino slug="exchange">exchange</Termino> sin el <Termino slug="memo">memo</Termino>. La
             operación sale bien, es definitiva, y{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>el exchange no sabe de quién es</Anotacion>. Recuperarlo depende de su soporte, que puede
+            el exchange no sabe de quién es. Recuperarlo depende de su soporte, que puede
             tardar semanas, cobrar o negarse.{" "}
-            <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Copia siempre los dos datos: dirección y memo.</Anotacion></p>
+            Copia siempre los dos datos: dirección y memo.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 3 ── */}
@@ -221,8 +216,8 @@ export default async function StellarPage() {
           </p>
           <p>
             La unidad se llama reserva base y vale{" "}
-            <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} retraso={300} junta>0,5 XLM</Anotacion>.{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={900}>Una cuenta necesita dos, es decir, 1 XLM.</Anotacion> Cada{" "}
+            <strong>0,5 XLM</strong>.{" "}
+            Una cuenta necesita dos, es decir, 1 XLM. Cada{" "}
             <Termino slug="linea-de-confianza">línea de confianza</Termino>, cada orden de compraventa abierta y
             cada firmante añadido cuesta una más. Calcula lo que retendría la tuya:
           </p>
@@ -234,15 +229,15 @@ export default async function StellarPage() {
 
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Ese XLM no se pierde.</Anotacion> Sigue siendo tuyo, pero no puedes gastarlo mientras lo que lo
+            <strong>Ese XLM no se pierde.</strong> Sigue siendo tuyo, pero no puedes gastarlo mientras lo que lo
             retiene siga abierto.{" "}
-            <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Si cierras una línea de confianza, recuperas sus 0,5 XLM.</Anotacion> Si fusionas la cuenta con otra,
+            Si cierras una línea de confianza, recuperas sus 0,5 XLM. Si fusionas la cuenta con otra,
             recuperas todo. Y en euros es calderilla: con XLM a 0,11 €, una cuenta con dos líneas retiene unos 23
             céntimos.
           </p>
           <p>
             La comisión es aparte y es mínima: la base es{" "}
-            <Anotacion tipo="circle" junta animar={false}>0,00001 XLM</Anotacion> por operación, y la mitad de las del 19 de diciembre pagaron 0,00005 XLM
+            <strong>0,00001 XLM</strong> por operación, y la mitad de las del 19 de diciembre pagaron 0,00005 XLM
             o menos. Con un solo XLM se pagan veinte mil. Solo sube cuando la red está saturada, y entonces pasan
             primero quienes ofrecen más.
           </p>
@@ -277,16 +272,14 @@ export default async function StellarPage() {
             Cada <Termino slug="validador">validador</Termino> publica una lista de otros validadores de los que se
             fía. Una operación se da por buena cuando suficientes de esos grupos, que se solapan entre sí, coinciden.
             Como nadie compite, no hay recompensa que repartir:{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>validar no se paga.</Anotacion>
+            <strong>validar no se paga.</strong>
           </p>
           <p>De ahí salen tres consecuencias, y conviene tener las tres en la cabeza.</p>
-          <Llave color="azul" semilla={7}>
           <ul>
             <li><strong>Es rápida y casi gratuita.</strong> Cierra un registro cada cinco segundos, y lo confirmado es definitivo.</li>
-            <li><strong><Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={600}>XLM no rinde nada por tenerlo.</Anotacion></strong> No hay <Termino slug="staking">staking</Termino> en la red. Si alguien te ofrece un rendimiento por tus XLM, lo paga una empresa por su cuenta, con el riesgo de esa empresa.</li>
-            <li><strong><Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>La validan pocos.</Anotacion></strong> Los validadores de más peso pertenecen a menos de una decena de organizaciones, entre ellas la propia fundación.</li>
+            <li><strong>XLM no rinde nada por tenerlo.</strong> No hay <Termino slug="staking">staking</Termino> en la red. Si alguien te ofrece un rendimiento por tus XLM, lo paga una empresa por su cuenta, con el riesgo de esa empresa.</li>
+            <li><strong>La validan pocos.</strong> Los validadores de más peso pertenecen a menos de una decena de organizaciones, entre ellas la propia fundación.</li>
           </ul>
-          </Llave>
           <p>
             Desde febrero de 2024 admite además <Termino slug="smart-contract">contratos inteligentes</Termino>, con una
             plataforma llamada Soroban. Llegó tarde frente a otras redes, y su ecosistema de{" "}
@@ -329,7 +322,7 @@ export default async function StellarPage() {
             <tbody>
               <tr><td><strong>Quién está detrás</strong></td><td>Una fundación sin ánimo de lucro</td><td>Ripple, una empresa privada</td></tr>
               <tr><td><strong>A quién se dirige</strong></td><td>Personas, empresas de pagos y emisores de activos</td><td>Bancos y grandes entidades financieras</td></tr>
-              <tr><td><strong>Monedas que existen</strong></td><td><Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>50.000 millones, tras quemar más de la mitad en 2019</Anotacion></td><td>Unos 100.000 millones, creados al inicio</td></tr>
+              <tr><td><strong>Monedas que existen</strong></td><td>50.000 millones, tras quemar más de la mitad en 2019</td><td>Unos 100.000 millones, creados al inicio</td></tr>
               <tr><td><strong>Reserva para abrir cuenta</strong></td><td>1 XLM, unos 11 céntimos</td><td>1 XRP, unos 74 céntimos</td></tr>
               <tr><td><strong>Rendimiento por tenerla</strong></td><td>Ninguno</td><td>Ninguno</td></tr>
               <tr><td><strong>Valor de todas sus monedas</strong></td><td>Unos 4.300 millones de dólares</td><td>Unos 50.600 millones: doce veces más</td></tr>
@@ -340,7 +333,7 @@ export default async function StellarPage() {
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
             En el mercado suelen moverse juntas, y muchas veces XLM sigue a XRP con retraso.{" "}
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>Eso es un hábito de los operadores, no una ley.</Anotacion> Son dos redes distintas, con riesgos distintos.
+            Eso es un hábito de los operadores, no una ley. Son dos redes distintas, con riesgos distintos.
             La otra mitad de la historia está en la <Link href="/guias/xrp">guía de XRP</Link>.
           </p>
         </div>
@@ -363,7 +356,6 @@ export default async function StellarPage() {
         </div>
         <PanelDatos
           color="lila"
-          icono={<History size={20} strokeWidth={2.6} />}
           rotulo="De 2014 a hoy"
           titulo="De 100.000 a 50.000 millones"
         >
@@ -386,12 +378,11 @@ export default async function StellarPage() {
 
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
-            <SimboloEstudio tipo="exclamacion" color="naranja" margen semilla={9} retraso={200} />
             Lo último es lo que importa a quien compra.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={500}>No hay <Termino slug="inflacion">inflación</Termino>, pero sí un vendedor que conoce todo el mundo.</Anotacion>{" "}
+            <strong>No hay <Termino slug="inflacion">inflación</Termino>, pero sí un vendedor que conoce todo el mundo.</strong>{" "}
             La fundación guarda 14.061 millones, el 28 % de todos, que destina a subvenciones, inversiones y
             desarrollo. A mediados de 2026 circulaban unos 34.000 millones; en diciembre, 35.670: un{" "}
-            <Anotacion tipo="circle" junta animar={false}>5 % más</Anotacion> en medio año.
+            <strong>5 % más</strong> en medio año.
           </p>
         </div>
         <p className="gbc-fuente">
@@ -412,7 +403,7 @@ export default async function StellarPage() {
         <div className="gbc-body">
           <p>
             Stellar lleva años anunciando acuerdos.{" "}
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={300}>Conviene separar lo que funciona de lo que fue una nota de prensa.</Anotacion> A diciembre
+            Conviene separar lo que funciona de lo que fue una nota de prensa. A diciembre
             de 2026, lo comprobable es esto.
           </p>
           <ul>
@@ -431,7 +422,7 @@ export default async function StellarPage() {
           <p>
             La cifra de stablecoins pone a Stellar en su sitio. En la red <Link href="/guias/tron">TRON</Link> circulan
             unos 89.000 millones de dólares solo en USDT.{" "}
-            <Anotacion tipo="underline" color="var(--menta)" grosor={2} retraso={300}>Stellar ha encontrado su hueco en los fondos regulados, no en los pagos del día a día.</Anotacion>
+            Stellar ha encontrado su hueco en los fondos regulados, no en los pagos del día a día.
           </p>
         </div>
         <p className="gbc-fuente">
@@ -485,16 +476,14 @@ export default async function StellarPage() {
         enUnaLinea="XLM vale un 86 % menos que en 2018, la fundación tiene el 28 % de las monedas y que la red crezca no obliga a comprar XLM."
       >
         <div className="gbc-body">
-          <Llave color="azul" semilla={9}>
           <ul>
-            <li><strong>El precio.</strong> XLM marcó su <Termino slug="ath">máximo histórico</Termino>, 0,88 dólares, el 2 de enero de 2018. El 19 de diciembre de 2026 valía 0,12: <Anotacion tipo="circle" junta animar={false}>un 86 % menos</Anotacion>. En el último año ha perdido un 45 %, y su <Termino slug="volatilidad">volatilidad</Termino> es la de cualquier criptomoneda.</li>
+            <li><strong>El precio.</strong> XLM marcó su <Termino slug="ath">máximo histórico</Termino>, 0,88 dólares, el 2 de enero de 2018. El 19 de diciembre de 2026 valía 0,12: <strong>un 86 % menos</strong>. En el último año ha perdido un 45 %, y su <Termino slug="volatilidad">volatilidad</Termino> es la de cualquier criptomoneda.</li>
             <li><strong>La fundación tiene el 28 % de las monedas.</strong> Su ritmo de reparto pesa sobre el precio, y lo decide ella.</li>
-            <li><strong><Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>El uso no obliga a comprar XLM.</Anotacion></strong> Con comisiones de cienmilésimas, una gestora puede mover miles de millones en la red con un puñado de monedas. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={800}>Que Stellar crezca no significa que XLM suba.</Anotacion></li>
+            <li><strong>El uso no obliga a comprar XLM.</strong> Con comisiones de cienmilésimas, una gestora puede mover miles de millones en la red con un puñado de monedas. <strong>Que Stellar crezca no significa que XLM suba.</strong></li>
             <li><strong>La red se ha parado.</strong> En septiembre de 2014, unas 11 horas; el 15 de mayo de 2019, cerca de una hora; y el 6 de abril de 2021 cayeron los validadores de la fundación y varios exchanges pausaron las retiradas.</li>
             <li><strong>Quien emite un activo puede bloquearlo.</strong> En Stellar, el emisor puede reservarse el permiso de congelar o retirar lo que ha emitido. Mira quién emite lo que tienes.</li>
             <li><strong>La competencia es enorme.</strong> Otras redes mueven mucho más dinero en stablecoins, y los bancos prueban las suyas.</li>
           </ul>
-          </Llave>
         </div>
         <p className="gbc-fuente">
           Precio y máximo: CoinGecko, 19 de diciembre de 2026. Paradas: comunicados de la Stellar Development

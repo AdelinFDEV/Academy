@@ -1,8 +1,9 @@
 "use client";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Pickaxe, Hash, CheckCircle2, XCircle, Zap, RefreshCw, Cpu } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import { Pickaxe, Hash, CheckCircle2, XCircle, Zap, RefreshCw } from "lucide-react";
+import BotonGuia from "@/components/guias/BotonGuia";
 import { sonar } from "@/lib/sonidos";
+import Practica from "@/components/guias/Practica";
 
 async function sha256hex(msg: string): Promise<string> {
   const buf = new TextEncoder().encode(msg);
@@ -56,7 +57,7 @@ export default function GuideMineBlock() {
     setMining(true);
     setFound(false);
     setAttempts(0);
-    
+
     let n = 0;
     let att = 0;
     const startTime = performance.now();
@@ -68,7 +69,7 @@ export default function GuideMineBlock() {
       );
       const results = await Promise.all(promises);
       att += BATCH;
-      
+
       const currentTime = performance.now();
       const elapsedSec = (currentTime - startTime) / 1000;
       if (elapsedSec > 0.5) {
@@ -88,9 +89,9 @@ export default function GuideMineBlock() {
         sonar("logro");
         return;
       }
-      
+
       n += BATCH;
-      
+
       // Actualizamos UI solo a veces para no trabar el navegador,
       // pero dando la sensación visual de que cambia súper rápido.
       if (att % (BATCH * 2) === 0) {
@@ -98,7 +99,7 @@ export default function GuideMineBlock() {
         setHash(results[BATCH - 1].h);
         setAttempts(att);
       }
-      
+
       await new Promise((r) => setTimeout(r, 0));
     }
     setMining(false);
@@ -121,13 +122,10 @@ export default function GuideMineBlock() {
   const rest = hash.slice(difficulty);
 
   return (
-    <div className={`bc-mine${found ? " is-mined" : ""}`}>
+    <Practica titulo="Mina tu propio bloque" hoja>
       {/* Header */}
       <div className="bc-mine-cab">
         <div>
-          <div className="bc-mine-titulo">
-            <span className="bc-mine-titulo-ic" aria-hidden="true"><Cpu size={20} /></span> Simulador: mina tu propio bloque
-          </div>
           <div className="bc-mine-sub">
             Cambia el nonce para cambiar el hash. El bloque será válido cuando el hash empiece por{" "}
             <code className="bc-mine-code">{prefix}...</code>
@@ -136,16 +134,15 @@ export default function GuideMineBlock() {
         <div className="bc-mine-dif">
           <span className="bc-mine-dif-lbl">Nivel de dificultad</span>
           {[1, 2, 3].map((d) => (
-            <Tecla
+            <BotonGuia
               key={d}
-              tamano="peq"
-              color={difficulty === d ? "cielo" : "blanca"}
+              tipo="opcion"
               aria-pressed={difficulty === d}
               onClick={() => { setDifficulty(d); reset(); }}
               disabled={mining}
             >
               {"0".repeat(d)}…
-            </Tecla>
+            </BotonGuia>
           ))}
         </div>
       </div>
@@ -230,8 +227,7 @@ export default function GuideMineBlock() {
           )}
 
           <div className="bc-mine-acciones">
-            <Tecla
-              color={mining ? "coral" : "naranja"}
+            <BotonGuia
               onClick={autoMine}
             >
               {mining ? (
@@ -239,13 +235,13 @@ export default function GuideMineBlock() {
               ) : (
                 <><Pickaxe size={16} aria-hidden="true" /> Iniciar auto-minado</>
               )}
-            </Tecla>
-            <Tecla color="blanca" onClick={reset}>
+            </BotonGuia>
+            <BotonGuia tipo="opcion" onClick={reset}>
               Reiniciar
-            </Tecla>
+            </BotonGuia>
           </div>
         </div>
       </div>
-    </div>
+    </Practica>
   );
 }

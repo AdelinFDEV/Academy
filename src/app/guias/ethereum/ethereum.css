@@ -1,34 +1,32 @@
-/* Guía «Qué es Ethereum». Prefijo: eth-. Lo común está en ../guias.css.
-   Estilo «Cuaderno de estudio» (ESTILO.md, disenos/sistema.html): papel con
-   canto, Guías = color cielo. */
+/* Guía «Qué es Ethereum». Prefijo: eth-. Lo común está en ../guias.css.*/
 
-.eth-formula { position: relative; padding: 16px 20px; border: 3px dashed var(--cielo); border-radius: 18px; background: var(--cielo-s); text-align: center; font-size: 18px; line-height: 1.5; color: var(--cielo-o); }
-.eth-formula strong { font-weight: 900; }
+.eth-formula { position: relative; padding: 16px 20px; border: 1px solid var(--cielo); border-radius: 18px; background: var(--cielo-s); text-align: center; font-size: 18px; line-height: 1.5; color: var(--cielo-o); }
+.eth-formula strong { font-weight: 800; }
 
 /* ── Calculadora de gas ── */
-/* El marco (mesa de trabajo) es el común de las prácticas: Practica.tsx (30-11-2026). */
+/* El marco es el común de las prácticas: Practica.tsx (30-11-2026). */
 .eth-gas { color: var(--tinta); }
 
-/* Las tres operaciones son un segmentado de teclas pequeñas: la elegida en cielo,
+/* Las tres operaciones son un segmentado de botones: el elegido en violeta,
    las otras blancas (aria-pressed).
-   Llevan dos líneas (nombre y gas), así que la tecla se apila y parte el texto. */
+   Llevan dos líneas (nombre y gas), así que el botón se apila y parte el texto. */
 .eth-gas-ops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.eth-gas-ops .tecla { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 5px; height: auto; padding: 13px 15px; white-space: normal; text-align: left; text-transform: none; letter-spacing: 0; font-size: 15px; line-height: 1.3; }
-.eth-gas-ops .tecla small { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.8; font-variant-numeric: tabular-nums; }
+.eth-gas-ops .gbc-boton { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 5px; height: auto; padding: 13px 15px; white-space: normal; text-align: left; text-transform: none; letter-spacing: 0; font-size: 15px; line-height: 1.3; }
+.eth-gas-ops .gbc-boton small { font-size: 15px; font-weight: 800; opacity: 0.8; font-variant-numeric: tabular-nums; }
 
 /* Los campos: borde de 3px, papel y foco azul (sistema.html, «Formularios»). */
 .eth-gas-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
-.eth-gas-campos label { display: grid; gap: 8px; font-size: 14px; font-weight: 800; color: var(--tinta); }
-.eth-gas-campos input { width: 100%; min-width: 0; padding: 12px 14px; border: 3px solid var(--gris); border-radius: 14px; background: var(--papel); font: inherit; font-size: 17px; font-weight: 800; color: var(--tinta); font-variant-numeric: tabular-nums; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+.eth-gas-campos label { display: grid; gap: 8px; font-size: 15px; font-weight: 800; color: #fff; }
+.eth-gas-campos input { width: 100%; min-width: 0; padding: 12px 14px; border: 2px solid var(--gris); border-radius: 14px; background: var(--papel); font: inherit; font-size: 17px; font-weight: 800; color: var(--tinta); font-variant-numeric: tabular-nums; outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
 .eth-gas-campos input:focus,
 .eth-gas-campos input:focus-visible { border-color: var(--azul); box-shadow: 0 0 0 5px var(--azul-s); }
 
 /* El resultado: aviso cielo con la cifra grande en la letra de titulares. */
-.eth-gas-resultado { display: grid; gap: 4px; margin-top: 22px; padding: 18px 20px; border: 3px solid var(--cielo); border-radius: 18px; background: var(--cielo-s); text-align: center; }
-.eth-gas-resultado span { font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cielo-o); }
+.eth-gas-resultado { display: grid; gap: 4px; margin-top: 22px; padding: 18px 20px; border: 2px solid var(--cielo); border-radius: 18px; background: var(--cielo-s); text-align: center; }
+.eth-gas-resultado span { font-size: 15px; font-weight: 800; color: var(--cielo-o); }
 .eth-gas-resultado strong { font-family: var(--letra-titular); font-size: 38px; font-weight: 800; line-height: 1.1; color: var(--tinta); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.eth-gas-resultado small { font-size: 13px; font-weight: 700; color: var(--cielo-o); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.eth-gas-nota { margin: 14px 0 0; font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+.eth-gas-resultado small { font-size: 15px; font-weight: 700; color: var(--cielo-o); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.eth-gas-nota { margin: 14px 0 0; font-size: 15px; font-weight: 600; color: #c9c6e6; }
 
 /* ── Las actualizaciones, en línea de tiempo ── */
 /* La línea es una barra redondeada de 4px (::before), no un borde. */
@@ -36,44 +34,19 @@
 .eth-hitos::before { content: ""; position: absolute; top: 6px; bottom: 6px; left: 0; width: 4px; border-radius: 999px; background: var(--gris); }
 .eth-hitos li { position: relative; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; padding: 0 0 24px 26px; }
 .eth-hitos li:last-child { padding-bottom: 0; }
-.eth-hitos li::before { content: ""; position: absolute; top: 4px; left: -8px; width: 20px; height: 20px; border: 3px solid var(--papel); border-radius: 50%; background: var(--cielo); box-shadow: 0 3px 0 var(--cielo-o); box-sizing: border-box; }
-.eth-hito-fecha { justify-self: start; align-self: start; padding: 4px 10px; border-radius: 10px; background: var(--cielo-s); font-size: 13px; font-weight: 900; color: var(--cielo-o); font-variant-numeric: tabular-nums; }
+.eth-hitos li::before { content: ""; position: absolute; top: 4px; left: -8px; width: 20px; height: 20px; border: 2px solid var(--papel); border-radius: 50%; background: var(--cielo); box-sizing: border-box; }
+.eth-hito-fecha { justify-self: start; align-self: start; padding: 4px 10px; border-radius: 10px; background: var(--cielo-s); font-size: 15px; font-weight: 800; color: var(--cielo-o); font-variant-numeric: tabular-nums; }
 .eth-hito-cuerpo { font-size: 15.5px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
 .eth-hito-cuerpo strong { display: block; font-family: var(--letra-titular); font-size: 18px; font-weight: 800; color: var(--tinta); }
 
 /* ── Los tres errores (coral = fallo) ── */
 .eth-errores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
 /* Errores caros: coral suave, el color de lo que sale mal (30-11-2026: blancas, se camuflaban con la hoja). */
-.eth-error { position: relative; padding: 22px 20px 20px; border-radius: 20px; background: var(--coral-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--coral) 45%, var(--coral-s)), 0 5px 0 color-mix(in srgb, var(--coral) 60%, var(--gris-o)); color: var(--tinta); }
+.eth-error { position: relative; padding: 22px 20px 20px; border-radius: 20px; background: var(--coral-s); color: var(--tinta); }
 .eth-error-n { position: relative; display: grid; place-items: center; width: 40px; height: 40px; font-family: var(--letra-titular); font-size: 22px; font-weight: 800; line-height: 1; color: var(--coral-o); }
 .eth-error h3 { margin: 16px 0 8px; font-family: var(--letra-titular); font-size: 20px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
 .eth-error p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.65; color: var(--tinta-2); }
 .eth-error a { color: var(--azul-o); font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-
-/* ══ El cuaderno de quien la ha estudiado (piloto, 17-11-2026) ══
-   Marcas con significado (Anotacion, SimboloEstudio, Postit, Llave en
-   src/components/cuaderno/): amarillo la idea clave, naranja lo que no te
-   puedes saltar, azul un concepto, coral un error o un riesgo, menta la
-   conclusión, lila lo que entra en el quiz. Todo es decoración: el texto y su
-   orden en el HTML son los de siempre. El margen de los pósits, la estrella
-   de la respuesta y el tamaño de los símbolos en el móvil son comunes
-   (guias.css, «Marcas de estudio»). */
-
-/* La fórmula, con su estrella pegada a la esquina. */
-.eth-formula-estrella { --se-tam: 34px; position: absolute; top: -17px; left: -13px; }
-
-/* La flecha que baja del texto a la calculadora. */
-.eth-flecha-calculadora { --se-tam: 1.7em; margin-left: 0.3em; vertical-align: -0.75em; }
-
-/* El asterisco de la nota de la tabla. */
-.eth-fuente-asterisco { --se-tam: 15px; margin-right: 5px; vertical-align: -2px; }
-
-/* The Merge, la actualización que hay que recordar, con su estrella. */
-.eth-hito-estrella { --se-tam: 26px; position: absolute; top: -12px; left: 132px; }
-
-/* Los errores: el número rodeado a boli y, delante del remedio, su check. */
-.eth-error-aro { position: absolute; inset: -3px; width: auto; height: auto; }
-.eth-error-check { --se-tam: 1.15em; margin-right: 0.25em; vertical-align: -0.22em; }
 
 @media (max-width: 820px) {
   .eth-errores { grid-template-columns: 1fr; }

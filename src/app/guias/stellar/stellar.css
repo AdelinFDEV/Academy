@@ -1,6 +1,4 @@
-/* Guía «Qué es Stellar». Prefijo: xlm-. Lo común está en ../guias.css.
-   Estilo «Cuaderno de estudio» (ESTILO.md). Las cajas (PanelDatos, Practica,
-   GuiaSeccion) las pone guias.css: aquí solo se coloca lo de dentro. */
+/* Guía «Qué es Stellar». Prefijo: xlm-. Lo común está en ../guias.css.*/
 
 /* ── Tarjetas numeradas dentro de un PanelDatos: sorpresas y oferta ── */
 .xlm-fichas { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
@@ -10,7 +8,6 @@
   padding: 16px 18px 16px 64px;
   border-radius: 18px;
   background: var(--c-s);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o));
 }
 .xlm-fichas:not(.xlm-fichas--tres) li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .xlm-fichas li > span {
@@ -23,27 +20,24 @@
   height: 34px;
   border-radius: 50%;
   background: var(--c);
-  box-shadow: 0 4px 0 var(--c-o);
   font-family: var(--letra-titular);
   font-size: 17px;
   font-weight: 800;
   color: var(--tinta);
 }
-.xlm-fichas small { display: block; font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.xlm-fichas small { display: block; font-size: 15px; font-weight: 800; color: var(--tinta-2); }
 .xlm-fichas h3 { margin: 3px 0 6px; font-family: var(--letra-titular); font-size: 18px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
 .xlm-fichas p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
 
-/* ── Calculadora de la reserva. La mesa de trabajo la pone <Practica>:
-   dentro, piezas blancas sobre la cuadrícula. ── */
+/* ── Calculadora de la reserva. El marco lo pone <Practica>. ── */
 .xlm-reserva { display: grid; color: var(--tinta); }
-.xlm-reserva-ayuda { margin: 0 0 16px; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
+.xlm-reserva-ayuda { margin: 0 0 16px; font-family: var(--letra-texto); font-size: 17px; font-weight: 600; line-height: 1.5; color: #fff; }
 .xlm-reserva-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .xlm-contador { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px; background: var(--papel); }
 .xlm-contador-etiqueta { display: block; font-size: 15px; font-weight: 800; color: var(--tinta); }
-.xlm-contador-ayuda { display: block; margin-top: 3px; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+.xlm-contador-ayuda { display: block; margin-top: 3px; font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
 .xlm-contador-botones { display: grid; grid-template-columns: 44px 44px 44px; align-items: center; gap: 8px; flex-shrink: 0; }
 /* 44×44 para el dedo, y 8px de aire entre − y + */
-.xlm-contador-botones .tecla.tecla--icono { width: 44px; height: 44px; margin-bottom: 6px; }
 .xlm-contador-botones output { align-self: start; padding-top: 6px; text-align: center; font-family: var(--letra-titular); font-size: 24px; font-weight: 800; line-height: 1.2; color: var(--naranja-o); font-variant-numeric: tabular-nums; }
 .xlm-reserva-saldo { display: grid; gap: 8px; align-content: center; padding: 16px 18px; border-radius: 18px; background: var(--papel); }
 .xlm-reserva-saldo span { font-size: 15px; font-weight: 800; color: var(--tinta); }
@@ -51,10 +45,9 @@
 /* Campo de texto, como en sistema.html «Formularios» */
 .xlm-reserva-saldo input {
   width: 100%; padding: 12px 14px;
-  border: 3px solid var(--gris); border-radius: 14px;
+  border: 2px solid var(--gris); border-radius: 14px;
   background: var(--papel); color: var(--tinta);
   font: inherit; font-family: var(--letra-texto); font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 3px 0 rgba(29, 27, 51, 0.05);
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -62,15 +55,15 @@
 
 /* Resultados: lo retenido en cielo; lo que puedes gastar en menta; si no llega, coral */
 .xlm-reserva-resultados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
-.xlm-reserva-resultados > div { display: grid; gap: 4px; padding: 16px 18px; border: 3px solid var(--menta); border-radius: 18px; background: var(--menta-s); transition: background-color 0.2s ease, border-color 0.2s ease; }
-.xlm-reserva-resultados span { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--menta-o); }
+.xlm-reserva-resultados > div { display: grid; gap: 4px; padding: 16px 18px; border: 2px solid var(--menta); border-radius: 18px; background: var(--menta-s); transition: background-color 0.2s ease, border-color 0.2s ease; }
+.xlm-reserva-resultados span { font-size: 15px; font-weight: 800; color: var(--menta-o); }
 .xlm-reserva-resultados strong { font-family: var(--letra-titular); font-size: 30px; font-weight: 800; line-height: 1.15; color: var(--menta-o); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.xlm-reserva-resultados small { font-size: 13px; font-weight: 700; color: var(--tinta-2); }
+.xlm-reserva-resultados small { font-size: 15px; font-weight: 700; color: var(--tinta-2); }
 .xlm-reserva-resultados > div.es-principal { border-color: var(--cielo); background: var(--cielo-s); }
 .xlm-reserva-resultados .es-principal span, .xlm-reserva-resultados .es-principal strong { color: var(--cielo-o); }
 .xlm-reserva-resultados > div.es-poco { border-color: var(--coral); background: var(--coral-s); }
 .xlm-reserva-resultados .es-poco span, .xlm-reserva-resultados .es-poco strong, .xlm-reserva-resultados .es-poco small { color: var(--coral-o); }
-.xlm-reserva-nota { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--papel); font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+.xlm-reserva-nota { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--papel); font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
 
 /* ── Preguntas frecuentes: cada pregunta, un h3 con aire encima ── */
 .xlm-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }

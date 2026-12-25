@@ -799,14 +799,6 @@
 
 .dh-guia-portada img { width: 100%; height: 100%; object-fit: cover; }
 
-.dh-guia-hecha {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  box-shadow: 0 3px 0 var(--menta);
-  transform: rotate(-3deg);
-}
-
 .dh-guia-cuerpo {
   display: flex;
   flex: 1;

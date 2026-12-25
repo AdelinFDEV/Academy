@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { BarChart3, Filter, Layers } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -15,9 +14,7 @@ import PanelDatos from "@/components/guias/PanelDatos";
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import GuiaCita from "@/components/guias/GuiaCita";
 import Practica from "@/components/guias/Practica";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuidePoscuanticasLiquidez from "./GuidePoscuanticasLiquidez";
 import GuidePoscuanticasQuiz from "./GuidePoscuanticasQuiz";
@@ -105,7 +102,6 @@ export default async function CriptomonedasPoscuanticasPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
@@ -113,14 +109,15 @@ export default async function CriptomonedasPoscuanticasPage() {
           <span className="gbc-hero-gold">las 5 que lo son de verdad</span>
         </h1>
         <p className="gbc-respuesta">
-          <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Las criptomonedas poscuánticas de verdad firman cada operación, desde su primer bloque, con un sistema que un ordenador cuántico no sabe romper.</Anotacion></strong>{" "}
-          De 14 que lo dicen, <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={1300}>solo 5 cumplen: Quantus, QRL, Abelian, Mochimo y Cellframe</Anotacion>.
+          <strong>Las criptomonedas poscuánticas de verdad firman cada operación, desde su primer bloque, con un sistema que un ordenador cuántico no sabe romper.</strong>{" "}
+          De 14 que lo dicen, solo 5 cumplen: Quantus, QRL, Abelian, Mochimo y Cellframe.
           Funcionan, pero son pequeñas: juntas valen unos 158 millones de dólares, se negocian poco y casi nadie las
           usa todavía para pagar.
         </p>
         <p className="gbc-revisado">Revisada el <strong>8 de diciembre de 2026</strong> · Datos: CoinGecko, las webs oficiales de cada proyecto y el análisis de Checker1crypto</p>
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       {/* ── 1 ── */}
       <GuiaSeccion
@@ -137,7 +134,7 @@ export default async function CriptomonedasPoscuanticasPage() {
             Cada vez que mueves una criptomoneda, tu <Termino slug="wallet">cartera</Termino> lo autoriza con una{" "}
             <Termino slug="firma-digital">firma digital</Termino>. En Bitcoin o Ethereum esa firma se apoya en la{" "}
             <Termino slug="curva-eliptica">curva elíptica</Termino>, y{" "}
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>un ordenador cuántico lo bastante grande podría romperla</Anotacion>.
+            un ordenador cuántico lo bastante grande podría romperla.
             Por qué, y cuándo podría pasar, lo explica la guía de{" "}
             <Link href="/guias/computacion-cuantica-bitcoin">computación cuántica y Bitcoin</Link>.
           </p>
@@ -150,7 +147,7 @@ export default async function CriptomonedasPoscuanticasPage() {
           </p>
           <p>
             Pero decir «resistente a la cuántica» es fácil. Lo que cuenta es{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>«poscuántica por defecto»</Anotacion>:
+            <strong>«poscuántica por defecto»</strong>:
             que desde el primer bloque <strong>todas</strong> las firmas de la red, las que autorizan que muevas tus
             monedas, usen ese sistema. Sin que tengas que activar nada. Hay cuatro niveles, y solo el primero cuenta:
           </p>
@@ -189,7 +186,7 @@ export default async function CriptomonedasPoscuanticasPage() {
           <p>
             Las nueve se quedan a medias por razones distintas. En Algorand, NEAR o Starknet la protección es opcional:
             cada usuario tiene que activarla en su cuenta. En Algorand, por ejemplo,{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>solo unas 2.000 cuentas lo habían hecho en octubre</Anotacion>,
+            solo unas 2.000 cuentas lo habían hecho en octubre,
             según la prensa especializada. En Sui, Tezos y QANplatform solo funciona en una red de pruebas.
           </p>
           <p>
@@ -200,18 +197,17 @@ export default async function CriptomonedasPoscuanticasPage() {
           </p>
         </div>
 
-        <Postit color="coral" giro={1.5}>
-          <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">Por qué QANX no pasa el corte</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">Por qué QANX no pasa el corte</div>
+          <div className="gbc-nota-cuerpo">
             <p>
               QANX, la moneda de QANplatform, se disparó con el susto de la cuántica junto a QRL y Quantus. Pero hoy
               vive en Ethereum y en BNB Chain como un token normal,{" "}
-              <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>con la misma firma que un ordenador cuántico podría romper</Anotacion>.
+              con la misma firma que un ordenador cuántico podría romper.
               Su red propia, la poscuántica, no ha salido y no tiene fecha.
             </p>
           </div>
-        </Postit>
+        </GuiaNota>
 
         <div className="gbc-body">
           <p>
@@ -242,7 +238,6 @@ export default async function CriptomonedasPoscuanticasPage() {
 
         <PanelDatos
           color="lila"
-          icono={<Layers size={20} strokeWidth={2.6} />}
           rotulo="Las cinco, ficha a ficha"
           titulo="Juntas, unos 158 millones de dólares"
         >
@@ -269,7 +264,7 @@ export default async function CriptomonedasPoscuanticasPage() {
           <p>
             Dos se sostienen con <Termino slug="prueba-de-trabajo">prueba de trabajo</Termino>, como Bitcoin, y las
             otras con <Termino slug="prueba-de-participacion">prueba de participación</Termino>. Y{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>ninguna se usa todavía en serio para pagar</Anotacion>:
+            <strong>ninguna se usa todavía en serio para pagar</strong>:
             lo que mueven hoy es poco, y casi todo es especulación.
           </p>
         </div>
@@ -302,7 +297,7 @@ export default async function CriptomonedasPoscuanticasPage() {
             Su moneda, QTC, copia el límite de Bitcoin: nunca habrá más de 21 millones. Pero no tiene{" "}
             <Termino slug="halving">halving</Termino>: la recompensa baja un poco en cada bloque. El 27 % se creó el
             primer día: un 23 % es de fundadores, equipo e inversores, y un 4 %, de la empresa. Lo de los primeros está{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>bloqueado hasta septiembre de 2027</Anotacion>, y
+            bloqueado hasta septiembre de 2027, y
             desde entonces se libera poco a poco durante tres años, un <Termino slug="vesting">vesting</Termino> que acaba hacia 2030.
           </p>
           <p>
@@ -310,7 +305,7 @@ export default async function CriptomonedasPoscuanticasPage() {
             142 % entre el 1 y el 6 de diciembre, y solo el día 6 cayó un 34 %. Y casi nadie compra QTC en su propia
             red. Casi todo lo que se negocia es una copia, un <Termino slug="token-envuelto">token envuelto</Termino>{" "}
             que vive en Solana o en NEAR; el resto, en tres exchanges pequeños.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Esas redes no son poscuánticas, así que esa copia no tiene la protección.</Anotacion>
+            <strong>Esas redes no son poscuánticas, así que esa copia no tiene la protección.</strong>
           </p>
           <p>
             ¿Se usa? La red es real: su web muestra unos 250 equipos conectados. Pero hoy se mina y se especula, no se
@@ -338,14 +333,14 @@ export default async function CriptomonedasPoscuanticasPage() {
           </p>
           <p>
             Lo que la hace única es que lleva ocho años funcionando sin parar. Pero su firma tiene una regla rara.{" "}
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Cada dirección trae una lista de llaves, y cada llave sirve para firmar una sola vez.</Anotacion>{" "}
+            Cada dirección trae una lista de llaves, y cada llave sirve para firmar una sola vez.{" "}
             Por defecto son 1.024, y tu cartera va tachando las que ya usó. Si por error firmas dos veces con la misma, esa dirección deja de ser
             segura.
           </p>
           <p>
             Su moneda también se llama QRL. Nunca habrá más de 105 millones: 65 millones se crearon al principio y los
             otros 40 se minan poco a poco durante unos 200 años. Hoy vale unos 1,55 dólares,{" "}
-            <Anotacion tipo="circle" junta animar={false}>un 59 % menos</Anotacion> que en su{" "}
+            <strong>un 59 % menos</strong> que en su{" "}
             <Termino slug="ath">máximo histórico</Termino>, de enero de 2018.
           </p>
           <p>
@@ -356,19 +351,18 @@ export default async function CriptomonedasPoscuanticasPage() {
           </p>
         </div>
 
-        <Postit color="amarillo" giro={-1.5}>
-          <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">QRL 2.0: lo que promete, y lo que falta</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">QRL 2.0: lo que promete, y lo que falta</div>
+          <div className="gbc-nota-cuerpo">
             <p>
               Su gran apuesta es una red nueva. Permitirá crear aplicaciones encima, como en
               Ethereum, se sostendrá con prueba de participación y firmará con ML-DSA, la firma del NIST que usa
               Quantus. A mediados de noviembre, la revisión de seguridad del código iba por el 70 %, y el 4 de diciembre
               anunció una versión candidata para probar.{" "}
-              <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Su web lo dice claro: todavía no tiene fecha.</Anotacion>
+              <strong>Su web lo dice claro: todavía no tiene fecha.</strong>
             </p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 6 ── */}
@@ -397,7 +391,7 @@ export default async function CriptomonedasPoscuanticasPage() {
             Su moneda, ABEL, tendrá unos 225 millones como máximo, y se crea minando. La recompensa va por etapas: la
             primera duró algo más de tres años y las siguientes duran unos seis y medio. Hoy paga 64 ABEL por bloque, y
             la moneda vale unos 11 céntimos de dólar,{" "}
-            <Anotacion tipo="circle" junta animar={false}>un 92 % menos</Anotacion> que en su máximo de enero de 2024.
+            <strong>un 92 % menos</strong> que en su máximo de enero de 2024.
           </p>
         </div>
 
@@ -423,7 +417,7 @@ export default async function CriptomonedasPoscuanticasPage() {
           <p>
             ¿Se usa? La red funciona y se mina con fuerza, con tarjetas gráficas y con máquinas hechas solo para ella,
             los <Termino slug="asic">ASIC</Termino>. Pero{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>se negocian unos 28.000 dólares al día, y en un solo exchange, MEXC</Anotacion>.
+            se negocian unos 28.000 dólares al día, y en un solo exchange, MEXC.
             Tecnología real, con muy poca demanda.
           </p>
         </div>
@@ -446,13 +440,13 @@ export default async function CriptomonedasPoscuanticasPage() {
           </p>
           <p>
             Como en QRL, cada llave firma una sola vez, pero Mochimo lo resuelve por ti:{" "}
-            <Anotacion tipo="underline" color="var(--menta)" grosor={2} retraso={200}>tu cartera cambia de llave sola en cada envío</Anotacion>.
+            tu cartera cambia de llave sola en cada envío.
             Y una etiqueta de 20 bytes sustituye a esa llave, que con su firma ocupa 2.208, para que no tengas que manejarla.
           </p>
           <p>
             Y aquí el análisis de las 14 se equivoca. Dice que Mochimo quiere pasar a prueba de participación, sin
             fecha.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Ya lo hizo: el 11 de octubre de 2026 dejó de minarse.</Anotacion>{" "}
+            <strong>Ya lo hizo: el 11 de octubre de 2026 dejó de minarse.</strong>{" "}
             Ahora la sostienen quienes bloquean sus monedas, que desde el 1 de noviembre se llevan la mitad de cada
             recompensa. Un detalle que importa: según su explorador, el programa nuevo de los nodos es de código cerrado.
           </p>
@@ -484,7 +478,7 @@ export default async function CriptomonedasPoscuanticasPage() {
           <p>
             Su rasgo único es que no se casa con una sola firma. Admite varias familias poscuánticas, como Dilithium,
             Falcon o SPHINCS+, y según el proyecto{" "}
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>puede cambiar de una a otra sin parar la red</Anotacion>.
+            puede cambiar de una a otra sin parar la red.
             Si un día una se rompe, pasa a la siguiente: justo la defensa que pide el debate sobre los retículos. Con un
             matiz: su firma por defecto es una versión de Dilithium anterior al estándar ML-DSA, y las versiones ya
             estandarizadas llegarán con la 5.9, que aún no ha salido.
@@ -492,7 +486,7 @@ export default async function CriptomonedasPoscuanticasPage() {
           <p>
             Su moneda, CELL, casi no tiene monedas por emitir: hay unos 37,7 millones y circulan 37,2. Vale unos 8
             céntimos de dólar,{" "}
-            <Anotacion tipo="circle" junta animar={false}>un 99 % menos</Anotacion> que en su máximo de marzo de 2021, y
+            <strong>un 99 % menos</strong> que en su máximo de marzo de 2021, y
             toda la red vale unos 3 millones. Y ojo: también hay
             copias de CELL en Ethereum y en BNB Chain, y esas no son poscuánticas.
           </p>
@@ -529,13 +523,12 @@ export default async function CriptomonedasPoscuanticasPage() {
             Y ahora, el dato que casi nadie ha calculado. Las cinco criptomonedas poscuánticas de verdad valen hoy, todas
             juntas, unos 158 millones de dólares. Solo seis de las nueve que lo son a medias, o que solo lo prometen,
             suman unos 8.091 millones:{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>más de 50 veces más</Anotacion>.
+            <strong>más de 50 veces más</strong>.
           </p>
         </div>
 
         <PanelDatos
           color="menta"
-          icono={<BarChart3 size={20} strokeWidth={2.6} />}
           rotulo="Lo que vale cada grupo"
           titulo="Se paga más la promesa que la protección"
         >
@@ -556,7 +549,7 @@ export default async function CriptomonedasPoscuanticasPage() {
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             Solo NEAR, que tiene la protección como opción, vale casi 25 veces lo que valen las cinco juntas. Es decir,{" "}
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>el mercado paga más por la promesa de estar protegido que por estarlo ya</Anotacion>.
+            el mercado paga más por la promesa de estar protegido que por estarlo ya.
             Y la otra cara: valen tan poco que con muy poco dinero se mueven mucho. Con el susto de la cuántica, Cellframe
             y Mochimo llegaron a más que doblar su precio en una semana, y las dos devolvieron después buena parte.
           </p>
@@ -592,7 +585,6 @@ export default async function CriptomonedasPoscuanticasPage() {
 
         <PanelDatos
           color="amarillo"
-          icono={<Filter size={20} strokeWidth={2.6} />}
           rotulo="El filtro"
           titulo="Tres preguntas antes de creerte el «poscuántico»"
         >
@@ -663,18 +655,16 @@ export default async function CriptomonedasPoscuanticasPage() {
             Que sean criptomonedas poscuánticas no hace segura la inversión en ellas. Estos son los riesgos, de más a menos
             evidente:
           </p>
-          <Llave color="azul" semilla={9}>
           <ul>
-            <li><strong>Muy poco volumen.</strong> <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={200}>Entre unos 5.000 y 900.000 dólares al día en las cinco.</Anotacion> Comprar es fácil; vender una cantidad grande sin hundir el precio, no.</li>
+            <li><strong>Muy poco volumen.</strong> Entre unos 5.000 y 900.000 dólares al día en las cinco. Comprar es fácil; vender una cantidad grande sin hundir el precio, no.</li>
             <li><strong>Subidas que se deshacen.</strong> Con el susto de la cuántica algunas más que doblaron su precio en días, y Quantus cayó después un 34 % en un solo día. Es el patrón del <Termino slug="fomo">FOMO</Termino>.</li>
             <li><strong>La copia no es la moneda.</strong> QTC y CELL se negocian sobre todo como tokens en otras redes, que firman con curva elíptica.</li>
             <li><strong>Monedas por salir.</strong> En Quantus circula menos del 2 % del máximo. Solo lo de fundadores, equipo e inversores, un 23 %, es unas 14 veces lo que circula hoy, y empieza a liberarse en septiembre de 2027.</li>
             <li><strong>Las matemáticas también se discuten.</strong> La criptografía de retículos tiene menos años de examen que la de Bitcoin, y en 2026 ya se ha dudado de ella en público.</li>
-            <li><strong>La ventaja puede desaparecer.</strong> <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Si Bitcoin, Ethereum o Solana adoptan firmas poscuánticas, ser poscuántica deja de ser algo raro.</Anotacion></li>
+            <li><strong>La ventaja puede desaparecer.</strong> <strong>Si Bitcoin, Ethereum o Solana adoptan firmas poscuánticas, ser poscuántica deja de ser algo raro.</strong></li>
             <li><strong>Fallos de los de siempre.</strong> El hackeo del puente de Cellframe o sus parones no tienen nada que ver con la cuántica.</li>
             <li><strong>Exchanges sin autorización en España.</strong> Si la plataforma quiebra o te bloquea la cuenta, no tienes a quién reclamar aquí.</li>
           </ul>
-          </Llave>
         </div>
         <DisclaimerRiesgo variante="general" />
       </GuiaSeccion>

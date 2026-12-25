@@ -3,46 +3,17 @@
    CSS exclusivo de esta guía (AGENTS.md → "cada guía nueva, su
    propio archivo CSS"). Todo va con prefijo .fisc- para no
    colisionar con las clases compartidas .gbc-* de guias.css.
-   Estilo «Cuaderno de estudio» (ESTILO.md): hojas de papel con
-   canto sobre el fondo lavanda; Guías = cielo, naranja para lo
-   que se mueve o hay que hacer.
    ============================================================ */
 
 /* ── Aviso legal (aviso de riesgo: amarillo) ─────────────── */
-.fisc-disclaimer {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  padding: 18px 20px;
-  border: 3px solid var(--amarillo);
-  border-radius: 18px;
-  background: var(--amarillo-s);
-  font-size: 14.5px;
-  font-weight: 700;
-  line-height: 1.6;
-  color: #7a5d00;
-  color-scheme: light;
-}
-.fisc-disclaimer strong { color: var(--tinta); font-weight: 900; }
-.fisc-disclaimer-icon {
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--papel);
-  box-shadow: 0 3px 0 var(--amarillo-o);
-  font-size: 19px;
-  line-height: 1;
-}
+.fisc-disclaimer { padding: 20px 26px; border-radius: 18px; background: #fff0c2; color: #3d2f00; font-size: 1.05rem; font-weight: 500; line-height: 1.6; }
 
 /* ── Tabla de hechos imponibles ──────────────────────────── */
 .fisc-table {
   margin-top: 28px;
   border-radius: 20px;
   background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
+  box-shadow: inset 0 0 0 1px var(--linea);
   overflow: hidden;
   color-scheme: light;
 }
@@ -52,10 +23,8 @@
   gap: 14px;
   padding: 14px 18px;
   background: var(--cielo-s);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 800;
   color: var(--cielo-o);
 }
 .fisc-table-row {
@@ -65,60 +34,27 @@
   align-items: start;
   padding: 16px 18px;
   border-top: 2px solid var(--gris);
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.6;
 }
 .fisc-table-head + .fisc-table-row { border-top: 0; }
 .fisc-table-op  { font-weight: 800; color: var(--tinta); }
-.fisc-table-why { font-size: 14px; font-weight: 600; color: var(--tinta-2); }
+.fisc-table-why { font-size: 15px; font-weight: 600; color: var(--tinta-2); }
 .fisc-table-tag {
   justify-self: start;
   display: inline-block;
   padding: 5px 12px;
   border-radius: 10px;
-  font-size: 12.5px;
-  font-weight: 900;
+  font-size: 15px;
+  font-weight: 800;
   text-align: center;
   white-space: nowrap;
 }
 .fisc-table-tag--yes { background: var(--naranja-s); color: var(--naranja-o); }
 .fisc-table-tag--no  { background: var(--menta-s); color: var(--menta-o); }
 
-/* ── Cabecera común de simulador / calculadora ───────────── */
-.fisc-sim,
-.fisc-calc {
-  margin-top: 28px;
-  padding: 26px;
-  border-radius: 26px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
-  color: var(--tinta);
-  color-scheme: light;
-}
-.fisc-sim-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 22px; }
-.fisc-sim-head > svg {
-  flex-shrink: 0;
-  box-sizing: content-box;
-  padding: 10px;
-  border-radius: 13px;
-  background: var(--cielo);
-  box-shadow: 0 4px 0 var(--cielo-o);
-  color: var(--tinta);
-}
-.fisc-sim-title {
-  display: inline-block;
-  margin-bottom: 8px;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: var(--cielo-s);
-  color: var(--cielo-o);
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.fisc-sim-sub { font-size: 14.5px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
-.fisc-sim-foot { margin: 18px 0 0; font-size: 13px; font-weight: 600; line-height: 1.55; color: var(--tinta-2); }
+.fisc-sim-sub { margin: 0 0 20px; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+.fisc-sim-foot { margin: 18px 0 0; font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--tinta-2); }
 
 /* ── Controles de rango ──────────────────────────────────── */
 .fisc-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
@@ -127,7 +63,6 @@
   padding: 16px 18px;
   border-radius: 18px;
   background: var(--fondo);
-  box-shadow: 0 4px 0 var(--gris-o);
 }
 .fisc-control-lbl {
   display: flex;
@@ -136,7 +71,7 @@
   align-items: baseline;
   gap: 4px 10px;
   margin-bottom: 12px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--tinta);
 }
@@ -158,35 +93,32 @@
   border-radius: 16px;
   overflow: hidden;
   background: var(--fondo);
-  box-shadow: 0 4px 0 var(--gris-o);
   transition: box-shadow 0.25s;
 }
-.fisc-lot.is-used { box-shadow: 0 4px 0 var(--naranja-o); }
 .fisc-lot-bar { position: absolute; inset: 0; pointer-events: none; }
 .fisc-lot-fill { height: 100%; background: var(--naranja-s); }
 .fisc-lot-body { position: relative; padding: 14px 16px; }
 .fisc-lot-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 6px; }
-.fisc-lot-date { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.fisc-lot-date { font-size: 15px; font-weight: 800; color: var(--tinta-2); }
 .fisc-lot-tag {
   padding: 4px 10px;
   border-radius: 10px;
   background: var(--gris);
-  font-size: 12px;
-  font-weight: 900;
+  font-size: 15px;
+  font-weight: 800;
   color: var(--tinta-2);
 }
-.fisc-lot-tag--part { background: var(--papel); color: var(--naranja-o); box-shadow: 0 2px 0 var(--naranja-o); }
-.fisc-lot-tag--full { background: var(--naranja); color: var(--tinta); box-shadow: 0 2px 0 var(--naranja-o); }
+.fisc-lot-tag--part { background: var(--papel); color: var(--naranja-o); }
+.fisc-lot-tag--full { background: var(--naranja); color: var(--tinta); }
 .fisc-lot-main { font-size: 15px; font-weight: 700; color: var(--tinta-2); }
 .fisc-lot-main strong { font-family: var(--letra-titular); font-size: 17px; font-weight: 800; color: var(--tinta); font-variant-numeric: tabular-nums; }
-.fisc-lot-used { margin-top: 6px; font-size: 13px; font-weight: 800; color: var(--naranja-o); font-variant-numeric: tabular-nums; }
+.fisc-lot-used { margin-top: 6px; font-size: 15px; font-weight: 800; color: var(--naranja-o); font-variant-numeric: tabular-nums; }
 
 /* ── Resultado FIFO ──────────────────────────────────────── */
 .fisc-result {
   margin-top: 22px;
   border-radius: 18px;
   background: var(--fondo);
-  box-shadow: 0 4px 0 var(--gris-o);
   overflow: hidden;
 }
 .fisc-result-row {
@@ -196,7 +128,7 @@
   gap: 4px 16px;
   padding: 13px 18px;
   border-bottom: 2px solid var(--gris);
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--tinta-2);
 }
@@ -206,7 +138,7 @@
   border-bottom: none;
   background: var(--cielo-s);
   font-size: 15.5px;
-  font-weight: 900;
+  font-weight: 800;
   color: var(--cielo-o);
 }
 /* La ganancia o la pérdida es una cifra con signo: verde o rojo de cifras */
@@ -221,10 +153,10 @@
   align-items: flex-start;
   margin-top: 18px;
   padding: 16px 18px;
-  border: 3px solid var(--amarillo);
+  border: 2px solid var(--amarillo);
   border-radius: 18px;
   background: var(--amarillo-s);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.6;
   color: #7a5d00;
@@ -238,7 +170,7 @@
   background: var(--amarillo-o);
   color: #fff;
 }
-.fisc-counter strong { color: var(--tinta); font-weight: 900; }
+.fisc-counter strong { color: var(--tinta); font-weight: 800; }
 
 /* ── Calculadora de tramos ───────────────────────────────── */
 .fisc-calc-input-wrap { margin-bottom: 22px; }
@@ -255,7 +187,6 @@
 }
 .fisc-calc-seg {
   min-width: 2px;
-  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.1), inset 0 3px 0 rgba(255, 255, 255, 0.35);
 }
 
 .fisc-calc-rows { margin-top: 16px; display: flex; flex-direction: column; }
@@ -266,16 +197,16 @@
   align-items: center;
   padding: 11px 4px;
   border-bottom: 2px solid var(--gris);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--tinta-2);
   font-variant-numeric: tabular-nums;
 }
 .fisc-calc-dot { width: 12px; height: 12px; border-radius: 50%; }
 .fisc-calc-range { color: var(--tinta); }
-.fisc-calc-rate { font-weight: 900; color: var(--tinta); }
+.fisc-calc-rate { font-weight: 800; color: var(--tinta); }
 .fisc-calc-amount { text-align: right; }
-.fisc-calc-tax { text-align: right; color: var(--cielo-o); font-weight: 900; }
+.fisc-calc-tax { text-align: right; color: var(--cielo-o); font-weight: 800; }
 
 .fisc-calc-totals {
   display: grid;
@@ -287,17 +218,14 @@
   padding: 16px 12px;
   border-radius: 18px;
   background: var(--fondo);
-  box-shadow: 0 4px 0 var(--gris-o);
   text-align: center;
 }
-.fisc-calc-total:first-child { background: var(--cielo-s); box-shadow: 0 4px 0 var(--cielo-o); }
+.fisc-calc-total:first-child { background: var(--cielo-s); }
 .fisc-calc-total-lbl {
   display: block;
   margin-bottom: 6px;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 800;
   color: var(--tinta-2);
 }
 .fisc-calc-total:first-child .fisc-calc-total-lbl { color: var(--cielo-o); }
@@ -317,15 +245,15 @@
 .fisc-calc-note {
   margin-top: 20px;
   padding: 16px 18px;
-  border: 3px solid var(--cielo);
+  border: 2px solid var(--cielo);
   border-radius: 18px;
   background: var(--cielo-s);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.6;
   color: var(--cielo-o);
 }
-.fisc-calc-note strong { color: var(--tinta); font-weight: 900; }
+.fisc-calc-note strong { color: var(--tinta); font-weight: 800; }
 
 /* ── Ficha del modelo 721 ────────────────────────────────── */
 .fisc-721 {
@@ -334,7 +262,6 @@
   flex-direction: column;
   border-radius: 20px;
   background: var(--sc-s, var(--lila-s));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--sc, var(--lila)) 45%, var(--sc-s, var(--lila-s))), 0 6px 0 color-mix(in srgb, var(--sc, var(--lila)) 60%, var(--gris-o));
   overflow: hidden;
   color-scheme: light;
 }
@@ -344,13 +271,13 @@
   gap: 18px;
   padding: 16px 20px;
   border-top: 2px solid color-mix(in srgb, var(--sc, var(--lila)) 30%, var(--sc-s, var(--lila-s)));
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.65;
 }
 .fisc-721-item:first-child { border-top: 0; }
 .fisc-721-item--star { background: var(--amarillo-s); border-top-color: var(--amarillo-s); }
 .fisc-721-item--star + .fisc-721-item { border-top-color: var(--amarillo-s); }
-.fisc-721-k { font-size: 13px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sc-o, var(--lila-o)); }
+.fisc-721-k { font-size: 15px; font-weight: 800; color: var(--sc-o, var(--lila-o)); }
 .fisc-721-v { font-weight: 600; color: var(--tinta-2); }
 .fisc-721-v strong { color: var(--tinta); font-weight: 800; }
 
@@ -363,7 +290,6 @@
   padding: 18px 20px;
   border-radius: 20px;
   background: var(--c-s);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 45%, var(--c-s)), 0 5px 0 color-mix(in srgb, var(--c) 60%, var(--gris-o));
   color-scheme: light;
 }
 .fisc-step-n {
@@ -374,14 +300,13 @@
   place-items: center;
   border-radius: 13px;
   background: var(--c);
-  box-shadow: 0 4px 0 var(--c-o);
   color: var(--tinta);
   font-family: var(--letra-titular);
   font-weight: 800;
   font-size: 19px;
 }
 .fisc-step strong { display: block; margin-bottom: 6px; font-family: var(--letra-titular); font-size: 18px; font-weight: 800; color: var(--tinta); }
-.fisc-step p { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.65; color: var(--tinta-2); }
+.fisc-step p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.65; color: var(--tinta-2); }
 .fisc-step p strong { display: inline; font-family: inherit; font-size: inherit; font-weight: 800; color: var(--tinta); }
 
 /* ── Calendario fiscal ───────────────────────────────────── */
@@ -390,7 +315,6 @@
   padding: 18px 20px;
   border-radius: 20px;
   background: var(--c-s);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 45%, var(--c-s)), 0 5px 0 color-mix(in srgb, var(--c) 60%, var(--gris-o));
   color-scheme: light;
 }
 .fisc-cal-when {
@@ -399,14 +323,12 @@
   padding: 5px 10px;
   border-radius: 10px;
   background: color-mix(in srgb, var(--c) 35%, var(--papel));
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 800;
   color: var(--c-o);
 }
 .fisc-cal-what strong { display: block; margin-bottom: 5px; font-family: var(--letra-titular); font-size: 17px; font-weight: 800; color: var(--tinta); }
-.fisc-cal-what span { display: block; font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+.fisc-cal-what span { display: block; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
 
 /* ── Responsive ──────────────────────────────────────────── */
 @media (max-width: 860px) {
@@ -417,7 +339,6 @@
 }
 
 @media (max-width: 640px) {
-  .fisc-sim, .fisc-calc { padding: 18px 16px; border-radius: 24px; }
   .fisc-table-head { display: none; }
   .fisc-table-row {
     grid-template-columns: 1fr auto;
@@ -435,11 +356,10 @@
   .fisc-calc-dot { grid-area: dot; }
   .fisc-calc-range { grid-area: range; }
   .fisc-calc-rate { grid-area: rate; }
-  .fisc-calc-amount { grid-area: amount; text-align: left; font-size: 13px; }
+  .fisc-calc-amount { grid-area: amount; text-align: left; font-size: 15px; }
   .fisc-calc-tax { grid-area: tax; }
   .fisc-calc-totals { gap: 12px; }
   .fisc-calc-total-val { font-size: 20px; }
-  .fisc-disclaimer { font-size: 13.5px; padding: 15px 16px; }
   .fisc-step { padding: 16px; gap: 12px; }
 }
 
@@ -448,7 +368,7 @@
 @media (max-width: 420px) {
   .fisc-calc-total { padding: 14px 8px; }
   .fisc-calc-total-val { font-size: 17px; }
-  .fisc-calc-row { gap: 10px; font-size: 13.5px; }
+  .fisc-calc-row { gap: 10px; font-size: 15px; }
   .fisc-result-row { padding: 12px 14px; }
   .fisc-result-row--total strong { font-size: 20px; }
 }
@@ -457,31 +377,19 @@
   .fisc-lot { transition: none; }
 }
 
-/* Segundo párrafo del hero: el contexto, y va DESPUÉS de la respuesta.
-   La fase 4 de la auditoría pide que quien llega desde Google vea la respuesta
-   antes que nada; el encuadre de DAC8 con el que abría la guía era exactamente
-   la contextualización que hace volver al buscador. Se marca un escalón por
-   debajo para que la respuesta corta siga siendo lo primero que se lee. */
-.gbc-hero-desc--sec {
-  font-size: 15px;
-  color: var(--tinta-2);
-  margin: -16px auto 32px;
-}
-
 /* ── El FIFO, dibujado ──────────────────────────────────────────────────────
    Fase 12 de la auditoría: la guía tenía 3.500 palabras y ni un solo dibujo
    que explicara un mecanismo. Este es el concepto que más cuesta, y el
    dibujo lo deja claro antes de tocar el simulador.
 
    Va en SVG escrito a mano y no como imagen: no hay archivo que subir ni
-   optimizar, escala sin pixelarse y usa los colores del tema. Va sobre una
-   hoja de papel; los lotes que consume la venta, en naranja. */
+   optimizar, escala sin pixelarse y usa los colores del tema. Los lotes que consume la venta, en naranja. */
 .fisc-fifo-fig {
   margin: 28px 0 0;
   padding: 22px 24px 20px;
   border-radius: 24px;
   background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
+  box-shadow: inset 0 0 0 1px var(--linea);
   color-scheme: light;
 }
 
@@ -526,7 +434,7 @@
 }
 
 .fisc-fifo-tx--min {
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 700;
   fill: var(--tinta-2);
 }
@@ -545,20 +453,20 @@
 }
 
 .fisc-fifo-tx--venta {
-  font-size: 12.5px;
-  font-weight: 900;
+  font-size: 13px;
+  font-weight: 800;
   fill: var(--naranja-o);
   letter-spacing: 0.02em;
 }
 
 .fisc-fifo-cap {
   margin: 14px 0 0;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.6;
   color: var(--tinta-2);
 }
-.fisc-fifo-cap strong { color: var(--tinta); font-weight: 900; }
+.fisc-fifo-cap strong { color: var(--tinta); font-weight: 800; }
 
 /* En un móvil el dibujo se queda estrecho: se deja desplazar dentro de su
    propia caja en vez de encoger el texto hasta que no se lea. */
@@ -579,7 +487,7 @@
   }
 
   .fisc-fifo-svg {
-    min-width: 620px;
+    min-width: 720px;
   }
 
   /* El pie se queda a la vista mientras se desliza el dibujo: si no, se iría
@@ -590,29 +498,19 @@
   }
 }
 
-/* Nada blanco sobre blanco (30-11-2026, revisión de las guías publicadas): las
-   piezas propias, en el pastel de su papel, con borde y canto de su color. */
+/* Los paneles de esta guía, en el pastel de lo que cuentan. */
 .fisc-table {
-  background: color-mix(in srgb, var(--cielo) 10%, var(--papel));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cielo) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--cielo) 45%, var(--gris-o));
+  background: #fff;
 }
 .fisc-fifo-fig {
-  background: color-mix(in srgb, var(--amarillo) 10%, var(--papel));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--amarillo) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--amarillo) 45%, var(--gris-o));
-}
-.fisc-sim, .fisc-calc {
-  background: color-mix(in srgb, var(--lila) 10%, var(--papel));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lila) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o));
+  background: var(--amarillo-s);
 }
 .fisc-721 {
-  background: color-mix(in srgb, var(--coral) 10%, var(--papel));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--coral) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--coral) 45%, var(--gris-o));
+  background: #fff;
 }
 .fisc-step {
-  background: color-mix(in srgb, var(--menta) 10%, var(--papel));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--menta) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--menta) 45%, var(--gris-o));
+  background: var(--menta-s);
 }
 .fisc-cal-item {
-  background: color-mix(in srgb, var(--amarillo) 10%, var(--papel));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--amarillo) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--amarillo) 45%, var(--gris-o));
+  background: var(--amarillo-s);
 }

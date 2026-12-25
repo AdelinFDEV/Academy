@@ -75,6 +75,7 @@ export function alVerse(el: Element, alAparecer: () => void, { umbral = 0.6, per
   let dentro = false;
   let hecho = false;
   let espera = 0;
+  let quieto = 0;
   /** Cuándo entró en la franja por última vez. */
   let desde = 0;
   let fuentes = typeof document.fonts === "undefined" || document.fonts.status === "loaded";
@@ -88,7 +89,8 @@ export function alVerse(el: Element, alAparecer: () => void, { umbral = 0.6, per
     pantalla.disconnect();
     window.clearTimeout(espera);
     document.removeEventListener("visibilitychange", comprobar);
-    window.removeEventListener("scroll", decidir);
+    window.removeEventListener("scroll", alMover);
+    window.clearTimeout(quieto);
   };
 
   /**
@@ -100,6 +102,15 @@ export function alVerse(el: Element, alAparecer: () => void, { umbral = 0.6, per
     const raiz = document.documentElement;
     return window.scrollY <= 0 || window.innerHeight + window.scrollY >= raiz.scrollHeight - 4;
   };
+
+  /**
+   * Al hacer scroll se decide cuando la página se queda quieta, no en cada
+   * fotograma: mirar el alto de la página a cada paso frenaba el desplazamiento.
+   */
+  function alMover() {
+    window.clearTimeout(quieto);
+    quieto = window.setTimeout(decidir, 100);
+  }
 
   function decidir() {
     if (hecho) return;
@@ -151,8 +162,8 @@ export function alVerse(el: Element, alAparecer: () => void, { umbral = 0.6, per
       enPantalla = cumple(e);
       // Llegar al final de la página no avisa a ningún observador: mientras
       // esté en pantalla, se mira también al hacer scroll.
-      if (enPantalla) window.addEventListener("scroll", decidir, { passive: true });
-      else window.removeEventListener("scroll", decidir);
+      if (enPantalla) window.addEventListener("scroll", alMover, { passive: true });
+      else window.removeEventListener("scroll", alMover);
       decidir();
     },
     { rootMargin: PANTALLA, threshold: UMBRALES },

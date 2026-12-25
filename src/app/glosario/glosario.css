@@ -1,388 +1,307 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   /glosario — el índice del diccionario (page.tsx + GlosarioClient.tsx)
+   /glosario — el diccionario (page.tsx + GlosarioClient.tsx)
+   ══════════════════════════════════════════════════════════════════════════
+   Diseño de las páginas públicas (24-12-2026, ESTILO-PUBLICO.md): el hero en
+   tinta con el buscador y un término de muestra; el índice sobre lila, en una
+   hoja blanca con sus filas separadas por líneas (como el listado del foro);
+   la cuenta gratuita en tinta, y por dónde seguir en blanco. El color del
+   diccionario es el NARANJA: en su tono oscuro (`--naranja-o`) donde lleva
+   letra blanca encima o es letra sobre blanco.
 
-   Estilo «Cuaderno de estudio» (17-11-2026; ESTILO.md, disenos/sistema.html).
-   El diccionario es AMARILLO. La página es un fichero de vocabulario: la caja
-   con sus pestañas y una ficha que se gira arriba; el buscador, las categorías
-   y un abecedario de teclas; y cada término, una ficha de cartulina con su
-   pestaña de letra.
+   Lo común (franjas, titulares, teclas, registro, etiquetas) está en pub.css;
+   el buscador y su ventana, en buscador.css. Prefijo: dc-. */
 
-   Se ve bien por sí sola sin depender de la base de globals.css: fondo,
-   tinta y `color-scheme: light` propios.
-   ══════════════════════════════════════════════════════════════════════════ */
+/* ── 1 · El hero ── El texto y el buscador a la izquierda; a la derecha, un
+   término de verdad. */
+.dc-hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; gap: clamp(2rem, 4.6vw, 4.25rem); }
 
-.glx {
-  position: relative;
-  /* `svh`: en el móvil, `vh` cuenta la barra del navegador escondida. */
-  min-height: 100vh;
-  min-height: 100svh;
-  overflow-x: hidden;
-  background: var(--fondo);
-  color: var(--tinta);
-  font-family: var(--letra-texto);
-}
+/* La columna mide su propio ancho: el titular se ajusta a ella y sus dos
+   líneas entran siempre enteras. */
+.dc-hero-texto { container-type: inline-size; }
+.dc-h1 { font-size: min(4.3rem, 11.2cqi); }
+.dc-h1 span { display: block; white-space: nowrap; }
+.dc-hero .pb-lead strong { font-weight: 800; }
 
-.glx,
-.glx * { color-scheme: light; }
-
-.glx-main {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 2rem) clamp(3.5rem, 7vw, 5.5rem);
-}
-
-/* ── El buscador ──────────────────────────────────────────────────────────────
-   Una barra que parece un campo y abre la ventana (BuscadorPopup). Se hunde
-   como las teclas al pulsarla. */
-
-.glx-buscador {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 58px;
-  padding: 0 20px;
-  border: 3px solid var(--tinta);
-  border-radius: 18px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--amarillo), 0 20px 30px -24px rgba(29, 27, 51, 0.5);
-  color: var(--tinta-2);
-  font: 700 17px var(--letra-texto);
-  text-align: left;
-  cursor: var(--puntero-mano, pointer);
-  transition: transform 0.06s, box-shadow 0.06s;
-}
-
+/* Para empezar: cinco términos, cada uno a su ficha. El rótulo, en su línea. */
+.dc-sugeridos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.1rem; color: #cbc5ef; font-size: 0.98rem; font-weight: 700; }
+.dc-sugeridos > span { flex: 1 1 100%; }
+/* La lista no hace caja: sus términos se reparten con el rótulo (en el móvil,
+   todos en la misma fila). */
+.dc-sugeridos ul { display: contents; }
+.dc-sugeridos li { list-style: none; }
+.dc-sugeridos a { display: block; padding: 0.42rem 0.8rem; border-radius: 9px; background: #38345c; color: #fff; text-decoration: none; transition: background-color 0.18s, color 0.18s; }
 @media (hover: hover) {
-  .glx-buscador:hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--amarillo), 0 16px 26px -24px rgba(29, 27, 51, 0.5); }
+  .dc-sugeridos a:hover { background: #fff; color: #1d1b33; }
 }
 
-.glx-buscador:active { transform: translateY(6px); box-shadow: 0 0 0 var(--amarillo); }
+/* La cuenta, en una línea y bajo su raya: no compite con el buscador. */
+.dc-hero-cuenta { display: flex; align-items: flex-start; gap: 0.6rem; max-width: 38rem; margin: 1.5rem 0 0; padding-top: 1.2rem; border-top: 1px solid #45416b; color: #cbc5ef; font-size: 1rem; line-height: 1.45; }
+.dc-hero-cuenta svg { flex: none; margin-top: 0.15em; color: var(--amarillo); }
+.dc-hero-cuenta .pb-enlace { color: #fff; white-space: nowrap; }
 
-.glx-buscador:focus-visible {
-  outline: 3px solid var(--azul);
-  outline-offset: 4px;
+/* El término de muestra: una ficha en el naranja del diccionario. Detrás, un
+   círculo grande y liso, un tono más claro. */
+.dc-muestra { position: relative; isolation: isolate; overflow: hidden; padding: clamp(1.5rem, 2.6vw, 2.1rem); border-radius: 24px; background: var(--naranja-o); color: #fff; }
+.dc-muestra::before { content: ""; position: absolute; z-index: -1; top: -120px; right: -100px; width: 320px; height: 320px; border-radius: 50%; background: color-mix(in srgb, var(--naranja) 14%, var(--naranja-o)); }
+.dc-muestra-cab { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.dc-muestra-cab p { margin: 0; font-size: 0.98rem; font-weight: 800; }
+.dc-muestra-nombre { margin: 1.2rem 0 0; font-family: var(--letra-titular); font-size: clamp(2.3rem, 4.2vw, 3.1rem); font-weight: 800; line-height: 1; letter-spacing: -0.045em; overflow-wrap: anywhere; }
+.dc-muestra-def { margin: 0.75rem 0 0; font-size: 1.14rem; line-height: 1.45; text-wrap: pretty; }
+.dc-muestra-sub { margin: 1.3rem 0 0; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, 0.34); font-size: 0.98rem; font-weight: 800; }
+.dc-muestra-preguntas { margin: 0.35rem 0 0; padding: 0; list-style: none; }
+.dc-muestra-preguntas li { padding: 0.6rem 0; border-top: 1px solid rgba(255, 255, 255, 0.22); font-weight: 700; line-height: 1.3; }
+.dc-muestra-preguntas li:first-child { border-top: 0; }
+.dc-muestra .tecla { margin-top: 1.2rem; }
+
+/* ── 2 · El índice ── Sobre lila, una hoja blanca con los temas, el
+   abecedario y la lista: el mismo aspecto que el listado del foro. */
+.dc-panel { margin-top: 1.5rem; padding: 1.4rem clamp(1.2rem, 2.4cqi, 1.8rem) 1.7rem; border-radius: 24px; background: #fff; }
+.dc-filtros { display: grid; gap: 0.6rem; }
+.dc-temas, .dc-letras { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.dc-chip, .dc-letra-boton, .dc-pag { border: 0; color: #1d1b33; font: 800 1rem var(--letra-texto); white-space: nowrap; transition: background-color 0.15s, color 0.15s; }
+/* El aro del foco, con las esquinas de cada botón (pub.css las pone a 6 px). */
+.pb-main :is(.dc-chip, .dc-letra-boton, .dc-pag, .dc-guardar, .dc-quitar):focus-visible { border-radius: 10px; }
+
+/* Los temas. El elegido, en el color del diccionario. */
+.dc-chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border-radius: 10px; background: #ebe7fb; }
+.dc-chip small { color: #5d5a75; font-size: 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dc-chip:hover { background: #d9d5f3; }
+.dc-chip[aria-pressed="true"] { background: var(--naranja-o); color: #fff; }
+.dc-chip[aria-pressed="true"] small { color: #fff; }
+
+/* El abecedario, entre dos rayas. Las letras sin términos en el tema elegido
+   no se pueden pulsar. */
+.dc-letras { gap: 0.15rem; padding: 0.45rem 0; border-block: 1px solid #d9d6ea; }
+/* Con sitio, en una sola fila y repartidas de lado a lado. */
+@media (min-width: 900px) {
+  .dc-letras { display: grid; grid-template-columns: auto repeat(var(--dc-letras, 24), minmax(0, 1fr)); }
+  .dc-letra-boton:not(.dc-letra-boton--todas) { min-width: 0; padding: 0; }
 }
+.dc-letra-boton { display: grid; flex: none; place-items: center; min-width: 42px; height: 42px; padding: 0 0.5rem; border-radius: 10px; background: none; }
+.dc-letra-boton--todas { padding: 0 0.9rem; }
+.dc-letra-boton:hover:not(:disabled) { background: #ebe7fb; }
+.dc-letra-boton[aria-pressed="true"], .dc-letra-boton[aria-pressed="true"]:hover { background: #1d1b33; color: #fff; }
+.dc-letra-boton:disabled { color: #b4b1c7; cursor: default; }
 
-.glx-buscador-txt {
-  flex: 1;
-  color: var(--tinta-3);
-}
+/* Cuántos hay y, con algo elegido, «Quitar filtros». Al cambiar de página se
+   vuelve aquí: que quede a la vista, con aire. La altura es fija para que la
+   lista no baile cuando aparece el botón. */
+.dc-resumen { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; min-height: 40px; margin-top: 1rem; scroll-margin-top: 1.2rem; }
+.dc-conteo { margin: 0; color: #5d5a75; text-wrap: balance; }
+.dc-conteo b { color: #1d1b33; font-weight: 800; }
+.dc-quitar { flex: none; height: 40px; padding: 0 0.9rem; border: 0; border-radius: 10px; background: #ebe7fb; color: #1d1b33; font: 800 0.98rem var(--letra-texto); white-space: nowrap; transition: background-color 0.15s; }
+.dc-quitar:hover { background: #d9d5f3; }
 
-.glx-conteo {
-  /* Al cambiar de página se vuelve aquí: que no quede bajo la barra. */
-  scroll-margin-top: 110px;
-  margin: 1.6rem 0 1rem;
-  font-size: 0.95rem;
-  font-weight: 900;
-  color: var(--tinta);
-}
+/* ── La lista ── Una fila por término, separadas por una línea. A la
+   izquierda, un margen donde va en grande la letra que estrena cada grupo,
+   bajo una raya más gruesa de lado a lado. */
+.dc-lista { --dc-margen: 4.6rem; margin: 0.6rem 0 0; padding: 0; border-bottom: 2px solid #1d1b33; list-style: none; }
+.dc-fila { position: relative; margin-left: var(--dc-margen); border-top: 1px solid #d9d6ea; }
+/* `hidden` tiene que ganar siempre: si no, la paginación enseñaría todos a la vez. */
+.dc-fila[hidden] { display: none; }
+.dc-fila--letra { border-top-color: transparent; }
+.dc-fila--letra::before { content: ""; position: absolute; top: -1px; right: 0; left: calc(-1 * var(--dc-margen)); height: 2px; background: #1d1b33; }
+.dc-letra { position: absolute; top: 1.05rem; left: calc(-1 * var(--dc-margen)); color: var(--naranja-o); font-family: var(--letra-titular); font-size: 3.2rem; font-weight: 800; line-height: 0.9; letter-spacing: -0.04em; }
 
-.glx-conteo-pag { font-weight: 700; color: var(--tinta-2); }
-
-/* ── Las fichas ───────────────────────────────────────────────────────────── */
-
-/* Los seis cromos de la página, dos filas de tres en el ordenador. */
-.glx-lista {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px 22px;
-  padding-bottom: 8px;
-}
-
-/* `hidden` tiene que ganar al `display` de la ficha: si no, la paginación
-   enseñaría las doscientas a la vez. */
-.glx-ficha[hidden] { display: none; }
-
-/* La ficha es un CROMO COLECCIONABLE (20-11-2026, elegido por el admin, la
-   «E»): un marco grueso del color de su categoría; arriba, sobre el marco,
-   la categoría, su número en el álbum y el nombre; abajo, la cartulina
-   blanca con la definición, «Leer completo» y el botón de guardar.
-
-   Y es un BOTÓN, como todas las teclas de la web (pedido por el admin el
-   mismo día): con su canto sólido (--h); al pasar el ratón se prepara (baja
-   2 px) y le cruza un brillo; al pulsar baja el recorrido entero en 60 ms,
-   pierde el canto y se oscurece un poco; al soltar rebota con muelle, y
-   suena como una tecla. Todo el cromo es el enlace a la explicación. */
-.glx-ficha {
-  --c: var(--amarillo);
-  --co: var(--amarillo-o);
-  --cs: var(--amarillo-s);
-  --ct: var(--tinta);
-  --h: 9px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  overflow: hidden;
-  padding: 9px;
-  border-radius: 22px;
-  background: var(--c);
-  margin-bottom: var(--h);
-  box-shadow:
-    0 var(--h) 0 var(--co),
-    0 calc(var(--h) + 16px) 30px -20px rgba(29, 27, 51, 0.5),
-    inset 0 2px 0 rgba(255, 255, 255, 0.4);
-  transition:
-    transform 0.26s cubic-bezier(0.34, 1.8, 0.5, 1),
-    box-shadow 0.26s cubic-bezier(0.34, 1.8, 0.5, 1),
-    filter 0.2s;
-}
-
-.glx-ficha--trading { --c: var(--naranja); --co: var(--naranja-o); --cs: var(--naranja-s); --ct: #fff; }
-.glx-ficha--defi { --c: var(--lila); --co: var(--lila-o); --cs: var(--lila-s); --ct: #fff; }
-.glx-ficha--seguridad { --c: var(--menta); --co: var(--menta-o); --cs: var(--menta-s); }
-.glx-ficha--básicos { --c: var(--cielo); --co: var(--cielo-o); --cs: var(--cielo-s); }
-
-/* El brillo de cromo: una franja blanca que cruza al pasar el ratón. */
-.glx-ficha::after {
-  content: "";
-  position: absolute;
-  inset: -40%;
-  z-index: 2;
-  background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.55) 50%, transparent 58%);
-  transform: translateX(-60%);
-  pointer-events: none;
-}
-
+/* La fila: el nombre y su tema, la definición y, a la derecha, leerla y guardarla. */
+.dc-fila-in { position: relative; display: grid; grid-template-columns: 15rem minmax(0, 1fr) auto; align-items: start; column-gap: 1.5rem; margin-inline: -0.9rem; padding: 1.15rem 0.9rem; border-radius: 14px; transition: background-color 0.15s; }
+.dc-termino { margin: 0; font-family: var(--letra-titular); font-size: 1.34rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+.dc-termino a { color: inherit; text-decoration: none; transition: color 0.15s; }
+/* El enlace cubre la fila entera. */
+.dc-termino a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.pb-main .dc-termino a:focus-visible { outline: 0; }
+.dc-termino a:focus-visible::after { outline: 3px solid #5642d6; outline-offset: 2px; }
+.dc-def { margin: 0; color: #38345c; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.dc-acciones { display: flex; align-items: center; gap: 0.9rem; }
+.dc-leer { color: var(--naranja-o); font-weight: 800; white-space: nowrap; }
 @media (hover: hover) {
-  /* Se prepara: baja 2 px, como una tecla bajo el dedo. */
-  .glx-ficha:hover {
-    transform: translateY(2px);
-    box-shadow:
-      0 calc(var(--h) - 2px) 0 var(--co),
-      0 calc(var(--h) + 12px) 26px -20px rgba(29, 27, 51, 0.5),
-      inset 0 2px 0 rgba(255, 255, 255, 0.4);
-  }
-
-  .glx-ficha:hover::after {
-    transform: translateX(60%);
-    transition: transform 0.8s ease;
-  }
+  .dc-fila-in:has(.dc-termino a):hover { background: #f4f2fd; }
+  .dc-fila-in:hover .dc-termino a { color: var(--naranja-o); }
+  .dc-fila-in:hover .dc-leer { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 }
 
-/* Hundido: el recorrido entero. Solo al pulsar el cromo, no su botón de guardar. */
-.glx-ficha:active:not(:has(.glx-guardar:active)) {
-  transform: translateY(var(--h));
-  box-shadow: 0 0 0 var(--co), inset 0 4px 10px rgba(29, 27, 51, 0.2);
-  filter: brightness(0.93);
-  transition-duration: 0.06s;
-}
+/* El tema de cada término: el mismo color en la lista y en el buscador. */
+.dc-tema { display: inline-flex; margin-top: 0.5rem; padding: 0.2rem 0.6rem; border-radius: 8px; background: #ebe7fb; color: #1d1b33; font-size: 0.88rem; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+.dc-tema--basicos { background: var(--cielo-s); color: var(--cielo-o); }
+.dc-tema--trading { background: var(--naranja-s); color: var(--naranja-o); }
+/* Un lila algo más hondo que el de los fondos de apoyo: en el buscador, la
+   fila marcada es de ese lila y la etiqueta se perdía. */
+.dc-tema--defi { background: #dcd5fa; color: #4735b5; }
+.dc-tema--seguridad { background: var(--menta-s); color: #0e6040; }
 
+/* Guardar: por encima del enlace que cubre la fila. Guardado, en naranja. */
+.dc-guardar { position: relative; z-index: 1; display: grid; flex: none; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: #ebe7fb; color: #1d1b33; transition: background-color 0.15s, color 0.15s; }
+.dc-guardar:hover:not(:disabled) { background: #d9d5f3; }
+.dc-guardar[aria-pressed="true"] { background: var(--naranja-o); color: #fff; }
+.dc-guardar:disabled { opacity: 0.6; cursor: progress; }
 
-/* La cabecera: sobre el propio marco de color, con una trama de puntos
-   blancos como la de los cromos, y el nombre del término en grande. */
-.glx-cromo-cab {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 8px 8px 6px;
-  border-radius: 14px;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.3) 1.4px, transparent 1.8px);
-  background-size: 12px 12px;
-}
+/* La nota al pulsar «Guardar»: sin sesión, cómo se consigue; si falla, el aviso. */
+.dc-nota { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.2rem; margin: 0 0 1.15rem; padding: 0.9rem 1.1rem; border-radius: 14px; background: #ebe7fb; font-weight: 700; }
+.dc-nota p { flex: 1 1 22rem; margin: 0; text-wrap: balance; }
+.dc-nota--mal { background: #ffe2e7; color: #8f2339; }
 
-.glx-cromo-datos {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
+/* ── La paginación ── Bajo la raya que cierra la lista. */
+.dc-paginas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; padding-top: 1.6rem; }
+.dc-pag-numeros { display: flex; align-items: center; gap: 0.35rem; }
+.dc-pag { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-width: 44px; height: 44px; padding: 0 0.7rem; border-radius: 10px; background: #ebe7fb; font-variant-numeric: tabular-nums; }
+.dc-pag:hover:not(:disabled) { background: #d9d5f3; }
+.dc-pag[aria-current], .dc-pag[aria-current]:hover:not(:disabled) { background: #1d1b33; color: #fff; }
+.dc-pag--paso { padding: 0 1rem; background: #fff; box-shadow: inset 0 0 0 2px #1d1b33; }
+.dc-pag--paso:hover:not(:disabled) { background: #1d1b33; color: #fff; }
+.dc-pag--paso:disabled { box-shadow: inset 0 0 0 2px #cdc8e2; color: #8b88a3; cursor: default; }
+.dc-pag-elipsis { padding: 0 0.2rem; color: #5d5a75; font-weight: 800; }
 
-/* La categoría, en una etiqueta blanca con su tono oscuro. */
-.glx-cromo-cat {
-  padding: 4px 9px;
-  border-radius: 9px;
-  background: var(--papel);
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--co);
-}
+/* ── 3 · La cuenta ── En tinta. El texto y el registro; al lado, en una
+   tarjeta blanca, lo que da (o, con sesión, los términos guardados). */
+.dc-cuenta { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; gap: clamp(2rem, 5vw, 4.5rem); }
+.dc-cuenta .pb-registro, .dc-cuenta-boton { margin-top: 1.6rem; }
+.dc-ventajas ul { margin: 1rem 0 0; padding: 0; list-style: none; }
+.dc-ventajas li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.1rem 0.9rem; padding: 0.95rem 0; border-top: 1px solid #d9d6ea; line-height: 1.35; }
+.dc-ventajas li:last-child { padding-bottom: 0; }
+.dc-ventajas li svg { grid-row: 1 / 3; margin-top: 0.1rem; color: #5642d6; }
+.dc-ventajas li b { font-weight: 800; }
+.dc-ventajas li span:not(.dc-tema) { color: #5d5a75; font-size: 1rem; text-wrap: pretty; }
+/* Con sesión: sus términos guardados, cada uno a su ficha. */
+.dc-ventajas .dc-ventajas-termino { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.dc-ventajas-termino :is(a, b) { color: #1d1b33; font-weight: 800; text-decoration: none; overflow-wrap: anywhere; }
+.dc-ventajas-termino a:hover { color: #5642d6; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.dc-ventajas .dc-ventajas-termino .dc-tema { margin: 0; }
+.dc-ventajas .dc-ventajas-mas { display: block; color: #5d5a75; }
+/* La franja es oscura y su aro del foco, amarillo (pub.css): sobre la tarjeta
+   blanca no se vería. */
+.pb-main .dc-cuenta .dc-ventajas a:focus-visible { outline-color: #5642d6; }
+/* Cuántos tiene, junto al título de la tarjeta. */
+.dc-ventajas-cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.dc-ventajas-cab span { display: grid; flex: none; place-items: center; min-width: 2.1rem; height: 2.1rem; padding: 0 0.55rem; border-radius: 10px; background: var(--naranja-o); color: #fff; font: 800 1.05rem/1 var(--letra-texto); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 
-.glx-cromo-num {
-  font-size: 12px;
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-  color: var(--ct);
-}
-
-/* El nombre ocupa siempre el alto de dos líneas: así las cartulinas de los
-   cuatro cromos de la fila empiezan a la misma altura. */
-.glx-ficha-nombre {
-  display: flex;
-  align-items: flex-end;
-  min-height: calc(2 * 1.08em);
-  margin: 0;
-  font-family: var(--letra-titular);
-  font-size: 1.55rem;
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: var(--ct);
-  overflow-wrap: anywhere;
-}
-
-/* La cartulina blanca: la definición y el pie. */
-.glx-cromo {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-  padding: 14px 14px 12px;
-  border-radius: 15px;
-  background: var(--papel);
-}
-
-.glx-ficha-link {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* El enlace cubre el cromo entero. */
-.glx-ficha-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: 22px;
-  cursor: var(--puntero-mano, pointer);
-}
-
-.glx-ficha-link:focus-visible { outline: none; }
-
-.glx-ficha-link:focus-visible::after {
-  outline: 3px solid var(--azul);
-  outline-offset: 3px;
-}
-
-.glx-ficha-def {
-  margin: 0;
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--tinta-2);
-}
-
-.glx-cromo-pie {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 2px dashed var(--cs);
-}
-
-.glx-cromo-leer {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 13px;
-  font-weight: 900;
-  color: var(--co);
-}
-
-.glx-cromo-leer svg { transition: transform 0.25s cubic-bezier(0.34, 1.8, 0.5, 1); }
-
+/* ── 4 · Por dónde seguir ── Tres columnas bajo una raya, separadas por
+   líneas. Cada una, entera, lleva a su página. */
+.dc-sigue { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.6rem 0 0; padding: 0; border-top: 2px solid #1d1b33; list-style: none; }
+.dc-sigue li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; padding: 1.5rem 1.7rem 0.4rem; border-left: 1px solid #d9d6ea; }
+.dc-sigue li:first-child { padding-left: 0; border-left: 0; }
+.dc-sigue li:last-child { padding-right: 0; }
+.dc-sigue .pb-h3 { margin-top: 0.2rem; }
+.dc-sigue .pb-h3 a { color: inherit; text-decoration: none; transition: color 0.15s; }
+.dc-sigue .pb-h3 a::after { content: ""; position: absolute; inset: 0; }
+.dc-sigue p { margin: 0; color: #4b4863; line-height: 1.45; text-wrap: pretty; }
+.dc-sigue-ir { margin-top: auto; padding-top: 0.5rem; color: #5642d6; font-weight: 800; }
 @media (hover: hover) {
-  .glx-ficha:hover .glx-cromo-leer svg { transform: translateX(4px); }
+  .dc-sigue li:hover .pb-h3 a { color: #5642d6; }
+  .dc-sigue li:hover .dc-sigue-ir { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 }
 
-/* El botón de guardar y la nota, por encima del enlace que cubre el cromo. */
-.glx-guardar.tecla,
-.glx-ficha-aviso {
-  position: relative;
-  z-index: 3;
+/* ══ La tableta ══ La definición baja bajo el nombre: ya no caben tres columnas. */
+@media (max-width: 1099px) {
+  .dc-lista { --dc-margen: 4rem; }
+  .dc-letra { font-size: 2.8rem; }
+  .dc-fila-in { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.6rem; }
+  .dc-nombre { display: flex; flex-wrap: wrap; align-items: center; align-self: center; gap: 0.4rem 0.8rem; }
+  .dc-nombre .dc-tema { margin-top: 0; }
+  .dc-def { grid-row: 2; grid-column: 1 / -1; }
+  .dc-acciones { grid-row: 1; grid-column: 2; }
 }
 
-.glx-guardar.tecla { flex: none; margin-bottom: 6px; }
-
-/* La nota al pulsar «Guardar»: sin sesión, el aviso cielo con el enlace;
-   si falla, el error en coral (sistema.html §12). */
-.glx-ficha-aviso {
-  margin: 0;
-  padding: 0.6rem 0.85rem;
-  border: 3px solid var(--cielo);
-  border-radius: 14px;
-  background: var(--cielo-s);
-  font-size: 0.92rem;
-  font-weight: 800;
-  line-height: 1.45;
-  color: var(--cielo-o);
+/* En la columna estrecha del hero, los cinco términos caben en su fila. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .dc-sugeridos { gap: 0.4rem; font-size: 0.92rem; }
+  .dc-sugeridos a { padding: 0.4rem 0.62rem; }
 }
 
-.glx-ficha-aviso a {
-  color: var(--tinta);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
+@media (max-width: 899px) {
+  .dc-hero, .dc-cuenta { grid-template-columns: minmax(0, 1fr); }
+  .dc-h1 { font-size: min(4.3rem, 9.4cqi); }
+  .dc-sigue li { padding-inline: 1.2rem; }
 }
 
-.glx-ficha-aviso.es-error {
-  border-color: var(--coral);
-  background: var(--coral-s);
-  color: var(--coral-o);
+/* ══ La tableta en vertical ══ Una columna ancha: se aprovecha a lo ancho. */
+@media (min-width: 720px) and (max-width: 899px) {
+  /* El buscador y la cuenta llegan hasta donde llega la ficha de debajo. */
+  .dc-hero .db-caja, .dc-hero-cuenta { max-width: none; }
+  /* La ficha de muestra, en dos mitades: el término y su botón a la
+     izquierda; a la derecha, tras una línea, lo que responde su ficha. */
+  .dc-muestra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; }
+  .dc-muestra-cab { grid-column: 1 / -1; }
+  .dc-muestra-nombre { grid-area: 2 / 1; }
+  .dc-muestra-def { grid-area: 3 / 1; }
+  .dc-muestra .tecla { grid-area: 4 / 1; align-self: end; justify-self: start; }
+  .dc-muestra :is(.dc-muestra-nombre, .dc-muestra-def, .tecla) { margin-right: 1.8rem; }
+  .dc-muestra-sub { grid-area: 2 / 2; margin-top: 1.2rem; padding: 0.35rem 0 0 1.8rem; border-top: 0; border-left: 1px solid rgba(255, 255, 255, 0.34); }
+  .dc-muestra-preguntas { grid-area: 3 / 2 / 5 / 2; margin: 0; padding: 0.35rem 0 0 1.8rem; border-left: 1px solid rgba(255, 255, 255, 0.34); }
+
+  /* El abecedario, en dos filas iguales: «Todas» ocupa dos casillas. */
+  .dc-letras { display: grid; grid-template-columns: repeat(calc((var(--dc-letras, 24) + 2) / 2), minmax(0, 1fr)); }
+  .dc-letra-boton { min-width: 0; padding: 0; }
+  .dc-letra-boton--todas { grid-column: span 2; }
+
+  /* Los dos botones del registro, en fila: uno sobre otro dejaban media
+     franja vacía. */
+  .dc-cuenta .pb-registro { flex-direction: row; flex-wrap: wrap; max-width: none; }
+  .dc-cuenta .pb-registro .tecla { flex: 1 1 16rem; }
+  .dc-cuenta .pb-registro-pie { flex: 1 1 100%; }
 }
 
-/* ── Paginación ───────────────────────────────────────────────────────────── */
+/* ══ El móvil ══ Una columna. Los temas y el abecedario se deslizan en su
+   fila, de borde a borde; cada término, de arriba abajo, con su letra como
+   cabecera del grupo. */
+@media (max-width: 719px) {
+  .dc-h1 { font-size: min(4.3rem, 10.9cqi); }
+  /* En una fila que se desliza, de borde a borde. */
+  .dc-sugeridos { flex-wrap: nowrap; margin-inline: calc(-1 * var(--pb-lado)); padding: 4px var(--pb-lado); overflow-x: auto; overscroll-behavior-x: contain; white-space: nowrap; scrollbar-width: none; }
+  .dc-sugeridos::-webkit-scrollbar { display: none; }
+  .dc-sugeridos > span, .dc-sugeridos li { flex: none; }
+  .dc-sugeridos > span { margin-right: 0.2rem; }
+  .dc-sugeridos a { padding: 0.6rem 0.85rem; }
+  .dc-hero-cuenta { margin-top: 1.3rem; padding-top: 1.1rem; }
+  .dc-hero-cuenta .pb-enlace { white-space: normal; }
+  /* La muestra, en corto: el término, su definición y el botón. Las
+     preguntas de su ficha alargaban el hero una pantalla entera. */
+  .dc-muestra { padding: 1.4rem 1.25rem 1.5rem; border-radius: 20px; }
+  .dc-muestra-sub, .dc-muestra-preguntas { display: none; }
+  .dc-muestra .tecla { display: flex; width: 100%; }
 
-.glx-paginacion {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 2.4rem;
-}
+  /* La hoja, de borde a borde y hasta el final de la franja, como el listado
+     del foro: con márgenes a los lados, las definiciones se quedaban sin sitio. */
+  .dc-indice { padding-bottom: 0; }
+  .dc-panel { margin: 1.3rem calc(-1 * var(--pb-lado)) 0; padding: 1.2rem var(--pb-lado) 2.2rem; border-radius: 0; }
+  .dc-temas, .dc-letras { flex-wrap: nowrap; margin-inline: calc(-1 * var(--pb-lado)); padding-inline: var(--pb-lado); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .dc-temas::-webkit-scrollbar, .dc-letras::-webkit-scrollbar { display: none; }
+  /* El hueco es para que el aro del foco no se corte al deslizarse. */
+  .dc-temas { padding-block: 4px; }
+  .dc-chip { flex: none; }
+  .dc-letra-boton { min-width: 44px; height: 44px; }
 
-.glx-pag-numeros {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+  .dc-resumen { min-height: 44px; }
+  .dc-quitar { height: 44px; padding: 0 0.75rem; }
+  .dc-lista { --dc-margen: 0px; }
+  .dc-fila--letra { padding-top: 0.9rem; }
+  .dc-letra { position: static; display: block; margin-bottom: 0.25rem; font-size: 2.6rem; }
+  .dc-fila-in { margin-inline: 0; padding: 1.1rem 0; }
+  .dc-fila--letra .dc-fila-in { padding-top: 0.7rem; }
+  .dc-nombre { display: block; align-self: start; }
+  .dc-nombre .dc-tema { margin-top: 0.5rem; }
+  .dc-termino { font-size: 1.36rem; }
+  /* «Leer la ficha» baja al pie; el marcador se queda arriba, junto al nombre. */
+  .dc-acciones { display: contents; }
+  .dc-guardar { grid-row: 1; grid-column: 2; }
+  .dc-leer { grid-row: 3; grid-column: 1 / -1; }
+  .dc-nota { margin-bottom: 1.1rem; }
+  .dc-nota .tecla { flex: 1 1 100%; min-height: 48px; }
 
-.glx-paginacion .tecla.glx-pag-num {
-  min-width: 42px;
-  height: 42px;
-  padding: 0 10px;
-  font-size: 15px;
-}
+  .dc-paginas { gap: 0.6rem 0.8rem; padding-top: 1.3rem; }
+  /* Los números, en su fila; debajo, «anterior» y «siguiente» a medias. */
+  .dc-pag-numeros { order: -1; flex: 1 1 100%; flex-wrap: wrap; justify-content: center; }
+  .dc-pag--paso { flex: 1; height: 48px; }
 
-.glx-pag-elipsis {
-  align-self: flex-start;
-  padding-top: 8px;
-  font-weight: 900;
-  color: var(--tinta-3);
-}
+  .dc-cuenta-boton { display: flex; width: 100%; }
 
-/* ── Tableta y móvil ──────────────────────────────────────────────────────── */
-
-/* Tableta: dos por fila. Móvil: uno, con el ancho de un cromo de verdad. */
-@media (max-width: 800px) {
-  .glx-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 600px) {
-  .glx-lista { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-  .glx-ficha { width: 100%; max-width: 340px; }
-}
-
-@media (max-width: 520px) {
-  .glx-pag-texto { display: none; }
-
-  /* La paginación: los números en su fila, entera, y debajo «anterior» y
-     «siguiente». En una sola fila no caben a 360 px. */
-  .glx-paginacion { gap: 8px 12px; }
-  .glx-pag-numeros { order: -1; flex-basis: 100%; flex-wrap: wrap; justify-content: center; gap: 6px; }
-  .glx-paginacion .tecla.glx-pag-num { min-width: 40px; }
+  /* Por dónde seguir: una debajo de otra, con su línea. */
+  .dc-sigue { grid-template-columns: minmax(0, 1fr); }
+  .dc-sigue li, .dc-sigue li:first-child, .dc-sigue li:last-child { padding: 1.3rem 0; border-top: 1px solid #d9d6ea; border-left: 0; }
+  .dc-sigue li:first-child { border-top: 0; }
+  .dc-sigue li:last-child { padding-bottom: 0; }
+  .dc-sigue-ir { margin-top: 0; padding-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* El mismo hundido, pero sin rebote ni brillo. */
-  .glx-ficha,
-  .glx-cromo-leer svg { transition: none; }
-  .glx-ficha::after { display: none; }
+  .dc-sugeridos a, .dc-chip, .dc-letra-boton, .dc-pag, .dc-guardar, .dc-quitar, .dc-fila-in, .dc-termino a, .dc-sigue .pb-h3 a { transition: none; }
 }

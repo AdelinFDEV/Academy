@@ -1,762 +1,330 @@
 /* Las pantallas de acceso (AccesoShell.tsx y Campos.tsx): /login, /register,
-   /forgot-password, /auth/reset-password y /mfa-challenge.
-   Estilo «Cuaderno de estudio»: campos y avisos como en disenos/sistema.html. */
+   /forgot-password, /auth/reset-password y /mfa-challenge (24-12-2026, boceto
+   «Titular grande»). Azul noche, como la portada y el menú, y sin adornos. En
+   el móvil y la tableta, una columna; desde 900 px, el titular enorme a la
+   izquierda y el formulario a la derecha, con una raya entre los dos.
+
+   Todo tiene que caber en la pantalla sin desplazar (pedido por el admin): si
+   se añade algo, compruébalo a 390 × 664 (un iPhone con la barra de Safari) y
+   a 1366 × 660. */
 
 .acc {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 0 clamp(1rem, 4vw, 2rem) clamp(2.5rem, 6vw, 4rem);
-  /* Toda la página en blanco, como el formulario (18-11-2026, pedido por el
-     admin; antes, lavanda con cuadrícula de puntos). */
-  background: var(--papel);
-  color: var(--tinta);
+  padding: 0 20px calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  background: #1d1b33;
+  color: #fff;
   font-family: var(--letra-texto);
+  color-scheme: dark;
 }
 
-/* ── Cabecera: la marca y el altavoz ── */
-.acc-cabeza {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 1.1rem 0 0.4rem;
-}
-
+/* ── La marca, donde está en la barra de la web, y la salida ── */
+.acc-cabeza { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 1rem; height: 58px; }
 .acc-marca {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  text-decoration: none;
   font-family: var(--letra-titular);
-  font-size: 1.7rem;
+  font-size: 1.3rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.025em;
-  color: var(--tinta);
-  text-decoration: none;
-  transition: transform 0.26s cubic-bezier(0.34, 1.8, 0.5, 1);
 }
-
-@media (hover: hover) {
-  .acc-marca:hover { transform: rotate(-3deg) scale(1.03); }
-}
-
-.acc-marca:focus-visible {
-  outline: 3px solid var(--azul);
-  outline-offset: 4px;
-  border-radius: 8px;
-}
-
-/* ── La mesa: el formulario, centrado ── */
-.acc-mesa {
-  display: grid;
-  grid-template-columns: minmax(0, 520px);
-  justify-content: center;
-  margin: clamp(1rem, 3vw, 2rem) auto 0;
-}
-
-/* El formulario, sin efecto de hoja (18-11-2026, pedido por el admin): ni
-   canto, ni sombra, ni agujeros de anilla; se funde con la página blanca. */
-.acc-hoja {
-  position: relative;
-  padding: 1.4rem clamp(0.5rem, 2vw, 1rem) clamp(1.8rem, 4vw, 2.4rem);
-  background: var(--papel);
-  animation: acc-entra 0.55s cubic-bezier(0.34, 1.5, 0.5, 1) both;
-}
-
-@keyframes acc-entra {
-  from { opacity: 0; transform: translateY(18px) rotate(-1deg); }
-  to { opacity: 1; transform: none; }
-}
-
-.acc-sello {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: 0.9rem;
-  border-radius: 18px;
-  background: var(--naranja);
+.acc-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
   color: #fff;
-  box-shadow: 0 5px 0 var(--naranja-o);
-  transform: rotate(-4deg);
-}
-
-.acc-nota {
-  display: inline-block;
-  margin: 0;
-  font-family: var(--letra-mano);
-  font-size: 25px;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: var(--naranja-o);
-  transform: rotate(-2deg);
+  text-decoration: none;
+  transition: color 0.15s;
 }
+.acc-volver:hover { color: var(--amarillo); }
 
+/* ── El titular y el formulario ── */
+.acc-mesa { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.acc-hoja { width: 100%; max-width: 440px; justify-self: center; padding-top: clamp(0.5rem, 4svh, 3.5rem); }
+.acc-presenta { container-type: inline-size; }
+
+/* En el móvil, la talla «grande» entra en una línea y las otras, en una o dos. */
 .acc-titulo {
-  margin: 0.2rem 0 0;
+  margin: 0;
   font-family: var(--letra-titular);
-  font-size: clamp(2rem, 4.4vw, 2.6rem);
+  font-size: 10cqi;
   font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  color: var(--tinta);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
 }
+.acc-titulo--grande { font-size: 14.5cqi; }
+.acc-lead { margin: 0.7rem 0 0; font-size: 1.05rem; font-weight: 600; line-height: 1.5; text-wrap: pretty; }
 
-.acc-lead {
-  margin: 0.8rem 0 0;
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--tinta-2);
-}
+.acc-cuerpo { display: grid; gap: 0.85rem; margin-top: 1.3rem; }
+.acc-form { position: relative; display: grid; gap: 0.85rem; }
+.acc-campo { display: grid; gap: 0.35rem; }
+.acc-campo-cabeza { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+.acc-campo label { font-size: 0.95rem; font-weight: 800; }
 
-.acc-cuerpo {
-  display: grid;
-  gap: 1.1rem;
-  margin-top: 1.6rem;
-}
-
-/* ── Formularios ── */
-.acc-form {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.acc-campo {
-  display: grid;
-  gap: 8px;
-}
-
-.acc-campo-cabeza {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.acc-campo label {
-  font-size: 14px;
-  font-weight: 900;
-  color: var(--tinta);
-}
-
+/* 16 px de letra: con menos, el iPhone acerca la página al escribir. */
 .acc-input {
   width: 100%;
-  min-height: 56px;
-  padding: 15px 16px;
-  border: 3px solid var(--gris);
-  border-radius: 14px;
-  background: var(--papel);
+  height: 48px;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
   color: var(--tinta);
-  font: 700 16px var(--letra-texto);
-  outline: none;
-  box-shadow: inset 0 3px 0 rgba(29, 27, 51, 0.05);
-  transition: border-color 0.15s, box-shadow 0.15s;
+  font: 600 16px var(--letra-texto);
+  color-scheme: light;
 }
-
-.acc-input::placeholder {
-  color: var(--tinta-3);
-  font-weight: 600;
-}
-
-.acc-input:focus {
-  border-color: var(--azul);
-  box-shadow: 0 0 0 5px var(--azul-s);
-}
-
-.acc-input[aria-invalid="true"] { border-color: var(--coral); }
-
-/* El autocompletado de Chrome pinta su propio fondo: se tapa con el papel. */
+.acc-input::placeholder { color: #6f6c8e; }
+.acc-input:focus { outline: 3px solid var(--amarillo); outline-offset: 0; }
+.acc-input[aria-invalid="true"] { outline: 3px solid var(--coral); }
+/* El autocompletado de Chrome pinta su propio fondo: se tapa con el blanco. */
 .acc-input:-webkit-autofill,
-.acc-input:-webkit-autofill:hover {
-  -webkit-text-fill-color: var(--tinta);
-  -webkit-box-shadow: 0 0 0 100px var(--papel) inset;
-  caret-color: var(--tinta);
-}
-
+.acc-input:-webkit-autofill:hover,
 .acc-input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 100px var(--papel) inset, 0 0 0 5px var(--azul-s);
-}
-
-/* El campo con su tecla al lado (ver u ocultar la contraseña). */
-.acc-control {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.acc-control .acc-input { flex: 1; min-width: 0; }
-
-.acc .acc-ojo { flex: none; }
-
-.acc-ayuda {
-  font-family: var(--letra-mano);
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--tinta-2);
+  -webkit-text-fill-color: var(--tinta);
+  -webkit-box-shadow: 0 0 0 100px #fff inset;
+  caret-color: var(--tinta);
 }
 
 /* El código del 2FA: seis cifras grandes, separadas como en la app. */
 .acc-codigo {
-  padding-left: calc(16px + 0.45em);
+  height: 60px;
+  padding: 0 10px 0 calc(10px + 0.32em);
   font-family: var(--letra-titular);
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 800;
-  letter-spacing: 0.45em;
+  letter-spacing: 0.32em;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
-.acc-codigo::placeholder { color: var(--gris-o); }
+/* El ojo, dentro del campo. */
+.acc-control { position: relative; }
+.acc-control .acc-input { padding-right: 3.5rem; }
+.acc .acc-ojo.tecla {
+  --h: 0px;
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+.acc .acc-ojo.tecla:hover { background: var(--lila-s); }
 
-.acc-olvido {
-  /* Un enlace de una línea de 14 px: el relleno negativo le da 44 px de alto
-     al dedo sin mover nada de sitio. */
+/* El relleno negativo le da 44 px de alto al dedo sin mover nada de sitio. */
+.acc-olvido,
+.acc-pie a {
   display: inline-block;
-  padding: 12px 0;
-  margin: -12px 0;
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--azul-o);
+  padding: 12px 4px;
+  margin: -12px -4px;
+  color: #fff;
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
+.acc-olvido { font-size: 0.95rem; font-weight: 700; }
+.acc-olvido:hover,
+.acc-pie a:hover { color: var(--amarillo); }
 
-/* ── Requisitos de la contraseña: una lista de tareas que se va marcando ── */
-.acc-req {
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: var(--fondo);
-}
-
-.acc-req-titulo {
-  margin: 0 0 6px;
-  font-family: var(--letra-mano);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--tinta-2);
-}
-
-.acc-req ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 8px 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.acc-req li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--tinta-2);
-  transition: color 0.2s;
-}
-
-.acc-req-caja {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 22px;
-  height: 22px;
-  border: 3px solid var(--gris-o);
-  border-radius: 7px;
-  background: var(--papel);
-  color: transparent;
-  transition: background 0.2s, border-color 0.2s, transform 0.3s cubic-bezier(0.34, 1.8, 0.5, 1);
-}
-
-.acc-req li.is-ok { color: var(--menta-o); }
-
-.acc-req li.is-ok .acc-req-caja {
-  border-color: var(--menta-o);
-  background: var(--menta);
-  color: #fff;
-  transform: rotate(-8deg) scale(1.08);
-}
-
-/* ── Avisos ── */
-.acc-aviso {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 16px 18px;
-  border: 3px solid;
-  border-radius: 18px;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.5;
-  animation: acc-aviso 0.4s cubic-bezier(0.34, 1.8, 0.5, 1) both;
-}
-
-.acc-aviso b {
-  display: block;
-  font-family: var(--letra-titular);
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.acc-aviso strong { font-weight: 900; overflow-wrap: anywhere; }
-
-.acc-aviso-ic {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  color: #fff;
-}
-
-.acc-aviso--info { background: var(--cielo-s); border-color: var(--cielo); color: var(--cielo-o); }
-.acc-aviso--info .acc-aviso-ic { background: var(--cielo); }
-.acc-aviso--ok { background: var(--menta-s); border-color: var(--menta); color: var(--menta-o); }
-.acc-aviso--ok .acc-aviso-ic { background: var(--menta); }
-.acc-aviso--error { background: var(--coral-s); border-color: var(--coral); color: var(--coral-o); }
-.acc-aviso--error .acc-aviso-ic { background: var(--coral); }
-
-@keyframes acc-aviso {
-  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
-  to { opacity: 1; transform: none; }
-}
-
-/* El captcha de Cloudflare, centrado en la hoja. */
-.acc .turnstile-widget { min-height: 65px; }
-
-/* Las teclas a todo el ancho pueden partir su texto: en un móvil de 360 px
-   «Enviar enlace de recuperación» no cabe en una línea. */
+/* Las teclas, como las del hero (hero-inicio.css). Pueden partir su texto: en
+   un móvil estrecho «Enviar enlace de recuperación» no cabe en una línea. */
 .acc .tecla--ancho {
-  white-space: normal;
+  --h: 3px;
+  --r: 12px;
+  min-height: 0;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: var(--r);
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0;
   text-align: center;
+  text-transform: none;
+  white-space: normal;
 }
+.acc .tecla--ancho:not(.tecla--blanca, :disabled) { --t: var(--tinta); }
+/* Mientras falta algo: apagada, pero legible sobre el azul noche. */
+.acc .tecla--ancho:disabled { --c: #4a4670; --o: #35325a; --t: #d9d6f2; }
 
 /* La tecla pequeña (cerrar sesión en el 2FA) mide 34 px: con el dedo, su zona
    de toque se amplía por fuera hasta los 44 px sin cambiar cómo se ve. */
 @media (pointer: coarse) {
-  .acc .tecla--peq::after {
-    content: "";
-    position: absolute;
-    inset: -5px -3px;
-  }
+  .acc .tecla--peq::after { content: ""; position: absolute; inset: -5px -3px; }
 }
 
-.acc-separador {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0.2rem 0;
-  font-family: var(--letra-mano);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--tinta-2);
-}
-
+.acc-separador { display: flex; align-items: center; gap: 0.9rem; margin: 0; color: #cfcce4; font-size: 0.95rem; font-weight: 600; }
 .acc-separador::before,
-.acc-separador::after {
-  content: "";
-  flex: 1;
-  border-top: 2px dashed var(--gris-o);
-}
+.acc-separador::after { content: ""; flex: 1; border-top: 1px solid rgba(255, 255, 255, 0.24); }
 
-.acc-pie {
-  margin: 0.4rem 0 0;
-  font-size: 15px;
-  font-weight: 700;
-  text-align: center;
-  color: var(--tinta-2);
-}
+/* Cloudflare: su sitio, solo cuando pide algo (Turnstile.tsx). */
+.acc .turnstile-widget:not([data-visible]) { position: absolute; width: 100%; pointer-events: none; }
+.turnstile-fallo { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.45; }
 
-.acc-pie a {
-  display: inline-block;
-  padding: 11px 4px;
-  margin: -11px -4px;
-  font-weight: 900;
-  color: var(--azul-o);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
+.acc-ayuda,
+.acc-cargando { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.5; }
 
-.acc-olvido:focus-visible,
-.acc-pie a:focus-visible {
-  outline: 3px solid var(--azul);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
+.acc-pie { margin: 0.35rem 0 0; font-size: 1rem; font-weight: 700; text-align: center; }
+.acc-pie a { font-weight: 800; }
 
-.acc-cargando {
-  margin: 0;
-  font-family: var(--letra-mano);
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--tinta-2);
-}
+.acc a:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 4px; border-radius: 4px; }
+.acc .acc-olvido:focus-visible,
+.acc .acc-pie a:focus-visible { outline-offset: -6px; }
 
-
-@media (max-width: 480px) {
-  .acc { padding-left: 0.75rem; padding-right: 0.75rem; }
-  .acc-hoja { padding-left: 0.4rem; padding-right: 0.4rem; }
-  .acc-marca { font-size: 1.5rem; }
-  .acc-codigo { font-size: 24px; letter-spacing: 0.32em; padding-left: calc(10px + 0.32em); padding-right: 10px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .acc-hoja,
-  .acc-aviso { animation: none; }
-  .acc-marca,
-  .acc-req-caja { transition: none; }
-}
-
-/* ══ El acceso cabe en la pantalla, sin scroll (18-11-2026, pedido por el
-   admin) ══ En el ordenador, a dos columnas: a la izquierda la nota, el
-   titular y la entradilla; a la derecha el formulario, todo centrado en la
-   altura que queda bajo la cabecera. En el móvil, una columna más apretada:
-   cabecera baja, campos de 48 px y menos aire entre piezas. */
-.acc-cabeza { min-height: 0; padding-block: 0.6rem; }
-.acc-marca { font-size: 1.45rem; }
-.acc-mesa { margin-top: 0; }
-.acc-hoja { padding: 0.4rem 0.4rem 1rem; }
-.acc-cuerpo { gap: 0.8rem; margin-top: 1.1rem; }
-.acc-form { gap: 0.85rem; }
-.acc-campo { gap: 6px; }
-.acc-input { min-height: 48px; padding-block: 11px; }
-.acc-separador { margin: 0; font-size: 20px; }
-.acc-pie { margin: 0; }
-
-@media (min-width: 900px) {
-  .acc { display: flex; flex-direction: column; }
-
-  .acc-mesa {
-    flex: 1;
-    grid-template-columns: minmax(0, 980px);
-    align-items: center;
-    padding-bottom: 1rem;
-  }
-
-  .acc-hoja {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-    grid-auto-rows: min-content;
-    column-gap: clamp(2.5rem, 6vw, 5rem);
-    align-content: center;
-    padding: 0;
-  }
-
-  .acc-hoja > :not(.acc-cuerpo) { grid-column: 1; }
-  .acc-hoja > .acc-sello { justify-self: start; }
-
-  .acc-hoja > .acc-cuerpo {
-    grid-column: 2;
-    grid-row: 1 / span 6;
-    align-self: center;
-    margin-top: 0;
-  }
-
-  .acc-titulo { font-size: clamp(2.4rem, 4vw, 3.2rem); }
-}
-
-@media (max-width: 899px) {
-  .acc-nota { font-size: 21px; }
-  .acc-titulo { font-size: 1.9rem; }
-  .acc-lead { margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.5; }
-}
-
-
-/* Móvil, aún más apretado (18-11-2026: en un móvil real, con las barras del
-   navegador, quedan unos 620-660 px de alto y aún había scroll). Sin la nota
-   a mano de arriba (el titular ya lo dice), teclas y campos más bajos y menos
-   aire entre piezas y abajo. */
-@media (max-width: 899px) {
-  .acc { padding-bottom: 0.6rem; }
-  .acc-cabeza { padding-block: 0.35rem; }
-  .acc-marca { font-size: 1.3rem; }
-  .acc-hoja { padding: 0 0.2rem 0.4rem; }
-  .acc-nota { display: none; }
-  .acc-titulo { margin-top: 0.3rem; font-size: 1.7rem; }
-  .acc-cuerpo { gap: 0.6rem; margin-top: 0.8rem; }
-  .acc-form { gap: 0.6rem; }
-  .acc-campo { gap: 4px; }
-  .acc-input { min-height: 44px; padding-block: 9px; }
-  .acc .tecla--ancho { --h: 6px; padding-block: 12px; }
-  .acc-separador { font-size: 18px; }
-  .acc-pie { font-size: 14px; }
-}
-
-/* ── El acceso en el móvil, rediseñado (18-11-2026, pedido por el admin) ──
-   La marca, centrada arriba y con aire debajo; el titular, centrado y bien
-   separado de ella; el ojo de la contraseña, del mismo alto que su campo
-   (un cuadrado al lado, sin sobresalir); la verificación de Cloudflare,
-   centrada; y el pie, centrado. Todo sigue cabiendo sin scroll. */
-.acc .acc-ojo.tecla {
-  --h: 4px;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 0;
-}
-
-@media (max-width: 899px) {
-  .acc-cabeza { justify-content: center; padding-top: 0.9rem; }
-  .acc-marca { font-size: 1.45rem; }
-
-  .acc-hoja { text-align: left; }
-
-  .acc-titulo {
-    margin-top: 1.3rem;
-    text-align: center;
-    font-size: 1.75rem;
-    line-height: 1.15;
-  }
-
-  .acc-lead { text-align: center; }
-
-  .acc-cuerpo { margin-top: 1.3rem; }
-
-  .acc .acc-ojo.tecla { width: 44px; height: 44px; border-radius: 12px; }
-
-  .acc .turnstile-widget { display: flex; justify-content: center; }
-}
-
-/* El ojo, exactamente del alto del campo: el campo mide 46 px y la tecla 42
-   más su canto de 4. */
-@media (max-width: 899px) {
-  .acc-input { box-sizing: border-box; height: 46px; min-height: 46px; padding-block: 0; }
-  .acc .acc-ojo.tecla { width: 42px; height: 42px; }
-  .acc .turnstile-widget { margin-top: 0.3rem; }
-}
-
-/* La pegatina del acceso (por ahora, la del inicio de sesión: el candado que
-   escribe su contraseña, la llave que no mira y el escudo que para a la lupa
-   cotilla; 18-11-2026). Llena el hueco bajo el titular en el ordenador; en
-   el móvil no sale, para que todo quepa sin scroll. */
-.acc-ilustracion { display: none; }
-
-@media (min-width: 900px) {
-  .acc-ilustracion {
-    display: block;
-    width: min(100%, 420px);
-    height: auto;
-    margin-top: 1.4rem;
-    rotate: -2deg;
-    filter: drop-shadow(0 4px 0 rgba(29, 27, 51, 0.06));
-    pointer-events: none;
-    user-select: none;
-  }
-}
-
-/* En el móvil también (18-11-2026, pedido por el admin), pequeña y centrada
-   bajo el titular; se recortan unos píxeles de aire para seguir sin scroll. */
-@media (max-width: 899px) {
-  .acc-ilustracion {
-    display: block;
-    width: 150px;
-    height: auto;
-    margin: 0.5rem auto 0;
-    rotate: -2deg;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .acc-hoja:has(.acc-ilustracion) .acc-titulo { margin-top: 0.8rem; }
-  .acc-hoja:has(.acc-ilustracion) .acc-cuerpo { margin-top: 0.6rem; }
-}
-
-/* Con más prioridad: el campo, 46 px exactos en el móvil, como el ojo. */
-@media (max-width: 899px) {
-  .acc .acc-campo .acc-input { box-sizing: border-box; height: 46px; min-height: 46px; padding-block: 0; }
-}
-
-/* Móvil: campos y teclas un poco más pequeños, para que con la escena
-   tampoco haya scroll (18-11-2026, pedido por el admin). */
-@media (max-width: 899px) {
-  .acc .acc-campo .acc-input { height: 42px; min-height: 42px; font-size: 16px; }
-  .acc .acc-ojo.tecla { width: 38px; height: 38px; border-radius: 11px; }
-  .acc .tecla--ancho { --h: 5px; padding-block: 10px; font-size: 14px; }
-  .acc .acc-campo-cabeza, .acc .acc-campo label { font-size: 14px; }
-  .acc-ilustracion { width: 130px; }
-}
-
-/* La caja de la escena y, en el móvil, la flecha a mano que sale de su
-   derecha y gira hacia abajo, al formulario (18-11-2026, pedido por el
-   admin). En el ordenador no sale. */
-.acc-ilustracion-caja { display: contents; }
-.acc-ilustracion-flecha { display: none; }
-
-@media (max-width: 899px) {
-  .acc-ilustracion-caja {
-    position: relative;
-    display: block;
-    width: fit-content;
-    margin: 0 auto;
-  }
-
-  .acc-ilustracion-flecha {
-    position: absolute;
-    top: 18%;
-    left: calc(100% + 2px);
-    display: block;
-    width: 52px;
-    height: auto;
-    overflow: visible;
-    fill: none;
-    stroke: var(--naranja);
-    stroke-width: 3.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    rotate: 4deg;
-    pointer-events: none;
-  }
-}
-
-/* Móvil sin la marca de arriba (18-11-2026, pedido por el admin): ese alto
-   se reparte entre el aire de arriba, una escena algo mayor y campos y
-   teclas un punto más cómodos, sin volver a tener scroll. */
-@media (max-width: 899px) {
-  .acc-cabeza { display: none; }
-  .acc-hoja:has(.acc-ilustracion) .acc-titulo,
-  .acc-titulo { margin-top: 1.5rem; }
-  .acc-ilustracion { width: 150px; }
-  .acc .acc-campo .acc-input { height: 44px; min-height: 44px; }
-  .acc .acc-ojo.tecla { width: 40px; height: 40px; }
-  .acc .tecla--ancho { padding-block: 11px; }
-  .acc-hoja:has(.acc-ilustracion) .acc-cuerpo { margin-top: 0.9rem; }
-}
-
-/* La flecha, redibujada (18-11-2026): sale pegada a la escena, se curva a la
-   derecha y baja, con la punta bien abierta mirando al formulario. */
-@media (max-width: 899px) {
-  .acc-ilustracion-flecha {
-    top: 30%;
-    left: calc(100% - 6px);
-    width: 46px;
-    stroke-width: 3.2;
-    rotate: 0deg;
-  }
-}
-
-/* Móvil: arriba vuelve la marca AdelinBTC y el titular deja de verse
-   (18-11-2026, pedido por el admin). El <h1> sigue en la página, solo oculto
-   a la vista: lo necesitan Google y los lectores de pantalla. */
-@media (max-width: 899px) {
-  .acc-cabeza { display: flex; justify-content: center; padding-top: 1.1rem; }
-  .acc-marca { font-size: 1.8rem; }
-
-  .acc-titulo {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .acc-hoja:has(.acc-ilustracion) .acc-ilustracion-caja { margin-top: 0.4rem; }
-}
-
-/* La flecha es ahora el símbolo a mano del cuaderno (SimboloEstudio): solo se
-   coloca; el trazo lo pone él (18-11-2026). */
-@media (max-width: 899px) {
-  .acc-ilustracion-caja .acc-ilustracion-flecha {
-    top: 22%;
-    left: calc(100% - 4px);
-    width: auto;
-    stroke: none;
-    rotate: none;
-  }
-}
-@media (max-width: 899px) {
-  .acc-ilustracion-caja .acc-ilustracion-flecha { width: 58px; height: 58px; }
-}
-@media (max-width: 899px) {
-  /* Más abajo, junto al pie de la escena (18-11-2026, pedido por el admin). */
-  .acc-ilustracion-caja .acc-ilustracion-flecha { top: 52%; }
-}
-
-/* El aviso del correo no permitido, en una ventanita centrada (18-11-2026):
-   ficha de cuaderno con contorno de rotulador sobre un velo suave. */
-.acc-popup-velo {
-  position: fixed;
-  inset: 0;
-  z-index: 600;
+/* ── Lo que pide la contraseña ── Bajo el campo en el móvil, y bajo el titular
+   en el ordenador. */
+.acc-req-titulo { margin: 0 0 0.45rem; font-size: 0.95rem; font-weight: 800; }
+.acc-req ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 0.75rem; margin: 0; padding: 0; list-style: none; }
+.acc-req li { display: flex; align-items: center; gap: 0.5rem; color: #cfcce4; font-size: 0.88rem; font-weight: 700; line-height: 1.3; transition: color 0.2s; }
+.acc-req-caja {
   display: grid;
   place-items: center;
-  padding: 1rem;
-  background: rgba(29, 27, 51, 0.45);
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #7f7ba6;
+  border-radius: 6px;
+  color: transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+.acc-req li.is-ok { color: #fff; }
+.acc-req li.is-ok .acc-req-caja { border-color: var(--menta); background: var(--menta); color: var(--tinta); }
+
+/* En el móvil salen al llegar a la contraseña: así el registro cabe entero, y
+   quien entra ve un formulario corto. */
+@media (max-width: 899px) {
+  .acc-form:has(#password:placeholder-shown:not(:focus)) .acc-req-form { display: none; }
 }
 
-.acc-popup {
-  width: min(100%, 360px);
-  padding: 22px 20px 18px;
-  border: 2.5px solid var(--tinta);
-  border-radius: 20px 16px 22px 15px / 16px 22px 15px 20px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--naranja-o);
-  text-align: center;
-  rotate: -1deg;
-}
+/* ── Avisos ── */
+.acc-aviso { display: flex; align-items: flex-start; gap: 14px; padding: 16px 18px; border-radius: 12px; font-size: 15px; font-weight: 700; line-height: 1.5; }
+.acc-aviso b { display: block; font-family: var(--letra-titular); font-size: 18px; font-weight: 800; }
+.acc-aviso strong { font-weight: 900; overflow-wrap: anywhere; }
+.acc-aviso-ic { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; color: #fff; }
+.acc-aviso--info { background: var(--cielo-s); color: var(--cielo-o); }
+.acc-aviso--info .acc-aviso-ic { background: var(--cielo); }
+.acc-aviso--ok { background: var(--menta-s); color: var(--menta-o); }
+.acc-aviso--ok .acc-aviso-ic { background: var(--menta); }
+.acc-aviso--error { background: var(--coral-s); color: var(--coral-o); }
+.acc-aviso--error .acc-aviso-ic { background: var(--coral); }
 
-.acc-popup-titulo {
-  margin: 0 0 8px;
-  font-family: var(--letra-titular);
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: var(--tinta);
-}
+/* El aviso del correo no permitido, en una ventana centrada. */
+.acc-popup-velo { position: fixed; inset: 0; z-index: 600; display: grid; place-items: center; padding: 1rem; background: rgba(13, 12, 29, 0.7); }
+.acc-popup { width: min(100%, 400px); padding: 1.75rem; border-radius: 20px; background: var(--papel); text-align: center; }
+.acc-popup-titulo { margin: 0 0 8px; color: var(--tinta); font-family: var(--letra-titular); font-size: 1.35rem; font-weight: 800; }
+.acc-popup-texto { margin: 0 0 16px; color: var(--tinta-2); font-size: 0.95rem; font-weight: 600; line-height: 1.5; }
 
-.acc-popup-texto {
-  margin: 0 0 16px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--tinta-2);
-}
+/* La otra salida va en el pie del formulario; en el ordenador, en grande bajo
+   el titular (`.acc-aparte`). */
+.acc-lado-pc,
+.acc-aparte { display: none; }
 
-/* Los requisitos de la contraseña, en el ordenador, bajo la escena de la
-   izquierda (18-11-2026, pedido por el admin); en el móvil, en su sitio. */
-.acc-lado-pc { display: none; }
-
-@media (min-width: 900px) {
-  .acc-lado-pc { display: block; grid-column: 1; margin-top: 1.2rem; max-width: 420px; }
-  .acc-req-form { display: none; }
-}
-
-/* En el ordenador, todo el acceso cabe sin scroll (18-11-2026, pedido por el
-   admin), también el registro, que tiene más campos: campos de 44 px, menos
-   aire entre piezas, y con los requisitos al lado, la escena más pequeña. */
-@media (min-width: 900px) {
-  .acc-cabeza { padding-block: 0.4rem; }
-  .acc .acc-campo .acc-input { box-sizing: border-box; height: 44px; min-height: 44px; padding-block: 0; }
-  .acc-campo { gap: 4px; }
-  .acc-form { gap: 0.6rem; }
-  .acc-cuerpo { gap: 0.6rem; }
+/* En los teléfonos bajos, más junto. */
+@media (max-width: 899px) and (max-height: 700px) {
+  .acc-hoja { padding-top: 0.35rem; }
+  .acc-cuerpo { gap: 0.65rem; margin-top: 0.9rem; }
+  .acc-form { gap: 0.65rem; }
+  .acc-campo { gap: 0.25rem; }
+  .acc-input:not(.acc-codigo) { height: 46px; }
+  .acc .acc-ojo.tecla { top: 1px; }
   .acc .tecla--ancho { padding-block: 12px; }
-  .acc .acc-ojo.tecla { width: 40px; height: 40px; }
-  .acc-titulo { font-size: clamp(2.2rem, 3.4vw, 2.8rem); }
-
-  .acc-hoja:has(.acc-lado-pc) .acc-ilustracion { width: min(100%, 300px); margin-top: 0.8rem; }
-  .acc-lado-pc .acc-req { padding: 12px 14px; }
+  .acc-req-titulo { margin-bottom: 0.3rem; }
+  .acc-req ul { row-gap: 0.25rem; }
 }
 
-/* Aire entre el logo y el formulario (19-11-2026, pedido por el admin: el
-   formulario quedaba pegado al logo). En el ordenador, ese aire sale del
-   relleno de abajo, que sobraba y obligaba a hacer scroll. */
-@media (max-width: 640px) {
-  .acc-mesa { padding-top: 1rem; }
-}
-@media (min-width: 641px) and (max-width: 899px) {
-  .acc-mesa { padding-top: 2.2rem; }
-}
+/* ══ El ordenador ══ */
 @media (min-width: 900px) {
-  .acc { padding-bottom: 0; }
-  .acc-mesa { padding-top: 1.4rem; padding-bottom: 0.6rem; }
-  .acc-hoja:has(.acc-lado-pc) .acc-ilustracion { width: min(100%, 270px); }
+  .acc { padding: 0 clamp(1rem, 2.4vw, 2rem) 2rem; }
+  .acc-cabeza { height: var(--nav-h); }
+  .acc-marca { font-size: 1.45rem; }
+  .acc-volver { font-size: 1rem; }
+
+  .acc-mesa { align-items: center; }
+  .acc-hoja {
+    display: grid;
+    max-width: 1000px;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: center;
+    padding: 0;
+  }
+  .acc-presenta {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    justify-content: center;
+    padding: 1rem 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  /* Medidas para que la palabra más larga («Verificación», «contraseña»)
+     entre siempre en la columna. */
+  .acc-titulo { text-wrap: wrap; }
+  .acc-titulo--grande { font-size: 22cqi; }
+  .acc-titulo--media { font-size: 15.5cqi; }
+  .acc-titulo--larga { font-size: 13cqi; }
+  .acc-lead { max-width: 26rem; margin-top: 1.5rem; font-size: 1.15rem; line-height: 1.6; }
+
+  .acc-aparte { display: block; margin: 2.75rem 0 0; font-size: 1.1rem; font-weight: 600; }
+  .acc-aparte a {
+    display: block;
+    width: fit-content;
+    margin-top: 0.3rem;
+    color: var(--amarillo);
+    font-family: var(--letra-titular);
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    transition: color 0.15s;
+  }
+  .acc-aparte a:hover { color: #fff; }
+  .acc-hoja:has(.acc-aparte) .acc-pie { display: none; }
+
+  .acc-cuerpo { gap: 1.15rem; margin: 0; }
+  .acc-form { gap: 1.05rem; }
+  .acc-campo { gap: 0.45rem; }
+  .acc-input { height: 52px; }
+  .acc-codigo { height: 64px; padding-left: calc(1rem + 0.45em); font-size: 30px; letter-spacing: 0.45em; }
+  .acc .acc-ojo.tecla { top: 6px; right: 6px; width: 40px; height: 40px; }
+  .acc .tecla--ancho { padding: 16px 18px; }
+  .acc-pie { margin: 0; font-size: 15px; }
+
+  .acc-req-form { display: none; }
+  .acc-lado-pc { display: block; margin-top: 2rem; padding-right: 2rem; }
+  .acc-req-titulo { margin-bottom: 0.6rem; font-size: 1.02rem; }
+  .acc-req ul { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px 14px; }
+  .acc-req li { gap: 10px; font-size: 0.95rem; }
+}
+
+/* En los monitores grandes crece igual que la portada. */
+@media (min-width: 1600px) and (min-height: 920px) { .acc-hoja { zoom: 1.14; } }
+@media (min-width: 1900px) and (min-height: 1040px) { .acc-hoja { zoom: 1.28; } }
+@media (min-width: 2400px) and (min-height: 1250px) { .acc-hoja { zoom: 1.55; } }
+
+/* En portátiles bajos, más junto: el acceso cabe sin scroll. */
+@media (min-width: 900px) and (max-height: 760px) {
+  .acc { padding-bottom: 0.75rem; }
+  .acc-cuerpo { gap: 0.8rem; }
+  .acc-form { gap: 0.7rem; }
+  .acc-campo { gap: 0.3rem; }
+  .acc-input:not(.acc-codigo) { height: 44px; }
+  .acc .acc-ojo.tecla { top: 2px; }
+  .acc .tecla--ancho { padding-block: 12px; }
 }

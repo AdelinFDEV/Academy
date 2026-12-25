@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 
 /**
  * Cuánto puede crecer la oferta de Canton Coin en el plazo que elija el
@@ -61,15 +61,14 @@ export default function GuideCantonEmision() {
         <span id="cc-plazo-lbl" className="cc-sim-etiqueta">Plazo desde diciembre de 2026</span>
         <div className="cc-sim-plazos" role="group" aria-labelledby="cc-plazo-lbl">
           {PLAZOS.map((p) => (
-            <Tecla
+            <BotonGuia
               key={p}
-              tamano="peq"
-              color={plazo === p ? "cielo" : "blanca"}
+              tipo="opcion"
               aria-pressed={plazo === p}
               onClick={() => setPlazo(p)}
             >
               {p} {p === 1 ? "año" : "años"}
-            </Tecla>
+            </BotonGuia>
           ))}
         </div>
       </div>

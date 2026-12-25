@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { BarChart3, Footprints, Lightbulb } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -15,9 +14,7 @@ import PanelDatos from "@/components/guias/PanelDatos";
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import GuiaCaptura from "@/components/guias/GuiaCaptura";
 import Practica from "@/components/guias/Practica";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideChainlinkMediana from "./GuideChainlinkMediana";
 import GuideChainlinkQuiz from "./GuideChainlinkQuiz";
@@ -121,7 +118,6 @@ export default async function ChainlinkPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
@@ -129,14 +125,15 @@ export default async function ChainlinkPage() {
           <span className="gbc-hero-gold">explicado con un solo ejemplo</span>
         </h1>
         <p className="gbc-respuesta">
-          <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Chainlink es la red que le dice a las blockchains lo que pasa fuera de ellas.</Anotacion></strong> <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={1300}>Una
-          blockchain no puede consultar el precio de nada ni ningún otro dato del mundo</Anotacion>: alguien tiene que
+          <strong>Chainlink es la red que le dice a las blockchains lo que pasa fuera de ellas.</strong> Una
+          blockchain no puede consultar el precio de nada ni ningún otro dato del mundo: alguien tiene que
           traérselo. Chainlink lo hace con decenas de operadores independientes que se vigilan entre sí, y{" "}
           <strong>LINK</strong> es la moneda con la que se les paga y con la que responden si fallan.
         </p>
         <p className="gbc-revisado">Revisada el <strong>6 de diciembre de 2026</strong> · Datos: Chainlink, sus contratos en Ethereum, DefiLlama y CoinGecko</p>
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       {/* ── 1 ── */}
       <GuiaSeccion
@@ -151,12 +148,12 @@ export default async function ChainlinkPage() {
         <div className="gbc-body">
           <p>
             Lo primero que hay que deshacer es un malentendido. <Termino slug="bitcoin">Bitcoin</Termino>, Ethereum o Solana son{" "}
-            <Termino slug="blockchain">blockchains</Termino>: redes con su propio registro. <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta retraso={300}>Chainlink no.</Anotacion> Es un
+            <Termino slug="blockchain">blockchains</Termino>: redes con su propio registro. <strong>Chainlink no.</strong> Es un
             servicio que trabaja <strong>para</strong> ellas.
           </p>
           <p>
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Su oficio es el de un <Termino slug="oraculo">oráculo</Termino>: llevar datos de fuera a los
-            programas que viven en una blockchain</Anotacion>. Lo fundaron Sergey Nazarov y Steve Ellis, que publicaron su
+            Su oficio es el de un <Termino slug="oraculo">oráculo</Termino>: llevar datos de fuera a los
+            programas que viven en una blockchain. Lo fundaron Sergey Nazarov y Steve Ellis, que publicaron su
             diseño en 2017 y vendieron parte de las monedas en una <Termino slug="ico">ICO</Termino> ese mismo año.
             Funciona sobre Ethereum desde el 30 de mayo de 2019, y hoy da servicio a decenas de redes.
           </p>
@@ -197,8 +194,8 @@ export default async function ChainlinkPage() {
       >
         <div className="gbc-body">
           <p>
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>Un <Termino slug="smart-contract">contrato inteligente</Termino> solo conoce lo que está escrito en
-            su propia blockchain.</Anotacion> No puede abrir una web, ni llamar a un banco, ni mirar a cuánto cotiza nada.
+            Un <Termino slug="smart-contract">contrato inteligente</Termino> solo conoce lo que está escrito en
+            su propia blockchain. No puede abrir una web, ni llamar a un banco, ni mirar a cuánto cotiza nada.
             Está hecho así a propósito: todos los ordenadores de la red tienen que llegar al mismo resultado,
             y eso es imposible si cada uno consulta internet por su cuenta.
           </p>
@@ -210,7 +207,7 @@ export default async function ChainlinkPage() {
           </p>
           <p>
             La pregunta es evidente: <strong>¿cómo sabe el contrato cuánto vale el ether?</strong> Alguien tiene
-            que decírselo. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Y quien se lo diga tiene un poder enorme.</Anotacion> Si un único servidor le da un precio falso
+            que decírselo. <strong>Y quien se lo diga tiene un poder enorme.</strong> Si un único servidor le da un precio falso
             durante un minuto, puede provocar liquidaciones por millones y quedarse con las garantías.
           </p>
           <p>
@@ -220,14 +217,13 @@ export default async function ChainlinkPage() {
             se vaciaron varias aplicaciones entre 2020 y 2022.
           </p>
         </div>
-        <Postit color="coral" giro={1.5}>
-          <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">El punto débil de cualquier aplicación</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">El punto débil de cualquier aplicación</div>
+          <div className="gbc-nota-cuerpo">
             <p>De nada sirve que una blockchain sea imposible de manipular si el dato que la alimenta viene de
-            un solo sitio. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>La aplicación es tan segura como su oráculo.</Anotacion></p>
+            un solo sitio. La aplicación es tan segura como su oráculo.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 3 ── */}
@@ -250,7 +246,6 @@ export default async function ChainlinkPage() {
 
         <PanelDatos
           color="cielo"
-          icono={<Footprints size={20} strokeWidth={2.6} />}
           rotulo="El recorrido de un precio"
           titulo="De los mercados a tu préstamo, en cinco pasos"
         >
@@ -272,14 +267,14 @@ export default async function ChainlinkPage() {
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             Lo miramos en directo. El 6 de diciembre de 2026, a las 19:53 (hora universal), respondieron 30 de
-            los 31 operadores. <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>La respuesta más baja fue 1.453,37 dólares y la más alta, 1.453,78: 41 céntimos
-            de diferencia, un 0,03 %.</Anotacion> El precio publicado fue 1.453,68. Cuando todos son honestos, todos dicen
+            los 31 operadores. La respuesta más baja fue 1.453,37 dólares y la más alta, 1.453,78: 41 céntimos
+            de diferencia, un 0,03 %. El precio publicado fue 1.453,68. Cuando todos son honestos, todos dicen
             casi lo mismo, y por eso uno que mienta salta a la vista.
           </p>
           <p>
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>El paso 3 es el que lo sostiene todo.</Anotacion> Se usa el valor del medio, la <Termino slug="mediana">mediana</Termino>, y no la media, por una
-            razón concreta: <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={700}>un solo mentiroso puede arrastrar una media, pero no puede mover el valor del
-            centro</Anotacion>. Con 31 operadores, para falsear el precio habría que poner de acuerdo a 16 a la vez. Compruébalo
+            <strong>El paso 3 es el que lo sostiene todo.</strong> Se usa el valor del medio, la <Termino slug="mediana">mediana</Termino>, y no la media, por una
+            razón concreta: un solo mentiroso puede arrastrar una media, pero no puede mover el valor del
+            centro. Con 31 operadores, para falsear el precio habría que poner de acuerdo a 16 a la vez. Compruébalo
             en pequeño: haz mentir a los <Termino slug="nodo">nodos</Termino>, de uno en uno, y mira cuántos hacen falta:
           </p>
         </div>
@@ -333,19 +328,18 @@ export default async function ChainlinkPage() {
             la <Termino slug="tokenizacion">tokenización</Termino>. El 9 de julio de 2026, Swift, la red que usan
             los bancos para enviarse pagos, dio por listo su propio registro sobre blockchain, con 17 bancos
             preparados para probar pagos internacionales con <Termino slug="token-de-deposito">depósitos tokenizados</Termino>. Chainlink
-            ofrece una de las formas de conectarse a él. <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={200}>Que haya pruebas no significa que los bancos lo usen a diario</Anotacion>:
+            ofrece una de las formas de conectarse a él. Que haya pruebas no significa que los bancos lo usen a diario:
             la liquidación final sigue pasando por los sistemas de siempre, y así hay que leerlo.
           </p>
           <p>
             ¿Cuánto dinero depende de Chainlink? Hay dos respuestas. Chainlink dice que 46.370 millones de
             dólares. DefiLlama, que cuenta solo el dinero depositado en aplicaciones que usan sus precios, da
-            26.739 millones. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Con la cuenta más estricta, Chainlink protege ocho veces más que el siguiente oráculo:</Anotacion>
+            26.739 millones. <strong>Con la cuenta más estricta, Chainlink protege ocho veces más que el siguiente oráculo:</strong>
           </p>
         </div>
 
         <PanelDatos
           color="lila"
-          icono={<BarChart3 size={20} strokeWidth={2.6} />}
           rotulo="Dinero que depende de cada oráculo"
           titulo="Chainlink, 26.739 millones de dólares en 548 aplicaciones"
         >
@@ -376,15 +370,15 @@ export default async function ChainlinkPage() {
       >
         <div className="gbc-body">
           <p>
-            LINK tiene dos trabajos. El primero es <strong><Anotacion tipo="circle" junta retraso={200}>pagar</Anotacion></strong>: las aplicaciones que quieren datos
-            pagan por ellos, y los operadores cobran en LINK. El segundo es <strong><Anotacion tipo="circle" junta animar={false}>responder</Anotacion></strong>: quien
+            LINK tiene dos trabajos. El primero es <strong>pagar</strong>: las aplicaciones que quieren datos
+            pagan por ellos, y los operadores cobran en LINK. El segundo es <strong>responder</strong>: quien
             participa puede dejar LINK bloqueado como fianza, y perder una parte si el servicio falla. Eso es
             su <Termino slug="staking">staking</Termino>, y tiene su propio apartado.
           </p>
           <p>
             Existen 1.000 millones de LINK como máximo, creados todos en 2017. No se crean más. En diciembre de
-            2026 circulaban 766,8 millones; <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>los otros 233 millones siguen en carteras de la empresa y
-            del proyecto</Anotacion>, y salen poco a poco a la circulación para pagar a los operadores, el staking y el
+            2026 circulaban 766,8 millones; los otros 233 millones siguen en carteras de la empresa y
+            del proyecto, y salen poco a poco a la circulación para pagar a los operadores, el staking y el
             desarrollo.
           </p>
           <p>
@@ -401,10 +395,9 @@ export default async function ChainlinkPage() {
 
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
-            <SimboloEstudio tipo="estrella" color="naranja" margen semilla={12} animar={false} />
             Pongamos la cifra en su sitio. La última entrada, el 3 de diciembre, fue de 134.682 LINK, algo más de
             un millón de dólares. Al ritmo de las últimas semanas, unos 120.000 LINK cada siete días, son
-            unos 6 millones al año. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>Es menos del 1 % de lo que circula</Anotacion>. La Reserve demuestra que la red cobra;
+            unos 6 millones al año. Es menos del 1 % de lo que circula. La Reserve demuestra que la red cobra;
             no basta para mover el precio por sí sola.
           </p>
         </div>
@@ -425,14 +418,14 @@ export default async function ChainlinkPage() {
       >
         <div className="gbc-body">
           <p>
-            El staking de Chainlink paga <strong><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} animar={false}>un 4,32 % al año en LINK</Anotacion></strong> a quien entra
+            El staking de Chainlink paga <strong>un 4,32 % al año en LINK</strong> a quien entra
             en el cupo público. Lo hemos leído directamente en sus contratos de Ethereum, no en una web de
             terceros, y la cuenta sale así: la bóveda reparte 1,77 millones de LINK al año entre los 40,875
             millones del cupo público. Es un 4,5 %, del que un 4 % pasa a los operadores. Queda un 4,32 %.
           </p>
           <p>
-            El problema está en la palabra «cupo». <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El 6 de diciembre de 2026 el cupo público tenía 40.874.991
-            LINK de 40.875.000: lleno.</Anotacion> Solo se puede entrar cuando alguien sale.
+            El problema está en la palabra «cupo». <strong>El 6 de diciembre de 2026 el cupo público tenía 40.874.991
+            LINK de 40.875.000: lleno.</strong> Solo se puede entrar cuando alguien sale.
           </p>
         </div>
 
@@ -444,7 +437,7 @@ export default async function ChainlinkPage() {
               <tr><td><strong>Cupo de los operadores</strong></td><td>4.125.000 LINK; tienen 1.694.261</td></tr>
               <tr><td><strong>Cuánto paga</strong></td><td>4,32 % al año, neto, en LINK</td></tr>
               <tr><td><strong>Hasta cuándo está pagado</strong></td><td>Hasta el 17 de marzo de 2027, con las recompensas que hay depositadas</td></tr>
-              <tr><td><strong>Qué protege</strong></td><td><Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>Solo el precio de ETH en dólares en Ethereum</Anotacion></td></tr>
+              <tr><td><strong>Qué protege</strong></td><td>Solo el precio de ETH en dólares en Ethereum</td></tr>
               <tr><td><strong>Qué arriesga un operador</strong></td><td>700 LINK si ese precio falla. Al público no se le castiga: no hay <Termino slug="slashing">slashing</Termino> para él</td></tr>
               <tr><td><strong>Cuánto tarda la retirada</strong></td><td>28 días de espera y, después, 7 días para retirar</td></tr>
               <tr><td><strong>Rampa</strong></td><td>Las recompensas se ganan enteras a partir de 90 días; si sales antes, pierdes parte</td></tr>
@@ -461,20 +454,19 @@ export default async function ChainlinkPage() {
           <p>
             Con números: 1.000 LINK dentro del cupo cobrarían 43,2 LINK en un año. A 7,02 € son unos 303 €.
             Ahora, la otra mitad de la cuenta. LINK vale hoy un 86 % menos que en su máximo de 2021, y{" "}
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>un 4 % al año no compensa una caída así</Anotacion>. Además, lo que paga el staking no son
+            un 4 % al año no compensa una caída así. Además, lo que paga el staking no son
             monedas nuevas: lo deposita el proyecto desde sus carteras, las mismas que van alimentando la circulación.
           </p>
         </div>
 
-        <Postit color="amarillo" giro={-1.5}>
-          <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">Lo que esto significa si vas a comprar LINK</div>
-          <div className="postit-cuerpo">
-            <p><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Comprar LINK no significa poder ponerlo a rendir.</Anotacion> El staking que existe es una primera
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">Lo que esto significa si vas a comprar LINK</div>
+          <div className="gbc-nota-cuerpo">
+            <p><strong>Comprar LINK no significa poder ponerlo a rendir.</strong> El staking que existe es una primera
             versión, con un cupo pequeño, una sola garantía y recompensas pagadas por meses. Lo que ofrezca un{" "}
             <Termino slug="exchange">exchange</Termino> con el nombre de «staking de LINK» es un producto suyo, no este.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 7 ── */}
@@ -542,21 +534,21 @@ export default async function ChainlinkPage() {
           <p>
             En mayo de 2022 se hundió la criptomoneda LUNA: en pocos días pasó de valer decenas de dólares a
             fracciones de céntimo. El precio que Chainlink daba de LUNA tenía un suelo de seguridad, un mínimo
-            por debajo del cual dejaba de bajar. Estaba en <Anotacion tipo="circle" junta retraso={200}>0,10 dólares</Anotacion>.
+            por debajo del cual dejaba de bajar. Estaba en <strong>0,10 dólares</strong>.
           </p>
           <p>
-            Cuando LUNA cayó por debajo, <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>el oráculo siguió diciendo 0,10 mientras en el mercado valía unas
-            diez veces menos</Anotacion>. Hubo quien lo aprovechó: compró LUNA casi regalada, la dejó como garantía en
+            Cuando LUNA cayó por debajo, el oráculo siguió diciendo 0,10 mientras en el mercado valía unas
+            diez veces menos. Hubo quien lo aprovechó: compró LUNA casi regalada, la dejó como garantía en
             aplicaciones de préstamos que la valoraban a 0,10 y se llevó dinero bueno. Venus, en BNB Chain,
             perdió unos 11,2 millones de dólares, y Blizz Finance, en Avalanche, unos 8,3 millones y cerró.
           </p>
           <p>
-            <Anotacion tipo="bracket" lados="left" color="var(--menta)" relleno={[2, 6, 2, 6]} iteraciones={1}>
+
               La lección no es que Chainlink mintiera: el precio lo dieron sus nodos tal como estaba
               configurado. La lección es que un oráculo es una pieza más que puede fallar, y que la
               responsabilidad se reparte entre quien da el dato y la aplicación que decide fiarse de él sin
               comprobar si sigue moviéndose.
-            </Anotacion>
+
           </p>
         </div>
         <p className="gbc-fuente">
@@ -575,15 +567,14 @@ export default async function ChainlinkPage() {
       >
         <PanelDatos
           color="coral"
-          icono={<Lightbulb size={20} strokeWidth={2.6} />}
           rotulo="Lo que se oye, y lo que pasa"
           titulo="Tres frases que conviene desmontar"
         >
           <ul className="link-ideas gbc-pasteles">
-            {IDEAS.map((idea, i) => (
+            {IDEAS.map(idea => (
               <li key={idea.mal}>
-                <p className="link-idea-mal"><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={i * 250}>{idea.mal}</Anotacion></p>
-                <p><SimboloEstudio tipo="check" color="menta" className="link-idea-check" semilla={4 + i} animar={false} />{idea.bien}</p>
+                <p className="link-idea-mal">{idea.mal}</p>
+                <p>{idea.bien}</p>
               </li>
             ))}
           </ul>
@@ -604,16 +595,14 @@ export default async function ChainlinkPage() {
             Los riesgos de Chainlink son de dos tipos: los de la red, que afectan a quien usa aplicaciones, y
             los del token, que afectan a quien compra LINK.
           </p>
-          <Llave color="azul" semilla={9}>
           <ul>
-            <li><strong>Demasiado depende de él.</strong> Es el oráculo de buena parte de las finanzas descentralizadas. <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={200}>Un fallo grave no afectaría a una aplicación, sino a muchas a la vez.</Anotacion></li>
+            <li><strong>Demasiado depende de él.</strong> Es el oráculo de buena parte de las finanzas descentralizadas. Un fallo grave no afectaría a una aplicación, sino a muchas a la vez.</li>
             <li><strong>La competencia.</strong> Pyth, RedStone o Chronicle ofrecen datos más rápidos o más baratos, y algunas aplicaciones ya combinan varios oráculos.</li>
             <li><strong>El control.</strong> Quién opera cada precio y cómo se configura lo decide un grupo pequeño. Es eficaz, y es un punto de confianza.</li>
             <li><strong>Las monedas por salir.</strong> 233 millones de LINK, algo más del 30 % de lo que circula, están aún en carteras del proyecto. Cada vez que salen, pueden acabar vendidas.</li>
-            <li><strong>El vínculo entre el token y el negocio.</strong> <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Lo que LINK captura de los ingresos de la red sigue siendo la gran pregunta abierta para quien lo compra.</Anotacion></li>
-            <li><strong>El precio.</strong> LINK marcó su <Termino slug="ath">máximo histórico</Termino>, 52,70 dólares, en mayo de 2021. El 6 de diciembre de 2026 valía 7,59: <Anotacion tipo="circle" junta animar={false}>un 86 % menos</Anotacion>. Su <Termino slug="volatilidad">volatilidad</Termino> es la de cualquier criptomoneda.</li>
+            <li><strong>El vínculo entre el token y el negocio.</strong> <strong>Lo que LINK captura de los ingresos de la red sigue siendo la gran pregunta abierta para quien lo compra.</strong></li>
+            <li><strong>El precio.</strong> LINK marcó su <Termino slug="ath">máximo histórico</Termino>, 52,70 dólares, en mayo de 2021. El 6 de diciembre de 2026 valía 7,59: <strong>un 86 % menos</strong>. Su <Termino slug="volatilidad">volatilidad</Termino> es la de cualquier criptomoneda.</li>
           </ul>
-          </Llave>
         </div>
         <p className="gbc-fuente">
           Precio y máximo: CoinGecko, 6 de diciembre de 2026. LINK fuera de circulación: 1.000 millones menos

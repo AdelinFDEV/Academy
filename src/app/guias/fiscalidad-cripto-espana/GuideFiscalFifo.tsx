@@ -1,7 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Layers } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Practica from "@/components/guias/Practica";
 
 /** Lotes de compra de ejemplo — ordenados del más antiguo al más reciente. */
 const LOTS = [
@@ -55,17 +56,11 @@ export default function GuideFiscalFifo() {
   const diff = calc.gainFifo - calc.gainExpensive;
 
   return (
-    <div className="fisc-sim">
-      <div className="fisc-sim-head">
-        <Layers size={18} />
-        <div>
-          <div className="fisc-sim-title">Simulador FIFO</div>
-          <div className="fisc-sim-sub">
+    <Practica titulo="Simulador FIFO" hoja>
+      <p className="fisc-sim-sub">
             Cartera de ejemplo: {btc(TOTAL_QTY)} comprados en cuatro momentos distintos.
             Mueve los controles y mira qué lotes consume Hacienda.
-          </div>
-        </div>
-      </div>
+          </p>
 
       {/* Controles */}
       <div className="fisc-controls">
@@ -175,6 +170,6 @@ export default function GuideFiscalFifo() {
         Cifras de ejemplo con fines didácticos. El resultado real depende de tus operaciones,
         de las comisiones deducibles y del resto de tu declaración.
       </p>
-    </div>
+    </Practica>
   );
 }

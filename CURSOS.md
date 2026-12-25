@@ -117,20 +117,17 @@ Ideas libres para los siguientes: naranja teja `#fb923c` (ojo con el del Diario,
 
 ### La tarjeta del curso en `/cursos` — el mismo formato para todos
 
-Rehecha el 08-11-2026 a petición del admin, que pidió que **todos los cursos futuros salgan con este mismo formato y esta misma lógica**. La página `/cursos` es: una cabecera breve con los totales de todos los cursos (cursos, módulos, lecciones, exámenes y horas, que se suman solos) y **justo debajo, el listado**, una tarjeta por curso. Nunca una portada gigante de un curso concreto. Todo lo pinta `src/app/cursos/page.tsx` desde Supabase, **sin tocar código por curso**, salvo la ilustración (abajo).
+El admin pidió el 08-11-2026 que **todos los cursos futuros salgan con el mismo formato y la misma lógica**; el diseño actual es del 24-12-2026, el de las páginas públicas ([`ESTILO-PUBLICO.md`](./ESTILO-PUBLICO.md)). La página `/cursos` es: un hero corto en azul noche con la llamada a Premium y los totales de todos los cursos (cursos, módulos, lecciones, exámenes y horas, que se suman solos) y **justo debajo, el catálogo**, una tarjeta por curso. Después, cómo funciona un curso, el certificado y el cierre de Premium. Nunca una portada gigante de un curso concreto. Todo lo pinta `src/app/cursos/page.tsx` desde Supabase, **sin tocar código por curso**, salvo la ilustración (abajo).
 
-**Cómo es cada tarjeta, de arriba abajo:**
+**Cómo es cada tarjeta, de arriba abajo** (`TarjetaCurso.tsx`):
 
-1. **Portada** de su color: la ilustración del curso (o el arte SVG si no tiene), las etiquetas de nivel y de estado arriba a la izquierda y el número del curso arriba a la derecha. Si el alumno aprobó, **su certificado real asoma** abajo a la derecha y lleva a su vitrina.
-2. **El sello** con el icono del logro (`CURSO_BADGE_ICON_BY_SLUG` en `logros.tsx`), montado entre la portada y el cuerpo.
-3. Título (enlaza a la ficha), subtítulo y tres datos: módulos, lecciones y duración.
-4. **Según cómo lo lleve el alumno** (`avanceDe()`, que usa `estadoCurso()`, el mismo cálculo que el aula):
-   - **Sin empezar** (y quien no ha iniciado sesión): los títulos de los módulos en pequeño.
-   - **Empezado**: etiqueta «En curso», anillo con el porcentaje, «X de Y lecciones», el siguiente paso y una pista con un tramo por módulo.
-   - **Aprobado**: etiqueta «Aprobado», anillo al 100 %, la nota y el logro conseguido.
-5. Botones: el principal según el caso («Empezar el curso», «Continuar el curso», «Entrar al curso»; sin Premium, a `/premium`; sin Premium pero con certificado, a su certificado) y «Ver temario».
+1. **Su portada**, con el nivel encima (el dibujo va a la derecha y la izquierda queda libre). En el móvil la portada es una miniatura y el nivel va sobre el título. Etiquetas de estado: «El más reciente», «En curso» o «Aprobado».
+2. Título (enlaza a la ficha) y subtítulo.
+3. **Solo con sesión y algo hecho** (`avanceDe()`, que usa `estadoCurso()`, el mismo cálculo que el aula): «X de Y lecciones» con su barra y el siguiente paso, o «Aprobado con un N» y el enlace a su certificado.
+4. Tres datos separados por una línea: módulos, lecciones y duración.
+5. Quien ya es Premium tiene además la tecla que abre el aula («Empezar el curso», «Continuar el curso», «Entrar al curso»).
 
-Detrás del listado, una aurora con **los colores de todos los cursos** (se rehace sola) y un grano fino; cada tarjeta lleva borde con degradado de su color, un foco de su color por debajo y un brillo que sigue al ratón (`TarjetaCurso.tsx`, solo con ratón). Todo estático en el móvil. Los estilos, en `src/app/cursos/catalogo.css`.
+**Toda la tarjeta lleva a la ficha** `/cursos/<slug>`. La tarjeta de Premium (o, para quien ya lo es, la de su vitrina) ocupa el hueco que deje la última fila. Sin pegatinas, sellos ni efectos: el color lo ponen las portadas. Los estilos, en `src/app/cursos/catalogo.css` (prefijo `cat-`).
 
 **Lo único que se hace a mano por cada curso nuevo — sus dos dibujos** (paso obligatorio de la Fase 2). Desde el 18-11-2026, en el estilo «Cuaderno de estudio» (antes eran renders 3D oscuros):
 
@@ -318,7 +315,7 @@ Formato de cada pregunta:
 
 ## 9 · Certificado, vitrina y logro
 
-**El certificado** es un solo componente: `src/components/aula/Certificado.tsx` (+ `certificado.css`). Lo pintan el aula, la verificación pública, la vitrina y todas las **muestras** (`muestra` = marca de agua «Muestra»): ficha del curso, `/cursos`, `/premium`, el slider de la portada y la vitrina vacía. Cambiar el diseño ahí lo cambia en todas partes.
+**El certificado** es un solo componente: `src/components/aula/Certificado.tsx` (+ `certificado.css`). Lo pintan el aula, «Mis certificados» del panel y la vitrina (`VitrinaCertificados.tsx`, con su **muestra**: `muestra` = marca de agua «Muestra»). Cambiar el diseño ahí lo cambia en esos tres sitios. **Las páginas públicas ya no lo usan** (rediseño del 24-12-2026): la verificación (`/cursos/verificar/<codigo>`) y la muestra de la ficha del curso pintan los datos con `src/app/cursos/[slug]/DatosCertificado.tsx`, `/cursos` lleva su propia muestra con los mismos cinco campos, y `/premium` no enseña ninguna.
 
 - Diseño («Cuaderno», 17-11-2026, el estilo de la web: `ESTILO.md`): **una hoja de cuaderno**. Papel blanco con renglones tenues y la línea de margen del color del curso; arriba la marca y una etiqueta «Certificado de aprovechamiento»; a la izquierda el nombre en Fraunces 800 con un trazo de rotulador del color del curso debajo, el curso en Fraunces 800 en el color del curso oscurecido y **el logro en un pósit amarillo escrito a mano** (Caveat: es la única nota a mano); a la derecha, **la nota final en una gran pegatina redonda del color del curso**, con borde blanco, un poco torcida y con «Curso aprobado · AdelinBTC Academy» en círculo, como un tampón, y debajo las dos notas que la componen en dos fichas; abajo, tras una raya discontinua, fecha, emisor «AdelinBTC Academy», el código en un recuadro discontinuo y la dirección de verificación. **Hereda la paleta del curso** por `color`: de él salen solos el tono oscurecido con tinta (`--cq-o`, el que se lee sobre papel: el lima o el ámbar no se leen tal cual sobre blanco) y el suave (`--cq-s`). Sobre el color del curso, el texto es tinta, nunca blanco. El resto de la paleta, con moderación: el naranja solo en el punto de la marca y el amarillo solo en el pósit del logro.
 - **Las clases son `cq-*` y solo viven en ese componente.** Cada diseño estrena prefijo (`cert-*`, luego `dp-*`, ahora `cq-*`): el 12-11-2026 se cambió el diseño conservando los nombres, el servidor de desarrollo siguió sirviendo trozos del CSS viejo y las dos rejillas se mezclaron. **Si se vuelve a rehacer, se cambia el prefijo**, y se actualizan los selectores de fuera que tocan la raíz del certificado (hoy `.cq`; antes `.dp` en `catalogo.css`, `cursos.css`, `premium.css` y `vitrina-certificados.css`).
@@ -416,7 +413,7 @@ Todo sale solo de Supabase al publicarlo; no hay que tocar estas páginas:
 
 | Dónde | Qué |
 |---|---|
-| `/cursos` | El catálogo: cabecera con los totales de todos los cursos y, debajo, una tarjeta por curso con su ilustración y el progreso del alumno (punto 4) |
+| `/cursos` | El catálogo: hero con los totales de todos los cursos y, debajo, una tarjeta por curso con su portada y el progreso del alumno (punto 4) |
 | `/cursos/<slug>` | La ficha pública (indexable, entra sola en el sitemap) |
 | `/aula/<slug>` | El aula: temario lateral plegable (tecla T), lecciones con el diccionario en popup, exámenes, certificado |
 | `/premium` | La lista de cursos publicados y la muestra del certificado |

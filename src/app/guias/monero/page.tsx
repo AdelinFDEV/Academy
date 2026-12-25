@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Footprints, Lightbulb, Pickaxe, Search, ShieldCheck } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -14,9 +13,7 @@ import Termino from "@/components/Termino";
 import PanelDatos from "@/components/guias/PanelDatos";
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import Practica from "@/components/guias/Practica";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideMoneroObservador from "./GuideMoneroObservador";
 import GuideMoneroQuiz from "./GuideMoneroQuiz";
@@ -135,7 +132,6 @@ export default async function MoneroPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
@@ -143,14 +139,15 @@ export default async function MoneroPage() {
           <span className="gbc-hero-gold">y qué hay de cierto en lo que se dice</span>
         </h1>
         <p className="gbc-respuesta">
-          <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Monero es una criptomoneda diseñada para que nadie pueda ver quién paga, quién cobra ni
-          cuánto.</Anotacion></strong> En Bitcoin todo eso es público. En Monero queda oculto por defecto, en todas las
-          operaciones. <Anotacion tipo="underline" color="var(--menta)" grosor={2} retraso={1300}>Tenerla es legal en España</Anotacion>, pero en diciembre de 2026 ninguna plataforma autorizada en
+          <strong>Monero es una criptomoneda diseñada para que nadie pueda ver quién paga, quién cobra ni
+          cuánto.</strong> En Bitcoin todo eso es público. En Monero queda oculto por defecto, en todas las
+          operaciones. Tenerla es legal en España, pero en diciembre de 2026 ninguna plataforma autorizada en
           Europa la vende, y desde julio de 2027 lo tendrán prohibido.
         </p>
         <p className="gbc-revisado">Revisada el <strong>8 de diciembre de 2026</strong> · Datos: la red de Monero, su laboratorio de investigación, CoinGecko y la normativa europea</p>
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       {/* ── 1 ── */}
       <GuiaSeccion
@@ -168,8 +165,8 @@ export default async function MoneroPage() {
             hecha para que sus pagos no se puedan leer desde fuera. Su moneda se abrevia XMR.
           </p>
           <p>
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>Mucha gente cree que Bitcoin es anónimo.</Anotacion> No lo es. Su{" "}
-            <Termino slug="blockchain">blockchain</Termino> es <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={900}>un libro abierto</Anotacion>: cualquiera puede consultar
+            Mucha gente cree que Bitcoin es anónimo. No lo es. Su{" "}
+            <Termino slug="blockchain">blockchain</Termino> es <strong>un libro abierto</strong>: cualquiera puede consultar
             todas las operaciones de la historia, con su origen, su destino y su importe. Lo único que no
             aparece es tu nombre, y eso dura hasta que alguien une una dirección contigo.
           </p>
@@ -244,13 +241,13 @@ export default async function MoneroPage() {
 
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
-            La palabra clave es <strong><Anotacion tipo="circle" junta>por defecto</Anotacion></strong>. Otras monedas ofrecen privacidad como una
+            La palabra clave es <strong>por defecto</strong>. Otras monedas ofrecen privacidad como una
             opción que se activa: es el caso de Zcash, que explica la <Link href="/guias/zcash">guía de Zcash</Link>.
-            Si es opcional, muchos no la usan, y quien la usa destaca. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={700}>En Monero no se puede desactivar, así que
-            todas las operaciones se parecen entre sí.</Anotacion>
+            Si es opcional, muchos no la usan, y quien la usa destaca. <strong>En Monero no se puede desactivar, así que
+            todas las operaciones se parecen entre sí.</strong>
           </p>
           <p>
-            De ahí sale una propiedad que tiene nombre: <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}><Termino slug="fungibilidad">fungibilidad</Termino></Anotacion>. Significa que una moneda vale
+            De ahí sale una propiedad que tiene nombre: <Termino slug="fungibilidad">fungibilidad</Termino>. Significa que una moneda vale
             exactamente lo mismo que otra, porque ninguna arrastra historial. Un billete de 20 euros es
             fungible. Un bitcoin que pasó por una dirección marcada puede ser rechazado por un exchange. Un
             monero, no: nadie sabe por dónde pasó.
@@ -277,7 +274,6 @@ export default async function MoneroPage() {
 
         <PanelDatos
           color="amarillo"
-          icono={<ShieldCheck size={20} strokeWidth={2.6} />}
           rotulo="Qué tapa cada una"
           titulo="Tres datos ocultos, tres técnicas"
         >
@@ -299,15 +295,15 @@ export default async function MoneroPage() {
 
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>La primera es la más débil de las tres.</Anotacion> Dieciséis candidatos son pocos, y con suficiente
+            La primera es la más débil de las tres. Dieciséis candidatos son pocos, y con suficiente
             información de fuera se pueden ir descartando. Ese grupo entre el que te escondes es tu{" "}
             <Termino slug="conjunto-de-anonimato">conjunto de anonimato</Termino>.
           </p>
           <p>
             Por eso el proyecto prepara desde 2024 un cambio de fondo, conocido como FCMP++. Sustituiría el
             grupo de dieciséis por todas las salidas que han existido en la cadena, más de cien millones. Hay
-            webs que lo dan por activado. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>No lo está: el 8 de diciembre de 2026 la red principal sigue en la
-            versión de agosto de 2022.</Anotacion>
+            webs que lo dan por activado. <strong>No lo está: el 8 de diciembre de 2026 la red principal sigue en la
+            versión de agosto de 2022.</strong>
           </p>
           <p>
             El cambio se prueba en una red de ensayo, cuya última versión es de octubre de 2026, y pasa por
@@ -318,7 +314,7 @@ export default async function MoneroPage() {
           <p>
             Hay además una puerta que se abre desde dentro. Cada cartera tiene una{" "}
             <Termino slug="clave-de-visualizacion">clave de visualización</Termino>:{" "}
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>si se la das a alguien, puede ver lo que has recibido, pero no gastarlo</Anotacion>. Sirve para que un
+            si se la das a alguien, puede ver lo que has recibido, pero no gastarlo. Sirve para que un
             asesor, un auditor o una administración comprueben tus cuentas. La privacidad de Monero es tuya,
             y tú decides a quién se la levantas.
           </p>
@@ -339,15 +335,14 @@ export default async function MoneroPage() {
       >
         <div className="gbc-body">
           <p>
-            Monero es, con diferencia, la criptomoneda grande más difícil de seguir. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>«Imposible de rastrear» es
-            otra cosa</Anotacion>, y varias policías dicen haberlo conseguido en casos concretos. Esto es lo que se
+            Monero es, con diferencia, la criptomoneda grande más difícil de seguir. «Imposible de rastrear» es
+            otra cosa, y varias policías dicen haberlo conseguido en casos concretos. Esto es lo que se
             sabe:
           </p>
         </div>
 
         <PanelDatos
           color="lila"
-          icono={<Search size={20} strokeWidth={2.6} />}
           rotulo="Las veces que se ha dicho"
           titulo="Cuatro casos, ningún método publicado"
         >
@@ -370,15 +365,13 @@ export default async function MoneroPage() {
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             Lo que tienen en común es por dónde entran. Ninguno enseña la criptografía rota.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>La cadena protege; lo que haces alrededor, no.</Anotacion> Los puntos débiles conocidos son tres:
+            <strong>La cadena protege; lo que haces alrededor, no.</strong> Los puntos débiles conocidos son tres:
           </p>
-          <Llave color="azul" semilla={7}>
           <ul>
             <li><strong>El servidor al que te conectas.</strong> Tu cartera habla con un <Termino slug="nodo">nodo</Termino> de la red. Si no es tuyo, quien lo gestiona ve tu dirección IP y la hora de cada envío.</li>
             <li><strong>La entrada y la salida.</strong> Si compras o vendes en una plataforma que te pide el documento en su proceso de <Termino slug="kyc">KYC</Termino>, ese extremo lleva tu nombre.</li>
             <li><strong>Las cantidades y las horas.</strong> Cambiar una cifra exacta por Monero y volver a cambiarla al rato deja una coincidencia que no depende de la cadena.</li>
           </ul>
-          </Llave>
           <p>
             También se ha intentado por la fuerza. En marzo de 2024 alguien inundó la red de operaciones, que
             casi se triplicaron. Un investigador del proyecto calculó que, si el objetivo era descartar
@@ -410,7 +403,7 @@ export default async function MoneroPage() {
             <thead><tr><th></th><th>Bitcoin</th><th>Monero</th></tr></thead>
             <tbody>
               <tr><td><strong>Con qué se mina</strong></td><td><Termino slug="asic">Máquinas especializadas</Termino>, en naves industriales</td><td>Procesadores corrientes: el <Termino slug="algoritmo-de-minado">algoritmo</Termino> RandomX, desde noviembre de 2019</td></tr>
-              <tr><td><strong>Cuántas monedas habrá</strong></td><td>21 millones como máximo</td><td><Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>Sin tope</Anotacion>: 0,6 XMR por bloque para siempre, desde junio de 2022</td></tr>
+              <tr><td><strong>Cuántas monedas habrá</strong></td><td>21 millones como máximo</td><td>Sin tope: 0,6 XMR por bloque para siempre, desde junio de 2022</td></tr>
               <tr><td><strong>Cuántas hay</strong></td><td>Cerca de 20 millones</td><td>18,84 millones</td></tr>
               <tr><td><strong>Monedas nuevas al día</strong></td><td>Unas 450 BTC</td><td>432 XMR</td></tr>
               <tr><td><strong>Inflación anual</strong></td><td>En torno al 0,8 %, y bajando hasta cero</td><td>0,84 %, y bajando poco a poco sin llegar a cero</td></tr>
@@ -425,16 +418,15 @@ export default async function MoneroPage() {
 
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
-            <SimboloEstudio tipo="estrella" color="naranja" margen semilla={12} animar={false} />
             Con números: salen 720 bloques al día, a 0,6 XMR cada uno. Son 432 XMR nuevos, unos{" "}
             <strong>135.000 euros diarios</strong> a 313 € la moneda. En un año, 157.680 XMR: una{" "}
-            <Termino slug="inflacion">inflación</Termino> del 0,84 %. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>Que no tenga tope no significa que se
-            imprima sin control</Anotacion>: la cifra es fija, así que el porcentaje baja cada año.
+            <Termino slug="inflacion">inflación</Termino> del 0,84 %. Que no tenga tope no significa que se
+            imprima sin control: la cifra es fija, así que el porcentaje baja cada año.
           </p>
           <p>
             Esa emisión perpetua tiene una razón. Cuando Bitcoin deje de crear monedas, sus mineros vivirán
-            solo de las comisiones, y nadie sabe si bastará. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Monero optó por garantizar un pago mínimo para
-            siempre.</Anotacion>
+            solo de las comisiones, y nadie sabe si bastará. <strong>Monero optó por garantizar un pago mínimo para
+            siempre.</strong>
           </p>
           <p>
             Lo de minar con cualquier ordenador también tiene su cruz. Como no hacen falta máquinas caras, la
@@ -446,7 +438,7 @@ export default async function MoneroPage() {
             En agosto de 2025, un proyecto llamado Qubic anunció que lo había logrado. El 14 de septiembre
             reescribió 18 bloques, más de media hora de historial, y dejó sin efecto algo más de cien
             operaciones. Kraken llegó a pausar los depósitos. Un estudio independiente midió después su
-            potencia: <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>entre el 23 % y el 34 %, sin mayoría sostenida</Anotacion>.
+            potencia: entre el 23 % y el 34 %, sin mayoría sostenida.
           </p>
           <p>
             Qubic dejó de minar Monero en abril de 2026. Las defensas que se propusieron entonces siguen en
@@ -456,7 +448,6 @@ export default async function MoneroPage() {
 
         <PanelDatos
           color="menta"
-          icono={<Pickaxe size={20} strokeWidth={2.6} />}
           rotulo="Quién mina Monero"
           titulo="Seis grupos suman más del 90 %; ninguno, la mitad"
         >
@@ -488,8 +479,8 @@ export default async function MoneroPage() {
       >
         <div className="gbc-body">
           <p>
-            Comprar Monero ya no es como comprar bitcoin. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El 8 de diciembre de 2026 no hemos encontrado ninguna
-            plataforma autorizada en Europa que la venda.</Anotacion> Miramos una a una Coinbase, Bitstamp, OKX,
+            Comprar Monero ya no es como comprar bitcoin. <strong>El 8 de diciembre de 2026 no hemos encontrado ninguna
+            plataforma autorizada en Europa que la venda.</strong> Miramos una a una Coinbase, Bitstamp, OKX,
             Bitvavo, Bitpanda, Bit2Me, Bybit, Crypto.com y KuCoin: ninguna tiene XMR. Kraken sí, pero no para
             clientes europeos.
           </p>
@@ -502,7 +493,6 @@ export default async function MoneroPage() {
 
         <PanelDatos
           color="cielo"
-          icono={<Footprints size={20} strokeWidth={2.6} />}
           rotulo="Paso a paso"
           titulo="De tus euros a XMR, en cinco pasos"
         >
@@ -548,8 +538,8 @@ export default async function MoneroPage() {
           </p>
           <p>
             <strong>Y para volver a euros.</strong> El camino es el mismo al revés: XMR por otra
-            criptomoneda, y esa por euros en una plataforma. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Si la compras, piensa primero por dónde vas a
-            salir.</Anotacion>
+            criptomoneda, y esa por euros en una plataforma. Si la compras, piensa primero por dónde vas a
+            salir.
           </p>
         </div>
       </GuiaSeccion>
@@ -565,8 +555,7 @@ export default async function MoneroPage() {
       >
         <div className="gbc-body">
           <p>
-            <SimboloEstudio tipo="check" color="menta" margen semilla={6} retraso={200} />
-            <Anotacion tipo="underline" color="var(--menta)" grosor={2} retraso={300}>Sí, Monero es legal en España: ninguna ley española ni europea prohíbe a un particular tenerla.</Anotacion> Lo
+            Sí, Monero es legal en España: ninguna ley española ni europea prohíbe a un particular tenerla. Lo
             que la regulación ha cerrado no es la moneda: son las puertas de entrada y de salida, es decir,
             las empresas.
           </p>
@@ -578,7 +567,7 @@ export default async function MoneroPage() {
               <tr><td><strong>Febrero de 2024</strong></td><td>Binance retira Monero en todo el mundo</td><td>Se va el mercado con más <Termino slug="volumen">volumen</Termino>; el precio cae un 36 % en un día</td></tr>
               <tr><td><strong>Octubre de 2024</strong></td><td>Kraken deja de ofrecerla en el Espacio Económico Europeo</td><td>Se va la principal plataforma regulada que la vendía en euros</td></tr>
               <tr><td><strong>Noviembre de 2026</strong></td><td>MEXC y KuCoin la retiran con dos semanas de diferencia</td><td>Menos sitios donde cambiarla, también fuera de Europa</td></tr>
-              <tr><td><strong><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} animar={false}>10 de julio de 2027</Anotacion></strong></td><td>Empieza a aplicarse el reglamento europeo contra el blanqueo</td><td>Ningún banco ni plataforma de la UE podrá operar con monedas de anonimato</td></tr>
+              <tr><td><strong>10 de julio de 2027</strong></td><td>Empieza a aplicarse el reglamento europeo contra el blanqueo</td><td>Ningún banco ni plataforma de la UE podrá operar con monedas de anonimato</td></tr>
             </tbody>
           </table>
         </div>
@@ -588,14 +577,14 @@ export default async function MoneroPage() {
         </p>
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
-            Conviene leer bien a quién obliga esa norma. <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>Obliga a las empresas: plataformas, custodios, bancos.</Anotacion>{" "}
+            Conviene leer bien a quién obliga esa norma. Obliga a las empresas: plataformas, custodios, bancos.{" "}
             No convierte en delito que tú tengas XMR en una cartera propia, ni que se lo envíes a otra
             persona. En la práctica, casi todo su efecto ya ha llegado: las plataformas se fueron antes de la
             fecha.
           </p>
           <p>
             <strong>Y Hacienda.</strong> El error más caro con Monero no es técnico.{" "}
-            <Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={300}>Es creer que, como no se ve, no se declara.</Anotacion> La ley no distingue entre monedas públicas y
+            Es creer que, como no se ve, no se declara. La ley no distingue entre monedas públicas y
             privadas, y no hay ninguna consulta de la Dirección General de Tributos sobre monedas de
             privacidad: se aplica el criterio general.
           </p>
@@ -616,27 +605,26 @@ export default async function MoneroPage() {
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             La primera fila es la que casi nadie espera. Como hoy Monero se consigue cambiando otra
-            criptomoneda, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>el propio hecho de comprarla ya genera una operación que declarar</Anotacion>. Un ejemplo:
+            criptomoneda, <strong>el propio hecho de comprarla ya genera una operación que declarar</strong>. Un ejemplo:
             compraste bitcoin por 500 € y, cuando vale 626 €, lo cambias por 2 XMR. Has ganado 126 €, y al
             19 % del primer tramo del ahorro son unos 24 €. Tus 2 XMR quedan apuntados con un coste de 626 €.
           </p>
           <p>
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Aquí la privacidad juega en tu contra.</Anotacion> Con Bitcoin puedes demostrar tu historial con la propia
+            Aquí la privacidad juega en tu contra. Con Bitcoin puedes demostrar tu historial con la propia
             cadena. Con Monero tienes que haberlo guardado tú. Sin ese registro no puedes calcular tu
             ganancia ni justificar el origen del dinero ante un banco.
           </p>
         </div>
 
-        <Postit color="amarillo" giro={-1.5}>
-          <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">Lo que conviene guardar desde el primer día</div>
-          <div className="postit-cuerpo">
-            <p><Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Justificante de cada cambio, con fecha y valor en euros.</Anotacion> Y las claves de
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">Lo que conviene guardar desde el primer día</div>
+          <div className="gbc-nota-cuerpo">
+            <p>Justificante de cada cambio, con fecha y valor en euros. Y las claves de
             visualización de tus carteras, que permiten probar lo recibido si te lo piden. El método de
             cálculo está en la guía de{" "}
             <Link href="/guias/fiscalidad-cripto-espana">fiscalidad de las criptomonedas en España</Link>.</p>
           </div>
-        </Postit>
+        </GuiaNota>
         <p className="gbc-fuente">
           Permuta: consulta V0999-18 de la Dirección General de Tributos. El ejemplo es nuestro.
         </p>
@@ -652,11 +640,10 @@ export default async function MoneroPage() {
         enUnaLinea="Ni es solo de delincuentes ni es ilegal tenerla; tampoco tiene tope de monedas, ni te esconde de Hacienda."
       >
         <div className="gbc-body">
-          <p><SimboloEstudio tipo="flecha" color="azul" margen giro={40} semilla={5} animar={false} />Pocas criptomonedas arrastran tantas frases hechas, a favor y en contra. Aquí van las seis más repetidas.</p>
+          <p>Pocas criptomonedas arrastran tantas frases hechas, a favor y en contra. Aquí van las seis más repetidas.</p>
         </div>
         <PanelDatos
           color="coral"
-          icono={<Lightbulb size={20} strokeWidth={2.6} />}
           rotulo="Lo que se oye, y lo que pasa"
           titulo="Una es cierta, una a medias y cuatro son falsas"
         >
@@ -693,17 +680,15 @@ export default async function MoneroPage() {
             Los riesgos de Monero son de dos tipos: los de la red, que afectan a quien la usa, y los de la
             moneda, que afectan a quien compra XMR.
           </p>
-          <Llave color="azul" semilla={9}>
           <ul>
-            <li><strong>La salida se estrecha.</strong> Cada plataforma que la retira reduce la <Termino slug="liquidez">liquidez</Termino>. El 8 de diciembre de 2026 se negociaban unos 40 millones de dólares al día: <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>dieciséis veces menos que Zcash</Anotacion>.</li>
+            <li><strong>La salida se estrecha.</strong> Cada plataforma que la retira reduce la <Termino slug="liquidez">liquidez</Termino>. El 8 de diciembre de 2026 se negociaban unos 40 millones de dólares al día: dieciséis veces menos que Zcash.</li>
             <li><strong>Las vías que quedan tienen su propio riesgo.</strong> Un servicio de cambio puede retener tu dinero, y los mercados entre particulares han sufrido ataques.</li>
             <li><strong>La regulación puede ir a más.</strong> Hoy obliga a las empresas. Nada garantiza que se quede ahí.</li>
             <li><strong>Su red ya ha sido reorganizada.</strong> Lo de 2025 demostró que su potencia de minado no es inalcanzable, y las defensas propuestas no se han activado.</li>
             <li><strong>Un fallo oculto sería difícil de ver.</strong> Como las cantidades van cifradas, un error que permitiera crear monedas podría tardar en detectarse. En 2017 el proyecto corrigió uno así antes de que nadie lo usara en Monero.</li>
-            <li><strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>La privacidad no es total.</Anotacion></strong> Tu conexión, el servidor al que te conectas y lo que haces antes y después dejan rastro.</li>
-            <li><strong>El precio.</strong> Su <Termino slug="volatilidad">volatilidad</Termino> es la de cualquier criptomoneda, agravada por un mercado pequeño. XMR marcó su <Termino slug="ath">máximo histórico</Termino>, 798 dólares, el 14 de enero de 2026. El 8 de diciembre valía 340: <Anotacion tipo="circle" junta animar={false}>un 57 % menos</Anotacion>.</li>
+            <li><strong>La privacidad no es total.</strong> Tu conexión, el servidor al que te conectas y lo que haces antes y después dejan rastro.</li>
+            <li><strong>El precio.</strong> Su <Termino slug="volatilidad">volatilidad</Termino> es la de cualquier criptomoneda, agravada por un mercado pequeño. XMR marcó su <Termino slug="ath">máximo histórico</Termino>, 798 dólares, el 14 de enero de 2026. El 8 de diciembre valía 340: <strong>un 57 % menos</strong>.</li>
           </ul>
-          </Llave>
           <p>
             Sobre esa última caída: en los treinta días anteriores XMR perdió un 44 %, pero bitcoin perdió un
             37 % en el mismo plazo. La mayor parte fue del mercado entero, y las retiradas de MEXC y KuCoin

@@ -20,21 +20,77 @@ Y lo que obliga a lo anterior: **este archivo se mantiene al día siempre**. Si 
 
 ---
 
+## ▶ RELEVO — rediseño de la web en el estilo público (rama `rediseno-conversion`)
+
+**Si vienes a seguir con el rediseño, lee este apartado entero antes de tocar nada.** Lo escribió, el 25-12-2026, la sesión que rehízo toda la parte pública, para que otra sesión continúe sin su memoria.
+
+### Dónde está todo
+
+- **Rama `rediseno-conversion`, subida a GitHub el 25-12-2026 con todo el trabajo**: la portada, el acceso y el registro, el interior de las guías adaptado, el foro entero y todas las páginas públicas de la lista de abajo. Qué lleva: `git log master..rediseno-conversion --oneline`. **No está fusionada en `master`**, que es de donde sale la web publicada: sigue con el diseño anterior hasta que el admin pida publicarla, y antes hay que ejecutar el SQL de la tarea 00w. El commit, la subida y la fusión los decide siempre él; nunca se hacen sin que lo pida.
+- **La norma del estilo**: [`ESTILO-PUBLICO.md`](./ESTILO-PUBLICO.md). Su tabla «Las referencias vivas» dice, página por página, qué archivos la forman y qué prefijo de clases usa.
+- **Estado de las comprobaciones** (25-12-2026): `npm run check && npx tsc --noEmit` pasan, y todas las páginas públicas responden. Se trabaja con `npm run dev`; **nunca `next build`** con el servidor de desarrollo abierto.
+- **`.env.development.local`** (no entra en git): lleva una clave pública de prueba de Cloudflare para que la casilla de «no soy un robot» salga siempre en local. Es temporal: **se borra cuando el admin diga «quítala»**.
+
+### Hecho: lo que ve la visita SIN sesión, rehecho desde cero
+
+Portada (`/`) · foro (`/foro` y sus pantallas) · acceso, registro y recuperación de contraseña · el interior de las guías (adaptado desde un solo sitio) · `/cursos` · la ficha de cada curso (`/cursos/<slug>`) · la verificación de certificados (`/cursos/verificar/<codigo>`) · `/herramientas/portfolio` · `/herramientas/diario` · `/glosario` · la ficha de cada término (`/glosario/<slug>`) · `/calculadora` · `/premium` · el listado `/guias` · `/aviso-legal`, `/privacidad` y `/cookies` · el aviso de cookies · la 404 · la página de error.
+
+Con sesión solo se rehízo **`/premium/gracias`** (la que sale tras pagar). En el panel, el Diario y el aula únicamente se borró CSS antiguo que ya nadie usaba; **su diseño no se ha tocado**.
+
+Cada página se miró a 1440, 820 y 375 px de ancho sin que nada se saliera por los lados. **Ninguna se ha visto con una sesión real** (primera casilla de abajo).
+
+### Falta 1: cerrar lo público
+
+- [ ] **Revisión del admin a ojo**, en ordenador y en móvil, de las páginas de la lista «Hecho».
+- [ ] **Probar con una sesión real, gratis y Premium.** Nadie ha podido entrar: las vistas con sesión se comprobaron forzando el estado en el código. Falta ver de verdad `/premium` para quien ya es Premium, `/premium/gracias` tras un pago, los estados del alumno en la ficha de curso, y guardar y quitar un término desde su ficha (`GuardarTermino.tsx` llamaba a un `DELETE /api/terms` que no existe; ahora usa POST, como el listado).
+- [ ] **El resto de la web, la que pide sesión, sigue en el estilo «Cuaderno»**: portada con sesión, panel, aula, Diario y Portfolio de dentro, cuenta y logros. Es el apartado «Falta 2» de abajo. Al rehacer la portada con sesión se podrán borrar `GuideSearch.tsx` y sus estilos (`guide-search-ventana.css` y su base en `globals.css` y `home.css`).
+- [ ] **La ventanita del diccionario** (`src/components/FichaTermino.tsx`, `glosario-popup.css`) sigue en estilo «Cuaderno» y se abre en páginas públicas con enlaces a términos (los hilos del foro). La ficha de término lleva una propia y sobria (`DefinicionRapida.tsx`, clases `.tf-pop`): cuando la general tenga su versión sobria, esa copia se borra.
+- [ ] **Decisiones del admin**: (1) el hero de `/herramientas/portfolio` enseña en grande las cifras reales de la cartera, sean las que sean; (2) `/premium` termina con el descargo entero (`DisclaimerRiesgo`), muy largo en el móvil: en las fichas del Portfolio y del Diario se quitó el 19-11-2026; (3) la ficha de término no lleva llamada a mitad del texto, solo arriba y al final; (4) quien ya es Premium ve la tarjeta de Premium al final de la ficha de curso («Ya tienes acceso») y no en `/cursos`.
+- [ ] **Cuatro palabras de `/herramientas/diario` sin ficha en el diccionario**: profit factor, breakeven, curva de capital y ratio riesgo/beneficio. Toca crearlas (Parte B de `PLANTILLA-DICCIONARIO.md`) y enlazarlas.
+- [ ] **Piezas repetidas que deberían subir a `src/components/pub/pub.css`**: el sello del hero (`.ht-sello`, `.pm-sello`, `.gr-sello`, `.pe-sello`), los pasos numerados (`.cat-pasos`, `.gu-pasos`, `.pm-pasos`), la tarjeta «Con tu cuenta gratis» (`.dc-ventajas`, `.gu-ventajas`, `.tcta-ventajas`), los filtros y la paginación (`.dc-chip` y `.gu-chip`, `.dc-pag` y `.gu-pag`), las preguntas en dos columnas (`.ht-faq`, `.pm-faq`) y el bloque de compra (`.fc-compra` y sus iguales `.ht-`).
+- [ ] **Menor**: `PortadaCurso.tsx` no admite `priority` y la portada del hero de la ficha carga perezosa; `BlogMobileMenu.tsx` lleva el precio escrito a mano; `npm run check:seo -- cursos/psicologia-del-trading "psicología del trading"` da fallos de datos (ese curso no tiene entrada en `CURSO_SEO`); en el móvil, la miniatura de varias guías deja ver un trozo del rótulo (pide un punto de encuadre por guía en `src/lib/guides.ts`); seis guías antiguas llevan el título con mayúsculas a la inglesa; una respuesta de `riesgo-de-contraparte` lleva un `<a>` escrito en un campo de texto (la página lo pinta como enlace; el JSON-LD lo lleva tal cual).
+
+### Falta 2: lo de dentro (con sesión), que sigue en el estilo «Cuaderno»
+
+El admin lo dijo así el 25-12-2026: **«haz toda la web y ya está»**. O sea, lo de dentro pasa también al estilo público. No dio orden ni detalles: **antes de empezar, confírmale por dónde**. [`ESTILO.md`](./ESTILO.md) describe cómo están hoy esas pantallas, no cómo deben quedar; al rehacer cada una se borra su estilo antiguo y, cuando no quede ninguna, `ESTILO.md` y la fila «pantalla de dentro» de `AGENTS.md` se ponen al día.
+
+Orden propuesto, de lo más visto a lo menos:
+
+- [ ] **La portada con sesión.** En `src/app/page.tsx`, quien ha entrado ve `HeroCuaderno`, `GuidesHomeSection` y `CursosHome` (estilo antiguo); quien no, `HeroInicio`, `GuiasInicio` y `CursosInicio` (estilo nuevo). Hay una lámina con **cuatro bocetos que el admin aún no ha elegido**: `disenos/lamina-portada-sesion.png`. Enséñasela y que elija.
+- [ ] **El panel**: `/dashboard`, `/dashboard/perfil`, `/dashboard/logros`, `/dashboard/certificados` y `/dashboard/estadisticas` (`src/app/dashboard/`, con `dashboard.css`, `perfil/perfil.css`, `logros/logros.css`…).
+- [ ] **El Diario de dentro**: `/dashboard/trading` (`src/app/dashboard/trading/`, los `diario-*.css`). Es lo más grande con diferencia: `wc -l src/app/dashboard/trading/*.css`.
+- [ ] **El Portfolio de dentro**: `/portfolio` (`src/app/portfolio/`).
+- [ ] **El aula**: `/aula/<curso>`, la lección, el examen y el certificado (`src/app/aula/`, `aula.css`, `src/components/aula/`).
+- [ ] **`/cuenta` y `/logros`.**
+- [ ] **`/admin`**: nadie lo ha pedido. Preguntar antes de tocarlo.
+
+Qué rutas piden sesión lo dice `protectedRoutes` en `src/proxy.ts`. **No hay cuenta de prueba en el repositorio**: para ver estas pantallas hace falta que el admin dé una, o que las mire él.
+
+### Cómo se trabajó, para seguir igual
+
+- **Lo que pidió el admin**, palabra por palabra en `ESTILO-PUBLICO.md`: desde cero, directo, minimalista y profesional; **sin pegatinas ni dibujos** (solo se conservan las portadas de cursos y guías); **el estilo antiguo y su CSS se borran, no se tapan**; tiene que funcionar en el móvil; y cada página lleva su llamada, a la cuenta gratis o a Premium según el contexto.
+- **Lo ya aprobado no se toca**: la portada en PC sin sesión, y en ella la franja roja del foro con sus bocadillos («déjalo así»).
+- **Sección nueva = lámina con cuatro bocetos antes de construir.** Los retoques pequeños, directos. Para las páginas públicas de esta tanda dio libertad total y no hicieron falta.
+- **El método que funcionó para varias páginas a la vez**: un agente por página, dueño solo de sus archivos, y un revisor detrás de cada uno. `pub.css`, `site-nav.css`, `pie.css`, `globals.css` y `src/lib/` solo los toca quien coordina. Al final, un barrido de lo que se ha quedado sin uso (componentes, CSS, imágenes de `public/cuaderno/`).
+- **No se rehace el SEO** de las guías ya revisadas: aquí solo cambia el diseño.
+
 ## Nuevo diseño «Cuaderno de estudio» (elegido el 17-11-2026)
 
 Todo el detalle del estilo está en [`ESTILO.md`](./ESTILO.md) y la referencia visual en `disenos/version-o-equilibrio.html`. **Regla de trabajo, por lo que pasó el 16-11-2026** (un rediseño entero hecho de golpe y rechazado al final): **se monta una sola sección, el admin la aprueba y solo entonces se extiende**.
 
 Estado (17-11-2026): **la web ENTERA está rehecha y ya en `master`** (commit `c3d2881`, subido a GitHub; la rama `diseno-cuaderno` apunta al mismo commit), con la base global clara y dos repasos completos (pulido general y móvil). Todo pasa `tsc`, `npm run check` y `check:glosario`, y las páginas públicas responden. **Nada se ha visto en un navegador**: lo revisa el admin.
 
-- [ ] **Marcas de estudio: revisión final de las 30 guías.** Todas las llevan ya (las seis últimas, aave, bittensor, ethena, hedera, quant y rain, el 17-11-2026, con el diff del texto visible vacío y `check:seo` igual). Para comprobar que ninguna se quedó sin marcas: `cd src/app/guias && for s in */; do grep -rqlE "Anotacion|SimboloEstudio|Postit" "$s" || echo "${s%/}"; done` (no debe imprimir nada). Falta: (1) **revisarlas a ojo** en escritorio y en el móvil, sobre todo los pósits al margen (`gbc-margen`); (2) las 24 marcadas antes del 17-11-2026 no tienen un diff final contra el texto de antes del rediseño: hacerlo con `scripts/texto-visible.mjs` sobre la versión de `git log` anterior al commit `c3d2881`. Al comparar `check:seo`, el recuento de palabras sube unas decenas: es el script, que al quitar etiquetas separa la puntuación pegada a una marca y la cuenta como palabra; el texto no cambia.
-- [ ] **Retocar los fondos de las guías.** Lo pidió el admin el 30-11-2026, al cerrar el repaso del Diario y del Portfolio. Falta concretar con él qué cambia (color, textura, garabatos, contraste con las tarjetas) antes de tocar nada: se monta en una guía, la aprueba y se extiende a las demás, como manda la regla de arriba.
 - [ ] **Revisión final del admin a ojo**, en escritorio y en el móvil, con sesión Free, Premium y admin (el Diario, el Portfolio, el aula, el panel y el admin solo se ven con sesión). Al aprobarlo: commit en la rama y fusión a master cuando el admin lo diga.
 - [ ] **`/logros` pública no la ve nadie**: `src/proxy.ts` la tiene en `protectedRoutes` (sin sesión va a /login) y con sesión redirige a /dashboard/logros. Está rediseñada; decidir si se abre.
 - [ ] **Miniaturas de YouTube en la portada**: se cargan de `i.ytimg.com` (Google) sin pasar por el consentimiento. Ya era así antes; revisar con `PLATAFORMA.md` (analítica y consentimiento).
-- [ ] **Textos desfasados de `/guias`** (contenido SEO, no se tocaron en el rediseño): «6 guías» en título y descripción, «Las seis suman unas dos horas…» y «el progreso se guarda» en la FAQ, el chip «Quiz 0–10» (son de 5 preguntas), «acumula puntos». Y en guías: «haz clic» en xrp (`page.tsx:398`), «80%» sin espacio, «badge» en fiscalidad (`page.tsx:839`), el aviso legal hecho a mano con ⚖️ en fiscalidad (`page.tsx:217`, choca con «un solo descargo»).
-- [ ] **Deuda de eslint `react-hooks`** que ya existía (no la rompió el rediseño): `CookieBanner.tsx:26`, `aula/AulaCuerpo.tsx:77`, `aula/Examen.tsx:86`, `aula/RitmoSelector.tsx:45`, `aula/bloques/CalculadoraTramos.tsx:48`, `aula/bloques/SimuladorFifo.tsx:44`.
+- [ ] **Textos desfasados dentro de dos guías** (contenido SEO): «haz clic» en xrp (`page.tsx:398`), «80%» sin espacio, «badge» en fiscalidad (`page.tsx:839`), el aviso legal hecho a mano con ⚖️ en fiscalidad (`page.tsx:217`, choca con «un solo descargo»).
+- [ ] **Deuda de eslint `react-hooks`** que ya existía (no la rompió el rediseño): `aula/AulaCuerpo.tsx:77`, `aula/Examen.tsx:86`, `aula/RitmoSelector.tsx:45`, `aula/bloques/CalculadoraTramos.tsx:48`, `aula/bloques/SimuladorFifo.tsx:44`.
 
 ## Funcionalidades pedidas
+
+### 00w. Registro con Outlook e iCloud (24-12-2026): falta el SQL
+
+- [ ] **Ejecutar en Supabase [`scripts/enforce-email-domain.sql`](./scripts/enforce-email-domain.sql), entero.** Lo hace el admin, en el SQL Editor; se puede lanzar más de una vez. **Antes de publicar la rama `rediseno-conversion`**: la web de esa rama ya admite Outlook e iCloud, y sin el SQL Supabase rechaza el alta con un mensaje genérico. Después, probar un registro con un `@outlook.com` y otro con un `@icloud.com`.
 
 ### 00m. Guía «Criptomonedas poscuánticas»: publicada el 08-12-2026, lo que queda
 
@@ -181,7 +237,7 @@ Lo pidió el admin el 19-11-2026. El Diario se parte en dos, **conectados entre 
 - **Un diario tradicional, por desarrollar**: la entrada de cada día, donde además de escribir se puede **adjuntar la operación de ese día** del diario de trading, y también sentimientos, fotos y lugares.
 
 - [ ] Diseñar y construir el diario tradicional y su conexión con el de trading (datos, tablas, subida de fotos, permisos: solo Premium, como el Diario).
-- La página pública `/herramientas/diario` **lo presenta ya como disponible**: lo decidió el admin el 19-11-2026, avisado de que choca con el intocable «No prometas lo que el producto no hace» (`AGENTS.md`). Mientras no exista, es una promesa abierta: **esta tarea es la que la cierra**, y hasta entonces corre prisa.
+- La página pública `/herramientas/diario`, rehecha el 24-12-2026, **ya no lo anuncia**: solo cuenta lo que el Diario hace hoy. Cuando el diario tradicional exista, se añade allí.
 
 ### 00k. Página del Diario: una sección con imágenes reales (19-11-2026)
 

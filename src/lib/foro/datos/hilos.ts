@@ -1,11 +1,12 @@
 import "server-only";
+import { cache } from "react";
 import { consultaLimpia, marcar, palabrasDe } from "../texto/buscar";
 import { candidatosDeMencion, sinFormato } from "../texto/formato";
 import { bd } from "../bd";
 import type { ResultadoAccion } from "../peticion";
 import { urlPublica } from "../imagenes/almacen";
 import { nivelDe } from "../limites";
-import type { AutorForo, BusquedaForo, CategoriaForo, HiloEnListado, HiloForo, HiloSugerido, ImagenForo, ListadoForo, MensajeForo } from "../tipos";
+import type { AutorForo, BusquedaForo, CategoriaForo, FiltroForo, HiloEnListado, HiloForo, HiloSugerido, ImagenForo, ListadoForo, MensajeForo } from "../tipos";
 
 /**
  * Lo PÚBLICO del foro: el listado de preguntas y un hilo con sus respuestas.
@@ -58,7 +59,43 @@ async function autores(cliente: Cliente, ids: (string | null)[]): Promise<Map<st
   return mapa;
 }
 
-async function categorias(cliente: Cliente): Promise<CategoriaForo[]> {
+/**
+ * Quién respondió el último en cada hilo de una lista: su alias, o nada si
+ * nadie ha respondido o si ya no firma. Cuentan las respuestas y las réplicas
+ * publicadas; una réplica cuya respuesta no está a la vista no cuenta (las
+ * réplicas de una respuesta oculta se esconden con ella).
+ */
+async function ultimosEnResponder(cliente: Cliente, ids: number[]): Promise<Map<number, string>> {
+  const mapa = new Map<number, string>();
+  if (!ids.length) return mapa;
+  const { data } = await cliente
+    .from("foro_respuestas")
+    .select("id, pregunta_id, padre_id, autor_id")
+    .in("pregunta_id", ids)
+    .eq("estado", "publicada")
+    .order("creada_at", { ascending: false })
+    .order("id", { ascending: false })
+    .limit(600);
+  const filas = data ?? [];
+  const aLaVista = new Set(filas.filter((f) => f.padre_id == null).map((f) => String(f.id)));
+  const ultimo = new Map<number, string | null>();
+  for (const f of filas) {
+    const hilo = Number(f.pregunta_id);
+    if (ultimo.has(hilo)) continue;
+    if (f.padre_id != null && !aLaVista.has(String(f.padre_id))) continue;
+    ultimo.set(hilo, typeof f.autor_id === "string" ? f.autor_id : null);
+  }
+  const quien = await autores(cliente, Array.from(ultimo.values()));
+  for (const [hilo, autorId] of ultimo) {
+    const alias = autorId ? quien.get(autorId)?.alias : undefined;
+    if (alias) mapa.set(hilo, alias);
+  }
+  return mapa;
+}
+
+/** Una sola vez por petición: las piden el listado y las pestañas del foro. */
+const categorias = cache(async (): Promise<CategoriaForo[]> => {
+  const cliente = bd();
   const [{ data: cats }, { data: hilos }] = await Promise.all([
     cliente.from("foro_categorias").select("slug, nombre, descripcion, orden").eq("activa", true).order("orden", { ascending: true }),
     cliente.from("foro_preguntas").select("categoria").eq("estado", "publicada").limit(5000),
@@ -71,15 +108,20 @@ async function categorias(cliente: Cliente): Promise<CategoriaForo[]> {
     descripcion: String(c.descripcion ?? ""),
     hilos: cuenta.get(String(c.slug)) ?? 0,
   }));
-}
+});
 
 /**
- * El listado: las fijadas primero y luego por última actividad.
- * `categoria` es un slug; si no existe, devuelve null (la página dará 404).
+ * El listado: las fijadas primero y luego por última actividad, así que una
+ * pregunta sube cuando recibe respuesta. `categoria` es un slug; si no existe,
+ * devuelve null (la página dará 404).
+ *
+ * `filtro` deja ver solo las que nadie ha respondido, solo las resueltas o,
+ * con «comunes», las dudas que más gente comparte («Yo también»), primero las
+ * de más.
  */
-export async function listado(categoria: string | null, pagina: number): Promise<ListadoForo | null> {
+export async function listado(categoria: string | null, pagina: number, filtro: FiltroForo = "recientes"): Promise<ListadoForo | null> {
   const cliente = bd();
-  const cats = await categorias(cliente);
+  const cats = await categorias();
   const actual = categoria ? (cats.find((c) => c.slug === categoria) ?? null) : null;
   if (categoria && !actual) return null;
 
@@ -91,16 +133,19 @@ export async function listado(categoria: string | null, pagina: number): Promise
     .select("id, slug, titulo, cuerpo, categoria, autor_id, creada_at, ultima_actividad_at, respuestas, ganadora_id, fijada, yo_tambien", { count: "exact" })
     .eq("estado", "publicada");
   if (actual) consulta = consulta.eq("categoria", actual.slug);
+  if (filtro === "sin-responder") consulta = consulta.eq("respuestas", 0);
+  if (filtro === "resueltas") consulta = consulta.not("ganadora_id", "is", null);
+  if (filtro === "comunes") consulta = consulta.gt("yo_tambien", 0).order("yo_tambien", { ascending: false });
+  // Las fijadas van arriba solo en la lista de siempre: en un filtro estorban.
+  if (filtro === "recientes") consulta = consulta.order("fijada", { ascending: false });
   const { data: filas, count } = await consulta
-    .order("fijada", { ascending: false })
     .order("ultima_actividad_at", { ascending: false })
     .order("id", { ascending: false })
     .range(desde, desde + HILOS_POR_PAGINA - 1);
 
-  const [quien, cRespuestas, cResueltas] = await Promise.all([
+  const [quien, ultimos] = await Promise.all([
     autores(cliente, (filas ?? []).map((f) => f.autor_id as string | null)),
-    cliente.from("foro_respuestas").select("id", { count: "exact", head: true }).eq("estado", "publicada"),
-    cliente.from("foro_preguntas").select("id", { count: "exact", head: true }).eq("estado", "publicada").not("ganadora_id", "is", null),
+    ultimosEnResponder(cliente, (filas ?? []).filter((f) => Number(f.respuestas) > 0).map((f) => Number(f.id))),
   ]);
   const nombreDe = new Map(cats.map((c) => [c.slug, c.nombre]));
 
@@ -117,21 +162,17 @@ export async function listado(categoria: string | null, pagina: number): Promise
     resuelto: f.ganadora_id != null,
     fijado: Boolean(f.fijada),
     yoTambien: Number(f.yo_tambien),
+    ultimoEnResponder: ultimos.get(Number(f.id)) ?? null,
   }));
 
   const total = count ?? hilos.length;
   return {
-    categorias: cats,
     categoria: actual,
+    filtro,
     hilos,
     pagina: n,
     paginas: Math.max(1, Math.ceil(total / HILOS_POR_PAGINA)),
     total,
-    cifras: {
-      preguntas: cats.reduce((n, c) => n + c.hilos, 0),
-      respuestas: cRespuestas.count ?? 0,
-      resueltas: cResueltas.count ?? 0,
-    },
   };
 }
 
@@ -168,9 +209,12 @@ export async function buscar(bruto: unknown): Promise<BusquedaForo> {
   // Otra vez «publicada»: entre buscar y leer, un hilo puede haberse ocultado.
   const [{ data: filas }, cats] = await Promise.all([
     cliente.from("foro_preguntas").select(COLUMNAS_DE_LISTADO).in("id", ids).eq("estado", "publicada"),
-    categorias(cliente),
+    categorias(),
   ]);
-  const quien = await autores(cliente, (filas ?? []).map((f) => f.autor_id as string | null));
+  const [quien, ultimos] = await Promise.all([
+    autores(cliente, (filas ?? []).map((f) => f.autor_id as string | null)),
+    ultimosEnResponder(cliente, (filas ?? []).filter((f) => Number(f.respuestas) > 0).map((f) => Number(f.id))),
+  ]);
   const nombreDe = new Map(cats.map((c) => [c.slug, c.nombre]));
   const porId = new Map((filas ?? []).map((f) => [Number(f.id), f]));
 
@@ -191,6 +235,7 @@ export async function buscar(bruto: unknown): Promise<BusquedaForo> {
       resuelto: f.ganadora_id != null,
       fijado: Boolean(f.fijada),
       yoTambien: Number(f.yo_tambien),
+      ultimoEnResponder: ultimos.get(Number(f.id)) ?? null,
       tituloMarcado: marcar(String(f.titulo), palabras),
     });
   }
@@ -234,6 +279,43 @@ export async function sugerencias(bruto: unknown, modo: "buscar" | "parecidas", 
     });
   }
   return lista;
+}
+
+/**
+ * Para seguir leyendo al acabar un hilo: primero las preguntas que se parecen
+ * a su título y, si faltan, las últimas de su mismo tema. Nunca él mismo.
+ * Si algo falla, ninguna: el hilo se lee igual.
+ */
+export async function preguntasRelacionadas(h: { id: number; titulo: string; categoria: { slug: string; nombre: string } }, cuantas = 4): Promise<HiloSugerido[]> {
+  try {
+    const lista = (await sugerencias(h.titulo, "parecidas", cuantas + 1)).filter((x) => x.id !== h.id).slice(0, cuantas);
+    if (lista.length >= cuantas) return lista;
+    const { data } = await bd()
+      .from("foro_preguntas")
+      .select("id, slug, titulo, respuestas, ganadora_id")
+      .eq("estado", "publicada")
+      .eq("categoria", h.categoria.slug)
+      .neq("id", h.id)
+      .order("ultima_actividad_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(cuantas + lista.length);
+    const ya = new Set(lista.map((x) => x.id));
+    for (const f of data ?? []) {
+      if (lista.length >= cuantas) break;
+      if (ya.has(Number(f.id))) continue;
+      lista.push({
+        id: Number(f.id),
+        slug: String(f.slug),
+        titulo: String(f.titulo),
+        categoria: h.categoria,
+        respuestas: Number(f.respuestas),
+        resuelto: f.ganadora_id != null,
+      });
+    }
+    return lista;
+  } catch {
+    return [];
+  }
 }
 
 /** La lectura de `/api/foro/buscar`: `?q=…&modo=buscar|parecidas`. */
@@ -434,9 +516,9 @@ export async function urlsParaSitemap(): Promise<{ path: string; modificada: str
   }
 }
 
-/** Los temas del foro, en su orden y con su nombre: la portada de la web los enlaza. */
-export async function temasDelForo(): Promise<{ slug: string; nombre: string }[]> {
-  return (await categorias(bd())).map((c) => ({ slug: c.slug, nombre: c.nombre }));
+/** Los temas del foro, en su orden: los enlazan la portada de la web y las pestañas del foro. */
+export async function temasDelForo(): Promise<{ slug: string; nombre: string; hilos: number }[]> {
+  return (await categorias()).map((c) => ({ slug: c.slug, nombre: c.nombre, hilos: c.hilos }));
 }
 
 /**

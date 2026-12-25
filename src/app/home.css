@@ -9,7 +9,7 @@
    ═══════════════════════════════════════════════════════════ */
 
 /* El fondo de toda la portada: el lavanda de la web (globals.css) con los
-   puntos de una libreta, muy suaves, los mismos del menú (menu-movil.css).
+   puntos de una libreta, muy suaves.
    Sin ellos la portada era un lavanda liso de arriba abajo (repaso del
    17-11-2026). Las secciones que pintaban su propio lavanda encima lo sueltan
    aquí, para que los puntos corran seguidos de una a otra. */
@@ -597,10 +597,8 @@
   font-weight: 900;
 }
 
-.gh-empezar {
-  z-index: 2;
-  margin-top: 0.35rem;
-}
+.gh-nueva-pie { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-top: 0.35rem; }
+.gh-nueva-pie .gh-empezar { flex: 1; }
 
 /* En el ordenador, las dos columnas acaban a la misma altura (pedido por el
    admin el 18-11-2026): la guía grande se estira hasta la de los seis mazos
@@ -608,7 +606,7 @@
 @media (min-width: 961px) {
   .gh-mesa { align-items: stretch; }
   .gh-nueva-cuerpo { flex: 1; }
-  .gh-empezar { margin-top: auto; }
+  .gh-nueva-pie { margin-top: auto; }
 }
 
 /* El pósit «¡Nueva!» (sistema.html, «Etiquetas, notas y pegatinas»). */

@@ -80,11 +80,8 @@ html:has(.trading-journal) {
 :where(.trading-journal) .tone-win { --tone: var(--sube); color: var(--tone); }
 :where(.trading-journal) .tone-loss { --tone: var(--baja); color: var(--tone); }
 :where(.trading-journal) .tone-be { --tone: var(--tinta-2); color: var(--tone); }
-
-.trading-journal .muted { color: var(--tinta-2); }
 .trading-journal .strong { font-weight: 800; }
 .trading-journal .cap { text-transform: capitalize; }
-.trading-journal .nowrap { white-space: nowrap; }
 .trading-journal .num { text-align: right; }
 
 /* ── La vista abierta ── */
@@ -115,13 +112,6 @@ html:has(.trading-journal) {
   border-radius: 28px;
   background: var(--papel);
   box-shadow: 0 6px 0 var(--gris-o);
-}
-
-/* Papel de cuaderno: renglones azules muy suaves. Solo donde se escribe. */
-.dj-hoja--rayada {
-  background:
-    repeating-linear-gradient(180deg, transparent 0 33px, var(--azul-s) 33px 35px) 0 18px / 100% auto,
-    var(--papel);
 }
 
 /* Una hoja de su tono suave, sin canto: para lo que va DENTRO de otra hoja. */
@@ -197,12 +187,6 @@ html:has(.trading-journal) {
 }
 
 .dj-chip--azul { --c-s: var(--azul-s); --c-o: var(--azul-o); }
-.dj-chip--menta { --c-s: var(--menta-s); --c-o: var(--menta-o); }
-.dj-chip--lila { --c-s: var(--lila-s); --c-o: var(--lila-o); }
-.dj-chip--amarillo { --c-s: var(--amarillo-s); --c-o: #7a5d00; }
-.dj-chip--coral { --c-s: var(--coral-s); --c-o: var(--coral-o); }
-.dj-chip--cielo { --c-s: var(--cielo-s); --c-o: var(--cielo-o); }
-.dj-chip--naranja { --c-s: var(--naranja-s); --c-o: var(--naranja-o); }
 /* Un chip con una cifra con signo: su tono suave. */
 .dj-chip.tone-win { --c-s: color-mix(in srgb, var(--sube) 13%, #fff); --c-o: var(--sube); }
 .dj-chip.tone-loss { --c-s: color-mix(in srgb, var(--baja) 12%, #fff); --c-o: var(--baja); }
@@ -225,52 +209,6 @@ html:has(.trading-journal) {
 /* Long en verde y short en rojo, siempre (pedido por el admin el 30-11-2026). */
 .dj-dir.is-long { background: color-mix(in srgb, var(--sube) 14%, #fff); color: color-mix(in srgb, var(--sube) 80%, var(--tinta)); }
 .dj-dir.is-short { background: color-mix(in srgb, var(--baja) 12%, #fff); color: color-mix(in srgb, var(--baja) 85%, var(--tinta)); }
-
-/* Pósit: lo nuevo o lo importante. */
-.dj-posit {
-  display: inline-block;
-  padding: 6px 12px;
-  background: var(--amarillo);
-  color: var(--tinta);
-  font-family: var(--letra-mano);
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.1;
-  transform: rotate(-3deg);
-  box-shadow: 0 8px 12px -8px rgba(0, 0, 0, 0.4);
-}
-
-/* Pegatina: los logros. --c el color, --g el giro. */
-.dj-pegatina {
-  --c: var(--amarillo);
-  --t: var(--tinta);
-  --g: 8deg;
-  display: grid;
-  place-items: center;
-  width: 92px;
-  height: 92px;
-  flex: none;
-  padding: 8px;
-  border: 4px solid #fff;
-  border-radius: 50%;
-  background: var(--c);
-  color: var(--t);
-  font-size: 12px;
-  font-weight: 900;
-  line-height: 1.1;
-  text-align: center;
-  text-transform: uppercase;
-  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.35);
-  transform: rotate(var(--g));
-}
-
-.dj-pegatina.is-apagada {
-  --c: var(--gris);
-  --t: var(--tinta-3);
-  box-shadow: none;
-  border-style: dashed;
-  border-color: var(--gris-o);
-}
 
 /* ── Barra de progreso: gruesa, con relieve, se llena con rebote ── */
 .dj-barra {
@@ -326,7 +264,6 @@ html:has(.trading-journal) {
   color: var(--coral-o);
 }
 
-.dj-input,
 .trading-journal :is(input[type="text"], input[type="number"], input[type="search"], input[type="email"], input:not([type]), textarea) {
   width: 100%;
   min-width: 0;
@@ -346,7 +283,6 @@ html:has(.trading-journal) {
 .trading-journal textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
 .trading-journal :is(input, textarea)::placeholder { color: var(--tinta-3); font-weight: 600; }
 
-.dj-input:focus,
 .trading-journal :is(input[type="text"], input[type="number"], input[type="search"], input[type="email"], input:not([type]), textarea):focus {
   border-color: var(--azul);
   box-shadow: 0 0 0 5px var(--azul-s);
@@ -358,23 +294,6 @@ html:has(.trading-journal) {
 .trading-journal input[type="number"]::-webkit-inner-spin-button,
 .trading-journal input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .trading-journal input[type="number"] { -moz-appearance: textfield; }
-
-/* El buscador: la lupa dentro del campo. */
-.dj-buscar {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-
-.dj-buscar > svg {
-  position: absolute;
-  left: 14px;
-  color: var(--tinta-3);
-  pointer-events: none;
-}
-
-.trading-journal .dj-buscar input { padding: 10px 14px 10px 38px; font-size: 16px; }
 
 /* ── Avisos (sistema.html, «Avisos») ── */
 .dj-aviso {
@@ -412,10 +331,6 @@ html:has(.trading-journal) {
   font-size: 17px;
   font-weight: 800;
 }
-
-.dj-aviso--ok { --c: var(--menta); --c-o: var(--menta-o); --c-s: var(--menta-s); }
-.dj-aviso--riesgo { --c: var(--amarillo); --c-o: #7a5d00; --c-s: var(--amarillo-s); }
-.dj-aviso--riesgo .ic { background: var(--amarillo-o); }
 .dj-aviso--error { --c: var(--coral); --c-o: var(--coral-o); --c-s: var(--coral-s); }
 .dj-aviso--peq { gap: 10px; padding: 10px 14px; border-width: 2px; border-radius: 14px; font-size: 14px; }
 .dj-aviso--peq .ic { width: 26px; height: 26px; border-radius: 9px; font-size: 13px; }
@@ -462,19 +377,6 @@ html:has(.trading-journal) {
 /* Tecla que no grita: minúsculas, para opciones dentro de un bloque. */
 .trading-journal .tecla.dj-llana,
 .dj-llana.tecla { text-transform: none; letter-spacing: 0; }
-
-/* La tecla del atajo de teclado, dentro de un botón. */
-.dj-kbd {
-  display: inline-grid;
-  place-items: center;
-  min-width: 24px;
-  height: 24px;
-  padding: 0 5px;
-  border-radius: 7px;
-  background: rgba(255, 255, 255, 0.28);
-  font: 900 12px var(--letra-texto);
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
-}
 
 /* ── Selector de opciones (TjSegmented): una fila de teclas ── */
 .dj-seg {
@@ -725,11 +627,6 @@ html:has(.trading-journal) {
   .dj-ventana { animation: none; }
   .dj-info-pop,
   .dj-select-flecha { transition: none; }
-}
-
-/* En táctil no hay teclado físico: fuera los atajos («N»). */
-@media (hover: none) {
-  .dj-kbd { display: none; }
 }
 
 @media (max-width: 560px) {

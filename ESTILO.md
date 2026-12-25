@@ -37,14 +37,6 @@ deja de ser un equilibrio y pasa a ser una mezcla):
   contraste AA (4,5:1): naranja `#a65000`, menta `#137a52`, coral `#bb3550`, cielo `#0e709b`,
   amarillo `#866500`.
 
-  **La barra de arriba** (17-11-2026, pedido por el admin: «que no se vea todo tan igual»): cada
-  botón va en reposo en el tono suave de su color, con el texto en su lateral `-o`. Cursos lila,
-  Portfolio menta, Diario azul, Foro coral, Instagram lila, YouTube amarillo, altavoz cielo, tu
-  tarjeta naranja y menú menta. La pieza de la página en la que estás sigue siendo la tecla de su
-  color base. Detalle en `src/components/site-nav.css`.
-  En la barra, Cursos tira a rosa violeta y el Diario a azul cielo, y van en una cápsula lavanda
-  más ancha con borde fino: lila y azul puros se confundían ahí (17-11-2026).
-
   **La portada** (repaso del 17-11-2026): el fondo lleva los puntos de una libreta, muy suaves (los
   mismos del menú), en vez del lavanda liso. El hero tiene tres formas planas de la paleta detrás de
   las tarjetas y, debajo, **el índice del cuaderno**: una pestaña por sección, con su color, su cifra
@@ -59,7 +51,7 @@ deja de ser un equilibrio y pasa a ser una mezcla):
   Fraunces), Nunito (texto y botones, 600-900), Caveat (notas a mano, con moderación: una o dos por sección).
   **🔴 Las letras se cambian en un solo archivo, [`src/lib/letras.ts`](./src/lib/letras.ts)**, y cambian en
   toda la web a la vez; las instrucciones están arriba del archivo. En el CSS nunca se nombra una fuente:
-  `var(--letra-titular)`, `var(--letra-texto)` o `var(--letra-mano)`. `npm run check` lo vigila. El
+  `var(--letra-titular)`, `var(--letra-texto)`, `var(--letra-mano)` o `var(--letra-foro)` (solo el texto de los posts del foro: siempre en cursiva y fino). `npm run check` lo vigila. El
   certificado de los cursos conserva Fraunces a propósito (`--letra-certificado`): ya hay descargados.
 - **🔴 TODOS los botones de la web son TECLAS** (pedido por el admin el 17-11-2026: «esa sensación de
   teclado súper satisfactorio»). Sin excepción: CTA, formularios, quiz, paginación, menús, admin.
@@ -75,16 +67,15 @@ deja de ser un equilibrio y pasa a ser una mezcla):
     de fondo) y `soltar`, más flojo, al subir; si el dedo se va fuera, sube callada. Se queda hundida
     **al menos 110 ms**, para que un toque rápido con el dedo también se vea entero, y al subir
     rebota un pelo más grande y asienta. Con Intro (y Espacio en un botón) hace lo mismo.
-- **El menú se abre como un cuaderno** (17-11-2026, `menu-movil.css`, «La apertura»): la hoja se
-  despliega en círculo desde el botón, las filas se reparten como tarjetas (ladeadas, se pasan y
-  asientan), cada icono salta, las notas a mano se escriben solas y el panel de la cuenta entra por
-  la derecha como una hoja suelta. Al cerrar, todo se recoge hacia el botón en 0,32 s. En el ordenador
-  va un 40 % más pausado (0,85 s al abrir, 0,44 s al cerrar). **El menú nunca tiene scroll**: se
-  compacta y, si aun así no cabe, `.mm-hoja` se escala con `zoom` hasta caber (BlogMobileMenu).
-- **El desplegable de tu cuenta es una ficha de alumno** (17-11-2026): cabecera naranja suave con
-  «¡hola de nuevo!» a mano, filas con su icono de color (dashboard cielo, perfil menta, admin lila,
-  salir coral) y un pico que apunta a la tarjeta; se despliega como una hoja que cae y se pliega al
-  cerrar. La cuenta del menú grande usa el mismo diseño.
+- **El menú** (`MenuIndice.tsx`, `menu-indice.css`; rehecho el 24-12-2026) es el mismo en el ordenador y en
+  el móvil: azul noche a pantalla completa, los apartados en dos grupos (Gratis y Premium), el buscador
+  y el registro. En un iPhone normal cabe entero, sin desplazar.
+- **🔴 La barra de arriba es una sola, la misma en toda la web** (`SiteNav.tsx`, `site-nav.css`; rehecha el
+  24-12-2026, pedido por el admin): azul noche, los enlaces en texto blanco (en amarillo, la sección en
+  la que estás), los controles como iconos sueltos y «Entrar» en blanco. Sin cajas, colores por sección
+  ni contornos. En el móvil: el logo, «Entrar» o tu foto, y el menú. No se hacen variantes por página.
+- **El desplegable de tu cuenta** (`NavSaludo.tsx`; 24-12-2026), en el mismo azul: tu nombre, tu plan y los
+  enlaces en texto, sin iconos.
 - **🔴 Todas las tarjetas que giran usan el mismo giro** (17-11-2026): `useGiro` + `giro.css`
   (`src/components/cuaderno/`). Con el ratón encima se levanta y se ladea, pero NO gira (antes giraba
   al pasar el ratón y el clic la devolvía al sitio); al pulsar se hunde; al soltar se da la vuelta
@@ -126,9 +117,9 @@ deja de ser un equilibrio y pasa a ser una mezcla):
 ## 🔴 Las marcas de estudio en TODOS los textos explicativos (decidido el 17-11-2026)
 
 El admin, tras ver la guía de Ethereum: «aplícalo a todas y marca esto como estilo para todos los
-textos explicativos de la web». Cada texto que explica algo (guías, fichas del diccionario,
+textos explicativos de la web». Cada texto que explica algo (fichas del diccionario,
 lecciones y fichas de los cursos) tiene que parecer **el cuaderno de alguien que lo ha estudiado a
-fondo**: lo importante marcado, lo demás limpio. La referencia es `src/app/guias/ethereum/`.
+fondo**: lo importante marcado, lo demás limpio.
 
 - **Nunca se cambia una palabra del texto.** Las marcas son SVG que se pintan encima en el navegador
   (no las ven Google ni los lectores de pantalla) o envoltorios `<span>`/`<Anotacion>` alrededor de
@@ -152,7 +143,7 @@ fondo**: lo importante marcado, lo demás limpio. La referencia es `src/app/guia
 - **Pósits** (`Postit`): las cajas de nota, aviso o dato curioso que YA existen se convierten en pósit
   (amarillo nota o dato, coral riesgo, menta lo que está bien). Mismo texto, palabra por palabra. 🔴 **Siempre justo
   debajo del párrafo que comentan y a lo ANCHO del texto**, en escritorio y en el móvil; nunca en una
-  columna al margen, estrechos y altos (decidido por el admin el 30-11-2026; lo pone `guias.css`).
+  columna al margen, estrechos y altos (decidido por el admin el 30-11-2026).
 - **Moderación**: como mucho 2-3 trazos animados por pantalla; el resto aparece ya dibujado
   (`animar={false}`). Se dibujan al entrar en pantalla, una vez. Con «reducir movimiento», quietos.
 - **🔴 Se dibujan cuando la persona los VE, no cuando rozan la pantalla** (pedido por el admin el
@@ -163,8 +154,8 @@ fondo**: lo importante marcado, lo demás limpio. La referencia es `src/app/guia
   pestaña esté delante y a que hayan cargado las fuentes.
 - Piezas en `src/components/cuaderno/`: `Anotacion`, `SimboloEstudio` (+ `Llave`), `TrazoVisible`,
   `Postit`, `colores.ts`. Referencia visual en `disenos/sistema.html`.
-- **Todo texto explicativo NUEVO** (guía, ficha, lección) se escribe ya con sus marcas.
-- **En las guías, el marco de cada sección es `GuiaSeccion`** (color por sección, número, «En una línea», garabatos al margen y pegatina; cada guía lleva entre 2 y 4, mejor nuevas o en otra postura que repetidas) y las tarjetas van en pasteles distintos con `gbc-pasteles`, nunca en blanco puro. Aprobado el 03-12-2026; las reglas, en `/admin/guias-instrucciones` § «Diseño».
+- **Todo texto explicativo NUEVO** (ficha, lección) se escribe ya con sus marcas.
+- **Las guías ya no llevan estas marcas** (diciembre de 2026): tienen su propio diseño, «Capítulos a color», recto y sin trazos ni pósits, que sale entero de `src/app/guias/guias.css` y `src/components/guias/`. Sus reglas, en `/admin/guias-instrucciones` § «Diseño». Lo de este apartado vale para el diccionario y los cursos.
 
 ## Las librerías del estilo
 
@@ -175,7 +166,7 @@ metas otra que haga lo mismo.** Cualquier componente que las use es de cliente (
 |---|---|---|
 | `rough-notation` | Los gestos de rotulador y boli sobre el texto: subrayado (`underline`), marcador (`highlight`), rodear (`circle`), recuadro (`box`), con su animación al aparecer. **Sin tachado** (`strike-through`): retirado el 30-11-2026; para un error, `underline` coral con `error` | La forma de la I. Anotar **al entrar en pantalla** (IntersectionObserver), una vez. Con «reducir movimiento», `animate: false`. El `.fluor` de CSS sigue valiendo para titulares fijos que no necesitan animarse |
 | `roughjs` | Dibujar formas «a mano» en SVG o canvas: flechas, cajas, el trazo del camino de los cursos, gráficas esbozadas en guías | Fijar `seed` para que el dibujo no cambie en cada render (y no haya desajuste de hidratación: dibujar en `useEffect`) |
-| `framer-motion` (ya estaba) | Tarjetas que giran, la barra de progreso que se llena, los nodos del camino, transiciones entre pasos | Ya lo usa la barra de navegación (`layoutId`) |
+| `framer-motion` (ya estaba) | Tarjetas que giran, la barra de progreso que se llena, los nodos del camino, transiciones entre pasos | — |
 | `canvas-confetti` (ya estaba) | La celebración: aprobar un examen, terminar una guía, conseguir un logro | Solo en momentos ganados, nunca de adorno. Respeta «reducir movimiento» (`disableForReducedMotion: true`) |
 
 Los botones-tecla, el fondo y la rotación de las tarjetas son **CSS puro**: no necesitan librería y van
@@ -224,17 +215,10 @@ Lo que no suena: pasar el ratón por encima, hacer scroll, escribir en un campo 
 pase sola sin que la persona haya hecho nada.
 
 - **Vienen ENCENDIDOS por defecto** (lo decidió el admin el 17-11-2026). Por eso el interruptor para
-  silenciarlos tiene que estar **siempre a mano y a la vista**, y la elección se recuerda. Desde el
-  17-11-2026 es **una etiqueta que cuelga de la barra con una cuerda trenzada color yute, que sale directamente del borde de la barra, debajo de la marca**: se mece
-  despacio y da un balanceo de péndulo al pulsarla. **Encendido es naranja pastel** (las ondas
-  del altavoz laten); **apagado, gris**, tachado y quieta. **Al pulsarla no sale
-  ningún aviso** (quitado el 24-12-2026, pedido por el admin): lo dice el icono. La barra reserva debajo su hueco (56 px), así
-  que nunca tapa la página (`site-nav.css`, `.nav-sonido`). **En el móvil solo cuelga en la portada**: en cualquier
-  otra página y con el menú abierto no se ve, y el altavoz está dentro del menú, junto al buscador
-  (`SonidoColgante.tsx`).
-- **La barra del móvil es simétrica** (17-11-2026, el admin es perfeccionista con esto): el mismo
-  margen a izquierda y derecha (18 px; 14 px a 360 y 12 px a 320), el mismo hueco entre todos los
-  botones (12 px; 8 px a 360 o menos) y todos con el mismo alto (34 px por debajo de 480). Volumen bajo de serie: que no asuste a quien entra desde el trabajo.
+  silenciarlos tiene que estar **siempre a mano y a la vista**, y la elección se recuerda. Es una
+  tecla pequeña: en la barra, con los demás iconos, en el ordenador, y al pie del menú en el móvil. **Al pulsarla no sale ningún aviso** (quitado el
+  24-12-2026, pedido por el admin): lo dice el icono.
+- Volumen bajo de serie: que no asuste a quien entra desde el trabajo.
 - Nunca es la única respuesta: todo lo que suena también se ve (la tecla se hunde, el aviso aparece).
   En iPhone, con el interruptor de silencio puesto, no suena nada.
 - Los sonidos tienen que ser propios o con licencia que permita usarlos en una web comercial
@@ -251,8 +235,7 @@ dibujante. Lo pidió el admin el 17-11-2026: «para siempre respetar el mismo ar
 
 - `public/anuncios/*-pegatina.webp` (30-11-2026): las cuatro de los anuncios de las guías (cuaderno
   graduado, cerdito con su cartera, caja regalo de Premium y cuaderno con velas).
-- `public/cuaderno/cohete-pegatina.webp`: un cohete kawaii que despega entre estrellas, junto a «Mejora
-  como trader» en el menú del móvil (`MenuGarabatos.tsx`, `.mm-cohete`).
+- `public/cuaderno/cohete-pegatina.webp`: un cohete kawaii que despega entre estrellas (hoy sin usar).
 
 **El prompt base**: se copia entero y se rellenan los dos huecos entre corchetes.
 

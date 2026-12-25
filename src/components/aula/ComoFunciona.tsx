@@ -1,9 +1,9 @@
 import { BookOpen, CalendarClock, ClipboardCheck, Award } from "lucide-react";
 
 /**
- * «Cómo funciona un curso», en cuatro pasos. Solo los datos: los pinta
- * `PasosCurso` (src/app/cursos/PasosCurso.tsx), en el catálogo y en la ficha
- * de cada curso. Describe lo que hace el aula DE VERDAD (`cursos-progreso.ts`):
+ * «Cómo funciona un curso», en cuatro pasos. Solo los datos: los pintan el
+ * catálogo (src/app/cursos/page.tsx) y la ficha de cada curso (FichaCurso.tsx).
+ * Describe lo que hace el aula DE VERDAD (`cursos-progreso.ts`):
  * si cambia una regla, se cambia aquí también, o la página promete otra cosa.
  */
 export const PASOS = [

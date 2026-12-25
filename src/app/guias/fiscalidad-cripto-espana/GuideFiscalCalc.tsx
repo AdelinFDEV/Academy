@@ -1,8 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Calculator } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
+import Practica from "@/components/guias/Practica";
 
 /** Escala estatal de la base liquidable del ahorro vigente desde el 1 de enero de 2025 (Ley 7/2024). */
 const BRACKETS = [
@@ -36,17 +36,11 @@ export default function GuideFiscalCalc() {
   }, [gain]);
 
   return (
-    <div className="fisc-calc">
-      <div className="fisc-sim-head">
-        <Calculator size={18} />
-        <div>
-          <div className="fisc-sim-title">Calculadora de la base del ahorro</div>
-          <div className="fisc-sim-sub">
+    <Practica titulo="Calculadora de la base del ahorro" hoja>
+      <p className="fisc-sim-sub">
             Introduce tu ganancia neta del año y mira cómo se reparte por tramos.
             Escala estatal vigente desde 2025.
-          </div>
-        </div>
-      </div>
+          </p>
 
       <div className="fisc-calc-input-wrap">
         <label className="fisc-control">
@@ -66,16 +60,15 @@ export default function GuideFiscalCalc() {
         </label>
         <div className="fisc-presets">
           {PRESETS.map((p) => (
-            <Tecla
+            <BotonGuia
               key={p}
-              tamano="peq"
-              color={gain === p ? "cielo" : "blanca"}
+              tipo="opcion"
               aria-pressed={gain === p}
               className="fisc-preset"
               onClick={() => setGain(p)}
             >
               {eur(p)}
-            </Tecla>
+            </BotonGuia>
           ))}
         </div>
       </div>
@@ -140,6 +133,6 @@ export default function GuideFiscalCalc() {
         Cálculo orientativo sobre la escala estatal. El tipo final puede variar según tu comunidad autónoma
         y el resto de rentas del ahorro (dividendos, intereses, staking) que integren la misma base.
       </p>
-    </div>
+    </Practica>
   );
 }

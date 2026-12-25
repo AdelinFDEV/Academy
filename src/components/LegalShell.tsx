@@ -2,14 +2,46 @@ import Link from "next/link";
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import Footer from "@/components/Footer";
 import IndiceLegal, { type ApartadoLegal } from "@/components/IndiceLegal";
-import InterruptorSonido from "@/components/cuaderno/InterruptorSonido";
-// La barra de las páginas legales es la misma tira de papel que la de
-// SiteNav, solo con la marca y el altavoz: su CSS vive en site-nav.css.
-import "./site-nav.css";
+import SiteNav from "@/components/SiteNav";
+import { createClient } from "@/lib/supabase/server";
+import "@/components/pub/pub.css";
 import "./legal-shell.css";
 
-import MarcaLogo from "@/components/MarcaLogo";
+/**
+ * Los tres documentos legales. De aquí salen el conmutador del hero y el
+ * cierre («los otros dos»): una sola lista, para que al añadir un cuarto no
+ * haya que acordarse de enlazarlo en cada página. El resumen dice qué hay
+ * dentro, con los títulos de sus propios apartados; no es texto legal.
+ */
+const DOCUMENTOS = [
+  {
+    ruta: "/aviso-legal",
+    corto: "Aviso legal",
+    titulo: "Aviso Legal",
+    resumen: "Quién es el titular, las condiciones de uso, la suscripción y la advertencia de riesgo.",
+    leer: "Leer el aviso legal",
+  },
+  {
+    ruta: "/privacidad",
+    corto: "Privacidad",
+    titulo: "Política de Privacidad",
+    resumen: "Qué datos tratamos y para qué, con quién se comparten, cuánto se conservan y qué derechos tienes.",
+    leer: "Leer la política de privacidad",
+  },
+  {
+    ruta: "/cookies",
+    corto: "Cookies",
+    titulo: "Política de Cookies",
+    resumen: "Qué cookies y almacenamiento usa el sitio, cuáles necesitan tu permiso y cómo retirarlo.",
+    leer: "Leer la política de cookies",
+  },
+] as const;
+
+type RutaLegal = (typeof DOCUMENTOS)[number]["ruta"];
+
 interface Props {
+  /** La página que lo monta: marca su documento en el conmutador. */
+  ruta: RutaLegal;
   title: string;
   lastUpdated: string;
   children: ReactNode;
@@ -26,8 +58,8 @@ function textoDe(nodo: ReactNode): string {
 }
 
 /**
- * En el móvil, las tablas legales pasan a fichas (legal-shell.css): cada fila
- * una tarjeta y cada dato con el nombre de su columna delante. Ese nombre se
+ * En el móvil, las tablas legales pasan a filas (legal-shell.css): cada fila
+ * un bloque y cada dato con el nombre de su columna delante. Ese nombre se
  * copia aquí, en el servidor, de la cabecera de la tabla a cada celda
  * (`data-label`): así nadie tiene que escribirlo dos veces en las páginas.
  * Solo recorre elementos HTML, nunca componentes, y no cambia ningún texto.
@@ -68,77 +100,139 @@ function etiquetarTablas(nodo: ReactNode): ReactNode {
 }
 
 /**
- * Las páginas legales (aviso legal, privacidad, cookies) con el estilo
- * «Cuaderno de estudio» (17-11-2026): una hoja de cuaderno sobre el fondo
- * lavanda, con su margen, y al lado un índice de teclas que lleva a cada
- * apartado.
- *
  * El índice se saca del propio texto, en el servidor: cada `<section>` hija
  * cuyo primer `<h2>` empieza por «N. » es un apartado. Así no hay una segunda
  * lista de títulos que se desincronice, y el índice sale en el HTML.
- * El texto legal no se toca aquí: solo cómo se ve (el marco es RUMANO,
- * PLATAFORMA.md; los datos, en src/lib/legal.ts).
+ *
+ * De paso, cada apartado se reparte en dos piezas para la rejilla de
+ * legal-shell.css: su `<h2>` (con el número en su propio `<span>`, para
+ * pintarlo aparte) y, en un `<div className="lg-texto">`, todo lo demás. Las
+ * letras son las mismas y en el mismo orden: «1. Datos identificativos…» se
+ * sigue leyendo igual. El texto legal no se toca aquí, solo cómo se ve (el
+ * marco es RUMANO, PLATAFORMA.md; los datos, en src/lib/legal.ts).
  */
 function leerApartados(children: ReactNode): { apartados: ApartadoLegal[]; cuerpo: ReactNode } {
   const apartados: ApartadoLegal[] = [];
 
   const cuerpo = Children.map(children, (hijo) => {
     if (!isValidElement<ConHijos>(hijo) || hijo.type !== "section") return hijo;
-    const titulo = Children.toArray(hijo.props.children).find(
-      (n): n is ReactElement<ConHijos> => isValidElement<ConHijos>(n) && n.type === "h2",
-    );
+    const partes = Children.toArray(hijo.props.children);
+    const titulo = partes.find((n): n is ReactElement<ConHijos> => isValidElement<ConHijos>(n) && n.type === "h2");
     const texto = titulo && typeof titulo.props.children === "string" ? titulo.props.children : null;
     const m = texto?.match(/^(\d+)\.\s*(.+)$/);
-    if (!m) return hijo;
+    if (!titulo || !m) return hijo;
     const id = hijo.props.id ?? `apartado-${m[1]}`;
     apartados.push({ id, numero: m[1], titulo: m[2] });
-    return cloneElement(hijo, { id });
+    return cloneElement(hijo, {
+      id,
+      children: [
+        cloneElement(titulo, {
+          key: "titulo",
+          children: [<span key="n" className="lg-num">{m[1]}.</span>, " ", m[2]],
+        }),
+        <div key="texto" className="lg-texto">{partes.filter((n) => n !== titulo)}</div>,
+      ],
+    });
   });
 
   return { apartados, cuerpo: etiquetarTablas(cuerpo) };
 }
 
-/** «Política de Privacidad» → «Política de» + «Privacidad» con rotulador. */
+/** «Política de Privacidad» → «Política de » + «Privacidad», que va en color. */
 function partirTitulo(title: string): [string, string] {
   const corte = title.lastIndexOf(" ");
   return corte === -1 ? ["", title] : [title.slice(0, corte + 1), title.slice(corte + 1)];
 }
 
-export default function LegalShell({ title, lastUpdated, children }: Props) {
+/**
+ * Las páginas legales (aviso legal, privacidad, cookies), en el estilo de las
+ * páginas públicas (25-12-2026, ESTILO-PUBLICO.md). Son para LEER y para
+ * encontrar un apartado, así que van de arriba abajo en este orden:
+ *
+ *   1. El hero, en tinta y corto: el título, la fecha y el paso a los otros
+ *      dos documentos.
+ *   2. El índice, sobre lila. No se queda fijo al bajar (el admin rechazó lo
+ *      anclado): por eso al final del texto hay un «Volver al índice».
+ *   3. El texto, sobre blanco: cada apartado con su número y su título a la
+ *      izquierda y, a la derecha, el texto con una medida cómoda de leer.
+ *   4. Los otros dos documentos.
+ *
+ * Sin llamadas a registrarse: aquí no tocan (el pie ya lleva la suya).
+ */
+export default async function LegalShell({ ruta, title, lastUpdated, children }: Props) {
   const { apartados, cuerpo } = leerApartados(children);
   const [inicio, final] = partirTitulo(title);
+  const { data: { user } } = await (await createClient()).auth.getUser();
+  const otros = DOCUMENTOS.filter((d) => d.ruta !== ruta);
 
   return (
-    <div className="lg">
-      <nav className="blog-nav">
-        <Link href="/" className="blog-brand">
-          <MarcaLogo prioridad />
-        </Link>
-        {/* El altavoz, también aquí: los sonidos vienen encendidos y
-            silenciarlos tiene que estar a mano en todas las páginas. */}
-        <div className="blog-nav-end">
-          <span className="nav-sonido">
-            <InterruptorSonido />
-          </span>
-        </div>
-      </nav>
+    <div className="blog-page pb">
+      <SiteNav user={!!user} />
 
-      <main className="lg-main">
-        <header className="lg-cabecera">
-          <p className="lg-marca">AdelinBTC Academy</p>
-          <h1 className="lg-titulo">
-            {inicio}
-            <span className="fluor">{final}</span>
-          </h1>
-          <p className="lg-fecha">Última actualización: {lastUpdated}</p>
-        </header>
+      <main className="pb-main lg">
+        {/* ══ 1 · El hero ══ */}
+        <section className="pb-franja pb-franja--tinta pb-franja--hero">
+          <div className="pb-in lg-hero">
+            <div>
+              <h1 className="pb-h1 lg-h1">
+                {inicio}
+                <span className="pb-color">{final}</span>
+              </h1>
+              {/* La fecha no se parte: si no cabe, baja entera a su línea. */}
+              <p className="lg-fecha">Última actualización: <span>{lastUpdated}</span></p>
+            </div>
 
-        <div className={`lg-rejilla${apartados.length ? "" : " lg-rejilla--sola"}`}>
-          {apartados.length > 0 && <IndiceLegal apartados={apartados} />}
-          <article className="lg-hoja">
-            <div className="lg-cuerpo">{cuerpo}</div>
-          </article>
-        </div>
+            <nav className="lg-docs" aria-label="Documentos legales">
+              <ul>
+                {DOCUMENTOS.map((d) => (
+                  <li key={d.ruta}>
+                    <Link href={d.ruta} aria-current={d.ruta === ruta ? "page" : undefined}>{d.corto}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </section>
+
+        {/* ══ 2 · El índice ══ */}
+        {apartados.length > 0 && (
+          <section className="pb-franja pb-franja--lila lg-franja-indice">
+            <div className="pb-in">
+              <IndiceLegal apartados={apartados} />
+            </div>
+          </section>
+        )}
+
+        {/* ══ 3 · El texto ══ */}
+        <section className="pb-franja">
+          <div className="pb-in">
+            <article className="lg-cuerpo">{cuerpo}</article>
+            {apartados.length > 0 && (
+              <p className="lg-volver">
+                <a href="#lg-indice" className="pb-enlace">Volver al índice</a>
+              </p>
+            )}
+          </div>
+        </section>
+
+        {/* ══ 4 · Los otros dos documentos ══ */}
+        <section className="pb-franja pb-franja--lila" aria-labelledby="lg-otros-titulo">
+          <div className="pb-in">
+            <h2 id="lg-otros-titulo" className="pb-h2">
+              Los otros <span className="pb-color">documentos legales</span>
+            </h2>
+            <ul className="lg-otros">
+              {otros.map((d) => (
+                <li key={d.ruta}>
+                  <h3 className="pb-h3"><Link href={d.ruta}>{d.titulo}</Link></h3>
+                  <p>{d.resumen}</p>
+                  {/* Va pintado: el enlace del título cubre la pieza entera. */}
+                  <span className="lg-otros-ir" aria-hidden="true">{d.leer}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
       </main>
 
       <Footer />

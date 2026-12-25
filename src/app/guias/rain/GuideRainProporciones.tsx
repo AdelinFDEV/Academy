@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 
 /**
  * Las proporciones que dicen si las cifras de un token se sostienen: precio,
@@ -72,9 +72,9 @@ export default function GuideRainProporciones() {
     <div className="rain-prop">
       <div className="rain-prop-cab">
         <p className="rain-prop-ayuda">Pon las cifras de cualquier token</p>
-        <Tecla color="blanca" tamano="peq" onClick={() => setV(INICIAL)}>
+        <BotonGuia tipo="opcion" onClick={() => setV(INICIAL)}>
           <RotateCcw size={15} aria-hidden="true" /> Datos de Rain
-        </Tecla>
+        </BotonGuia>
       </div>
 
       <div className="rain-prop-campos">

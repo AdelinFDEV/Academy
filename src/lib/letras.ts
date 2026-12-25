@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, Caveat, Fraunces, Nunito } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, Fraunces, Newsreader, Nunito } from "next/font/google";
 
 /**
  * ═══ LAS LETRAS DE TODA LA WEB — SE CAMBIAN AQUÍ Y SOLO AQUÍ ═══
@@ -61,5 +61,20 @@ const certificado = Fraunces({
   preload: false,
 });
 
-/** Las clases que ponen las cuatro variables en `<html>` (layout.tsx). */
-export const CLASES_LETRAS = [titular, texto, mano, certificado].map((f) => f.variable).join(" ");
+/**
+ * EL TEXTO DE LOS POSTS DEL FORO: siempre en cursiva y más fino, para que se
+ * distinga de lo que escribe la academia (24-12-2026, pedido por el admin).
+ * Quien publica puede usar negrita y listas, pero no cambiar la letra: es solo
+ * cursiva, así que también la negrita lo es.
+ */
+const foro = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: "italic",
+  variable: "--fuente-foro",
+  display: "swap",
+  preload: false,
+});
+
+/** Las clases que ponen las cinco variables en `<html>` (layout.tsx). */
+export const CLASES_LETRAS = [titular, texto, mano, certificado, foro].map((f) => f.variable).join(" ");

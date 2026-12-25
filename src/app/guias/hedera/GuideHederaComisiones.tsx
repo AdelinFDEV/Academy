@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 
 /**
  * Cuánto cuestan N operaciones en Hedera. Las tarifas están fijadas en dólares
@@ -73,9 +73,9 @@ export default function GuideHederaComisiones() {
           <input id="hbar-cantidad" inputMode="numeric" autoComplete="off" value={cantidad} onChange={(e) => setCantidad(e.target.value)} />
           <div className="hbar-calc-atajos" role="group" aria-label="Cantidades rápidas">
             {CANTIDADES.map((c) => (
-              <Tecla key={c} tamano="peq" color={n === c ? "cielo" : "blanca"} aria-pressed={n === c} onClick={() => setCantidad(String(c))}>
+              <BotonGuia key={c} tipo="opcion" aria-pressed={n === c} onClick={() => setCantidad(String(c))}>
                 {c.toLocaleString("es-ES")}
-              </Tecla>
+              </BotonGuia>
             ))}
           </div>
         </div>

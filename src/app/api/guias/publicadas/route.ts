@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { BORRADORES } from "@/lib/guides";
+import { BORRADORES, type GuideMeta } from "@/lib/guides";
 import { borradoresPublicados } from "@/lib/guiasVisibles";
 
 export const runtime = "nodejs";
@@ -14,6 +14,11 @@ export interface GuiaBuscador {
   gancho?: string;
   color: string;
   tags: string[];
+  /** Lo que enseña, además, la ventana nueva (`BuscadorGuias`). */
+  difficulty: GuideMeta["difficulty"];
+  readTime: string;
+  portada?: string;
+  topics: string[];
 }
 
 /**
@@ -31,8 +36,8 @@ export async function GET() {
   const publicados = await borradoresPublicados();
   const guias: GuiaBuscador[] = BORRADORES.filter((b) => publicados.has(b.slug))
     .sort((a, b) => (publicados.get(b.slug) ?? "").localeCompare(publicados.get(a.slug) ?? ""))
-    .map(({ slug, title, shortTitle, description, gancho, color, tags }) => ({
-      slug, title, shortTitle, description, gancho, color, tags,
+    .map(({ slug, title, shortTitle, description, gancho, color, tags, difficulty, readTime, portada, topics }) => ({
+      slug, title, shortTitle, description, gancho, color, tags, difficulty, readTime, portada, topics,
     }));
 
   return NextResponse.json(guias, {

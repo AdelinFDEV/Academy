@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BookOpen, ArrowUpRight } from "lucide-react";
+import Practica from "@/components/guias/Practica";
 
 interface Level {
   price: number;
@@ -56,17 +56,10 @@ export default function GuideHyperliquidOrderBook() {
   }, [size]);
 
   return (
-    <div className="hl-ob">
-      <div className="hl-ob-head">
-        <span className="hl-ob-eyebrow">
-          <BookOpen size={14} aria-hidden="true" /> Libro de órdenes · BTC-PERP
-        </span>
-        <span className="hl-ob-live">on-chain</span>
-      </div>
-
+    <Practica titulo="Libro de órdenes on-chain: BTC-PERP" hoja>
       {/* Asks (ventas) — de mayor a menor precio, el mejor ask pegado al centro */}
       <div className="hl-ob-side">
-        {ASKS.map((l, i) => i).reverse().map((i) => {
+        {ASKS.map((_, i) => i).reverse().map((i) => {
           const l = ASKS[i];
           const eaten = fill.consumed[i];
           return (
@@ -133,11 +126,10 @@ export default function GuideHyperliquidOrderBook() {
       </div>
 
       <p className="hl-ob-note">
-        <ArrowUpRight size={13} aria-hidden="true" />
         {fill.partial
           ? "Tu orden es tan grande que se come toda la liquidez visible: en un mercado real seguirías subiendo de precio. Cuanto más grande la orden, peor el precio medio."
           : "Cuanto más grande es tu orden, más niveles del libro tienes que 'comerte' y peor es tu precio medio. Eso es el slippage — y ocurre igual en un exchange centralizado, solo que aquí todo el libro es verificable on-chain."}
       </p>
-    </div>
+    </Practica>
   );
 }

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacidadPage() {
   return (
-    <LegalShell title="Política de Privacidad" lastUpdated={LEGAL.ultimaActualizacion}>
+    <LegalShell ruta="/privacidad" title="Política de Privacidad" lastUpdated={LEGAL.ultimaActualizacion}>
 
       <p className="lg-intro">
         En {LEGAL.marca} respetamos tu privacidad y tratamos tus datos personales conforme al
@@ -131,7 +131,7 @@ export default function PrivacidadPage() {
           servicio, que actúan como <strong>encargados del tratamiento</strong> bajo contrato. No vendemos
           ni cedemos tus datos a terceros con fines comerciales propios.
         </p>
-        <table className="lg-tabla">
+        <table className="lg-tabla lg-tabla--ubicacion">
           <thead>
             <tr>
               <th>Proveedor</th>

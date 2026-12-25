@@ -1,690 +1,293 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   EL CATÁLOGO DE CURSOS (/cursos) — estilo «Cuaderno de estudio» (17-11-2026)
-   Solo lo propio del catálogo: la cabecera con los totales, la tarjeta de
-   cada curso (TarjetaCurso.tsx) con su camino en pequeño y el cierre de
-   Premium. Lo que comparte con la ficha (texto, chips,
-   barra, cinta, marco del certificado, «Cómo funciona», descargo) está en
-   cursos.css, que se carga antes. Prefijo: cu-. Color de la sección: LILA;
-   cada tarjeta, el color de su curso (`--c`).
-   Solo lo carga src/app/cursos/page.tsx.
-   ══════════════════════════════════════════════════════════════════════════ */
+   EL CATÁLOGO DE CURSOS (/cursos) — diseño de las páginas públicas (24-12-2026)
+   ══════════════════════════════════════════════════════════════════════════
+   Solo lo propio del catálogo: el hero con los totales, la tarjeta de cada
+   curso (TarjetaCurso.tsx), los pasos de «cómo funciona» y la muestra del
+   certificado. Lo común (franjas, titulares, teclas, etiquetas, cifras) está
+   en components/pub/pub.css; el cierre de Premium, en tarjeta-premium.css.
 
-/* ── Cabecera ───────────────────────────────────────────────────────────── */
+   Color de la pieza: lila. Cada tarjeta, además, el color de su curso (`--c`,
+   el campo `color`): con él se pinta el fondo de su portada, y oscurecido
+   (`--cat-o`, que pasa de 5:1 sobre blanco con los ocho cursos) sus cifras.
 
-.cu-cab-fila {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
-  gap: clamp(1.6rem, 4vw, 3rem);
-  align-items: center;
-}
+   Solo lo carga src/app/cursos/page.tsx. Prefijo: cat-. */
 
-.cu-cab-texto .cu-titulo .anotacion { white-space: nowrap; }
+/* ── El hero ── Detrás, un círculo grande y liso, un tono por encima del fondo. */
+.cat-hero { position: relative; overflow: hidden; isolation: isolate; }
+.cat-hero::before { content: ""; position: absolute; z-index: -1; top: -300px; right: -180px; width: 760px; height: 760px; border-radius: 50%; background: #242140; pointer-events: none; }
+.cat-hero-rejilla { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5.5cqi, 4.5rem); }
+.cat-hero-texto, .cat-cert-texto { min-width: 0; }
+/* «examen y certificado», la línea más larga, mide unas 9,5 veces la letra:
+   con este tamaño entra entera en su columna en cualquier ancho. */
+.cat-hero .pb-h1 { font-size: clamp(1.7rem, 5.5cqi, 4.05rem); text-wrap: wrap; }
+.cat-hero .pb-color { display: block; white-space: nowrap; }
+.cat-hero-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin-top: 1.7rem; }
+.cat-hero-pie { max-width: 38rem; margin: 1.1rem 0 0; font-size: 1.02rem; line-height: 1.45; text-wrap: balance; }
+.cat-hero-pie strong { font-weight: 800; }
+.cat-vacio { min-height: 46svh; }
 
-.cu-lead {
-  max-width: 48ch;
-  margin: 1.1rem 0 0;
-  font-size: 1.15rem;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--tinta-2);
-}
+/* La ficha de al lado, en el lila de la pieza: los totales del catálogo o, con
+   un curso a medias, por dónde va el alumno. */
+.cat-ficha { padding: clamp(1.4rem, 2.6cqi, 1.9rem); border-radius: 24px; background: var(--lila-o); color: #fff; }
+.cat-ficha-rotulo { margin: 0 0 1.1rem; font-family: var(--letra-texto); font-size: 1.02rem; font-weight: 800; line-height: 1.3; letter-spacing: 0; }
+.cat-cifras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.cat-cifras li { display: grid; gap: 0.2rem; padding: 1rem 0 1rem 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.3); }
+.cat-cifras li:nth-child(odd) { padding-left: 0; border-right: 1px solid rgba(255, 255, 255, 0.3); }
+.cat-cifras b, .cat-horas b { font-family: var(--letra-titular); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.cat-cifras b { font-size: clamp(2.3rem, 4.4cqi, 3.1rem); }
+.cat-cifras span { font-size: 1.02rem; line-height: 1.3; }
+.cat-horas { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; margin: 0; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, 0.3); font-size: 1.02rem; line-height: 1.3; }
+.cat-horas b { font-size: clamp(1.7rem, 3.2cqi, 2.1rem); white-space: nowrap; }
+/* Las horas de cada curso, en su color: un tramo por curso, sobre tinta. */
+.cat-reparto { display: flex; gap: 3px; height: 14px; margin-top: 0.9rem; padding: 3px; border-radius: 7px; background: #1d1b33; }
+.cat-reparto i { flex: 1 1 0; min-width: 4px; border-radius: 4px; }
 
-/* La oferta, sin Premium: una tarjeta de papel pegada con cinta. */
-.cu-oferta {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 26px 22px 18px;
-  border-radius: 28px;
-  background: var(--papel);
-  box-shadow: 0 7px 0 var(--gris-o);
-  text-align: center;
-  transform: rotate(1.2deg);
-}
+/* «Sigue donde lo dejaste». */
+.cat-seguir-titulo { margin: 0 0 1rem; font-family: var(--letra-titular); font-size: clamp(1.6rem, 3cqi, 2rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
+.cat-seguir-datos { margin: 0.7rem 0 1.2rem; font-size: 1.02rem; line-height: 1.4; }
+.cat-seguir-datos strong { font-weight: 800; }
+.cat-ficha .cat-barra { background: #1d1b33; }
+.cat-ficha .cat-barra i { background: var(--amarillo); }
 
-.cu-oferta-cinta {
-  position: absolute;
-  top: -13px;
-  left: 50%;
-  width: 96px;
-  height: 28px;
-  border-radius: 4px;
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0 6px, transparent 6px 12px),
-    color-mix(in srgb, var(--naranja) 60%, transparent);
-  translate: -50% 0;
-  rotate: -4deg;
-}
+/* La barra de progreso, en la ficha del hero y en la tarjeta del curso. */
+.cat-barra { display: block; height: 10px; overflow: hidden; border-radius: 5px; background: #e6e4f0; }
+.cat-barra i { display: block; height: 100%; border-radius: 5px; background: var(--cat-o, #5642d6); }
 
-.cu-oferta-cab {
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--naranja-o);
-}
+/* ── El catálogo ── */
+.cat-catalogo { scroll-margin-top: var(--nav-h, 84px); }
+.cat-cab { margin-bottom: clamp(1.5rem, 3cqi, 2.2rem); }
+.cat-cab .pb-lead { margin-top: 0.7rem; }
+.cat-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
+.cat-lista > li { display: flex; min-width: 0; }
 
-.cu-oferta-precio {
-  font-weight: 800;
-  color: var(--tinta-2);
-}
-
-.cu-oferta-precio strong {
-  font-family: var(--letra-titular);
-  font-size: 2.6rem;
-  font-weight: 800;
-  color: var(--tinta);
-}
-
-.cu-oferta-nota {
-  margin-bottom: 0.8rem;
-  font-family: var(--letra-mano);
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--tinta-2);
-}
-
-.cu-oferta .tecla { white-space: normal; }
-.cu-oferta .cu-enlace { margin-top: 0.4rem; font-size: 0.92rem; }
-
-/* Con Premium y un curso a medias: volver a él. */
-.cu-reanudar {
-  display: grid;
-  gap: 8px;
-  padding: 22px 22px 16px;
-  border-radius: 28px;
-  background: var(--papel);
-  box-shadow: 0 7px 0 var(--gris-o), inset 0 0 0 3px var(--c-s);
-}
-
-.cu-reanudar-nota {
-  font-family: var(--letra-mano);
-  font-size: 23px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--lila-o);
-  transform: rotate(-2deg);
-}
-
-.cu-reanudar-titulo {
-  font-family: var(--letra-titular);
-  font-size: 1.35rem;
-  font-weight: 800;
-  line-height: 1.15;
-}
-
-.cu-reanudar-datos {
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: var(--tinta-2);
-}
-
-.cu-reanudar .tecla { margin-top: 6px; }
-
-/* Con Premium y nada a medias: una pegatina. */
-.cu-pegatina {
-  justify-self: center;
-  display: grid;
-  place-items: center;
-  width: 150px;
-  height: 150px;
-  padding: 18px;
-  border: 5px solid #fff;
-  border-radius: 50%;
-  background: var(--lila);
-  box-shadow: 0 8px 16px -8px rgba(29, 27, 51, 0.45);
-  font-size: 14px;
-  font-weight: 900;
-  line-height: 1.2;
-  letter-spacing: 0.04em;
-  text-align: center;
-  text-transform: uppercase;
-  color: #fff;
-  transform: rotate(10deg);
-}
-
-/* ── El listado ─────────────────────────────────────────────────────────── */
-
-.cu-lista {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(28px, 4vw, 40px) clamp(20px, 3vw, 30px);
-  margin: clamp(3rem, 6vw, 4rem) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* La tarjeta de un curso: papel con canto y, arriba, su foto pegada. */
-.cu-curso {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 14px 14px 0;
-  border-radius: 30px;
-  background: var(--papel);
-  box-shadow: 0 7px 0 var(--gris-o);
-  transition: transform 0.3s var(--muelle), box-shadow 0.3s var(--muelle);
-}
-
+/* Una tarjeta. Toda ella lleva a la ficha: el enlace del título se estira. */
+.cat-curso { --cat-o: color-mix(in srgb, var(--c, #8f7cff) 48%, #14122a); position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 22px; background: #fff; color: #1d1b33; transition: translate 0.22s, box-shadow 0.22s; }
 @media (hover: hover) {
-  .cu-curso:hover {
-    transform: translateY(-4px) rotate(-0.4deg);
-    box-shadow: 0 11px 0 var(--gris-o), 0 26px 40px -26px rgba(29, 27, 51, 0.45);
-  }
+  .cat-curso:hover { translate: 0 -4px; box-shadow: 0 26px 36px -22px rgba(29, 27, 51, 0.6); }
+  .cat-curso:hover .cat-curso-titulo a { color: var(--cat-o); }
+}
+.cat-curso:has(.cat-curso-titulo a:focus-visible) { outline: 3px solid #5642d6; outline-offset: 3px; }
+
+/* La portada, entera (1600 × 643): el dibujo va a la derecha y las etiquetas,
+   sobre la mitad libre. Sin imagen, PortadaCurso pinta su arte en SVG. */
+.cat-curso-portada { position: relative; flex: none; aspect-ratio: 1600 / 643; overflow: hidden; background: color-mix(in srgb, var(--c, #8f7cff) 20%, #fff); color: var(--cat-o); }
+.cat-curso-portada :is(.cu-portada-img, .cu-portada-arte) { position: absolute; inset: 0; width: 100%; height: 100%; background: none; color: inherit; object-fit: cover; object-position: 100% 50%; }
+/* Sobre la portada, arriba a la izquierda. No se pulsan: el clic pasa a la tarjeta. */
+.cat-curso-etiquetas { position: absolute; top: 0.8rem; left: 0.8rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; margin: 0; pointer-events: none; }
+/* El nivel, en tinta maciza: la etiqueta translúcida de pub.css está pensada
+   para fondos de color vivo y sobre estas portadas pálidas se quedaba gris. */
+.cat-curso-etiquetas .pb-etiqueta:first-child { background: #1d1b33; }
+
+.cat-curso-cuerpo { display: flex; flex: 1; flex-direction: column; padding: 1.2rem 1.3rem 1.25rem; }
+.cat-curso-titulo { margin: 0 0 0.55rem; font-family: var(--letra-titular); font-size: 1.5rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: anywhere; }
+.cat-curso-titulo a { color: inherit; text-decoration: none; transition: color 0.15s; }
+.cat-curso-titulo a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
+.pb-main .cat-curso-titulo a:focus-visible { outline: 0; }
+.cat-curso-sub { margin: 0 0 1.1rem; color: #4b4863; font-size: 1.02rem; line-height: 1.42; text-wrap: pretty; }
+
+/* Por dónde va el alumno (solo con sesión y algo hecho): entre líneas, sin caja. */
+.cat-avance { margin: 0 0 1.1rem; padding-top: 0.9rem; border-top: 1px solid #d9d6ea; }
+.cat-avance-fila { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; margin: 0 0 0.5rem; font-size: 0.98rem; line-height: 1.3; }
+.cat-avance-fila strong { font-weight: 800; }
+.cat-avance-fila span { color: var(--cat-o); font-weight: 800; white-space: nowrap; }
+.cat-avance-pie { margin: 0.55rem 0 0; color: #4b4863; font-size: 0.96rem; line-height: 1.35; }
+.cat-avance-pie b { color: #1d1b33; font-weight: 800; }
+/* Por encima del enlace que cubre la tarjeta: si no, no se podrían pulsar. */
+.cat-avance-enlace, .cat-curso .cat-curso-entrar { position: relative; z-index: 1; }
+.cat-avance-enlace { color: #1d1b33; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.cat-avance-enlace:hover { color: #5642d6; }
+
+/* Módulos, lecciones y horas: abajo del todo, tras una línea. */
+.cat-curso-datos { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem 0.9rem; margin: auto 0 0; padding: 0.85rem 0 0; border-top: 1px solid #d9d6ea; list-style: none; color: #4b4863; font-size: 0.96rem; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+.cat-curso-datos b { color: var(--cat-o); font-family: var(--letra-titular); font-size: 1.22rem; font-weight: 800; letter-spacing: -0.02em; }
+.cat-curso .cat-curso-entrar { margin-top: 1rem; }
+
+/* La tarjeta de Premium, en tinta, en el hueco de la última fila. Mide su
+   propio ancho: en una casilla va en columna y, si ocupa más, en fila. */
+.cat-lista > .cat-oferta { grid-column: 1 / -1; container-type: inline-size; }
+.cat-oferta-in { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 1.4rem; padding: 1.5rem 1.4rem 1.4rem; border-radius: 22px; background: #1d1b33; color: #fff; }
+.cat-oferta-titulo { margin: 0.9rem 0 0; font-family: var(--letra-titular); font-size: clamp(1.7rem, 8.4cqi, 2.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; text-wrap: balance; }
+.cat-oferta-titulo span { display: block; color: var(--amarillo); }
+.cat-oferta-accion { display: grid; gap: 0.9rem; }
+.cat-oferta-precio { margin: 0; font-size: 1.1rem; font-weight: 800; }
+.cat-oferta-precio strong { margin-right: 0.3rem; font-family: var(--letra-titular); font-size: 2.3rem; line-height: 1; letter-spacing: -0.04em; }
+.cat-oferta .pb-enlace { justify-self: start; font-size: 1rem; }
+.cat-oferta :is(a, button):focus-visible { outline-color: var(--amarillo); }
+/* La de quien ya es Premium (su vitrina) solo rellena un hueco: con la última
+   fila completa no sale (más abajo, por ancho), y en el móvil tampoco. */
+.cat-oferta-nota { margin: 0; color: #cbc5ef; font-size: 1.02rem; line-height: 1.4; text-wrap: pretty; }
+@container (min-width: 620px) {
+  .cat-oferta-in { flex-direction: row; align-items: center; gap: 2.5rem; padding: 1.8rem 2rem; }
+  .cat-oferta-texto { flex: 1; min-width: 0; }
+  .cat-oferta-titulo { font-size: 2.3rem; }
+  .cat-oferta-accion { flex: 0 0 18.5rem; }
 }
 
-.cu-curso-foto {
-  position: relative;
-  border-radius: 20px;
+/* ── Cómo funciona ── Cuatro pasos numerados, separados por líneas. Cada paso
+   reparte sus tres filas (número, título y texto) con las de sus vecinos
+   (`subgrid`): si un título ocupa dos líneas, los textos siguen empezando a
+   la misma altura. */
+.cat-pasos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; border-top: 2px solid #1d1b33; list-style: none; }
+.cat-pasos li { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; padding: 1.5rem 1.5rem 0.4rem; border-left: 1px solid #d9d6ea; }
+.cat-pasos li:first-child { padding-left: 0; border-left: 0; }
+.cat-pasos li:last-child { padding-right: 0; }
+.cat-paso-num { display: block; color: #5642d6; font-family: var(--letra-titular); font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.cat-paso-titulo { margin: 0.9rem 0 0; font-family: var(--letra-titular); font-size: 1.4rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
+.cat-pasos p { margin: 0.55rem 0 0; color: #4b4863; font-size: 1.02rem; line-height: 1.45; text-wrap: pretty; }
+/* Las reglas de los exámenes, en una ficha lila bajo los pasos. */
+.cat-reglas { margin-top: clamp(1.8rem, 3.4cqi, 2.6rem); padding: 1.5rem 1.7rem; border-radius: 22px; background: #ebe7fb; }
+.cat-reglas b { color: #4735b5; white-space: nowrap; }
+.cat-reglas span { text-wrap: balance; }
+
+/* ── El certificado ── El texto y, al lado, lo que ve quien lo comprueba. */
+.cat-cert { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5.5cqi, 4.5rem); }
+.cat-cert-checks { margin-top: 1.5rem; font-size: 1.08rem; }
+.cat-cert-checks li { text-wrap: pretty; }
+/* El visto, en amarillo con el trazo en tinta: es el acento sobre oscuro, y el
+   violeta de pub.css apenas se separaba del fondo (2,4:1). */
+.cat-cert-checks li::before { background: var(--amarillo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1b33' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 62% no-repeat; }
+.cat-muestra { container-type: inline-size; margin: 0; overflow: hidden; border-radius: 22px; background: #fff; color: #1d1b33; }
+.cat-muestra-barra { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1rem 0.75rem 1.2rem; background: #d9d5f3; color: #38345c; font-size: 0.95rem; font-weight: 700; }
+.cat-muestra-barra svg { flex: none; }
+.cat-muestra-url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-muestra-ruta b { color: #1d1b33; font-weight: 800; }
+.cat-muestra-hoja { padding: clamp(1.3rem, 5.6cqi, 1.9rem); }
+.cat-muestra-ok { display: flex; align-items: center; gap: 0.9rem; margin: 0 0 1.2rem; color: #4b4863; font-size: 1rem; line-height: 1.3; }
+.cat-muestra-ok strong { display: block; color: #1d1b33; font-family: var(--letra-titular); font-size: 1.6rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; }
+.cat-muestra-sello { display: grid; flex: none; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: #137a52; color: #fff; }
+.cat-muestra-datos { margin: 0; border-top: 2px solid #1d1b33; }
+.cat-muestra-datos > div { display: grid; grid-template-columns: 8.2rem minmax(0, 1fr); align-items: baseline; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid #d9d6ea; }
+.cat-muestra-datos > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.cat-muestra-datos dt { color: #5d5a75; font-size: 0.96rem; }
+.cat-muestra-datos dd { margin: 0; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.cat-muestra-datos .cat-muestra-codigo { letter-spacing: 0.12em; }
+.cat-muestra-nota dd b { display: block; font-family: var(--letra-titular); font-size: 2.6rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: #4735b5; }
+.cat-muestra-nota small { display: flex; flex-wrap: wrap; gap: 0 0.35em; margin-top: 0.4rem; color: #5d5a75; font-size: 0.95rem; font-weight: 600; line-height: 1.35; }
+.cat-muestra-nota small span + span::before { content: "·"; margin-right: 0.35em; }
+/* Si la muestra es estrecha (portátil pequeño, móvil), las dos notas van una
+   por línea: en fila, el punto se quedaba al principio del segundo renglón. */
+@container (max-width: 520px) {
+  .cat-muestra-nota small span { flex: 1 1 100%; }
+  .cat-muestra-nota small span + span::before { content: none; }
 }
-
-.cu-curso-portada {
-  position: relative;
-  aspect-ratio: 20 / 8;
-  overflow: hidden;
-  border-radius: 20px;
-  background: var(--lila-s);
-}
-
-.cu-curso-chips {
-  position: absolute;
-  z-index: 2;
-  top: 14px;
-  left: 14px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  max-width: 60%;
-}
-
-.cu-curso-chips .cu-chip { padding: 5px 10px; font-size: 12px; }
-.cu-curso-chips .cu-chip--menta { box-shadow: 0 3px 0 var(--menta-o); background: var(--menta); color: var(--tinta); }
-.cu-curso-chips .cu-chip--naranja { box-shadow: 0 3px 0 var(--naranja-o); background: var(--naranja); color: #fff; }
-
-/* El pósit amarillo del curso más reciente. */
-.cu-postit {
-  position: absolute;
-  z-index: 3;
-  top: -12px;
-  right: -8px;
-  padding: 6px 12px;
-  border-radius: 4px;
-  background: var(--amarillo);
-  font-family: var(--letra-mano);
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--tinta);
-  box-shadow: 0 8px 12px -8px rgba(0, 0, 0, 0.45);
-  transform: rotate(5deg);
-}
-
-/* El certificado del alumno, asomando por la foto. */
-.cu-curso-cert {
-  position: absolute;
-  z-index: 2;
-  right: 14px;
-  bottom: -26px;
-  width: 44%;
-  border-radius: 10px;
-  transform: rotate(4deg);
-  transition: transform 0.3s var(--muelle);
-}
-
-@media (hover: hover) { .cu-curso-cert:hover { transform: rotate(1deg) translateY(-4px) scale(1.03); } }
-.cu-curso-cert:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; }
-.cu-curso-cert .cq { box-shadow: 0 4px 0 var(--gris-o), 0 14px 24px -12px rgba(29, 27, 51, 0.6); }
-
-.cu-curso-cuerpo {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 0 12px 18px;
-}
-
-/* El sello del logro, montado entre la foto y el cuerpo, y el número a mano. */
-.cu-curso-cab {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  margin-top: -30px;
-}
-
-.cu-curso-sello {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  border: 4px solid #fff;
-  border-radius: 50%;
-  background: var(--c);
-  color: var(--tinta);
-  box-shadow: 0 6px 0 var(--c-o);
-  transform: rotate(-6deg);
-}
-
-.cu-curso-num {
-  padding-bottom: 2px;
-  font-family: var(--letra-mano);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--c-o);
-}
-
-.cu-curso-titulo {
-  margin: 0.7rem 0 0;
-  font-family: var(--letra-titular);
-  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-}
-
-.cu-curso-titulo a {
-  color: var(--tinta);
-  text-decoration: none;
-  background: linear-gradient(transparent 62%, var(--c-s) 62%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-@media (hover: hover) { .cu-curso-titulo a:hover { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--c) 45%, #fff) 58%); } }
-.cu-curso-titulo a:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 4px; }
-
-.cu-curso-sub {
-  margin: 0.45rem 0 0;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.55;
-  color: var(--tinta-2);
-}
-
-.cu-curso-datos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0.9rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cu-curso-datos li {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border-radius: 9px;
-  background: var(--gris);
-  font-size: 0.8rem;
-  font-weight: 900;
-  color: var(--tinta-2);
-}
-
-/* Sin empezar: los módulos, en una lista de cuaderno. */
-.cu-curso-temario {
-  display: grid;
-  gap: 2px;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cu-curso-temario li {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 5px 0;
-  border-bottom: 2px dashed var(--gris);
-  font-size: 0.93rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.cu-curso-temario li span {
-  flex: none;
-  font-size: 0.78rem;
-  font-weight: 900;
-  color: var(--c-o);
-}
-
-/* Empezado o aprobado: la barra y el siguiente paso. */
-.cu-curso-avance { margin-top: 1rem; }
-
-.cu-curso-avance-fila {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
-  font-weight: 900;
-}
-
-.cu-curso-pct {
-  font-family: var(--letra-titular);
-  font-size: 1.3rem;
-  color: var(--lila-o);
-}
-
-.cu-curso--aprobado .cu-barra i { background: var(--menta); }
-.cu-curso--aprobado .cu-curso-pct { color: var(--menta-o); }
-
-.cu-curso-siguiente {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 6px;
-  margin: 0.6rem 0 0;
-  font-size: 0.92rem;
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--tinta-2);
-}
-
-.cu-curso-siguiente b { color: var(--tinta); }
-
-/* El camino en pequeño: nodo por módulo, su examen, el final y la meta. */
-.cu-mini {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 1.2rem 0 0;
-  padding: 6px 2px 10px;
-  overflow-x: auto;
-  list-style: none;
-  scrollbar-width: none;
-}
-
-.cu-mini::-webkit-scrollbar { display: none; }
-
-.cu-mini::before {
-  content: "";
-  position: absolute;
-  top: calc(50% - 2px);
-  left: 14px;
-  right: 14px;
-  height: 6px;
-  border-radius: 3px;
-  background: repeating-linear-gradient(90deg, var(--gris-o) 0 8px, transparent 8px 14px);
-}
-
-.cu-mini-tramo {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 6px;
-}
-
-.cu-mini-nodo {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  font-size: 0.82rem;
-  font-weight: 900;
-  line-height: 1;
-}
-
-.cu-mini-nodo.is-hecho { background: var(--menta); box-shadow: 0 3px 0 var(--menta-o); color: var(--tinta); }
-.cu-mini-nodo.is-actual { background: var(--naranja); box-shadow: 0 3px 0 var(--naranja-o); color: #fff; }
-.cu-mini-nodo.is-abierto { background: var(--papel); box-shadow: inset 0 0 0 3px var(--gris), 0 3px 0 var(--gris-o); color: var(--tinta); }
-.cu-mini-nodo.is-bloq,
-.cu-mini-nodo.is-espera { background: var(--gris); box-shadow: 0 3px 0 var(--gris-o); color: var(--tinta-3); }
-
-.cu-mini-nodo--final.is-bloq,
-.cu-mini-nodo--final.is-abierto { background: var(--lila); box-shadow: 0 3px 0 var(--lila-o); color: #fff; }
-.cu-mini-nodo--final.is-espera { background: var(--coral); box-shadow: 0 3px 0 var(--coral-o); color: #fff; }
-
-.cu-mini-examen {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--lila);
-  box-shadow: 0 2px 0 var(--lila-o);
-}
-
-.cu-mini-examen.is-hecho { background: var(--menta); box-shadow: 0 2px 0 var(--menta-o); }
-.cu-mini-examen.is-actual { background: var(--naranja); box-shadow: 0 2px 0 var(--naranja-o); }
-.cu-mini-examen.is-espera { background: var(--coral); box-shadow: 0 2px 0 var(--coral-o); }
-
-.cu-mini-meta {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--amarillo);
-  box-shadow: 0 3px 0 var(--amarillo-o);
-  color: var(--tinta);
-  rotate: -4deg;
-}
-
-.cu-mini-meta.is-hecho { box-shadow: 0 3px 0 var(--amarillo-o), 0 0 0 4px rgba(255, 210, 63, 0.35); }
-
-.cu-curso-acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 1.2rem;
-}
-
-/* ── Cierre: Premium, en un bloque de tinta (ESTILO.md) ─────────────────── */
-
-.cu-premium {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: clamp(2rem, 5vw, 3.5rem);
-  align-items: center;
-  margin-top: clamp(3.5rem, 8vw, 5.5rem);
-  padding: clamp(2.4rem, 5vw, 3.6rem) clamp(1.25rem, 4vw, 3rem);
-  border-radius: 40px;
-  background: var(--tinta);
-  color: #fff;
-}
-
-.cu-premium-nota {
-  display: inline-block;
-  margin: 0;
-  font-family: var(--letra-mano);
-  font-size: 26px;
-  font-weight: 600;
-  color: var(--naranja);
-  transform: rotate(-2deg);
-}
-
-.cu-premium-titulo {
-  margin: 0.3rem 0 0;
-  font-family: var(--letra-titular);
-  font-size: clamp(1.8rem, 3.8vw, 2.6rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-
-.cu-premium-p {
-  max-width: 54ch;
-  margin: 0.9rem 0 0;
-  font-weight: 600;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.cu-premium-lista {
-  display: grid;
-  gap: 12px;
-  margin: 1.4rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cu-premium-lista li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-weight: 700;
-  line-height: 1.45;
-}
-
-.cu-premium-check {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: var(--menta);
-  box-shadow: 0 3px 0 var(--menta-o);
-  color: var(--tinta);
-}
-
-/* El precio, en una hoja blanca sobre la tinta. */
-.cu-premium-precio {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 30px 24px 22px;
-  border-radius: 30px;
-  background: var(--papel);
-  color: var(--tinta);
-  text-align: center;
-  transform: rotate(-1.5deg);
-}
-
-.cu-premium-sello {
-  position: absolute;
-  top: -16px;
-  right: -10px;
-  padding: 8px 14px;
-  border-radius: 12px;
-  background: var(--naranja);
-  box-shadow: 0 4px 0 var(--naranja-o);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff;
-  transform: rotate(8deg);
-}
-
-.cu-premium-importe {
-  font-family: var(--letra-titular);
-  font-size: clamp(2.8rem, 6vw, 3.6rem);
-  font-weight: 800;
-  line-height: 1;
-}
-
-.cu-premium-importe small {
-  font-family: var(--letra-texto);
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--tinta-2);
-}
-
-.cu-premium-dia {
-  margin: 0.5rem 0 1.3rem;
-  font-weight: 700;
-  color: var(--tinta-2);
-}
-
-.cu-premium-precio .tecla { white-space: normal; }
-
-.cu-premium-confianza {
-  display: grid;
-  gap: 6px;
-  margin: 0.6rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.86rem;
-  font-weight: 800;
-  color: var(--tinta-2);
-}
-
-.cu-premium-confianza li { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-.cu-premium-confianza svg { color: var(--menta-o); }
-
-.cu-premium-login {
-  margin: 0.9rem 0 0;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--tinta-2);
-}
-
-.cu-premium-login a { font-weight: 900; color: var(--azul-o); text-decoration: underline; text-underline-offset: 3px; }
-
-/* ── Sin cursos publicados ──────────────────────────────────────────────── */
-
-.cu-vacio {
-  max-width: 620px;
-  margin: clamp(2rem, 6vw, 4rem) auto;
-  padding: clamp(2rem, 5vw, 3rem);
-  border-radius: 32px;
-  background: var(--papel);
-  box-shadow: 0 7px 0 var(--gris-o);
-  text-align: center;
-}
-
-.cu-vacio-icono {
-  display: inline-grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  margin-bottom: 1rem;
-  border-radius: 50%;
-  background: var(--lila);
-  box-shadow: 0 6px 0 var(--lila-o);
-  color: #fff;
-}
-
-.cu-vacio .cu-p { margin-inline: auto; }
-
-/* ── Movimiento ─────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .cu-curso,
-  .cu-curso-cert { transition: none; }
-  .cu-curso:hover { transform: none; }
-  .cu-curso-cert:hover { transform: rotate(4deg); }
+  .cat-curso, .cat-curso-titulo a { transition: none; }
+  .cat-curso:hover { translate: none; }
 }
 
-/* ── Tableta ────────────────────────────────────────────────────────────── */
-
-@media (max-width: 960px) {
-  .cu-cab-fila,
-  .cu-premium { grid-template-columns: minmax(0, 1fr); }
-  .cu-oferta,
-  .cu-reanudar { max-width: 420px; }
-  .cu-pegatina { justify-self: start; width: 130px; height: 130px; font-size: 13px; }
-  .cu-premium-precio { max-width: 420px; }
+/* ── El portátil estrecho ── Todo cabe igual, un punto más apretado. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .cat-lista { gap: 1.1rem; }
+  .cat-curso-cuerpo { padding: 1.05rem 1.05rem 1.1rem; }
+  .cat-curso-titulo { font-size: 1.36rem; }
+  .cat-curso-datos { font-size: 0.88rem; }
+  .cat-curso-datos b { font-size: 1.08rem; }
+  .cat-pasos li { padding-inline: 1.1rem; }
 }
 
-@media (max-width: 860px) {
-  .cu-lista { grid-template-columns: minmax(0, 1fr); }
+/* ── La tableta ── El hero y el certificado, en una columna; los cursos, de
+   dos en dos; los pasos, en dos filas de dos. */
+@media (max-width: 1023px) {
+  .cat-hero-rejilla, .cat-cert { grid-template-columns: minmax(0, 1fr); }
+  .cat-hero .pb-h1 { font-size: clamp(1.7rem, 7.4cqi, 4.05rem); }
+  .cat-hero::before { top: auto; right: -260px; bottom: -380px; }
+  .cat-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cat-pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cat-pasos li { padding: 1.4rem 1.5rem 1.5rem; }
+  .cat-pasos li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .cat-pasos li:nth-child(even) { padding-right: 0; }
+  .cat-pasos li:nth-child(n + 3) { border-top: 1px solid #d9d6ea; }
+  .cat-reglas { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; gap: 1.3rem 0; }
+  .cat-reglas li:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+@media (min-width: 720px) and (max-width: 799px) {
+  /* En la tableta más estrecha, las tres cifras siguen cabiendo en su línea. */
+  .cat-curso-datos { gap: 0.3rem 0.6rem; font-size: 0.92rem; }
+  .cat-curso-datos b { font-size: 1.12rem; }
+}
+@media (min-width: 720px) and (max-width: 1023px) {
+  .cat-lista > .cat-oferta[data-hueco2="1"] { grid-column: auto; }
+  .cat-lista > .cat-oferta--vitrina[data-hueco2="2"] { display: none; }
+  /* Los totales, en una fila de cuatro: a lo ancho sobra sitio. */
+  .cat-cifras { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cat-cifras li:nth-child(n) { padding-left: 1.4rem; border-right: 0; border-left: 1px solid rgba(255, 255, 255, 0.3); }
+  .cat-cifras li:first-child { padding-left: 0; border-left: 0; }
+}
+@media (min-width: 1024px) {
+  .cat-lista > .cat-oferta[data-hueco3="1"] { grid-column: auto; }
+  .cat-lista > .cat-oferta[data-hueco3="2"] { grid-column: span 2; }
+  .cat-lista > .cat-oferta--vitrina[data-hueco3="3"] { display: none; }
 }
 
-/* ── Móvil ──────────────────────────────────────────────────────────────── */
+/* ── El móvil ── Una columna. Cada curso, en corto: su dibujo en pequeño
+   junto al título, y debajo lo que se aprende y sus cifras, para que los
+   ocho se recorran sin cansar el dedo. */
+@media (max-width: 719px) {
+  .cat-hero::before { display: none; }
+  .cat-hero .pb-h1 { font-size: 9.9cqi; }
+  .cat-hero-acciones { flex-direction: column; align-items: stretch; margin-top: 1.4rem; }
+  .cat-hero-acciones .tecla { width: 100%; }
+  .cat-ficha { padding: 1.2rem 1.2rem 1.25rem; border-radius: 20px; }
+  .cat-ficha-rotulo { margin-bottom: 0.9rem; }
+  /* Los totales, más juntos: el catálogo empieza antes. */
+  .cat-cifras li { padding-block: 0.8rem; }
+  .cat-cifras b { font-size: 2.1rem; }
+  .cat-horas { padding-top: 0.9rem; }
+  /* La parte en color de cada titular, en su línea: no se parte a medias. */
+  .cat-cab .pb-color { display: block; }
+  .cat-lista { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+  .cat-curso { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); grid-template-rows: auto auto; gap: 0 0.9rem; padding: 0.8rem 0.95rem 0.95rem 0.8rem; border-radius: 20px; }
+  .cat-curso-titulo a::after { border-radius: 20px; }
+  .cat-curso-portada { grid-row: 1 / 3; grid-column: 1; align-self: center; aspect-ratio: 4 / 3; border-radius: 12px; }
+  .cat-curso-cuerpo { display: contents; }
+  /* El nivel, sobre el título y no sobre el dibujo: en pequeño lo tapaba. */
+  .cat-curso-etiquetas { position: static; grid-row: 1; grid-column: 2; flex-direction: row; flex-wrap: wrap; align-self: end; margin-bottom: 0.4rem; }
+  .cat-curso-etiquetas .pb-etiqueta { padding: 0.18rem 0.5rem; font-size: 0.68rem; }
+  .cat-curso-etiquetas .pb-etiqueta:first-child { background: #ebe7fb; color: #1d1b33; }
+  .cat-curso-titulo { grid-row: 2; grid-column: 2; align-self: start; margin: 0; font-size: 1.34rem; }
+  .cat-curso-sub, .cat-avance, .cat-curso-datos, .cat-curso .cat-curso-entrar { grid-column: 1 / -1; }
+  .cat-curso-sub { margin: 0.8rem 0 0.85rem; }
+  .cat-avance { margin: 0 0 0.85rem; }
+  .cat-curso-titulo + .cat-avance { margin-top: 0.8rem; }
+  /* La tecla del aula, de 48 px de alto: con el dedo, la pequeña se queda corta. */
+  .cat-curso .cat-curso-entrar { padding-block: 14px; font-size: 1.02rem; }
+  .cat-oferta-in { border-radius: 20px; }
+  .cat-lista > .cat-oferta--vitrina { display: none; }
+  .cat-pasos { grid-template-columns: minmax(0, 1fr); }
+  .cat-pasos li:nth-child(n) { grid-row: auto; grid-template-rows: none; grid-template-columns: 3.3rem minmax(0, 1fr); gap: 0 0.6rem; padding: 1.2rem 0; border-top: 1px solid #d9d6ea; border-left: 0; }
+  .cat-pasos li:first-child { border-top: 0; }
+  .cat-paso-num { grid-row: 1 / 3; font-size: 2rem; }
+  .cat-paso-titulo { margin-top: 0.2rem; }
+  .cat-pasos p { grid-column: 2; }
+  /* Las reglas, una por fila y con su línea: en dos columnas cada texto se
+     partía en tres y cuatro renglones. */
+  .cat-reglas { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0.5rem 1.2rem; border-radius: 20px; }
+  .cat-reglas li:nth-child(n) { grid-template-columns: 4.7rem minmax(0, 1fr); align-items: center; gap: 0.9rem; padding: 0.9rem 0; border-top: 1px solid #b9b1e4; border-left: 0; }
+  .cat-reglas li:first-child { border-top: 0; }
+  .cat-reglas b { font-size: 2rem; }
+  .cat-muestra { border-radius: 20px; }
+  .cat-muestra-ruta { display: none; }
+  .cat-muestra-ok { font-size: 0.95rem; text-wrap: balance; }
+  .cat-muestra-ok strong { font-size: 1.36rem; }
+  /* Cada dato, con su nombre encima: al lado, la fecha y el curso se partían. */
+  .cat-muestra-datos > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; padding: 0.7rem 0; }
+  .cat-muestra-nota dd b { margin-top: 0.15rem; }
+}
 
-@media (max-width: 560px) {
-  .cu-cab-texto .cu-titulo .anotacion { white-space: normal; }
-  .cu-curso { padding: 10px 10px 0; border-radius: 26px; }
-  .cu-curso-cuerpo { padding: 0 6px 16px; }
-  .cu-curso-portada { aspect-ratio: 20 / 9; }
-  .cu-curso-acciones .tecla { flex: 1 1 100%; white-space: normal; }
-  .cu-curso-chips { max-width: 75%; }
-  .cu-mini { gap: 4px; }
-  .cu-mini-tramo { gap: 4px; }
-  .cu-mini-nodo { width: 26px; height: 26px; font-size: 0.74rem; }
-  .cu-mini-examen { width: 11px; height: 11px; }
-  .cu-mini-meta { width: 30px; height: 30px; }
-  .cu-premium { border-radius: 28px; }
-  .cu-premium-precio { transform: none; }
+/* En los teléfonos más estrechos, el dibujo y el título encogen para que
+   «apalancamiento» y «CoinMarketCap» no se partan, y las tres cifras de cada
+   curso siguen en una línea. */
+@media (max-width: 374px) {
+  /* El dominio de la muestra, entero: con la letra de siempre se cortaba. */
+  .cat-muestra-barra { gap: 0.45rem; padding-left: 1rem; font-size: 0.9rem; }
+  .cat-curso { grid-template-columns: 5.8rem minmax(0, 1fr); gap: 0 0.8rem; }
+  .cat-curso-titulo { font-size: 1.22rem; }
+  .cat-curso-datos { gap: 0.3rem 0.5rem; font-size: 0.95rem; }
+  .cat-curso-datos b { font-size: 1.1rem; }
+}
+@media (max-width: 339px) {
+  .cat-curso-titulo { font-size: 1.14rem; }
+  .cat-curso-datos { font-size: 0.86rem; }
+  .cat-curso-datos b { font-size: 1.02rem; }
 }

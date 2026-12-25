@@ -1,71 +1,64 @@
 import Link from "next/link";
-import { ArrowRight, Check, Pin, Users } from "lucide-react";
-import Firma from "@/components/foro/Firma";
-import { aspectoDe, colorDe } from "@/components/foro/categorias";
+import AvatarUsuario from "@/components/AvatarUsuario";
+import { colorDe } from "@/components/foro/categorias";
+import { fechaLarga, haceCuanto } from "@/components/foro/fechas";
 import type { HiloEnListado } from "@/lib/foro/tipos";
 
 /**
- * Una pregunta en una lista: la tarjeta de papel con la pestaña del color de
- * su categoría. La usan el listado del foro y el buscador, que además marca
- * en el título lo que coincide con lo buscado (`tituloMarcado`).
+ * Una pregunta en una lista, en una fila: quién pregunta, el título y cómo
+ * empieza; y a la derecha sus datos en columnas: cuánta gente tiene la misma
+ * duda, cuántas respuestas lleva (en verde si está resuelta) y cuándo se
+ * movió por última vez y por quién. Toda la fila lleva al post.
  *
- * Los estilos son los de `listado.css` (`.fl-hilo`): quien la use, los carga.
+ * La usan el listado del foro y el buscador, que además marca en el título lo
+ * que coincide con lo buscado (`tituloMarcado`). Los estilos, en `listado.css`
+ * (`.fl-hilo`).
  */
 export default function TarjetaHilo({ h }: { h: HiloEnListado }) {
-  const { Icono } = aspectoDe(h.categoria.slug);
-  const estado = h.resuelto ? "resuelto" : h.respuestas > 0 ? "con" : "sin";
+  const url = `/foro/${h.id}-${h.slug}`;
   return (
-    <li style={colorDe(h.categoria.slug)}>
-      <article className={`fl-hilo is-${estado}`}>
-        {/* La cifra que se mira primero: cuántas respuestas tiene. */}
-        <div className="fl-marcador" aria-hidden="true">
-          {h.resuelto ? <Check size={22} strokeWidth={3.4} /> : <b>{h.respuestas}</b>}
-          <span>{h.resuelto ? "resuelta" : h.respuestas === 1 ? "respuesta" : "respuestas"}</span>
-        </div>
-
-        <div className="fl-contenido">
-          <div className="fl-etiquetas">
-            <Link href={`/foro/${h.categoria.slug}`} className="fo-cat">
-              <Icono size={13} strokeWidth={2.6} aria-hidden="true" />
-              {h.categoria.nombre}
-            </Link>
-            {h.fijado && (
-              <span className="fo-sello"><Pin size={12} strokeWidth={2.8} aria-hidden="true" /> Fijada</span>
-            )}
-            {h.resuelto && (
-              <span className="fo-sello fo-sello--resuelto">
-                <Check size={12} strokeWidth={3.4} aria-hidden="true" />
-                {h.respuestas} {h.respuestas === 1 ? "respuesta" : "respuestas"}
-              </span>
-            )}
-          </div>
-
-          {/* El enlace del título cubre la tarjeta entera (`::after`). */}
+    <li>
+      <article className="fl-hilo">
+        <AvatarUsuario
+          avatar={h.autor?.avatar}
+          inicial={h.autor ? h.autor.alias.slice(0, 1).toUpperCase() : "?"}
+          className="fo-foto fl-foto"
+        />
+        <div>
           <h3 className="fl-titulo">
-            <Link href={`/foro/${h.id}-${h.slug}`}>
+            <Link href={url}>
               {h.tituloMarcado
                 ? h.tituloMarcado.map((t, i) => (t.marca ? <mark key={i} className="fl-marca">{t.texto}</mark> : t.texto))
                 : h.titulo}
-              {/* El marcador de la izquierda es solo visual: su dato, para el lector de pantalla. */}
-              <span className="sr-only">
-                {" "}({h.resuelto ? "resuelta, " : ""}{h.respuestas} {h.respuestas === 1 ? "respuesta" : "respuestas"})
-              </span>
             </Link>
           </h3>
           {h.extracto && <p className="fl-extracto">{h.extracto}</p>}
-
           <div className="fl-pie">
-            <Firma autor={h.autor} fecha={h.fecha} compacta />
-            {h.yoTambien > 0 && (
-              <span className="fl-misma-duda">
-                <Users size={14} strokeWidth={2.5} aria-hidden="true" />
-                {h.yoTambien} con la misma duda
-              </span>
-            )}
+            <Link href={`/foro/${h.categoria.slug}`} className="fo-cat" style={colorDe(h.categoria.slug)}>{h.categoria.nombre}</Link>
+            {h.fijado && <span className="fo-sello fo-sello--fijado">Fijada</span>}
+            {h.resuelto && <span className="fo-sello fo-sello--resuelto">Resuelta</span>}
+            <b title={`Preguntó el ${fechaLarga(h.fecha)}`}>{h.autor ? h.autor.alias : "Usuario eliminado"}</b>
+            {/* Decoración: el enlace es el título, que cubre toda la fila. */}
+            <span className="fl-leer" aria-hidden="true">Leer el post</span>
           </div>
         </div>
 
-        <ArrowRight className="fl-flecha" size={20} strokeWidth={2.6} aria-hidden="true" />
+        <div className="fl-datos">
+          <p className={`fl-dato${h.yoTambien === 0 ? " is-cero" : ""}`}>
+            <b>{h.yoTambien}</b>
+            <span>misma duda</span>
+          </p>
+          <p className={`fl-dato fl-dato--resp${h.resuelto ? " is-resuelto" : h.respuestas === 0 ? " is-cero" : ""}`}>
+            <b>{h.respuestas}</b>
+            <span>{h.respuestas === 1 ? "respuesta" : "respuestas"}</span>
+          </p>
+          <p className="fl-actividad">
+            <time dateTime={h.ultimaActividad} title={fechaLarga(h.ultimaActividad)}>{haceCuanto(h.ultimaActividad)}</time>
+            <span title={h.ultimoEnResponder ? `Última respuesta de ${h.ultimoEnResponder}` : undefined}>
+              {h.respuestas === 0 ? "sin respuestas" : h.ultimoEnResponder ? `por ${h.ultimoEnResponder}` : "última respuesta"}
+            </span>
+          </p>
+        </div>
       </article>
     </li>
   );

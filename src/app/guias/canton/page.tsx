@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CalendarClock, Eye } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -15,9 +14,7 @@ import PanelDatos from "@/components/guias/PanelDatos";
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import GuiaCaptura from "@/components/guias/GuiaCaptura";
 import Practica from "@/components/guias/Practica";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideCantonEmision from "./GuideCantonEmision";
 import GuideCantonQuiz from "./GuideCantonQuiz";
@@ -101,7 +98,6 @@ export default async function CantonPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
@@ -109,15 +105,16 @@ export default async function CantonPage() {
           <span className="gbc-hero-gold">la blockchain que usan los bancos</span>
         </h1>
         <p className="gbc-respuesta">
-          <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Canton Network es una blockchain pensada para bancos y gestoras, en la que cada participante
-          solo ve los contratos en los que interviene.</Anotacion></strong> Sus instituciones la usan para mover bonos
+          <strong>Canton Network es una blockchain pensada para bancos y gestoras, en la que cada participante
+          solo ve los contratos en los que interviene.</strong> Sus instituciones la usan para mover bonos
           tokenizados, préstamos con garantía y dinero bancario. Su moneda, Canton Coin (CC), paga el uso de la
-          red y <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={1300}>se crea como recompensa a quien la mantiene</Anotacion>, sin preventa. Puedes comprarla en algunos
+          red y se crea como recompensa a quien la mantiene, sin preventa. Puedes comprarla en algunos
           exchanges, pero no te da acceso a lo que hacen los bancos dentro.
         </p>
         <p className="gbc-revisado">Revisada el <strong>20 de diciembre de 2026</strong> · Datos de mercado: CoinGecko y Kraken, misma fecha</p>
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       {/* ── 1 ── */}
       <GuiaSeccion
@@ -132,14 +129,14 @@ export default async function CantonPage() {
           <p>
             Canton Network es una <Termino slug="capa-1">red de capa 1</Termino>: una{" "}
             <Termino slug="blockchain">blockchain</Termino> con sus propias reglas y su propia moneda. La
-            diferencia está en para quién se hizo. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>No nació para que cualquiera mueva criptomonedas, sino para
-            que un banco, una gestora y un custodio compartan operaciones sin enseñárselas al resto.</Anotacion>
+            diferencia está en para quién se hizo. <strong>No nació para que cualquiera mueva criptomonedas, sino para
+            que un banco, una gestora y un custodio compartan operaciones sin enseñárselas al resto.</strong>
           </p>
           <p>
             En <Termino slug="bitcoin">Bitcoin</Termino> o en Ethereum todos los{" "}
             <Termino slug="nodo">nodos</Termino> guardan una copia de todo. Para un banco eso es
             inaceptable: sus clientes, sus precios y sus posiciones serían públicos. Canton resuelve
-            ese problema al revés. <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={300}>Cada participante guarda solo sus contratos</Anotacion>, y la red se limita a garantizar
+            ese problema al revés. Cada participante guarda solo sus contratos, y la red se limita a garantizar
             que todos los implicados ven la misma versión.
           </p>
           <p>
@@ -154,7 +151,7 @@ export default async function CantonPage() {
             <tbody>
               <tr><td><strong>Precio de 1 CC</strong></td><td>0,074 euros (0,079 dólares)</td></tr>
               <tr><td><strong><Termino slug="market-cap">Capitalización</Termino></strong></td><td>Unos 2.980 millones de euros, puesto 25</td></tr>
-              <tr><td><strong><Termino slug="ath">Máximo histórico</Termino></strong></td><td>0,194 dólares, el 3 de febrero de 2026: hoy está <Anotacion tipo="circle" relleno={[4, 8]} junta retraso={300}>un 59 %</Anotacion> por debajo</td></tr>
+              <tr><td><strong><Termino slug="ath">Máximo histórico</Termino></strong></td><td>0,194 dólares, el 3 de febrero de 2026: hoy está <strong>un 59 %</strong> por debajo</td></tr>
               <tr><td><strong>CC en circulación</strong></td><td>Unos 40.250 millones, sin tope total</td></tr>
             </tbody>
           </table>
@@ -176,7 +173,7 @@ export default async function CantonPage() {
             Los contratos de Canton se escriben en <Termino slug="daml">Daml</Termino>, un lenguaje de{" "}
             <Termino slug="smart-contract">contratos inteligentes</Termino> creado por Digital Asset. Su rasgo
             principal es que cada contrato declara quién lo firma, quién puede ejecutarlo y quién puede verlo.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>La privacidad no se añade después: va escrita en el propio contrato.</Anotacion>
+            <strong>La privacidad no se añade después: va escrita en el propio contrato.</strong>
           </p>
           <p>
             Cuando se ejecuta una operación, la red la parte en «vistas». Cada parte recibe solo la suya. Lo
@@ -186,7 +183,6 @@ export default async function CantonPage() {
         </div>
         <PanelDatos
           color="lila"
-          icono={<Eye size={20} strokeWidth={2.6} />}
           rotulo="Un préstamo de una noche"
           titulo="Quién ve qué en la misma operación"
         >
@@ -206,22 +202,21 @@ export default async function CantonPage() {
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
             Lo importante es la última fila. En una blockchain pública, hasta quien no participa ve que algo
-            ha ocurrido. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>En Canton, quien no está en el contrato no recibe nada</Anotacion>, y el nodo de cada institución
+            ha ocurrido. En Canton, quien no está en el contrato no recibe nada, y el nodo de cada institución
             guarda solo lo suyo.
           </p>
         </div>
-        <Postit color="amarillo" giro={-1.5}>
-          <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">La paradoja: Canton Coin es pública</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">La paradoja: Canton Coin es pública</div>
+          <div className="gbc-nota-cuerpo">
             <p>
               En una red construida para ocultar, su moneda no se oculta. El libro blanco de Canton Coin dice
-              expresamente que <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>las posiciones y transferencias de CC son visibles</Anotacion>. Lo hicieron a propósito:
+              expresamente que las posiciones y transferencias de CC son visibles. Lo hicieron a propósito:
               así cualquiera puede medir cuánto se usa cada aplicación. Las operaciones privadas pueden ir en
               la misma transacción que un pago en CC, y siguen siendo privadas.
             </p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 3 ── */}
@@ -237,12 +232,12 @@ export default async function CantonPage() {
           <p>
             Si cada uno guarda solo lo suyo, alguien tiene que poner orden. Esa pieza es el sincronizador. No
             guarda contratos: recibe mensajes cifrados, los ordena y confirma que todas las partes han dado su
-            visto bueno. Así una operación entre tres entidades <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>se cierra de golpe para las tres, o no se
-            cierra</Anotacion>.
+            visto bueno. Así una operación entre tres entidades <strong>se cierra de golpe para las tres, o no se
+            cierra</strong>.
           </p>
           <p>
             El Global Synchronizer es el sincronizador público y compartido de la red. Lo operan los{" "}
-            <strong><Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>super validadores</Anotacion></strong>: organizaciones que funcionan como{" "}
+            <strong>super validadores</strong>: organizaciones que funcionan como{" "}
             <Termino slug="validador">validadores</Termino> y, además, mantienen esta capa común. Deciden por
             mayorías de unos dos tercios. Con ese voto fijan casi todo: quién entra como super validador, las
             comisiones y hasta la curva de emisión de la moneda.
@@ -256,7 +251,7 @@ export default async function CantonPage() {
           </p>
           <p>
             Esa gobernanza acaba de mostrar cómo funciona. La fundación anunció el 8 de diciembre de 2026 una
-            actualización extraordinaria de la red, y <Anotacion tipo="underline" color="var(--menta)" retraso={200}>el 19 de diciembre la red principal activó las firmas ML-DSA</Anotacion>,
+            actualización extraordinaria de la red, y el 19 de diciembre la red principal activó las firmas ML-DSA,
             una forma de <Termino slug="criptografia-poscuantica">criptografía poscuántica</Termino> pensada
             para resistir a los ordenadores cuánticos. Se decidió y se ejecutó en once días.
           </p>
@@ -268,7 +263,7 @@ export default async function CantonPage() {
         </GuiaCaptura>
         <div className="gbc-body">
           <p>
-            Un detalle que la separa de Ethereum: <Anotacion tipo="underline" color="var(--coral)" retraso={200}>no cualquiera conecta un validador a la red principal</Anotacion>.
+            Un detalle que la separa de Ethereum: no cualquiera conecta un validador a la red principal.
             Necesitas que un super validador te patrocine, que tu dirección IP entre en una lista autorizada y
             una aprobación previa. La documentación oficial habla de unas dos a cuatro semanas de trámite.
           </p>
@@ -294,20 +289,19 @@ export default async function CantonPage() {
             en minutos y a cualquier hora. El caso con más volumen es el <Termino slug="repo">repo</Termino>.
           </p>
           <p>
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Un repo es un préstamo a muy corto plazo con garantía.</Anotacion> Una gestora necesita 10 millones de euros
+            Un repo es un préstamo a muy corto plazo con garantía. Una gestora necesita 10 millones de euros
             para una noche. Entrega bonos del Estado por valor de algo más y recibe el dinero. Al día
             siguiente devuelve los 10 millones más un interés pequeño, por ejemplo 1.000 euros, y recupera sus
             bonos. Es la fontanería de los mercados: cada día se mueven así billones.
           </p>
           <p>
-            Hacerlo en Canton tiene una ventaja concreta. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>El dinero y la garantía cambian de manos en el mismo
-            instante</Anotacion>, sin esperar a que dos sistemas distintos cuadren sus registros. Y ninguno de los
+            Hacerlo en Canton tiene una ventaja concreta. <strong>El dinero y la garantía cambian de manos en el mismo
+            instante</strong>, sin esperar a que dos sistemas distintos cuadren sus registros. Y ninguno de los
             competidores del banco ve a quién presta ni a qué tipo.
           </p>
         </div>
         <PanelDatos
           color="menta"
-          icono={<CalendarClock size={20} strokeWidth={2.6} />}
           rotulo="De 2023 a hoy"
           titulo="Los hitos de Canton Network"
         >
@@ -328,7 +322,7 @@ export default async function CantonPage() {
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
             Lee esa lista con cuidado. Casi todo lo que hacen estas entidades ocurre en contratos privados
-            entre ellas, y <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>casi nunca exige que tengan Canton Coin</Anotacion>. Que JPMorgan lleve su{" "}
+            entre ellas, y casi nunca exige que tengan Canton Coin. Que JPMorgan lleve su{" "}
             <Termino slug="token-de-deposito">token de depósito</Termino> a Canton dice mucho de la red. De
             la demanda de CC dice bastante menos.
           </p>
@@ -342,7 +336,7 @@ export default async function CantonPage() {
             Con DTCC pasa lo mismo. Es el depositario central de valores de Estados Unidos. En julio de 2026
             hizo sus primeras operaciones reales con valores tokenizados en dos redes, una de ellas Canton, y el
             28 de octubre abrió su servicio de tokenización con una veintena de entidades. Para Canton Network es
-            un respaldo enorme; para quien tenga CC, <Anotacion tipo="underline" color="var(--menta)" animar={false}>un dato que no cambia cuántas monedas se crean</Anotacion>.
+            un respaldo enorme; para quien tenga CC, un dato que no cambia cuántas monedas se crean.
           </p>
         </div>
         <GuiaCaptura archivo="/capturas/canton/dtcc-tokenizacion.webp">
@@ -363,8 +357,8 @@ export default async function CantonPage() {
         <div className="gbc-body">
           <p>
             Las dos son redes de capa 1 con contratos inteligentes, y ahí acaban casi todas las similitudes.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}><Link href="/guias/ethereum">Ethereum</Link> busca que cualquiera pueda comprobarlo todo. Canton
-            busca que nadie vea lo que no le toca.</Anotacion>
+            <strong><Link href="/guias/ethereum">Ethereum</Link> busca que cualquiera pueda comprobarlo todo. Canton
+            busca que nadie vea lo que no le toca.</strong>
           </p>
         </div>
         <div className="gbc-tabla-caja">
@@ -375,7 +369,7 @@ export default async function CantonPage() {
               <tr><td><strong>Qué guarda cada nodo</strong></td><td>La cadena entera</td><td>Solo los contratos de sus partes</td></tr>
               <tr><td><strong>Quién valida</strong></td><td>Cualquiera que deposite 32 ETH</td><td>Validadores aprobados; capa común en manos de super validadores</td></tr>
               <tr><td><strong>Lenguaje</strong></td><td>Solidity, sobre todo</td><td>Daml</td></tr>
-              <tr><td><strong>Pagar el uso</strong></td><td>En ETH, obligatorio en cada operación</td><td>En CC o mediante un tercero que lo prepaga: <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>la moneda es opcional</Anotacion></td></tr>
+              <tr><td><strong>Pagar el uso</strong></td><td>En ETH, obligatorio en cada operación</td><td>En CC o mediante un tercero que lo prepaga: la moneda es opcional</td></tr>
               <tr><td><strong>Usuarios típicos</strong></td><td>Particulares, <Termino slug="defi">DeFi</Termino>, <Termino slug="nft">NFT</Termino>, empresas</td><td>Bancos, gestoras, custodios, infraestructuras de mercado</td></tr>
             </tbody>
           </table>
@@ -384,8 +378,8 @@ export default async function CantonPage() {
           <p>
             Por eso hay un debate abierto sobre si Canton es «una blockchain de verdad». Sus defensores dicen
             que es pública porque cualquier institución aprobada puede conectarse. Sus críticos responden que
-            una red donde no puedes comprobar lo que hacen los demás pide confianza en quien la gobierna. <Anotacion tipo="underline" color="var(--menta)" retraso={200}>Las
-            dos cosas son ciertas a la vez.</Anotacion>
+            una red donde no puedes comprobar lo que hacen los demás pide confianza en quien la gobierna. Las
+            dos cosas son ciertas a la vez.
           </p>
         </div>
       </GuiaSeccion>
@@ -403,8 +397,8 @@ export default async function CantonPage() {
           <p>
             Canton Coin no se vendió a inversores antes de existir. El libro blanco que la Canton Foundation
             presentó bajo el reglamento europeo <Termino slug="mica">MiCA</Termino>, notificado el 9 de
-            septiembre de 2025, lo dice sin rodeos: <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>no hubo preventas ni reservas para fundadores</Anotacion>. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={800}>Toda CC en
-            circulación se ha acuñado a cambio de prestar un servicio a la red.</Anotacion>
+            septiembre de 2025, lo dice sin rodeos: <strong>no hubo preventas ni reservas para fundadores</strong>. Toda CC en
+            circulación se ha acuñado a cambio de prestar un servicio a la red.
           </p>
           <p>
             El mecanismo se llama equilibrio de quema y acuñación. Quien usa la red paga el tráfico con CC, y
@@ -415,7 +409,7 @@ export default async function CantonPage() {
           </p>
           <p>
             Lo que se puede crear tiene un techo, y está escrito. En los diez primeros años, como máximo
-            100.000 millones de CC. Después, 2.500 millones al año para siempre. <Anotacion tipo="circle" junta retraso={200}>No hay tope total.</Anotacion>
+            100.000 millones de CC. Después, 2.500 millones al año para siempre. <strong>No hay tope total.</strong>
           </p>
         </div>
         <div className="gbc-tabla-caja">
@@ -438,13 +432,13 @@ export default async function CantonPage() {
           <p>
             A 20 de diciembre de 2026 circulan unos 40.250 millones de CC, según CoinGecko. Estás en la fase de
             10.000 millones al año, que dura hasta julio de 2029. Haz la cuenta: si hasta entonces se acuñara el
-            máximo y no se quemara nada, saldrían unos 25.300 millones de CC nuevos. <Anotacion tipo="underline" color="var(--coral)" animar={false}>Sería un 63 % más de oferta</Anotacion>, y
+            máximo y no se quemara nada, saldrían unos 25.300 millones de CC nuevos. Sería un 63 % más de oferta, y
             quien tenga hoy 1.000 CC tendría una porción de la red un 39 % menor.
           </p>
           <p>
             La realidad va, por ahora, muy por debajo de ese techo. Entre el 14 de noviembre y el 20 de diciembre
             la oferta que publica CoinGecko pasó de 40.050 a 40.250 millones: unos 200 millones en 36 días.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>A ese ritmo serían unos 2.000 millones al año, una quinta parte del máximo.</Anotacion> Prueba
+            <strong>A ese ritmo serían unos 2.000 millones al año, una quinta parte del máximo.</strong> Prueba
             otros plazos y otros niveles de quema:
           </p>
         </div>
@@ -457,7 +451,7 @@ export default async function CantonPage() {
           <p>
             Fíjate también en la primera fila de la tabla. Durante el primer medio año, el 80 % de lo acuñable
             fue para los super validadores, que al arrancar eran un grupo reducido de empresas e instituciones.
-            Ahora es el 20 %, y bajando. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>No hubo preventa, pero el reparto inicial tampoco fue para el público.</Anotacion>
+            Ahora es el 20 %, y bajando. <strong>No hubo preventa, pero el reparto inicial tampoco fue para el público.</strong>
           </p>
         </div>
       </GuiaSeccion>
@@ -473,13 +467,13 @@ export default async function CantonPage() {
       >
         <div className="gbc-body">
           <p>
-            <Anotacion tipo="underline" color="var(--menta)" retraso={200}>Sí, puedes comprar CC.</Anotacion> Según su libro blanco MiCA, la Canton Foundation pidió su admisión a
+            Sí, puedes comprar CC. Según su libro blanco MiCA, la Canton Foundation pidió su admisión a
             negociación en la UE empezando por Kraken, a través de su sociedad irlandesa, y España figura entre
             los países de destino. El 20 de diciembre de 2026 Kraken tenía par directo con el euro, CC/EUR, a
             0,0737 euros. También cotiza en Bybit, OKX, KuCoin y Gate, entre otros, según CoinGecko.
           </p>
           <p>
-            Ese documento lleva una advertencia que debes leer: <Anotacion tipo="underline" color="var(--coral)" retraso={500}>ninguna autoridad europea lo ha aprobado</Anotacion>. MiCA
+            Ese documento lleva una advertencia que debes leer: ninguna autoridad europea lo ha aprobado. MiCA
             exige publicarlo, no que un supervisor dé por buena la moneda. Comprueba además que el{" "}
             <Termino slug="exchange">exchange</Termino> que uses está autorizado en la UE: ESMA mantiene el
             registro público de proveedores autorizados bajo MiCA.
@@ -487,7 +481,6 @@ export default async function CantonPage() {
         </div>
         <div className="cc-puedes">
           <div className="cc-puedes-col cc-puedes-col--si">
-            <SimboloEstudio tipo="check" color="menta" className="cc-puedes-simbolo" semilla={4} retraso={200} />
             <p className="cc-puedes-titulo">Lo que sí puedes hacer</p>
             <ul>
               <li>Comprar y vender CC en un exchange, como cualquier otra criptomoneda.</li>
@@ -497,7 +490,6 @@ export default async function CantonPage() {
             </ul>
           </div>
           <div className="cc-puedes-col cc-puedes-col--no">
-            <SimboloEstudio tipo="exclamacion" color="coral" className="cc-puedes-simbolo" semilla={6} animar={false} />
             <p className="cc-puedes-titulo">Lo que no</p>
             <ul>
               <li>Comprar los bonos tokenizados ni entrar en los repos de los bancos: son contratos privados entre instituciones.</li>
@@ -510,7 +502,7 @@ export default async function CantonPage() {
           <p>
             Con Hacienda, CC funciona como cualquier criptomoneda. Si la vendes por euros, o la cambias por
             otra criptomoneda o por una <Termino slug="stablecoin">stablecoin</Termino>, la diferencia entre
-            lo que te costó y lo que vale en ese momento <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>es una ganancia o pérdida patrimonial</Anotacion>. Va a la base
+            lo que te costó y lo que vale en ese momento es una ganancia o pérdida patrimonial. Va a la base
             del ahorro de tu renta, aunque nunca hayas tocado euros.
           </p>
           <p>
@@ -534,7 +526,7 @@ export default async function CantonPage() {
       >
         <div className="gbc-body">
           <ul>
-            <li><strong><Anotacion tipo="underline" color="var(--coral)" retraso={200}>La red puede crecer sin que CC lo haga.</Anotacion></strong> Las instituciones pueden pagar el tráfico mediante un tercero, y sus activos no son CC. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>El propio diseño llama a la moneda «opcional».</Anotacion></li>
+            <li><strong>La red puede crecer sin que CC lo haga.</strong> Las instituciones pueden pagar el tráfico mediante un tercero, y sus activos no son CC. <strong>El propio diseño llama a la moneda «opcional».</strong></li>
             <li><strong>La oferta puede crecer mucho.</strong> Hasta 10.000 millones de CC al año ahora, sin tope total. Hoy crece mucho menos, pero el techo está ahí, y si la quema no acompaña cada moneda vale una parte menor de la red.</li>
             <li><strong>Concentración del poder.</strong> Unas decenas de super validadores, casi todos grandes instituciones, pueden cambiar por votación las comisiones y la curva de emisión. No tienes voto.</li>
             <li><strong>Dependencia de Digital Asset.</strong> Es la empresa que creó la red y sigue desarrollando el protocolo. Sus problemas o sus decisiones serían los de Canton.</li>

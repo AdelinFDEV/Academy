@@ -19,9 +19,7 @@ import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import "./que-es-la-blockchain.css";
 
 export const metadata: Metadata = {
@@ -162,15 +160,13 @@ export default async function QueEsLaBlockchainPage() {
 
   const SLUG = "que-es-la-blockchain";
 
-  const [profileResult, likesResult, savedResult, sharesResult] = await Promise.all([
+  const [profileResult, savedResult] = await Promise.all([
     user
       ? supabase.from("profiles").select("full_name, role").eq("id", user.id).single()
       : Promise.resolve({ data: null }),
-    supabase.from("guide_likes").select("id", { count: "exact", head: true }).eq("guide_slug", SLUG),
     user
       ? supabase.from("guide_saves").select("id").eq("guide_slug", SLUG).eq("user_id", user.id).maybeSingle()
       : Promise.resolve({ data: null }),
-    supabase.from("guide_shares").select("id", { count: "exact", head: true }).eq("guide_slug", SLUG),
   ]);
 
   const profileData = profileResult.data;
@@ -186,9 +182,7 @@ export default async function QueEsLaBlockchainPage() {
       .from("guide_likes").select("id").eq("guide_slug", SLUG).eq("user_id", user.id).maybeSingle();
     initialLiked = !!likeRow;
   }
-  const initialLikes  = (likesResult as { count?: number | null }).count ?? 0;
   const initialSaved  = !!(savedResult as { data?: unknown }).data;
-  const initialShares = (sharesResult as { count?: number | null }).count ?? 0;
 
   return (
     <div className="gbc-wrap">
@@ -198,7 +192,6 @@ export default async function QueEsLaBlockchainPage() {
       <SiteNav user={!!user} isPremium={isPremium} userName={user ? userName : undefined} isAdmin={isAdmin} />
 
       {/* Index */}
-      <GuiaIndice slug={SLUG} secciones={SECTIONS} />
 
       {/* Hero */}
       <header className="gbc-hero">
@@ -209,10 +202,12 @@ export default async function QueEsLaBlockchainPage() {
         <p className="gbc-hero-desc">
           Desde el whitepaper de Satoshi hasta los $2.17 billones en capitalización actual.
           Entiende el mecanismo que está rehaciendo las finanzas, la identidad y el contrato social —
-          y <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={400}>qué amenaza representa la computación cuántica para su futuro</Anotacion>.
+          y qué amenaza representa la computación cuántica para su futuro.
         </p>
         <GuideHeroStats stats={HERO_STATS} />
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECTIONS} />
 
       {/* ── SECTION 1: ORIGEN ── FREE */}
       <GuiaSeccion
@@ -225,10 +220,10 @@ export default async function QueEsLaBlockchainPage() {
       >
           <div className="gbc-body">
             <p>
-              El dinero siempre ha dependido de un intermediario de confianza: el orfebre que guardaba el oro, el banco que anotaba el depósito, el banco central que garantizaba el billete. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El problema no era técnico — era la confianza.</Anotacion> ¿Quién certifica que el registro es verdadero?
+              El dinero siempre ha dependido de un intermediario de confianza: el orfebre que guardaba el oro, el banco que anotaba el depósito, el banco central que garantizaba el billete. <strong>El problema no era técnico — era la confianza.</strong> ¿Quién certifica que el registro es verdadero?
             </p>
             <p>
-              En 2008, en pleno colapso financiero global, un mensaje apareció en una lista de correo de criptografía. Lo firmaba alguien llamado Satoshi Nakamoto. La propuesta era radical: <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={800}>un sistema de efectivo electrónico entre pares que funcionara sin ninguna institución de confianza</Anotacion>. El mecanismo que lo hacía posible se llamaba blockchain.
+              En 2008, en pleno colapso financiero global, un mensaje apareció en una lista de correo de criptografía. Lo firmaba alguien llamado Satoshi Nakamoto. La propuesta era radical: un sistema de efectivo electrónico entre pares que funcionara sin ninguna institución de confianza. El mecanismo que lo hacía posible se llamaba blockchain.
             </p>
           </div>
 
@@ -241,19 +236,15 @@ export default async function QueEsLaBlockchainPage() {
 
           <div className="gbc-body" style={{ marginTop: 28 }}>
             <p>
-              La idea no era completamente nueva. En 1991, los criptógrafos Stuart Haber y W. Scott Stornetta habían descrito un sistema para marcar documentos con un sello temporal inmutable. En 1997, Adam Back inventó Hashcash — prueba de trabajo computacional para frenar el spam. En 2004, Hal Finney refinó el concepto con «reusable proofs of work». <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Satoshi unió todas estas piezas.</Anotacion>
+              La idea no era completamente nueva. En 1991, los criptógrafos Stuart Haber y W. Scott Stornetta habían descrito un sistema para marcar documentos con un sello temporal inmutable. En 1997, Adam Back inventó Hashcash — prueba de trabajo computacional para frenar el spam. En 2004, Hal Finney refinó el concepto con «reusable proofs of work». Satoshi unió todas estas piezas.
             </p>
           </div>
 
-          <h3 className="gbc-title" style={{ fontSize: 20, marginTop: 36 }}>Línea del tiempo: de la idea al billón</h3>
+          <h3 className="gbc-sub">Línea del tiempo: de la idea al billón</h3>
           <div className="gbc-tl">
             {TIMELINE.map((t) => (
               <div key={t.yr} className="gbc-tl-item">
                 <div className="gbc-tl-yr">{t.yr}</div>
-                <div className="gbc-tl-col">
-                  <div className="gbc-tl-dot" />
-                  <div className="gbc-tl-line" />
-                </div>
                 <div className="gbc-tl-cnt">
                   <div className="gbc-tl-ev">{t.ev}</div>
                   <div className="gbc-tl-desc">{t.desc}</div>
@@ -274,20 +265,18 @@ export default async function QueEsLaBlockchainPage() {
       >
           <div className="gbc-body">
             <p>
-              <SimboloEstudio tipo="estrella" color="naranja" margen semilla={13} retraso={200} />
-              Una blockchain es, literalmente, una cadena de bloques. Cada bloque contiene un conjunto de transacciones, una marca de tiempo, y <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} retraso={500}>el hash del bloque anterior</Anotacion>. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={1100}>Este último detalle es lo que lo hace inviolable.</Anotacion>
+              Una blockchain es, literalmente, una cadena de bloques. Cada bloque contiene un conjunto de transacciones, una marca de tiempo, y <strong>el hash del bloque anterior</strong>. <strong>Este último detalle es lo que lo hace inviolable.</strong>
             </p>
           </div>
 
           <GuideFlipCards cards={BLOCK_FLOW_CARDS} tipo="paso" />
 
-          <Postit color="amarillo" giro={-1.5}>
-            <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" semilla={4} animar={false} />
-            <div className="postit-titulo">La analogía del libro contable público</div>
-            <div className="postit-cuerpo">
-              <p>Imagina un libro contable que una ciudad entera tiene en copia. Cada vez que alguien quiere añadir una entrada, la mayoría de los ciudadanos debe confirmarla. <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>Si alguien intenta borrar una página antigua, todos los demás tienen la versión correcta.</Anotacion> Eso es la blockchain — pero con miles de copias en todo el mundo, actualización en segundos y verificación matemática automática.</p>
+          <GuiaNota color="amarillo">
+            <div className="gbc-nota-titulo">La analogía del libro contable público</div>
+            <div className="gbc-nota-cuerpo">
+              <p>Imagina un libro contable que una ciudad entera tiene en copia. Cada vez que alguien quiere añadir una entrada, la mayoría de los ciudadanos debe confirmarla. Si alguien intenta borrar una página antigua, todos los demás tienen la versión correcta. Eso es la blockchain — pero con miles de copias en todo el mundo, actualización en segundos y verificación matemática automática.</p>
             </div>
-          </Postit>
+          </GuiaNota>
 
           <GuideMineBlock />
       </GuiaSeccion>
@@ -306,10 +295,10 @@ export default async function QueEsLaBlockchainPage() {
       >
           <div className="gbc-body">
             <p>
-              La blockchain ya no es un experimento marginal. En junio de 2026, la capitalización total del mercado crypto supera los <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} retraso={300} junta>$2.17 billones</Anotacion> (trillion), con Bitcoin representando el 52% y Ethereum el 18%. Más de 350 millones de personas tienen algún tipo de exposición a activos digitales.
+              La blockchain ya no es un experimento marginal. En junio de 2026, la capitalización total del mercado crypto supera los <strong>$2.17 billones</strong> (trillion), con Bitcoin representando el 52% y Ethereum el 18%. Más de 350 millones de personas tienen algún tipo de exposición a activos digitales.
             </p>
             <p>
-              Los gobiernos de <Anotacion tipo="circle" junta animar={false}>más de 130 países</Anotacion> están desarrollando activamente CBDCs (monedas digitales de banco central). El Banco Central Europeo tiene el Digital Euro en fase piloto. China ya tiene 260 millones de usuarios en el e-CNY.
+              Los gobiernos de <strong>más de 130 países</strong> están desarrollando activamente CBDCs (monedas digitales de banco central). El Banco Central Europeo tiene el Digital Euro en fase piloto. China ya tiene 260 millones de usuarios en el e-CNY.
             </p>
           </div>
 
@@ -326,13 +315,12 @@ export default async function QueEsLaBlockchainPage() {
           <GuideCharts chart="market" />
           <GuideDefiChart />
 
-          <Postit color="menta" giro={1.5}>
-            <SimboloEstudio tipo="check" color="menta" className="postit-esquina" semilla={6} retraso={300} />
-            <div className="postit-titulo">Institucionalización acelerada</div>
-            <div className="postit-cuerpo">
-              <p>BlackRock, el mayor gestor de activos del mundo, lanzó su ETF de Bitcoin (IBIT) en enero de 2024. En 2026 gestiona más de $18B en Bitcoin. Fidelity, ARK y Franklin Templeton también operan ETFs spot. JPMorgan procesa pagos en blockchain mediante JPM Coin. <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>El mundo institucional ya no ignora la blockchain — la integra.</Anotacion></p>
+          <GuiaNota color="menta">
+            <div className="gbc-nota-titulo">Institucionalización acelerada</div>
+            <div className="gbc-nota-cuerpo">
+              <p>BlackRock, el mayor gestor de activos del mundo, lanzó su ETF de Bitcoin (IBIT) en enero de 2024. En 2026 gestiona más de $18B en Bitcoin. Fidelity, ARK y Franklin Templeton también operan ETFs spot. JPMorgan procesa pagos en blockchain mediante JPM Coin. El mundo institucional ya no ignora la blockchain — la integra.</p>
             </div>
-          </Postit>
+          </GuiaNota>
       </GuiaSeccion>
 
       {/* ── SECTION 4: USOS REALES ── */}
@@ -346,33 +334,28 @@ export default async function QueEsLaBlockchainPage() {
       >
           <div className="gbc-body">
             <p>
-              Más allá del precio de Bitcoin, la blockchain resuelve problemas concretos en industrias reales. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Estos no son casos hipotéticos — están en producción hoy</Anotacion>, con millones de usuarios y miles de millones en valor.
+              Más allá del precio de Bitcoin, la blockchain resuelve problemas concretos en industrias reales. <strong>Estos no son casos hipotéticos — están en producción hoy</strong>, con millones de usuarios y miles de millones en valor.
             </p>
           </div>
           <GuideSpotlightCards uses={USES} />
 
-          <Postit color="amarillo" giro={-1}>
-            <SimboloEstudio tipo="asterisco" color="naranja" className="postit-esquina" semilla={11} animar={false} />
-            <div className="postit-titulo">El caso Ethereum: el ordenador mundial</div>
-            <div className="postit-cuerpo">
-              <p><Link href="/guias/ethereum">Ethereum</Link> es la segunda blockchain por capitalización y la primera en actividad de desarrolladores. Su propuesta es ser un ordenador global descentralizado donde <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>cualquiera puede desplegar código que se ejecuta exactamente como está programado, sin downtime, sin censura, sin intermediarios</Anotacion>. En 2026 procesa más de 1.2 millones de transacciones diarias y tiene más de 4,000 aplicaciones desplegadas.</p>
+          <GuiaNota color="amarillo">
+            <div className="gbc-nota-titulo">El caso Ethereum: el ordenador mundial</div>
+            <div className="gbc-nota-cuerpo">
+              <p><Link href="/guias/ethereum">Ethereum</Link> es la segunda blockchain por capitalización y la primera en actividad de desarrolladores. Su propuesta es ser un ordenador global descentralizado donde cualquiera puede desplegar código que se ejecuta exactamente como está programado, sin downtime, sin censura, sin intermediarios. En 2026 procesa más de 1.2 millones de transacciones diarias y tiene más de 4,000 aplicaciones desplegadas.</p>
             </div>
-          </Postit>
+          </GuiaNota>
       </GuiaSeccion>
 
       {/* ── FLASHCARDS ── */}
-      <section id="flashcards" className="gbc-fc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Flashcards</div>
-          <h2 className="gbc-title">Términos clave</h2>
-          <GuideFlipCards cards={GLOSARIO_CARDS} />
-        </div>
-      </section>
+      <GuiaSeccion id="flashcards" n={5} color="lila" rotulo="Flashcards" titulo="Términos clave">
+        <GuideFlipCards cards={GLOSARIO_CARDS} />
+      </GuiaSeccion>
 
       {/* ── SECTION 5: POTENCIAL ── */}
       <GuiaSeccion
         id="potencial"
-        n={5}
+        n={6}
         color="cielo"
         rotulo="Lo que viene"
         titulo="El potencial: lo que todavía no hemos visto"
@@ -380,7 +363,7 @@ export default async function QueEsLaBlockchainPage() {
       >
           <div className="gbc-body">
             <p>
-              Todo lo que existe hoy — $2 billones en cripto, $71B en DeFi, $32B en RWA — es <Anotacion tipo="circle" junta retraso={300}>la fase 0</Anotacion>. La blockchain aún no ha alcanzado ni el 5% de su potencial de disrupción. Las estimaciones más conservadoras sitúan el mercado total addressable en $16 billones para 2030.
+              Todo lo que existe hoy — $2 billones en cripto, $71B en DeFi, $32B en RWA — es <strong>la fase 0</strong>. La blockchain aún no ha alcanzado ni el 5% de su potencial de disrupción. Las estimaciones más conservadoras sitúan el mercado total addressable en $16 billones para 2030.
             </p>
           </div>
 
@@ -389,7 +372,7 @@ export default async function QueEsLaBlockchainPage() {
               <div className="gbc-card-title">Tokenización de todo</div>
               <div className="gbc-card-text">
                 <p>El mercado inmobiliario global vale $330 billones. Las acciones privadas, $13 billones. La deuda global, $300 billones. La tokenización de estos activos significaría liquidez instantánea, fraccionalización y acceso global para inversores de cualquier tamaño.</p>
-                <p><Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>BlackRock estima que el mercado de activos tokenizados alcanzará los $10 billones en 2030.</Anotacion></p>
+                <p>BlackRock estima que el mercado de activos tokenizados alcanzará los $10 billones en 2030.</p>
               </div>
             </div>
             <div className="gbc-card">
@@ -415,19 +398,18 @@ export default async function QueEsLaBlockchainPage() {
             </div>
           </div>
 
-          <Postit color="amarillo" giro={1.5}>
-            <SimboloEstudio tipo="flecha" color="naranja" className="postit-esquina" semilla={9} giro={60} animar={false} />
-            <div className="postit-titulo">La curva S de la adopción tecnológica</div>
-            <div className="postit-cuerpo">
-              <p>Internet tardó 15 años en pasar de 1 millón a 1.000 millones de usuarios (1993-2008). El móvil tardó 12 años. La blockchain lleva 15 años y está en ~350 millones de usuarios — <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>exactamente donde estaba internet en 2000</Anotacion>, justo antes de la explosión masiva. La infraestructura (wallets, on-ramps, regulación) está llegando a la madurez necesaria para la adopción masiva.</p>
+          <GuiaNota color="amarillo">
+            <div className="gbc-nota-titulo">La curva S de la adopción tecnológica</div>
+            <div className="gbc-nota-cuerpo">
+              <p>Internet tardó 15 años en pasar de 1 millón a 1.000 millones de usuarios (1993-2008). El móvil tardó 12 años. La blockchain lleva 15 años y está en ~350 millones de usuarios — <strong>exactamente donde estaba internet en 2000</strong>, justo antes de la explosión masiva. La infraestructura (wallets, on-ramps, regulación) está llegando a la madurez necesaria para la adopción masiva.</p>
             </div>
-          </Postit>
+          </GuiaNota>
       </GuiaSeccion>
 
       {/* ── SECTION 6: QUANTUM ── */}
       <GuiaSeccion
         id="computacion-cuantica"
-        n={6}
+        n={7}
         color="coral"
         rotulo="El riesgo a largo plazo"
         titulo="Blockchain y ordenadores cuánticos: el riesgo, en resumen"
@@ -435,14 +417,13 @@ export default async function QueEsLaBlockchainPage() {
       >
           <div className="gbc-body">
             <p>
-              <SimboloEstudio tipo="exclamacion" color="naranja" margen semilla={17} retraso={200} />
-              Una blockchain demuestra de quién es cada moneda con firmas, y <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={500}>un ordenador cuántico lo bastante grande podría falsificarlas</Anotacion>: con la clave pública delante, calcularía la privada. Esa máquina no existe hoy. Willow, el chip que Google presentó en diciembre de 2024, tiene 105 cúbits; el cálculo más reciente de la propia Google, de marzo de 2026, pide cerca de 500.000.
+              Una blockchain demuestra de quién es cada moneda con firmas, y <strong>un ordenador cuántico lo bastante grande podría falsificarlas</strong>: con la clave pública delante, calcularía la privada. Esa máquina no existe hoy. Willow, el chip que Google presentó en diciembre de 2024, tiene 105 cúbits; el cálculo más reciente de la propia Google, de marzo de 2026, pide cerca de 500.000.
             </p>
             <p>
-              No todo está igual de expuesto. Las funciones que enlazan los bloques y sostienen la minería aguantan bien, y <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>una dirección de la que nunca has gastado mantiene su clave pública escondida</Anotacion>. La defensa también existe: Estados Unidos aprobó en 2024 los primeros estándares de firmas resistentes, y Bitcoin, Ethereum, Solana y XRP discuten ya cómo adoptarlas.
+              No todo está igual de expuesto. Las funciones que enlazan los bloques y sostienen la minería aguantan bien, y una dirección de la que nunca has gastado mantiene su clave pública escondida. La defensa también existe: Estados Unidos aprobó en 2024 los primeros estándares de firmas resistentes, y Bitcoin, Ethereum, Solana y XRP discuten ya cómo adoptarlas.
             </p>
             <p>
-              <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Una blockchain es software, y el software se puede actualizar.</Anotacion> Lo difícil es cambiar una red en marcha sin romperla. Qué pasó con el aviso de la NSA de diciembre de 2026, qué direcciones están expuestas y qué plazos ha dado cada red lo tienes en la guía de <Link href="/guias/computacion-cuantica-bitcoin">computación cuántica y Bitcoin</Link>.
+              Una blockchain es software, y el software se puede actualizar. Lo difícil es cambiar una red en marcha sin romperla. Qué pasó con el aviso de la NSA de diciembre de 2026, qué direcciones están expuestas y qué plazos ha dado cada red lo tienes en la guía de <Link href="/guias/computacion-cuantica-bitcoin">computación cuántica y Bitcoin</Link>.
             </p>
           </div>
 
@@ -463,10 +444,8 @@ export default async function QueEsLaBlockchainPage() {
       <GuiaFinal slug={SLUG}>
         <GuideInteractions
               guideSlug={SLUG}
-              initialLikes={initialLikes}
               initialLiked={initialLiked}
               initialSaved={initialSaved}
-              initialShares={initialShares}
               isLoggedIn={isRegistered}
             />
       </GuiaFinal>

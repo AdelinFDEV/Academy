@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { AtSign, Eye, PenLine } from "lucide-react";
 import TextoBloques from "@/components/foro/TextoBloques";
 import { pedirForo } from "@/components/foro/pedir";
 import type { BloqueForo } from "@/lib/foro/tipos";
@@ -161,10 +160,10 @@ export default function EditorForo({
           {!enPrevia && <BarraFormato campo={campo} valor={valor} cambiar={cambiar} bloqueado={bloqueado} />}
           <div className="fp-pestanas" role="tablist" aria-label="Escribir o ver cómo queda">
             <button type="button" role="tab" aria-selected={!enPrevia} className={`fp-pestana${enPrevia ? "" : " is-activa"}`} onClick={escribir}>
-              <PenLine size={14} strokeWidth={2.8} aria-hidden="true" /> Escribir
+              Escribir
             </button>
             <button type="button" role="tab" aria-selected={enPrevia} className={`fp-pestana${enPrevia ? " is-activa" : ""}`} onClick={verPrevia} disabled={bloqueado}>
-              <Eye size={15} strokeWidth={2.6} aria-hidden="true" /> Vista previa
+              Vista previa
             </button>
           </div>
         </div>
@@ -190,7 +189,7 @@ export default function EditorForo({
 
       {!enPrevia && sugeridos.length > 0 && (
         <ul id={idLista} className="fp-menciones" role="listbox" aria-label="Mencionar a alguien del hilo">
-          <li className="fp-menciones-nota" aria-hidden="true"><AtSign size={14} strokeWidth={2.8} /> mencionar a</li>
+          <li className="fp-menciones-nota" aria-hidden="true">Mencionar a</li>
           {sugeridos.map((alias, i) => (
             <li key={alias} role="option" aria-selected={i === elegida}>
               <button
@@ -208,7 +207,7 @@ export default function EditorForo({
 
       {enPrevia && (
         <div className="fp-previa" role="tabpanel" aria-label="Vista previa" aria-busy={previa.estado === "cargando"}>
-          <p className="fp-previa-nota">así se verá</p>
+          <p className="fp-previa-nota">Así se verá</p>
           {titulo?.trim() && <p className="fp-previa-titulo">{titulo.trim()}</p>}
           {previa.estado === "cargando" && <p className="fp-previa-vacia">Preparando la vista previa…</p>}
           {previa.estado === "error" && <p className="fp-error" role="alert">{previa.mensaje}</p>}

@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbSchema, ORG_ID } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
-import { cursoPorSlug, datosAlumno, sesionActual } from "@/lib/cursos";
+import { cursoPorSlug, cursosPublicados, datosAlumno, sesionActual } from "@/lib/cursos";
 import { estadoCurso, minutosTotales } from "@/lib/cursos-progreso";
 import { PREMIUM_PRICE_EUR } from "@/lib/stripe";
 import { CURSO_SEO } from "@/lib/cursos-seo";
 import FichaCurso from "./FichaCurso";
+import "@/components/pub/pub.css";
 import "../cursos.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -62,6 +63,9 @@ export default async function FichaCursoPage({ params }: Props) {
   const empezado = !!alumno && (!!alumno.inscripcion || alumno.completadas.size > 0 || alumno.intentos.length > 0 || !!alumno.certificado);
   const progreso = alumno && empezado ? estadoCurso(c.modulos, alumno.completadas, alumno.intentos, { esAdmin: sesion?.esAdmin }) : null;
   const { curso, modulos } = c;
+  // Cuántos cursos entran en la suscripción: la ficha lo dice junto al precio.
+  // Si el catálogo no responde llega vacío, y la ficha lo calla.
+  const totalCursos = (await cursosPublicados()).length;
 
   return (
     <>
@@ -83,8 +87,9 @@ export default async function FichaCursoPage({ params }: Props) {
             educationalLevel: curso.nivel,
             ...(curso.revisado && { dateModified: curso.revisado }),
             syllabusSections: modulos.map((m) => ({ "@type": "Syllabus", name: m.titulo, description: m.descripcion ?? "" })),
-            // Solo lo que se ve en la ficha: «Curso online», la duración del
-            // panel «Lo que incluye» y el precio de Premium junto a «Incluido en Premium».
+            // Solo lo que se ve en la ficha: «Curso online» (su etiqueta, en el
+            // hero), la duración de la ficha de al lado y el precio de Premium
+            // junto al botón.
             hasCourseInstance: {
               "@type": "CourseInstance",
               courseMode: "online",
@@ -99,7 +104,7 @@ export default async function FichaCursoPage({ params }: Props) {
           },
         ]}
       />
-      <FichaCurso c={c} sesion={sesion} alumno={alumno} progreso={progreso} seo={CURSO_SEO[slug]} />
+      <FichaCurso c={c} sesion={sesion} alumno={alumno} progreso={progreso} seo={CURSO_SEO[slug]} totalCursos={totalCursos} />
     </>
   );
 }

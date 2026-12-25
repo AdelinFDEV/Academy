@@ -33,17 +33,7 @@ export default function InterruptorSonido({ tamano = "peq" }: { tamano?: "peq" |
       aria-label="Silenciar los sonidos"
       aria-pressed={!activo}
       title={activo ? "Silenciar los sonidos" : "Activar los sonidos"}
-      onClick={(e) => {
-        // Colgado de la barra (site-nav.css), la etiqueta se balancea. Se quita
-        // y se vuelve a poner la clase para que se balancee en cada pulsación.
-        const colgante = e.currentTarget.closest(".nav-sonido");
-        if (colgante) {
-          colgante.classList.remove("is-meciendo");
-          void (colgante as HTMLElement).offsetWidth;
-          colgante.classList.add("is-meciendo");
-          // Al acabar, vuelve a su vaivén suave de siempre.
-          colgante.addEventListener("animationend", () => colgante.classList.remove("is-meciendo"), { once: true });
-        }
+      onClick={() => {
         // Un sonido para cada cosa: al apagar suena ANTES de silenciar (si no,
         // ya no se oiría) y al encender, DESPUÉS (confirma que ya suena).
         if (activo) {

@@ -7,7 +7,7 @@ import Link from "next/link";
 import Turnstile from "@/components/Turnstile";
 import Tecla from "@/components/cuaderno/Tecla";
 import AccesoShell from "@/components/acceso/AccesoShell";
-import { Aviso, Campo, CampoClave, GoogleIcon, Separador, useSonidoDeError } from "@/components/acceso/Campos";
+import { Aviso, Campo, CampoClave, ConGoogle, useSonidoDeError } from "@/components/acceso/Campos";
 import { MENSAJE_DOMINIO_NO_PERMITIDO } from "@/lib/emailPolicy";
 
 /** Avisos que llegan por ?error= desde /auth/callback. */
@@ -105,20 +105,15 @@ function LoginForm() {
     });
   }
 
+  // Conserva el destino: quien venía a pagar y cambia a registro no debe
+  // acabar en el dashboard.
+  const registro = nextSeguro ? `/register?next=${encodeURIComponent(nextSeguro)}` : "/register";
+
   return (
     <AccesoShell
-      nota="Hola de nuevo"
-      // El candado escribe su contraseña, la llave no mira y el escudo para a
-      // la lupa cotilla (18-11-2026). Solo en el ordenador.
-      ilustracion="/cuaderno/login-pegatina.webp"
-      titulo={
-        vieneAPagar ? (
-          <>Inicia sesión y pasas <span className="fluor">directo al pago</span></>
-        ) : (
-          <>Accede a tu <span className="fluor">academia</span></>
-        )
-      }
-     
+      titulo={vieneAPagar ? "Entra y pasas directo al pago" : "Hola de nuevo"}
+      talla={vieneAPagar ? "larga" : "grande"}
+      aparte={{ pregunta: "¿Primera vez aquí?", texto: "Crea tu cuenta gratis", href: registro }}
     >
       {/* Sale de /auth/callback: cuenta de Google fuera de política o enlace
           de confirmación caducado. Antes se redirigía con ?error= y no se
@@ -128,6 +123,8 @@ function LoginForm() {
           {aviso}
         </Aviso>
       )}
+
+      <ConGoogle onClick={handleGoogle} />
 
       <form onSubmit={handleLogin} className="acc-form">
         <Campo
@@ -155,7 +152,7 @@ function LoginForm() {
           required
           extra={
             <Link href="/forgot-password" className="acc-olvido">
-              ¿Olvidaste tu contraseña?
+              ¿La has olvidado?
             </Link>
           }
         />
@@ -173,22 +170,13 @@ function LoginForm() {
         />
 
         <Tecla type="submit" tamano="grande" ancho disabled={loading || !captchaToken}>
-          {loading ? "Entrando…" : "Iniciar sesión"}
+          {loading ? "Entrando…" : "Entrar"}
         </Tecla>
       </form>
 
-      <Separador>o continúa con</Separador>
-
-      <Tecla color="blanca" ancho onClick={handleGoogle}>
-        <GoogleIcon />
-        Continuar con Google
-      </Tecla>
-
       <p className="acc-pie">
         ¿No tienes cuenta?{" "}
-        {/* Conserva el destino: quien venía a pagar y cambia a registro no
-            debe acabar en el dashboard. */}
-        <Link href={nextSeguro ? `/register?next=${encodeURIComponent(nextSeguro)}` : "/register"}>Regístrate</Link>
+        <Link href={registro}>Regístrate</Link>
       </p>
     </AccesoShell>
   );

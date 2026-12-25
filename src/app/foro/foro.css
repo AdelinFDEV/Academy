@@ -1,1442 +1,246 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   EL FORO — lo que comparten todas sus pantallas
+   EL FORO: lo que comparten todas sus pantallas (24-12-2026)
    ══════════════════════════════════════════════════════════════════════════
-
-   Estilo «Cuaderno de estudio» desde el 17-11-2026 (ESTILO.md y
-   disenos/sistema.html), rehecho desde cero: el foro es CORAL.
-
-   Lo importa `MarcoForo.tsx`, el marco de todas las pantallas, y también
-   `ForoEnPortada.tsx` (por la firma): por eso aquí TODO va bajo una clase
-   del foro (fo-, fp-), nada suelto que pueda pintar la portada. El bloque de
-   la portada tiene su archivo (portada.css) y sobrescribe la firma bajo `.fpo`.
-
-   Cada pantalla tiene además el suyo (FORO.md §16):
-     listado.css    /foro y /foro/<categoria>
-     hilo.css       /foro/<id>-<titulo>
-     preguntar.css  /foro/preguntar
-     ranking.css    /foro/ranking
-     mio.css        /foro/mio
-     normas.css     /foro/normas
-   Nada del foro va a globals.css.
-
-   LAS IDEAS
-   · Papel sobre la mesa: tarjetas blancas con su canto sólido
-     (`0 5px 0 var(--gris-o)`), esquinas generosas, sobre el lavanda de la casa
-     con una cuadrícula de cuaderno que se desvanece.
-   · Cada categoría, su color (`--cat`, `--cat-o`, `--cat-s`, de
-     categorias.tsx): la pestaña de cada pregunta, su chip, su hilo.
-   · Todos los botones son teclas (`Tecla`). Aquí solo se colocan.
-   · Menta para lo resuelto, coral para el foro y para los errores, naranja
-     para Premium.
-
-   Prefijos: fo- (común), fp- (participar: paneles, campos, me gusta…). */
-
-.fo-pagina {
-  /* El acento de la pantalla: coral, salvo que el marco reciba otro tono. */
-  --cat: var(--coral);
-  --cat-o: var(--coral-o);
-  --cat-s: var(--coral-s);
-  /* La letra sobre `--cat`: blanco sobre coral; categorias.tsx pone tinta
-     sobre menta, cielo y amarillo. */
-  --cat-t: #fff;
-  --fo-canto: 0 5px 0 var(--gris-o);
-  --fo-muelle: cubic-bezier(0.34, 1.8, 0.5, 1);
-
-  position: relative;
-  /* `clip` y no `hidden`: recorta igual, pero no crea un contenedor de scroll,
-     así que el índice de las normas (`sticky`) sigue acompañando la lectura.
-     Es lo único del foro que se queda a la vista al bajar: las columnas
-     laterales ya no se anclan (el admin no quiere bloques fijos). */
-  overflow-x: clip;
-  background: var(--fondo);
-  color: var(--tinta);
-  font-family: var(--letra-texto);
-  color-scheme: light;
-}
-
-/* Lo mismo en el `body`, y solo en las pantallas del foro: globals.css le
-   pone `overflow-x: hidden`, que lo convierte en un contenedor de scroll que
-   nunca se desplaza, y contra él un `sticky` no se pega nunca. */
-body:has(.fo-main) { overflow-x: clip; }
-
-/* La cuadrícula del cuaderno: quieta, arriba, y se apaga hacia abajo. */
-.fo-cuadricula {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 0;
-  height: 760px;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--gris) 1.5px, transparent 1.5px),
-    linear-gradient(90deg, var(--gris) 1.5px, transparent 1.5px);
-  background-size: 34px 34px;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, transparent 100%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, transparent 100%);
-}
-
-/* ── Los garabatos del fondo (GarabatosForo.tsx, 23-11-2026) ─────────────
-   Detrás de todo, de arriba abajo de la página: bocadillos, interrogaciones,
-   exclamaciones, «escribiendo», un check, una bombilla, un corazón y una
-   flecha de respuesta, en los colores de la paleta y suaves. Por los
-   márgenes y entre bloques; en el móvil, más pequeños y asomando por los
-   bordes. */
-.fog {
-  position: absolute;
-  inset: 70px 0 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.fog svg {
-  position: absolute;
-  height: auto;
-  stroke: currentColor;
-  stroke-width: 3.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.42;
-}
-
-/* Los puntos de interrogación y exclamación: el punto, más gordo. */
-.fog-interrogacion path:last-child,
-.fog-interrogacion2 path:last-child,
-.fog-exclamacion path:last-child,
-.fog-dudas path:nth-child(2),
-.fog-dudas path:nth-child(4),
-.fog-escribiendo path:not(:first-child) { stroke-width: 9; }
-
-.fog-bocadillo { top: 1%; left: 2%; width: 120px; color: var(--coral); transform: rotate(-8deg); }
-.fog-interrogacion { top: 6%; right: 3%; width: 84px; color: var(--lila); transform: rotate(14deg); }
-.fog-escribiendo { top: 15%; left: 1%; width: 110px; color: var(--cielo); transform: rotate(6deg); }
-.fog-check { top: 22%; right: 2%; width: 90px; color: var(--menta-o); transform: rotate(-10deg); }
-.fog-dos { top: 30%; left: 3%; width: 130px; color: var(--naranja); transform: rotate(-4deg); }
-.fog-exclamacion { top: 37%; right: 5%; width: 60px; color: var(--coral); transform: rotate(10deg); }
-.fog-bombilla { top: 45%; left: 2%; width: 90px; color: var(--amarillo-o); transform: rotate(-12deg); }
-.fog-corazon { top: 52%; right: 3%; width: 70px; color: var(--coral); transform: rotate(-14deg); }
-.fog-respuesta { top: 60%; left: 4%; width: 110px; color: var(--azul); transform: rotate(8deg); }
-.fog-dudas { top: 67%; right: 2%; width: 96px; color: var(--lila); transform: rotate(-6deg); }
-.fog-interrogacion2 { top: 75%; left: 1%; width: 64px; color: var(--naranja); transform: rotate(-18deg); }
-.fog-bocadillo2 { top: 82%; right: 4%; width: 124px; color: var(--cielo); transform: rotate(6deg); }
-.fog-chispas { top: 89%; left: 6%; width: 56px; color: var(--amarillo-o); }
-.fog-espiral { top: 94%; right: 6%; width: 80px; color: var(--menta-o); transform: rotate(24deg); }
-
-@media (max-width: 760px) {
-  .fog svg { opacity: 0.5; scale: 0.62; }
-  /* En el móvil, todos pegados a un borde, asomando por fuera. */
-  .fog-bocadillo, .fog-escribiendo, .fog-dos, .fog-bombilla, .fog-respuesta, .fog-interrogacion2, .fog-chispas { left: -34px !important; }
-  .fog-interrogacion, .fog-check, .fog-exclamacion, .fog-corazon, .fog-dudas, .fog-bocadillo2, .fog-espiral { right: -34px !important; }
-}
-
-/* ── La página ─────────────────────────────────────────────────────────── */
-
-.fo-main {
-  position: relative;
-  z-index: 1;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 2.2rem clamp(1rem, 4vw, 2rem) 5rem;
-}
-
-.fo-main a:focus-visible {
-  border-radius: 6px;
-  outline: 3px solid var(--azul);
-  outline-offset: 3px;
-}
-
-/* Las migas: chips de papel pequeños. */
-.fo-migas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  margin-bottom: 1.6rem;
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--tinta-3);
-}
-
-.fo-migas a {
-  padding: 5px 12px;
-  border-radius: 10px;
-  background: var(--papel);
-  box-shadow: 0 3px 0 var(--gris-o);
-  color: var(--tinta-2);
-  text-decoration: none;
-  transition: color 0.15s ease, transform 0.2s var(--fo-muelle);
-}
-
-.fo-migas a:hover { color: var(--cat-o); transform: translateY(-1px); }
-
-/* Con el dedo: las migas y los chips de categoría, a 44 px de alto, que con
-   5 px de relleno se quedaban en 28 y había que acertar. */
-@media (pointer: coarse) {
-  .fo-migas a,
-  a.fo-cat {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-}
-
-/* ── Cabecera de pantalla ──────────────────────────────────────────────── */
-
-/* La nota a mano de encima del titular (Caveat): una por pantalla. */
-.fo-nota {
-  display: inline-block;
-  margin: 0;
-  font-family: var(--letra-mano);
-  font-size: 27px;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--cat-o);
-  transform: rotate(-2deg);
-}
-
-.fo-nota a { color: inherit; }
-
-.fo-titulo {
-  margin: 0.35rem 0 0;
-  max-width: 20ch;
-  font-family: var(--letra-titular);
-  font-size: clamp(2.3rem, 5.4vw, 3.9rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  color: var(--tinta);
-  overflow-wrap: anywhere;
-}
-
-.fo-titulo .anotacion { white-space: nowrap; }
-
-.fo-entradilla {
-  max-width: 56ch;
-  margin: 1.1rem 0 0;
-  font-size: 1.12rem;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--tinta-2);
-}
-
-.fo-entradilla a {
-  color: var(--azul-o);
-  font-weight: 800;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-/* ── Tarjeta: papel con su canto ───────────────────────────────────────── */
-
-.fo-tarjeta {
-  position: relative;
-  border-radius: 24px;
-  background: var(--papel);
-  box-shadow: var(--fo-canto);
-}
-
-/* ── Avisos (sistema.html §12): borde grueso, su tono suave y un icono ── */
-
-.fo-aviso {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.8rem;
-  margin: 0 0 1.6rem;
-  padding: 1rem 1.15rem;
-  border: 3px solid var(--cielo);
-  border-radius: 18px;
-  background: var(--cielo-s);
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--cielo-o);
-}
-
-.fo-aviso > svg {
-  flex: none;
-  box-sizing: content-box;
-  padding: 7px;
-  border-radius: 12px;
-  background: var(--cielo);
-  /* Sobre cielo, tinta: el blanco no llega al contraste. */
-  color: var(--tinta);
-}
-
-.fo-aviso b { color: var(--tinta); }
-
-.fo-aviso--mal {
-  border-color: var(--coral);
-  background: var(--coral-s);
-  color: var(--coral-o);
-}
-
-.fo-aviso--mal > svg { background: var(--coral); }
-
-/* ── Vacío: una hoja punteada con una nota a mano ── */
-
-.fo-vacio {
-  padding: 2.2rem 1.5rem;
-  border: 3px dashed var(--gris-o);
-  border-radius: 24px;
-  text-align: center;
-}
-
-.fo-vacio b {
-  display: block;
-  font-family: var(--letra-titular);
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: var(--tinta);
-}
-
-.fo-vacio p {
-  margin: 0.35rem 0 0;
-  font-family: var(--letra-mano);
-  font-size: 23px;
-  color: var(--tinta-2);
-}
-
-.fo-vacio a { color: var(--cat-o); }
-
-/* ── Cabecera de sección: número a mano + titular ── */
-
-.fo-seccion-cab {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem 0.8rem;
-  margin-bottom: 1.2rem;
-}
-
-.fo-seccion-num {
-  font-family: var(--letra-mano);
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--cat-o);
-}
-
-.fo-seccion-titulo {
-  margin: 0;
-  font-family: var(--letra-titular);
-  font-size: clamp(1.5rem, 2.8vw, 2rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--tinta);
-}
-
-/* Etiqueta del sistema: 12px, mayúsculas, 900. */
-.fo-seccion-nota {
-  font-size: 0.75rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--tinta-2);
-}
-
-/* ── Paginación ── */
-
-.fo-paginas {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-.fo-paginas > :first-child { justify-self: start; }
-.fo-paginas > :last-child { justify-self: end; }
-
-.fo-paginas > span:not(:first-child):not(:last-child) {
-  /* A la altura de la cara de las teclas, no de su recorrido. */
-  margin-bottom: 6px;
-  font-family: var(--letra-mano);
-  font-size: 22px;
-  color: var(--tinta-2);
-}
-
-/* ── Chips: la categoría y los sellos ──────────────────────────────────── */
-
-.fo-cat {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: 10px;
-  background: var(--cat-s);
-  font-size: 0.8rem;
-  font-weight: 900;
-  line-height: 1.2;
-  color: var(--cat-o);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: transform 0.2s var(--fo-muelle);
-}
-
-.fo-cat svg { flex: none; }
-a.fo-cat:hover { transform: translateY(-1px) rotate(-1deg); }
-
-.fo-sello {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 11px;
-  border-radius: 10px;
-  background: var(--gris);
-  font-size: 0.8rem;
-  font-weight: 900;
-  line-height: 1.2;
-  color: var(--tinta-2);
-  white-space: nowrap;
-}
-
-.fo-sello--resuelto { background: var(--menta-s); color: var(--menta-o); }
-
-/* El sello «Academia» que la firma pone al admin. */
-.fo-sello--admin {
-  padding: 3px 8px;
-  background: var(--naranja-s);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--naranja-o);
-}
-
-/* ── La firma (Firma.tsx): foto, alias, nivel y fecha ──────────────────── */
-
-.fo-firma {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-width: 0;
-}
-
-.fo-firma-foto {
-  flex: none;
-  width: 42px;
-  height: 42px;
-  border: 3px solid var(--papel);
-  border-radius: 50%;
-  box-shadow: 0 3px 0 var(--gris-o);
-  font-family: var(--letra-titular);
-  font-size: 1.05rem;
-  font-weight: 800;
-}
-
-.fo-firma-foto:not(.is-variante):not(.es-nadie) {
-  background: var(--coral);
-  color: #fff;
-}
-
-.fo-firma-foto.es-nadie {
-  border: 2px dashed var(--gris-o);
-  background: var(--fondo);
-  box-shadow: none;
-  color: var(--tinta-3);
-}
-
-.fo-firma--compacta .fo-firma-foto { width: 32px; height: 32px; border-width: 2px; font-size: 0.85rem; }
-
-.fo-firma-texto {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
-.fo-firma-alias {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.95rem;
-  font-weight: 900;
-  line-height: 1.2;
-  color: var(--tinta);
-  overflow-wrap: anywhere;
-}
-
-.fo-firma-meta {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--tinta-2);
-}
-
-/* El nivel, como un chip diminuto. */
-.fo-firma-meta > span {
-  padding: 1px 7px;
-  border-radius: 6px;
-  background: var(--lila-s);
-  font-size: 0.75rem;
-  font-weight: 900;
-  color: var(--lila-o);
-}
-
-.fo-firma--compacta .fo-firma-alias { font-size: 0.86rem; }
-
-/* ── El texto de un mensaje (TextoForo.tsx) ── */
-
-.fo-texto {
-  font-size: 1.04rem;
-  font-weight: 600;
-  line-height: 1.7;
-  color: var(--tinta);
-  overflow-wrap: anywhere;
-}
-
-.fo-texto p { margin: 0 0 0.9rem; white-space: pre-line; }
-.fo-texto p:last-child { margin-bottom: 0; }
-
-/* El formato del foro: negrita y listas (23-11-2026). */
-.fo-texto strong { font-weight: 900; }
-
-.fo-texto .fo-lista {
-  display: grid;
-  gap: 0.35rem;
-  margin: 0 0 0.9rem;
-  padding-left: 1.4rem;
-}
-
-.fo-texto .fo-lista:last-child { margin-bottom: 0; }
-.fo-texto ul.fo-lista { list-style: none; padding-left: 1.2rem; }
-
-.fo-texto ul.fo-lista li { position: relative; }
-
-.fo-texto ul.fo-lista li::before {
-  content: "";
-  position: absolute;
-  top: 0.62em;
-  left: -1rem;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--coral);
-}
-
-.fo-texto ol.fo-lista li::marker { font-family: var(--letra-titular); font-weight: 800; color: var(--coral-o); }
-
-.fo-texto a {
-  color: var(--azul-o);
-  font-weight: 800;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-/* ── El descargo de responsabilidad, en el amarillo del riesgo ──
-   (DisclaimerRiesgo es de toda la web y hoy pinta oscuro: aquí se viste
-   para el papel claro sin tocar el componente.) */
-
-.fo-pagina .disclaimer {
-  border: 3px solid var(--amarillo);
-  border-radius: 22px;
-  background: var(--amarillo-s);
-}
-
-.fo-pagina .disclaimer-icon { color: var(--amarillo-o); }
-.fo-pagina .disclaimer-title { font-family: var(--letra-titular); font-weight: 800; color: var(--tinta); }
-.fo-pagina .disclaimer-body p { font-weight: 600; color: #6b5300; }
-.fo-pagina .disclaimer-body strong { color: var(--tinta); }
-.fo-pagina .disclaimer-body a,
-.fo-pagina .disclaimer-foot a { color: var(--tinta); font-weight: 800; }
-.fo-pagina .disclaimer-foot { border-top: 2px dashed var(--amarillo); font-weight: 600; color: #6b5300; }
-
-/* ══════════════════════════════════════════════════════════════════════════
-   PARTICIPAR (fp-) — paneles, campos y valoraciones
-   ══════════════════════════════════════════════════════════════════════════ */
-
-.fp-fila {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.7rem;
-}
-
+   A todo el ancho: una cabecera azul noche unida a la barra (el buscador,
+   preguntar y las pestañas), el fondo en lila y el contenido en hojas blancas,
+   con líneas finas para separar. Coral para el foro, amarillo para la acción
+   principal, verde para lo resuelto y, cada tema, su color.
+
+   Lo importa `MarcoForo.tsx`, y también `ForoEnPortada.tsx` por la firma: por
+   eso todo va bajo una clase del foro. Cada pantalla tiene además el suyo:
+     listado.css /foro, /foro/<tema> y /foro/buscar · hilo.css · preguntar.css
+     ranking.css · mio.css · normas.css
+   Prefijos: fo- (común), fp- (participar), fq- (imágenes), fb- (buscador),
+   fv- (visor de imágenes). */
+
+.fo-pagina { --fo-lado: clamp(1rem, 4vw, 2.5rem); background: #d9d5f3; color: #1d1b33; font-family: var(--letra-texto); font-size: 1.05rem; font-weight: 600; line-height: 1.5; color-scheme: light; }
+
+.fo-pagina .pie { margin-top: 0; }
+
+/* ── La cabecera ── Del color de la barra: se leen como una sola pieza. */
+.fo-cab { background: #1d1b33; color: #fff; }
+.fo-cab-in { max-width: calc(1180px + 2 * var(--fo-lado)); margin: 0 auto; padding: 1.3rem var(--fo-lado) 1.1rem; }
+.fo-cab-fila { display: flex; align-items: center; gap: 1.6rem; }
+.fo-cab a, .fo-cab button { cursor: var(--puntero-mano, pointer); }
+.fo-cab :is(a, button):focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+.fo-cab-titulo { flex: none; color: #fff; font-family: var(--letra-titular); font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.045em; text-decoration: none; }
+.fo-cab .fb { flex: 1; min-width: 0; box-shadow: none; }
+.fo-cab .fb:focus-within { box-shadow: 0 0 0 3px var(--amarillo); }
+.fo-cab :is(.fb-campo, .fb-boton) { height: 46px; }
+.fo-cab .fo-cab-preguntar { flex: none; min-height: 60px; }
+
+/* Las pestañas: los temas a la izquierda, lo demás a la derecha. La marcada,
+   en el color de su tema. El hueco de 4 px es para que no se corte el foco. */
+.fo-tabs { display: flex; gap: 1.5rem; margin: calc(1.1rem - 4px) -4px -4px; padding: 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.fo-tabs::-webkit-scrollbar { display: none; }
+.fo-tabs ul { display: flex; gap: 0.2rem; margin: 0; padding: 0; list-style: none; }
+.fo-tabs ul + ul { margin-left: auto; }
+.fo-tabs a { display: flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 0.8rem; border-radius: 10px; color: #fff; font-size: 1.05rem; font-weight: 800; white-space: nowrap; text-decoration: none; transition: background-color 0.15s; }
+.fo-tabs a:hover { background: rgba(255, 255, 255, 0.12); }
+.fo-tabs a[aria-current] { background: var(--cat, #b8334b); color: var(--cat-t, #fff); }
+.fo-tabs ul + ul a[aria-current] { background: #fff; color: #1d1b33; }
+.fo-novedades { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--amarillo); color: #1d1b33; font-size: 0.85rem; font-weight: 800; }
+
+/* ── El contenido ── Sobre el lila, en hojas blancas. */
+.fo-main { container-type: inline-size; width: 100%; max-width: calc(1180px + 2 * var(--fo-lado)); min-height: 50svh; margin: 0 auto; padding: 1.8rem var(--fo-lado) 4rem; }
+.fo-main a, .fo-main button { cursor: var(--puntero-mano, pointer); }
+.fo-main :is(a, button, summary):focus-visible { outline: 3px solid #5642d6; outline-offset: 3px; border-radius: 6px; }
+.fo-hoja { padding: clamp(1.4rem, 3.4cqi, 2.6rem); border-radius: 24px; background: #fff; }
+.fo-hoja + .fo-hoja { margin-top: 1.4rem; }
+
+/* ── Los botones (Boton.tsx) ── */
+.fo-boton { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 50px; padding: 0.6rem 1.4rem; border: 0; border-radius: 12px; font: 800 1.05rem/1.2 var(--letra-texto); text-align: center; text-decoration: none; cursor: var(--puntero-mano, pointer); transition: background-color 0.15s, color 0.15s; }
+.fo-boton--amarillo { background: var(--amarillo); color: #1d1b33; }
+.fo-boton--amarillo:hover:not(:disabled) { background: #ffdf70; }
+.fo-boton--linea { background: #fff; box-shadow: inset 0 0 0 2px #1d1b33; color: #1d1b33; }
+.fo-boton--linea:hover:not(:disabled) { background: #1d1b33; color: #fff; }
+.fo-boton--coral { background: #b8334b; color: #fff; }
+.fo-boton--coral:hover:not(:disabled) { background: #8f2339; }
+.fo-boton--verde { background: #137a52; color: #fff; }
+.fo-boton--verde:hover:not(:disabled) { background: #0e6040; }
+.fo-boton--texto { background: none; color: #5d5a75; }
+.fo-boton--texto:hover:not(:disabled) { background: #ebe7fb; color: #1d1b33; }
+.fo-boton--peq { min-height: 44px; padding: 0.45rem 0.9rem; border-radius: 10px; font-size: 0.98rem; }
+.fo-boton--grande { min-height: 60px; padding-inline: 2rem; font-size: 1.2rem; }
+.fo-boton:disabled { background: #cdc8e2; box-shadow: none; color: #4b4863; cursor: default; }
+
+/* ── Titulares y textos ── */
+.fo-titulo { margin: 0; font-family: var(--letra-titular); font-size: clamp(2.1rem, 4.7cqi, 3.4rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.045em; text-wrap: balance; overflow-wrap: anywhere; }
+.fo-color { color: #b8334b; }
+.fo-entradilla { margin: 0.8rem 0 0; color: #4b4863; font-size: 1.2rem; }
+.fo-entradilla a, .fo-enlace { color: #b8334b; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.fo-seccion-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.2rem; padding-bottom: 1.1rem; }
+.fo-seccion-titulo { margin: 0; font-family: var(--letra-titular); font-size: clamp(1.75rem, 3.4cqi, 2.3rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.04em; }
+.fo-seccion-nota { color: #5d5a75; }
+.fo-aviso { margin: 1.4rem 0; padding: 1rem 1.2rem; border-radius: 14px; background: #1d1b33; color: #fff; font-weight: 700; }
+.fo-aviso--mal { background: #ffe2e7; color: #8f2339; }
+.fo-vacio { padding: 1.8rem 0; border-top: 1px solid #d9d6ea; }
+.fo-vacio b { display: block; font-family: var(--letra-titular); font-size: 1.5rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
+.fo-vacio p { margin: 0.4rem 0 0; color: #4b4863; }
+.fo-vacio a:not(.fo-boton) { color: #b8334b; font-weight: 800; }
+.fo-vacio .fo-boton { margin-top: 1.1rem; }
+
+/* ── El tema y los sellos ── */
+.fo-cat, .fo-sello { display: inline-flex; align-items: center; padding: 0.3rem 0.75rem; border-radius: 8px; font-size: 0.95rem; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+.fo-cat { background: var(--cat-s, #ffe2e7); color: var(--cat-o, #8f2339); text-decoration: none; }
+.fo-cat:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fo-sello { background: #ebe7fb; color: #1d1b33; }
+.fo-sello--resuelto { background: #137a52; color: #fff; }
+.fo-sello--fijado { background: var(--amarillo); }
+.fo-sello--admin { padding: 0.15rem 0.5rem; border-radius: 6px; background: #b8334b; color: #fff; font-size: 0.82rem; }
+
+/* ── La firma (Firma.tsx) ── */
+.fo-foto, .fo-firma-foto { flex: none; border-radius: 50%; background: #5642d6; color: #fff; font-family: var(--letra-titular); font-weight: 800; }
+.fo-foto { width: 48px; height: 48px; font-size: 1.2rem; }
+.fo-firma { display: inline-flex; align-items: center; gap: 0.8rem; min-width: 0; }
+.fo-firma-foto { width: 54px; height: 54px; font-size: 1.3rem; }
+.fo-firma-foto.es-nadie { background: #e6e4f0; color: #5d5a75; }
+.fo-firma--compacta .fo-firma-foto { width: 40px; height: 40px; font-size: 1rem; }
+.fo-firma-texto { display: grid; gap: 0.1rem; min-width: 0; }
+.fo-firma-alias { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 800; line-height: 1.25; }
+.fo-firma-meta { display: flex; flex-wrap: wrap; gap: 0 0.7rem; color: #5d5a75; font-size: 0.98rem; font-weight: 600; }
+.fo-firma-meta > span { color: #5642d6; font-weight: 800; }
+
+/* ── El texto de un mensaje ── La letra propia de los posts (letras.ts): en
+   cursiva y fina. */
+.fo-texto { font-family: var(--letra-foro); font-style: italic; font-size: 1.28rem; font-weight: 400; line-height: 1.55; overflow-wrap: anywhere; }
+.fo-texto p { margin: 0 0 1rem; white-space: pre-line; }
+.fo-texto > :last-child { margin-bottom: 0; }
+.fo-texto strong { font-weight: 700; }
+.fo-texto .fo-lista { display: grid; gap: 0.4rem; margin: 0 0 1rem; padding-left: 1.5rem; }
+.fo-texto ul.fo-lista { list-style: disc; }
+.fo-texto .fo-lista li::marker { color: #b8334b; font-weight: 700; }
+.fo-texto a { color: #5642d6; text-decoration: underline; text-underline-offset: 3px; }
+.fo-mencion { color: #b8334b; font-weight: 700; }
+
+/* ══ PARTICIPAR (fp-) ══ */
+.fp-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.fp-fila:empty { display: none; }
 .fp-fila--entre { justify-content: space-between; }
-
-/* Las acciones de un mensaje: teclas pequeñas blancas, en fila. */
-.fp-acciones {
-  display: grid;
-  gap: 0.8rem;
-  margin-top: 1rem;
-}
-
-.fp-acciones:has(> .fp-fila:empty:only-child) { display: none; }
-
-/* El panel que se abre debajo (replicar, reportar, borrar…): una hoja
-   hundida en la mesa, con borde punteado. */
-.fp-panel {
-  display: grid;
-  gap: 0.9rem;
-  padding: 1.1rem 1.2rem 0.6rem;
-  border: 3px dashed var(--gris-o);
-  border-radius: 20px;
-  background: var(--fondo);
-}
-
-.fp-panel > p {
-  margin: 0;
-  font-weight: 600;
-  line-height: 1.55;
-  color: var(--tinta-2);
-}
-
-.fp-panel > p b { color: var(--tinta); }
-
-/* ── Campos (sistema.html §11) ── */
-
-.fp-campo {
-  display: grid;
-  gap: 8px;
-}
-
-/* La cabecera de un cuadro de texto: su nombre y, a la derecha, la barra
-   de formato (23-11-2026). */
-.fp-campo-cab {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px 12px;
-  font-size: 0.92rem;
-  font-weight: 900;
-  color: var(--tinta);
-}
-
-.fp-campo-cab small {
-  font-family: var(--letra-mano);
-  font-size: 19px;
-  font-weight: 600;
-  color: var(--tinta-2);
-}
-
-/* Negrita, lista, lista numerada: tres teclas pequeñas juntas. */
-.fp-formato {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 12px;
-  background: var(--papel);
-  box-shadow: 0 3px 0 var(--gris);
-}
-
-.fp-formato-boton {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 32px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--tinta-2);
-  cursor: var(--puntero-mano, pointer);
-  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
-}
-
-.fp-formato-boton:hover:not(:disabled) { background: var(--coral-s); color: var(--coral-o); }
-.fp-formato-boton:active:not(:disabled) { transform: translateY(1px); }
-.fp-formato-boton:focus-visible { outline: 3px solid var(--azul); outline-offset: 1px; }
-.fp-formato-boton:disabled { opacity: 0.45; cursor: default; }
-
-/* Las imágenes de un mensaje que se está escribiendo. */
-.fp-imagenes {
-  display: grid;
-  gap: 1rem;
-}
-
-/* Añadir imagen: tecla amarilla con el icono en su pastilla. */
-.fp-imagenes-boton.tecla { gap: 10px; padding-left: 8px; }
-
-.fp-imagenes-icono {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
-  background: var(--papel);
-  color: var(--amarillo-o);
-  transition: transform 0.25s var(--fo-muelle, ease);
-}
-
-.fp-imagenes-boton.tecla:hover:not(:disabled) .fp-imagenes-icono { transform: rotate(-8deg) scale(1.08); }
-
-.fp-imagenes .fq-nota {
-  font-size: 0.85rem;
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--tinta-2);
-}
-
-.fp-campo > span:first-child {
-  font-size: 0.92rem;
-  font-weight: 900;
-  color: var(--tinta);
-}
-
-/* La ayuda de cada campo, a mano. */
-.fp-campo > span:first-child small {
-  font-family: var(--letra-mano);
-  font-size: 19px;
-  font-weight: 600;
-  color: var(--tinta-2);
-}
-
-.fp-campo input,
-.fp-campo textarea,
-.fp-campo select {
-  width: 100%;
-  padding: 14px 16px;
-  border: 3px solid var(--gris);
-  border-radius: 14px;
-  background: var(--papel);
-  box-shadow: inset 0 3px 0 rgba(29, 27, 51, 0.05);
-  font: 700 16px/1.5 var(--letra-texto);
-  color: var(--tinta);
-  outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-/* El cuadro tiene un alto fijo (el de sus `rows`) y no se estira ni a mano
-   ni solo (23-11-2026, regla del admin): lo escrito se desliza por dentro,
-   como en los foros de ahora, sin empujar lo que hay debajo. */
-.fp-campo textarea {
-  min-height: 7rem;
-  resize: none;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.fp-campo select { cursor: var(--puntero-mano, pointer); }
-
-.fp-campo input::placeholder,
-.fp-campo textarea::placeholder { font-weight: 600; color: var(--tinta-3); }
-
-.fp-campo input:focus,
-.fp-campo textarea:focus,
-.fp-campo select:focus {
-  border-color: var(--azul);
-  box-shadow: 0 0 0 5px var(--azul-s);
-}
-
-.fp-contador {
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: var(--tinta-2);
-  font-variant-numeric: tabular-nums;
-}
-
-.fp-contador.es-malo { color: var(--coral-o); }
-
-/* El error, en coral y con letra normal, que se lee mejor. */
-.fp-error {
-  margin: 0;
-  padding: 0.7rem 0.95rem;
-  border: 3px solid var(--coral);
-  border-radius: 14px;
-  background: var(--coral-s);
-  font-size: 0.92rem;
-  font-weight: 800;
-  line-height: 1.45;
-  color: var(--coral-o);
-}
-
-.fp-hecho {
-  margin: 0;
-  padding: 0.7rem 0.95rem;
-  border: 3px solid var(--menta);
-  border-radius: 14px;
-  background: var(--menta-s);
-  font-size: 0.92rem;
-  font-weight: 800;
-  color: var(--menta-o);
-}
-
-/* El formulario de responder o replicar. */
-.fp-form {
-  display: grid;
-  gap: 0.9rem;
-}
-
-.fp-form--replica {
-  padding: 1rem 1.1rem 0.5rem;
-  border: 3px dashed var(--gris-o);
-  border-radius: 20px;
-  background: var(--fondo);
-}
-
-/* ── La invitación a Premium (Invitacion.tsx): el naranja de la marca ── */
-
-.fp-invitacion {
-  position: relative;
-  display: grid;
-  gap: 0.9rem;
-  padding: 1.1rem 1.2rem 0.6rem;
-  border: 3px solid var(--naranja);
-  border-radius: 20px;
-  background: var(--naranja-s);
-  overflow: hidden;
-}
-
-.fp-invitacion::before {
-  content: "";
-  position: absolute;
-  top: -46px;
-  right: -46px;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--naranja) 22%, var(--naranja-s));
-}
-
-.fp-invitacion > * { position: relative; }
-
-.fp-invitacion p {
-  margin: 0;
-  max-width: 52ch;
-  font-weight: 700;
-  line-height: 1.55;
-  color: var(--tinta);
-}
-
-/* ── Me gusta ── */
-
-/* La tecla: el corazón y la cifra. Puesto, en coral. */
-.fp-megusta.tecla { gap: 7px; letter-spacing: 0; }
-.fp-megusta b { font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; }
-.fp-megusta-texto { text-transform: none; font-weight: 800; letter-spacing: 0; }
-
-/* El propio: no se pulsa, solo se ve la cifra. */
-.fp-megusta.es-propio {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 13px;
-  border: 2px dashed var(--gris-o);
-  border-radius: 12px;
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--tinta-2);
-}
-
-/* ── Etiquetas de la pregunta ── */
-
-.fp-etiquetas {
-  display: grid;
-  gap: 0.7rem;
-}
-
-.fp-etiquetas ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.fp-etiqueta.tecla { gap: 7px; text-transform: none; letter-spacing: 0; font-weight: 800; }
-.fp-etiqueta b { font-family: var(--letra-titular); font-size: 1.02rem; font-weight: 800; }
-
-/* Las de quien preguntó: solo las cifras, como chips. */
-.fp-etiqueta.es-propia {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 13px;
-  border-radius: 12px;
-  background: var(--gris);
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--tinta-2);
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-/* En cuanto reciben la primera, cada una en su color. */
-.fp-etiqueta.es-propia.is-con.is-amarillo { background: var(--amarillo-s); color: var(--amarillo-o); }
-.fp-etiqueta.es-propia.is-con.is-menta { background: var(--menta-s); color: var(--menta-o); }
-.fp-etiqueta.es-propia.is-con.is-cielo { background: var(--cielo-s); color: var(--cielo-o); }
-.fp-etiqueta.es-propia.is-con.is-coral { background: var(--coral-s); color: var(--coral-o); }
-.fp-etiqueta.es-propia.is-con b { color: var(--tinta); }
-
-/* ── Con «reducir movimiento» ── */
-
-/* ── En el móvil ── */
-
-@media (max-width: 480px) {
-  /* Una tecla con texto largo («Completar la verificación», «Elegir como
-     respuesta»…) dentro de una réplica o de un panel no cabe en una línea a
-     360 px: que parta en dos en vez de salirse de la hoja. */
-  .fo-main .tecla:not(.tecla--icono) {
-    max-width: 100%;
-    white-space: normal;
-    text-align: center;
-  }
-
-  /* La paginación: «página 2 de 9» arriba, y las dos teclas debajo, cada una
-     en su mitad (en una sola fila no caben a 360 px). */
-  .fo-paginas { grid-template-columns: 1fr 1fr; gap: 0.5rem 0.8rem; }
-
-  .fo-paginas > span:not(:first-child):not(:last-child) {
-    grid-row: 1;
-    grid-column: 1 / -1;
-    justify-self: center;
-    margin-bottom: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fo-migas a,
-  .fo-cat { transition: none; }
-  .fo-migas a:hover,
-  a.fo-cat:hover { transform: none; }
-}
-
-/* ── Miniaturas de las imágenes que se van a publicar (preguntas y
-   respuestas; antes vivían en preguntar.css) ── */
-
-.fq-miniaturas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.1rem;
-  margin: 0.4rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.fq-miniaturas li {
-  position: relative;
-  width: 132px;
-  padding: 6px;
-  border-radius: 14px;
-  background: var(--papel);
-  box-shadow: 0 4px 0 var(--gris-o), 0 10px 16px -10px rgba(29, 27, 51, 0.45);
-}
-
-.fq-miniaturas li:nth-child(odd) { transform: rotate(-2deg); }
-.fq-miniaturas li:nth-child(even) { transform: rotate(1.5deg); }
-
-.fq-miniaturas img,
-.fq-sin-vista {
-  display: block;
-  width: 100%;
-  height: 100px;
-  border-radius: 9px;
-  object-fit: cover;
-  background: var(--fondo);
-}
-
-.fq-sin-vista {
-  display: grid;
-  place-items: center;
-  padding: 0.4rem;
-  overflow: hidden;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--tinta-2);
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-/* Quitar: una tecla redonda coral pequeña, DENTRO de la esquina de la foto
-   (23-11-2026: fuera de ella tapaba el botón de añadir en el móvil). */
-.fq-miniaturas .fq-quitar.tecla {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  width: 26px;
-  height: 26px;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  border-radius: 50%;
-  --h: 3px;
-}
-
-.fq-miniaturas .fq-quitar.tecla svg { width: 14px; height: 14px; }
-
-@media (max-width: 640px) {
-  .fq-miniaturas li { width: calc(50% - 0.6rem); }
-  /* Con el dedo, un poco más grande, pero dentro de la foto. */
-  .fq-miniaturas .fq-quitar.tecla { width: 30px; height: 30px; }
-}
-
-/* ══════════════════════════════════════════════════════════════════════════
-   23-11-2026 · Menciones, editor con vista previa, buscador y visor de
-   imágenes. Lo usan varias pantallas del foro, por eso viven aquí.
-   ══════════════════════════════════════════════════════════════════════════ */
-
-/* ── Una mención (@alias) dentro de un mensaje ── */
-.fo-mencion {
-  display: inline-block;
-  padding: 0 7px;
-  border-radius: 8px;
-  background: var(--cat-s, var(--coral-s));
-  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--cat, var(--coral)) 55%, transparent);
-  font-weight: 900;
-  color: var(--cat-o, var(--coral-o));
-  white-space: nowrap;
-}
-
-/* ── El editor: formato, pestañas, menciones y vista previa ── */
-.fp-editor-barra {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-left: auto;
-}
-
-/* Escribir / Vista previa: dos pestañas en una pastilla. */
-.fp-pestanas {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 12px;
-  background: var(--papel);
-  box-shadow: 0 3px 0 var(--gris);
-}
-
-.fp-pestana {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 11px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  font: 900 12.5px/1 var(--letra-texto);
-  color: var(--tinta-2);
-  cursor: var(--puntero-mano, pointer);
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.fp-pestana:hover:not(:disabled):not(.is-activa) { background: var(--fondo); }
-.fp-pestana.is-activa { background: var(--tinta); color: #fff; }
-.fp-pestana:focus-visible { outline: 3px solid var(--azul); outline-offset: 1px; }
-.fp-pestana:disabled { opacity: 0.5; cursor: default; }
-
-/* Las sugerencias al teclear «@»: una tira de fichas bajo el cuadro. */
-.fp-menciones {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  padding: 8px 10px;
-  border-radius: 14px;
-  background: var(--papel);
-  box-shadow: inset 0 0 0 2px var(--gris), 0 4px 0 var(--gris);
-  list-style: none;
-  animation: fp-menciones 0.18s ease-out both;
-}
-
-@keyframes fp-menciones {
-  from { opacity: 0; transform: translateY(-4px); }
-}
-
-.fp-menciones-nota {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-right: 2px;
-  font-family: var(--letra-mano);
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--tinta-2);
-}
-
-.fp-mencion {
-  padding: 7px 12px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--coral-s);
-  font: 900 0.88rem/1 var(--letra-texto);
-  color: var(--coral-o);
-  cursor: var(--puntero-mano, pointer);
-  transition: background 0.12s ease, color 0.12s ease, transform 0.12s ease;
-}
-
-.fp-mencion:hover,
-.fp-mencion.is-activa { background: var(--coral); color: #fff; }
-.fp-mencion:active { transform: translateY(1px); }
-
-/* La vista previa: una hoja con el mensaje tal como saldrá. */
-.fp-previa {
-  position: relative;
-  display: grid;
-  gap: 0.8rem;
-  min-height: 7rem;
-  padding: 1.5rem 1.1rem 1.1rem;
-  border: 3px dashed var(--gris-o);
-  border-radius: 14px;
-  background: var(--papel);
-}
-
-.fp-previa-nota {
-  position: absolute;
-  top: -15px;
-  left: 14px;
-  margin: 0;
-  padding: 2px 10px;
-  border-radius: 9px;
-  background: var(--amarillo-s);
-  font-family: var(--letra-mano);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--tinta);
-  rotate: -2deg;
-}
-
-.fp-previa-titulo {
-  margin: 0;
-  font-family: var(--letra-titular);
-  font-size: 1.35rem;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: var(--tinta);
-  overflow-wrap: anywhere;
-}
-
-.fp-previa-vacia {
-  margin: 0;
-  font-weight: 700;
-  color: var(--tinta-3);
-}
-
-.fp-previa-imagenes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  margin: 0.2rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.fp-previa-imagenes li {
-  width: 150px;
-  padding: 6px;
-  border-radius: 14px;
-  background: var(--papel);
-  box-shadow: 0 4px 0 var(--gris-o), 0 10px 16px -10px rgba(29, 27, 51, 0.45);
-}
-
-.fp-previa-imagenes img {
-  display: block;
-  width: 100%;
-  height: 110px;
-  border-radius: 9px;
-  object-fit: cover;
-  background: var(--fondo);
-}
-
-/* ── El buscador del foro ── */
-.fb {
-  position: relative;
-  /* Por encima de lo que venga debajo: de la caja cuelgan las sugerencias. */
-  z-index: 30;
-  display: flex;
-  min-width: 0;
-  max-width: 100%;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 7px 7px 14px;
-  border-radius: 20px;
-  background: var(--papel);
-  box-shadow: inset 0 0 0 3px var(--tinta), 0 6px 0 var(--tinta);
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
-}
-
-.fb:focus-within { box-shadow: inset 0 0 0 3px var(--tinta), 0 6px 0 var(--cat, var(--coral)); }
-
-.fb-lupa {
-  display: grid;
-  flex: none;
-  place-items: center;
-  color: var(--cat-o, var(--coral-o));
-}
-
-.fb-campo {
-  flex: 1;
-  width: 100%;
-  min-width: 0;
-  height: 44px;
-  border: 0;
-  background: transparent;
-  font: 800 16px/1.2 var(--letra-texto);
-  color: var(--tinta);
-  outline: none;
-}
-
-.fb-campo::placeholder { font-weight: 700; color: var(--tinta-3); }
-/* La «x» propia del navegador sobra: el buscador lleva la suya. */
+.fp-acciones { display: grid; gap: 0.9rem; min-width: 0; }
+.fp-panel { display: grid; gap: 1rem; padding: 1.3rem; border-radius: 16px; background: #ebe7fb; }
+.fp-panel > p { margin: 0; }
+.fp-form { display: grid; gap: 1.1rem; }
+.fp-form--replica { padding: 1.3rem; border-radius: 16px; background: #ebe7fb; }
+
+/* Los campos. */
+.fp-campo { display: grid; gap: 0.5rem; min-width: 0; }
+.fp-campo > span:first-child, .fp-campo-cab { font-size: 1.05rem; font-weight: 800; }
+.fp-campo-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; }
+.fp-campo small { display: block; color: #5d5a75; font-size: 0.98rem; font-weight: 600; }
+.fp-campo :is(input, textarea, select) { width: 100%; padding: 0.9rem 1.1rem; border: 2px solid #1d1b33; border-radius: 12px; background: #fff; color: #1d1b33; font: 600 1.08rem/1.5 var(--letra-texto); }
+/* Alto fijo, regla del admin: lo escrito se desliza por dentro. */
+.fp-campo textarea { min-height: 7.5rem; resize: none; overflow-y: auto; overscroll-behavior: contain; }
+.fp-campo :is(input, textarea)::placeholder { color: #6b6884; opacity: 1; }
+.fp-campo :is(input, textarea, select):focus { border-color: #5642d6; outline: 3px solid #b9b1e4; outline-offset: 0; }
+.fp-contador { color: #5d5a75; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.fp-contador.es-malo { color: #b8334b; font-weight: 800; }
+.fp-error, .fp-hecho { margin: 0; padding: 0.8rem 1rem; border-radius: 10px; background: #ffe2e7; color: #8f2339; font-weight: 700; }
+.fp-hecho { background: #d9f5e9; color: #0e6040; }
+
+/* El editor: formato, «Escribir / Vista previa», menciones. */
+.fp-editor-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-left: auto; }
+.fp-formato, .fp-pestanas { display: inline-flex; gap: 2px; }
+.fp-formato-boton, .fp-pestana { display: grid; place-items: center; min-width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: #1d1b33; font: 800 0.98rem var(--letra-texto); }
+.fp-pestana { padding: 0 0.9rem; }
+.fp-formato-boton:hover:not(:disabled), .fp-pestana:hover:not(:disabled) { background: rgba(86, 66, 214, 0.16); }
+.fp-pestana.is-activa { background: #1d1b33; color: #fff; }
+.fp-formato-boton:disabled, .fp-pestana:disabled { opacity: 0.45; }
+.fp-menciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0; padding: 0.6rem 0.8rem; border-radius: 12px; background: #1d1b33; color: #fff; list-style: none; }
+.fp-menciones-nota { margin-right: 0.3rem; }
+.fp-mencion { min-height: 40px; padding: 0 0.8rem; border: 0; border-radius: 8px; background: #38345c; color: #fff; font: 800 1rem var(--letra-texto); }
+.fp-mencion:hover, .fp-mencion.is-activa { background: var(--amarillo); color: #1d1b33; }
+.fp-previa { min-height: 7.5rem; padding: 1.1rem; border: 2px solid #b9b1e4; border-radius: 12px; background: #fff; }
+.fp-previa-nota { margin: 0 0 0.6rem; color: #5642d6; font-size: 0.98rem; font-weight: 800; }
+.fp-previa-titulo { margin: 0 0 0.6rem; font-family: var(--letra-titular); font-size: 1.7rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+.fp-previa-vacia { margin: 0; color: #5d5a75; }
+
+/* Las imágenes que se van a publicar. */
+.fp-imagenes { display: grid; gap: 1rem; }
+.fq-nota { flex: 1 1 16rem; color: #4b4863; font-size: 0.98rem; }
+p.fq-nota { margin: 0; }
+.fp-previa-imagenes, .fq-miniaturas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.fq-miniaturas { margin: 0; }
+.fq-miniaturas li { position: relative; }
+.fp-previa-imagenes img, .fq-miniaturas img, .fq-sin-vista { display: grid; place-items: center; width: 150px; height: 112px; overflow: hidden; border-radius: 10px; background: #e6e4f0; font-size: 0.9rem; object-fit: cover; overflow-wrap: anywhere; }
+.fq-quitar { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 9px; background: #1d1b33; color: #fff; }
+.fq-quitar:hover { background: #b8334b; }
+
+/* La invitación a participar (Invitacion.tsx): la puerta de Premium. */
+.fp-invitacion { display: grid; gap: 1.1rem; padding: 1.5rem; border-radius: 16px; background: #1d1b33; color: #fff; }
+.fp-invitacion p { margin: 0; font-size: 1.15rem; line-height: 1.45; }
+.fp-invitacion .fo-boton--texto { color: #fff; }
+.fp-invitacion .fo-boton--texto:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.fp-invitacion .fo-boton--linea { background: none; box-shadow: inset 0 0 0 2px #fff; color: #fff; }
+.fp-invitacion .fo-boton--linea:hover { background: #fff; color: #1d1b33; }
+
+/* Me gusta y las etiquetas de la pregunta. */
+.fp-megusta, .fp-etiqueta { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 46px; padding: 0 1rem; border: 0; border-radius: 10px; background: #ebe7fb; color: #1d1b33; font: 800 1rem var(--letra-texto); white-space: nowrap; transition: background-color 0.15s; }
+button.fp-megusta:hover:not(:disabled), button.fp-etiqueta:hover:not(:disabled) { background: #d9d5f3; }
+.fp-megusta svg { color: #b8334b; }
+.fp-megusta.is-puesto { background: #ffe2e7; color: #8f2339; }
+.fp-etiqueta svg { color: #5642d6; }
+.fp-etiqueta.is-puesta { background: #5642d6; color: #fff; }
+button.fp-etiqueta.is-puesta:hover:not(:disabled) { background: #4735b5; }
+.fp-etiqueta.is-puesta svg { color: inherit; }
+.fp-etiquetas { display: grid; gap: 0.9rem; }
+.fp-etiquetas ul { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+
+/* ══ EL BUSCADOR (fb-) ══ */
+.fb { position: relative; z-index: 5; display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.45rem 0.45rem 1.2rem; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 2px #1d1b33; }
+.fb:focus-within { box-shadow: inset 0 0 0 3px #5642d6; }
+.fb-lupa { display: grid; color: #b8334b; }
+.fb-campo { flex: 1; min-width: 0; height: 52px; border: 0; background: none; color: #1d1b33; font: 600 1.2rem var(--letra-texto); outline: none; text-overflow: ellipsis; appearance: none; }
+.fb-campo::placeholder { color: #5d5a75; opacity: 1; }
 .fb-campo::-webkit-search-cancel-button { display: none; }
+.fb-borrar { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: #1d1b33; }
+.fb-borrar:hover { background: #ebe7fb; }
+.fb-boton { height: 52px; padding: 0 1.7rem; border: 0; border-radius: 12px; background: #1d1b33; color: #fff; font: 800 1.1rem var(--letra-texto); }
+.fb-boton:hover:not(:disabled) { background: #5642d6; }
+.fb-boton:disabled { cursor: default; }
+.fb-lista { position: absolute; top: calc(100% + 8px); left: 0; right: 0; padding: 0.5rem; border-radius: 16px; background: #1d1b33; color: #fff; box-shadow: 0 24px 40px -18px rgba(29, 27, 51, 0.6); }
+.fb-fila { display: grid; gap: 0.1rem; padding: 0.75rem 1rem; border-radius: 10px; color: inherit; text-decoration: none; }
+.fb-fila b { font-size: 1.12rem; font-weight: 800; line-height: 1.25; }
+.fb-fila small { color: #cbc5ef; font-size: 0.98rem; }
+.fb-fila.is-activa, .fb-todos.is-activa { background: #38345c; }
+.fb-vacio { display: grid; margin: 0; padding: 0.8rem 1rem; }
+.fb-todos { width: 100%; min-height: 48px; padding: 0.6rem 1rem; border: 0; border-radius: 10px; background: none; color: var(--amarillo); font: 800 1.05rem/1.3 var(--letra-texto); text-align: left; overflow-wrap: anywhere; }
 
-.fb-borrar {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--fondo);
-  color: var(--tinta-2);
-  cursor: var(--puntero-mano, pointer);
-}
+/* ══ EL VISOR DE IMÁGENES (fv-) ══ */
+.fv-velo { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 76px 84px 32px; background: rgba(29, 27, 51, 0.96); color: #fff; font-family: var(--letra-texto); }
+.fv-imagen { max-width: 100%; max-height: calc(100svh - 108px); width: auto; height: auto; border-radius: 12px; object-fit: contain; }
+.fv-barra { position: absolute; top: 14px; left: 20px; right: 20px; display: flex; align-items: center; gap: 10px; }
+.fv-cuenta { margin-right: auto; font-weight: 800; }
+.fv-boton, .fv-flecha { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.16); color: #fff; cursor: var(--puntero-mano, pointer); }
+.fv-boton:hover, .fv-flecha:hover { background: rgba(255, 255, 255, 0.3); }
+.fv-velo :is(a, button):focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+.fv-flecha { position: absolute; top: calc(50% - 24px); }
+.fv-flecha--antes { left: 20px; }
+.fv-flecha--despues { right: 20px; }
 
-.fb-borrar:hover { background: var(--coral-s); color: var(--coral-o); }
-
-.fb-boton {
-  flex: none;
-  height: 44px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--cat, var(--coral));
-  box-shadow: 0 4px 0 var(--cat-o, var(--coral-o));
-  font: 900 13px/1 var(--letra-texto);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--cat-t, #fff);
-  cursor: var(--puntero-mano, pointer);
-  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
-}
-
-.fb-boton:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--cat-o, var(--coral-o)); }
-.fb-boton:disabled { opacity: 0.5; cursor: default; }
-.fb-boton:focus-visible,
-.fb-borrar:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
-
-/* Las sugerencias, colgando de la caja. */
-.fb-lista {
-  position: absolute;
-  top: calc(100% + 12px);
-  left: 0;
-  right: 0;
-  z-index: 60;
-  display: grid;
-  gap: 6px;
-  padding: 10px;
-  border-radius: 20px;
-  background: var(--papel);
-  box-shadow: inset 0 0 0 3px var(--tinta), 0 8px 0 var(--tinta), 0 30px 40px -20px rgba(29, 27, 51, 0.5);
-  animation: fp-menciones 0.18s ease-out both;
-}
-
-.fb-fila {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 9px 10px;
-  border-radius: 13px;
-  color: var(--tinta);
-  text-decoration: none;
-}
-
-.fb-fila.is-activa { background: var(--cat-s, var(--coral-s)); }
-
-.fb-fila-icono {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-  background: var(--cat, var(--coral));
-  color: var(--cat-t, #fff);
-  box-shadow: 0 3px 0 var(--cat-o, var(--coral-o));
-}
-
-.fb-fila-texto {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-  gap: 1px;
-}
-
-.fb-fila-texto b {
-  overflow: hidden;
-  font-size: 0.96rem;
-  font-weight: 900;
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.fb-fila-texto small { font-size: 12px; font-weight: 800; color: var(--tinta-2); }
-
-.fb-fila-estado {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 9px;
-  border-radius: 9px;
-  background: var(--fondo);
-  font-size: 12px;
-  font-weight: 900;
-  color: var(--tinta-2);
-}
-
-.fb-fila-estado.is-resuelta { background: var(--menta-s); color: var(--menta-o); }
-
-.fb-vacio {
-  display: grid;
-  gap: 2px;
-  margin: 0;
-  padding: 10px 12px;
-  font-size: 0.92rem;
-  color: var(--tinta-2);
-}
-
-.fb-vacio b { font-weight: 900; color: var(--tinta); }
-
-.fb-todos {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 11px 12px;
-  border: 0;
-  border-top: 2px dashed var(--gris);
-  border-radius: 0 0 12px 12px;
-  background: transparent;
-  font: 900 0.88rem/1.3 var(--letra-texto);
-  color: var(--cat-o, var(--coral-o));
-  text-align: left;
-  cursor: var(--puntero-mano, pointer);
-}
-
-.fb-todos.is-activa { background: var(--cat-s, var(--coral-s)); }
-
-/* ── El visor de imágenes, a pantalla completa ── */
-.fv-velo {
-  position: fixed;
-  inset: 0;
-  z-index: 1100;
-  display: grid;
-  place-items: center;
-  padding: 64px 16px 24px;
-  background: rgba(20, 18, 38, 0.9);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  animation: fv-velo 0.2s ease-out both;
-  touch-action: pan-y;
-}
-
-@keyframes fv-velo {
-  from { opacity: 0; }
-}
-
-.fv-imagen {
-  max-width: min(100%, 1400px);
-  max-height: calc(100dvh - 104px);
-  width: auto;
-  height: auto;
-  border: 6px solid var(--papel);
-  border-radius: 16px;
-  background: var(--papel);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
-  object-fit: contain;
-  user-select: none;
-  animation: fv-entra 0.26s cubic-bezier(0.34, 1.4, 0.5, 1) both;
-}
-
-@keyframes fv-entra {
-  from { opacity: 0; transform: scale(0.94); }
-}
-
-.fv-barra {
-  position: absolute;
-  top: 12px;
-  left: 16px;
-  right: 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.fv-cuenta {
-  margin-right: auto;
-  padding: 8px 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.14);
-  font: 900 0.9rem/1 var(--letra-texto);
-  color: #fff;
-  font-variant-numeric: tabular-nums;
-}
-
-.fv-boton,
-.fv-flecha {
-  display: grid;
-  place-items: center;
-  border: 0;
-  background: var(--papel);
-  color: var(--tinta);
-  cursor: var(--puntero-mano, pointer);
-  transition: transform 0.14s ease, background 0.14s ease;
-}
-
-.fv-boton {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
-}
-
-.fv-cerrar { background: var(--coral); color: #fff; }
-
-.fv-flecha {
-  position: absolute;
-  top: 50%;
-  width: 48px;
-  height: 48px;
-  margin-top: -24px;
-  border-radius: 50%;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
-}
-
-.fv-flecha--antes { left: 14px; }
-.fv-flecha--despues { right: 14px; }
-
-.fv-boton:hover,
-.fv-flecha:hover { transform: translateY(-2px); }
-.fv-boton:active,
-.fv-flecha:active { transform: translateY(2px); }
-.fv-boton:focus-visible,
-.fv-flecha:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
-
-@media (max-width: 640px) {
+/* ── El móvil ── El buscador baja a su fila, las pestañas se deslizan y las
+   hojas van de borde a borde. */
+@media (max-width: 719px) {
+  .fo-cab-in { padding-top: 1.1rem; }
+  .fo-cab-fila { flex-wrap: wrap; justify-content: space-between; gap: 0.9rem 1rem; }
+  .fo-cab-titulo { font-size: 2.1rem; }
+  .fo-cab .fb { order: 3; flex: 1 1 100%; }
+  .fo-cab .fo-cab-preguntar { min-height: 48px; padding-inline: 1rem; }
+  .fo-tabs { gap: 0.2rem; margin-inline: calc(-1 * var(--fo-lado)); padding-inline: var(--fo-lado); }
+  .fo-tabs ul + ul { margin-left: 0; }
+  .fo-main { min-height: 0; padding: 0 0 2.5rem; }
+  .fo-hoja { padding: 1.5rem var(--fo-lado); border-radius: 0; }
+  .fo-hoja + .fo-hoja { margin-top: 0.8rem; }
+  .fo-entradilla { font-size: 1.12rem; }
+  .fo-texto { font-size: 1.22rem; }
+  .fb { gap: 0.3rem; padding-left: 0.9rem; }
+  .fb-campo { font-size: 1.08rem; }
+  .fb-boton { padding: 0 1.1rem; }
   .fp-editor-barra { width: 100%; justify-content: space-between; margin-left: 0; }
-  .fp-pestana { padding: 0 9px; }
-  .fp-previa-imagenes li { width: calc(50% - 0.4rem); }
-
-  .fb { padding: 6px 6px 6px 12px; border-radius: 18px; }
-  .fb-boton { padding: 0 14px; }
-  .fb-lista { padding: 8px; }
-  .fb-fila-texto b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-
-  .fv-velo { padding: 62px 8px 76px; }
-  .fv-imagen { max-height: calc(100dvh - 150px); border-width: 4px; border-radius: 12px; }
-  /* Las flechas, abajo: no tapan la foto y quedan al alcance del pulgar. */
-  .fv-flecha { top: auto; bottom: 16px; margin-top: 0; }
-  .fv-flecha--antes { left: calc(50% - 62px); }
-  .fv-flecha--despues { right: calc(50% - 62px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fp-menciones, .fb-lista, .fv-velo, .fv-imagen { animation: none; }
-  .fp-mencion, .fb-boton, .fv-boton, .fv-flecha { transition: none; }
+  .fp-panel, .fp-form--replica, .fp-invitacion { padding: 1.1rem; }
+  .fv-velo { padding: 76px 12px 84px; }
+  .fv-imagen { max-height: calc(100svh - 170px); }
+  .fv-flecha { top: auto; bottom: 20px; }
+  .fv-flecha--antes { left: calc(50% - 58px); }
+  .fv-flecha--despues { right: calc(50% - 58px); }
 }

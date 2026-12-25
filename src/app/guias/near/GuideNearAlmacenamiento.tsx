@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Database, Lock, Undo2 } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 
 /**
  * Cuánto NEAR queda bloqueado por guardar datos en la red (storage staking).
@@ -53,9 +53,9 @@ export default function GuideNearAlmacenamiento() {
           <span id="near-alm-tokens" className="near-alm-etiqueta">Tokens en los que te das de alta</span>
           <span className="near-alm-ayuda">Cada token que quieras recibir te pide registrarte una vez: unos 125 bytes</span>
           <div className="near-alm-contador" role="group" aria-labelledby="near-alm-tokens">
-            <Tecla color="blanca" tamano="peq" icono onClick={() => setTokens(Math.max(tokens - 1, 0))} disabled={tokens === 0} aria-label="Un token menos">−</Tecla>
+            <BotonGuia tipo="opcion" icono onClick={() => setTokens(Math.max(tokens - 1, 0))} disabled={tokens === 0} aria-label="Un token menos">−</BotonGuia>
             <output aria-live="polite">{tokens}</output>
-            <Tecla color="blanca" tamano="peq" icono onClick={() => setTokens(Math.min(tokens + 1, 50))} disabled={tokens === 50} aria-label="Un token más">+</Tecla>
+            <BotonGuia tipo="opcion" icono onClick={() => setTokens(Math.min(tokens + 1, 50))} disabled={tokens === 50} aria-label="Un token más">+</BotonGuia>
           </div>
         </div>
 
@@ -65,15 +65,14 @@ export default function GuideNearAlmacenamiento() {
           <input id="near-alm-kb" inputMode="decimal" autoComplete="off" value={kb} onChange={(e) => setKb(e.target.value)} />
           <div className="near-alm-presets" role="group" aria-label="Ejemplos de tamaño">
             {PRESETS.map((p) => (
-              <Tecla
+              <BotonGuia
                 key={p.kb}
-                tamano="peq"
-                color={kbNum === p.kb ? "cielo" : "blanca"}
+                tipo="opcion"
                 aria-pressed={kbNum === p.kb}
                 onClick={() => setKb(String(p.kb))}
               >
                 {p.texto}
-              </Tecla>
+              </BotonGuia>
             ))}
           </div>
         </div>

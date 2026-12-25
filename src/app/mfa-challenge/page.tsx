@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
-import { ShieldCheck } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import LogoutButton from "@/components/LogoutButton";
 import { sonar } from "@/lib/sonidos";
@@ -83,11 +82,8 @@ export default function MfaChallengePage() {
 
   return (
     <AccesoShell
-      nota="Último paso"
-      titulo={<>Verificación en <span className="fluor">dos pasos</span></>}
+      titulo="Verificación en dos pasos"
       lead="Introduce el código de 6 dígitos de tu app de autenticación (Google Authenticator o similar)."
-      icono={<ShieldCheck size={28} strokeWidth={2.2} />}
-     
     >
       {loading ? (
         <p className="acc-cargando" role="status">

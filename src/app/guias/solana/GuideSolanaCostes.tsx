@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Calculator } from "lucide-react";
 import Practica from "@/components/guias/Practica";
 
 /**
@@ -24,7 +23,7 @@ export default function GuideSolanaCostes() {
   const depositos = monedas * DEPOSITO;
 
   return (
-    <Practica titulo="Calculadora de costes" icono={<Calculator size={18} strokeWidth={2.4} />}>
+    <Practica titulo="Calculadora de costes">
     <div className="sol-costes">
 
       <div className="sol-costes-campos">

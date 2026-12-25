@@ -1,1001 +1,131 @@
-/* ══════════════════════════════════════════════════════════════════════════
-   EL FORO — el listado de preguntas (/foro y /foro/<categoria>)
-   ══════════════════════════════════════════════════════════════════════════
-
-   Lo importa `src/components/foro/ListadoHilos.tsx`. Prefijo: fl-.
-   Estilo «Cuaderno de estudio» desde el 17-11-2026, en coral.
-
-   La cabecera (rehecha el 23-11-2026): una hoja en el pastel de la categoría
-   con el titular, las teclas, una escena con pegatinas, las cifras y las
-   categorías como teclas, cada una con su color. Y las
-   preguntas como tarjetas de papel con una pestaña del color de su categoría
-   asomando por arriba, como las del índice de un cuaderno. */
-
-/* ── Cabecera (23-11-2026, rehecha de cero) ─────────────────────────────
-   Una hoja entera en el pastel de la categoría (`--cat-s`; coral en la
-   portada) con los puntos de la libreta en su tono y un cuarto de círculo en
-   la esquina. Rejilla: texto a la izquierda, escena a la derecha, y abajo, a
-   lo ancho, las cifras y las categorías. */
-
-.flc {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  grid-template-areas: "texto escena" "pie pie" "cats cats";
-  gap: 1.6rem 2rem;
-  margin: 0.6rem 0 2.4rem;
-  padding: 2.6rem 2.6rem 2.2rem;
-  border-radius: 36px;
-  background-color: var(--cat-s, var(--coral-s));
-  /* Dos garabatos de tinta muy suaves en el propio fondo de la hoja (un
-     bocadillo y una interrogación), y encima los puntos de la libreta. */
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%231d1b33' stroke-opacity='.13' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 22c18-4 46-5 64 0 8 2 10 10 10 20s-2 18-10 20c-12 3-26 3-38 2L28 78l4-15c-6-1-11-2-14-4-7-4-9-12-8-20 1-9 2-15 8-17z'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%231d1b33' stroke-opacity='.13' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M32 34c0-14 14-22 27-18 13 4 14 20 4 27-7 5-12 8-12 18'/%3E%3Cpath d='M51 80v1' stroke-width='10'/%3E%3C/svg%3E"),
-    radial-gradient(color-mix(in srgb, var(--cat, var(--coral)) 28%, transparent) 1.5px, transparent 2px);
-  background-repeat: no-repeat, no-repeat, repeat;
-  background-size: 120px auto, 70px auto, 22px 22px;
-  background-position: 46% 96%, 3% 44%, 11px 11px;
-  box-shadow: 0 7px 0 var(--cat, var(--coral)), 0 30px 46px -36px rgba(29, 27, 51, 0.55);
-}
-
-.flc::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 300px;
-  height: 300px;
-  border-radius: 0 36px 0 100%;
-  background: color-mix(in srgb, var(--cat, var(--coral)) 20%, var(--cat-s, var(--coral-s)));
-  pointer-events: none;
-}
-
-.flc > * { position: relative; }
-
-.flc-texto { grid-area: texto; align-self: center; }
-.flc-nota { color: var(--cat-o, var(--coral-o)); }
-
-.flc-titulo {
-  margin: 0.45rem 0 0;
-  max-width: 18ch;
-  font-family: var(--letra-titular);
-  font-size: clamp(2.3rem, 4.8vw, 3.7rem);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  color: var(--tinta);
-  overflow-wrap: anywhere;
-}
-
-/* «resueltas entre todos», pasado a rotulador amarillo. */
-.flc-fluor {
-  padding: 0 0.08em;
-  background: linear-gradient(transparent 58%, var(--amarillo) 58%, var(--amarillo) 92%, transparent 92%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.flc-entradilla {
-  max-width: 50ch;
-  margin: 1rem 0 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--tinta-2);
-}
-
-/* Las acciones: la grande arriba, a lo ancho, y debajo las dos pequeñas juntas. */
-.flc-acciones {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: min(100%, 470px);
-  margin-top: 1.8rem;
-}
-
-/* «Hacer una pregunta»: la protagonista. Más alta, con su icono en una
-   pegatina blanca que se mece, el texto en dos líneas, una flecha que empuja
-   y un brillo que la cruza de vez en cuando. */
-.flc-acciones .tecla.flc-preguntar {
-  justify-content: flex-start;
-  gap: 16px;
-  width: 100%;
-  padding: 16px 22px 16px 16px;
-  overflow: hidden;
-  text-align: left;
-  box-shadow: 0 var(--h) 0 var(--o), 0 18px 30px -12px color-mix(in srgb, var(--coral) 70%, transparent);
-}
-
-.flc-preguntar-icono {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: var(--papel);
-  color: var(--coral-o);
-  box-shadow: 0 4px 0 var(--coral-o);
-  rotate: -6deg;
-  animation: flc-boli 2.6s ease-in-out infinite;
-}
-
-@keyframes flc-boli {
-  0%, 70%, 100% { transform: rotate(0); }
-  76% { transform: rotate(-14deg) translateY(-2px); }
-  84% { transform: rotate(10deg); }
-  92% { transform: rotate(-5deg); }
-}
-
-.flc-preguntar-texto {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 1.2rem;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-}
-
-.flc-preguntar-texto small {
-  font-family: var(--letra-mano);
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
-  opacity: 0.92;
-}
-
-.flc-preguntar-flecha {
-  flex: none;
-  transition: transform 0.26s cubic-bezier(0.34, 1.8, 0.5, 1);
-}
-
-@media (hover: hover) {
-  .flc-preguntar:hover .flc-preguntar-flecha { transform: translateX(5px); }
-}
-
-/* El brillo que cruza la tecla. */
-.flc-acciones .tecla.flc-preguntar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.38) 50%, transparent 65%);
-  background-size: 260% 100%;
-  background-position: 120% 0;
-  pointer-events: none;
-  animation: flc-brillo 4.5s ease-in-out infinite;
-}
-
-@keyframes flc-brillo {
-  0%, 70% { background-position: 120% 0; }
-  100% { background-position: -40% 0; }
-}
-
-/* Ranking y Lo mío: juntas debajo, mitad y mitad (o una sola a lo ancho). */
-.flc-acciones-fila {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.flc-acciones-fila.is-sola { grid-template-columns: minmax(0, 1fr); }
-.flc-acciones-fila .tecla { width: 100%; }
-
-/* El punto rojo de «Lo mío» con sus novedades (PuntoNovedades.tsx), como el
-   del dashboard: cuenta en blanco y un latido suave. La tecla deja que asome. */
-.flc-acciones-fila .tecla { overflow: visible; }
-
-.flc-punto {
-  position: absolute;
-  top: -10px;
-  right: -8px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  min-width: 26px;
-  height: 26px;
-  padding: 0 6px;
-  border: 3px solid var(--papel);
-  border-radius: 999px;
-  background: var(--baja);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 0;
-  animation: flc-latir 1.8s ease-in-out infinite;
-}
-
-@keyframes flc-latir {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--baja) 55%, transparent); }
-  60% { box-shadow: 0 0 0 9px transparent; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flc-punto { animation: none; }
-}
-
-/* ── La escena (23-11-2026, recolocada) ──────────────────────────────────
-   Un lienzo de proporción fija (19:15) que crece y encoge entero: personajes
-   y bocadillos se colocan en % de él y las letras en `cqw` (su ancho), así
-   que nada se descoloca al cambiar de pantalla. La composición:
-     · la mascota de las burbujas, grande, abajo a la derecha;
-     · el «?» pensativo, abajo a la izquierda, mirándola;
-     · «¿y esto?» sale del «?» (pico hacia abajo, a su cabeza);
-     · los tres puntos de «está escribiendo» salen de la mascota grande
-       (pico hacia abajo a la derecha, a su mano levantada);
-     · «resuelta» sale de la burbuja verde pequeña (pico hacia abajo). */
-.flc-escena {
-  grid-area: escena;
-  display: grid;
-  align-items: end;
-  justify-items: center;
-}
-
-.flc-lienzo {
-  position: relative;
-  width: min(100%, 400px);
-  aspect-ratio: 19 / 15;
-  container-type: inline-size;
-}
-
-.flc-burbujas {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 66%;
-  height: auto;
-  filter: drop-shadow(0 14px 18px rgba(143, 124, 255, 0.35));
-  animation: flc-flota 4.4s ease-in-out infinite;
-}
-
-.flc-pregunta {
-  position: absolute;
-  left: 4%;
-  bottom: 2%;
-  width: 25%;
-  height: auto;
-  rotate: -8deg;
-  filter: drop-shadow(0 10px 14px rgba(143, 124, 255, 0.35));
-  animation: flc-duda 3.2s ease-in-out infinite;
-}
-
-@keyframes flc-flota {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-3%) rotate(2deg); }
-}
-
-@keyframes flc-duda {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  40% { transform: translateY(-4%) rotate(-6deg); }
-  70% { transform: translateY(-1%) rotate(4deg); }
-}
-
-/* Los bocadillos: papel con contorno de tinta, su canto y su pico. */
-.flc-bocadillo {
-  position: absolute;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  padding: 0.55em 0.95em;
-  border: 2.5px solid var(--tinta);
-  border-radius: 1.1em;
-  background: var(--papel);
-  box-shadow: 0 3px 0 var(--tinta);
-  font-size: clamp(11px, 3.6cqw, 15px);
-  font-weight: 900;
-  line-height: 1;
-  color: var(--tinta);
-  white-space: nowrap;
-  animation: flc-bocadillo 3.6s ease-in-out infinite;
-}
-
-.flc-bocadillo svg { width: 1.25em; height: 1.25em; color: var(--cat-o, var(--coral-o)); }
-
-/* El pico: un cuadradito girado con el mismo papel y el contorno de abajo. */
-.flc-bocadillo::after {
-  content: "";
-  position: absolute;
-  bottom: -0.5em;
-  width: 0.85em;
-  height: 0.85em;
-  border-right: 2.5px solid var(--tinta);
-  border-bottom: 2.5px solid var(--tinta);
-  background: inherit;
-  transform: rotate(45deg);
-}
-
-/* Escribiendo: arriba, encima de la mano levantada de la mascota. */
-.flc-bocadillo--escribe { top: 6%; left: 34%; animation-delay: -1.2s; }
-.flc-bocadillo--escribe::after { right: 1.2em; }
-
-/* «¿y esto?»: sobre la cabeza del «?», a mano. */
-.flc-bocadillo--duda {
-  top: 42%;
-  left: 0;
-  padding: 0.3em 0.85em 0.4em;
-  background: var(--amarillo-s);
-  font-family: var(--letra-mano);
-  font-size: clamp(14px, 4.8cqw, 21px);
-  font-weight: 700;
-  animation-delay: -2.4s;
-}
-
-.flc-bocadillo--duda::after { left: 1.3em; }
-
-/* «resuelta»: de la burbuja verde pequeña, a la derecha. */
-.flc-bocadillo--resuelta { top: 22%; right: 0; background: var(--menta-s); animation-delay: -0.4s; }
-.flc-bocadillo--resuelta svg { color: var(--menta-o); }
-.flc-bocadillo--resuelta::after { right: 1.6em; }
-
-/* Los tres puntos de «está escribiendo». */
-.flc-bocadillo i {
-  width: 0.45em;
-  height: 0.45em;
-  border-radius: 50%;
-  background: var(--tinta-3);
-  animation: flc-punto 1.2s ease-in-out infinite;
-}
-
-.flc-bocadillo i:nth-of-type(2) { animation-delay: 0.15s; }
-.flc-bocadillo i:nth-of-type(3) { animation-delay: 0.3s; }
-
-@keyframes flc-bocadillo {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -5px; }
-}
-
-@keyframes flc-punto {
-  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
-  30% { transform: translateY(-4px); opacity: 1; }
-}
-
-/* ── Las cifras: tres fichas blancas a lo ancho ── */
-.flc-pie {
-  grid-area: pie;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.flc-cifras {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
-}
-
-.flc-cifra {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: "icono valor" "icono nombre";
-  align-items: center;
-  column-gap: 12px;
-  padding: 14px 16px;
-  border-radius: 20px;
-  background: var(--papel);
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--cat, var(--coral)) 45%, var(--cat-s, var(--coral-s)));
-}
-
-.flc-cifra-icono {
-  grid-area: icono;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: var(--cat, var(--coral));
-  color: var(--cat-t, #fff);
-  box-shadow: 0 4px 0 var(--cat-o, var(--coral-o));
-}
-
-.flc-cifra.es-resueltas .flc-cifra-icono { background: var(--menta); color: var(--tinta); box-shadow: 0 4px 0 var(--menta-o); }
-
-.flc-cifra dd {
-  grid-area: valor;
-  margin: 0;
-  font-family: var(--letra-titular);
-  font-size: 1.9rem;
-  font-weight: 800;
-  line-height: 1;
-  color: var(--tinta);
-  font-variant-numeric: tabular-nums;
-}
-
-.flc-cifra.es-resueltas dd { color: var(--menta-o); }
-
-.flc-cifra dt {
-  grid-area: nombre;
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--tinta-2);
-}
-
-/* ── Las categorías, en la hoja ── */
-.flc-categorias {
-  grid-area: cats;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  padding-top: 1.2rem;
-  border-top: 2px dashed color-mix(in srgb, var(--cat, var(--coral)) 35%, transparent);
-}
-
-/* ── Las categorías en el móvil (CategoriasMovil.tsx, 23-11-2026) ──
-   En el ordenador, la tira de teclas; en el móvil, una sola tecla con la
-   categoría en la que estás, que abre la ventana de libreta con todas. */
-.flc-cat-movil-caja { display: none; grid-area: cats; }
-
-@media (max-width: 640px) {
-  .flc-categorias { display: none; }
-  .flc-cat-movil-caja { display: block; }
-}
-
-
-@media (max-width: 860px) {
-  .flc {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "texto" "escena" "pie" "cats";
-    padding: 2rem 1.4rem 1.6rem;
-  }
-
-}
-
-@media (max-width: 640px) {
-  .flc { gap: 1.2rem; margin-top: 0.2rem; padding: 1.6rem 1rem 1.2rem; border-radius: 28px; }
-  .flc::before { width: 170px; height: 170px; border-radius: 0 28px 0 100%; }
-  .flc-titulo { font-size: 2.2rem; }
-  .flc-entradilla { font-size: 1rem; }
-  .flc-acciones .tecla.flc-preguntar { gap: 12px; padding: 14px 16px 14px 12px; }
-  .flc-preguntar-icono { width: 44px; height: 44px; border-radius: 14px; }
-  .flc-preguntar-texto { font-size: 1.02rem; }
-  .flc-preguntar-texto small { font-size: 1.2rem; }
-  .flc-cifras { gap: 8px; }
-  .flc-cifra { grid-template-columns: minmax(0, 1fr); grid-template-areas: "icono" "valor" "nombre"; justify-items: center; row-gap: 4px; padding: 12px 6px; text-align: center; }
-  .flc-cifra-icono { width: 34px; height: 34px; border-radius: 11px; }
-  .flc-cifra dd { font-size: 1.5rem; }
-  .flc-cifra dt { font-size: 12px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flc-burbujas,
-  .flc-pregunta,
-  .flc-bocadillo,
-  .flc-bocadillo i,
-  .flc-preguntar-icono,
-  .flc-acciones .tecla.flc-preguntar::after { animation: none; }
-}
-
-/* ── Categorías: teclas blancas con el icono en su color; la activa, su
-   color entero ── */
-
-.fl-categoria.tecla {
-  gap: 8px;
-  padding-left: 9px;
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 14px;
-  font-weight: 800;
-}
-
-.fl-categoria-icono {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: var(--cat);
-  color: var(--cat-t);
-}
-
-.fl-categoria-cuenta {
-  min-width: 1.6em;
-  padding: 1px 7px;
-  border-radius: 7px;
-  background: var(--fondo);
-  font-size: 12px;
-  font-weight: 900;
-  color: var(--tinta-2);
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
-.fl-categoria.tecla.is-activa {
-  --c: var(--cat);
-  --o: var(--cat-o);
-  --t: var(--cat-t);
-}
-
-.fl-categoria.is-activa .fl-categoria-icono { background: rgba(255, 255, 255, 0.3); color: inherit; }
-.fl-categoria.is-activa .fl-categoria-cuenta { background: rgba(255, 255, 255, 0.3); color: inherit; }
-
-/* ── Cuerpo: preguntas + columna ── */
-
-.fl-cuerpo {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  align-items: start;
-  gap: 2.4rem;
-}
-
-.fl-lista {
-  display: grid;
-  gap: 26px;
-  margin: 0;
-  padding: 16px 0 0;
-  list-style: none;
-}
-
-/* ── La tarjeta de una pregunta ── */
-
-.fl-hilo {
-  position: relative;
-  display: grid;
-  grid-template-columns: 86px minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 1.1rem;
-  padding: 1.35rem 1.4rem 1.2rem;
-  border-radius: 24px;
-  background: var(--papel);
-  box-shadow: var(--fo-canto);
-  transition: transform 0.26s var(--fo-muelle), box-shadow 0.26s var(--fo-muelle);
-}
-
-/* La pestaña: asoma por encima del papel, del color de su categoría, con su
-   canto. */
-.fl-hilo::before {
-  content: "";
-  position: absolute;
-  top: -12px;
-  left: 26px;
-  width: 64px;
-  height: 18px;
-  border-radius: 10px 10px 0 0;
-  background: var(--cat);
-  box-shadow: inset 0 -4px 0 var(--cat-o);
-}
-
-/* Solo con ratón: en el móvil el «hover» se queda pegado tras tocar. */
-@media (hover: hover) {
-  .fl-hilo:has(.fl-titulo a:hover) {
-    transform: translateY(-3px) rotate(-0.35deg);
-    box-shadow: 0 8px 0 var(--gris-o);
-  }
-
-  .fl-hilo:has(.fl-titulo a:hover) .fl-flecha { color: var(--cat-o); transform: translateX(4px); }
-}
-
-.fl-hilo:has(.fl-titulo a:active) {
-  transform: translateY(5px);
-  box-shadow: 0 0 0 var(--gris-o);
-  transition-duration: 0.06s;
-}
-
-.fl-hilo:has(.fl-titulo a:focus-visible) {
-  outline: 3px solid var(--azul);
-  outline-offset: 4px;
-}
-
-/* El marcador: un cuadradito con la cifra. Sin respuestas, punteado; con
-   ellas, coral; resuelta, menta con su visto. */
-/* La cifra y su palabra, centradas en el cuadro y con aire hasta la línea
-   discontinua (23-11-2026: «respuestas» casi la tocaba). */
-.fl-marcador {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 4px;
-  box-sizing: border-box;
-  height: 82px;
-  padding: 2px 6px 0;
-  border: 3px dashed var(--gris-o);
-  border-radius: 18px;
-  color: var(--tinta-2);
-  text-align: center;
-}
-
-.fl-marcador b {
-  font-family: var(--letra-titular);
-  font-size: 1.75rem;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.fl-marcador span {
-  font-size: 0.6rem;
-  font-weight: 900;
-  line-height: 1;
-  /* Sin espaciado a la derecha de la última letra: descentraba la palabra. */
-  letter-spacing: 0.03em;
-  margin-right: -0.03em;
-  text-transform: uppercase;
-}
-
-.fl-hilo.is-con .fl-marcador {
-  border: 0;
-  background: var(--coral-s);
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--coral) 40%, var(--coral-s));
-  color: var(--coral-o);
-}
-
-.fl-hilo.is-resuelto .fl-marcador {
-  border: 0;
-  background: var(--menta);
-  box-shadow: 0 4px 0 var(--menta-o);
-  /* Sobre menta, tinta: el blanco no llega al contraste. */
-  color: var(--tinta);
-}
-
-.fl-contenido {
-  display: grid;
-  gap: 0.55rem;
-  min-width: 0;
-}
-
-.fl-etiquetas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.fl-titulo {
-  margin: 0;
-  font-family: var(--letra-titular);
-  font-size: 1.32rem;
-  font-weight: 800;
-  line-height: 1.22;
-  letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
-}
-
-.fl-titulo a {
-  color: var(--tinta);
-  text-decoration: none;
-}
-
-/* Toda la tarjeta es el enlace; la categoría queda encima (z-index 2). */
-.fl-titulo a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: 24px;
-}
-
-.fl-titulo a:focus-visible { outline: none; }
-
-.fl-extracto {
-  display: -webkit-box;
-  margin: 0;
-  overflow: hidden;
-  font-size: 0.97rem;
-  font-weight: 600;
-  line-height: 1.55;
-  color: var(--tinta-2);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-}
-
-.fl-pie {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin-top: 0.35rem;
-  padding-top: 0.8rem;
-  border-top: 2px dashed var(--gris);
-}
-
-.fl-misma-duda {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 10px;
-  background: var(--cielo-s);
-  font-size: 0.8rem;
-  font-weight: 900;
-  color: var(--cielo-o);
-}
-
-.fl-flecha {
-  align-self: center;
-  color: var(--gris-o);
-  transition: transform 0.26s var(--fo-muelle), color 0.15s ease;
-}
-
-
-/* ── La columna lateral ── */
-
-.fl-lateral {
-  display: grid;
-  gap: 2rem;
-}
-
-.fl-caja {
-  display: grid;
-  gap: 1rem;
-  padding: 1.35rem 1.3rem 0.6rem;
-}
-
-.fl-caja-titulo {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0;
-  font-family: var(--letra-titular);
-  font-size: 1.15rem;
-  font-weight: 800;
-  line-height: 1.2;
-  color: var(--tinta);
-}
-
-.fl-caja-icono {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-  background: var(--amarillo);
-  box-shadow: 0 3px 0 var(--amarillo-o);
-  color: var(--tinta);
-}
-
-.fl-caja-vacia {
-  margin: 0;
-  font-family: var(--letra-mano);
-  font-size: 21px;
-  line-height: 1.25;
-  color: var(--tinta-2);
-}
-
-.fl-top {
-  display: grid;
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.fl-top li {
-  display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-/* El puesto, como una pegatina redonda: oro, plata y bronce del cuaderno. */
-.fl-top-puesto {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 3px solid var(--papel);
-  border-radius: 50%;
-  background: var(--gris-o);
-  box-shadow: 0 3px 8px -3px rgba(29, 27, 51, 0.45);
-  font-size: 0.8rem;
-  font-weight: 900;
-  color: #fff;
-  transform: rotate(-8deg);
-}
-
-.fl-top-puesto--1 { background: var(--amarillo); color: var(--tinta); }
-.fl-top-puesto--2 { background: var(--cielo); color: var(--tinta); }
-.fl-top-puesto--3 { background: var(--naranja); }
-
-.fl-top-foto {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  font-family: var(--letra-titular);
-  font-weight: 800;
-}
-
-.fl-top-foto:not(.is-variante) { background: var(--coral); color: #fff; }
-
-.fl-top-quien {
-  display: grid;
-  min-width: 0;
-}
-
-.fl-top-quien b {
-  overflow: hidden;
-  font-size: 0.92rem;
-  font-weight: 900;
-  color: var(--tinta);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.fl-top-quien small { font-size: 0.75rem; font-weight: 700; color: var(--tinta-2); }
-
-.fl-top-puntos {
-  font-family: var(--letra-titular);
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--tinta);
-  font-variant-numeric: tabular-nums;
-}
-
-.fl-top-puntos small { font-family: var(--letra-texto); font-size: 0.7rem; font-weight: 800; color: var(--tinta-2); }
-
-/* Cómo funciona: un pósit amarillo, torcido, con su sombra de papel. */
-.fl-postit {
-  padding: 1.3rem 1.3rem 1.2rem;
-  border-radius: 6px 6px 22px 6px;
-  background: var(--amarillo-s);
-  box-shadow: 0 10px 14px -10px rgba(29, 27, 51, 0.45);
-  transform: rotate(-1.6deg);
-}
-
-.fl-postit-titulo {
-  margin: 0 0 0.7rem;
-  font-family: var(--letra-mano);
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--tinta);
-}
-
-.fl-pasos {
-  display: grid;
-  gap: 0.6rem;
-  margin: 0 0 0.9rem;
-  padding: 0;
-  list-style: none;
-  counter-reset: paso;
-}
-
-.fl-pasos li {
-  position: relative;
-  padding-left: 2.1rem;
-  font-size: 0.94rem;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--tinta-2);
-  counter-increment: paso;
-}
-
-.fl-pasos li::before {
-  content: counter(paso);
-  position: absolute;
-  top: -3px;
-  left: 0;
-  font-family: var(--letra-mano);
-  font-size: 27px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--coral-o);
-}
-
-.fl-pasos b { color: var(--tinta); font-weight: 900; }
-
-.fl-postit-enlace {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.9rem;
-  font-weight: 900;
-  color: var(--tinta);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-.fl-postit-enlace:hover { color: var(--coral-o); }
-
-/* ── Tableta y móvil ── */
-
-@media (max-width: 1080px) {
-  .fl-cuerpo { grid-template-columns: minmax(0, 1fr); }
-  .fl-lateral { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-}
-
-@media (max-width: 640px) {
-  .fl-lateral { grid-template-columns: minmax(0, 1fr); }
-  .fl-hilo { grid-template-columns: 58px minmax(0, 1fr); gap: 0.85rem; padding: 1.2rem 1rem 1rem; }
-  .fl-hilo::before { left: 18px; width: 52px; }
-  .fl-marcador { height: 58px; padding: 0; border-radius: 14px; }
-  .fl-marcador b { font-size: 1.35rem; }
-  .fl-marcador span { display: none; }
-  .fl-flecha { display: none; }
-  .fl-titulo { font-size: 1.15rem; }
-  .flc-categorias { gap: 4px 8px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fl-hilo,
-  .fl-flecha { transition: none; }
-  .fl-hilo:has(.fl-titulo a:hover),
-  .fl-hilo:has(.fl-titulo a:active) { transform: none; }
-  .fl-hilo:has(.fl-titulo a:hover) .fl-flecha { transform: none; }
-}
-
-/* ══ 23-11-2026 · El buscador: lo marcado en un título y la página de resultados ══ */
-
-/* Lo que coincide con lo buscado, a rotulador. */
-.fl-marca {
-  padding: 0 2px;
-  border-radius: 4px;
-  background: linear-gradient(transparent 52%, var(--amarillo) 52%, var(--amarillo) 92%, transparent 92%);
-  color: inherit;
-}
-
-/* En la cabecera del foro, la caja ocupa todo el ancho, sobre las cifras. */
-.flc-pie .fb { margin-bottom: 8px; }
-/* Las sugerencias del buscador pasan por encima de las categorías de debajo. */
-.flc > .flc-pie { z-index: 4; }
-
-/* La cabecera de /foro/buscar: corta, con la caja de protagonista. */
-.fbc {
-  position: relative;
-  /* Por encima de la lista de resultados: de ella cuelgan las sugerencias. */
-  z-index: 5;
-  display: grid;
-  /* `minmax(0, …)`: sin él, la caja de búsqueda ensancha la hoja en el móvil. */
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  margin: 1.6rem 0 2rem;
-  padding: 1.5rem 2rem 1.7rem;
-  border-radius: 28px;
-  background-color: var(--coral-s);
-  background-image: radial-gradient(color-mix(in srgb, var(--coral) 26%, transparent) 1.5px, transparent 2px);
-  background-size: 22px 22px;
-  background-position: 11px 11px;
-  box-shadow: 0 6px 0 var(--coral), 0 26px 40px -32px rgba(29, 27, 51, 0.5);
-}
-
-.fbc-volver {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  justify-self: start;
-  padding: 6px 12px;
-  border-radius: 11px;
-  background: var(--papel);
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--coral) 40%, var(--coral-s));
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--tinta-2);
-  text-decoration: none;
-}
-
-.fbc-volver:hover { color: var(--coral-o); }
-
-.fbc-titulo {
-  margin: 0;
-  font-family: var(--letra-titular);
-  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--tinta);
-}
-
-.fbr { max-width: 900px; }
-
-.fbr-vacio { display: grid; justify-items: center; gap: 0.8rem; }
-
-.fbr-pie {
-  margin: 1.6rem 0 0;
-  font-family: var(--letra-mano);
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--tinta-2);
-  text-align: center;
-}
-
-.fbr-pie a { color: var(--coral-o); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-
-@media (max-width: 640px) {
-  .fbc { margin-top: 1.2rem; padding: 1.1rem 1rem 1.3rem; border-radius: 24px; }
+/* EL FORO: el listado (/foro, /foro/<tema>) y el buscador (/foro/buscar).
+   Lo importan ListadoHilos.tsx y VistaBuscar.tsx. Prefijo: fl-. */
+
+/* ── El titular, sobre el lila ── */
+.fl-cab { padding: 0.3rem 0 1.6rem; }
+.fl-cab .fo-titulo { font-size: clamp(1.9rem, 3.7cqi, 2.8rem); }
+.fl-cab .fo-entradilla { margin-top: 0.5rem; color: #38345c; }
+
+/* ── La lista y, al lado, cómo participar ── */
+.fl-rejilla { display: grid; grid-template-columns: minmax(0, 1fr) 288px; align-items: start; gap: 1.4rem; }
+.fo-hoja.fl-panel { padding: 1.4rem clamp(1.2rem, 2.4cqi, 1.8rem) 1.7rem; }
+
+/* Qué ver: recientes, sin responder, resueltas o las más comunes. */
+.fl-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem 1rem; }
+.fl-filtros { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.fl-filtros a { display: grid; place-items: center; min-height: 44px; padding: 0 1rem; border-radius: 10px; background: #ebe7fb; color: #1d1b33; font-weight: 800; text-decoration: none; transition: background-color 0.15s; }
+.fl-filtros a:hover { background: #d9d5f3; }
+.fl-filtros a[aria-current] { background: #1d1b33; color: #fff; }
+.fl-total { color: #5d5a75; }
+.fl-panel .fo-vacio { margin-top: 1.2rem; }
+
+/* Las columnas: las mismas en la cabecera y en cada fila. */
+.fl-cols, .fl-hilo { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.1rem; }
+.fl-datos { display: grid; grid-template-columns: 82px 82px 122px; align-items: center; column-gap: 0.6rem; }
+.fl-cols { margin-top: 1.2rem; padding-bottom: 0.6rem; border-bottom: 2px solid #1d1b33; color: #5d5a75; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
+.fl-cols .fl-datos > span { text-align: center; }
+.fl-cols .fl-datos > span:last-child { text-align: right; }
+
+/* ── Una pregunta ── Una fila; toda ella lleva al post. */
+.fl-lista { margin: 0; padding: 0; list-style: none; }
+.fl-lista > li + li { border-top: 1px solid #d9d6ea; }
+.fl-hilo { position: relative; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; margin-inline: -0.9rem; padding: 1.15rem 0.9rem; border-radius: 14px; transition: background-color 0.15s; }
+.fl-hilo:hover { background: #f4f2fd; }
+.fl-hilo .fl-foto { width: 52px; height: 52px; font-size: 1.3rem; }
+.fl-titulo { margin: 0; font-family: var(--letra-titular); font-size: 1.34rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+.fl-titulo a { color: #1d1b33; text-decoration: none; transition: color 0.15s; }
+.fl-titulo a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.fo-main .fl-titulo a:focus-visible { outline: 0; }
+.fl-titulo a:focus-visible::after { outline: 3px solid #5642d6; outline-offset: 2px; }
+.fl-hilo:hover .fl-titulo a { color: #b8334b; }
+.fl-marca { border-radius: 4px; background: #d9d5f3; color: inherit; }
+.fl-extracto { margin: 0.3rem 0 0; overflow: hidden; color: #4b4863; font-family: var(--letra-foro); font-style: italic; font-size: 1.14rem; font-weight: 400; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.fl-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; margin-top: 0.6rem; color: #5d5a75; font-size: 0.95rem; }
+.fl-pie :is(.fo-cat, .fo-sello) { padding: 0.2rem 0.6rem; font-size: 0.88rem; }
+/* Por encima del enlace que cubre la fila. */
+.fl-pie .fo-cat { position: relative; z-index: 1; }
+.fl-pie b { color: #1d1b33; font-weight: 800; }
+.fl-leer { margin-left: auto; color: #b8334b; font-weight: 800; }
+.fl-hilo:hover .fl-leer { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* Sus datos. Las respuestas, en una caja: lila si las hay, verde si está
+   resuelta y solo el borde si nadie ha respondido. */
+.fl-dato, .fl-actividad { margin: 0; }
+.fl-dato { display: grid; justify-items: center; gap: 0.15rem; padding: 0.5rem 0.2rem; border-radius: 12px; }
+.fl-dato b { font-family: var(--letra-titular); font-size: 1.55rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.fl-dato span { color: #5d5a75; font-size: 0.82rem; font-weight: 700; line-height: 1.2; }
+.fl-dato.is-cero b { color: #6b6884; }
+.fl-dato--resp { background: #ebe7fb; }
+.fl-dato--resp b { color: #4735b5; }
+.fl-dato--resp.is-cero { background: none; box-shadow: inset 0 0 0 2px #e1def0; }
+.fl-dato--resp.is-resuelto { background: #137a52; }
+.fl-dato--resp.is-resuelto :is(b, span) { color: #fff; }
+.fl-actividad { display: grid; justify-items: end; min-width: 0; font-size: 0.95rem; line-height: 1.3; text-align: right; }
+.fl-actividad time { font-weight: 800; }
+.fl-actividad span { max-width: 100%; overflow: hidden; color: #5d5a75; text-overflow: ellipsis; white-space: nowrap; }
+
+.fl-paginas { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; margin-top: 1.6rem; font-weight: 700; }
+.fl-paginas > :first-child { justify-self: start; }
+.fl-paginas > :last-child { justify-self: end; }
+
+/* ── Al lado ── Quién ayuda más (azul noche), cómo funciona (blanco) y la
+   invitación a preguntar (coral). */
+.fl-lado { display: grid; gap: 1.4rem; }
+.fl-lado > section { padding: 1.5rem; border-radius: 22px; }
+.fl-lado h2 { margin: 0; font-family: var(--letra-titular); font-size: 1.5rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+.fl-lado p { margin: 0.6rem 0 0; }
+.fl-lado ol { margin: 0.8rem 0 0; padding: 0; list-style: none; }
+.fl-ayudan { background: #1d1b33; color: #fff; }
+.fl-ayudan li { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0; border-top: 1px solid #45416b; }
+.fl-ayudan .fo-foto { width: 40px; height: 40px; font-size: 1rem; }
+.fl-puesto { width: 1em; font-family: var(--letra-titular); font-size: 1.35rem; font-weight: 800; color: var(--amarillo); }
+.fl-quien { display: grid; flex: 1; min-width: 0; line-height: 1.25; }
+.fl-quien b { overflow: hidden; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+.fl-quien small { color: #cbc5ef; font-size: 0.9rem; }
+.fl-puntos { font-weight: 800; white-space: nowrap; }
+.fl-ayudan .fo-enlace { display: inline-block; margin-top: 0.9rem; color: var(--amarillo); }
+.fo-main .fl-ayudan .fo-enlace:focus-visible { outline-color: var(--amarillo); }
+.fl-como { background: #fff; }
+.fl-como li { padding: 0.75rem 0; border-top: 1px solid #d9d6ea; line-height: 1.4; }
+.fl-como li:last-child { padding-bottom: 0; }
+.fl-como b { color: #b8334b; font-weight: 800; }
+.fl-duda { background: #b8334b; color: #fff; }
+.fl-duda .fo-boton { width: 100%; margin-top: 1.1rem; }
+.fo-main .fl-duda .fo-boton:focus-visible { outline-color: #fff; }
+
+/* ── Los resultados del buscador ── */
+.fl-resultados { margin-top: 1.6rem; }
+.fl-resultados .fl-lista { border-top: 2px solid #1d1b33; }
+.fl-ninguna { margin: 1.6rem 0 0; font-size: 1.15rem; }
+.fl-ninguna a { color: #b8334b; font-weight: 800; }
+
+/* ── La tableta ── Lo de al lado baja y se reparte en columnas. */
+@media (max-width: 1023px) {
+  .fl-rejilla { grid-template-columns: minmax(0, 1fr); }
+  .fl-lado { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); align-items: start; }
+}
+
+/* ── El móvil ── Los datos de cada pregunta bajan a una fila bajo el texto. */
+@media (max-width: 719px) {
+  .fl-cab { padding: 1.4rem var(--fo-lado) 1.2rem; }
+  .fl-rejilla { gap: 0.8rem; }
+  .fl-cols { display: none; }
+  .fl-barra { padding-bottom: 1rem; border-bottom: 2px solid #1d1b33; }
+  .fl-filtros a { padding: 0 0.8rem; }
+  .fl-hilo { grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 0.8rem 0.8rem; margin-inline: 0; padding-inline: 0; }
+  .fl-hilo:hover { background: none; }
+  .fl-hilo .fl-foto { width: 44px; height: 44px; font-size: 1.1rem; }
+  .fl-titulo { font-size: 1.32rem; }
+  .fl-extracto { display: -webkit-box; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .fl-datos { grid-column: 1 / -1; grid-template-columns: auto auto minmax(0, 1fr); }
+  .fl-dato { grid-auto-flow: column; align-items: baseline; gap: 0.35rem; padding: 0.4rem 0.7rem; border-radius: 10px; background: #ebe7fb; }
+  .fl-dato b { font-size: 1.15rem; }
+  .fl-dato span { font-size: 0.9rem; }
+  .fl-dato--resp.is-cero { background: none; }
+  .fl-actividad time { white-space: nowrap; }
+  .fl-actividad span { display: none; }
+  .fl-paginas { grid-template-columns: 1fr 1fr; }
+  .fl-paginas > span:nth-child(2) { grid-row: 1; grid-column: 1 / -1; justify-self: center; }
+  .fl-lado { gap: 0.8rem; padding-inline: var(--fo-lado); }
+  .fl-lado > section { padding: 1.3rem 1.2rem; border-radius: 18px; }
 }

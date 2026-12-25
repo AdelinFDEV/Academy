@@ -1,26 +1,16 @@
 /* Solo la guía /guias/que-es-la-blockchain. Lo compartido por todas las guías vive en
-   ../guias.css, que carga el layout ANTES que este archivo.
-   Estilo «Cuaderno de estudio» (ESTILO.md): guías en color cielo, piezas de papel con canto. */
+   ../guias.css, que carga el layout ANTES que este archivo.*/
 
-/* ── Línea del tiempo (page.tsx) ── */
-.gbc-tl-item { display: flex; gap: 14px; margin-bottom: 20px; }
+/* ── Línea del tiempo (page.tsx): una fila por año ── */
+.gbc-tl { border-top: 1px solid var(--linea); }
+.gbc-tl-item { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--linea); }
+.gbc-tl-yr { font-family: var(--letra-titular); font-size: 1.5rem; font-weight: 800; line-height: 1.1; color: var(--cielo-o); }
+.gbc-tl-ev { font-size: 1.1rem; font-weight: 800; color: var(--tinta); }
+.gbc-tl-desc { font-size: 1.02rem; line-height: 1.55; color: var(--gris-texto); }
 
-.gbc-tl-yr { flex-shrink: 0; width: 52px; text-align: right; font-family: var(--letra-texto); font-size: 13px; font-weight: 900; color: var(--cielo-o); padding-top: 2px; font-variant-numeric: tabular-nums; }
-
-.gbc-tl-col { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
-
-.gbc-tl-cnt { flex: 1; min-width: 0; padding-bottom: 12px; }
-
-.gbc-tl-ev { font-size: 15px; font-weight: 800; color: var(--tinta); margin-bottom: 3px; }
-
-.gbc-tl-desc { font-size: 15px; font-weight: 600; color: var(--tinta-2); line-height: 1.6; }
-
-@media (max-width: 768px) {
-  .gbc-tl-yr { width: 42px; font-size: 12px; }
-}
-
-@media (max-width: 640px) {
-  .gbc-tl-item { gap: 10px; }
+@media (max-width: 719px) {
+  .gbc-tl-item { grid-template-columns: 58px 1fr; gap: 12px; }
+  .gbc-tl-yr { font-size: 1.25rem; }
 }
 
 /* ── Gráficas SVG (GuideCharts.tsx, GuideDefiChart.tsx). El marco es el común .gbc-chart-wrap ── */
@@ -50,32 +40,32 @@
 }
 
 /* El donut: tamaño fijo y centrado; la leyenda, debajo en HTML. */
-.bc-donut { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto; }
+.bc-donut { display: block; width: 100%; max-width: 270px; height: auto; margin: 0 auto; }
 
 .bc-leyenda { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; max-width: 400px; margin: 18px auto 0; padding: 14px 0 0; border-top: 2px solid var(--gris); list-style: none; }
 
-.bc-leyenda-item { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; font-weight: 700; color: var(--tinta); }
+.bc-leyenda-item { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 15px; font-weight: 700; color: var(--tinta); }
 
 .bc-leyenda-muestra { flex: none; width: 14px; height: 14px; border-radius: 5px; }
 
 .bc-leyenda-nombre { min-width: 0; overflow-wrap: anywhere; }
 
-.bc-leyenda-pct { margin-left: auto; font-weight: 900; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.bc-leyenda-pct { margin-left: auto; font-weight: 800; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 
 /* Barras del TVL por categoría (GuideDefiChart.tsx), en HTML. */
 .bc-defi { display: flex; flex-direction: column; gap: 12px; }
 
 .bc-defi-fila { display: grid; grid-template-columns: 112px minmax(0, 1fr) 64px; align-items: center; gap: 12px; }
 
-.bc-defi-nombre { font-size: 14px; font-weight: 700; color: var(--tinta-2); }
+.bc-defi-nombre { font-size: 15px; font-weight: 700; color: var(--tinta-2); }
 
 .bc-defi-pista { display: block; height: 16px; border-radius: 999px; background: var(--gris); overflow: hidden; }
 
-.bc-defi-barra { display: block; height: 100%; border-radius: 999px; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.1), inset 0 3px 0 rgba(255, 255, 255, 0.35); transform: scaleX(0); transform-origin: left center; transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) var(--retraso, 0ms); }
+.bc-defi-barra { display: block; height: 100%; border-radius: 999px; transform: scaleX(0); transform-origin: left center; transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) var(--retraso, 0ms); }
 
 .bc-defi.is-visible .bc-defi-barra { transform: scaleX(1); }
 
-.bc-defi-valor { font-size: 14px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+.bc-defi-valor { font-size: 15px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
 
 /* En el móvil la etiqueta sube encima de su barra: la barra gana todo el ancho. */
 @media (max-width: 480px) {
@@ -86,52 +76,43 @@
   .bc-leyenda { gap: 10px 14px; }
 }
 
-/* ── Simulador: mina tu propio bloque (GuideMineBlock.tsx) ── */
-.bc-mine { position: relative; margin-top: 32px; padding: 26px; border-radius: 28px; background: var(--papel); color: var(--tinta); box-shadow: 0 6px 0 var(--gris-o); transition: box-shadow 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
-
-.bc-mine.is-mined { box-shadow: 0 0 0 3px var(--menta), 0 6px 0 3px var(--menta-o); }
-
 .bc-mine-cab { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 18px; margin-bottom: 22px; }
 
 .bc-mine-cab > div:first-child { flex: 1 1 320px; min-width: 0; }
 
-.bc-mine-titulo { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-family: var(--letra-titular); font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; color: var(--tinta); }
+.bc-mine-sub { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
 
-.bc-mine-titulo-ic { display: inline-grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; background: var(--cielo-s); color: var(--cielo-o); }
-
-.bc-mine-sub { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
-
-.bc-mine-code { padding: 2px 8px; border-radius: 10px; background: var(--cielo-s); color: var(--cielo-o); font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 700; }
+.bc-mine-code { padding: 2px 8px; border-radius: 10px; background: var(--cielo-s); color: var(--cielo-o); font-family: ui-monospace, Consolas, monospace; font-size: 15px; font-weight: 700; }
 
 .bc-mine-dif { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-.bc-mine-dif-lbl { width: 100%; font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-2); }
+.bc-mine-dif-lbl { width: 100%; font-size: 15px; font-weight: 800; color: var(--tinta-2); }
 
-.bc-mine-dif .tecla { min-height: 44px; font-family: ui-monospace, Consolas, monospace; letter-spacing: 0.02em; }
+.bc-mine-dif .gbc-boton { min-height: 44px; font-family: ui-monospace, Consolas, monospace; letter-spacing: 0.02em; }
 
 .bc-mine-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
 
-.bc-mine-bloque { padding: 20px; border-radius: 20px; background: var(--fondo); box-shadow: 0 4px 0 var(--gris-o); }
+.bc-mine-bloque { padding: 20px; border-radius: 20px; background: var(--fondo); }
 
-.bc-mine-bloque-cab { display: inline-block; margin-bottom: 16px; padding: 6px 12px; border-radius: 10px; background: var(--cielo-s); color: var(--cielo-o); font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
+.bc-mine-bloque-cab { display: inline-block; margin-bottom: 16px; padding: 6px 12px; border-radius: 10px; background: var(--cielo-s); color: var(--cielo-o); font-size: 15px; font-weight: 800; }
 
 .bc-mine-fila { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
 
 .bc-mine-fila:last-child { margin-bottom: 0; }
 
-.bc-mine-k { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.bc-mine-k { font-size: 15px; font-weight: 800; color: var(--tinta-2); }
 
 .bc-mine-k--nonce { color: var(--naranja-o); }
 
-.bc-mine-v { font-size: 13px; font-weight: 600; color: var(--tinta-2); }
+.bc-mine-v { font-size: 15px; font-weight: 600; color: var(--tinta-2); }
 
-.bc-mine-v--hash { font-family: ui-monospace, Consolas, monospace; font-size: 12px; word-break: break-all; }
+.bc-mine-v--hash { font-family: ui-monospace, Consolas, monospace; font-size: 15px; word-break: break-all; }
 
 .bc-mine-txs { display: flex; flex-direction: column; gap: 6px; }
 
-.bc-mine-tx { padding: 8px 12px; border-radius: 12px; background: var(--papel); box-shadow: 0 3px 0 var(--gris-o); font-size: 13px; font-weight: 700; color: var(--tinta); overflow-wrap: anywhere; }
+.bc-mine-tx { padding: 8px 12px; border-radius: 12px; background: var(--papel); box-shadow: inset 0 0 0 1px var(--linea); font-size: 15px; font-weight: 700; color: var(--tinta); overflow-wrap: anywhere; }
 
-.bc-mine-nonce { width: 100%; box-sizing: border-box; padding: 13px 16px; border: 3px solid var(--gris); border-radius: 14px; background: var(--papel); color: var(--tinta); font-family: ui-monospace, Consolas, monospace; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; outline: none; box-shadow: inset 0 3px 0 rgba(29, 27, 51, 0.05); transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s; }
+.bc-mine-nonce { width: 100%; box-sizing: border-box; padding: 13px 16px; border: 2px solid var(--gris); border-radius: 14px; background: var(--papel); color: var(--tinta); font-family: ui-monospace, Consolas, monospace; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; outline: none; transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s; }
 
 .bc-mine-nonce:focus { border-color: var(--azul); box-shadow: 0 0 0 5px var(--azul-s); }
 
@@ -141,19 +122,19 @@
 
 .bc-mine-resultado { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
-.bc-mine-hash-lbl { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-2); }
+.bc-mine-hash-lbl { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; color: var(--tinta-2); }
 
-.bc-mine-hash { padding: 14px; border: 3px solid var(--gris); border-radius: 16px; background: var(--fondo); font-family: ui-monospace, Consolas, monospace; font-size: 13px; line-height: 1.6; word-break: break-all; transition: border-color 0.3s, background-color 0.3s; }
+.bc-mine-hash { padding: 14px; border: 2px solid var(--gris); border-radius: 16px; background: var(--fondo); font-family: ui-monospace, Consolas, monospace; font-size: 15px; line-height: 1.6; word-break: break-all; transition: border-color 0.3s, background-color 0.3s; }
 
 .bc-mine-hash--ok { border-color: var(--menta); background: var(--menta-s); }
 
-.bc-mine-ceros { font-weight: 900; color: var(--menta-o); }
+.bc-mine-ceros { font-weight: 800; color: var(--menta-o); }
 
 .bc-mine-hash:not(.bc-mine-hash--ok) .bc-mine-ceros { color: var(--coral-o); }
 
 .bc-mine-resto { color: var(--tinta-2); }
 
-.bc-mine-estado { display: flex; align-items: flex-start; gap: 8px; padding: 12px 14px; border: 3px solid; border-radius: 18px; font-size: 14px; font-weight: 800; line-height: 1.45; }
+.bc-mine-estado { display: flex; align-items: flex-start; gap: 8px; padding: 12px 14px; border: 2px solid; border-radius: 18px; font-size: 15px; font-weight: 800; line-height: 1.45; }
 
 .bc-mine-estado svg { flex: none; margin-top: 1px; }
 
@@ -163,15 +144,15 @@
 
 .bc-mine-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
 
-.bc-mine-stat { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 16px; background: var(--fondo); box-shadow: 0 4px 0 var(--gris-o); min-width: 0; }
+.bc-mine-stat { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 16px; background: var(--fondo); min-width: 0; }
 
-.bc-mine-stat-lbl { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.bc-mine-stat-lbl { font-size: 15px; font-weight: 800; color: var(--tinta-2); }
 
 .bc-mine-stat-val { display: flex; align-items: center; gap: 6px; font-family: var(--letra-titular); font-size: 24px; font-weight: 800; line-height: 1.1; color: var(--tinta); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
 .bc-mine-stat-val svg { flex: none; color: var(--naranja); }
 
-.bc-mine-hallado { padding: 14px 16px; border: 3px solid var(--menta); border-radius: 18px; background: var(--menta-s); color: var(--menta-o); font-size: 14px; font-weight: 700; line-height: 1.55; animation: bc-aparecer 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.bc-mine-hallado { padding: 14px 16px; border: 2px solid var(--menta); border-radius: 18px; background: var(--menta-s); color: var(--menta-o); font-size: 15px; font-weight: 700; line-height: 1.55; animation: bc-aparecer 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 
 .bc-mine-hallado strong { font-family: var(--letra-titular); font-size: 17px; font-weight: 800; }
 
@@ -188,32 +169,24 @@
 
 @media (max-width: 720px) {
   .bc-mine-cuerpo { grid-template-columns: 1fr; }
-  .bc-mine { padding: 18px; border-radius: 24px; }
-  .bc-mine-cab { flex-direction: column; }
+  .bc-mine-cab { display: grid; }
 }
 
 @media (max-width: 480px) {
-  .bc-mine { padding: 16px; }
-  .bc-mine-titulo { font-size: 19px; }
   .bc-mine-stats { grid-template-columns: 1fr; }
   .bc-mine-acciones { flex-direction: column; }
-  .bc-mine-acciones .tecla { width: 100%; }
+  .bc-mine-acciones .gbc-boton { width: 100%; }
   /* 16px como mínimo: con menos, iOS hace zoom al tocar el campo. */
   .bc-mine-nonce { font-size: 16px; padding: 11px 13px; }
 }
 
-/* ── Simulador: ataque a ECDSA-256 (src/components/GuideQuantumGame.tsx, solo esta guía) ── */
-.bcq { margin-top: 28px; padding: 26px; border-radius: 28px; background: var(--papel); color: var(--tinta); box-shadow: 0 6px 0 var(--gris-o); }
+.bcq-sub { margin: 8px 0 0; font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--tinta-2); }
 
-.bcq-titulo { margin: 0; font-family: var(--letra-titular); font-size: 22px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; color: var(--tinta); }
+.bcq-pantalla { position: relative; display: flex; flex-direction: column; align-items: center; margin: 22px 0; padding: 30px 18px 26px; border-radius: 22px; background: var(--fondo); overflow: hidden; }
 
-.bcq-sub { margin: 8px 0 0; font-size: 14px; font-weight: 600; line-height: 1.55; color: var(--tinta-2); }
+.bcq-candado { position: relative; z-index: 2; display: grid; place-items: center; width: 92px; height: 92px; margin-bottom: 22px; border-radius: 50%; background: var(--cielo-s); color: var(--cielo-o); transition: transform 0.45s cubic-bezier(0.34, 1.8, 0.5, 1), background-color 0.3s, color 0.3s, box-shadow 0.3s; }
 
-.bcq-pantalla { position: relative; display: flex; flex-direction: column; align-items: center; margin: 22px 0; padding: 30px 18px 26px; border-radius: 22px; background: var(--fondo); box-shadow: inset 0 4px 0 rgba(29, 27, 51, 0.05); overflow: hidden; }
-
-.bcq-candado { position: relative; z-index: 2; display: grid; place-items: center; width: 92px; height: 92px; margin-bottom: 22px; border-radius: 50%; background: var(--cielo-s); color: var(--cielo-o); box-shadow: 0 5px 0 var(--cielo); transition: transform 0.45s cubic-bezier(0.34, 1.8, 0.5, 1), background-color 0.3s, color 0.3s, box-shadow 0.3s; }
-
-.bcq-candado.cracked { background: var(--coral-s); color: var(--coral-o); box-shadow: 0 5px 0 var(--coral); transform: scale(1.12) rotate(-6deg); }
+.bcq-candado.cracked { background: var(--coral-s); color: var(--coral-o); transform: scale(1.12) rotate(-6deg); }
 
 .bcq-temblando { animation: bcq-temblar 0.32s ease-in-out infinite; }
 
@@ -227,19 +200,19 @@
 
 .bcq-barra { height: 18px; margin-bottom: 12px; border-radius: 999px; background: var(--gris); overflow: hidden; }
 
-.bcq-relleno { height: 100%; border-radius: 999px; background: var(--cielo); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.1), inset 0 3px 0 rgba(255, 255, 255, 0.35); transition: width 0.1s linear; }
+.bcq-relleno { height: 100%; border-radius: 999px; background: var(--cielo); transition: width 0.1s linear; }
 
 .bcq-relleno.quantum { background: var(--naranja); }
 
 .bcq-relleno.cracked { background: var(--coral); }
 
-.bcq-estado { min-height: 22px; font-size: 14px; font-weight: 700; line-height: 1.5; text-align: center; color: var(--tinta-2); }
+.bcq-estado { min-height: 22px; font-size: 15px; font-weight: 700; line-height: 1.5; text-align: center; color: var(--tinta-2); }
 
-.bcq-roto { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 10px; background: var(--coral-s); color: var(--coral-o); font-weight: 900; }
+.bcq-roto { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 10px; background: var(--coral-s); color: var(--coral-o); font-weight: 800; }
 
 .bcq-matriz { position: absolute; inset: 0; z-index: 1; display: flex; justify-content: space-around; opacity: 0.35; pointer-events: none; }
 
-.bcq-linea { font-family: ui-monospace, Consolas, monospace; font-size: 11px; font-weight: 700; color: var(--lila-o); writing-mode: vertical-rl; text-orientation: upright; animation: bcq-caer 1.6s linear infinite; }
+.bcq-linea { font-family: ui-monospace, Consolas, monospace; font-size: 15px; font-weight: 700; color: var(--lila-o); writing-mode: vertical-rl; text-orientation: upright; animation: bcq-caer 1.6s linear infinite; }
 
 @keyframes bcq-caer {
   0% { transform: translateY(-100%); opacity: 1; }
@@ -248,19 +221,16 @@
 
 .bcq-controles { display: flex; gap: 12px; flex-wrap: wrap; }
 
-.bcq-controles .tecla { flex: 1 1 200px; white-space: normal; text-align: center; }
+.bcq-controles .gbc-boton { flex: 1 1 200px; white-space: normal; text-align: center; }
 
 @media (max-width: 480px) {
-  .bcq { padding: 16px; border-radius: 24px; }
-  .bcq-titulo { font-size: 19px; }
   .bcq-pantalla { padding: 24px 10px 20px; }
   .bcq-controles { flex-direction: column; }
-  .bcq-controles .tecla { flex: none; width: 100%; }
+  .bcq-controles .gbc-boton { flex: none; width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bc-defi-barra { transition: none; }
-  .bc-mine, .bc-mine-hash, .bc-mine-nonce { transition: none; }
+  .bc-defi-barra { transition: none; }.bc-mine-hash, .bc-mine-nonce { transition: none; }
   .bc-mine-hallado { animation: none; }
   .bc-girar { animation-duration: 3s; }
   .bcq-candado, .bcq-relleno { transition: none; }
@@ -268,13 +238,3 @@
   .bcq-matriz { display: none; }
 }
 
-/* Nada blanco sobre blanco (30-11-2026, revisión de las guías publicadas): las
-   piezas propias, en el pastel de su papel, con borde y canto de su color. */
-.bc-mine {
-  background: color-mix(in srgb, var(--lila) 10%, var(--papel));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lila) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o));
-}
-.bcq {
-  background: color-mix(in srgb, var(--lila) 10%, var(--papel));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lila) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o));
-}

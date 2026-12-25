@@ -72,6 +72,7 @@ html {
   --letra-texto: var(--fuente-texto), system-ui, sans-serif;
   --letra-mano: var(--fuente-mano), cursive;
   --letra-certificado: var(--fuente-certificado), Georgia, serif;
+  --letra-foro: var(--fuente-foro), Georgia, serif;
 }
 
 /* El rotulador amarillo bajo una palabra de un titular. Para lo que se anima al
@@ -108,6 +109,10 @@ html {
   padding: 0;
 }
 
+/* Sin el rebote de los extremos: al forzar el scroll arriba o abajo del todo
+   asomaba el fondo de detrás de la página (pedido por el admin). */
+html { overscroll-behavior-y: none; }
+
 html,
 body {
   background-color: var(--fondo);
@@ -127,6 +132,11 @@ body {
   width: 100%;
   overflow-x: hidden;
 }
+
+/* Las páginas azul noche, azul noche también por detrás: si un navegador
+   rebota igualmente, no asoma el blanco. */
+html:has(.home-page--anonimo),
+html:has(.acc) { background-color: #1d1b33; }
 
 /* La barra de scroll de la web, con el estilo de la casa (17-11-2026): un
    tirador redondeado en naranja pastel con el brillo y el canto de nuestras
@@ -194,6 +204,9 @@ h6 {
 
 html {
   scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 /* Auth pages */
@@ -1398,156 +1411,6 @@ select {
   color: var(--cielo-o);
 }
 
-/* ── Iconos animados (IconosAnimados.tsx) ──────────────────────────────────
-   Bucles lentos siempre; con el ratón encima del enlace, más rápidos. Las
-   piezas giran o escalan desde su propio sitio: transform-box: fill-box hace
-   que el origen sea la pieza y no el SVG entero. */
-
-.ia * {
-  transform-box: fill-box;
-}
-
-/* Cursos: el birrete se mece y la borla se balancea desde el nudo. */
-.ia-birrete {
-  transform-origin: center;
-  animation: ia-mecer 3.2s ease-in-out infinite;
-}
-
-.ia-borla {
-  transform-origin: top center;
-  animation: ia-borla 3.2s ease-in-out infinite;
-}
-
-@keyframes ia-mecer {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  50% { transform: translateY(-1px) rotate(-4deg); }
-}
-
-@keyframes ia-borla {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(16deg); }
-  75% { transform: rotate(-12deg); }
-}
-
-/* Portfolio: las barras suben y bajan, cada una a destiempo. */
-.ia-barra {
-  transform-origin: bottom;
-  animation: ia-barra 2.6s ease-in-out infinite;
-}
-
-.ia-barra:nth-child(2) { animation-delay: 0.25s; }
-.ia-barra:nth-child(3) { animation-delay: 0.5s; }
-
-@keyframes ia-barra {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(0.55); }
-}
-
-/* Diario: las líneas se escriben una tras otra y vuelven a empezar. */
-.ia-linea {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: ia-escribir 3.6s ease-in-out infinite;
-}
-
-.ia-linea:nth-of-type(2) { animation-delay: 0.35s; }
-.ia-linea:nth-of-type(3) { animation-delay: 0.7s; }
-
-@keyframes ia-escribir {
-  0% { stroke-dashoffset: 1; }
-  30%, 75% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: -1; }
-}
-
-/* Con el ratón encima, todo al doble de velocidad. */
-.nav-principal-enlace:hover .ia-birrete,
-.nav-principal-enlace:hover .ia-borla { animation-duration: 1.6s; }
-.nav-principal-enlace:hover .ia-barra { animation-duration: 1.3s; }
-.nav-principal-enlace:hover .ia-linea { animation-duration: 1.8s; }
-
-@media (prefers-reduced-motion: reduce) {
-  .ia-birrete, .ia-borla, .ia-barra { animation: none; }
-  .ia-linea { animation: none; stroke-dashoffset: 0; }
-}
-
-/* Los iconos animados del rail del dashboard (y el trofeo, que también usa
-   el slider de la portada). Como los de la barra: lentos siempre, más
-   rápidos con el ratón encima (dashboard.css) y quietos con movimiento
-   reducido. */
-.ia-copa {
-  transform-origin: bottom center;
-  animation: ia-salto 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-@keyframes ia-salto {
-  0%, 60%, 100% { transform: translateY(0) scale(1); }
-  70% { transform: translateY(-2.5px) scale(1.06); }
-  82% { transform: translateY(0) scale(0.98); }
-}
-
-.ia-destello {
-  transform-origin: center;
-  animation: ia-destello 2.6s ease-in-out infinite;
-}
-
-@keyframes ia-destello {
-  0%, 62% { opacity: 0; transform: scale(0.4) rotate(0); }
-  74% { opacity: 1; transform: scale(1.1) rotate(45deg); }
-  100% { opacity: 0; transform: scale(0.6) rotate(90deg); }
-}
-
-.ia-cinta {
-  animation: ia-cinta 3s ease-in-out infinite;
-}
-
-@keyframes ia-cinta {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(1.6px); }
-}
-
-.ia-ruta {
-  stroke-dashoffset: 1;
-  animation: ia-ruta 3.4s ease-in-out infinite;
-}
-
-@keyframes ia-ruta {
-  0% { stroke-dashoffset: 1; }
-  55%, 100% { stroke-dashoffset: 0; }
-}
-
-.ia-chincheta {
-  transform-box: fill-box;
-  transform-origin: bottom center;
-  animation: ia-chincheta 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-@keyframes ia-chincheta {
-  0%, 50%, 100% { transform: translateY(0); }
-  62% { transform: translateY(-2.2px); }
-  74% { transform: translateY(0) scaleY(0.92); }
-}
-
-.ia-diana {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ia-diana 2.8s ease-out infinite;
-}
-
-.ia-diana--2 {
-  animation-delay: 1.4s;
-}
-
-@keyframes ia-diana {
-  0% { transform: scale(0.45); opacity: 0.9; }
-  100% { transform: scale(1.7); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ia-copa, .ia-destello, .ia-cinta, .ia-chincheta, .ia-diana { animation: none; }
-  .ia-diana--2 { display: none; }
-  .ia-ruta { animation: none; stroke-dashoffset: 0; }
-}
-
 /* ── El puntero del cuaderno (18-11-2026) ──────────────────────────────────
    Pedido por el admin: el puntero con el trazo de la web. Solo con ratón
    (en el móvil no hay puntero). Son punteros nativos (SVG de 32 px en
@@ -1606,8 +1469,7 @@ select {
    Pedido por el admin: que al arrastrar el ratón no se sombree el texto ni se
    arrastren imágenes y enlaces, como en una app. Donde se escribe (campos,
    áreas de texto y lo editable) sí se puede seleccionar: si no, no se podría
-   corregir lo escrito. Si algún día hace falta que algo se pueda copiar (una
-   dirección, un código), se le pone la clase `se-copia`. */
+   corregir lo escrito. */
 html {
   -webkit-user-select: none;
   user-select: none;
@@ -1616,8 +1478,7 @@ html {
 input,
 textarea,
 [contenteditable=""],
-[contenteditable="true"],
-.se-copia {
+[contenteditable="true"] {
   -webkit-user-select: text;
   user-select: text;
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Tecla from "@/components/cuaderno/Tecla";
+import Boton from "@/components/foro/Boton";
 import { pedirForo } from "@/components/foro/pedir";
 import { LIMITES } from "@/lib/foro/limites";
 import { sonar } from "@/lib/sonidos";
@@ -100,10 +100,10 @@ export default function Responder({
           {largo} / {limite.max}
         </span>
         <span className="fp-fila">
-          {cancelar && <Tecla color="blanca" tamano="peq" disabled={enviando} onClick={cancelar}>Cancelar</Tecla>}
-          <Tecla type="submit" color="coral" tamano={a ? "peq" : "normal"} disabled={enviando || subiendo || largo < limite.min || largo > limite.max}>
+          {cancelar && <Boton tono="linea" tamano="peq" disabled={enviando} onClick={cancelar}>Cancelar</Boton>}
+          <Boton type="submit" tono="amarillo" tamano={a ? "peq" : "normal"} disabled={enviando || subiendo || largo < limite.min || largo > limite.max}>
             {enviando ? "Publicando…" : a ? "Publicar réplica" : "Publicar respuesta"}
-          </Tecla>
+          </Boton>
         </span>
       </div>
       {error && <p className="fp-error" role="alert">{error}</p>}

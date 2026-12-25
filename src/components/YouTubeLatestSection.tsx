@@ -8,11 +8,8 @@ import { getLatestVideos, miniaturaGrande } from "@/lib/youtube";
 export default async function YouTubeLatestSection({ conSesion }: { conSesion: boolean }) {
   const videos = await getLatestVideos(conSesion ? 3 : 5);
   if (videos.length === 0) return null;
-  return (
-    <>
-      {/* Sin sesión y en el ordenador, la versión nueva (videos-inicio.css). */}
-      {!conSesion && <VideosInicio videos={videos} portada={await miniaturaGrande(videos[0].id)} />}
-      <YouTubeLatest videos={videos.slice(0, 3)} />
-    </>
-  );
+  // Sin sesión, la versión nueva (videos-inicio.css).
+  return conSesion
+    ? <YouTubeLatest videos={videos} />
+    : <VideosInicio videos={videos} portada={await miniaturaGrande(videos[0].id)} />;
 }

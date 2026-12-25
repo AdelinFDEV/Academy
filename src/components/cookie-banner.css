@@ -1,160 +1,57 @@
-/* El aviso de cookies (CookieBanner.tsx). Estilo «Cuaderno de estudio»
-   (ESTILO.md, 17-11-2026): una nota de papel con su canto que sube desde
-   abajo con un pequeño rebote, y una galleta dibujada. Sale en todas las
-   páginas: lleva su propio papel y no hereda colores de la que tenga debajo.
-   Es de lo poco que se queda fijo en pantalla, y solo hasta que se elige.
+/* ══════════════════════════════════════════════════════════════════════════
+   EL AVISO DE COOKIES — CookieBanner.tsx
+   ══════════════════════════════════════════════════════════════════════════
+   Rehecho desde cero el 25-12-2026 (ESTILO-PUBLICO.md): una tarjeta pequeña
+   en tinta, en la esquina de abajo, con el texto y sus dos teclas.
 
-   Las dos teclas, iguales de tamaño y de peso: rechazar tan fácil como
-   aceptar (RGPD; ver PLATAFORMA.md y src/lib/consent.ts). */
+   Sale en TODAS las páginas, las públicas y las de dentro, así que no hereda
+   nada de la que tenga debajo: lleva su fondo, su letra y sus teclas. El filo
+   claro la separa de un fondo oscuro (un hero, el pie); sobre uno claro, la
+   separa ella sola. Es de lo poco que se queda fijo en pantalla, y solo hasta
+   que se elige.
 
-.cb {
-  position: fixed;
-  left: 50%;
-  bottom: 1.25rem;
-  z-index: 9999;
-  width: min(820px, calc(100% - 2rem));
-  transform: translateX(-50%);
-  color-scheme: light;
-  animation: cb-sube 0.55s cubic-bezier(0.34, 1.56, 0.5, 1) both;
+   Las dos teclas, IGUALES de tamaño, de color y de peso: rechazar tan fácil y
+   tan visible como aceptar (RGPD; PLATAFORMA.md y src/lib/consent.ts).
+   Prefijo: cb-. */
+
+.cb { position: fixed; bottom: 1.25rem; left: 1.25rem; z-index: 9999; width: min(25.5rem, calc(100% - 2.5rem)); padding: 1.05rem 1.1rem 0.9rem; border-radius: 18px; background: #1d1b33; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 22px 44px -18px rgba(6, 5, 18, 0.75); color: #e6e3f7; font-family: var(--letra-texto); font-size: 0.95rem; font-weight: 600; line-height: 1.4; color-scheme: dark; animation: cb-entra 0.3s ease-out both; }
+@keyframes cb-entra { from { opacity: 0; transform: translateY(12px); } }
+
+.cb-texto { margin: 0; text-wrap: pretty; }
+.cb-texto strong { color: #fff; font-weight: 800; }
+.cb-enlace { color: #fff; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; white-space: nowrap; }
+.cb-enlace:hover { color: var(--amarillo); }
+.cb-enlace:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; border-radius: 4px; }
+
+/* A partes iguales: ninguna parece «la buena». */
+.cb-acciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.85rem; }
+
+/* Las teclas de siempre (Tecla.tsx), sobrias como en las páginas públicas:
+   canto de 3 px, sin mayúsculas ni contorno. El aviso vive fuera de .pb-main,
+   así que lo que allí arregla pub.css se dice aquí. */
+.cb .tecla.cb-tecla { --h: 3px; --r: 10px; width: 100%; min-height: 44px; padding: 0 0.5rem; border: 0; border-radius: var(--r); box-shadow: 0 var(--h) 0 var(--o); font-size: 0.98rem; font-weight: 800; letter-spacing: 0; text-transform: none; }
+@media (hover: hover) {
+  .cb .tecla.cb-tecla:hover { box-shadow: 0 calc(var(--h) - 2px) 0 var(--o); }
+}
+.cb .tecla.cb-tecla:is(:active, .is-pulsada) { box-shadow: 0 0 0 var(--o); }
+.cb .tecla.cb-tecla:focus-visible { outline-color: var(--amarillo); }
+
+/* ══ El móvil ══ De lado a lado, con su margen, y lo más baja posible: sale
+   la primera vez que alguien llega y no puede tapar el botón de la página. */
+@media (max-width: 600px) {
+  .cb { right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); left: 8px; width: auto; padding: 0.8rem 0.85rem 0.7rem; border-radius: 16px; line-height: 1.35; }
+  /* Los dos incisos de la frase (CookieBanner.tsx): sin ellos cabe en tres líneas. */
+  .cb-detalle { display: none; }
+  .cb-acciones { gap: 0.5rem; margin-top: 0.7rem; }
+  /* Con el dedo, los 48 px de cualquier botón de la web (ESTILO-PUBLICO.md). */
+  .cb .tecla.cb-tecla { min-height: 48px; }
 }
 
-@keyframes cb-sube {
-  from { opacity: 0; transform: translate(-50%, 40px) rotate(-1.5deg); }
-  to { opacity: 1; transform: translate(-50%, 0) rotate(0deg); }
-}
-
-.cb-nota {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 18px;
-  padding: 18px 22px 12px;
-  border-radius: 28px;
-  background: var(--papel);
-  color: var(--tinta);
-  font-family: var(--letra-texto);
-  box-shadow:
-    0 6px 0 var(--gris-o),
-    0 26px 50px -20px rgba(29, 27, 51, 0.55);
-}
-
-.cb-galleta {
-  width: 58px;
-  height: 58px;
-  margin-bottom: 6px;
-  transform: rotate(-12deg);
-  animation: cb-galleta 0.9s 0.25s cubic-bezier(0.34, 1.8, 0.5, 1) both;
-}
-
-@keyframes cb-galleta {
-  from { transform: rotate(-60deg) scale(0.4); }
-  to { transform: rotate(-12deg) scale(1); }
-}
-
-.cb-g-canto { fill: var(--amarillo-o); }
-.cb-g-masa { fill: var(--amarillo); }
-.cb-g-pepita { fill: var(--naranja-o); }
-
-.cb-texto { min-width: 0; margin-bottom: 6px; }
-
-.cb-titulo {
-  margin: 0 0 4px;
-  font-family: var(--letra-titular);
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.2;
-  color: var(--tinta);
-}
-
-.cb-desc {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.55;
-  color: var(--tinta-2);
-}
-
-.cb-desc strong {
-  font-weight: 800;
-  color: var(--tinta);
-}
-
-.cb-enlace {
-  color: var(--azul);
-  font-weight: 800;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-  white-space: nowrap;
-}
-
-.cb-enlace:hover { color: var(--azul-o); }
-
-.cb-enlace:focus-visible {
-  outline: 3px solid var(--azul);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.cb-acciones {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-/* Las dos del mismo ancho: ninguna parece «la buena». */
-.cb .cb-tecla {
-  width: 100%;
-  padding: 13px 22px;
-  font-size: 14px;
-}
-
-/* ── Móvil: pegada abajo, a todo el ancho ─────────────────────────────────── */
-
-@media (max-width: 680px) {
-  .cb {
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    transform: none;
-    animation-name: cb-sube-movil;
-  }
-
-  @keyframes cb-sube-movil {
-    from { opacity: 0; transform: translateY(40px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .cb-nota {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 12px 14px;
-    padding: 18px 16px calc(10px + env(safe-area-inset-bottom));
-    border-radius: 28px 28px 0 0;
-    box-shadow: 0 -18px 40px -20px rgba(29, 27, 51, 0.45);
-  }
-
-  .cb-galleta {
-    width: 46px;
-    height: 46px;
-    align-self: start;
-  }
-
-  .cb-acciones {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    gap: 10px;
-  }
-
-  .cb .cb-tecla {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 12px 10px;
-    font-size: 13px;
-    white-space: normal;
-  }
-}
+/* En los monitores grandes crece igual que las páginas (pub.css). */
+@media (min-width: 1600px) and (min-height: 920px) { .cb { zoom: 1.14; } }
+@media (min-width: 1900px) and (min-height: 1040px) { .cb { zoom: 1.28; } }
+@media (min-width: 2400px) and (min-height: 1250px) { .cb { zoom: 1.55; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .cb,
-  .cb-galleta { animation: none; }
+  .cb { animation: none; }
 }

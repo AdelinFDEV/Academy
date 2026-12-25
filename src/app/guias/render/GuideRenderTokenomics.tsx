@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Flame, Coins, TrendingDown, TrendingUp, Minus } from "lucide-react";
+import { TrendingDown, TrendingUp, Minus } from "lucide-react";
+import Practica from "@/components/guias/Practica";
 
 // Visualización interactiva del Burn-and-Mint Equilibrium (BME):
 // el usuario mueve la demanda de renderizado y ve cómo el balance entre
@@ -31,13 +32,11 @@ export default function GuideRenderTokenomics() {
   const mintPct = Math.min((mint / max) * 100, 100);
 
   return (
-    <div className="render-bme">
-      <div className="render-bme-lbl">Modelo Burn-and-Mint Equilibrium — mueve la demanda de renderizado</div>
+    <Practica titulo="Burn-and-Mint Equilibrium: mueve la demanda de renderizado" hoja>
 
       <div className="render-bme-flow">
         {/* Lado quema */}
         <div className="render-bme-side">
-          <div className="render-bme-side-icon burn"><Flame size={20} aria-hidden="true" /></div>
           <div className="render-bme-side-name">Artistas queman RENDER</div>
           <div className="render-bme-side-sub">Pagan por trabajos de render</div>
           <div className="render-bme-bar-track">
@@ -48,7 +47,6 @@ export default function GuideRenderTokenomics() {
 
         {/* Lado emisión */}
         <div className="render-bme-side">
-          <div className="render-bme-side-icon mint"><Coins size={20} aria-hidden="true" /></div>
           <div className="render-bme-side-name">Node operators reciben RENDER</div>
           <div className="render-bme-side-sub">Recompensa por prestar su GPU</div>
           <div className="render-bme-bar-track">
@@ -91,6 +89,6 @@ export default function GuideRenderTokenomics() {
       <div className="render-bme-note">
         Cifras ilustrativas para explicar el mecanismo — no representan la emisión real de la red.
       </div>
-    </div>
+    </Practica>
   );
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CalendarDays, Footprints } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -15,9 +14,7 @@ import PanelDatos from "@/components/guias/PanelDatos";
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import GuiaCaptura from "@/components/guias/GuiaCaptura";
 import GuiaCita from "@/components/guias/GuiaCita";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideCuanticaDireccion from "./GuideCuanticaDireccion";
 import GuideCuanticaQuiz from "./GuideCuanticaQuiz";
@@ -117,7 +114,6 @@ export default async function ComputacionCuanticaBitcoinPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
@@ -125,16 +121,17 @@ export default async function ComputacionCuanticaBitcoinPage() {
           <span className="gbc-hero-gold">¿puede romper su criptografía?</span>
         </h1>
         <p className="gbc-respuesta">
-          <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Hoy no: ningún ordenador cuántico puede romper la criptografía de Bitcoin</Anotacion></strong>,
+          <strong>Hoy no: ningún ordenador cuántico puede romper la criptografía de Bitcoin</strong>,
           y en diciembre de 2026 nadie ha enseñado un ataque que funcione. La amenaza de la computación cuántica
           es real, pero a años vista. Una máquina con cientos de miles de cúbits podría{" "}
-          <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={1300}>sacar una clave privada a partir de su clave pública</Anotacion>,
+          sacar una clave privada a partir de su clave pública,
           y unos 6,9 millones de bitcoin ya tienen la suya a la vista. Bitcoin, Solana y XRP han puesto fecha a
           sus defensas.
         </p>
         <p className="gbc-revisado">Revisada el <strong>6 de diciembre de 2026</strong> · Datos: NSA, Google Quantum AI, CoinGecko y los anuncios de cada red</p>
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       {/* ── 1 ── */}
       <GuiaSeccion
@@ -148,8 +145,8 @@ export default async function ComputacionCuanticaBitcoinPage() {
         <div className="gbc-body">
           <p>
             El 2 de diciembre de 2026, la NSA, la agencia de seguridad de Estados Unidos, pidió{" "}
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={300}>acelerar el paso a la{" "}
-            <Termino slug="criptografia-poscuantica">criptografía poscuántica</Termino></Anotacion>. El mercado lo leyó como
+            acelerar el paso a la{" "}
+            <Termino slug="criptografia-poscuantica">criptografía poscuántica</Termino>. El mercado lo leyó como
             «la computación cuántica ha roto <Termino slug="bitcoin">Bitcoin</Termino>», y no es lo que dice.
           </p>
           <p>
@@ -169,14 +166,13 @@ export default async function ComputacionCuanticaBitcoinPage() {
           <p>
             Ese mismo día, la NSA firmó una declaración con otras dos agencias: la oficina de ciberseguridad
             de la Casa Blanca (ONCD) y la agencia de ciberseguridad civil (CISA). En ella dicen que esos avances{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={600}>«no suponen una amenaza inmediata y generalizada»</Anotacion> para
+            <strong>«no suponen una amenaza inmediata y generalizada»</strong> para
             la criptografía actual. Esa frase casi no salió en los titulares. Así fue la semana:
           </p>
         </div>
 
         <PanelDatos
           color="lila"
-          icono={<CalendarDays size={20} strokeWidth={2.6} />}
           rotulo="La semana del aviso"
           titulo="Del trabajo teórico al mínimo de Bitcoin, en cinco días"
         >
@@ -211,7 +207,7 @@ export default async function ComputacionCuanticaBitcoinPage() {
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             Dicho con dinero: quien tenía 1.000 dólares en bitcoin el miércoles tenía 689 el sábado a
-            mediodía. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Esa caída la provocó el miedo, no un ataque.</Anotacion> El
+            mediodía. Esa caída la provocó el miedo, no un ataque. El
             jueves, el Financial Times publicó, citando a dos personas al tanto, que los hallazgos de OpenAI y
             de Anthropic no comprometen <Termino slug="rsa">RSA</Termino>-2048, el cifrado más usado en
             internet. Y Bitcoin ni siquiera usa RSA.
@@ -236,7 +232,7 @@ export default async function ComputacionCuanticaBitcoinPage() {
         <div className="gbc-body">
           <p>
             La <Termino slug="computacion-cuantica">computación cuántica</Termino> es una forma distinta de calcular:{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>no hace más deprisa lo mismo que tu ordenador, resuelve de otra manera unos pocos problemas concretos.</Anotacion>{" "}
+            <strong>no hace más deprisa lo mismo que tu ordenador, resuelve de otra manera unos pocos problemas concretos.</strong>{" "}
             Para ver una película o llevar una hoja de cálculo no sirve de nada.
           </p>
           <p>
@@ -254,7 +250,7 @@ export default async function ComputacionCuanticaBitcoinPage() {
             En 1994, el matemático Peter Shor demostró que un ordenador cuántico lo bastante grande sí puede
             deshacer esas operaciones en un tiempo razonable. Es el{" "}
             <Termino slug="algoritmo-de-shor">algoritmo de Shor</Termino>, y{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>es la razón de toda esta preocupación</Anotacion>: desde
+            es la razón de toda esta preocupación: desde
             entonces se sabe cómo hacerlo con computación cuántica, y lo que falta es la máquina.
           </p>
         </div>
@@ -284,10 +280,9 @@ export default async function ComputacionCuanticaBitcoinPage() {
         <div className="gbc-body">
           <p>
             Bitcoin no usa RSA. Se apoya en dos piezas distintas, y{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>la computación cuántica solo amenaza de verdad a una de ellas</Anotacion>.
+            <strong>la computación cuántica solo amenaza de verdad a una de ellas</strong>.
             Por eso un titular de «han roto RSA» no es un titular sobre Bitcoin.
           </p>
-          <Llave color="azul" semilla={5}>
           <ul>
             <li>
               <strong>La firma.</strong> Para gastar unas monedas tienes que demostrar que tienes su{" "}
@@ -301,7 +296,6 @@ export default async function ComputacionCuanticaBitcoinPage() {
               los bloques, para la <Termino slug="prueba-de-trabajo">minería</Termino> y para crear tus direcciones.
             </li>
           </ul>
-          </Llave>
           <p>
             El algoritmo de Shor ataca a la primera: con la <Termino slug="clave-publica">clave pública</Termino> delante,
             un ordenador cuántico grande podría calcular la privada. A la segunda apenas le afecta. El mejor
@@ -342,7 +336,7 @@ export default async function ComputacionCuanticaBitcoinPage() {
       >
         <div className="gbc-body">
           <p>
-            Para robar un bitcoin con computación cuántica, <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>el atacante necesita ver la clave pública de esas monedas</Anotacion>.
+            Para robar un bitcoin con computación cuántica, <strong>el atacante necesita ver la clave pública de esas monedas</strong>.
             Sin ella no tiene de dónde partir. Y en la mayoría de las direcciones la clave pública no se ve.
           </p>
           <p>
@@ -371,7 +365,7 @@ export default async function ComputacionCuanticaBitcoinPage() {
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             ¿Cuántas monedas están en el lado malo de esa tabla? Según el trabajo que Google Quantum AI
-            publicó el 31 de marzo de 2026, unos <strong><Anotacion tipo="circle" junta retraso={300}>6,9 millones de bitcoin</Anotacion></strong>,
+            publicó el 31 de marzo de 2026, unos <strong>6,9 millones de bitcoin</strong>,
             alrededor de un tercio de todos los que existen. Dentro están los atribuidos a Satoshi, cerca de
             un millón, que nadie ha movido nunca.
           </p>
@@ -389,9 +383,8 @@ export default async function ComputacionCuanticaBitcoinPage() {
 
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
-            <SimboloEstudio tipo="estrella" color="naranja" margen semilla={12} animar={false} />
             Para ponerlo en escala: Willow, el chip que Google presentó en diciembre de 2024, tenía 105
-            cúbits. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>De 105 a 500.000 hay un salto de unas 4.700 veces</Anotacion>,
+            cúbits. De 105 a 500.000 hay un salto de unas 4.700 veces,
             y no basta con sumar cúbits: tienen que fallar muy poco y trabajar coordinados. Es un problema de
             ingeniería enorme, y a la vez uno en el que se está invirtiendo muchísimo dinero.
           </p>
@@ -409,16 +402,15 @@ export default async function ComputacionCuanticaBitcoinPage() {
           advierte Glassnode en su propio recuento.
         </p>
 
-        <Postit color="amarillo" giro={-1.5}>
-          <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">Expuesto no es lo mismo que perdido</div>
-          <div className="postit-cuerpo">
-            <p><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Que una clave pública se vea no permite robar nada hoy.</Anotacion> Hace
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">Expuesto no es lo mismo que perdido</div>
+          <div className="gbc-nota-cuerpo">
+            <p><strong>Que una clave pública se vea no permite robar nada hoy.</strong> Hace
             falta una máquina que todavía no existe. La diferencia está en el día después: quien tenga las
             monedas en una dirección expuesta tendrá que mudarlas antes, y las que nadie pueda mudar, como las
             de carteras perdidas, se quedarán ahí.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
@@ -435,7 +427,7 @@ export default async function ComputacionCuanticaBitcoinPage() {
       >
         <div className="gbc-body">
           <p>
-            Nadie sabe cuándo, y <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>quien te dé una fecha exacta te está dando una opinión</Anotacion>.
+            Nadie sabe cuándo, y <strong>quien te dé una fecha exacta te está dando una opinión</strong>.
             Las previsiones serias van desde 2028 hasta varias décadas. Google, una de las empresas que lideran la computación cuántica,
             ha fijado 2029 para tener migrados sus propios sistemas.
           </p>
@@ -495,7 +487,7 @@ export default async function ComputacionCuanticaBitcoinPage() {
 
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
-            Lo que tienen en común pesa más que lo que los separa. <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Ninguno dice que hoy se pueda robar un bitcoin</Anotacion>,
+            Lo que tienen en común pesa más que lo que los separa. Ninguno dice que hoy se pueda robar un bitcoin,
             y ninguno dice que no haya que hacer nada. Discuten cuánta prisa hay.
           </p>
         </div>
@@ -514,7 +506,7 @@ export default async function ComputacionCuanticaBitcoinPage() {
           <p>
             La defensa existe y se llama criptografía poscuántica: firmas nuevas, que funcionan en ordenadores
             normales y que no se conoce cómo romper con uno cuántico. Estados Unidos aprobó sus primeros
-            estándares en agosto de 2024. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El problema no es inventarlas: es cambiar una red en marcha sin romperla.</Anotacion>
+            estándares en agosto de 2024. <strong>El problema no es inventarlas: es cambiar una red en marcha sin romperla.</strong>
           </p>
           <p>
             En Bitcoin nadie manda, así que un cambio empieza con una propuesta escrita, un{" "}
@@ -532,7 +524,7 @@ export default async function ComputacionCuanticaBitcoinPage() {
           <p>
             Hay que leerla con cuidado. Prometen <strong>borradores</strong>: un esquema de firma, su encaje
             en el lenguaje de Bitcoin y al menos un tipo de dirección nuevo. Firman a título personal, y{" "}
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>la adopción dependerá de los usuarios, como con cualquier propuesta</Anotacion>.
+            la adopción dependerá de los usuarios, como con cualquier propuesta.
             Es un plazo para proponer, no para activar.
           </p>
           <p>
@@ -595,7 +587,7 @@ export default async function ComputacionCuanticaBitcoinPage() {
         <div className="gbc-body">
           <p>
             Mientras Bitcoin caía, unas pocas criptomonedas que se anuncian como resistentes a la computación
-            cuántica <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>subieron entre un 78 % y un 127 % en siete días</Anotacion>.
+            cuántica <strong>subieron entre un 78 % y un 127 % en siete días</strong>.
             Antes de verlas como un refugio, mira su tamaño:
           </p>
         </div>
@@ -647,14 +639,13 @@ export default async function ComputacionCuanticaBitcoinPage() {
       >
         <div className="gbc-body">
           <p>
-            Frente a la computación cuántica, hoy no hay nada urgente que hacer, y <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>lo más caro que puedes hacer es actuar con prisa</Anotacion>.
+            Frente a la computación cuántica, hoy no hay nada urgente que hacer, y <strong>lo más caro que puedes hacer es actuar con prisa</strong>.
             Lo sensato son cinco hábitos que sirven igual con ordenador cuántico o sin él:
           </p>
         </div>
 
         <PanelDatos
           color="cielo"
-          icono={<Footprints size={20} strokeWidth={2.6} />}
           rotulo="Paso a paso"
           titulo="Cinco hábitos frente a la computación cuántica"
         >
@@ -715,7 +706,7 @@ export default async function ComputacionCuanticaBitcoinPage() {
         <div className="gbc-body">
           <p>
             El riesgo más cercano de la computación cuántica para Bitcoin{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>no es la máquina, es lo que la gente hace por miedo a ella</Anotacion>.
+            <strong>no es la máquina, es lo que la gente hace por miedo a ella</strong>.
             Estos son los riesgos, de más cercano a más lejano:
           </p>
           <ul>
@@ -727,11 +718,11 @@ export default async function ComputacionCuanticaBitcoinPage() {
             <li><strong>Que lo nuevo también falle.</strong> Las firmas poscuánticas son jóvenes. El trabajo del 30 de noviembre era precisamente un ataque teórico contra varias de ellas.</li>
           </ul>
           <p>
-            <Anotacion tipo="bracket" lados="left" color="var(--menta)" relleno={[2, 6, 2, 6]} iteraciones={1}>
+
               Y lo que juega a favor: el ataque se conoce desde 1994, las defensas están estandarizadas desde
               2024, y un ordenador cuántico capaz de esto rompería antes la banca, el correo y los
               certificados de media internet. Bitcoin no sería el primer problema de nadie.
-            </Anotacion>
+
           </p>
         </div>
         <DisclaimerRiesgo variante="general" />

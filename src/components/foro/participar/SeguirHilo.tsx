@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Bell, BellRing } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import Boton from "@/components/foro/Boton";
 import { pedirForo } from "@/components/foro/pedir";
 import { sonar } from "@/lib/sonidos";
 import { useHilo } from "./ContextoHilo";
@@ -47,10 +47,8 @@ export default function SeguirHilo() {
 
   return (
     <div className="fh-seguir">
-      <Tecla
-        color={sigue ? "menta" : "blanca"}
-        tamano="peq"
-        className={`fh-seguir-tecla${sigue ? " is-siguiendo" : ""}`}
+      <Boton
+        tono={sigue ? "verde" : "linea"}
         aria-pressed={sigue}
         title={sigue ? "Te avisamos de cada respuesta nueva. Pulsa para dejar de seguirlo." : "Te avisamos de cada respuesta nueva en este hilo"}
         disabled={!mio || enviando}
@@ -58,7 +56,7 @@ export default function SeguirHilo() {
       >
         {sigue ? <BellRing size={16} strokeWidth={2.6} aria-hidden="true" /> : <Bell size={16} strokeWidth={2.6} aria-hidden="true" />}
         {sigue ? "Siguiendo" : "Seguir hilo"}
-      </Tecla>
+      </Boton>
       {error && <p className="fp-error" role="alert">{error}</p>}
       {invitar !== null && <Invitacion motivo={invitar} onCerrar={() => { sonar("cerrar"); setInvitar(null); }} />}
     </div>

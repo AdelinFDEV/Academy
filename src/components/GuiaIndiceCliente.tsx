@@ -2,27 +2,21 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowDown, BookOpen, Check, Clock, ListOrdered, Star, Trophy, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { bloquearScroll } from "@/lib/bloquearScroll";
 import { sonar } from "@/lib/sonidos";
 import "./guia-indice.css";
 
 /**
- * El índice de una guía y el progreso de lectura (30-11-2026, pedido por el
- * admin: «el índice no me convence y el usuario no tiene progreso de lectura»).
- *
- * Tres piezas, todas de este componente:
- *   1. Arriba, el índice como un camino: un nodo numerado por apartado unido
- *      por una línea. Los apartados que el alumno ha CONFIRMADO como leídos
- *      se rellenan con su ✓; el que tiene en pantalla lleva su aro. Los
- *      enlaces están en el HTML desde el servidor: Google los sigue.
- *   2. Al final de cada apartado, la marca «Lo he leído»: una tecla con su
- *      casilla que, al pulsarla, se estampa con un ✓, suena y suelta unas
- *      chispas. Eso colorea su cuadradito del índice y guarda el punto de
- *      lectura. Se puede desmarcar pulsándola otra vez. El quiz no la lleva:
- *      tiene su propio final.
- *   3. Al bajar, una tecla flotante con el anillo de lo leído (apartados
- *      confirmados de los que hay) que abre el índice en una ventana.
+ * El índice de una guía y el progreso de lectura. Tres piezas:
+ *   1. El índice, en una franja bajo la cabecera: un nodo numerado por
+ *      apartado. Los confirmados como leídos llevan su ✓ y el que está en
+ *      pantalla va en blanco. Los enlaces están en el HTML desde el servidor:
+ *      Google los sigue.
+ *   2. Al final de cada apartado, el botón «Lo he leído». Se puede desmarcar.
+ *      El quiz no lo lleva: tiene su propio final.
+ *   3. Al bajar, un botón flotante con lo leído que abre el índice en una
+ *      ventana.
  *
  * Lo leído se guarda en este navegador (localStorage, una lista por guía,
  * con la ruta de la página como clave) y, si el alumno tiene cuenta, también
@@ -36,7 +30,7 @@ import "./guia-indice.css";
  * `.gbc-gc`): las guías no tienen que añadir nada.
  *
  * Lo usan TODAS las guías (las nuevas también): `<GuiaIndice secciones={…} />`
- * en lugar del índice escrito a mano. Ver /admin/guias-instrucciones.
+ * justo después de la cabecera. Ver /admin/guias-instrucciones.
  */
 
 export interface SeccionGuia {
@@ -66,14 +60,11 @@ export interface DatosGuia {
   logro: string | null;
 }
 
-const NIVELES = { "básico": 1, "intermedio": 2, "avanzado": 3 } as const;
-
 export default function GuiaIndiceCliente({ secciones, datos }: { secciones: readonly SeccionGuia[]; datos: DatosGuia }) {
   const [actual, setActual] = useState(-1);
   const [flotante, setFlotante] = useState(false);
   const [abierto, setAbierto] = useState(false);
   const [leidos, setLeidos] = useState<Set<string>>(() => new Set());
-  const [recien, setRecien] = useState<string | null>(null);
   const [sitios, setSitios] = useState<{ id: string; el: HTMLElement }[]>([]);
   const [seguir, setSeguir] = useState<SeccionGuia | null>(null);
   const indiceRef = useRef<HTMLElement>(null);
@@ -136,32 +127,45 @@ export default function GuiaIndiceCliente({ secciones, datos }: { secciones: rea
     };
   }, [secciones]);
 
-  // Mide en cada desplazamiento (una vez por fotograma) qué apartado está en pantalla.
+  // Qué apartado está en pantalla. Sin medir en cada fotograma: el navegador
+  // avisa solo cuando un apartado cruza la línea de lectura. El margen de
+  // arriba, enorme, hace que los ya pasados sigan contando como dentro.
   useEffect(() => {
-    let fotograma = 0;
-    const medir = () => {
-      fotograma = 0;
-      const linea = window.innerHeight * LINEA_LECTURA;
-      let i = -1;
-      secciones.forEach((s, k) => {
-        const c = document.getElementById(s.id)?.getBoundingClientRect();
-        if (c && c.top <= linea) i = k;
-      });
-      setActual(i);
-      const ind = indiceRef.current?.getBoundingClientRect();
-      setFlotante(!!ind && ind.bottom < 0);
-      if (window.scrollY > 600) setSeguir(null);
-    };
-    const pedir = () => { if (!fotograma) fotograma = window.requestAnimationFrame(medir); };
-    pedir();
-    window.addEventListener("scroll", pedir, { passive: true });
-    window.addEventListener("resize", pedir);
-    return () => {
-      window.removeEventListener("scroll", pedir);
-      window.removeEventListener("resize", pedir);
-      if (fotograma) window.cancelAnimationFrame(fotograma);
-    };
+    const pasados = new Set<number>();
+    const orden = new Map<Element, number>();
+    const linea = new IntersectionObserver(
+      entradas => {
+        for (const e of entradas) {
+          const k = orden.get(e.target);
+          if (k === undefined) continue;
+          if (e.isIntersecting) pasados.add(k);
+          else pasados.delete(k);
+        }
+        setActual(Math.max(-1, ...pasados));
+      },
+      { rootMargin: `1000000px 0px -${Math.round((1 - LINEA_LECTURA) * 100)}% 0px` },
+    );
+    secciones.forEach((s, k) => {
+      const el = document.getElementById(s.id);
+      if (!el) return;
+      orden.set(el, k);
+      linea.observe(el);
+    });
+    // El botón flotante sale cuando el índice queda por encima de la pantalla.
+    const arriba = new IntersectionObserver(([e]) => {
+      if (e) setFlotante(!e.isIntersecting && e.boundingClientRect.bottom <= 0);
+    });
+    if (indiceRef.current) arriba.observe(indiceRef.current);
+    return () => { linea.disconnect(); arriba.disconnect(); };
   }, [secciones]);
+
+  // «Seguir donde lo dejaste» se retira al empezar a leer.
+  useEffect(() => {
+    if (!seguir) return;
+    const mirar = () => { if (window.scrollY > 600) setSeguir(null); };
+    window.addEventListener("scroll", mirar, { passive: true });
+    return () => window.removeEventListener("scroll", mirar);
+  }, [seguir]);
 
   const cerrar = useCallback(() => { sonar("cerrar"); setAbierto(false); }, []);
 
@@ -180,12 +184,10 @@ export default function GuiaIndiceCliente({ secciones, datos }: { secciones: rea
     if (nuevo.has(id)) {
       nuevo.delete(id);
       sonar("interruptor");
-      setRecien(null);
     } else {
       nuevo.add(id);
       const todos = marcables.every(s => nuevo.has(s.id));
       sonar(todos ? "logro" : "acierto");
-      setRecien(id);
     }
     setLeidos(nuevo);
     setSeguir(null);
@@ -207,110 +209,54 @@ export default function GuiaIndiceCliente({ secciones, datos }: { secciones: rea
   };
 
   const estado = (s: SeccionGuia, k: number) =>
-    leidos.has(s.id) ? "is-leido" : k === actual ? "is-actual" : "";
-  const esQuiz = (s: SeccionGuia) => s.id === "quiz";
+    leidos.has(s.id) ? "is-leido" : k === actual ? "is-actual" : undefined;
   const marca = (s: SeccionGuia, k: number) =>
-    leidos.has(s.id) ? <Check size={14} strokeWidth={3.4} aria-hidden="true" />
-      : esQuiz(s) ? <Star size={13} strokeWidth={2.8} aria-hidden="true" />
-        : String(k + 1).padStart(2, "0");
+    leidos.has(s.id) ? <Check size={17} strokeWidth={3.4} aria-hidden="true" /> : k + 1;
 
   return (
     <>
       <nav ref={indiceRef} className="gix" aria-label="Índice de la guía">
-        <div className="gix-hoja">
-          <div className="gix-cab">
-            <span className="gix-titulo">Índice</span>
-            {/* Los datos de la guía (30-11-2026: antes iban en una línea a mano
-                encima del titular): nivel, tiempo, apartados y su logro. */}
-            <ul className="gix-datos" aria-label="Sobre esta guía">
-              {datos.nivel && (
-                <li className={`gix-dato is-nivel n-${NIVELES[datos.nivel]}`}>
-                  <span className="gix-dato-nivel" aria-hidden="true"><i /><i /><i /></span>
-                  <span className="gix-dato-txt"><small>Nivel</small> <b>{datos.nivel}</b></span>
-                </li>
-              )}
-              {datos.minutos && (
-                <li className="gix-dato is-tiempo">
-                  <Clock size={14} strokeWidth={2.6} aria-hidden="true" />
-                  <span className="gix-dato-txt"><small>Lectura</small> <b>{datos.minutos}</b></span>
-                </li>
-              )}
-              <li className="gix-dato is-apartados">
-                <BookOpen size={14} strokeWidth={2.6} aria-hidden="true" />
-                <span className="gix-dato-txt"><small>Apartados</small> <b>{secciones.length}</b></span>
-              </li>
-              {datos.logro && (
-                <li className="gix-dato is-logro">
-                  <Trophy size={14} strokeWidth={2.6} aria-hidden="true" />
-                  <span className="gix-dato-txt"><small>Logro</small> <b>{datos.logro}</b></span>
-                </li>
-              )}
-            </ul>
-            <span className="gix-progreso">
-              <span className="gix-barra" aria-hidden="true"><i style={{ width: `${progreso}%` }} /></span>
-              <b>{progreso} %</b> leído
-            </span>
-          </div>
-          <ol className="gix-camino">
-            {secciones.map((s, k) => (
-              <li key={s.id} className={`${estado(s, k)}${esQuiz(s) ? " is-quiz" : ""}`}>
-                <a href={`#${s.id}`} aria-current={k === actual ? "location" : undefined}>
-                  <span className="gix-nodo">{marca(s, k)}</span>
-                  <span className="gix-nombre">{s.label}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
+        <div className="gix-cab">
+          <span className="gix-titulo">Índice</span>
+          <ul className="gix-datos" aria-label="Sobre esta guía">
+            {datos.nivel && <li>Nivel {datos.nivel}</li>}
+            {datos.minutos && <li>{datos.minutos} de lectura</li>}
+            {datos.logro && <li>Logro {datos.logro}</li>}
+          </ul>
+          <span className="gix-progreso">{progreso} % leído</span>
         </div>
+        <ol className="gix-camino">
+          {secciones.map((s, k) => (
+            <li key={s.id} className={estado(s, k)}>
+              <a href={`#${s.id}`} aria-current={k === actual ? "location" : undefined}>
+                <span className="gix-nodo">{marca(s, k)}</span>
+                <span className="gix-nombre">{s.label}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
       </nav>
 
-      {/* La tarjeta de cierre de cada apartado (rehecha el 30-11-2026): su
-          número grande en una teclita, el nombre, los puntitos de lo que
-          llevas leído de la guía y la tecla para confirmarlo. Al pulsarla se
-          estampa un sello «¡Leído!» y aparece «Sigue» hacia el siguiente. */}
+      {/* El cierre de cada apartado: confirmar que se ha leído y seguir. */}
       {sitios.map(({ id, el }) => {
         const k = secciones.findIndex(s => s.id === id);
-        const s = secciones[k];
         const hecho = leidos.has(id);
         const siguiente = secciones[k + 1];
-        const n = String(k + 1).padStart(2, "0");
         const hechos = marcables.filter(x => leidos.has(x.id)).length;
         return createPortal(
-          <div className={`gix-marca${hecho ? " is-hecha" : ""}${recien === id ? " is-recien" : ""}`}>
-            <span className="gix-marca-num" aria-hidden="true">{hecho ? <Check size={22} strokeWidth={3.4} /> : n}</span>
-            <div className="gix-marca-info">
-              <span className="gix-marca-etq">Apartado {n} de {marcables.length}</span>
-              <b className="gix-marca-nombre">{s.label}</b>
-              <span className="gix-marca-puntos" aria-label={`${hechos} de ${marcables.length} apartados leídos`}>
-                {marcables.map(x => (
-                  <i key={x.id} className={`${leidos.has(x.id) ? "is-leido" : ""}${x.id === id ? " is-este" : ""}`} />
-                ))}
-              </span>
-            </div>
+          <div className="gix-marca">
+            <p>{hecho ? `Llevas ${hechos} de ${marcables.length} apartados.` : "¿Has terminado este apartado?"}</p>
             <div className="gix-marca-acciones">
-              {hecho && siguiente ? (
-                <button type="button" className="gix-marca-sigue" onClick={() => bajarA(siguiente.id)}>
-                  <span>Sigue</span>
-                  <small>{siguiente.label}</small>
-                  <ArrowDown size={16} strokeWidth={3} aria-hidden="true" />
-                </button>
-              ) : !hecho ? (
-                <button type="button" className="gix-marca-tecla" onClick={() => alternar(id)} aria-pressed={false}>
-                  <span className="gix-marca-caja" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                  </span>
-                  Lo he leído
-                </button>
-              ) : null}
-              {hecho && (
-                <button type="button" className="gix-marca-deshacer" onClick={() => alternar(id)} aria-pressed={true}>
-                  Desmarcar
+              {/* Apagado mientras queda por leer; en verde al marcarlo. Se desmarca igual. */}
+              <button type="button" className="gix-boton gix-boton--leido" onClick={() => alternar(id)} aria-pressed={hecho}>
+                <Check size={18} strokeWidth={3} aria-hidden="true" /> Lo he leído
+              </button>
+              {hecho && siguiente && (
+                <button type="button" className="gix-boton" onClick={() => bajarA(siguiente.id)}>
+                  Seguir: {siguiente.label}
                 </button>
               )}
             </div>
-            {/* El sello, estampado al confirmar. */}
-            <span className="gix-sello" aria-hidden="true">¡Leído!</span>
-            <span className="gix-marca-chispas" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} style={{ "--i": i } as React.CSSProperties} />)}</span>
           </div>,
           el,
           id,
@@ -320,32 +266,25 @@ export default function GuiaIndiceCliente({ secciones, datos }: { secciones: rea
       {/* Volver donde lo dejó. */}
       {seguir && (
         <div className="gix-seguir" role="status">
-          <span className="gix-seguir-txt">
-            <small>Te quedaste en</small>
-            <b>{seguir.label}</b>
-          </span>
-          <button type="button" className="gix-seguir-ir" onClick={() => { sonar("abrir"); setSeguir(null); bajarA(seguir.id); }}>
-            Seguir <ArrowDown size={14} strokeWidth={2.8} aria-hidden="true" />
+          <p>Te quedaste en <b>{seguir.label}</b></p>
+          <button type="button" className="gix-boton" onClick={() => { sonar("abrir"); setSeguir(null); bajarA(seguir.id); }}>
+            Seguir
           </button>
-          <button type="button" className="gix-seguir-cerrar" onClick={() => setSeguir(null)} aria-label="Cerrar el aviso">
-            <X size={15} strokeWidth={2.8} aria-hidden="true" />
+          <button type="button" className="gix-cerrar" onClick={() => setSeguir(null)} aria-label="Cerrar el aviso">
+            <X size={18} strokeWidth={2.6} aria-hidden="true" />
           </button>
         </div>
       )}
 
-      {/* La tecla flotante, al bajar del índice. */}
+      {/* El botón flotante, al bajar del índice. */}
       <button
         type="button"
-        className={`gix-tecla ${progreso >= 100 ? "is-hecha" : progreso >= 50 ? "is-mitad" : progreso > 0 ? "is-empezada" : "is-nueva"}${flotante && !abierto ? " is-visible" : ""}`}
+        className={`gix-tecla${flotante && !abierto ? " is-visible" : ""}`}
         onClick={() => { sonar("abrir"); setAbierto(true); }}
         aria-label={`Índice de la guía: llevas el ${progreso} % leído`}
         aria-haspopup="dialog"
         tabIndex={flotante ? 0 : -1}
       >
-        {/* Rediseñada el 30-11-2026 (el admin: «el 100 % no entra en el
-            círculo»): el anillo va en tramos, uno por apartado, que se
-            rellenan al marcarlo como leído; el número lleva el % debajo, y al
-            terminar la tecla pasa a menta con su estrella. */}
         <svg viewBox="0 0 48 48" className="gix-anillo" aria-hidden="true">
           {marcables.map((x, i) => {
             const tramo = 100 / marcables.length;
@@ -353,44 +292,34 @@ export default function GuiaIndiceCliente({ secciones, datos }: { secciones: rea
             return (
               <circle
                 key={x.id}
-                cx="24" cy="24" r="20"
+                cx="24" cy="24" r="21"
                 pathLength={100}
-                className={`gix-anillo-tramo${leidos.has(x.id) ? " is-leido" : ""}`}
+                className={leidos.has(x.id) ? "is-leido" : undefined}
                 strokeDasharray={`${tramo - hueco} ${100 - tramo + hueco}`}
                 strokeDashoffset={-(i * tramo + hueco / 2)}
-                style={{ transitionDelay: `${i * 40}ms` }}
               />
             );
           })}
         </svg>
-        {progreso >= 100 ? (
-          <span className="gix-tecla-hecho" aria-hidden="true"><Star size={22} strokeWidth={2.4} /></span>
-        ) : (
-          <span className="gix-tecla-pct" aria-hidden="true"><b>{progreso}</b><small>%</small></span>
-        )}
-        <span className="gix-tecla-ic" aria-hidden="true">{progreso >= 100 ? <Check size={14} strokeWidth={3.2} /> : <ListOrdered size={14} strokeWidth={2.6} />}</span>
+        {progreso >= 100 ? <Check size={26} strokeWidth={3} aria-hidden="true" /> : <span aria-hidden="true">{progreso} %</span>}
       </button>
 
       {abierto && createPortal(
         <div className="gix-velo" onClick={cerrar}>
           <div className="gix-ventana" role="dialog" aria-modal="true" aria-labelledby="gix-ventana-tit" onClick={e => e.stopPropagation()}>
             <header className="gix-ventana-cab">
-              <div>
-                <span className="gix-ventana-etq">Tu lectura</span>
-                <h2 id="gix-ventana-tit">{progreso >= 100 ? "¡Guía leída!" : `Llevas el ${progreso} %`}</h2>
-              </div>
+              <h2 id="gix-ventana-tit">{progreso >= 100 ? "Guía leída" : `Llevas el ${progreso} %`}</h2>
               <button type="button" className="gix-cerrar" onClick={cerrar} aria-label="Cerrar el índice" autoFocus>
-                <X size={18} strokeWidth={2.8} aria-hidden="true" />
+                <X size={20} strokeWidth={2.6} aria-hidden="true" />
               </button>
             </header>
-            <span className="gix-barra gix-barra--grande" aria-hidden="true"><i style={{ width: `${progreso}%` }} /></span>
+            <span className="gix-barra" aria-hidden="true"><i style={{ width: `${progreso}%` }} /></span>
             <ol className="gix-lista">
               {secciones.map((s, k) => (
-                <li key={s.id} className={`${estado(s, k)}${esQuiz(s) ? " is-quiz" : ""}`}>
+                <li key={s.id} className={estado(s, k)}>
                   <a href={`#${s.id}`} onClick={irA(s.id)} aria-current={k === actual ? "location" : undefined}>
                     <span className="gix-nodo">{marca(s, k)}</span>
                     <span className="gix-nombre">{s.label}</span>
-                    {k === actual && <span className="gix-aqui">estás aquí</span>}
                   </a>
                 </li>
               ))}

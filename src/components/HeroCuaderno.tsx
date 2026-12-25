@@ -2,10 +2,9 @@ import Tecla from "@/components/cuaderno/Tecla";
 import Anotacion from "@/components/cuaderno/Anotacion";
 import SimboloEstudio from "@/components/cuaderno/SimboloEstudio";
 import TrazoVisible from "@/components/cuaderno/TrazoVisible";
-import TarjetaEstudio from "@/components/cuaderno/TarjetaEstudio";
 import Link from "next/link";
 import Image from "next/image";
-import { BookOpen, BookA, GraduationCap, Crown, ArrowRight, NotebookPen, MessagesSquare, Trophy, PiggyBank } from "lucide-react";
+import { Crown, ArrowRight } from "lucide-react";
 import { herramienta, destinoPorRuta } from "@/lib/herramientas";
 import "./hero-cuaderno.css";
 
@@ -38,29 +37,10 @@ const PEGATINAS: Partial<Record<(typeof MESA_CON_SESION)[number]["id"], string>>
 const pct = (n: number) => `${n >= 0 ? "+" : ""}${n.toFixed(1).replace(".", ",")} %`;
 
 /**
- * El hero de la portada con el estilo «Cuaderno de estudio» (17-11-2026).
- * Es la PRIMERA sección de prueba del nuevo diseño (TAREAS.md): el admin la
- * aprueba antes de pasar al resto. Referencia: disenos/version-o-equilibrio.html.
- *
- * · Lleva el único <h1> de la portada, con la consulta del `title`
- *   («formación en criptomonedas»): visible, nunca escondido.
- * · Las tres tarjetas enseñan cómo se aprende aquí: se giran al pulsarlas.
- *   Su contenido es real y está en el HTML aunque nadie las gire. Detrás,
- *   tres formas planas de la paleta: sin ellas eran papel blanco sobre un
- *   fondo vacío.
- * · Las pestañas de abajo son el índice del cuaderno: lo que hay en la
- *   academia, cada cosa con su color (ESTILO.md) y su cifra real, y llevan a
- *   su sección de la portada. Las cifras llegan contadas desde la página:
- *   aquí no se escribe ninguna a mano.
- * · Sin cifras de alumnos, estrellas ni testimonios: no hay datos que los
- *   respalden (se quitaron de /premium el 06-11-2026 por inventados).
- * · El altavoz para silenciar los sonidos vive en la barra (SiteNav), que
- *   sale en todas las páginas.
- * · Con sesión (18-11-2026) le habla a quien vuelve: saludo con su nombre,
- *   «Mi Diario» y «Portfolio» en vez de los botones de registro y, en la mesa, sus tres
- *   herramientas (Diario, Portfolio y Cursos) en lugar de las tarjetas que
- *   giran. El <h1> no cambia. Sin sesión, que es lo que ve Google, el hero es
- *   el de siempre.
+ * El hero de la portada para quien ha iniciado sesión, en el estilo «Cuaderno
+ * de estudio» (17-11-2026): el saludo con su nombre, «Mi Diario» y
+ * «Portfolio», y en la mesa sus tres herramientas. Lleva el único <h1>. Sin
+ * sesión, que es lo que ve Google, sale HeroInicio.
  */
 /**
  * Un pósit de fondo con un gráfico de trading dibujado a rotulador: velas
@@ -88,15 +68,9 @@ function PositGrafico() {
   );
 }
 
-export default function HeroCuaderno({ guias, terminos, cursos, sesion, portfolio }: {
-  /** Guías publicadas. */
-  guias: number;
-  /** Términos del diccionario con página propia. */
-  terminos: number;
-  /** Cursos publicados: con 0, su pestaña no sale (tampoco sale su sección). */
-  cursos: number;
-  /** Quien mira, si ha iniciado sesión: su nombre de pila y si es Premium. */
-  sesion?: { nombre: string; premium: boolean } | null;
+export default function HeroCuaderno({ sesion, portfolio }: {
+  /** Quien mira: su nombre de pila y si es Premium. */
+  sesion: { nombre: string; premium: boolean };
   /**
    * La rentabilidad pública real del Portfolio Adelin (la misma que enseña el
    * bloque de Premium), para su tarjeta con sesión. Sin ella, su texto.
@@ -108,72 +82,40 @@ export default function HeroCuaderno({ guias, terminos, cursos, sesion, portfoli
       <div className="hc-inner">
         <div className="hc-texto">
           <p className="hc-nota">
-            {sesion ? (
-              sesion.nombre ? (
-                <>
-                  ¡Hola de nuevo,{" "}
-                  <span className="hc-nota-nombre">
-                    {sesion.nombre}
-                    {/* El subrayado a mano: se dibuja solo cuando se ve (TrazoVisible, hero-cuaderno.css). */}
-                    <TrazoVisible className="hc-nota-trazo" retraso={250}>
-                      <svg className="hc-nota-subrayado" viewBox="0 0 120 10" preserveAspectRatio="none" focusable="false">
-                        <path pathLength={1} d="M2 6.5c14-3.2 26 2.6 40-.6s26-3.4 38-.4 26 1.6 38-1.8" />
-                      </svg>
-                    </TrazoVisible>
-                  </span>
-                  !
-                </>
-              ) : (
-                "¡Hola de nuevo!"
-              )
+            {sesion.nombre ? (
+              <>
+                ¡Hola de nuevo,{" "}
+                <span className="hc-nota-nombre">
+                  {sesion.nombre}
+                  {/* El subrayado a mano: se dibuja solo cuando se ve (TrazoVisible, hero-cuaderno.css). */}
+                  <TrazoVisible className="hc-nota-trazo" retraso={250}>
+                    <svg className="hc-nota-subrayado" viewBox="0 0 120 10" preserveAspectRatio="none" focusable="false">
+                      <path pathLength={1} d="M2 6.5c14-3.2 26 2.6 40-.6s26-3.4 38-.4 26 1.6 38-1.8" />
+                    </svg>
+                  </TrazoVisible>
+                </span>
+                !
+              </>
             ) : (
-              "Educación cripto en español"
+              "¡Hola de nuevo!"
             )}
           </p>
           <h1 id="hc-titulo" className="hc-titulo">
             Formación en criptomonedas <span className="fluor">sin perderte</span>,{" "}
             <Anotacion tipo="circle" retraso={350}>paso a paso</Anotacion>
           </h1>
-          {sesion ? (
-            <>
-              <p className="hc-lead">
-                Todo tu cuaderno a un toque: tus guías, tus herramientas y tus cursos. Elige por
-                dónde seguir hoy.
-              </p>
-              <div className="hc-acciones">
-                <PositGrafico />
-                {/* Con sesión (03-12-2026, pedido por el admin): las dos piezas de
-                    pago, con o sin Premium. El destino lo decide el catálogo: quien
-                    es Premium abre la herramienta y quien no, su ficha pública. */}
-                <Tecla href={destinoPorRuta("/dashboard/trading", { logueado: true, premium: sesion.premium })} tamano="grande">Mi Diario</Tecla>
-                <Tecla href={destinoPorRuta("/portfolio", { logueado: true, premium: sesion.premium })} color="blanca" tamano="grande" className="hc-ver-cursos hc-ver-guias">Portfolio</Tecla>
-              </div>
-            </>
-          ) : (
-            <>
-              <p className="hc-lead">
-                {/* Con color (18-11-2026, pedido por el admin): cada promesa, en
-                    el color de su pieza, como se subraya un apunte. */}
-                <span className="hc-marca hc-marca--menta">Guías gratuitas</span> con{" "}
-                <span className="hc-marca-txt hc-marca-txt--cielo">ejercicios</span> y un{" "}
-                <span className="hc-marca-txt hc-marca-txt--coral">quiz final</span>, y{" "}
-                <span className="hc-marca hc-marca--lila">cursos</span> con un camino claro:{" "}
-                <span className="hc-marca-raya">módulo a módulo, examen a examen</span>, hasta tu{" "}
-                <span className="hc-marca hc-marca--amarillo">certificado</span>.
-              </p>
-              <div className="hc-acciones">
-                <PositGrafico />
-                {/* Sin sesión (18-11-2026, pedido por el admin): la principal invita a
-                    crear la cuenta, con una nota de lo que se gana; la segunda, a lo
-                    gratuito, las guías. «Entrar» (iniciar sesión) vive en la barra. */}
-                <span className="hc-cta-cuenta">
-                  <Tecla href="/register" tamano="grande">Crea tu cuenta gratis</Tecla>
-                  <span className="hc-cta-nota" aria-hidden="true">guarda tus quiz y tus logros</span>
-                </span>
-                <Tecla href="/guias" color="blanca" tamano="grande" className="hc-ver-cursos hc-ver-guias">Ver guías gratis</Tecla>
-              </div>
-            </>
-          )}
+          <p className="hc-lead">
+            Todo tu cuaderno a un toque: tus guías, tus herramientas y tus cursos. Elige por
+            dónde seguir hoy.
+          </p>
+          <div className="hc-acciones">
+            <PositGrafico />
+            {/* Con sesión (03-12-2026, pedido por el admin): las dos piezas de
+                pago, con o sin Premium. El destino lo decide el catálogo: quien
+                es Premium abre la herramienta y quien no, su ficha pública. */}
+            <Tecla href={destinoPorRuta("/dashboard/trading", { logueado: true, premium: sesion.premium })} tamano="grande">Mi Diario</Tecla>
+            <Tecla href={destinoPorRuta("/portfolio", { logueado: true, premium: sesion.premium })} color="blanca" tamano="grande" className="hc-ver-cursos hc-ver-guias">Portfolio</Tecla>
+          </div>
         </div>
 
         <div className="hc-mesa-caja">
@@ -184,8 +126,7 @@ export default function HeroCuaderno({ guias, terminos, cursos, sesion, portfoli
               (dos engranajes y una llave inglesa), suaves (18-11-2026). Redibujados el
               mismo día: engranajes con dientes de verdad (antes parecían un sol),
               una llave fija con su boca y un destornillador con su mango. */}
-          {sesion && (
-            <span className="hc-garabatos" aria-hidden="true">
+          <span className="hc-garabatos" aria-hidden="true">
               <svg className="hc-g hc-g--engranaje-1" viewBox="0 0 40 40"><path d="M32.2 14.9L32.9 17.2L36.8 17.4L36.8 22.6L32.9 22.8L32.2 25.1L31.1 27.1L33.7 30.0L30.0 33.7L27.1 31.1L25.1 32.2L22.8 32.9L22.6 36.8L17.4 36.8L17.2 32.9L14.9 32.2L12.9 31.1L10.0 33.7L6.3 30.0L8.9 27.1L7.8 25.1L7.1 22.8L3.2 22.6L3.2 17.4L7.1 17.2L7.8 14.9L8.9 12.9L6.3 10.0L10.0 6.3L12.9 8.9L14.9 7.8L17.2 7.1L17.4 3.2L22.6 3.2L22.8 7.1L25.1 7.8L27.1 8.9L30.0 6.3L33.7 10.0L31.1 12.9Z" /><circle cx="20" cy="20" r="5" /></svg>
               <svg className="hc-g hc-g--engranaje-2" viewBox="0 0 40 40"><path d="M32.2 14.9L32.9 17.2L36.8 17.4L36.8 22.6L32.9 22.8L32.2 25.1L31.1 27.1L33.7 30.0L30.0 33.7L27.1 31.1L25.1 32.2L22.8 32.9L22.6 36.8L17.4 36.8L17.2 32.9L14.9 32.2L12.9 31.1L10.0 33.7L6.3 30.0L8.9 27.1L7.8 25.1L7.1 22.8L3.2 22.6L3.2 17.4L7.1 17.2L7.8 14.9L8.9 12.9L6.3 10.0L10.0 6.3L12.9 8.9L14.9 7.8L17.2 7.1L17.4 3.2L22.6 3.2L22.8 7.1L25.1 7.8L27.1 8.9L30.0 6.3L33.7 10.0L31.1 12.9Z" /><circle cx="20" cy="20" r="5" /></svg>
               <svg className="hc-g hc-g--llave" viewBox="0 0 40 40">
@@ -206,17 +147,15 @@ export default function HeroCuaderno({ guias, terminos, cursos, sesion, portfoli
                 <circle cx="20" cy="20" r="5.5" />
               </svg>
             </span>
-          )}
-          <p className={sesion ? "hc-pista hc-pista--sesion" : "hc-pista"} aria-hidden="true">
+          <p className="hc-pista hc-pista--sesion" aria-hidden="true">
             <span className="hc-pista-celo" />
-            <span className="hc-pista-titulo">{sesion ? "Tus herramientas" : "Así se aprende aquí"}</span>
-            <span className="hc-pista-texto">{sesion ? "ábrelas desde aquí" : "toca una tarjeta y gírala"}</span>
+            <span className="hc-pista-titulo">Tus herramientas</span>
+            <span className="hc-pista-texto">ábrelas desde aquí</span>
             <SimboloEstudio tipo="flecha" color="naranja" giro={78} tamano={48} semilla={9} retraso={900} className="hc-pista-flecha" />
           </p>
           <div className="hc-mesa">
             <SimboloEstudio tipo="estrella" color="naranja" className="hc-garabato" tamano={46} semilla={5} retraso={700} />
-            {sesion ? (
-              MESA_CON_SESION.map((t, i) => {
+            {MESA_CON_SESION.map((t, i) => {
                 const h = herramienta(t.id);
                 const Icono = h.icon;
                 const destino = destinoPorRuta(h.premiumHref ?? h.paginaPublica ?? "/", { logueado: true, premium: sesion.premium });
@@ -293,108 +232,10 @@ export default function HeroCuaderno({ guias, terminos, cursos, sesion, portfoli
                     </span>
                   </Link>
                 );
-              })
-            ) : (
-              <>
-              <TarjetaEstudio
-                className="hc-t1"
-                color="cielo"
-                tema="Bitcoin"
-                pegatina="/cuaderno/mini-bitcoin-pegatina.webp"
-                pregunta="¿Cuántos bitcoin habrá como máximo?"
-                respuesta="21 millones"
-                detalle="Lo fija el propio código de Bitcoin."
-              />
-              <TarjetaEstudio
-                className="hc-t2"
-                color="naranja"
-                tema="Conceptos"
-                pegatina="/cuaderno/mini-halving-pegatina.webp"
-                pregunta="¿Qué es el halving?"
-                respuesta="Mitad de bitcoin nuevo"
-                detalle="Cada unos cuatro años, los mineros reciben la mitad de premio por bloque: salen menos bitcoin nuevos."
-              />
-              <TarjetaEstudio
-                className="hc-t3"
-                color="menta"
-                tema="Estrategia"
-                pegatina="/cuaderno/mini-dca-pegatina.webp"
-                pregunta="¿Qué es hacer DCA?"
-                respuesta="Comprar poco a poco"
-                detalle="La misma cantidad cada cierto tiempo, pase lo que pase con el precio."
-              />
-              </>
-            )}
+              })}
           </div>
         </div>
       </div>
-
-      {/* El índice del cuaderno: enlaces a las secciones de esta página. */}
-      {/* El índice es para quien llega: con sesión ya sabes lo que hay dentro
-          y el hero te lleva directo a tus herramientas (pedido por el admin el
-          18-11-2026). */}
-      {!sesion && (
-        <>
-        {/* Garabatos de estudio que asoman por detrás del índice, solo en el
-            móvil (18-11-2026, pedido por el admin): un
-            lápiz (los ejercicios y el diario), una estrella y una bombilla. */}
-        <span className="hc-indice-garabatos" aria-hidden="true">
-          <svg className="hc-ig hc-ig--lapiz" viewBox="0 0 40 40"><path d="M8 32l2-8L28 6l6 6-18 18zM24 10l6 6M10 24l6 6" /></svg>
-          <svg className="hc-ig hc-ig--estrella" viewBox="0 0 40 40"><path d="M20 4l4.5 10 10.5 1-8 7 2.5 10.5L20 27l-9.5 5.5L13 22l-8-7 10.5-1z" /></svg>
-          <svg className="hc-ig hc-ig--bombilla" viewBox="0 0 40 40"><path d="M20 4c-7 0-12 5-12 11 0 5 3 7 5 10v4h14v-4c2-3 5-5 5-10 0-6-5-11-12-11zM15 33h10M16 37h8" /></svg>
-        </span>
-        <nav className="hc-indice" aria-label="Qué hay en la academia">
-          {/* La cabecera del índice: qué hay y qué hacer con ello. */}
-          <Image src="/cuaderno/cohete-pegatina.webp" alt="" width={200} height={200} className="hc-indice-cohete" aria-hidden="true" />
-          {/* «sigue», a mano y con su flecha hacia abajo, en el hueco de la
-              izquierda de la ficha: hay mucho más si bajas (18-11-2026). */}
-          <span className="hc-indice-sigue" aria-hidden="true">
-            sigue
-            <svg className="hc-indice-sigue-flecha" viewBox="0 0 40 110"><path d="M20 4c-6 12 6 22 0 34s6 22 0 34-2 18 0 30" /><path d="M8 88l12 16 12-16" /></svg>
-          </span>
-          <div className="hc-indice-cabecera">
-            <span className="hc-indice-titulo">Lo que te espera <span className="hc-indice-titulo-marca">dentro</span></span>
-            <span className="hc-indice-nota" aria-hidden="true">
-              toca una y vas directo
-              <SimboloEstudio tipo="flecha" color="naranja" giro={100} tamano={34} semilla={3} retraso={600} className="hc-indice-flecha" />
-            </span>
-          </div>
-          <ul className="hc-indice-lista">
-            <li>
-              <a href="#guias" className="hc-ficha hc-ficha--cielo">
-                <span className="hc-ficha-icono" aria-hidden="true"><BookOpen size={20} strokeWidth={2.2} /></span><Image src="/cuaderno/lupa-pegatina.webp" alt="" width={120} height={134} className="hc-ficha-pegatina" />
-                <span className="hc-ficha-texto"><b>{guias}</b> <span className="hc-ficha-palabra">guías gratis<span className="hc-ficha-nota">con ejercicios y quiz</span></span></span>
-              </a>
-            </li>
-            <li>
-              <Link href="/glosario" className="hc-ficha hc-ficha--amarillo">
-                <span className="hc-ficha-icono" aria-hidden="true"><BookA size={20} strokeWidth={2.2} /></span><Image src="/cuaderno/pregunta-pegatina.webp" alt="" width={90} height={120} className="hc-ficha-pegatina" />
-                <span className="hc-ficha-texto"><b>{terminos}</b> <span className="hc-ficha-palabra">términos explicados<span className="hc-ficha-nota">sin jerga, al grano</span></span></span>
-              </Link>
-            </li>
-            {cursos > 0 && (
-              <li>
-                <a href="#cursos" className="hc-ficha hc-ficha--lila">
-                  <span className="hc-ficha-icono" aria-hidden="true"><GraduationCap size={20} strokeWidth={2.2} /></span><Image src="/cuaderno/cursos-pegatina.webp" alt="" width={120} height={120} className="hc-ficha-pegatina" />
-                  <span className="hc-ficha-texto"><b>{cursos}</b> <span className="hc-ficha-palabra">{cursos === 1 ? "curso con certificado" : "cursos con certificado"}<span className="hc-ficha-nota">módulo a módulo</span></span></span>
-                </a>
-              </li>
-            )}
-            {/* «y además…» (18-11-2026, pedido por el admin, solo en el móvil):
-                cuatro teclitas más, cada una a su página: Diario, Portfolio, Logros y Foro. */}
-            <li className="hc-indice-ademas">
-              <span className="hc-ademas-nota" aria-hidden="true">y además…</span>
-              <span className="hc-ademas-lista">
-                <Link href="/herramientas/diario" className="hc-ademas hc-ademas--azul"><span className="hc-ademas-icono"><NotebookPen size={16} strokeWidth={2.4} aria-hidden="true" /></span><Image src="/cuaderno/diario-pegatina.webp" alt="" width={120} height={120} className="hc-ademas-pegatina" />Diario<span className="hc-ademas-frase">apunta y mejora tus operaciones</span></Link>
-                <Link href="/herramientas/portfolio" className="hc-ademas hc-ademas--menta"><span className="hc-ademas-icono"><PiggyBank size={16} strokeWidth={2.4} aria-hidden="true" /></span><Image src="/cuaderno/portfolio-pegatina.webp" alt="" width={120} height={120} className="hc-ademas-pegatina" />Portfolio<span className="hc-ademas-frase">la cartera de Adelin, al día</span></Link>
-                <Link href="/logros" className="hc-ademas hc-ademas--amarillo"><span className="hc-ademas-icono"><Trophy size={16} strokeWidth={2.4} aria-hidden="true" /></span><Image src="/cuaderno/certificado-pegatina.webp" alt="" width={120} height={120} className="hc-ademas-pegatina" />Logros<span className="hc-ademas-frase">medallas por aprender</span></Link>
-                <Link href="/foro" className="hc-ademas hc-ademas--coral"><span className="hc-ademas-icono"><MessagesSquare size={16} strokeWidth={2.4} aria-hidden="true" /></span><Image src="/cuaderno/burbujas-pegatina.webp" alt="" width={120} height={120} className="hc-ademas-pegatina" />Foro<span className="hc-ademas-frase">pregunta y ayuda a otros</span></Link>
-              </span>
-            </li>
-          </ul>
-        </nav>
-        </>
-      )}
     </section>
   );
 }

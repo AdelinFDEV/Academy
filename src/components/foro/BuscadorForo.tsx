@@ -2,8 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, MessageCircle, Search, X } from "lucide-react";
-import { aspectoDe, colorDe } from "@/components/foro/categorias";
+import { Search, X } from "lucide-react";
 import type { HiloSugerido } from "@/lib/foro/tipos";
 import { sonar } from "@/lib/sonidos";
 
@@ -103,7 +102,7 @@ export default function BuscadorForo({ inicial = "", enfocar = false }: { inicia
       onSubmit={() => { sonar("elegir"); setAbierto(false); }}
     >
       <label htmlFor={id} className="sr-only">Buscar en el foro</label>
-      <span className="fb-lupa" aria-hidden="true"><Search size={20} strokeWidth={2.8} /></span>
+      <span className="fb-lupa" aria-hidden="true"><Search size={24} strokeWidth={2.4} /></span>
       <input
         ref={campo}
         id={id}
@@ -147,31 +146,23 @@ export default function BuscadorForo({ inicial = "", enfocar = false }: { inicia
               <span>Prueba con otras palabras, o pregúntalo tú.</span>
             </p>
           ) : (
-            lista.map((h, i) => {
-              const { Icono } = aspectoDe(h.categoria.slug);
-              return (
-                <a
-                  key={h.id}
-                  id={`${id}-f${i}`}
-                  role="option"
-                  aria-selected={i === activa}
-                  href={`/foro/${h.id}-${h.slug}`}
-                  className={`fb-fila${i === activa ? " is-activa" : ""}`}
-                  style={colorDe(h.categoria.slug)}
-                  onPointerEnter={() => setActiva(i)}
-                >
-                  <span className="fb-fila-icono" aria-hidden="true"><Icono size={16} strokeWidth={2.5} /></span>
-                  <span className="fb-fila-texto">
-                    <b>{h.titulo}</b>
-                    <small>{h.categoria.nombre}</small>
-                  </span>
-                  <span className={`fb-fila-estado${h.resuelto ? " is-resuelta" : ""}`}>
-                    {h.resuelto ? <Check size={13} strokeWidth={3.4} aria-hidden="true" /> : <MessageCircle size={13} strokeWidth={2.8} aria-hidden="true" />}
-                    {h.resuelto ? "resuelta" : h.respuestas}
-                  </span>
-                </a>
-              );
-            })
+            lista.map((h, i) => (
+              <a
+                key={h.id}
+                id={`${id}-f${i}`}
+                role="option"
+                aria-selected={i === activa}
+                href={`/foro/${h.id}-${h.slug}`}
+                className={`fb-fila${i === activa ? " is-activa" : ""}`}
+                onPointerEnter={() => setActiva(i)}
+              >
+                <b>{h.titulo}</b>
+                <small>
+                  {h.categoria.nombre}
+                  {h.resuelto ? " · resuelta" : h.respuestas > 0 ? ` · ${h.respuestas} ${h.respuestas === 1 ? "respuesta" : "respuestas"}` : ""}
+                </small>
+              </a>
+            ))
           )}
           <button
             type="submit"
@@ -182,7 +173,6 @@ export default function BuscadorForo({ inicial = "", enfocar = false }: { inicia
             onPointerEnter={() => setActiva(lista.length)}
           >
             Ver todos los resultados de «{consulta}»
-            <ArrowRight size={16} strokeWidth={2.8} aria-hidden="true" />
           </button>
         </div>
       )}

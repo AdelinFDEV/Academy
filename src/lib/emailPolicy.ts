@@ -1,9 +1,10 @@
 /**
  * Política de correos aceptados en el registro.
  *
- * Solo Gmail y Proton Mail. La razón es práctica: los registros basura llegaban
- * desde dominios desechables de usar y tirar, y limitar a dos proveedores
- * conocidos los corta de raíz sin mantener listas negras que nunca acaban.
+ * Solo Gmail, Outlook, iCloud y Proton Mail (Outlook e iCloud, desde el
+ * 24-12-2026, pedido por el admin; Hotmail, Live y Yahoo, no). La razón es práctica: los registros basura llegaban
+ * desde dominios desechables de usar y tirar, y limitar a unos pocos
+ * proveedores conocidos los corta de raíz sin mantener listas negras que nunca acaban.
  *
  * OJO: esto es la mitad de la historia. El registro llama a Supabase desde el
  * navegador, así que estas comprobaciones son solo para dar un mensaje claro:
@@ -16,6 +17,11 @@
 export const DOMINIOS_PERMITIDOS = [
   "gmail.com",
   "googlemail.com", // alias oficial de Gmail
+  "outlook.com",
+  "outlook.es",
+  "icloud.com",
+  "me.com", // los dos alias antiguos de iCloud
+  "mac.com",
   "proton.me",
   "protonmail.com",
   "protonmail.ch",
@@ -23,7 +29,7 @@ export const DOMINIOS_PERMITIDOS = [
 ] as const;
 
 export const MENSAJE_DOMINIO_NO_PERMITIDO =
-  "Solo aceptamos cuentas de Gmail y Proton Mail. Usa un correo @gmail.com o @proton.me para registrarte.";
+  "Solo aceptamos correos de Gmail, Outlook, iCloud y Proton Mail. Usa uno de ellos para registrarte.";
 
 /** Dominio en minúsculas, o cadena vacía si el correo no tiene forma válida. */
 export function dominioDe(email: string): string {

@@ -1,40 +1,40 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Award, BookOpenText, ClipboardCheck, Clock3, GraduationCap, Layers, Play, ShieldCheck } from "lucide-react";
-import Certificado from "@/components/aula/Certificado";
-import Anotacion from "@/components/cuaderno/Anotacion";
+import { Check, Crown, Lock } from "lucide-react";
+import { PASOS } from "@/components/aula/ComoFunciona";
 import Tecla from "@/components/cuaderno/Tecla";
-import TeclaPremium from "@/components/cuaderno/TeclaPremium";
 import SiteNav from "@/components/SiteNav";
 import Footer from "@/components/Footer";
-import { cursoPorSlug, cursosPublicados, datosAlumno, duracion, sesionActual, type CursoCompleto, type Sesion } from "@/lib/cursos";
-import { estadoCurso } from "@/lib/cursos-progreso";
-import { PREMIUM_PRICE_EUR, precioEur } from "@/lib/stripe";
-import { caminoDe } from "./camino";
-import PasosCurso from "./PasosCurso";
-import TarjetaCurso, { type Avance } from "./TarjetaCurso";
-import Paginas from "@/components/cuaderno/Paginas";
-import RetoFinal from "@/components/RetoFinal";
-import SimboloEstudio from "@/components/cuaderno/SimboloEstudio";
+import BotonPremium from "@/components/pub/BotonPremium";
 import TarjetaPremium from "@/components/TarjetaPremium";
-import "./cursos.css";
+import { cursoPorSlug, cursosPublicados, datosAlumno, duracion, sesionActual, type CursoCompleto, type CursoResumen, type NivelCurso, type Sesion } from "@/lib/cursos";
+import { ESPERA_TRAS_SUSPENSO_MS, estadoCurso, fechaLarga, formatoNota, NOTA_MINIMA_FINAL, notaCertificado, PESO_FINAL, PESO_MODULOS } from "@/lib/cursos-progreso";
+import { SITE_URL } from "@/lib/site";
+import { PREMIUM_PRICE_EUR, precioEur } from "@/lib/stripe";
+import TarjetaCurso, { type Avance } from "./TarjetaCurso";
+import "@/components/pub/pub.css";
 import "./catalogo.css";
 
 /**
- * Catálogo de cursos, estilo «Cuaderno de estudio» (17-11-2026; color de la
- * sección: LILA). La lógica es la del 08-11-2026, que pidió el admin para
- * todos los cursos futuros (CURSOS.md §4): lo PRIMERO bajo la cabecera es el
- * listado, cada curso con su progreso si el alumno ya lo empezó y la tecla
- * para entrar. Nada de una portada gigante de un curso concreto.
+ * El catálogo de cursos, en el diseño de las páginas públicas (24-12-2026,
+ * ESTILO-PUBLICO.md; color de la pieza: lila). Una sola página para todo el
+ * mundo: solo cambian las llamadas a la acción según quién mira.
  *
- * En la cabecera, los totales de todos los cursos juntos (cursos, módulos,
- * lecciones, exámenes y horas), que se suman solos al publicar uno nuevo.
- * Debajo del listado, lo común a todos: cómo funciona y el certificado.
+ *  1. Hero corto, en tinta: qué son, la llamada (Premium; para quien no ha
+ *     entrado, la cuenta gratis de segunda opción) y los totales del catálogo.
+ *     Quien es Premium y tiene un curso a medias ve ahí «sigue donde lo dejaste».
+ *  2. EL CATÁLOGO, lo primero bajo el hero (CURSOS.md §4, pedido por el admin
+ *     el 08-11-2026): una tarjeta por curso, todas con el mismo formato, y la
+ *     de Premium ocupando el hueco que deje la última fila. A quien ya es
+ *     Premium, ese hueco (si lo hay) le lleva a su vitrina de certificados.
+ *  3. Cómo funciona un curso, en cuatro pasos, con las cifras de los exámenes.
+ *  4. El certificado: lo que ve quien lo comprueba, como muestra.
+ *  5. El cierre de Premium (TarjetaPremium), solo para quien aún no lo es.
  *
  * El contenido no vive aquí: cada curso es una fila de `cursos` en Supabase y
- * esta página solo lo pinta. **Todo lo que se cuenta sale de esos datos**
- * (módulos, lecciones, minutos, logro): ni una cifra de adorno. El progreso
- * sale de `estadoCurso()`, el mismo cálculo que usan el aula y la ficha.
+ * esta página solo lo pinta. **Todo lo que se cuenta sale de esos datos o de
+ * las reglas del aula** (`cursos-progreso.ts`): ni una cifra escrita a mano. El
+ * progreso sale de `estadoCurso()`, el mismo cálculo que usan el aula y la ficha.
  *
  * Sin ningún curso publicado, la página sale con `noindex` y sin canónica,
  * y enseña solo un estado vacío: una página vacía indexada es contenido pobre.
@@ -56,28 +56,42 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const nf = (n: number) => new Intl.NumberFormat("es-ES").format(n);
 
+/** Espacio duro, entre una cifra y su unidad. */
+const NBSP = "\u00a0";
+
 // El precio sale de la misma constante que cobra Stripe: nunca a mano.
 const PRECIO = precioEur(PREMIUM_PRICE_EUR);
-const PRECIO_DIA = precioEur(Math.round((PREMIUM_PRICE_EUR / 30) * 100) / 100);
-
-/** Cómo lleva el alumno un curso, para su tarjeta. */
-async function avanceDe(sesion: Sesion | null, c: CursoCompleto): Promise<Avance> {
-  if (!sesion) return { tipo: "nuevo", camino: caminoDe(c.modulos, null, false) };
-  const datos = await datosAlumno(sesion.userId, c);
-  const empezado = !!datos.inscripcion || datos.completadas.size > 0 || datos.intentos.length > 0;
-  const estado = empezado || datos.certificado
-    ? estadoCurso(c.modulos, datos.completadas, datos.intentos, { esAdmin: sesion.esAdmin })
-    : null;
-  const camino = caminoDe(c.modulos, estado, !!datos.certificado);
-  if (datos.certificado) return { tipo: "aprobado", camino, nota: datos.certificado.nota_final, cert: datos.certificado };
-  if (!estado) return { tipo: "nuevo", camino };
-  const sig = estado.siguiente;
-  const siguiente = !sig ? null : sig.tipo === "final" ? "el examen final" : sig.tipo === "examen" ? `examen del módulo ${sig.moduloOrden}` : sig.titulo;
-  return { tipo: "empezado", camino, porcentaje: estado.porcentaje, hechas: estado.leccionesHechas, total: estado.leccionesTotales, siguiente };
-}
 
 /** El que va segundo en /cursos, tras el más reciente (19-11-2026, pedido por el admin). */
 const SEGUNDO = "analisis-tecnico-sin-humo";
+
+const NIVELES: NivelCurso[] = ["básico", "intermedio", "avanzado"];
+
+/** «3 de nivel básico y 5 de nivel intermedio»: contado de los cursos publicados. */
+function repartoPorNivel(cursos: CursoResumen[]): string {
+  const partes = NIVELES.map((nivel) => ({ nivel, n: cursos.filter((c) => c.nivel === nivel).length }))
+    .filter((p) => p.n > 0)
+    .map((p) => `${nf(p.n)} de nivel ${p.nivel}`);
+  return new Intl.ListFormat("es-ES", { style: "long", type: "conjunction" }).format(partes);
+}
+
+/** El valor, si es el mismo en todos; si no, `null` y esa cifra no se enseña. */
+function unico(valores: number[]): number | null {
+  return valores.length > 0 && valores.every((v) => v === valores[0]) ? valores[0] : null;
+}
+
+/** Cómo lleva el alumno un curso, para su tarjeta. */
+async function avanceDe(sesion: Sesion | null, c: CursoCompleto): Promise<Avance> {
+  if (!sesion) return { tipo: "nuevo" };
+  const datos = await datosAlumno(sesion.userId, c);
+  if (datos.certificado) return { tipo: "aprobado", nota: datos.certificado.nota_final };
+  const empezado = !!datos.inscripcion || datos.completadas.size > 0 || datos.intentos.length > 0;
+  if (!empezado) return { tipo: "nuevo" };
+  const estado = estadoCurso(c.modulos, datos.completadas, datos.intentos, { esAdmin: sesion.esAdmin });
+  const sig = estado.siguiente;
+  const siguiente = !sig ? null : sig.tipo === "final" ? "el examen final" : sig.tipo === "examen" ? `examen del módulo ${sig.moduloOrden}` : sig.titulo;
+  return { tipo: "empezado", porcentaje: estado.porcentaje, hechas: estado.leccionesHechas, total: estado.leccionesTotales, siguiente };
+}
 
 export default async function CursosPage() {
   const [sesion, resumen] = await Promise.all([sesionActual(), cursosPublicados()]);
@@ -97,244 +111,325 @@ export default async function CursosPage() {
     ...publicados.filter((c) => !primeros.includes(c.curso.slug)),
   ];
   const avances = await Promise.all(completos.map((c) => avanceDe(sesion, c)));
-  const muestra = completos[0] ?? null;
+  // Cada curso con sus cifras (módulos, lecciones y minutos) y con cómo lo lleva quien mira.
+  const tarjetas = completos.flatMap((c, i) => {
+    const cifras = resumen.find((r) => r.slug === c.curso.slug);
+    return cifras ? [{ curso: c.curso, cifras, avance: avances[i] }] : [];
+  });
+  const esPremium = !!sesion?.esPremium;
 
-  // El primer curso que el alumno tiene a medias, para «Continúa donde lo dejaste».
-  const iEnMarcha = avances.findIndex((a) => a.tipo === "empezado");
-  const avEnMarcha = iEnMarcha >= 0 ? avances[iEnMarcha] : null;
-  const enMarcha =
-    avEnMarcha && avEnMarcha.tipo === "empezado"
-      ? { curso: completos[iEnMarcha].curso, porcentaje: avEnMarcha.porcentaje, siguiente: avEnMarcha.siguiente }
-      : null;
+  // El primer curso que el alumno tiene a medias, para «Sigue donde lo dejaste».
+  const enMarcha = tarjetas.flatMap((t) => (t.avance.tipo === "empezado" ? [{ curso: t.curso, ...t.avance }] : []))[0] ?? null;
 
   // Los totales de TODOS los cursos publicados: se suman solos con cada curso
   // nuevo, porque salen de `cursosPublicados()`. Un examen por módulo + el final.
+  const total = resumen.length;
   const totalModulos = resumen.reduce((t, c) => t + c.modulos, 0);
   const totalLecciones = resumen.reduce((t, c) => t + c.lecciones, 0);
   const totalMinutos = resumen.reduce((t, c) => t + c.minutos, 0);
-  const totalExamenes = totalModulos + resumen.length;
-
-  // Las cifras, cada una con su color; la duración va aparte, en su franja
-  // (rediseño del 19-11-2026, pedido por el admin).
   const cifras = [
-    { icono: GraduationCap, etiqueta: resumen.length === 1 ? "curso" : "cursos", valor: nf(resumen.length), color: "lila" },
-    { icono: Layers, etiqueta: "módulos", valor: nf(totalModulos), color: "azul" },
-    { icono: BookOpenText, etiqueta: "lecciones", valor: nf(totalLecciones), color: "menta" },
-    { icono: ClipboardCheck, etiqueta: "exámenes", valor: nf(totalExamenes), color: "coral" },
+    { valor: nf(total), etiqueta: total === 1 ? "curso" : "cursos" },
+    { valor: nf(totalModulos), etiqueta: "módulos" },
+    { valor: nf(totalLecciones), etiqueta: "lecciones" },
+    { valor: nf(totalModulos + total), etiqueta: "exámenes" },
   ];
 
+  // Las reglas de los exámenes, de donde las lee el aula: el banco de cada curso
+  // y `cursos-progreso.ts`. Una cifra solo se enseña si vale para todos los cursos.
+  const modulos = publicados.flatMap((c) => c.modulos);
+  const preguntasModulo = unico(modulos.map((m) => m.preguntas_examen));
+  const preguntasFinal = unico(publicados.map((c) => c.curso.preguntas_final));
+  const notaParaAprobar = unico([...modulos.map((m) => m.nota_minima), NOTA_MINIMA_FINAL]);
+  const reglas = [
+    preguntasModulo !== null && { valor: nf(preguntasModulo), etiqueta: "preguntas en el examen de cada módulo" },
+    preguntasFinal !== null && { valor: nf(preguntasFinal), etiqueta: "preguntas en el examen final" },
+    notaParaAprobar !== null && { valor: formatoNota(notaParaAprobar), etiqueta: "sobre 10, la nota para aprobar" },
+    { valor: `${ESPERA_TRAS_SUSPENSO_MS / 3_600_000} h`, etiqueta: "de espera para repetir un examen suspendido" },
+  ].filter((r): r is { valor: string; etiqueta: string } => !!r);
+
+  // La muestra del certificado: las notas se calculan con la fórmula de verdad.
+  const pesoModulos = Math.round(PESO_MODULOS * 100);
+  const pesoFinal = Math.round(PESO_FINAL * 100);
+  // El código lleva O, L, 0 y 1, que los de verdad no usan (`codigoCertificado`,
+  // cursos-examen.ts): se lee como ejemplo y nunca coincide con el de nadie.
+  const ejemplo = { codigo: "EJEMPLO001", examen: 9, ...notaCertificado([8.4], 9) };
+  const sitio = SITE_URL.replace(/^https?:\/\//, "");
+
+  // La tarjeta en tinta del final de la rejilla ocupa lo que deje libre la
+  // última fila: de 3 en 3 en el ordenador y de 2 en 2 en la tableta. Con la
+  // fila completa, la de Premium ocupa una entera y la de la vitrina no sale.
+  const hueco3 = 3 - (tarjetas.length % 3);
+  const hueco2 = 2 - (tarjetas.length % 2);
+
   return (
-    <div className="blog-page cu-pagina">
+    <div className="blog-page pb">
       <SiteNav user={!!sesion} isPremium={sesion?.esPremium} userName={sesion?.nombre} isAdmin={sesion?.esAdmin} />
 
-      {!muestra ? (
-        <main className="cu">
-          <section className="cu-vacio">
-            <span className="cu-vacio-icono" aria-hidden="true"><GraduationCap size={34} strokeWidth={2} /></span>
-            <h1 className="cu-h2">Los cursos están en preparación</h1>
-            <p className="cu-p">
-              Cuando se publique el primero aparecerá aquí. Mientras tanto, las <Link href="/guias">guías</Link> cubren
-              los fundamentos y el <Link href="/glosario">diccionario</Link> explica cada término.
-            </p>
+      {tarjetas.length === 0 ? (
+        <main className="pb-main">
+          <section className="pb-franja pb-franja--tinta pb-franja--hero cat-vacio">
+            <div className="pb-in">
+              <h1 className="pb-h1">Los cursos están <span className="pb-color">en preparación</span></h1>
+              <p className="pb-lead">
+                Cuando se publique el primero aparecerá aquí. Mientras tanto, las{" "}
+                <Link href="/guias" className="pb-enlace">guías</Link> cubren los fundamentos y el{" "}
+                <Link href="/glosario" className="pb-enlace">diccionario</Link> explica cada término.
+              </p>
+            </div>
           </section>
         </main>
       ) : (
-        <main className="cu">
-          {/* ── Cabecera: título, frase, la oferta o «sigue donde lo dejaste», y los totales ── */}
-          <header className="cu-cab">
-            {/* Solo en el ordenador (19-11-2026, pedido por el admin): garabatos
-                de estudio y retos detrás de la cabecera: libros, un birrete,
-                un lápiz, una bombilla, un trofeo, una diana y una estrella. */}
-            <span className="cu-cab-garabatos" aria-hidden="true">
-              <svg className="cu-cg cu-cg--libros" viewBox="0 0 80 70"><path d="M6.4 60.2c22.6-.4 45.6.3 67.8-.2M10.2 60.4c-.4-15.6.3-31.6-.2-47.2 4.6-.3 9.2.2 13.8-.1.4 15.8-.2 31.6.2 47.4M24.2 60.2c-.3-12.4.2-25-.1-37.6 4.4-.2 8.8.3 13.2 0 .3 12.6-.2 25.2.1 37.8M38.6 60.4L45.2 18.6l13.4 2.4-6.6 41.4M14.4 22.8c2-.2 4 .1 5.8-.1M28.2 32.4c2.2-.2 4.2.1 6.2-.1" /></svg>
-              <svg className="cu-cg cu-cg--birrete" viewBox="0 0 40 40"><path d="M4 15l16-7 16 7-16 7zM10 18v8c5 4 15 4 20 0v-8M36 15v9" /></svg>
-              <svg className="cu-cg cu-cg--lapiz" viewBox="0 0 60 60"><path d="M9.6 50.8l3.1-11.9L41.3 9.7c2.6-2.3 6.2-1.8 8.6.9 2.4 2.7 2.2 6.1-.4 8.6L21.1 47.9zM12.9 38.6c3.4.2 6.7 2.9 8.1 9.1M36.6 14.2c3.7.6 7.2 3.7 8.4 8.4" /></svg>
-              <svg className="cu-cg cu-cg--bombilla" viewBox="0 0 40 40"><path d="M20 4c-7 0-12 5-12 11 0 5 3 7 5 10v4h14v-4c2-3 5-5 5-10 0-6-5-11-12-11zM15 33h10M16 37h8" /></svg>
-              <svg className="cu-cg cu-cg--trofeo" viewBox="0 0 60 60"><path d="M18.4 8.6c7.8-.3 15.6.2 23.4-.1.4 9.6-2.2 19.4-11.6 22.2-9.6-2.6-12.2-12.2-11.8-22.1zM18.6 12.4c-4.4-.6-9.4.2-9.6 4.4-.2 5.2 5 7.8 10.4 8.4M41.6 12.4c4.4-.6 9.4.2 9.6 4.4.2 5.2-5 7.8-10.4 8.4M30.2 30.8c.2 4.6-.2 9.2.1 13.6M20.6 52.2c6.4-.4 12.8.2 19.2-.2-.2-2.8.1-5.4-.2-8-6.2.2-12.6-.2-18.8.1-.3 2.8.1 5.4-.2 8.1z" /></svg>
-              <svg className="cu-cg cu-cg--diana" viewBox="0 0 60 60"><path d="M30.4 8.1c11.9-.5 21.6 9.4 21.2 21.4-.3 11.4-10 21.1-21.6 20.7C18.2 49.8 8.7 40.6 9.1 28.9 9.6 17.4 18.8 8.6 30.4 8.1zM30.1 19.4c5.7-.3 10.6 4.6 10.3 10.4-.3 5.4-4.9 9.9-10.4 9.6-5.5-.2-9.9-4.9-9.6-10.4.3-5.2 4.6-9.4 9.7-9.6zM30.2 29.6L50.8 9.4M45.3 8.9l5.8.3-.2 5.6" /></svg>
-              <svg className="cu-cg cu-cg--estrella" viewBox="0 0 40 40"><path d="M20.3 4.6l4.2 9.8 10.7.6-8.4 7.3 2.9 10.6-9.6-5.7-9.3 5.9 2.3-10.9-8.1-7 10.8-1.2z" /></svg>
-            </span>
-            {/* Sin «Inicio / Cursos» (19-11-2026, pedido por el admin); con él
-                se fue su JSON-LD: no se declara lo que no se ve. */}
-            <div className="cu-cab-fila">
-              <div className="cu-cab-texto">
-                <p className="cu-nota">Formación con examen y certificado</p>
-                <h1 className="cu-titulo">
-                  Cursos de trading y cripto, <Anotacion tipo="underline" color="var(--lila)" retraso={300}><span className="cu-titulo-mano">módulo a módulo</span></Anotacion>
-                </h1>
-                <p className="cu-lead">
-                  A tu ritmo. Cada módulo se cierra con un examen y el final te da un certificado verificable con tu nota.
-                </p>
-              </div>
+        <main className="pb-main">
+          {/* ── Hero: qué son, la llamada y los totales ── */}
+          <section className="pb-franja pb-franja--tinta pb-franja--hero cat-hero" aria-labelledby="cat-titulo">
+            <div className="pb-in">
+              <div className="cat-hero-rejilla">
+                <div className="cat-hero-texto">
+                  <h1 id="cat-titulo" className="pb-h1">
+                    {/* La parte en color, en su propia línea: mide lo que la columna (catalogo.css). */}
+                    Cursos de trading y criptomonedas, con <span className="pb-color">examen y certificado</span>
+                  </h1>
+                  <p className="pb-lead">
+                    Por módulos y a tu ritmo. Cada módulo se cierra con un examen y el final te da un
+                    certificado verificable con tu nota.
+                  </p>
 
-              {!sesion?.esPremium ? (
-                /* Sin Premium: el precio y la llamada, a la vista desde el principio. */
-                <div className="cu-oferta">
-                  <span className="cu-oferta-cinta" aria-hidden="true" />
-                  {/* Rediseñada el 19-11-2026 (pedido por el admin): que quede
-                      claro que entran todos los cursos de hoy Y los que vengan. */}
-                  <span className="cu-oferta-cab">Con Premium entran</span>
-                  <span className="cu-oferta-dos">
-                    <span className="cu-oferta-pieza cu-oferta-pieza--hoy">
-                      <b>{nf(resumen.length)}</b>
-                      <small>{resumen.length === 1 ? "curso de hoy" : "cursos de hoy"}</small>
-                    </span>
-                    <span className="cu-oferta-mas" aria-hidden="true">+</span>
-                    <span className="cu-oferta-pieza cu-oferta-pieza--futuro">
-                      <b>todos</b>
-                      <small>los que lleguen</small>
-                    </span>
-                  </span>
-                  <span className="cu-oferta-mano">sin pagar nada más</span>
-                  <span className="cu-oferta-precio">
-                    <strong>{PRECIO}</strong>
-                    <span className="cu-oferta-mes">al mes</span>
-                  </span>
-                  <span className="cu-oferta-dia">unos {PRECIO_DIA} al día</span>
-                  <span className="cu-oferta-garantias">
-                    <span>Sin permanencia</span>
-                    <span>Cancelas cuando quieras</span>
-                  </span>
-                  <TeclaPremium ancho />
-                  <Link href="/premium" className="cu-enlace">Ver todo lo que incluye</Link>
+                  {!esPremium ? (
+                    <>
+                      <div className="cat-hero-acciones">
+                        <BotonPremium tamano="grande" />
+                        {/* La cuenta gratis, de segunda opción y solo para quien no ha entrado. */}
+                        {!sesion && <Tecla href="/register?next=/cursos" color="blanca" tamano="grande">Crear cuenta gratis</Tecla>}
+                      </div>
+                      <p className="cat-hero-pie">
+                        <strong>{PRECIO} al mes, sin permanencia.</strong>{" "}
+                        {total === 1 ? "El curso entra" : `Los ${nf(total)} cursos entran`} en la suscripción, sin pagos adicionales.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      {/* Con un curso a medias, la acción es seguir: va en la ficha de al lado. */}
+                      {!enMarcha && (
+                        <div className="cat-hero-acciones">
+                          <Tecla href="#catalogo" color="amarillo" tamano="grande">Elegir un curso</Tecla>
+                        </div>
+                      )}
+                      <p className="cat-hero-pie">
+                        <strong>{total === 1 ? "Incluido" : `Los ${nf(total)}, incluidos`} en tu Premium.</strong>
+                        {!enMarcha && " Empieza por el que quieras."}
+                      </p>
+                    </>
+                  )}
                 </div>
-              ) : enMarcha ? (
-                /* Con Premium y un curso empezado: volver a él en un clic. */
-                <div className="cu-reanudar" style={{ "--c": enMarcha.curso.color } as React.CSSProperties}>
-                  <span className="cu-reanudar-nota">sigue donde lo dejaste</span>
-                  <strong className="cu-reanudar-titulo">{enMarcha.curso.titulo}</strong>
-                  <span
-                    className="cu-barra"
-                    role="progressbar"
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={enMarcha.porcentaje}
-                    aria-label={`Progreso en ${enMarcha.curso.titulo}`}
-                  >
-                    <i style={{ width: `${enMarcha.porcentaje}%` }} />
-                  </span>
-                  <span className="cu-reanudar-datos">
-                    {enMarcha.porcentaje} %{enMarcha.siguiente && <> · Siguiente: {enMarcha.siguiente}</>}
-                  </span>
-                  <Tecla href={`/aula/${enMarcha.curso.slug}`} color="lila" ancho>
-                    <Play size={15} fill="currentColor" aria-hidden="true" /> Continuar
-                  </Tecla>
-                </div>
-              ) : (
-                <span className="cu-pegatina">Incluidos en tu Premium</span>
-              )}
-            </div>
 
-            {/* «Lo que hay dentro», rehecha de cero (19-11-2026, pedido por el
-                admin): una ficha con contorno de rotulador; las cuatro cifras
-                en su color, separadas por raya discontinua, y la duración
-                total en una franja amarilla abajo. Salen de la base de datos:
-                crecen solas al publicar un curso. */}
-            <div className="cu-dentro">
-              <p className="cu-dentro-titulo">Todo lo que hay dentro</p>
-              <dl className="cu-dentro-cifras" aria-label="Todos los cursos juntos">
-                {cifras.map(({ icono: Icono, etiqueta, valor, color }) => (
-                  <div key={etiqueta} className={`cu-dentro-cifra cu-dentro-cifra--${color}`}>
-                    <dd>{valor}</dd>
-                    <dt><Icono size={14} strokeWidth={2.6} aria-hidden="true" /> {etiqueta}</dt>
+                {esPremium && enMarcha ? (
+                  /* Con Premium y un curso empezado: volver a él en un clic. */
+                  <section className="cat-ficha" aria-labelledby="cat-seguir">
+                    <h2 id="cat-seguir" className="cat-ficha-rotulo">Sigue donde lo dejaste</h2>
+                    <p className="cat-seguir-titulo">{enMarcha.curso.titulo}</p>
+                    <span
+                      className="cat-barra"
+                      role="progressbar"
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={enMarcha.porcentaje}
+                      aria-label={`Progreso en ${enMarcha.curso.titulo}`}
+                    >
+                      <i style={{ width: `${enMarcha.porcentaje}%` }} />
+                    </span>
+                    <p className="cat-seguir-datos">
+                      <strong>{enMarcha.porcentaje}{NBSP}%</strong>
+                      {enMarcha.siguiente && <> · Siguiente: {enMarcha.siguiente}</>}
+                    </p>
+                    <Tecla href={`/aula/${enMarcha.curso.slug}`} color="amarillo" ancho>Continuar</Tecla>
+                  </section>
+                ) : (
+                  /* Los totales del catálogo: crecen solos al publicar un curso. */
+                  <div className="cat-ficha">
+                    <p className="cat-ficha-rotulo">Todo el catálogo, hoy</p>
+                    <ul className="cat-cifras">
+                      {cifras.map((c) => (
+                        <li key={c.etiqueta}><b>{c.valor}</b> <span>{c.etiqueta}</span></li>
+                      ))}
+                    </ul>
+                    <p className="cat-horas">
+                      <b>{duracion(totalMinutos)}</b> <span>{total === 1 ? "de clase" : `de clase, entre los ${nf(total)} cursos`}</span>
+                    </p>
+                    {/* Cuánto ocupa cada curso, en su color. Lo mismo dice cada tarjeta, con letra. */}
+                    {total > 1 && (
+                      <span className="cat-reparto" aria-hidden="true">
+                        {tarjetas.map((t) => (
+                          <i key={t.curso.slug} style={{ flexGrow: Math.max(t.cifras.minutos, 1), background: t.curso.color }} />
+                        ))}
+                      </span>
+                    )}
                   </div>
-                ))}
-              </dl>
-              <p className="cu-dentro-horas">
-                <Clock3 size={18} strokeWidth={2.6} aria-hidden="true" />
-                <strong>{duracion(totalMinutos)}</strong> de clase, a tu ritmo
-              </p>
-            </div>
-          </header>
-
-          {/* ── El listado: una tarjeta por curso, del mismo formato para todos ── */}
-          {/* De 2 en 2, en el móvil y en el ordenador (19-11-2026,
-              pedido por el admin). */}
-          <Paginas claseLista="cu-lista" movil={2} pc={2} etiqueta="Páginas de cursos">
-            {completos.map((c, i) => (
-              <TarjetaCurso
-                key={c.curso.slug}
-                curso={c.curso}
-                resumen={resumen.find((r) => r.slug === c.curso.slug)}
-                modulos={c.modulos}
-                reciente={c.curso.slug === slugReciente}
-                sesion={sesion}
-                avance={avances[i]}
-              />
-            ))}
-          </Paginas>
-
-          {/* ── El certificado, justo debajo de los cursos (19-11-2026, pedido por el admin) ── */}
-          <section className="cu-seccion cu-cert" aria-labelledby="cu-cert-titulo" style={{ "--c": muestra.curso.color } as React.CSSProperties}>
-            <div className="cu-cert-texto">
-              <p className="cu-nota">La recompensa</p>
-              <h2 id="cu-cert-titulo" className="cu-h2">
-                Un certificado con <span className="cu-cert-nombre">tu nombre</span>, que <span className="fluor">cualquiera puede verificar</span>
-              </h2>
-              {/* El jefe final, rehecho de cero (19-11-2026, pedido por el admin):
-                  el villano en el centro, con sitio arriba para su bocadillo
-                  (habla al verse y al pulsarlo), y una sola frase directa. */}
-              <div className="cu-cert-reto">
-                {/* Garabatos de pelea detrás del jefe: rayos, espadas
-                    cruzadas, un cronómetro, una interrogación y un «¡!». */}
-                <span className="cu-reto-garabatos" aria-hidden="true">
-                  <svg className="cu-rg cu-rg--rayo1" viewBox="0 0 40 60"><path d="M24.6 3.8L9.4 31.2l12.8.4-7.6 25.2 21-31.6-13.4-.2 9.2-21.4z" /></svg>
-                  <svg className="cu-rg cu-rg--rayo2" viewBox="0 0 40 60"><path d="M24.6 3.8L9.4 31.2l12.8.4-7.6 25.2 21-31.6-13.4-.2 9.2-21.4z" /></svg>
-                  <svg className="cu-rg cu-rg--espadas" viewBox="0 0 70 70"><path d="M8.4 7.6c13.2 13.6 27.4 27.2 40.6 40.4M6.2 15.8l2.4-8.4 8.6-2.2M42.4 52.6l10.2-10.4M48.6 50.2l9.8 10.2M62.2 7.8C48.8 21.4 34.6 35 21.4 48.2M64.2 15.8l-2.4-8.4-8.6-2.2M27.8 52.4L17.6 42M21.6 50l-9.8 10.2" /></svg>
-                  <svg className="cu-rg cu-rg--reloj" viewBox="0 0 60 70"><path d="M30.4 16.2c11.4-.3 20.6 8.8 20.2 20.2-.4 11-9.6 20-20.6 19.6-11-.4-19.6-9.6-19.2-20.6.4-10.4 9-18.8 19.6-19.2zM30.2 24.6c.2 4.2-.1 8.2.2 12.2 3.4 1.6 6.6 3.4 9.8 5.2M24.6 6.4c3.8-.2 7.6.2 11.4-.1M30.4 6.6c-.2 3.2.1 6.4-.1 9.4M47.2 16.4l4.4-4.6" /></svg>
-                  <svg className="cu-rg cu-rg--pregunta" viewBox="0 0 40 60"><path d="M9.2 17.6C8.4 9.1 15.3 4.2 21.8 5c7.4.8 11.6 7.9 8.4 14.2-2.8 5.4-9.4 7.4-10 14.6-.2 2.1.3 4.4.1 6.2M19.6 50.4c.9-.6 2.1-.4 2.4.6.3 1.2-.8 2.1-1.9 1.7-1-.4-1.2-1.6-.5-2.3z" /></svg>
-                  <svg className="cu-rg cu-rg--ojo" viewBox="0 0 40 60"><path d="M14.2 6.4c.4 11.8-.2 23.6.2 35.2M14.6 51.6c.8-.6 2-.4 2.3.6.3 1.1-.8 2-1.8 1.6-1-.4-1.2-1.6-.5-2.2zM27.4 6.2c.3 11.8-.3 23.6.2 35.4M27.8 51.4c.8-.6 2-.4 2.3.6.3 1.1-.8 2-1.8 1.6-1-.4-1.2-1.6-.5-2.2z" /></svg>
-                </span>
-                <span className="cu-cert-mano">Jefe final</span>
-                <span className="cu-cert-villano"><RetoFinal /></span>
-                {/* Solo en el ordenador: la flecha a mano del jefe al certificado
-                    (quitada y vuelta a poner el 19-11-2026, sin su texto). */}
-                <span className="cu-cert-flecha" aria-hidden="true">
-                  <SimboloEstudio tipo="flecha" color="coral" giro={-8} tamano={110} semilla={31} retraso={400} />
-                </span>
-                <p>
-                  Vence al <strong className="cu-cert-jefe">examen final</strong> y <span className="cu-cert-tuyo">el certificado es tuyo</span>.
-                </p>
+                )}
               </div>
-              <ul className="cu-cert-checks">
-                <li className="cu-cert-check cu-cert-check--lila"><ShieldCheck size={17} strokeWidth={2.4} aria-hidden="true" /> <span><span className="cu-cert-marca cu-cert-marca--lila">Código</span> de verificación único</span></li>
-                <li className="cu-cert-check cu-cert-check--amarillo"><Award size={17} strokeWidth={2.4} aria-hidden="true" /> <span>El <span className="cu-cert-marca cu-cert-marca--amarillo">logro</span> de cada curso, en tu perfil</span></li>
-                <li className="cu-cert-check cu-cert-check--menta"><GraduationCap size={17} strokeWidth={2.4} aria-hidden="true" /> <span><span className="cu-cert-marca cu-cert-marca--menta">Tuyo para siempre</span>, también si cambias de plan</span></li>
+            </div>
+          </section>
+
+          {/* ── El catálogo: una tarjeta por curso, del mismo formato para todos ── */}
+          <section id="catalogo" className="pb-franja pb-franja--lila cat-catalogo" aria-labelledby="cat-catalogo-titulo">
+            <div className="pb-in">
+              <header className="cat-cab">
+                <h2 id="cat-catalogo-titulo" className="pb-h2">
+                  {total === 1 ? "El primer curso." : `${nf(total)} cursos.`}{" "}
+                  <span className="pb-color">
+                    {!esPremium ? "Una sola suscripción." : total === 1 ? "Incluido en tu Premium." : "Todos, en tu Premium."}
+                  </span>
+                </h2>
+                <p className="pb-lead">
+                  {total > 1 ? <>{repartoPorNivel(resumen)}. Cada uno, con</> : "Con"} su examen por módulo, su examen
+                  final y su certificado.
+                </p>
+              </header>
+
+              <ul className="cat-lista">
+                {tarjetas.map((t) => (
+                  <li key={t.curso.slug}>
+                    <TarjetaCurso
+                      curso={t.curso}
+                      resumen={t.cifras}
+                      reciente={t.curso.slug === slugReciente}
+                      esPremium={esPremium}
+                      avance={t.avance}
+                    />
+                  </li>
+                ))}
+                {/* La llamada de mitad de página, dentro de la rejilla. */}
+                {!esPremium ? (
+                  <li className="cat-oferta" data-hueco3={hueco3} data-hueco2={hueco2}>
+                    <div className="cat-oferta-in">
+                      <div className="cat-oferta-texto">
+                        <p className="pb-etiqueta pb-etiqueta--premium">
+                          <Crown size={13} strokeWidth={2.4} fill="currentColor" aria-hidden="true" /> Premium
+                        </p>
+                        <h3 className="cat-oferta-titulo">
+                          {total === 1 ? "Este curso" : `Los ${nf(total)} cursos`} y los que lleguen, <span>sin pagar nada más</span>
+                        </h3>
+                      </div>
+                      <div className="cat-oferta-accion">
+                        <p className="cat-oferta-precio"><strong>{PRECIO}</strong> al mes</p>
+                        <BotonPremium ancho />
+                        <Link href="/premium" className="pb-enlace">Ver todo lo que incluye</Link>
+                      </div>
+                    </div>
+                  </li>
+                ) : (
+                  /* A quien ya es Premium no se le vende nada: si la última fila deja
+                     un hueco, lo ocupa la puerta a su vitrina (/dashboard/certificados).
+                     Con la fila completa, o en el móvil, no sale (catalogo.css). */
+                  <li className="cat-oferta cat-oferta--vitrina" data-hueco3={hueco3} data-hueco2={hueco2}>
+                    <div className="cat-oferta-in">
+                      <div className="cat-oferta-texto">
+                        <p className="pb-etiqueta pb-etiqueta--premium">Tu vitrina</p>
+                        <h3 className="cat-oferta-titulo">
+                          Cada curso que apruebas, <span>un certificado con tu nota</span>
+                        </h3>
+                      </div>
+                      <div className="cat-oferta-accion">
+                        <p className="cat-oferta-nota">Se queda en tu cuenta y lo descargas en PDF cuando quieras.</p>
+                        <Tecla href="/dashboard/certificados" color="blanca" ancho>Ver mis certificados</Tecla>
+                      </div>
+                    </div>
+                  </li>
+                )}
               </ul>
             </div>
-            <div className="cu-marco" aria-hidden="true">
-              <span className="cu-cinta cu-cinta--izq" />
-              <span className="cu-cinta cu-cinta--dcha" />
-              <Certificado
-                muestra
-                nombre="Tu nombre aquí"
-                curso={muestra.curso.titulo}
-                logro={muestra.curso.logro}
-                notaFinal={8.75}
-                notaModulos={8.4}
-                notaExamen={9}
-                fecha={muestra.curso.updated_at}
-                codigo="XXXXXXXXXX"
-                color={muestra.curso.color}
-              />
+          </section>
+
+          {/* ── Cómo funciona un curso ── */}
+          <section className="pb-franja" aria-labelledby="cat-como">
+            <div className="pb-in">
+              <header className="cat-cab">
+                <h2 id="cat-como" className="pb-h2">Para que termines <span className="pb-color">lo que empiezas</span></h2>
+                <p className="pb-lead">Así funciona cada curso, del primer módulo al certificado.</p>
+              </header>
+              <ol className="cat-pasos">
+                {PASOS.map((p, i) => (
+                  <li key={p.titulo}>
+                    <span className="cat-paso-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="cat-paso-titulo">{p.titulo}</h3>
+                    <p>{p.texto}</p>
+                  </li>
+                ))}
+              </ol>
+              <ul className="pb-cifras cat-reglas" aria-label="Los exámenes, en cifras">
+                {reglas.map((r) => (
+                  <li key={r.etiqueta}><b>{r.valor}</b> <span>{r.etiqueta}</span></li>
+                ))}
+              </ul>
             </div>
           </section>
 
-          {/* ── Cómo funciona ── */}
-          <section className="cu-seccion" aria-labelledby="cu-como">
-            <header className="cu-seccion-cab">
-              <p className="cu-nota">Igual en todos los cursos</p>
-              <h2 id="cu-como" className="cu-h2">Pensado para que <span className="cu-como-marca">termines</span> lo que <span className="cu-como-mano">empiezas</span></h2>
-            </header>
-            <PasosCurso />
+          {/* ── El certificado ── */}
+          <section className="pb-franja pb-franja--tinta" aria-labelledby="cat-cert">
+            <div className="pb-in">
+              <div className="cat-cert">
+                <div className="cat-cert-texto">
+                  <h2 id="cat-cert" className="pb-h2">
+                    Un certificado con tu nombre y tu nota, <span className="pb-color">que cualquiera puede comprobar</span>
+                  </h2>
+                  <p className="pb-lead">
+                    Se emite al aprobar el examen final. Lleva un código único, y quien lo recibe lo comprueba en una
+                    página pública de la academia.
+                  </p>
+                  <ul className="pb-checks cat-cert-checks">
+                    {/* El número y su «%», con espacio duro: no se separan al cambiar de línea. */}
+                    <li>La nota final: el {pesoModulos}{NBSP}% es la media de los módulos y el {pesoFinal}{NBSP}%, el examen final.</li>
+                    <li>Se descarga en PDF y sigue siendo tuyo aunque dejes Premium.</li>
+                    <li>Con el logro de cada curso, que se queda en tu perfil.</li>
+                  </ul>
+                </div>
+
+                {/* Lo que enseña la página pública de verificación (/cursos/verificar/<código>),
+                    con datos de ejemplo: los mismos campos, en el mismo orden. */}
+                <figure className="cat-muestra">
+                  <figcaption className="cat-muestra-barra">
+                    <Lock size={14} strokeWidth={2.6} aria-hidden="true" />
+                    {/* En el móvil, solo el dominio, como lo enseña la barra de su navegador. */}
+                    <span className="cat-muestra-url">
+                      {sitio}<span className="cat-muestra-ruta">/cursos/verificar/<b>{ejemplo.codigo}</b></span>
+                    </span>
+                    <span className="pb-etiqueta pb-etiqueta--clara">Ejemplo</span>
+                  </figcaption>
+                  <div className="cat-muestra-hoja">
+                    <p className="cat-muestra-ok">
+                      <span className="cat-muestra-sello" aria-hidden="true"><Check size={20} strokeWidth={3.4} /></span>
+                      <span><strong>Certificado auténtico</strong> Emitido por AdelinBTC Academy</span>
+                    </p>
+                    <dl className="cat-muestra-datos">
+                      <div><dt>A nombre de</dt><dd>Tu nombre</dd></div>
+                      <div><dt>Curso</dt><dd>{tarjetas[0].curso.titulo}</dd></div>
+                      <div className="cat-muestra-nota">
+                        <dt>Nota final</dt>
+                        <dd>
+                          <b>{formatoNota(ejemplo.notaFinal)}</b>
+                          {/* Dos partes: en fila, con un punto entre ellas; una por línea si la muestra es estrecha. */}
+                          <small>
+                            <span>Media de los módulos: {formatoNota(ejemplo.notaModulos)}</span>
+                            <span>Examen final: {formatoNota(ejemplo.examen)}</span>
+                          </small>
+                        </dd>
+                      </div>
+                      <div><dt>Emitido el</dt><dd>{fechaLarga(new Date())}</dd></div>
+                      <div><dt>Código</dt><dd className="cat-muestra-codigo">{ejemplo.codigo}</dd></div>
+                    </dl>
+                  </div>
+                </figure>
+              </div>
+            </div>
           </section>
 
-
-          {/* ── Cierre de venta: solo para quien aún no tiene los cursos. La
-              tarjeta Premium del portfolio, con los cursos destacados
-              (19-11-2026, pedido por el admin). ── */}
-          {!sesion?.esPremium && <TarjetaPremium aqui="cursos" />}
-
+          {/* ── El cierre: solo para quien aún no tiene los cursos ── */}
+          {!esPremium && (
+            <div className="pb-franja pb-franja--lila">
+              <div className="pb-in">
+                <TarjetaPremium aqui="cursos" conSesion={!!sesion} />
+              </div>
+            </div>
+          )}
         </main>
       )}
 

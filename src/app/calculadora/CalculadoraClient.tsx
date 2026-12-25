@@ -1,20 +1,32 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, type CSSProperties } from "react";
 import Link from "next/link";
-import { RefreshCw, CheckCircle, AlertTriangle, XCircle, Lock } from "lucide-react";
+import { RefreshCw, CheckCircle, AlertTriangle, XCircle } from "lucide-react";
+import BotonGoogle from "@/components/BotonGoogle";
 import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
-import "./calculadora.css";
+import { CALCULOS_GRATIS, FEASIBILITY, getFeasibility } from "./veredictos";
 
 /**
- * Cálculos que puede hacer alguien sin cuenta antes de pedirle el registro.
+ * La calculadora de precio objetivo, que es el hero de /calculadora
+ * (24-12-2026, diseño nuevo de las páginas públicas; ESTILO-PUBLICO.md).
  *
- * Tres y no uno: con uno se va sin haber entendido la herramienta, y entonces
- * el muro no capta a nadie — solo molesta. Con tres ya ha visto que la
- * respuesta es útil y el registro tiene sentido.
+ * Una sola pieza con tres zonas:
+ *  · La lectura: la capitalización que haría falta, en grande, y su veredicto.
+ *  · Los datos: el precio objetivo y las monedas en circulación, con sus
+ *    atajos. En el cielo de la pieza.
+ *  · El detalle: el medidor, el mercado en directo (con lo que sería tu
+ *    objetivo al lado de cada moneda) y la conclusión en una frase.
+ *
+ * En el ordenador, los datos a la izquierda y el resultado a la derecha. En el
+ * móvil, la lectura arriba, como la pantalla de una calculadora: al teclear,
+ * la cifra cambia justo encima del campo y no debajo del teclado.
+ *
+ * Los cálculos, el tope sin cuenta y los datos de CoinGecko son los de
+ * siempre: aquí solo cambia cómo se enseñan.
  */
-const CALCULOS_GRATIS = 3;
+
 const CLAVE_CONTEO = "calc-usos-anon";
 
 /**
@@ -84,9 +96,38 @@ interface LiveData {
 }
 
 // ── Number helpers ─────────────────────────────────────────
+/**
+ * El punto y la coma, a un número: en un móvil en español el teclado decimal
+ * trae coma, y «0,5» no puede leerse como 5.
+ *
+ *   · Con los dos signos, el último es el decimal («1.234,5» y «1,234.5»).
+ *   · Con uno solo repetido, son miles («1.000.000», «1,000,000»).
+ *   · Con una sola coma, decimal, salvo «1,000»: tres cifras exactas tras un
+ *     entero que no es 0 se leen como miles, igual que antes.
+ *   · Con un solo punto, decimal, como siempre («55.5B»).
+ */
+function normalizarSignos(s: string): string {
+  const comas = (s.match(/,/g) ?? []).length;
+  const puntos = (s.match(/\./g) ?? []).length;
+  if (comas && puntos) {
+    const decimal = s.lastIndexOf(",") > s.lastIndexOf(".") ? "," : ".";
+    const miles = decimal === "," ? "." : ",";
+    return s.split(miles).join("").replace(decimal, ".");
+  }
+  if (comas > 1) return s.split(",").join("");
+  if (puntos > 1) return s.split(".").join("");
+  if (comas === 1) {
+    const [entero, resto] = s.split(",");
+    const cifras = resto.replace(/\D/g, "").length;
+    const sonMiles = cifras === 3 && /[1-9]/.test(entero);
+    return sonMiles ? entero + resto : `${entero}.${resto}`;
+  }
+  return s;
+}
+
 function parseNum(s: string): number {
   if (!s) return 0;
-  const clean = s.replace(/[$,\s]/g, "").toUpperCase();
+  const clean = normalizarSignos(s.replace(/[$\s]/g, "")).toUpperCase();
   const suffixes: [string, number][] = [["T", 1e12], ["B", 1e9], ["M", 1e6], ["K", 1e3]];
   for (const [sfx, mult] of suffixes) {
     if (clean.endsWith(sfx)) {
@@ -113,19 +154,40 @@ function fmtMC(n: number): string {
   return "$" + n.toFixed(0);
 }
 
-function fmtSupply(n: number): string {
-  if (!n || n <= 0) return "";
-  if (n >= 1e12) return (n / 1e12).toFixed(2) + "T tokens";
-  if (n >= 1e9)  return (n / 1e9).toFixed(2) + "B tokens";
-  if (n >= 1e6)  return (n / 1e6).toFixed(2) + "M tokens";
-  return n.toLocaleString("en-US") + " tokens";
-}
-
 function fmtShort(n: number): string {
   if (n >= 1e12) return (n / 1e12).toFixed(2) + "T";
   if (n >= 1e9)  return (n / 1e9).toFixed(2) + "B";
   if (n >= 1e6)  return (n / 1e6).toFixed(2) + "M";
   return n.toLocaleString("en-US");
+}
+
+/**
+ * La misma capitalización, dicha en español: «555.000 millones de dólares».
+ * La «B» y la «T» de la cifra grande son las abreviaturas inglesas (billion,
+ * trillion), y en español un billón es otra cosa: escrita, no hay duda.
+ */
+function enPalabras(n: number): string {
+  if (n >= 1e12) {
+    const billones = n / 1e12;
+    return `${billones.toLocaleString("es-ES", { maximumFractionDigits: 2 })} ${billones === 1 ? "billón" : "billones"} de dólares`;
+  }
+  if (n >= 1e6) {
+    const millones = n / 1e6;
+    return `${millones.toLocaleString("es-ES", { maximumFractionDigits: millones >= 1000 ? 0 : 2 })} ${millones === 1 ? "millón" : "millones"} de dólares`;
+  }
+  const dolares = n.toLocaleString("es-ES", { maximumFractionDigits: n < 100 ? 2 : 0 });
+  return `${dolares} ${dolares === "1" ? "dólar" : "dólares"}`;
+}
+
+/**
+ * Cuánto sería tu objetivo al lado de una moneda: «3.0×» si la supera y
+ * «58 %» si se queda por debajo. La misma cuenta para las tres.
+ */
+function fmtVeces(v: number): string {
+  if (v >= 1) return `${v.toFixed(1)}×`;
+  const pct = v * 100;
+  // Por debajo del medio punto, «0 %» parecería que no hay nada que comparar.
+  return pct < 0.5 ? "<1 %" : `${pct.toFixed(0)} %`;
 }
 
 // ── Count-up animation ─────────────────────────────────────
@@ -161,32 +223,24 @@ function useCountUp(target: number, duration = 650): number {
   return val;
 }
 
-// ── Feasibility ────────────────────────────────────────────
-type Feasibility = "factible" | "desafiante" | "muy-dificil" | "extremo" | "imposible";
+/** Dónde empieza el medidor: en un millón de dólares. */
+const MEDIDOR_MIN = 1e6;
+/**
+ * Los dos cortes fijos del medidor, en dólares: los umbrales de «Desafiante» y
+ * «Muy difícil» de `getFeasibility` (veredictos.ts). El tercero, la mitad de
+ * Bitcoin, depende del mercado. De aquí salen las zonas y las cifras de la escala.
+ */
+const MEDIDOR_CORTES = [10e9, 100e9] as const;
 
-function getFeasibility(mc: number, btcMC: number): Feasibility {
-  if (mc > btcMC)          return "imposible";
-  if (mc > btcMC * 0.5)   return "extremo";
-  if (mc > 100e9)          return "muy-dificil";
-  if (mc > 10e9)           return "desafiante";
-  return "factible";
+/** Una cifra de la escala, sin decimales: «$1M», «$10B». */
+function fmtCorte(n: number): string {
+  return n >= 1e9 ? `$${n / 1e9}B` : `$${n / 1e6}M`;
 }
-
-// Los colores del veredicto son los del sistema del cuaderno (ESTILO.md): menta
-// lo que se puede, amarillo el riesgo, naranja lo muy difícil y coral el fallo.
-// No son cifras con signo, así que no llevan el verde y el rojo de las cifras.
-const FEASIBILITY: Record<Feasibility, { label: string; desc: string; color: string; icon: "check" | "warn" | "x" }> = {
-  "factible":    { label: "Factible",                  desc: "Market caps así ya existen en el mercado actual.",              color: "menta",    icon: "check" },
-  "desafiante":  { label: "Desafiante",                desc: "Territorio top-20. Difícil, pero con precedentes reales.",     color: "amarillo", icon: "warn"  },
-  "muy-dificil": { label: "Muy difícil",               desc: "Solo los top-10 globales alcanzan este nivel.",                color: "naranja",  icon: "warn"  },
-  "extremo":     { label: "Extremadamente difícil",    desc: "Superaría el 50% del market cap de Bitcoin.",                 color: "coral",    icon: "x"     },
-  "imposible":   { label: "Prácticamente imposible",   desc: "Superaría a Bitcoin. Nunca ocurrido en la historia del crypto.", color: "coral", icon: "x"  },
-};
 
 // Marker position (%) on the difficulty gauge, log-scaled from $1M to BTC's cap.
 function gaugePosition(mc: number, btcMC: number): number {
   if (mc <= 0) return 0;
-  const min = 1e6;
+  const min = MEDIDOR_MIN;
   const max = Math.max(btcMC, 1e9);
   const p = (Math.log10(mc) - Math.log10(min)) / (Math.log10(max) - Math.log10(min));
   return Math.min(Math.max(p, 0.015), 1) * 100;
@@ -202,11 +256,17 @@ const SUPPLY_PRESETS = [
   { label: "1T",          value: 1e12    },
 ];
 
-const COIN_SYMBOLS: Record<string, string> = {
+const MONEDAS: (keyof LiveData)[] = ["bitcoin", "ethereum", "solana"];
+
+const COIN_SYMBOLS: Record<keyof LiveData, string> = {
   bitcoin: "BTC", ethereum: "ETH", solana: "SOL",
 };
-const COIN_NAMES: Record<string, string> = {
+const COIN_NAMES: Record<keyof LiveData, string> = {
   bitcoin: "Bitcoin", ethereum: "Ethereum", solana: "Solana",
+};
+/** Dónde se explica cada una: su ficha del diccionario o su guía. */
+const COIN_HREF: Record<keyof LiveData, string> = {
+  bitcoin: "/glosario/bitcoin", ethereum: "/guias/ethereum", solana: "/guias/solana",
 };
 
 // ── Component ──────────────────────────────────────────────
@@ -279,15 +339,22 @@ export default function CalculadoraClient({ isLoggedIn }: { isLoggedIn: boolean 
   const feasCfg     = feasibility ? FEASIBILITY[feasibility] : null;
   const gaugePct    = feasibility && btcMC > 0 ? gaugePosition(neededMC, btcMC) : 0;
 
-  const vsEth = ethMC > 0 && neededMC > 0 ? neededMC / ethMC : null;
-  const vsBtc = btcMC > 0 && neededMC > 0 ? neededMC / btcMC : null;
+  // Lo que sería tu objetivo al lado de cada moneda. Solo se enseña con un
+  // resultado a la vista: tras el muro, no.
+  const verResultado = hasResult && !agotado;
+  const veces: Record<keyof LiveData, number | null> = {
+    bitcoin:  btcMC > 0 && neededMC > 0 ? neededMC / btcMC : null,
+    ethereum: ethMC > 0 && neededMC > 0 ? neededMC / ethMC : null,
+    solana:   solMC > 0 && neededMC > 0 ? neededMC / solMC : null,
+  };
 
   // Dónde caen los cambios de zona en el medidor: los mismos umbrales que
   // getFeasibility, puestos en la misma escala logarítmica que el marcador.
+  // Los colores de cada zona los pone el CSS.
   const zonas = btcMC > 0
-    ? [10e9, 100e9, btcMC * 0.5, btcMC].map((v) => gaugePosition(v, btcMC))
-    : [25, 50, 75, 100];
-  const degradado = `linear-gradient(90deg, var(--menta) 0%, var(--menta) ${zonas[0]}%, var(--amarillo) ${zonas[0]}%, var(--amarillo) ${zonas[1]}%, var(--naranja) ${zonas[1]}%, var(--naranja) ${zonas[2]}%, var(--coral) ${zonas[2]}%, var(--coral) 100%)`;
+    ? [...MEDIDOR_CORTES, btcMC * 0.5].map((v) => gaugePosition(v, btcMC))
+    : [25, 50, 75];
+  const cortes = { "--z1": `${zonas[0]}%`, "--z2": `${zonas[1]}%`, "--z3": `${zonas[2]}%` } as CSSProperties;
 
   const probar = (precio: string, oferta: string) => {
     setPriceRaw(precio);
@@ -296,285 +363,323 @@ export default function CalculadoraClient({ isLoggedIn }: { isLoggedIn: boolean 
 
   const hora = lastUpdated?.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
 
+  // Una cifra muy larga (billones de billones) encoge para no salirse.
+  const cifraLarga = fmtMC(neededMC).length > 9;
+
   return (
-    <div className="pc">
+    <section id="calculadora" className="cp-calc" aria-label="Calculadora de precio objetivo">
 
-      {/* ── Cabecera ── */}
-      <header className="pc-cab">
-        <p className="pc-eyebrow">Herramienta gratuita · Datos en directo</p>
-        <h1 className="pc-titulo">
-          Predicción de <span className="fluor">Precio</span>
-        </h1>
-        <p className="pc-lead">
-          ¿Puede un token llegar al precio que esperas? Calcula la{" "}
-          <Link href="/glosario/market-cap">capitalización de mercado</Link> que necesitaría y compárala al momento
-          con la de Bitcoin, Ethereum y Solana.
-        </p>
-      </header>
+      {/* Lo que se anuncia al lector de pantalla: la cifra FINAL, no cada
+          paso de la cuenta animada. */}
+      <p className="sr-only" aria-live="polite">
+        {agotado
+          ? `Has usado tus ${CALCULOS_GRATIS} cálculos gratis.`
+          : hasResult
+            ? `Capitalización necesaria: ${fmtMC(neededMC)}.${feasCfg ? ` ${feasCfg.label}.` : ""}`
+            : ""}
+      </p>
 
-      <div className="pc-mesa">
-
-        {/* ══ El objeto: la calculadora de colegio, en grande ══
-            La carcasa de tinta con
-            su placa solar, la pantalla de cristal líquido menta alineada a la
-            derecha y las teclas. La pantalla ya dice
-            cuántas veces Ethereum y qué parte de Bitcoin. */}
-        <div className="pc-objeto">
-          <section className="pc-maquina" aria-label="Calculadora">
-            <div className="pc-marca" aria-hidden="true">
-              <span>Adelin · calc</span>
-              <span className="pc-solar"><i /><i /><i /><i /></span>
-            </div>
-
-            {/* Lo que se anuncia al lector de pantalla: la cifra FINAL, no cada
-                paso de la cuenta animada de la pantalla. */}
-            <p className="sr-only" aria-live="polite">
-              {agotado
-                ? "Has usado tus tres cálculos gratis."
-                : hasResult
-                  ? `Capitalización necesaria: ${fmtMC(neededMC)}.${feasCfg ? ` ${feasCfg.label}.` : ""}`
-                  : ""}
+      {/* ══ La lectura ══ La respuesta, en grande. */}
+      <div className="cp-lectura">
+        {agotado ? (
+          /* Muro suave: se enseña DESPUÉS de tres resultados, nunca antes,
+             para que quien llega de una búsqueda vea funcionar la herramienta
+             antes de que se le pida nada. Los dos botones del registro de
+             toda la web; el del correo y el de entrar vuelven aquí. */
+          <div className="cp-muro">
+            <p className="cp-muro-titulo">Has usado tus {CALCULOS_GRATIS} cálculos gratis</p>
+            <p className="cp-muro-texto">
+              Crea una cuenta gratuita y sigue calculando sin límite. También te abre el quiz de cada guía y sus
+              logros, sin pagar nada.
             </p>
-
-            <div className={`pc-lcd${hasResult && !agotado ? " is-activo" : ""}${agotado ? " is-muro" : ""}`}>
-              {agotado ? (
-                /* Muro suave: se enseña DESPUÉS de tres resultados, nunca antes,
-                   para que quien llega de una búsqueda vea funcionar la
-                   herramienta antes de que se le pida nada. */
-                <div className="pc-muro">
-                  <span className="pc-muro-icono" aria-hidden="true"><Lock size={18} strokeWidth={2.6} /></span>
-                  <p className="pc-muro-titulo">Has usado tus tres cálculos gratis</p>
-                  <p className="pc-muro-texto">
-                    Crea una cuenta gratuita y sigue calculando sin límite. También te abre el quiz de cada guía y sus
-                    logros, sin pagar nada.
-                  </p>
-                  <Tecla href="/register?next=/calculadora" tamano="peq">Crear cuenta gratuita</Tecla>
-                  <p className="pc-muro-alt">
-                    ¿Ya tienes una? <Link href="/login?next=/calculadora">Entrar</Link>
-                  </p>
-                </div>
-              ) : !hasResult ? (
+            <div className="pb-registro pb-registro--fila">
+              <BotonGoogle className="pb-tecla-linea" next="/calculadora" />
+              <Tecla href="/register?next=/calculadora" ancho color="naranja">Crear cuenta con mi correo</Tecla>
+              <p className="pb-registro-pie">
+                Gratis y sin tarjeta. ¿Ya tienes cuenta? <Link href="/login?next=/calculadora">Entrar</Link>
+              </p>
+            </div>
+          </div>
+        ) : (
+          <>
+            {/* El <span> es para el móvil: la frase reserva dos líneas y, si solo
+                ocupa una, se apoya abajo, pegada a la cifra. */}
+            <p className="cp-lectura-frase">
+              <span>
+                {hasResult ? (
+                  <>
+                    Si llegara a <b>{fmtPrice(targetPrice)}</b> con <b>{fmtShort(supply)}</b> monedas, su
+                    capitalización sería
+                  </>
+                ) : (
+                  "La capitalización de mercado que haría falta para ese precio"
+                )}
+              </span>
+            </p>
+            <p className={`cp-cifra${hasResult ? "" : " is-vacia"}${cifraLarga ? " is-larga" : ""}`}>
+              {hasResult ? fmtMC(displayMC) : "$0"}
+            </p>
+            {/* Siempre ocupa su línea: al salir el primer resultado, nada salta. */}
+            <p className="cp-cifra-letra">
+              {hasResult ? enPalabras(neededMC) : "Precio × monedas en circulación"}
+            </p>
+            <div className="cp-veredicto">
+              {feasCfg ? (
                 <>
-                  <span className="pc-lcd-sub">Escribe el precio y las monedas</span>
-                  <span className="pc-lcd-total">0</span>
-                  <span className="pc-lcd-sub">y verás la capitalización que necesitaría</span>
+                  <strong className={`cp-sello cp-sello--${feasCfg.tono}`}>
+                    {feasCfg.icon === "check" && <CheckCircle size={17} strokeWidth={2.6} aria-hidden="true" />}
+                    {feasCfg.icon === "warn" && <AlertTriangle size={17} strokeWidth={2.6} aria-hidden="true" />}
+                    {feasCfg.icon === "x" && <XCircle size={17} strokeWidth={2.6} aria-hidden="true" />}
+                    {feasCfg.label}
+                  </strong>
+                  {/* En el móvil esta frase baja a la conclusión (calculadora.css):
+                      aquí cambiaría el alto de la lectura con cada veredicto. */}
+                  <span className="cp-veredicto-desc">{feasCfg.desc}</span>
                 </>
+              ) : hasResult ? (
+                <span>{liveError ? "Sin datos de mercado: pulsa «Reintentar»." : "Comparando con el mercado…"}</span>
               ) : (
-                <>
-                  <span className="pc-lcd-linea">
-                    Si tu token llegara a <b>{fmtPrice(targetPrice)}</b>
-                  </span>
-                  <span className="pc-lcd-sub">con {fmtShort(supply)} monedas, su capitalización sería</span>
-                  <span className="pc-lcd-total">{fmtMC(displayMC)}</span>
-                  {liveData && vsEth !== null && vsBtc !== null && (
-                    <span className="pc-lcd-sub">
-                      {vsEth >= 1 ? `${vsEth.toFixed(1)}× Ethereum` : `${(vsEth * 100).toFixed(0)} % de Ethereum`}
-                      {" · "}
-                      {vsBtc >= 1 ? `${vsBtc.toFixed(1)}× Bitcoin` : `${(vsBtc * 100).toFixed(0)} % de Bitcoin`}
-                    </span>
-                  )}
-                </>
+                <span>Escribe los dos datos o prueba un ejemplo.</span>
               )}
             </div>
+          </>
+        )}
+      </div>
 
-            {/* La fórmula, grabada en la carcasa bajo la pantalla. */}
-            <p className="pc-formula">
-              <span>Capitalización</span>
-              <i aria-hidden="true">=</i>
-              <span>Precio</span>
-              <i aria-hidden="true">×</i>
-              <span>Monedas</span>
+      {/* ══ Los datos ══ */}
+      <div className="cp-datos">
+        <div className="cp-campos">
+          <div className="cp-campo">
+            <label htmlFor="cp-precio">Precio objetivo</label>
+            <div className="cp-visor">
+              <span className="cp-visor-prefijo" aria-hidden="true">$</span>
+              <input
+                id="cp-precio"
+                type="text"
+                inputMode="decimal"
+                enterKeyHint="next"
+                autoComplete="off"
+                className="cp-input"
+                // Un cero, como la cifra de la lectura: un «10» de ejemplo
+                // parecía un dato ya escrito que no daba resultado.
+                placeholder="0"
+                aria-describedby="cp-precio-ayuda"
+                value={priceRaw}
+                onChange={(e) => setPriceRaw(e.target.value.replace(/\$/g, ""))}
+                // «Siguiente» en el teclado del móvil: al segundo campo.
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.nativeEvent.isComposing) document.getElementById("cp-oferta")?.focus();
+                }}
+              />
+            </div>
+            <p className="cp-ayuda" id="cp-precio-ayuda">El precio al que te gustaría verla, en dólares.</p>
+          </div>
+
+          <div className="cp-campo">
+            {/* Lo que se ha entendido («55.50B»), junto al rótulo: dentro del
+                campo, en el móvil tapaba una cifra larga. */}
+            <div className="cp-campo-cab">
+              <label htmlFor="cp-oferta">Monedas en circulación</label>
+              {supply > 0 && (
+                <span className="cp-campo-lectura">
+                  <span className="sr-only">Se entiende como </span>
+                  {fmtShort(supply)}
+                </span>
+              )}
+            </div>
+            <div className="cp-visor">
+              <input
+                id="cp-oferta"
+                type="text"
+                inputMode="text"
+                enterKeyHint="done"
+                autoComplete="off"
+                className="cp-input"
+                placeholder="0"
+                aria-describedby="cp-oferta-ayuda"
+                value={supplyRaw}
+                onChange={(e) => setSupplyRaw(e.target.value)}
+                // «Hecho»: se cierra el teclado y queda a la vista el resultado.
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.nativeEvent.isComposing) e.currentTarget.blur();
+                }}
+              />
+            </div>
+            <p className="cp-ayuda" id="cp-oferta-ayuda">
+              Su <Link href="/glosario/oferta-circulante">oferta circulante</Link>. Admite abreviaturas: 500M,
+              55.5B, 1T.
             </p>
-
-            <div className="pc-teclado">
-              <div className="pc-campo">
-                <label className="pc-rotulo" htmlFor="pc-precio">
-                  <span className="pc-paso" aria-hidden="true">1</span>
-                  Precio objetivo
-                </label>
-                <div className="pc-visor">
-                  <span className="pc-visor-prefijo" aria-hidden="true">$</span>
-                  <input
-                    id="pc-precio"
-                    type="text"
-                    inputMode="decimal"
-                    enterKeyHint="next"
-                    autoComplete="off"
-                    className="pc-input"
-                    placeholder="10"
-                    aria-describedby="pc-precio-ayuda"
-                    value={priceRaw}
-                    onChange={(e) => setPriceRaw(e.target.value.replace(/\$/g, ""))}
-                    // «Siguiente» en el teclado del móvil: al segundo campo.
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && !e.nativeEvent.isComposing) document.getElementById("pc-oferta")?.focus();
-                    }}
-                  />
-                </div>
-                <p className="pc-ayuda" id="pc-precio-ayuda">El precio al que te gustaría ver el token, en dólares.</p>
-              </div>
-
-              <div className="pc-campo">
-                <label className="pc-rotulo" htmlFor="pc-oferta">
-                  <span className="pc-paso" aria-hidden="true">2</span>
-                  Monedas en circulación
-                </label>
-                <div className="pc-visor">
-                  <input
-                    id="pc-oferta"
-                    type="text"
-                    inputMode="text"
-                    enterKeyHint="done"
-                    autoComplete="off"
-                    className="pc-input"
-                    placeholder="55.5B"
-                    aria-describedby="pc-oferta-ayuda"
-                    value={supplyRaw}
-                    onChange={(e) => setSupplyRaw(e.target.value)}
-                    // «Hecho»: se cierra el teclado y queda a la vista el resultado.
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && !e.nativeEvent.isComposing) e.currentTarget.blur();
-                    }}
-                  />
-                  {supply > 0 && <span className="pc-visor-lectura">{fmtSupply(supply)}</span>}
-                </div>
-                <p className="pc-ayuda" id="pc-oferta-ayuda">
-                  Su <Link href="/glosario/oferta-circulante">oferta circulante</Link>. Admite abreviaturas: 500M,
-                  55.5B, 1T.
-                </p>
-              </div>
-
-              <span className="pc-teclado-rotulo">Cantidades habituales</span>
-              <div className="pc-teclado-fila" role="group" aria-label="Cantidades habituales">
-                {SUPPLY_PRESETS.map((p) => (
-                  <Tecla
-                    key={p.label}
-                    tamano="peq"
-                    color="blanca"
-                    className={supply === p.value ? "is-pulsada" : undefined}
-                    aria-pressed={supply === p.value}
-                    onClick={() => setSupplyRaw(p.value.toString())}
-                  >
-                    {p.label}
-                  </Tecla>
-                ))}
-              </div>
-
-              <span className="pc-teclado-rotulo">¿No sabes por dónde empezar?</span>
-              <div className="pc-teclado-fila pc-teclado-fila--dos">
-                <Tecla tamano="peq" color="cielo" onClick={() => probar("10", "55.5B")}>XRP a $10</Tecla>
-                <Tecla tamano="peq" color="cielo" onClick={() => probar("1", "1T")}>1T a $1</Tecla>
-              </div>
-
-              {/* Se avisa solo cuando queda poco: decir "te quedan 3" nada más
-                  entrar suena a cuenta atrás y espanta antes de aportar nada. */}
-              {!isLoggedIn && !agotado && restantes <= 2 && (
-                <p className="pc-restantes">
-                  Te {restantes === 1 ? "queda 1 cálculo gratis" : `quedan ${restantes} cálculos gratis`}.{" "}
-                  <Link href="/register?next=/calculadora">Crea una cuenta</Link> y sigue sin límite.
-                </p>
-              )}
-            </div>
-          </section>
+          </div>
         </div>
 
-        {/* ══ Al lado, sobre la mesa: el veredicto y el mercado en directo ══ */}
-        <div className="pc-lado">
-
-          {/* ── El veredicto, con su medidor y la conclusión ── */}
-          {hasResult && !agotado && feasCfg && (
-            <section className={`pc-veredicto pc-c--${feasCfg.color}`} aria-label="Veredicto">
-              <div className="pc-veredicto-cab">
-                <span className="pc-veredicto-icono" aria-hidden="true">
-                  {feasCfg.icon === "check" && <CheckCircle size={20} strokeWidth={2.6} />}
-                  {feasCfg.icon === "warn" && <AlertTriangle size={20} strokeWidth={2.6} />}
-                  {feasCfg.icon === "x" && <XCircle size={20} strokeWidth={2.6} />}
-                </span>
-                <strong>{feasCfg.label}</strong>
-              </div>
-              <p className="pc-veredicto-desc">{feasCfg.desc}</p>
-
-              <div className="pc-medidor" aria-hidden="true">
-                <div className="pc-medidor-pista" style={{ background: degradado }}>
-                  <span className="pc-medidor-marca" style={{ left: `${gaugePct}%` }} />
-                </div>
-                <div className="pc-medidor-escala">
-                  <span>Factible</span>
-                  <span>Difícil</span>
-                  <span>Supera a BTC</span>
-                </div>
-              </div>
-
-              {liveData && (
-                <div className="pc-conclusion">
-                  {neededMC > btcMC ? (
-                    <p>Para alcanzar ese precio, el token necesitaría <strong>{fmtMC(neededMC)}</strong> de capitalización: más que Bitcoin ({fmtMC(btcMC)}). Esto nunca ha ocurrido en la historia de las criptomonedas.</p>
-                  ) : neededMC > ethMC ? (
-                    <p>La capitalización necesaria (<strong>{fmtMC(neededMC)}</strong>) superaría a Ethereum ({fmtMC(ethMC)}) y sería el {((neededMC / btcMC) * 100).toFixed(0)} % de la de Bitcoin.</p>
-                  ) : neededMC > solMC ? (
-                    <p>La capitalización necesaria (<strong>{fmtMC(neededMC)}</strong>) quedaría entre Solana ({fmtMC(solMC)}) y Ethereum ({fmtMC(ethMC)}): territorio de las diez mayores del mercado.</p>
-                  ) : (
-                    <p>La capitalización necesaria (<strong>{fmtMC(neededMC)}</strong>) es inferior a la de Solana ({fmtMC(solMC)}). Un objetivo más accesible dentro del mercado actual.</p>
-                  )}
-                </div>
-              )}
-            </section>
-          )}
-
-          {/* Antes del primer cálculo, una nota que dice qué saldrá aquí. */}
-          {!hasResult && !agotado && (
-            <p className="pc-pista">
-              Escribe un precio y aquí verás si es factible, comparado con Bitcoin, Ethereum y Solana.
-            </p>
-          )}
-
-          {/* ── Mercado en directo ── */}
-          <section className="pc-mercado" aria-labelledby="pc-mercado-tit">
-            <div className="pc-mercado-cab">
-              <h2 className="pc-mercado-tit" id="pc-mercado-tit">Mercado en directo</h2>
+        <div>
+          <p className="cp-atajos-rotulo" id="cp-habituales">Cantidades habituales</p>
+          <div className="cp-teclas" role="group" aria-labelledby="cp-habituales">
+            {/* La elegida se marca con `aria-pressed` (y el CSS la pinta de
+                amarillo). No con `is-pulsada`: esa clase es de la propia tecla,
+                que la quita al soltar, y la elegida se quedaba a medias. */}
+            {SUPPLY_PRESETS.map((p) => (
               <Tecla
+                key={p.label}
                 tamano="peq"
                 color="blanca"
-                className="pc-actualizar"
-                onClick={() => fetchLive(true)}
-                disabled={fetching}
-                aria-label="Actualizar los precios"
-                title={hora ? `Actualizado a las ${hora}` : "Actualizar"}
+                aria-pressed={supply === p.value}
+                onClick={() => setSupplyRaw(p.value.toString())}
               >
-                <RefreshCw size={14} strokeWidth={2.8} className={fetching ? "pc-gira" : ""} aria-hidden="true" />
-                <span>{liveError ? "Reintentar" : hora ?? "…"}</span>
+                {p.label}
               </Tecla>
-            </div>
-
-            <ul className="pc-monedas">
-              {(["bitcoin", "ethereum", "solana"] as (keyof LiveData)[]).map((id) => {
-                const coin = liveData?.[id];
-                const chg = coin?.usd_24h_change ?? 0;
-                const up = chg >= 0;
-                return (
-                  <li key={id} className={`pc-moneda pc-moneda--${id}`}>
-                    <span className="pc-moneda-icono" aria-hidden="true">{COIN_SYMBOLS[id].charAt(0)}</span>
-                    <span className="pc-moneda-nombre">
-                      <strong>{COIN_SYMBOLS[id]}</strong>
-                      <small>{COIN_NAMES[id]}</small>
-                    </span>
-                    {coin ? (
-                      <span className="pc-moneda-cifras">
-                        <strong>{fmtPrice(coin.usd)}</strong>
-                        <small className={up ? "es-sube" : "es-baja"}>
-                          {up ? "+" : "−"}{Math.abs(chg).toFixed(2)} %
-                        </small>
-                      </span>
-                    ) : (
-                      <span className="pc-moneda-cargando">{liveError ? "Sin datos" : "Cargando…"}</span>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+            ))}
+          </div>
         </div>
+
+        <div>
+          <p className="cp-atajos-rotulo" id="cp-ejemplos">O prueba un ejemplo</p>
+          <div className="cp-teclas cp-teclas--dos" role="group" aria-labelledby="cp-ejemplos">
+            <Tecla tamano="peq" color="tinta" onClick={() => probar("10", "55.5B")}>XRP a $10</Tecla>
+            <Tecla tamano="peq" color="tinta" onClick={() => probar("1", "1T")}>1T a $1</Tecla>
+          </div>
+        </div>
+
+        {/* El pie de la columna, siempre en su sitio: la pieza mide lo mismo
+            antes y después del primer cálculo. Se avisa de lo que queda solo
+            cuando queda poco: decir "te quedan 3" nada más entrar suena a
+            cuenta atrás y espanta antes de aportar nada. Mientras tanto, de
+            dónde salen los datos (el minuto es el de `fetchLive`). */}
+        {!isLoggedIn && !agotado && restantes <= 2 ? (
+          <p className="cp-datos-pie">
+            Te {restantes === 1 ? "queda 1 cálculo gratis" : `quedan ${restantes} cálculos gratis`}.{" "}
+            <Link href="/register?next=/calculadora">Crea una cuenta</Link> y sigue sin límite.
+          </p>
+        ) : (
+          <p className="cp-datos-pie cp-datos-pie--fuente">
+            Precios y capitalizaciones de CoinGecko, actualizados cada minuto.
+          </p>
+        )}
       </div>
-    </div>
+
+      {/* ══ El detalle ══ El medidor, el mercado y la conclusión. */}
+      <div className="cp-detalle">
+
+        {/* Decorativo para el lector de pantalla: el veredicto ya está escrito arriba. */}
+        {!agotado && (
+          <div style={cortes} aria-hidden="true">
+            <div className="cp-medidor-pista">
+              {feasibility && <span className="cp-medidor-marca" style={{ left: `${gaugePct}%` }} />}
+            </div>
+            {/* La escala, con cada cifra donde cambia el color: son los mismos
+                umbrales de los veredictos. Antes eran tres palabras repartidas
+                a ojo, y «Difícil» caía bajo la zona verde. */}
+            <div className="cp-medidor-escala">
+              <span>{fmtCorte(MEDIDOR_MIN)}</span>
+              <span className="cp-medidor-corte cp-medidor-corte--1">{fmtCorte(MEDIDOR_CORTES[0])}</span>
+              <span className="cp-medidor-corte cp-medidor-corte--2">{fmtCorte(MEDIDOR_CORTES[1])}</span>
+              <span>BTC</span>
+            </div>
+          </div>
+        )}
+
+        <div>
+          <div className="cp-mercado-cab">
+            <h2 className="cp-mercado-tit" id="cp-mercado-tit">Mercado en directo</h2>
+            {/* La hora va escrita, fuera de la tecla: dentro («↻ 00:32»)
+                parecía una cuenta atrás, y la tecla dice lo que hace. */}
+            <p className="cp-mercado-hora">
+              {liveError
+                ? hora ? `Sin conexión. Datos de las ${hora}` : "Sin datos de mercado"
+                : hora ? `Actualizado a las ${hora}` : "Cargando…"}
+            </p>
+            <Tecla
+              tamano="peq"
+              color="blanca"
+              className="cp-actualizar"
+              onClick={() => fetchLive(true)}
+              disabled={fetching}
+              aria-label={liveError ? "Reintentar la carga de los precios" : "Actualizar los precios"}
+            >
+              <RefreshCw size={16} strokeWidth={2.8} className={fetching ? "cp-gira" : undefined} aria-hidden="true" />
+              <span className="cp-actualizar-texto">{liveError ? "Reintentar" : "Actualizar"}</span>
+            </Tecla>
+          </div>
+
+          {/* Los rótulos de las columnas: solo en pantallas anchas. Cada dato
+              lleva además el suyo para el lector de pantalla. */}
+          <div className="cp-cols" aria-hidden="true">
+            <span>Moneda</span>
+            <span>Precio</span>
+            <span>24 h</span>
+            <span>Capitalización</span>
+            <span>Tu objetivo</span>
+          </div>
+
+          <ul className="cp-monedas" aria-labelledby="cp-mercado-tit">
+            {MONEDAS.map((id) => {
+              const coin = liveData?.[id];
+              const chg = coin?.usd_24h_change ?? 0;
+              const up = chg >= 0;
+              const v = verResultado ? veces[id] : null;
+              return (
+                <li key={id} className="cp-moneda">
+                  <span className="cp-moneda-nombre">
+                    <Link href={COIN_HREF[id]}>{COIN_NAMES[id]}</Link>
+                    <small>{COIN_SYMBOLS[id]}</small>
+                  </span>
+                  {coin ? (
+                    <>
+                      <span className="cp-moneda-precio">
+                        <span className="sr-only">Precio: </span>
+                        {fmtPrice(coin.usd)}
+                      </span>
+                      <span className={`cp-moneda-cambio ${up ? "es-sube" : "es-baja"}`}>
+                        <span className="sr-only">Cambio en 24 horas: </span>
+                        {up ? "+" : "−"}{Math.abs(chg).toFixed(2)} %
+                      </span>
+                      <span className="cp-moneda-cap">
+                        <span className="sr-only">Capitalización: </span>
+                        <span className="cp-moneda-rotulo" aria-hidden="true">Cap. </span>
+                        {fmtMC(coin.usd_market_cap)}
+                      </span>
+                      <span className="cp-moneda-veces">
+                        {v !== null ? (
+                          <>
+                            <span className="sr-only">Tu objetivo sería </span>
+                            <b>{fmtVeces(v)}</b> {v >= 1 ? COIN_SYMBOLS[id] : `de ${COIN_SYMBOLS[id]}`}
+                          </>
+                        ) : (
+                          <span className="cp-moneda-nada" aria-hidden="true">—</span>
+                        )}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="cp-moneda-cargando">{liveError ? "Sin datos" : "Cargando…"}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        {/* La conclusión, en una frase. Antes del primer cálculo, qué saldrá aquí. */}
+        {!agotado && (
+          <p className="cp-conclusion">
+            {hasResult && feasCfg && <span className="cp-conclusion-desc">{feasCfg.desc} </span>}
+            {hasResult && feasCfg && liveData ? (
+              neededMC > btcMC ? (
+                <>Para alcanzar ese precio, la moneda necesitaría <strong>{fmtMC(neededMC)}</strong> de capitalización: más que Bitcoin ({fmtMC(btcMC)}). Esto nunca ha ocurrido en la historia de las criptomonedas.</>
+              ) : neededMC > ethMC ? (
+                <>La capitalización necesaria (<strong>{fmtMC(neededMC)}</strong>) superaría a Ethereum ({fmtMC(ethMC)}) y sería el {((neededMC / btcMC) * 100).toFixed(0)} % de la de Bitcoin.</>
+              ) : neededMC > solMC ? (
+                <>La capitalización necesaria (<strong>{fmtMC(neededMC)}</strong>) quedaría entre Solana ({fmtMC(solMC)}) y Ethereum ({fmtMC(ethMC)}): territorio de las diez mayores del mercado.</>
+              ) : (
+                <>La capitalización necesaria (<strong>{fmtMC(neededMC)}</strong>) es inferior a la de Solana ({fmtMC(solMC)}). Un objetivo más accesible dentro del mercado actual.</>
+              )
+            ) : hasResult ? (
+              "Sin los datos del mercado no se puede comparar todavía."
+            ) : (
+              "Aquí verás si ese precio es factible, comparado con Bitcoin, Ethereum y Solana."
+            )}
+          </p>
+        )}
+      </div>
+    </section>
   );
 }

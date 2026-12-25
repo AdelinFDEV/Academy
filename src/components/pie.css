@@ -1,122 +1,148 @@
-/* El pie en el ordenador (Footer.tsx, 24-12-2026, rama rediseno-conversion):
-   una sola pieza de lado a lado, sin tarjetas. Por debajo de 1024 px sigue
-   saliendo el de footer.css. */
+/* El pie de todas las páginas (Footer.tsx, 24-12-2026, rama
+   rediseno-conversion): una sola pieza de lado a lado, sin tarjetas. */
 
-.pie { display: none; }
-
-@media (min-width: 1024px) {
-  .site-footer { display: none; }
-
-  /* Arranca en el tono exacto en que acaba la sección de YouTube
-     (videos-inicio.css) y se oscurece hacia abajo. Si cambia uno, cambia el
-     otro: en la portada van pegados y no se ve la junta. */
-  .pie {
-    position: relative;
-    z-index: 2;
-    display: block;
-    margin-top: 4rem;
-    padding: clamp(2.75rem, 4vw, 3.75rem) clamp(1.5rem, 4vw, 2.5rem) 1.75rem;
-    background: linear-gradient(#1d1b33, #06050d);
-    color: #fff;
-    font-family: var(--letra-texto);
-    color-scheme: dark;
-  }
-  /* Un píxel por encima: con alturas con decimales asomaba una raya clara. */
-  .home-page--anonimo > .pie { margin-top: -1px; }
-  .pie-inner { max-width: 1180px; margin: 0 auto; }
-
-  .pie a:not(.tecla) { color: inherit; text-decoration: none; }
-  .pie a:not(.tecla):hover { color: var(--amarillo); }
-  .pie a:focus-visible,
-  .pie summary:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 4px; border-radius: 6px; }
-
-  /* ── Marca, enlaces y cuenta ── */
-  .pie-columnas {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(290px, 1.25fr);
-    gap: 2rem;
-    margin-bottom: 2.6rem;
-  }
-  .pie-marca { display: inline-block; font-size: 2.15rem; line-height: 1; }
-  .pie-lema { max-width: 17rem; margin: 1rem 0 1.15rem; font-size: 1.05rem; font-weight: 600; line-height: 1.45; }
-
-  /* Cada icono ocupa 44 px para acertar; el margen alinea su dibujo con el lema. */
-  .pie .footer-social { gap: 0.25rem; margin: -0.5rem 0 0 -8.5px; }
-  .pie .footer-social-link {
-    gap: 0;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    box-shadow: none;
-    color: #fff;
-    transition: color 0.18s ease;
-  }
-  .pie .footer-social-link svg { width: 27px; height: 27px; color: inherit; }
-  .pie .footer-social-link:hover { transform: none; box-shadow: none; }
-
-  .pie-grupo { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; font-size: 1.05rem; font-weight: 600; }
-  .pie-rotulo {
-    color: var(--amarillo);
-    font-family: var(--letra-titular);
-    font-size: 1.3rem;
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-  }
-
-  /* Las dos teclas, iguales que las del hero (hero-inicio.css). */
-  .pie-registro .tecla {
-    --h: 3px;
-    --r: 12px;
-    padding: 15px 18px;
-    font-size: 1rem;
-    font-weight: 800;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-  .pie-registro .tecla.tecla--blanca { border: 0; border-radius: var(--r); }
-  .pie-registro .pie-cta { --t: var(--tinta); }
-  .pie-registro p { margin: 0.1rem 0 0; font-size: 0.95rem; }
-  .pie-registro p a { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
-
-  /* ── El aviso de riesgo ── Resumido, y entero al desplegarlo. */
-  .pie-aviso { color: #cfcce4; font-size: 0.92rem; font-weight: 600; line-height: 1.55; }
-  .pie-aviso p { margin: 0; text-wrap: pretty; }
-  .pie-aviso > p strong { white-space: nowrap; }
-  .pie-aviso strong { color: #fff; font-weight: 800; }
-  .pie-aviso summary {
-    width: fit-content;
-    margin-top: 0.35rem;
-    color: #fff;
-    font-weight: 800;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    list-style: none;
-    cursor: var(--puntero-mano, pointer);
-  }
-  .pie-aviso summary::-webkit-details-marker { display: none; }
-  .pie-aviso summary:hover { color: var(--amarillo); }
-  .pie-aviso details p { padding-top: 0.6rem; }
-
-  /* ── La última línea ── */
-  .pie-fin {
-    display: flex;
-    justify-content: space-between;
-    gap: 1.5rem;
-    margin-top: 1.4rem;
-    padding-top: 1.15rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.24);
-    font-size: 0.95rem;
-    font-weight: 700;
-  }
-  .pie-legal { display: flex; gap: 1.5rem; }
+/* Arranca en el tono exacto en que acaba la sección de YouTube
+   (videos-inicio.css) y se oscurece hacia abajo. Si cambia uno, cambia el
+   otro: en la portada van pegados y no se ve la junta. */
+.pie {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin-top: 4rem;
+  padding: clamp(2.75rem, 4vw, 3.75rem) clamp(1.5rem, 4vw, 2.5rem) 1.75rem;
+  background: linear-gradient(#1d1b33, #06050d);
+  color: #fff;
+  font-family: var(--letra-texto);
+  color-scheme: dark;
 }
+
+/* Un píxel por encima: con alturas con decimales asomaba una raya clara. */
+.home-page--anonimo > .pie { margin-top: -1px; }
+
+.pie-inner { max-width: 1180px; margin: 0 auto; }
+
+.pie a:not(.tecla) { color: inherit; text-decoration: none; }
+
+.pie a:not(.tecla):hover { color: var(--amarillo); }
+
+.pie a:focus-visible,
+.pie summary:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 4px; border-radius: 6px; }
+
+/* ── Marca, enlaces y cuenta ── */
+.pie-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(290px, 1.25fr);
+  gap: 2rem;
+  margin-bottom: 2.6rem;
+}
+
+.pie-marca { display: inline-block; font-size: 2.15rem; line-height: 1; }
+
+.pie-lema { max-width: 17rem; margin: 1rem 0 1.15rem; font-size: 1.05rem; font-weight: 600; line-height: 1.45; }
+
+/* Cada icono ocupa 44 px para acertar; el margen alinea su dibujo con el lema. */
+.footer-social { display: flex; gap: 0.25rem; margin: -0.5rem 0 0 -8.5px; }
+.footer-social-link { display: grid; place-items: center; width: 44px; height: 44px; transition: color 0.18s ease; }
+.footer-social-link svg { width: 27px; height: 27px; }
+
+.pie-grupo { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; font-size: 1.05rem; font-weight: 600; }
+
+.pie-rotulo {
+  color: var(--amarillo);
+  font-family: var(--letra-titular);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+/* Las dos teclas, iguales que las del hero (hero-inicio.css). */
+.pie-registro .tecla {
+  --h: 3px;
+  --r: 12px;
+  padding: 15px 18px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.pie-registro .tecla.tecla--blanca { border: 0; border-radius: var(--r); }
+
+.pie-registro .pie-cta { --t: var(--tinta); }
+
+.pie-registro p { margin: 0.1rem 0 0; font-size: 0.95rem; }
+
+.pie .pie-registro p a { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── El aviso de riesgo ── Resumido, y entero al desplegarlo. */
+.pie-aviso { color: #cfcce4; font-size: 0.92rem; font-weight: 600; line-height: 1.55; }
+
+.pie-aviso p { margin: 0; text-wrap: pretty; }
+
+.pie-aviso > p strong { white-space: nowrap; }
+
+.pie-aviso strong { color: #fff; font-weight: 800; }
+
+.pie-aviso summary {
+  width: fit-content;
+  margin-top: 0.35rem;
+  color: #fff;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  list-style: none;
+  cursor: var(--puntero-mano, pointer);
+}
+
+.pie-aviso summary::-webkit-details-marker { display: none; }
+
+.pie-aviso summary:hover { color: var(--amarillo); }
+
+.pie-aviso details p { padding-top: 0.6rem; }
+
+/* ── La última línea ── */
+.pie-fin {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1.4rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.pie-legal { display: flex; gap: 1.5rem; }
 
 @media (min-width: 1024px) and (max-width: 1199px) {
   .pie-columnas { gap: 1.4rem; }
   .pie-lema, .pie-grupo { font-size: 1rem; }
+}
+
+/* ══ El móvil y la tableta ══ La marca, el registro y los enlaces en dos
+   columnas; cada enlace, 44 px para el dedo. */
+@media (max-width: 1023px) {
+  .pie { padding: 3rem 2.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+  .pie-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 2rem; margin-bottom: 2rem; }
+  .pie-columnas > .pie-registro { order: -1; }
+  .pie-columnas > :first-child { order: -2; }
+  .pie-lema { max-width: none; }
+  .pie-grupo:not(.pie-registro) { gap: 0; }
+  .pie-grupo:not(.pie-registro) a { display: flex; align-items: center; min-height: 44px; }
+  .pie-aviso summary { padding: 0.7rem 0; margin-top: 0; }
+  .pie-fin { gap: 1rem; font-size: 0.88rem; white-space: nowrap; }
+  .pie-legal { gap: 1rem; }
+}
+@media (max-width: 719px) {
+  .pie { padding: 2.75rem 20px calc(1.25rem + env(safe-area-inset-bottom, 0px)); }
+  .pie-columnas { gap: 2rem 1rem; }
+  .pie-columnas > :first-child,
+  .pie-columnas > .pie-registro { grid-column: 1 / -1; }
+  .pie-fin { flex-wrap: wrap; justify-content: flex-start; gap: 0 1.5rem; margin-top: 0.5rem; padding-top: 0.6rem; font-size: 0.95rem; }
+  .pie-legal { order: -1; flex-basis: 100%; gap: 1.5rem; }
+  .pie-fin a { display: inline-flex; align-items: center; min-height: 44px; }
+  .pie-fin > span:first-child { display: inline-flex; align-items: center; min-height: 32px; }
 }
 
 /* En los monitores grandes crece igual que el resto de la portada. */

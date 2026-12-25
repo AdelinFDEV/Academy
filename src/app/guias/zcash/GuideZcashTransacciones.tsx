@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 
 /**
  * Los cuatro tipos de operación de Zcash, según de qué dirección sale y a cuál
@@ -11,7 +11,7 @@ import Tecla from "@/components/cuaderno/Tecla";
  *
  * El texto de la sección explica lo mismo en el HTML del servidor; esto solo
  * deja comparar los cuatro casos de un vistazo. Va dentro de <Practica>
- * (page.tsx), que pone la mesa de trabajo y el título.
+ * (page.tsx), que pone el marco y el título.
  */
 type Tipo = "tt" | "tz" | "zz" | "zt";
 type Celda = { valor: string; visible: boolean };
@@ -96,10 +96,9 @@ export default function GuideZcashTransacciones() {
 
       <div className="zec-tx-tipos" role="group" aria-label="Elige el tipo de operación">
         {ORDEN.map((t) => (
-          <Tecla
+          <BotonGuia
             key={t}
-            tamano="peq"
-            color={tipo === t ? "cielo" : "blanca"}
+            tipo="opcion"
             className="zec-tx-tipo"
             aria-pressed={tipo === t}
             sonido="elegir"
@@ -107,7 +106,7 @@ export default function GuideZcashTransacciones() {
           >
             <strong>{CASOS[t].nombre}</strong>
             <span>{CASOS[t].ruta}</span>
-          </Tecla>
+          </BotonGuia>
         ))}
       </div>
 

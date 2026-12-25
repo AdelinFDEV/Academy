@@ -56,10 +56,8 @@ export default function ForgotPasswordPage() {
 
   return (
     <AccesoShell
-      nota="Le pasa a cualquiera"
-      titulo={<>Recupera tu <span className="fluor">contraseña</span></>}
+      titulo="Recupera tu contraseña"
       lead={sent ? undefined : "Escribe tu correo y te enviamos un enlace para elegir una nueva."}
-     
     >
       {sent ? (
         <>

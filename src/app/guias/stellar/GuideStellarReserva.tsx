@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 
 /**
  * Cuánto XLM queda retenido en una cuenta de Stellar. La cuenta es la del
@@ -24,9 +24,9 @@ function Contador({ id, etiqueta, ayuda, valor, cambiar }: { id: string; etiquet
         <span className="xlm-contador-ayuda">{ayuda}</span>
       </div>
       <div className="xlm-contador-botones" role="group" aria-labelledby={id}>
-        <Tecla color="blanca" tamano="peq" icono onClick={() => cambiar(Math.max(valor - 1, 0))} disabled={valor === 0} aria-label={`Quitar una: ${etiqueta}`}>−</Tecla>
+        <BotonGuia tipo="opcion" icono onClick={() => cambiar(Math.max(valor - 1, 0))} disabled={valor === 0} aria-label={`Quitar una: ${etiqueta}`}>−</BotonGuia>
         <output aria-live="polite">{valor}</output>
-        <Tecla color="cielo" tamano="peq" icono onClick={() => cambiar(Math.min(valor + 1, 50))} disabled={valor === 50} aria-label={`Añadir una: ${etiqueta}`}>+</Tecla>
+        <BotonGuia tipo="opcion" icono onClick={() => cambiar(Math.min(valor + 1, 50))} disabled={valor === 50} aria-label={`Añadir una: ${etiqueta}`}>+</BotonGuia>
       </div>
     </div>
   );

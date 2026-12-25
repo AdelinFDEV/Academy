@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Coins, Flame } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -15,9 +14,7 @@ import PanelDatos from "@/components/guias/PanelDatos";
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import GuiaCaptura from "@/components/guias/GuiaCaptura";
 import Practica from "@/components/guias/Practica";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideTronEnvio from "./GuideTronEnvio";
 import GuideTronQuiz from "./GuideTronQuiz";
@@ -97,7 +94,6 @@ export default async function TronPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
@@ -105,14 +101,15 @@ export default async function TronPage() {
           <span className="gbc-hero-gold">la red por la que viaja el USDT</span>
         </h1>
         <p className="gbc-respuesta">
-          <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>TRON es una blockchain pensada para mover dinero rápido y barato, y TRX es su moneda.</Anotacion></strong> Casi
-          nadie llega a ella por TRX: llega porque <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={1300}>más de la mitad del USDT del mundo</Anotacion>, el dólar digital más
+          <strong>TRON es una blockchain pensada para mover dinero rápido y barato, y TRX es su moneda.</strong> Casi
+          nadie llega a ella por TRX: llega porque más de la mitad del USDT del mundo, el dólar digital más
           usado, circula por su red. Cuando alguien te pide «mándamelo por TRC-20», te está pidiendo que uses
           TRON.
         </p>
         <p className="gbc-revisado">Revisada el <strong>19 de diciembre de 2026</strong> · Datos: la propia red, Tronscan, Tether y CoinGecko</p>
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       {/* ── 1 ── */}
       <GuiaSeccion
@@ -133,11 +130,11 @@ export default async function TronPage() {
             Aquello no cuajó. Lo que sí cuajó fue otra cosa, bastante menos romántica. TRON resultó ser una red
             rápida, con comisiones bajas y compatible con las herramientas de{" "}
             <Link href="/guias/ethereum">Ethereum</Link>.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Justo lo que necesitaba quien solo quería enviar dólares digitales de un sitio a otro.</Anotacion>
+            <strong>Justo lo que necesitaba quien solo quería enviar dólares digitales de un sitio a otro.</strong>
           </p>
           <p>
             Por eso esta guía no empieza por la tecnología. Empieza por el uso real, que es uno:{" "}
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>mover <Termino slug="stablecoin">stablecoins</Termino></Anotacion>. Vamos a seguir un caso durante
+            mover <Termino slug="stablecoin">stablecoins</Termino>. Vamos a seguir un caso durante
             toda la guía. Tienes 500 USDT y quieres enviárselos a alguien.
           </p>
         </div>
@@ -172,7 +169,7 @@ export default async function TronPage() {
             USDT es una moneda digital que vale un dólar. La emite una empresa, Tether, y existe en varias redes a
             la vez: es el mismo dólar con distintas matrículas. La de Ethereum sigue el formato{" "}
             <Termino slug="erc-20">ERC-20</Termino>. La de TRON,{" "}
-            <strong><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta retraso={200}>TRC-20</Anotacion></strong>, que es casi su copia.
+            <strong>TRC-20</strong>, que es casi su copia.
           </p>
           <p>
             Durante años, enviar USDT por Ethereum costaba varios dólares, a veces decenas. Por TRON costaba
@@ -188,7 +185,6 @@ export default async function TronPage() {
 
         <PanelDatos
           color="cielo"
-          icono={<Coins size={20} strokeWidth={2.6} />}
           rotulo="Dónde vive el USDT"
           titulo="Más que en todas las demás redes juntas"
         >
@@ -209,7 +205,7 @@ export default async function TronPage() {
           <p>
             Lo interesante es que la ventaja de precio ya no es la de antes. Enviar USDT por las{" "}
             <Termino slug="capa-2">redes auxiliares</Termino> de Ethereum cuesta hoy céntimos, y por TRON, como vas a ver, más de lo que la gente cree.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>Si sigue siendo la red del USDT es por costumbre</Anotacion>: es donde están los cajeros, las casas
+            <strong>Si sigue siendo la red del USDT es por costumbre</strong>: es donde están los cajeros, las casas
             de cambio y los contactos de medio mundo.
           </p>
         </div>
@@ -226,16 +222,13 @@ export default async function TronPage() {
       >
         <div className="gbc-body">
           <p>
-            <SimboloEstudio tipo="exclamacion" color="naranja" margen semilla={5} retraso={200} />
             Aquí está lo que confunde a todo el mundo. TRON no cobra una comisión en el sentido habitual. Cada
             operación consume dos recursos, y la red te los cobra de dos maneras posibles.
           </p>
-          <Llave color="azul">
           <ul>
             <li><strong>Ancho de banda:</strong> el espacio que ocupa tu operación. Cada cuenta recibe 600 bytes gratis al día, suficiente para un envío sencillo.</li>
             <li><strong>Energía:</strong> el cálculo que exige ejecutar un <Termino slug="smart-contract">contrato inteligente</Termino>. Enviar USDT lo es, y gasta mucha. No hay energía gratis.</li>
           </ul>
-          </Llave>
         </div>
 
         <GuiaCaptura archivo="/capturas/tron/tron-documentacion-recursos.webp">
@@ -255,7 +248,7 @@ export default async function TronPage() {
             <tbody>
               <tr><td><strong>Energía</strong></td><td>64.285 unidades</td><td>6,4285 TRX</td></tr>
               <tr><td><strong>Ancho de banda</strong>, si ya gastaste el gratis</td><td>345 bytes</td><td>0,345 TRX</td></tr>
-              <tr><td><strong>Total</strong></td><td></td><td><Anotacion tipo="circle" relleno={[4, 10]} junta animar={false}>6,7735 TRX, unos 1,80 €</Anotacion></td></tr>
+              <tr><td><strong>Total</strong></td><td></td><td><strong>6,7735 TRX, unos 1,80 €</strong></td></tr>
               <tr><td><strong>Si el destino nunca tuvo USDT</strong></td><td>130.285 de energía</td><td>13,37 TRX, unos 3,55 €</td></tr>
             </tbody>
           </table>
@@ -267,18 +260,18 @@ export default async function TronPage() {
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
             Fíjate en tres cosas. La primera:{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>el coste no depende de la cantidad</Anotacion>. Enviar 5 USDT cuesta lo mismo que enviar
+            el coste no depende de la cantidad. Enviar 5 USDT cuesta lo mismo que enviar
             50.000. La segunda: se paga en TRX, no en USDT.
           </p>
           <p>
             La tercera es la que casi nadie cuenta.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>De los 21 envíos, solo 2 quemaron TRX.</Anotacion> Los otros 19 usaron energía que alguien
+            <strong>De los 21 envíos, solo 2 quemaron TRX.</strong> Los otros 19 usaron energía que alguien
             había bloqueado: la suya o la que le cede un tercero, que la alquila. Por eso las plataformas grandes
             envían mucho más barato de lo que te costaría a ti con una cartera vacía.
           </p>
           <p>
             Y un detalle técnico que explica el precio: el contrato del USDT es el más usado de la red, y TRON le
-            aplica el recargo máximo. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Cada envío de USDT gasta 4,4 veces la energía que gastaría el mismo cálculo en un contrato poco usado.</Anotacion>
+            aplica el recargo máximo. Cada envío de USDT gasta 4,4 veces la energía que gastaría el mismo cálculo en un contrato poco usado.
           </p>
         </div>
 
@@ -318,20 +311,19 @@ export default async function TronPage() {
             <tbody>
               <tr><td><strong>Tenerlo y dejar que se queme</strong></td><td>Pagar cada operación sobre la marcha</td><td>Es lo más caro por envío, y lo más cómodo si envías poco</td></tr>
               <tr><td><strong>Bloquearlo</strong></td><td>Energía o ancho de banda cada día, sin quemar nada</td><td>Hacen falta miles de TRX para cubrir un envío de USDT al día</td></tr>
-              <tr><td><strong>Votar con lo bloqueado</strong></td><td>Elegir a quienes producen los bloques y cobrar una parte de sus premios</td><td><Anotacion tipo="underline" color="var(--coral)" animar={false}>Recuperar los TRX bloqueados tarda 14 días</Anotacion></td></tr>
+              <tr><td><strong>Votar con lo bloqueado</strong></td><td>Elegir a quienes producen los bloques y cobrar una parte de sus premios</td><td>Recuperar los TRX bloqueados tarda 14 días</td></tr>
             </tbody>
           </table>
         </div>
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
             Bloquear y votar es su <Termino slug="staking">staking</Termino>. El 19 de diciembre de 2026 pagaba{" "}
-            <Anotacion tipo="circle" junta animar={false}>entre un 3,1 y un 3,3 % al año</Anotacion>, según a quién votes. Había 27.190 millones de TRX
+            <strong>entre un 3,1 y un 3,3 % al año</strong>, según a quién votes. Había 27.190 millones de TRX
             bloqueados, el 28,6 % de todos.
           </p>
           <p>
-            <SimboloEstudio tipo="flecha" color="azul" margen giro={40} semilla={5} animar={false} />
             De dónde sale importa.{" "}
-            <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Ese rendimiento se paga con TRX nuevos</Anotacion>: 136 por bloque, unos 3,9 millones al día. Con
+            Ese rendimiento se paga con TRX nuevos: 136 por bloque, unos 3,9 millones al día. Con
             números: 10.000 TRX al 3,2 % son 320 TRX en un año, unos 85 € al precio de hoy. Quien no bloquea no
             cobra nada y ve cómo su parte del total se reduce. Y si el precio cae un 10 %, pierdes tres veces lo
             que has cobrado.
@@ -361,7 +353,6 @@ export default async function TronPage() {
         </div>
         <PanelDatos
           color="amarillo"
-          icono={<Flame size={20} strokeWidth={2.6} />}
           rotulo="Desde 2018"
           titulo="Más quemado que creado, en el total"
         >
@@ -378,12 +369,12 @@ export default async function TronPage() {
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             Pero el último año cuenta otra historia.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El 18 de diciembre de 2025 había 94.684 millones de TRX; un año después, 95.095 millones.</Anotacion>{" "}
+            <strong>El 18 de diciembre de 2025 había 94.684 millones de TRX; un año después, 95.095 millones.</strong>{" "}
             Son 411 millones más, un 0,43 %. El 18 de diciembre de 2026 se crearon 3,92 millones y se quemaron 2,21.
             Un año antes se quemaban 3,56 millones al día.
           </p>
           <p>
-            ¿Qué cambió? La rebaja de la energía de agosto de 2025. <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>Al costar la mitad, cada envío quema la mitad.</Anotacion> Los
+            ¿Qué cambió? La rebaja de la energía de agosto de 2025. Al costar la mitad, cada envío quema la mitad. Los
             usuarios ganaron comisiones más bajas, y TRX perdió el argumento de que su cantidad baja sola.
           </p>
         </div>
@@ -405,7 +396,7 @@ export default async function TronPage() {
         <div className="gbc-body">
           <p>
             En TRON no hay <Termino slug="minero">mineros</Termino>. Los bloques los producen, por turnos,{" "}
-            <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta retraso={200}>27 participantes</Anotacion> llamados superrepresentantes. Se eligen con los votos de quienes
+            <strong>27 participantes</strong> llamados superrepresentantes. Se eligen con los votos de quienes
             tienen TRX bloqueados, y la lista se revisa cada seis horas. Es una variante de la{" "}
             <Termino slug="prueba-de-participacion">prueba de participación</Termino>.
           </p>
@@ -413,7 +404,7 @@ export default async function TronPage() {
             Veintisiete son muy pocos. En Ethereum hay cientos de miles de{" "}
             <Termino slug="validador">validadores</Termino>. Con 27 la red va rápida y los cambios se aprueban en
             días, como la rebaja de la energía. A cambio,{" "}
-            <Anotacion tipo="underline" color="var(--coral)" retraso={300}>basta con que voten a favor 18 para aprobar una propuesta</Anotacion>.
+            basta con que voten a favor 18 para aprobar una propuesta.
           </p>
           <p>
             Y los votos no se reparten igual. Los siete más votados suman el 48 %. Los dos primeros son Poloniex,
@@ -429,17 +420,16 @@ export default async function TronPage() {
           Votos: API de Tronscan, 19 de diciembre de 2026. Las 18 firmas: documentación oficial de TRON sobre el
           comité y las propuestas. Tronscan no deja capturar su web con un navegador automático.
         </p>
-        <Postit color="amarillo" giro={-1.5}>
-          <SimboloEstudio tipo="asterisco" color="naranja" className="postit-esquina" semilla={7} retraso={400} />
-          <div className="postit-titulo">El caso de la SEC, y cómo acabó</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">El caso de la SEC, y cómo acabó</div>
+          <div className="gbc-nota-cuerpo">
             <p>En marzo de 2023, el regulador de los mercados de Estados Unidos demandó a Sun y a sus empresas por
             vender TRX sin registrarlo e inflar su volumen con operaciones falsas, el{" "}
             <Termino slug="wash-trading">wash trading</Termino>. El 5 de marzo de 2026 la SEC presentó el acuerdo: una
             de las empresas, Rainberry, paga 10 millones de dólares sin admitir ni negar nada, y se retiran para
             siempre las acusaciones contra Sun y las fundaciones.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 7 ── */}
@@ -455,7 +445,7 @@ export default async function TronPage() {
           <p>
             Volvamos a tus 500 USDT. Hay algo sobre ellos que no tiene que ver con TRON y que te afecta más que
             cualquier detalle técnico.{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>El contrato del USDT permite a Tether congelar el saldo de cualquier dirección.</Anotacion> Lo hace a
+            El contrato del USDT permite a Tether congelar el saldo de cualquier dirección. Lo hace a
             petición de autoridades y por iniciativa propia.
           </p>
           <p>
@@ -475,17 +465,16 @@ export default async function TronPage() {
           <p>
             Tiene su lógica: TRON es también la red favorita de quien mueve dinero ilícito, según varias empresas
             de análisis. Pero el mecanismo es el mismo para todos.{" "}
-            <Anotacion tipo="underline" color="var(--coral)" retraso={300}>Si recibes USDT que venía de una dirección marcada, el congelado puedes ser tú.</Anotacion>
+            Si recibes USDT que venía de una dirección marcada, el congelado puedes ser tú.
           </p>
         </div>
-        <Postit color="coral" giro={1.5}>
-          <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">Antes de aceptar un pago en USDT por TRC-20</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">Antes de aceptar un pago en USDT por TRC-20</div>
+          <div className="gbc-nota-cuerpo">
             <p>Pregúntate de dónde viene y cómo vas a convertirlo en euros. Si la respuesta es «ya veré», el
             problema no lo tiene quien te paga: lo tienes tú.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 8 ── */}
@@ -503,7 +492,7 @@ export default async function TronPage() {
             emite una stablecoin, y Tether no la ha pedido. Las plataformas autorizadas lo fueron retirando, y el 1
             de julio de 2026, al acabar el plazo de transición, dejaron de ofrecerlo. El 19 de diciembre, Bitvavo y
             Bit2Me no tenían mercado de USDT con euros. Tenerlo en tu <Termino slug="wallet">cartera</Termino> no
-            está prohibido; <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>lo difícil es convertirlo en euros por una vía regulada.</Anotacion>
+            está prohibido; <strong>lo difícil es convertirlo en euros por una vía regulada.</strong>
           </p>
           <p>
             <strong>TRX sí se compra con euros:</strong> lo tenían Kraken, Bitvavo y Bit2Me. Bitvavo cobra 1,6 TRX,
@@ -540,23 +529,23 @@ export default async function TronPage() {
       >
         <ol className="tron-errores">
           <li>
-            <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1}>Tener USDT y cero TRX.</Anotacion></strong>
+            <strong>Tener USDT y cero TRX.</strong>
             <p>Es el más frecuente. Recibes USDT en una cartera nueva y no puedes moverlos, porque la comisión se
-            paga en TRX y no tienes. <SimboloEstudio tipo="check" color="menta" className="tron-error-check" semilla={4} animar={false} />Necesitas que alguien te envíe unos 15 TRX antes.</p>
+            paga en TRX y no tienes. Necesitas que alguien te envíe unos 15 TRX antes.</p>
           </li>
           <li>
-            <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={250}>Equivocarte de red.</Anotacion></strong>
+            <strong>Equivocarte de red.</strong>
             <p>Las direcciones de TRON empiezan por T. Las de Ethereum, por 0x. Un exchange que espera USDT por una
-            red no lo ve si llega por otra. <SimboloEstudio tipo="check" color="menta" className="tron-error-check" semilla={6} animar={false} />Elige la red en el origen y en el destino, y comprueba que coinciden.</p>
+            red no lo ve si llega por otra. Elige la red en el origen y en el destino, y comprueba que coinciden.</p>
           </li>
           <li>
-            <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} animar={false}>Copiar la dirección del historial.</Anotacion></strong>
+            <strong>Copiar la dirección del historial.</strong>
             <p>Hay estafadores que te envían cantidades mínimas desde una dirección que se parece a una que usas. Es
             el <Termino slug="envenenamiento-de-direcciones">envenenamiento de direcciones</Termino>, y TRON es su
-            terreno preferido. <SimboloEstudio tipo="check" color="menta" className="tron-error-check" semilla={8} animar={false} />Copia siempre la dirección de su origen, nunca del historial.</p>
+            terreno preferido. Copia siempre la dirección de su origen, nunca del historial.</p>
           </li>
           <li>
-            <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} animar={false}>No hacer un envío de prueba.</Anotacion></strong>
+            <strong>No hacer un envío de prueba.</strong>
             <p>Como el coste es fijo, enviar primero 5 USDT cuesta lo mismo que enviar 5.000. Es el seguro más barato
             que existe contra los tres errores anteriores.</p>
           </li>
@@ -573,16 +562,14 @@ export default async function TronPage() {
         enUnaLinea="TRON depende de un solo uso, el USDT, y de una persona; está en pocas manos, su moneda ya no baja de cantidad y su dinero se puede congelar."
       >
         <div className="gbc-body">
-          <Llave color="azul" semilla={9}>
           <ul>
-            <li><strong>Depende de un solo uso.</strong> El valor de la red es mover USDT. <Anotacion tipo="underline" color="var(--coral)" retraso={200}>Si Tether prioriza otra red o lanza la suya, TRON pierde su razón de ser.</Anotacion></li>
+            <li><strong>Depende de un solo uso.</strong> El valor de la red es mover USDT. Si Tether prioriza otra red o lanza la suya, TRON pierde su razón de ser.</li>
             <li><strong>Depende de una persona.</strong> Pocas redes grandes están tan asociadas a su fundador, y pocas figuras han acumulado tantas polémicas.</li>
             <li><strong>Está concentrada.</strong> 27 productores de bloques, y siete reúnen casi la mitad de los votos. Rápido, y fácil de presionar.</li>
             <li><strong>Su reputación pesa.</strong> Ser una red muy usada para dinero ilícito atrae a reguladores y bancos, y pone tu USDT al alcance de una congelación.</li>
             <li><strong>Ya no es deflacionaria.</strong> En el último año hay un 0,43 % más de TRX. Si la red se usa menos, se quemará aún menos.</li>
             <li><strong>El precio.</strong> TRX está un 34 % por debajo de su <Termino slug="ath">máximo histórico</Termino>, de diciembre de 2024, y su <Termino slug="volatilidad">volatilidad</Termino> es la de cualquier criptomoneda.</li>
           </ul>
-          </Llave>
         </div>
         <p className="gbc-fuente">Precio y máximo: CoinGecko, 19 de diciembre de 2026.</p>
         <DisclaimerRiesgo variante="general" />

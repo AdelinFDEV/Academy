@@ -1,7 +1,4 @@
-/* Guía «Qué es Chainlink». Prefijo: link-. Lo común está en ../guias.css.
-   Estilo «Cuaderno de estudio» (ESTILO.md): papel sobre lavanda, color cielo de Guías.
-   Las cajas (PanelDatos, Practica, GuiaSeccion) las pone guias.css: aquí solo
-   se coloca lo de dentro. */
+/* Guía «Qué es Chainlink». Prefijo: link-. Lo común está en ../guias.css.*/
 
 /* ── El recorrido de un precio, en cinco pasos, dentro de un PanelDatos ── */
 .link-pasos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
@@ -10,7 +7,6 @@
   padding: 16px 18px 16px 64px;
   border-radius: 18px;
   background: var(--c-s);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o));
 }
 .link-pasos li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .link-pasos span {
@@ -23,7 +19,6 @@
   height: 34px;
   border-radius: 50%;
   background: var(--c);
-  box-shadow: 0 4px 0 var(--c-o);
   font-family: var(--letra-titular);
   font-size: 17px;
   font-weight: 800;
@@ -32,12 +27,12 @@
 .link-pasos h3 { margin: 4px 0 6px; font-family: var(--letra-titular); font-size: 18px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
 .link-pasos p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
 
-/* ── Simulador de la mediana. La mesa de trabajo la pone <Practica>. ── */
+/* ── Simulador de la mediana. El marco lo pone <Practica>. ── */
 .link-sim { display: grid; gap: 0; }
 /* La pista, a mano. */
-.link-sim-ayuda { margin: 0 0 18px; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
+.link-sim-ayuda { margin: 0 0 18px; font-family: var(--letra-texto); font-size: 17px; font-weight: 600; line-height: 1.5; color: #fff; }
 
-/* Los siete nodos son teclas: blanca si es honesto, coral si miente. */
+/* Los siete nodos son botones: blanca si es honesto, coral si miente. */
 .link-sim-nodos { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px 10px; }
 .link-sim .link-nodo {
   flex-direction: column;
@@ -48,9 +43,9 @@
   text-transform: none;
   letter-spacing: 0;
 }
-.link-nodo span { font-size: 11px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.link-nodo span { font-size: 15px; font-weight: 800; color: var(--tinta-2); }
 .link-nodo strong { font-family: var(--letra-titular); font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.link-nodo small { padding: 2px 7px; border-radius: 7px; background: var(--menta-s); color: var(--menta-o); font-size: 11px; font-weight: 900; }
+.link-nodo small { padding: 2px 7px; border-radius: 7px; background: var(--menta-s); color: var(--menta-o); font-size: 15px; font-weight: 800; }
 .link-nodo.is-miente span { color: #fff; }
 .link-nodo.is-miente small { background: var(--coral-o); color: #fff; }
 
@@ -62,17 +57,17 @@
   padding: 16px 18px;
   border-radius: 18px;
   background: var(--papel);
-  box-shadow: 0 4px 0 var(--gris-o);
+  box-shadow: inset 0 0 0 1px var(--linea);
   transition: background-color 0.25s, box-shadow 0.25s;
 }
-.link-sim-resultado span { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.link-sim-resultado span { font-size: 15px; font-weight: 800; color: var(--tinta-2); }
 .link-sim-resultado strong { font-family: var(--letra-titular); font-size: 30px; font-weight: 800; line-height: 1.05; color: var(--tinta); font-variant-numeric: tabular-nums; }
-.link-sim-resultado small { font-size: 13px; font-weight: 800; color: var(--tinta-2); }
-.link-sim-resultado .es-bien { background: var(--menta-s); box-shadow: 0 4px 0 var(--menta-o); }
+.link-sim-resultado small { font-size: 15px; font-weight: 800; color: var(--tinta-2); }
+.link-sim-resultado .es-bien { background: var(--menta-s); }
 .link-sim-resultado .es-bien span,
 .link-sim-resultado .es-bien strong,
 .link-sim-resultado .es-bien small { color: var(--menta-o); }
-.link-sim-resultado .es-roto { background: var(--coral-s); box-shadow: 0 4px 0 var(--coral-o); }
+.link-sim-resultado .es-roto { background: var(--coral-s); }
 .link-sim-resultado .es-roto span,
 .link-sim-resultado .es-roto strong,
 .link-sim-resultado .es-roto small { color: var(--coral-o); }
@@ -89,9 +84,8 @@
   padding: 10px 14px;
   border-radius: 14px;
   background: var(--c-s);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s));
 }
-.link-barra-nombre { font-size: 14px; font-weight: 800; color: var(--tinta); }
+.link-barra-nombre { font-size: 15px; font-weight: 800; color: var(--tinta); }
 .link-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
 .link-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
 .link-barras strong { min-width: 5.6em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
@@ -102,7 +96,6 @@
   padding: 18px 20px;
   border-radius: 18px;
   background: var(--c-s);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o));
 }
 .link-ideas p { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.65; color: var(--tinta); }
 .link-ideas .link-idea-mal {
@@ -113,8 +106,6 @@
   line-height: 1.3;
   color: var(--tinta);
 }
-/* Delante de lo que sí es verdad, su check. */
-.link-idea-check { --se-tam: 1.15em; margin-right: 0.25em; vertical-align: -0.22em; }
 
 /* ── Preguntas frecuentes: cada pregunta, un h3 con aire encima ── */
 .link-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }

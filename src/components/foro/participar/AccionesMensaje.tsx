@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BadgeCheck, CornerDownRight, Flag, Pencil, Trash2 } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import Boton from "@/components/foro/Boton";
 import { pedirForo } from "@/components/foro/pedir";
 import { LIMITES, MOTIVOS_REPORTE, type MotivoReporteId } from "@/lib/foro/limites";
 import { sonar } from "@/lib/sonidos";
@@ -126,35 +126,34 @@ export default function AccionesMensaje({
     <div className="fp-acciones">
       <div className="fp-fila">
         {respuestaId && !hiloCerrado && (
-          <Tecla color="blanca" tamano="peq" className="fp-accion" aria-expanded={panel === "replicar"} onClick={() => abrir("replicar")}>
+          <Boton tono="texto" tamano="peq" aria-expanded={panel === "replicar"} onClick={() => abrir("replicar")}>
             <CornerDownRight size={15} strokeWidth={2.6} aria-hidden="true" /> Replicar
-          </Tecla>
+          </Boton>
         )}
         {esRespuesta && !esGanadora && !hiloCerrado && mio.esAutorDeLaPregunta && !esMio && (
-          <Tecla color="menta" tamano="peq" className="fp-accion" aria-expanded={panel === "ganadora"} onClick={() => abrir("ganadora")}>
+          <Boton tono="verde" tamano="peq" aria-expanded={panel === "ganadora"} onClick={() => abrir("ganadora")}>
             <BadgeCheck size={15} strokeWidth={2.6} aria-hidden="true" /> Elegir como respuesta
-          </Tecla>
+          </Boton>
         )}
         {!esMio && (
-          <Tecla color="blanca" tamano="peq" className="fp-accion" disabled={yaReportado} aria-expanded={panel === "reportar"} onClick={() => abrir("reportar")}>
+          <Boton tono="texto" tamano="peq" disabled={yaReportado} aria-expanded={panel === "reportar"} onClick={() => abrir("reportar")}>
             <Flag size={14} strokeWidth={2.6} aria-hidden="true" /> {yaReportado ? "Reportado" : "Reportar"}
-          </Tecla>
+          </Boton>
         )}
         {editable && (
-          <Tecla
-            color="blanca"
+          <Boton
+            tono="texto"
             tamano="peq"
-            className="fp-accion"
             aria-expanded={panel === "editar"}
             onClick={() => { setNuevoTexto(texto); setNuevoTitulo(titulo ?? ""); abrir("editar"); }}
           >
             <Pencil size={14} strokeWidth={2.6} aria-hidden="true" /> Editar
-          </Tecla>
+          </Boton>
         )}
         {esMio && !esGanadora && (
-          <Tecla color="coral" tamano="peq" className="fp-accion" aria-expanded={panel === "borrar"} onClick={() => abrir("borrar")}>
+          <Boton tono="texto" tamano="peq" aria-expanded={panel === "borrar"} onClick={() => abrir("borrar")}>
             <Trash2 size={14} strokeWidth={2.6} aria-hidden="true" /> Borrar
-          </Tecla>
+          </Boton>
         )}
       </div>
 
@@ -173,7 +172,7 @@ export default function AccionesMensaje({
           <EditorForo
             valor={nuevoTexto}
             cambiar={setNuevoTexto}
-            etiqueta={<>Texto <small>— puedes editarlo durante {LIMITES.minutosParaEditar} minutos desde que lo publicaste</small></>}
+            etiqueta={<>Texto <small>Puedes editarlo durante {LIMITES.minutosParaEditar} minutos desde que lo publicaste</small></>}
             filas={respuestaId ? 5 : 9}
             maximo={LIMITES.pregunta.max * 2}
             bloqueado={enviando}
@@ -181,15 +180,14 @@ export default function AccionesMensaje({
             titulo={respuestaId ? undefined : nuevoTitulo}
           />
           <div className="fp-fila">
-            <Tecla
-              color="coral"
+            <Boton
               tamano="peq"
               disabled={enviando || nuevoTexto.trim() === "" || (nuevoTexto.trim() === texto.trim() && nuevoTitulo.trim() === (titulo ?? "").trim())}
               onClick={guardarEdicion}
             >
               {enviando ? "Guardando…" : "Guardar cambios"}
-            </Tecla>
-            <Tecla color="blanca" tamano="peq" disabled={enviando} onClick={cerrar}>Cancelar</Tecla>
+            </Boton>
+            <Boton tono="linea" tamano="peq" disabled={enviando} onClick={cerrar}>Cancelar</Boton>
           </div>
         </div>
       )}
@@ -201,10 +199,10 @@ export default function AccionesMensaje({
             cambiarla después.
           </p>
           <div className="fp-fila">
-            <Tecla color="menta" tamano="peq" disabled={enviando} onClick={elegir}>
+            <Boton tono="verde" tamano="peq" disabled={enviando} onClick={elegir}>
               {enviando ? "Guardando…" : "Sí, es la respuesta"}
-            </Tecla>
-            <Tecla color="blanca" tamano="peq" disabled={enviando} onClick={cerrar}>Cancelar</Tecla>
+            </Boton>
+            <Boton tono="linea" tamano="peq" disabled={enviando} onClick={cerrar}>Cancelar</Boton>
           </div>
         </div>
       )}
@@ -222,10 +220,10 @@ export default function AccionesMensaje({
             <textarea value={detalle} onChange={(e) => setDetalle(e.target.value)} rows={2} maxLength={500} />
           </label>
           <div className="fp-fila">
-            <Tecla color="coral" tamano="peq" disabled={enviando} onClick={reportar}>
+            <Boton tono="coral" tamano="peq" disabled={enviando} onClick={reportar}>
               {enviando ? "Enviando…" : "Enviar reporte"}
-            </Tecla>
-            <Tecla color="blanca" tamano="peq" disabled={enviando} onClick={cerrar}>Cancelar</Tecla>
+            </Boton>
+            <Boton tono="linea" tamano="peq" disabled={enviando} onClick={cerrar}>Cancelar</Boton>
           </div>
         </div>
       )}
@@ -234,10 +232,10 @@ export default function AccionesMensaje({
         <div className="fp-panel">
           <p>{respuestaId ? "Vas a borrar este mensaje." : "Vas a borrar tu pregunta."} No se puede deshacer.</p>
           <div className="fp-fila">
-            <Tecla color="coral" tamano="peq" disabled={enviando} onClick={borrar}>
+            <Boton tono="coral" tamano="peq" disabled={enviando} onClick={borrar}>
               {enviando ? "Borrando…" : "Borrar"}
-            </Tecla>
-            <Tecla color="blanca" tamano="peq" disabled={enviando} onClick={cerrar}>Cancelar</Tecla>
+            </Boton>
+            <Boton tono="linea" tamano="peq" disabled={enviando} onClick={cerrar}>Cancelar</Boton>
           </div>
         </div>
       )}

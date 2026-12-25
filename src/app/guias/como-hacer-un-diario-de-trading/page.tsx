@@ -12,9 +12,7 @@ import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import GuideDiarioCalc from "./GuideDiarioCalc";
 import GuideDiarioQuiz from "./GuideDiarioQuiz";
 import GuiaDiarioCta, { type EstadoLector } from "./GuiaDiarioCta";
@@ -194,15 +192,13 @@ export default async function DiarioTradingGuidePage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  const [profileResult, likesResult, savedResult, sharesResult] = await Promise.all([
+  const [profileResult, savedResult] = await Promise.all([
     user
       ? supabase.from("profiles").select("full_name, role").eq("id", user.id).single()
       : Promise.resolve({ data: null }),
-    supabase.from("guide_likes").select("id", { count: "exact", head: true }).eq("guide_slug", SLUG),
     user
       ? supabase.from("guide_saves").select("id").eq("guide_slug", SLUG).eq("user_id", user.id).maybeSingle()
       : Promise.resolve({ data: null }),
-    supabase.from("guide_shares").select("id", { count: "exact", head: true }).eq("guide_slug", SLUG),
   ]);
 
   const profileData = profileResult.data;
@@ -220,9 +216,7 @@ export default async function DiarioTradingGuidePage() {
       .from("guide_likes").select("id").eq("guide_slug", SLUG).eq("user_id", user.id).maybeSingle();
     initialLiked = !!likeRow;
   }
-  const initialLikes = (likesResult as { count?: number | null }).count ?? 0;
   const initialSaved = !!(savedResult as { data?: unknown }).data;
-  const initialShares = (sharesResult as { count?: number | null }).count ?? 0;
 
   return (
     <div className="gbc-wrap">
@@ -230,16 +224,15 @@ export default async function DiarioTradingGuidePage() {
 
       <SiteNav user={!!user} isPremium={isPremium} userName={user ? userName : undefined} isAdmin={isAdmin} />
 
-      <GuiaIndice slug={SLUG} secciones={SECTIONS} />
 
       {/* Hero */}
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
-          Cómo hacer un diario de trading<br />
-          <span className="gbc-hero-gold">Qué apuntar, qué cifras mirar y cómo revisarlo.</span>
+          Cómo hacer un diario de trading:<br />
+          <span className="gbc-hero-gold">qué apuntar, qué cifras mirar y cómo revisarlo.</span>
         </h1>
         <p className="gbc-hero-desc">
-          <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Un diario de trading es la diferencia entre creer que operas bien y saberlo.</Anotacion> Aquí tienes cómo hacer un
+          <strong>Un diario de trading es la diferencia entre creer que operas bien y saberlo.</strong> Aquí tienes cómo hacer un
           diario de trading desde cero: los campos que lleva cada operación, las cuatro cifras que dicen si tu
           método gana dinero, cómo apuntar las emociones y la rutina para revisarlo. Sirve igual con un cuaderno,
           con un Excel o con una herramienta.
@@ -247,6 +240,8 @@ export default async function DiarioTradingGuidePage() {
         <GuideHeroStats stats={HERO_STATS} />
         <GuiaDiarioCta variante="aviso" estado={lector} precio={precio} />
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECTIONS} />
 
       {/* ── LA RESPUESTA CORTA ── */}
       <GuiaSeccion
@@ -258,7 +253,6 @@ export default async function DiarioTradingGuidePage() {
       >
           <div className="gbc-body">
             <p>
-              <SimboloEstudio tipo="estrella" color="naranja" margen semilla={12} retraso={200} />
               Si solo tienes un minuto, esto es cómo hacer un diario de trading que sirva. El resto de la guía
               desarrolla cada paso con ejemplos y una calculadora.
             </p>
@@ -285,31 +279,30 @@ export default async function DiarioTradingGuidePage() {
       >
           <div className="gbc-body">
             <p>
-              <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Un <Link href="/glosario/diario-de-trading">diario de trading</Link> es el registro de todas tus
-              operaciones</Anotacion>: qué hiciste, cuánto arriesgaste, cómo salió y por qué entraste. En inglés se le llama{" "}
+              Un <Link href="/glosario/diario-de-trading">diario de trading</Link> es el registro de todas tus
+              operaciones: qué hiciste, cuánto arriesgaste, cómo salió y por qué entraste. En inglés se le llama{" "}
               <em>trading journal</em>. No es un cuaderno de ideas ni una lista de lo que piensas comprar: es lo
               que ya hiciste, con sus números.
             </p>
             <p>
-              <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Sirve porque la memoria es un mal contable.</Anotacion> Recuerda con detalle la operación que salió bien y
+              <strong>Sirve porque la memoria es un mal contable.</strong> Recuerda con detalle la operación que salió bien y
               difumina las cinco que salieron mal. Por eso casi todo el mundo cree que opera mejor de lo que opera,
               y por eso tanta gente cambia de estrategia sin saber si la anterior funcionaba.
             </p>
             <p>
               Un diario contesta tres preguntas que de memoria no se pueden contestar. ¿Gano dinero por método o por
               suerte? ¿Dónde se me va? ¿Cumplo las reglas que me pongo? Para eso hace falta apuntar cada operación,{" "}
-              <Anotacion tipo="circle" junta animar={false}>también las malas</Anotacion>, durante el tiempo suficiente.
+              <strong>también las malas</strong>, durante el tiempo suficiente.
             </p>
           </div>
 
-          <Postit color="amarillo" giro={-1.5}>
-            <SimboloEstudio tipo="estrella" color="naranja" className="postit-esquina" semilla={6} retraso={400} />
-            <div className="postit-titulo">La idea en una frase</div>
-            <div className="postit-cuerpo">
+          <GuiaNota color="amarillo">
+            <div className="gbc-nota-titulo">La idea en una frase</div>
+            <div className="gbc-nota-cuerpo">
               <p>Tu <Link href="/glosario/plan-de-trading">plan de trading</Link> dice lo que vas a hacer. El
-              diario dice lo que hiciste. <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>La distancia entre los dos es lo que tienes que corregir.</Anotacion></p>
+              diario dice lo que hiciste. La distancia entre los dos es lo que tienes que corregir.</p>
             </div>
-          </Postit>
+          </GuiaNota>
       </GuiaSeccion>
 
       {/* ── SECCIÓN 2: QUÉ APUNTAR ── */}
@@ -324,8 +317,8 @@ export default async function DiarioTradingGuidePage() {
           <div className="gbc-body">
             <p>
               La plantilla es la parte central de cómo hacer un diario de trading. Tiene dos momentos: lo que
-              apuntas antes de entrar y lo que apuntas al salir. Lo primero es tu plan para esa operación; lo segundo, lo que pasó. <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>Si solo rellenas lo segundo,
-              tienes una lista de resultados, no un diario.</Anotacion>
+              apuntas antes de entrar y lo que apuntas al salir. Lo primero es tu plan para esa operación; lo segundo, lo que pasó. Si solo rellenas lo segundo,
+              tienes una lista de resultados, no un diario.
             </p>
           </div>
 
@@ -350,28 +343,27 @@ export default async function DiarioTradingGuidePage() {
 
           <div className="gbc-body" style={{ marginTop: 28 }}>
             <p>
-              Tres campos merecen una explicación. <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>El stop-loss es lo que convierte una operación en un riesgo
-              medible</Anotacion>: sin él no sabes cuánto podías perder. El tamaño importa
+              Tres campos merecen una explicación. El stop-loss es lo que convierte una operación en un riesgo
+              medible: sin él no sabes cuánto podías perder. El tamaño importa
               porque el mismo acierto con el doble de dinero es el doble de riesgo; el{" "}
               <Link href="/glosario/tamano-de-posicion">tamaño de posición</Link> se decide a partir del stop, no al
-              revés. Y <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>la columna «¿seguiste el plan?» es la que más enseña a medio plazo</Anotacion>: separa las pérdidas que
+              revés. Y <strong>la columna «¿seguiste el plan?» es la que más enseña a medio plazo</strong>: separa las pérdidas que
               forman parte de tu método de las que te has buscado tú.
             </p>
           </div>
 
-          <Postit color="menta" giro={1.5}>
-            <SimboloEstudio tipo="check" color="menta" className="postit-esquina" retraso={300} />
-            <div className="postit-titulo">Un ejemplo apuntado</div>
-            <div className="postit-cuerpo">
+          <GuiaNota color="menta">
+            <div className="gbc-nota-titulo">Un ejemplo apuntado</div>
+            <div className="gbc-nota-cuerpo">
               <p>Así se ve en la práctica cómo hacer un diario de trading: una operación inventada, apuntada de
               principio a fin.</p>
               <p>Antes de entrar: BTC/USDT long en 4 horas. Entrada a 60.000, stop a 58.800 y objetivo a 63.600.
               Posición de 1.000 €, con 20 € de riesgo: el 1 % de una cuenta de 2.000 €. Estrategia: ruptura de
               rango. Motivo: «rompe el máximo de la semana con volumen». Ánimo: tranquilo.</p>
-              <p>Al salir: 63.000, por un objetivo ajustado a mano. Resultado: +50 €, es decir, <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} junta animar={false}>+2,5 R</Anotacion>. Plan
+              <p>Al salir: 63.000, por un objetivo ajustado a mano. Resultado: +50 €, es decir, <strong>+2,5 R</strong>. Plan
               cumplido: sí. Nota: «moví el objetivo antes de tiempo por miedo; dejé 10 € en la mesa».</p>
             </div>
-          </Postit>
+          </GuiaNota>
       </GuiaSeccion>
 
       {/* ── SECCIÓN 3: LAS CIFRAS ── */}
@@ -385,9 +377,9 @@ export default async function DiarioTradingGuidePage() {
       >
           <div className="gbc-body">
             <p>
-              Saber cómo hacer un diario de trading incluye saber qué medir con él. <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>Con treinta o cuarenta
-              operaciones apuntadas</Anotacion>, el diario empieza a dar cifras con sentido. Hay muchas posibles, pero cuatro
-              deciden casi todo, y <Anotacion tipo="circle" junta retraso={300}>se leen juntas</Anotacion>.
+              Saber cómo hacer un diario de trading incluye saber qué medir con él. Con treinta o cuarenta
+              operaciones apuntadas, el diario empieza a dar cifras con sentido. Hay muchas posibles, pero cuatro
+              deciden casi todo, y <strong>se leen juntas</strong>.
             </p>
             <p>
               <strong>1. El <Link href="/glosario/win-rate">win rate</Link></strong>: qué parte de tus operaciones
@@ -399,8 +391,8 @@ export default async function DiarioTradingGuidePage() {
               anteriores en una sola cifra: lo que deja de media cada operación.
             </p>
             <p>
-              <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={200}>El error más común es mirar solo la primera.</Anotacion> Un 70 % de acierto suena bien, pero <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>si ganas 20 € cuando
-              aciertas y pierdes 80 € cuando fallas, cada diez operaciones pierdes 100 €</Anotacion>. Al revés, con un 35 % se
+              El error más común es mirar solo la primera. Un 70 % de acierto suena bien, pero si ganas 20 € cuando
+              aciertas y pierdes 80 € cuando fallas, cada diez operaciones pierdes 100 €. Al revés, con un 35 % se
               gana dinero si cada ganadora triplica a cada perdedora. Pruébalo con tus números:
             </p>
           </div>
@@ -430,8 +422,8 @@ export default async function DiarioTradingGuidePage() {
           <div className="gbc-body">
             <p>
               Casi todo lo que se explica sobre cómo hacer un diario de trading se queda en los números. Es una
-              pena, porque <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>las decisiones que
-              más dinero cuestan casi nunca son técnicas.</Anotacion> Son entrar justo después de una pérdida para recuperarla,
+              pena, porque <strong>las decisiones que
+              más dinero cuestan casi nunca son técnicas.</strong> Son entrar justo después de una pérdida para recuperarla,
               subir el tamaño tras una racha buena o cerrar una ganadora por miedo a que se dé la vuelta.
             </p>
             <p>
@@ -444,18 +436,17 @@ export default async function DiarioTradingGuidePage() {
             <p>
               Basta con una palabra por operación o por día: tranquilo, eufórico, cansado, con ganas de recuperar.
               Al cabo de un mes, cruza esa columna con el resultado. Si tus operaciones «con ganas de recuperar»
-              pierden de media, ya tienes una regla: <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>después de una pérdida, se espera.</Anotacion>
+              pierden de media, ya tienes una regla: después de una pérdida, se espera.
             </p>
           </div>
 
-          <Postit color="coral" giro={1.5}>
-            <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
-            <div className="postit-titulo">Una regla que sale casi siempre del diario</div>
-            <div className="postit-cuerpo">
-              <p><Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Tras dos pérdidas seguidas, se cierra la plataforma hasta el día siguiente.</Anotacion> Es la regla que más
+          <GuiaNota color="coral">
+            <div className="gbc-nota-titulo">Una regla que sale casi siempre del diario</div>
+            <div className="gbc-nota-cuerpo">
+              <p>Tras dos pérdidas seguidas, se cierra la plataforma hasta el día siguiente. Es la regla que más
               gente acaba escribiendo cuando cruza sus emociones con sus resultados, y la que más dinero ahorra.</p>
             </div>
-          </Postit>
+          </GuiaNota>
       </GuiaSeccion>
 
       {/* ── SECCIÓN 5: REVISAR ── */}
@@ -469,7 +460,7 @@ export default async function DiarioTradingGuidePage() {
       >
           <div className="gbc-body">
             <p>
-              <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Un diario que no se lee es un archivo.</Anotacion> Saber cómo hacer un diario de trading es la mitad; la otra
+              <strong>Un diario que no se lee es un archivo.</strong> Saber cómo hacer un diario de trading es la mitad; la otra
               mitad es revisarlo, y funciona mejor con un calendario fijo que cuando apetece.
             </p>
           </div>
@@ -485,7 +476,7 @@ export default async function DiarioTradingGuidePage() {
 
           <div className="gbc-body" style={{ marginTop: 28 }}>
             <p>
-              El objetivo de cada revisión es <Anotacion tipo="underline" color="var(--menta)" grosor={2} retraso={200}>salir con una sola decisión concreta, no con diez</Anotacion>. «Dejo de operar
+              El objetivo de cada revisión es salir con una sola decisión concreta, no con diez. «Dejo de operar
               rupturas los lunes», «bajo el riesgo al 0,5 % hasta volver al máximo», «no entro sin escribir el
               motivo». Una cada vez, y la siguiente revisión dice si funcionó.
             </p>
@@ -502,12 +493,10 @@ export default async function DiarioTradingGuidePage() {
         enUnaLinea="Los fallos que vuelven inútil un diario tienen arreglo, y casi todos cuestan menos de un minuto al día."
       >
           <div className="gbc-body">
-            <p><SimboloEstudio tipo="exclamacion" color="coral" margen semilla={7} />Seis fallos muy comunes, incluso en quien ya sabe cómo hacer un diario de trading. Todos tienen
+            <p>Seis fallos muy comunes, incluso en quien ya sabe cómo hacer un diario de trading. Todos tienen
             arreglo, y casi todos cuestan menos de un minuto al día.</p>
           </div>
-          <div className="gbc-fc-section" style={{ padding: 0 }}>
-            <GuideFlipCards cards={ERRORES} tipo="riesgo" />
-          </div>
+          <GuideFlipCards cards={ERRORES} tipo="riesgo" />
       </GuiaSeccion>
 
       {/* ── SECCIÓN 7: DÓNDE LLEVARLO ── */}
@@ -521,8 +510,8 @@ export default async function DiarioTradingGuidePage() {
       >
           <div className="gbc-body">
             <p>
-              La última decisión sobre cómo hacer un diario de trading es dónde llevarlo. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El mejor sitio es el que
-              vas a usar todos los días.</Anotacion> Las tres opciones
+              La última decisión sobre cómo hacer un diario de trading es dónde llevarlo. <strong>El mejor sitio es el que
+              vas a usar todos los días.</strong> Las tres opciones
               funcionan; cambian el trabajo que te cuesta y lo que te cuentan.
             </p>
           </div>
@@ -550,8 +539,8 @@ export default async function DiarioTradingGuidePage() {
               Si empiezas, una hoja de cálculo con los campos de la sección 2 es suficiente. Si prefieres no montar
               nada, el <Link href="/herramientas/diario">Diario de Trading</Link> de la academia hace estas cuentas
               solo, cruza tu ánimo con tus resultados y no se conecta a ningún{" "}
-              <Link href="/glosario/exchange">exchange</Link>: las operaciones las apuntas tú. <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Lo que importa no es
-              la herramienta, sino apuntar todas las operaciones durante el tiempo suficiente.</Anotacion>
+              <Link href="/glosario/exchange">exchange</Link>: las operaciones las apuntas tú. Lo que importa no es
+              la herramienta, sino apuntar todas las operaciones durante el tiempo suficiente.
             </p>
           </div>
 
@@ -572,38 +561,33 @@ export default async function DiarioTradingGuidePage() {
             <p>
               Ninguna norma te obliga a llevar un diario de trading, pero en España casi todo lo que apuntas acaba
               haciendo falta en junio. Cada venta de una criptomoneda, y también cada cambio de una por otra,
-              produce una ganancia o una pérdida que se declara. Para calcularla, Hacienda exige <Anotacion tipo="circle" junta retraso={200}>el método FIFO</Anotacion>: lo
+              produce una ganancia o una pérdida que se declara. Para calcularla, Hacienda exige <strong>el método FIFO</strong>: lo
               primero que compraste es lo primero que vendes.
             </p>
             <p>
               Si tu plantilla guarda la fecha, la cantidad, el precio y la comisión de cada compra y cada venta,
-              tienes la materia prima de ese cálculo. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Lo que no sustituye es el histórico oficial que descargas del
-              exchange</Anotacion>: ese es el que respalda tus cifras si te las piden. La guía de{" "}
+              tienes la materia prima de ese cálculo. Lo que no sustituye es el histórico oficial que descargas del
+              exchange: ese es el que respalda tus cifras si te las piden. La guía de{" "}
               <Link href="/guias/fiscalidad-cripto-espana">fiscalidad cripto en España</Link> explica el cálculo
               entero, con un simulador FIFO.
             </p>
           </div>
 
-          <Postit color="amarillo" giro={-1.5}>
-            <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" semilla={4} retraso={300} />
-            <div className="postit-titulo">Un hábito que ahorra un susto</div>
-            <div className="postit-cuerpo">
+          <GuiaNota color="amarillo">
+            <div className="gbc-nota-titulo">Un hábito que ahorra un susto</div>
+            <div className="gbc-nota-cuerpo">
               <p>Una vez al trimestre, cuadra el total de operaciones de tu diario con el extracto del exchange. Si
               falta alguna, la encuentras en marzo, no la víspera de presentar la declaración.</p>
             </div>
-          </Postit>
+          </GuiaNota>
 
           <DisclaimerRiesgo variante="guia" />
       </GuiaSeccion>
 
       {/* ── GLOSARIO: FLASHCARDS ── */}
-      <section id="glosario" className="gbc-fc-section">
-        <div className="gbc-gc">
-          <div className="gbc-ey">Glosario</div>
-          <h2 className="gbc-title">Términos clave</h2>
-          <GuideFlipCards cards={GLOSSARY_CARDS} />
-        </div>
-      </section>
+      <GuiaSeccion id="glosario" n={10} color="lila" rotulo="Glosario" titulo="Términos clave">
+        <GuideFlipCards cards={GLOSSARY_CARDS} />
+      </GuiaSeccion>
 
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
@@ -623,10 +607,8 @@ export default async function DiarioTradingGuidePage() {
       <GuiaFinal slug={SLUG}>
         <GuideInteractions
               guideSlug={SLUG}
-              initialLikes={initialLikes}
               initialLiked={initialLiked}
               initialSaved={initialSaved}
-              initialShares={initialShares}
               isLoggedIn={isRegistered}
             />
       </GuiaFinal>

@@ -1,416 +1,65 @@
-/* ══════════════════════════════════════════════════════════════════════════
-   EL FORO — el ranking (/foro/ranking)
-   ══════════════════════════════════════════════════════════════════════════
+/* EL FORO: el ranking (/foro/ranking). Lo importa VistaRanking.tsx.
+   Prefijo: fr-. */
 
-   Lo importa `VistaRanking.tsx`. Prefijo: fr-.
-   Estilo «Cuaderno de estudio» desde el 17-11-2026. La pantalla va en el
-   amarillo de los logros (lo pasa el marco por `--cat`), con los puestos
-   como pegatinas (disenos/sistema.html §06): oro, cielo y naranja.
+/* ── Este mes ── El que motiva: en grande y en azul noche. */
+.fr-mes { margin-top: 2rem; padding: 2rem; border-radius: 22px; background: #1d1b33; color: #fff; }
+.fr-mes-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 1rem; }
+.fr-mes-cab span { color: #cbc5ef; }
+.fr-vacio { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; margin-top: 1.2rem; padding-top: 1.4rem; border-top: 1px solid #45416b; }
+.fr-vacio p { flex: 1 1 18rem; margin: 0; font-size: 1.2rem; }
+.fo-main .fr-mes a:focus-visible { outline-color: var(--amarillo); }
+.fr-podio { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.4rem 0 0; padding: 0; border-top: 1px solid #45416b; list-style: none; }
+.fr-podio li { display: grid; justify-items: center; gap: 0.2rem; min-width: 0; padding: 1.5rem 1rem 0.4rem; border-left: 1px solid #45416b; text-align: center; }
+.fr-podio li:first-child { border-left: 0; }
+.fr-podio-puesto { color: var(--amarillo); font-family: var(--letra-titular); font-size: 2.6rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.fr-podio .fo-foto { width: 96px; height: 96px; margin: 0.6rem 0; font-size: 2.4rem; }
+.fr-podio b { max-width: 100%; font-size: 1.25rem; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.fr-podio small { color: #cbc5ef; font-size: 1rem; }
+.fr-podio-puntos { font-weight: 800; }
 
-   · El podio: tres escalones de papel con su canto; encima de cada uno, la
-     foto con su pegatina y, en la peana, la cifra.
-   · Las tablas: hojas con su icono, y pegatinas en los tres primeros.
-   · Los niveles: una escalera de casillas como la racha del sistema. */
+/* ── Las listas ── */
+.fr-lista { margin: 1rem 0 0; padding: 0; list-style: none; }
+.fr-lista li { display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 0; border-top: 1px solid #d9d6ea; }
+.fr-mes .fr-lista li { border-color: #45416b; }
+.fr-puesto { width: 1.5em; color: #b8334b; font-family: var(--letra-titular); font-size: 1.3rem; font-weight: 800; }
+.fr-mes .fr-puesto { color: var(--amarillo); }
+.fr-quien { display: grid; flex: 1; min-width: 0; line-height: 1.25; }
+.fr-quien b { font-weight: 800; overflow-wrap: anywhere; }
+.fr-quien small { color: #5d5a75; font-size: 0.95rem; }
+.fr-mes .fr-quien small { color: #cbc5ef; }
+.fr-cifra { font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 
-.fr-cabecera { margin-bottom: 2.6rem; }
+.fr-siempre, .fr-niveles { margin-top: 2.8rem; }
+.fr-tablas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.2rem; border-top: 1px solid #d9d6ea; }
+.fr-tabla { min-width: 0; padding: 1.4rem 1.5rem 0; border-left: 1px solid #d9d6ea; }
+.fr-tabla:first-child { padding-left: 0; border-left: 0; }
+.fr-tabla:last-child { padding-right: 0; }
+.fr-tabla h3 { margin: 0; font-family: var(--letra-titular); font-size: 1.4rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
+.fr-tabla p { margin: 0.2rem 0 0; color: #5d5a75; }
+.fr-tabla .fr-nadie { margin-top: 1rem; color: #1d1b33; }
 
-/* El amarillo no se lee como letra sobre lavanda: las notas, en naranja. */
-.fr-nota,
-.fr-seccion-num { color: var(--naranja-o); }
+/* ── Los niveles ── */
+.fr-niveles ol { display: grid; grid-template-columns: repeat(4, 1fr); margin: 1.2rem 0 0; padding: 0; border-radius: 18px; background: #d9d5f3; list-style: none; }
+.fr-niveles li { padding: 1.4rem 1.5rem; border-left: 1px solid #b9b1e4; }
+.fr-niveles li:first-child { border-left: 0; }
+.fr-niveles b { display: block; color: #4735b5; font-family: var(--letra-titular); font-size: 1.5rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.035em; }
+.fr-niveles p { margin: 1.2rem 0 0; color: #4b4863; }
+.fr-niveles p a { color: #b8334b; font-weight: 800; }
 
-.fr-mes,
-.fr-niveles { margin-bottom: 3.4rem; }
-
-
-.fr-mes-rejilla {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: end;
-  gap: 2.4rem;
+@media (max-width: 859px) {
+  .fr-tablas { grid-template-columns: minmax(0, 1fr); }
+  .fr-tabla, .fr-tabla:first-child, .fr-tabla:last-child { padding: 1.3rem 0; border-left: 0; border-bottom: 1px solid #d9d6ea; }
 }
-
-/* ── El podio ── */
-
-.fr-podio {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: end;
-  gap: 0.9rem;
-  margin: 0;
-  padding: 1.5rem 0 0;
-  list-style: none;
-}
-
-.fr-escalon {
-  display: grid;
-  justify-items: center;
-  gap: 0.2rem;
-  min-width: 0;
-  text-align: center;
-  animation: fr-subir 0.7s var(--fo-muelle) both;
-}
-
-/* El segundo, a la izquierda del primero (en el HTML va detrás). */
-.fr-escalon--2 { order: -1; }
-
-.fr-escalon--1 { animation-delay: 0.1s; }
-.fr-escalon--2 { animation-delay: 0.25s; }
-.fr-escalon--3 { animation-delay: 0.4s; }
-
-@keyframes fr-subir {
-  from { opacity: 0; transform: translateY(26px); }
-}
-
-.fr-podio-quien {
-  position: relative;
-  margin-bottom: 0.4rem;
-}
-
-.fr-podio-foto {
-  width: 76px;
-  height: 76px;
-  border: 4px solid var(--papel);
-  border-radius: 50%;
-  box-shadow: 0 5px 0 var(--gris-o);
-  font-family: var(--letra-titular);
-  font-size: 1.8rem;
-  font-weight: 800;
-}
-
-.fr-podio-foto:not(.is-variante) { background: var(--coral); color: #fff; }
-.fr-escalon--1 .fr-podio-foto { width: 94px; height: 94px; font-size: 2.2rem; }
-
-/* La pegatina del puesto, pegada en la foto. */
-.fr-pegatina {
-  position: absolute;
-  right: -14px;
-  bottom: -6px;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 3px solid var(--papel);
-  border-radius: 50%;
-  background: var(--cielo);
-  box-shadow: 0 5px 10px -5px rgba(29, 27, 51, 0.5);
-  font-size: 0.85rem;
-  font-weight: 900;
-  /* Sobre cielo y amarillo, tinta; sobre naranja, blanco (el tercero). */
-  color: var(--tinta);
-  transform: rotate(12deg);
-}
-
-.fr-escalon--1 .fr-pegatina { width: 48px; height: 48px; background: var(--amarillo); color: var(--tinta); font-size: 0.95rem; transform: rotate(-10deg); }
-.fr-escalon--3 .fr-pegatina { background: var(--naranja); color: #fff; transform: rotate(-6deg); }
-
-.fr-podio-alias {
-  max-width: 100%;
-  overflow: hidden;
-  font-size: 1rem;
-  font-weight: 900;
-  color: var(--tinta);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.fr-escalon > small {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--tinta-2);
-}
-
-/* La peana: un bloque con su canto, más alto cuanto mejor el puesto. */
-.fr-peana {
-  display: grid;
-  align-content: start;
-  justify-items: center;
-  gap: 0.2rem;
-  width: 100%;
-  margin-top: 0.6rem;
-  padding: 1rem 0.4rem;
-  border-radius: 20px 20px 10px 10px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
-}
-
-.fr-escalon--1 .fr-peana { min-height: 150px; background: var(--amarillo); box-shadow: 0 6px 0 var(--amarillo-o); }
-.fr-escalon--2 .fr-peana { min-height: 112px; background: var(--cielo-s); box-shadow: 0 6px 0 color-mix(in srgb, var(--cielo) 55%, var(--cielo-s)); }
-.fr-escalon--3 .fr-peana { min-height: 86px; background: var(--naranja-s); box-shadow: 0 6px 0 color-mix(in srgb, var(--naranja) 50%, var(--naranja-s)); }
-
-.fr-peana-puesto {
-  font-size: 0.75rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--tinta-2);
-}
-
-.fr-peana-puntos {
-  font-family: var(--letra-titular);
-  font-size: 1.8rem;
-  font-weight: 800;
-  line-height: 1;
-  color: var(--tinta);
-  font-variant-numeric: tabular-nums;
-}
-
-.fr-peana-puntos small { font-family: var(--letra-texto); font-size: 0.8rem; font-weight: 800; color: var(--tinta-2); }
-
-/* ── Filas (del resto del mes y de las tablas) ── */
-
-.fr-resto,
-.fr-tabla ol {
-  display: grid;
-  gap: 0.15rem;
-  margin: 0;
-  list-style: none;
-}
-
-.fr-resto { padding: 0.8rem 1rem; }
-.fr-tabla ol { padding: 0; }
-
-.fr-resto li,
-.fr-tabla li {
-  display: grid;
-  grid-template-columns: 34px 36px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.55rem 0.3rem;
-  border-bottom: 2px dashed var(--gris);
-}
-
-.fr-resto li:last-child,
-.fr-tabla li:last-child { border-bottom: 0; }
-
-.fr-puesto {
-  justify-self: center;
-  font-family: var(--letra-mano);
-  font-size: 23px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--tinta-2);
-}
-
-/* En los tres primeros, el puesto es una pegatina. */
-.es-podio .fr-puesto {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 3px solid var(--papel);
-  border-radius: 50%;
-  background: var(--cielo);
-  box-shadow: 0 3px 8px -3px rgba(29, 27, 51, 0.45);
-  font-family: var(--letra-texto);
-  font-size: 0.8rem;
-  font-weight: 900;
-  color: var(--tinta);
-  transform: rotate(-8deg);
-}
-
-.es-podio--1 .fr-puesto { background: var(--amarillo); }
-.es-podio--3 .fr-puesto { background: var(--naranja); color: #fff; }
-
-.fr-foto {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  font-family: var(--letra-titular);
-  font-weight: 800;
-}
-
-.fr-foto:not(.is-variante) { background: var(--coral); color: #fff; }
-
-.fr-quien {
-  display: grid;
-  min-width: 0;
-}
-
-.fr-quien b {
-  overflow: hidden;
-  font-size: 0.95rem;
-  font-weight: 900;
-  color: var(--tinta);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.fr-quien small { font-size: 0.76rem; font-weight: 700; color: var(--tinta-2); }
-
-.fr-cifra {
-  font-family: var(--letra-titular);
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: var(--tinta);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ── Las tablas de siempre ── */
-
-.fr-rejilla {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: 1.6rem;
-  margin-bottom: 3.4rem;
-}
-
-.fr-tabla {
-  --t: var(--amarillo);
-  --t-o: var(--amarillo-o);
-  padding: 1.3rem 1.2rem 0.9rem;
-}
-
-.fr-tabla--menta { --t: var(--menta); --t-o: var(--menta-o); }
-.fr-tabla--coral { --t: var(--coral); --t-o: var(--coral-o); }
-
-.fr-tabla header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.9rem;
-}
-
-.fr-tabla-icono {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: var(--t);
-  box-shadow: 0 4px 0 var(--t-o);
-  color: #fff;
-}
-
-.fr-tabla--amarillo .fr-tabla-icono,
-.fr-tabla--menta .fr-tabla-icono { color: var(--tinta); }
-
-.fr-tabla h3 {
-  margin: 0;
-  font-family: var(--letra-titular);
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--tinta);
-}
-
-.fr-tabla header p {
-  margin: 0;
-  font-family: var(--letra-mano);
-  font-size: 19px;
-  line-height: 1.1;
-  color: var(--tinta-2);
-}
-
-.fr-vacio {
-  margin: 0;
-  padding: 1rem;
-  border: 3px dashed var(--gris);
-  border-radius: 16px;
-  font-weight: 700;
-  color: var(--tinta-2);
-  text-align: center;
-}
-
-/* ── Los niveles: la escalera de casillas ── */
-
-.fr-escala {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: end;
-  gap: 1rem;
-  margin: 0 0 1.2rem;
-  padding: 0;
-  list-style: none;
-}
-
-.fr-peldano {
-  --p: var(--cielo);
-  --p-o: var(--cielo-o);
-  --p-t: var(--tinta);
-  display: grid;
-  justify-items: center;
-  gap: 0.3rem;
-  text-align: center;
-}
-
-.fr-peldano--menta { --p: var(--menta); --p-o: var(--menta-o); }
-.fr-peldano--lila { --p: var(--lila); --p-o: var(--lila-o); --p-t: #fff; }
-.fr-peldano--amarillo { --p: var(--amarillo); --p-o: var(--amarillo-o); }
-
-/* La casilla: como un día de la racha, pero cada una más alta. */
-.fr-peldano-casilla {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  max-width: 120px;
-  height: 56px;
-  margin-bottom: 0.4rem;
-  border-radius: 14px;
-  background: var(--p);
-  box-shadow: 0 5px 0 var(--p-o);
-  font-family: var(--letra-titular);
-  font-size: 1.5rem;
-  font-weight: 800;
-  /* Tinta sobre cielo, menta y amarillo; blanco sobre lila. */
-  color: var(--p-t);
-}
-
-.fr-peldano:nth-child(2) .fr-peldano-casilla { height: 76px; }
-.fr-peldano:nth-child(3) .fr-peldano-casilla { height: 96px; }
-.fr-peldano:nth-child(4) .fr-peldano-casilla { height: 116px; }
-
-.fr-peldano b {
-  font-family: var(--letra-titular);
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: var(--tinta);
-}
-
-.fr-peldano span:last-child {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--tinta-2);
-}
-
-.fr-nota-pie {
-  max-width: 70ch;
-  margin: 0;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--tinta-2);
-}
-
-.fr-nota-pie a {
-  color: var(--azul-o);
-  font-weight: 800;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-/* ── Tableta y móvil ── */
-
-@media (max-width: 1000px) {
-  .fr-mes-rejilla { grid-template-columns: minmax(0, 1fr); }
-  .fr-rejilla { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
-}
-
-@media (max-width: 560px) {
-  .fr-podio { gap: 0.5rem; }
-  .fr-podio-foto { width: 58px; height: 58px; font-size: 1.4rem; }
-  .fr-escalon--1 .fr-podio-foto { width: 70px; height: 70px; }
-  .fr-pegatina { width: 36px; height: 36px; right: -10px; font-size: 0.75rem; }
-  .fr-escalon--1 .fr-pegatina { width: 38px; height: 38px; }
-  .fr-peana-puntos { font-size: 1.4rem; }
-  .fr-peana { padding-inline: 0.25rem; }
-  .fr-peana-puesto { font-size: 0.75rem; letter-spacing: 0.02em; }
-  .fr-peana-puntos { overflow-wrap: anywhere; }
-  .fr-podio-alias { font-size: 0.92rem; }
-  .fr-escala { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .fr-escala .fr-peldano:nth-child(n) .fr-peldano-casilla { height: 64px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fr-escalon { animation: none; }
+@media (max-width: 719px) {
+  .fr-mes { padding: 1.5rem 1.2rem; border-radius: 18px; }
+  .fr-vacio .fo-boton { width: 100%; }
+  .fr-podio li { padding: 1.2rem 0.4rem 0; }
+  .fr-podio .fo-foto { width: 64px; height: 64px; font-size: 1.6rem; }
+  .fr-podio-puesto { font-size: 2rem; }
+  .fr-podio b { font-size: 1.05rem; }
+  .fr-siempre, .fr-niveles { margin-top: 2.2rem; }
+  .fr-niveles ol { grid-template-columns: 1fr 1fr; }
+  .fr-niveles li { padding: 1.1rem; }
+  .fr-niveles li:nth-child(odd) { border-left: 0; }
+  .fr-niveles li:nth-child(n + 3) { border-top: 1px solid #b9b1e4; }
 }

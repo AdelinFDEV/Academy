@@ -1,453 +1,226 @@
-/* Las páginas legales (LegalShell.tsx + IndiceLegal.tsx): aviso legal,
-   privacidad y cookies. Estilo «Cuaderno de estudio» (ESTILO.md, 17-11-2026):
-   una hoja de cuaderno con su margen sobre el fondo lavanda, y al lado un
-   índice de teclas. Neutro de papel con acentos naranja de marca, porque lo
-   legal no es ninguna sección. La barra es la de site-nav.css.
+/* ══════════════════════════════════════════════════════════════════════════
+   LAS PÁGINAS LEGALES — /aviso-legal, /privacidad y /cookies
+   (LegalShell.tsx + IndiceLegal.tsx)
+   ══════════════════════════════════════════════════════════════════════════
+   Diseño de las páginas públicas (25-12-2026, ESTILO-PUBLICO.md), rehecho
+   desde cero: del estilo «Cuaderno de estudio» no queda nada. Son para LEER y
+   para encontrar un apartado:
 
-   El índice acompaña la lectura en escritorio (se queda a la vista en su
-   columna, sin tapar nada); en tableta y móvil es una tira de teclas normal,
-   que se queda arriba y no persigue al scroll. */
+     1. El hero, en tinta y corto: el título, la fecha y el paso a los otros
+        dos documentos.
+     2. El índice, sobre lila. NO se queda fijo al bajar.
+     3. El texto, sobre blanco: el número y el título de cada apartado a la
+        izquierda; a la derecha, el texto, con unos 70 caracteres por línea.
+     4. Los otros dos documentos.
 
-.lg {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  overflow-x: clip;
-  background: var(--fondo);
-  color: var(--tinta);
-  font-family: var(--letra-texto);
-  color-scheme: light;
+   El índice y cada apartado comparten rejilla (--lg-rejilla): los títulos
+   caen todos en la misma vertical y el ojo los encuentra bajando.
+
+   Lo común (franjas, titulares, enlaces) está en pub.css. Las tres páginas
+   solo usan de aquí .lg-intro, .lg-tabla y .lg-riesgo. Prefijo: lg-. */
+
+/* La rejilla que comparten el índice y cada apartado: el título y, a su
+   derecha, lo demás. */
+.lg { --lg-rejilla: minmax(0, 0.42fr) minmax(0, 1fr); --lg-hueco: clamp(2rem, 5cqi, 4rem); --lg-aire: clamp(1.8rem, 3.2cqi, 2.5rem); --lg-medida: 38rem; }
+
+/* ══ 1 · EL HERO ══ El título y su fecha; al lado, abajo, los tres documentos. */
+.lg-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2.5rem; padding-bottom: 0.35rem; }
+/* Un documento, no una portada: el titular, un punto más sobrio que el de las fichas. */
+.pb-h1.lg-h1 { font-size: clamp(2.3rem, 5.4cqi, 3.7rem); }
+.lg-fecha { margin: 0.85rem 0 0; color: #cbc5ef; }
+.lg-fecha span { white-space: nowrap; }
+
+/* Los tres documentos, en una pieza: el que se está leyendo, en blanco. */
+.lg-docs ul { display: flex; gap: 4px; margin: 0; padding: 5px; border-radius: 14px; background: #2a2747; list-style: none; }
+.lg-docs a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.15rem; border-radius: 10px; color: #fff; font-weight: 800; white-space: nowrap; text-decoration: none; transition: background-color 0.15s; }
+.lg-docs a:hover { background: rgba(255, 255, 255, 0.12); }
+.lg-docs a[aria-current] { background: #fff; color: #1d1b33; }
+
+/* ══ 2 · EL ÍNDICE ══ Más baja que una franja normal: es un paso, no una
+   sección. El título a la izquierda; a la derecha, los apartados en dos
+   columnas que se leen de arriba abajo (las filas las cuenta IndiceLegal). */
+.lg-franja-indice { padding-block: clamp(2rem, 3.4vw, 2.9rem); }
+.lg-indice { display: grid; grid-template-columns: var(--lg-rejilla); align-items: start; column-gap: var(--lg-hueco); scroll-margin-top: 1rem; }
+/* «Índice» es un rótulo, no un titular: más pequeño que el h1 de arriba, para
+   que mande el nombre del documento. */
+.lg-indice-cab .pb-h2 { font-size: clamp(1.9rem, 3.6cqi, 2.5rem); }
+.lg-indice-cab p { margin: 0.45rem 0 0; color: #4b4863; }
+.lg-indice-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--lg-filas, 6), auto); grid-auto-flow: column; column-gap: 2.5rem; margin: 0; padding: 0; border-top: 2px solid #1d1b33; list-style: none; }
+/* La línea es de cada apartado: con un número impar, la segunda columna se
+   queda una fila corta y su hueco no la lleva. */
+.lg-indice-lista li { border-bottom: 1px solid #b9b1e4; }
+/* El número, en una columna donde caben dos cifras («10», «11») sin tocar el
+   título. Si el apartado de al lado ocupa dos líneas, este se centra en su
+   fila en vez de quedarse colgado arriba. */
+.lg-indice-lista a { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-content: center; align-items: baseline; min-height: 48px; height: 100%; padding: 0.72rem 0; color: inherit; font-weight: 800; line-height: 1.25; text-decoration: none; transition: color 0.15s; }
+/* Sobre el lila, el violeta va en su tono oscuro: el de siempre se queda justo. */
+.lg-indice-num { color: #4735b5; font-family: var(--letra-titular); font-size: 1.18rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+/* El aro del foco, con las esquinas redondeadas. */
+.pb-main .lg-indice-lista a:focus-visible { border-radius: 8px; }
+@media (hover: hover) {
+  .lg-indice-lista a:hover { color: #4735b5; }
+  .lg-indice-lista a:hover span + span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 }
 
-.lg-main {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem) 1rem;
+/* ══ 3 · EL TEXTO ══ */
+
+/* La entradilla de privacidad y de cookies: de lado a lado, antes del primer
+   apartado y de su raya. */
+.lg-intro { max-width: 47rem; margin: 0; padding-bottom: var(--lg-aire); font-size: 1.22rem; line-height: 1.5; text-wrap: pretty; }
+.lg-intro strong { font-weight: 800; }
+
+/* Cada apartado: su título a la izquierda y el texto a la derecha, con una
+   línea entre uno y otro. LegalShell mete el texto en .lg-texto. */
+.lg-cuerpo > section { display: grid; grid-template-columns: var(--lg-rejilla); align-items: start; column-gap: var(--lg-hueco); padding: var(--lg-aire) 0; border-top: 1px solid #d9d6ea; scroll-margin-top: 0.5rem; }
+.lg-cuerpo > section:first-child { padding-top: 0; border-top: 0; }
+.lg-intro + section { border-top: 2px solid #1d1b33; }
+.lg-cuerpo > section:last-child { padding-bottom: 0; }
+
+.lg-cuerpo h2 { margin: 0; font-family: var(--letra-titular); font-size: 1.6rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: anywhere; }
+/* El número, en su línea y en grande: es lo que se busca al bajar. */
+.lg-num { display: block; margin-bottom: 0.3rem; color: #5642d6; font-size: 2.3rem; line-height: 1; letter-spacing: -0.04em; }
+
+/* La medida: unas 70 letras por línea (--lg-medida). Las tablas usan la
+   columna entera. */
+.lg-texto { min-width: 0; color: #38345c; font-size: 1.1rem; line-height: 1.65; }
+.lg-texto > * { margin: 0; }
+.lg-texto > * + * { margin-top: 1.05rem; }
+.lg-texto > :is(p, ul) { max-width: var(--lg-medida); }
+.lg-texto strong { color: #1d1b33; font-weight: 800; }
+.lg-texto a { color: #5642d6; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.lg-texto a:hover { color: #1d1b33; }
+
+/* Las listas, en filas con línea (como las normas del foro), sin viñetas. */
+.lg-texto ul { padding: 0; list-style: none; }
+.lg-texto li { padding: 0.62rem 0; border-top: 1px solid #e3e0f0; }
+.lg-texto li:first-child { padding-top: 0; border-top: 0; }
+.lg-texto li:last-child { padding-bottom: 0; }
+
+/* El nombre de una cookie o de una clave. */
+.lg-texto code { padding: 0.12rem 0.42rem; border-radius: 6px; background: #ebe7fb; color: #1d1b33; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.86em; font-weight: 600; overflow-wrap: anywhere; }
+
+/* La advertencia de riesgo del aviso legal: lo que hay que leer, en tinta.
+   La caja mide lo mismo que el texto de fuera: sus bordes caen en la misma
+   vertical que los párrafos y las líneas de las listas. */
+.lg-riesgo { max-width: var(--lg-medida); padding: 1.6rem 1.8rem; border-radius: 20px; background: #1d1b33; color: #f1effa; }
+.lg-riesgo p { margin: 0; }
+.lg-riesgo p + p { margin-top: 0.95rem; }
+.lg-texto .lg-riesgo strong { color: var(--amarillo); }
+
+/* Las tablas: una cabecera en pequeño sobre su raya y una línea por fila.
+   Entre un párrafo y una tabla, algo más de aire que entre dos párrafos: la
+   cabecera es pequeña y se pegaba al texto de arriba. */
+.lg-tabla { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
+.lg-texto > * + .lg-tabla { margin-top: 1.6rem; }
+.lg-texto > .lg-tabla + * { margin-top: 1.4rem; }
+.lg-tabla :is(th, td) { padding: 0.85rem 1.3rem 0.85rem 0; text-align: left; vertical-align: top; }
+.lg-tabla :is(th, td):last-child { padding-right: 0; }
+.lg-tabla th { padding-top: 0; padding-bottom: 0.6rem; border-bottom: 2px solid #1d1b33; color: #5d5a75; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1.3; text-transform: uppercase; vertical-align: bottom; }
+.lg-tabla td { border-bottom: 1px solid #d9d6ea; }
+/* La última fila no lleva línea si detrás viene la del apartado: serían dos
+   seguidas. Si después de la tabla hay más texto, sí, para cerrarla. */
+.lg-tabla:last-child tr:last-child td { padding-bottom: 0; border-bottom: 0; }
+.lg-tabla td:first-child { color: #1d1b33; font-weight: 800; }
+/* Las dos primeras columnas (qué y cuándo) con su ancho: sin él, la última,
+   que es la que más texto lleva, las dejaba en una palabra por línea. */
+.lg-tabla th:first-child { width: 23%; }
+.lg-tabla th:nth-child(2) { width: 23%; }
+/* El nombre de una cookie no se parte: su columna mide lo que mida el más largo. */
+.lg-tabla td:first-child code { white-space: nowrap; }
+.lg-tabla:has(td:first-child code) th:nth-child(2) { width: 17%; }
+/* La de los proveedores (privacidad): su tercera columna, la ubicación, son
+   dos o tres palabras y no se parten. Sin esto, «EE. UU.» se quedaba cortado
+   entre dos líneas. En el móvil cada dato va en su línea y no hace falta. */
+@media (min-width: 720px) {
+  .lg-tabla--ubicacion td:nth-child(3) { white-space: nowrap; }
 }
 
-/* ── La cabecera ──────────────────────────────────────────────────────────── */
+/* El cierre del texto: una raya y la vuelta al índice, que no acompaña al bajar. */
+.lg-volver { margin: var(--lg-aire) 0 0; padding-top: 0.85rem; border-top: 2px solid #1d1b33; }
+/* Con su alto, para acertar con el dedo. */
+.lg-volver a { display: inline-block; padding-block: 0.45rem; }
 
-.lg-cabecera {
-  max-width: 760px;
-  margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
+/* ══ 4 · LOS OTROS DOS DOCUMENTOS ══ Dos columnas bajo una raya, separadas
+   por una línea. Cada una, entera, lleva a su página. */
+.lg-otros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1.6rem 0 0; padding: 0; border-top: 2px solid #1d1b33; list-style: none; }
+.lg-otros li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; padding: 1.5rem 2rem 0.3rem; border-left: 1px solid #b9b1e4; }
+.lg-otros li:first-child { padding-left: 0; border-left: 0; }
+.lg-otros li:last-child { padding-right: 0; }
+.lg-otros .pb-h3 a { color: inherit; text-decoration: none; transition: color 0.15s; }
+/* Lo que se pulsa baja un poco más que la pieza: así el aro del foco no se
+   pega a la última línea. */
+.lg-otros .pb-h3 a::after { content: ""; position: absolute; inset: 0 0 -0.7rem; border-radius: 10px; }
+/* El aro del foco, alrededor de la pieza entera, que es lo que se pulsa. */
+.pb-main .lg-otros .pb-h3 a:focus-visible { outline: 0; }
+.lg-otros .pb-h3 a:focus-visible::after { outline: 3px solid #5642d6; outline-offset: 2px; }
+.lg-otros p { max-width: 31rem; margin: 0; color: #4b4863; line-height: 1.45; text-wrap: pretty; }
+.lg-otros-ir { margin-top: auto; padding-top: 0.4rem; color: #4735b5; font-weight: 800; }
+@media (hover: hover) {
+  .lg-otros li:hover .pb-h3 a { color: #4735b5; }
+  .lg-otros li:hover .lg-otros-ir { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 }
 
-.lg-marca {
-  display: inline-block;
-  margin: 0;
-  font-family: var(--letra-mano);
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--naranja-o);
-  transform: rotate(-2deg);
+/* ══ El portátil pequeño ══ Con dos columnas, la tabla de las cookies se queda
+   sin sitio para el nombre más largo en una línea: se parte por sus guiones,
+   y cada trozo conserva su fondo. */
+@media (max-width: 1199px) {
+  .lg-tabla td:first-child code { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .lg-tabla:has(td:first-child code) th:first-child { width: 30%; }
 }
 
-.lg-titulo {
-  margin: 0.3rem 0 0;
-  font-family: var(--letra-titular);
-  font-size: clamp(2.3rem, 5.4vw, 3.6rem);
-  font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  color: var(--tinta);
+/* ══ La tableta ══ La columna del texto se quedaría estrecha: el título de
+   cada apartado sube encima de su texto, con el número delante. */
+@media (max-width: 959px) {
+  .lg-indice { grid-template-columns: minmax(0, 1fr); row-gap: 1.1rem; }
+  .lg-indice-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; }
+  .lg-indice-cab p { margin: 0; }
+  .lg-cuerpo > section { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
+  .lg-cuerpo h2 { font-size: 1.7rem; }
+  .lg-num { display: inline; margin: 0; font-size: inherit; letter-spacing: inherit; }
+  .lg { --lg-medida: 40rem; }
 }
 
-.lg-fecha {
-  display: inline-flex;
-  margin: 1.1rem 0 0;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: var(--gris);
-  color: var(--tinta-2);
-  font-size: 13px;
-  font-weight: 900;
-}
+/* ══ El móvil ══ Una columna. Los tres documentos, de lado a lado; el
+   índice, de arriba abajo; las tablas, en filas. */
+@media (max-width: 719px) {
+  .lg-hero { flex-direction: column; align-items: stretch; gap: 1.3rem; padding-bottom: 0.2rem; }
+  .lg-fecha { margin-top: 0.6rem; font-size: 0.95rem; }
+  /* De lado a lado. Cada uno mide lo que su nombre y el sobrante se reparte
+     por igual: a partes iguales, «Aviso legal» tocaba los bordes a 320 px. */
+  .lg-docs ul { display: grid; grid-template-columns: repeat(3, auto); }
+  .lg-docs a { padding: 0 0.3rem; font-size: 0.98rem; }
 
-/* ── El índice y la hoja ──────────────────────────────────────────────────── */
+  .lg-franja-indice { padding-block: 2rem; }
+  .lg-indice-lista { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
 
-.lg-rejilla {
-  display: grid;
-  grid-template-columns: 290px minmax(0, 1fr);
-  gap: clamp(1.25rem, 3vw, 2.25rem);
-  align-items: start;
-}
+  .lg-intro { font-size: 1.12rem; }
+  .lg-texto { font-size: 1.05rem; }
+  .lg-cuerpo h2 { font-size: 1.5rem; }
+  .lg-riesgo { padding: 1.3rem 1.2rem; border-radius: 18px; }
 
-.lg-rejilla--sola { grid-template-columns: minmax(0, 1fr); }
-
-.lg-indice {
-  position: sticky;
-  top: 1.25rem;
-  max-height: calc(100vh - 2.5rem);
-  overflow-y: auto;
-  padding: 18px 16px 10px;
-  border-radius: 26px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
-  scrollbar-width: thin;
-}
-
-.lg-indice-nota {
-  margin: 0 0 10px 4px;
-  font-family: var(--letra-mano);
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--naranja-o);
-  transform: rotate(-2deg);
-}
-
-.lg-indice-lista {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* La tecla del índice: texto normal, no en mayúsculas, y alineada a la
-   izquierda, que es una lista y se lee de arriba abajo. */
-.lg-indice .lg-indice-tecla {
-  justify-content: flex-start;
-  gap: 10px;
-  padding: 8px 12px;
-  font-size: 13.5px;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: 0;
-  text-align: left;
-  text-transform: none;
-  white-space: normal;
-}
-
-.lg-indice-num {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: var(--fondo);
-  color: var(--tinta-2);
-  font-size: 13px;
-  font-weight: 900;
-  box-shadow: 0 2px 0 var(--gris-o);
-}
-
-.lg-indice-tecla.tecla--naranja .lg-indice-num {
-  background: rgba(255, 255, 255, 0.25);
-  color: #fff;
-  box-shadow: none;
-}
-
-/* La hoja: papel con el margen rojo de los cuadernos. */
-.lg-hoja {
-  position: relative;
-  min-width: 0;
-  padding: clamp(1.6rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem) clamp(1.6rem, 4vw, 3rem)
-    clamp(2.2rem, 6vw, 4.75rem);
-  border-radius: 32px;
-  background: var(--papel);
-  box-shadow:
-    0 7px 0 var(--gris-o),
-    0 30px 50px -36px rgba(29, 27, 51, 0.45);
-}
-
-.lg-hoja::before {
-  content: "";
-  position: absolute;
-  top: 26px;
-  bottom: 26px;
-  left: clamp(1.1rem, 3.4vw, 2.6rem);
-  width: 3px;
-  border-radius: 2px;
-  background: var(--coral-s);
-}
-
-/* ── El texto ─────────────────────────────────────────────────────────────── */
-
-.lg-cuerpo {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(2rem, 4vw, 2.75rem);
-  max-width: 72ch;
-}
-
-.lg-cuerpo section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  scroll-margin-top: 1.5rem;
-}
-
-.lg-cuerpo h2 {
-  margin: 0;
-  font-family: var(--letra-titular);
-  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: var(--tinta);
-}
-
-.lg-cuerpo p,
-.lg-cuerpo li {
-  margin: 0;
-  font-size: 1.02rem;
-  font-weight: 600;
-  line-height: 1.75;
-  color: var(--tinta-2);
-}
-
-.lg-cuerpo ul {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lg-cuerpo ul li {
-  position: relative;
-  padding-left: 1.6rem;
-}
-
-/* La viñeta: un punto naranja con su canto, como una chincheta. */
-.lg-cuerpo ul li::before {
-  content: "";
-  position: absolute;
-  top: 0.62em;
-  left: 0.2rem;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--naranja);
-  box-shadow: 0 2px 0 var(--naranja-o);
-}
-
-.lg-cuerpo strong {
-  font-weight: 800;
-  color: var(--tinta);
-}
-
-.lg-cuerpo a {
-  color: var(--azul);
-  font-weight: 800;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-  overflow-wrap: anywhere;
-}
-
-.lg-cuerpo a:hover { color: var(--azul-o); }
-
-.lg-cuerpo a:focus-visible {
-  outline: 3px solid var(--azul);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.lg-cuerpo code {
-  padding: 2px 7px;
-  border-radius: 7px;
-  background: var(--lila-s);
-  color: var(--lila-o);
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 0.86em;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-/* La entradilla: un aviso de «dato», en cielo. */
-.lg-cuerpo .lg-intro {
-  padding: 18px 20px;
-  border: 3px solid var(--cielo);
-  border-radius: 20px;
-  background: var(--cielo-s);
-  color: var(--tinta);
-}
-
-.lg-cuerpo .lg-intro strong { color: var(--tinta); }
-
-/* La advertencia de riesgo del aviso legal: el aviso amarillo del sistema. */
-.lg-riesgo {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-  padding: 26px 22px 20px;
-  border: 3px solid var(--amarillo);
-  border-radius: 22px;
-  background: var(--amarillo-s);
-}
-
-.lg-riesgo::before {
-  content: "!";
-  position: absolute;
-  top: -20px;
-  left: 18px;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: var(--amarillo-o);
-  color: #fff;
-  font-family: var(--letra-titular);
-  font-size: 22px;
-  font-weight: 800;
-  box-shadow: 0 3px 0 #9a7600;
-  transform: rotate(-6deg);
-}
-
-.lg-cuerpo .lg-riesgo p { color: #6b5200; }
-.lg-cuerpo .lg-riesgo strong { color: #4d3b00; }
-
-/* Las tablas: una tarjeta con su canto y la cabecera en gris. */
-.lg-tabla {
-  width: 100%;
-  border: 3px solid var(--gris);
-  border-radius: 18px;
-  border-collapse: separate;
-  border-spacing: 0;
-  overflow: hidden;
-  font-size: 0.94rem;
-}
-
-.lg-tabla th,
-.lg-tabla td {
-  padding: 12px 14px;
-  border-bottom: 2px solid var(--gris);
-  text-align: left;
-  vertical-align: top;
-  line-height: 1.55;
-}
-
-.lg-tabla tr:last-child td { border-bottom: 0; }
-
-.lg-tabla th {
-  background: var(--fondo);
-  color: var(--tinta-2);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.lg-tabla td {
-  color: var(--tinta-2);
-  font-weight: 600;
-}
-
-.lg-tabla td:first-child {
-  color: var(--tinta);
-  font-weight: 800;
-}
-
-/* ── Tableta y móvil ──────────────────────────────────────────────────────── */
-
-@media (max-width: 960px) {
-  .lg-rejilla { grid-template-columns: minmax(0, 1fr); }
-
-  /* El índice pasa a ser una tira de teclas que se desliza de lado. */
-  .lg-indice {
-    position: static;
-    max-height: none;
-    overflow: visible;
-    padding: 14px 0 4px;
-    background: none;
-    box-shadow: none;
-  }
-
-  .lg-indice-lista {
-    flex-direction: row;
-    gap: 10px;
-    margin: 0 calc(-1 * clamp(1rem, 4vw, 2rem));
-    padding: 4px clamp(1rem, 4vw, 2rem) 8px;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-
-  .lg-indice-lista::-webkit-scrollbar { display: none; }
-  .lg-indice-lista li { flex: none; scroll-snap-align: start; }
-
-  .lg-indice .lg-indice-tecla {
-    width: auto;
-    max-width: 240px;
-    min-height: 44px;
-    white-space: nowrap;
-  }
-
-  .lg-indice-txt {
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-}
-
-/* En el móvil, cada fila de una tabla es una ficha: el primer dato de
-   titular y los demás con el nombre de su columna delante (LegalShell copia
-   la cabecera a cada celda en `data-label`). Sin deslizar de lado. */
-@media (max-width: 640px) {
-  .lg-tabla,
-  .lg-tabla tbody,
-  .lg-tabla tr,
-  .lg-tabla td {
-    display: block;
-    width: 100%;
-  }
-
-  .lg-tabla {
-    overflow: visible;
-    border: 0;
-    border-radius: 0;
-  }
-
+  /* Cada fila de una tabla, un bloque: el primer dato de titular y los demás
+     con el nombre de su columna encima (LegalShell copia la cabecera a cada
+     celda en `data-label`). Sin deslizar de lado. */
+  .lg-tabla, .lg-tabla tbody, .lg-tabla tr, .lg-tabla td { display: block; width: 100%; }
+  .lg-tabla { border-top: 2px solid #1d1b33; font-size: 1rem; }
   /* La cabecera sigue ahí para los lectores de pantalla, no a la vista. */
-  .lg-tabla thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
+  .lg-tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lg-tabla tr { padding: 1rem 0; border-bottom: 1px solid #d9d6ea; }
+  .lg-tabla:last-child tr:last-child { padding-bottom: 0; border-bottom: 0; }
+  .lg-tabla td, .lg-tabla td:last-child { padding: 0; border: 0; overflow-wrap: anywhere; }
+  .lg-tabla td + td { margin-top: 0.6rem; }
+  .lg-tabla td:first-child { font-family: var(--letra-titular); font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.03em; }
+  .lg-tabla td:first-child code { font-size: 0.8em; letter-spacing: 0; white-space: normal; }
+  .lg-tabla td:not(:first-child)[data-label]::before { content: attr(data-label); display: block; margin-bottom: 0.1rem; color: #5d5a75; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1.4; text-transform: uppercase; }
 
-  .lg-tabla tr {
-    margin-bottom: 14px;
-    padding: 14px 16px 6px;
-    border: 3px solid var(--gris);
-    border-radius: 18px;
-    background: var(--papel);
-    box-shadow: 0 4px 0 var(--gris-o);
-  }
+  /* Los otros dos documentos: uno debajo de otro, con su línea. */
+  .lg-otros { grid-template-columns: minmax(0, 1fr); }
+  .lg-otros li, .lg-otros li:first-child, .lg-otros li:last-child { padding: 1.3rem 0; border-top: 1px solid #b9b1e4; border-left: 0; }
+  .lg-otros li:first-child { border-top: 0; }
+  .lg-otros li:last-child { padding-bottom: 0; }
+  .lg-otros-ir { margin-top: 0; padding-top: 0; }
+}
 
-  .lg-tabla td,
-  .lg-tabla tr:last-child td {
-    padding: 0 0 10px;
-    border: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .lg-tabla td:first-child {
-    margin-bottom: 4px;
-    font-family: var(--letra-titular);
-    font-size: 1.08rem;
-  }
-
-  .lg-tabla td:not(:first-child)[data-label]::before {
-    content: attr(data-label);
-    display: block;
-    margin-bottom: 2px;
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--tinta-2);
-  }
-
-  .lg-cuerpo p,
-  .lg-cuerpo li { font-size: 0.98rem; }
+@media (prefers-reduced-motion: reduce) {
+  .lg-docs a, .lg-indice-lista a, .lg-otros .pb-h3 a { transition: none; }
 }

@@ -126,7 +126,7 @@ export default function GaleriaForo({
               <a href={actual.url} target="_blank" rel="noopener noreferrer" className="fv-boton" aria-label="Abrir el original en otra pestaña" title="Abrir el original">
                 <ExternalLink size={18} strokeWidth={2.6} aria-hidden="true" />
               </a>
-              <button ref={cerrarBoton} type="button" className="fv-boton fv-cerrar" aria-label="Cerrar" onClick={cerrar}>
+              <button ref={cerrarBoton} type="button" className="fv-boton" aria-label="Cerrar" onClick={cerrar}>
                 <X size={20} strokeWidth={2.8} aria-hidden="true" />
               </button>
             </div>

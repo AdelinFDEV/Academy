@@ -1,7 +1,7 @@
 /* El «reto final» (RetoFinal.tsx): la pegatina del examen final, con capa y
    las manos en jarra, que se balancea despacio como quien espera el desafío;
-   y su bocadillo de cómic, que sale con un saltito y se va solo. Lo usan la
-   portada (su sitio, en cursos-home.css) y /cursos (en cursos.css). */
+   y su bocadillo de cómic, que sale con un saltito y se va solo. Lo usa la
+   portada (su sitio, en cursos-home.css). */
 .ch-reto {
   padding: 0;
   border: 0;

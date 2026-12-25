@@ -1,44 +1,39 @@
-/* Guía «Qué es Avalanche». Prefijo: avax-. Lo común está en ../guias.css.
-   Estilo «Cuaderno de estudio» (ESTILO.md). Las cajas (PanelDatos, Practica,
-   GuiaSeccion) las pone guias.css: aquí solo se coloca lo de dentro. */
+/* Guía «Qué es Avalanche». Prefijo: avax-. Lo común está en ../guias.css.*/
 
 /* ── Las tres cadenas, dentro de un PanelDatos ── */
 .avax-cadenas { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
-.avax-cadenas > li { position: relative; display: grid; gap: 8px; align-content: start; padding: 18px; border-radius: 18px; background: var(--c-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o)); min-width: 0; }
-.avax-cadena-letra { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--c); box-shadow: 0 4px 0 var(--c-o); font-family: var(--letra-titular); font-size: 22px; font-weight: 800; color: var(--tinta); }
+.avax-cadenas > li { position: relative; display: grid; gap: 8px; align-content: start; padding: 18px; border-radius: 18px; background: var(--c-s); min-width: 0; }
+.avax-cadena-letra { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--c); font-family: var(--letra-titular); font-size: 22px; font-weight: 800; color: var(--tinta); }
 .avax-cadenas h3 { margin: 4px 0 0; font-family: var(--letra-titular); font-size: 19px; font-weight: 800; color: var(--tinta); }
-.avax-cadenas small { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.avax-cadenas small { font-size: 15px; font-weight: 800; color: var(--tinta-2); }
 .avax-cadenas p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
-.avax-cadenas code { justify-self: start; padding: 4px 8px; border-radius: 8px; background: var(--papel); font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: 700; color: var(--tinta); }
+.avax-cadenas code { justify-self: start; padding: 4px 8px; border-radius: 8px; background: var(--papel); font-family: ui-monospace, Consolas, monospace; font-size: 15px; font-weight: 700; color: var(--tinta); }
 
 /* ── Cifras grandes dentro de un PanelDatos: el consenso ── */
 .avax-rondas { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
-.avax-rondas li { display: grid; gap: 6px; padding: 18px; border-radius: 18px; background: var(--c-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)); }
+.avax-rondas li { display: grid; gap: 6px; padding: 18px; border-radius: 18px; background: var(--c-s); }
 .avax-rondas strong { font-family: var(--letra-titular); font-size: 44px; font-weight: 800; line-height: 1; color: var(--tinta); font-variant-numeric: tabular-nums; }
 .avax-rondas span { font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--tinta); }
 
 /* ── Barras dentro de un PanelDatos: L1, emisión y quema ── */
 .avax-barras { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.avax-barras li { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 12px 14px; border-radius: 14px; background: var(--c-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)); }
-.avax-barra-nombre { font-size: 14.5px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
-.avax-barra-nombre small { display: block; font-size: 12px; font-weight: 700; color: var(--tinta-2); }
+.avax-barras li { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 12px 14px; border-radius: 14px; background: var(--c-s); }
+.avax-barra-nombre { font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.avax-barra-nombre small { display: block; font-size: 15px; font-weight: 700; color: var(--tinta-2); }
 .avax-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
 .avax-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
 .avax-barras strong { min-width: 6.4em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
-
-.avax-sub { margin-top: 30px; }
 
 /* ── Preguntas frecuentes ── */
 .avax-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
 .avax-preguntas h3:first-child { margin-top: 0; }
 
 /* ── Calculadora del staking ── */
-/* La mesa de trabajo la pone <Practica>: dentro, piezas blancas sobre la cuadrícula. */
+/* El marco lo pone <Practica>. */
 .avax-calc { display: grid; color: var(--tinta); color-scheme: light; }
-.avax-calc-ayuda { margin: 0 0 16px; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
-/* El conmutador: dos teclas pequeñas, la elegida en cielo */
+.avax-calc-ayuda { margin: 0 0 16px; font-family: var(--letra-texto); font-size: 17px; font-weight: 600; line-height: 1.5; color: #fff; }
+/* El conmutador: dos botones, el elegido en violeta */
 .avax-calc-modos { display: flex; flex-wrap: wrap; gap: 12px; }
-.avax-calc-modos .tecla { min-height: 44px; }
 .avax-calc-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
 .avax-campo {
   display: grid;
@@ -49,14 +44,13 @@
   background: var(--papel);
 }
 .avax-campo > span { font-size: 15px; font-weight: 800; color: var(--tinta); }
-.avax-campo small { font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+.avax-campo small { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
 .avax-campo input:not([type="range"]), .avax-campo select {
   width: 100%;
   padding: 12px 14px;
-  border: 3px solid var(--gris);
+  border: 2px solid var(--gris);
   border-radius: 14px;
   background: var(--papel);
-  box-shadow: inset 0 3px 0 rgba(29, 27, 51, 0.05);
   font: 700 17px var(--letra-texto);
   color: var(--tinta);
   font-variant-numeric: tabular-nums;
@@ -66,7 +60,7 @@
 .avax-campo select { cursor: var(--puntero-mano, pointer); }
 .avax-campo input:not([type="range"]):focus, .avax-campo select:focus { border-color: var(--azul); box-shadow: 0 0 0 5px var(--azul-s); }
 /* El deslizador es el común de guias.css (.gbc-wrap input[type="range"]). */
-.avax-campo--nota { border: 3px dashed var(--gris); }
+.avax-campo--nota { border: 1px solid var(--gris); }
 
 .avax-calc-resultados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
 .avax-calc-resultados > div {
@@ -79,7 +73,7 @@
 }
 .avax-calc-resultados .es-principal { background: var(--cielo-s); box-shadow: inset 0 0 0 2px var(--cielo); }
 .avax-calc-resultados .es-cero { background: var(--coral-s); box-shadow: inset 0 0 0 2px var(--coral); }
-.avax-calc-resultados span { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.avax-calc-resultados span { font-size: 15px; font-weight: 800; color: var(--tinta-2); }
 .avax-calc-resultados strong {
   font-family: var(--letra-titular);
   font-size: 28px;
@@ -89,7 +83,7 @@
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
-.avax-calc-resultados small { font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+.avax-calc-resultados small { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
 .avax-calc-resultados .es-principal span,
 .avax-calc-resultados .es-principal strong,
 .avax-calc-resultados .es-principal small { color: var(--cielo-o); }
@@ -99,7 +93,7 @@
 .avax-calc-aviso {
   margin: 20px 0 0;
   padding: 16px 18px;
-  border: 3px solid var(--coral);
+  border: 2px solid var(--coral);
   border-radius: 18px;
   background: var(--coral-s);
   font-size: 15px;
@@ -107,12 +101,11 @@
   line-height: 1.5;
   color: var(--coral-o);
 }
-.avax-calc-nota { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--papel); font-size: 13.5px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
-
+.avax-calc-nota { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--papel); font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
 
 @media (max-width: 820px) {
   .avax-cadenas, .avax-rondas, .avax-calc-campos, .avax-calc-resultados { grid-template-columns: 1fr; }
-  .avax-calc-modos .tecla { flex: 1 1 180px; white-space: normal; text-align: center; }
+  .avax-calc-modos .gbc-boton { flex: 1 1 180px; white-space: normal; text-align: center; }
   .avax-rondas strong { font-size: 34px; }
   .avax-barras li { grid-template-columns: minmax(0, 1fr) auto; }
   .avax-barra { grid-column: 1 / -1; grid-row: 2; }

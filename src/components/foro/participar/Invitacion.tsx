@@ -1,4 +1,4 @@
-import Tecla from "@/components/cuaderno/Tecla";
+import Boton from "@/components/foro/Boton";
 
 /**
  * Lo que ve quien pulsa un botón de participar y no puede (FORO.md §3).
@@ -40,8 +40,9 @@ export default function Invitacion({ motivo, onCerrar }: { motivo: string | null
     <div className="fp-invitacion" role="status">
       <p>{caso.texto}</p>
       <div className="fp-fila">
-        {caso.enlace && <Tecla href={caso.enlace.href} color="naranja" tamano="peq">{caso.enlace.nombre}</Tecla>}
-        {onCerrar && <Tecla color="blanca" tamano="peq" onClick={onCerrar}>Cerrar</Tecla>}
+        {caso.enlace && <Boton href={caso.enlace.href}>{caso.enlace.nombre}</Boton>}
+        {motivo === "sin_sesion" && <Boton href="/premium" tono="linea">Ver Premium</Boton>}
+        {onCerrar && <Boton tono="texto" onClick={onCerrar}>Cerrar</Boton>}
       </div>
     </div>
   );

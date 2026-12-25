@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 import { sonar } from "@/lib/sonidos";
 
 /**
@@ -10,7 +10,7 @@ import { sonar } from "@/lib/sonidos";
  * valor del medio) y no la media: con uno, dos o tres mentirosos la mediana no
  * se mueve; con cuatro de siete, cae.
  *
- * Va dentro de <Practica> (page.tsx), que pone la mesa de trabajo y el título.
+ * Va dentro de <Practica> (page.tsx), que pone el marco y el título.
  * Los precios son de ejemplo, en torno al ether del 6-12-2026 (1.453,68 $ en
  * el ETH/USD de Chainlink): aquí no se consulta nada. Al revisar la guía, se
  * mueven con el texto de la sección 3 y la pregunta 2 del quiz.
@@ -44,10 +44,9 @@ export default function GuideChainlinkMediana() {
 
       <div className="link-sim-nodos">
         {valores.map((v, i) => (
-          <Tecla
+          <BotonGuia
             key={i}
-            tamano="peq"
-            color={mienten[i] ? "coral" : "blanca"}
+            tipo="opcion"
             aria-pressed={mienten[i]}
             className={`link-nodo${mienten[i] ? " is-miente" : ""}`}
             onClick={() => alternar(i)}
@@ -55,7 +54,7 @@ export default function GuideChainlinkMediana() {
             <span>Nodo {i + 1}</span>
             <strong>{num(v)} $</strong>
             <small>{mienten[i] ? "miente" : "honesto"}</small>
-          </Tecla>
+          </BotonGuia>
         ))}
       </div>
 
@@ -79,9 +78,9 @@ export default function GuideChainlinkMediana() {
       </p>
 
       {cuantos > 0 && (
-        <Tecla tamano="peq" color="blanca" className="link-sim-reiniciar" onClick={() => setMienten(HONESTOS.map(() => false))}>
+        <BotonGuia tipo="opcion" className="link-sim-reiniciar" onClick={() => setMienten(HONESTOS.map(() => false))}>
           Volver a empezar
-        </Tecla>
+        </BotonGuia>
       )}
     </div>
   );

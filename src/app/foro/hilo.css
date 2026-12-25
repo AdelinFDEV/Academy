@@ -1,784 +1,90 @@
-/* ══════════════════════════════════════════════════════════════════════════
-   EL FORO — un hilo (/foro/<id>-<titulo>)
-   ══════════════════════════════════════════════════════════════════════════
+/* EL FORO: un hilo (/foro/<id>-<titulo>). Lo importa HiloCompleto.tsx.
+   Prefijo: fh-. */
 
-   Lo importa `src/components/foro/HiloCompleto.tsx`. Prefijo: fh-.
-   Estilo «Cuaderno de estudio» desde el 17-11-2026. El acento (`--cat`,
-   `--cat-o`, `--cat-s`) es el de la categoría del hilo: lo pone el marco.
+/* ── La pregunta ── */
+.fo-migas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-weight: 700; }
+.fo-migas > a:first-child { color: #5d5a75; text-underline-offset: 4px; }
+.fh-titulo { margin-top: 1rem; }
+.fh-quien { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 1.4rem; padding-bottom: 1.5rem; border-bottom: 1px solid #d9d6ea; }
+.fh-seguir { display: grid; justify-items: end; gap: 0.8rem; margin-left: auto; }
+.fh-editado { color: #5d5a75; font-size: 0.98rem; }
+.fh-pregunta .fh-texto-pregunta { margin-top: 1.7rem; font-size: 1.48rem; line-height: 1.5; }
+.fh-pregunta-pie { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 0.8rem 1.2rem; margin-top: 1.8rem; }
 
-   · La pregunta: una hoja de cuaderno con su pestaña y la línea del margen
-     en el color de la categoría.
-   · Las respuestas: notas de papel pegadas con un trozo de cinta, con el «me
-     gusta» en un riel a la izquierda.
-   · La elegida: la primera, en menta, con su pegatina redonda.
-   · Las réplicas: notas más pequeñas, colgadas con una sola sangría. */
+/* Las imágenes de un mensaje. */
+.fh-imagenes { display: flex; flex-wrap: wrap; gap: 0.9rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.fh-imagenes img { display: block; width: auto; max-width: 100%; height: 220px; border-radius: 14px; object-fit: cover; }
+.fh-imagenes--peq img { height: 140px; border-radius: 10px; }
 
-/* ── Cabecera ──────────────────────────────────────────────────────────── */
-
-/* ── El inicio del hilo (23-11-2026, rehecho de cero) ─────────────────────
-   Una hoja en el pastel de su categoría (`--cat-s`), con los puntos de la
-   libreta y un cuarto de círculo en la esquina, como la cabecera del foro.
-   La pegatina del «?» (o el sello «¡Resuelta!») asoma por arriba a la derecha. */
-.fhc {
-  position: relative;
-  display: grid;
-  gap: 1rem;
-  margin: 2.4rem 0 2.2rem;
-  padding: 1.6rem 2.2rem 1.7rem;
-  border-radius: 32px;
-  background-color: var(--cat-s, var(--coral-s));
-  background-image: radial-gradient(color-mix(in srgb, var(--cat, var(--coral)) 28%, transparent) 1.5px, transparent 2px);
-  background-size: 22px 22px;
-  background-position: 11px 11px;
-  box-shadow: 0 7px 0 var(--cat, var(--coral)), 0 30px 46px -36px rgba(29, 27, 51, 0.55);
-}
-
-.fhc::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 220px;
-  height: 220px;
-  border-radius: 0 32px 0 100%;
-  background: color-mix(in srgb, var(--cat, var(--coral)) 20%, var(--cat-s, var(--coral-s)));
-  pointer-events: none;
-}
-
-.fhc > * { position: relative; }
-
-/* La pegatina del «?», asomando y pensando. */
-.fhc > .fhc-pegatina {
-  position: absolute;
-  top: -44px;
-  right: 26px;
-  z-index: 2;
-  width: 96px;
-  height: auto;
-  rotate: 10deg;
-  filter: drop-shadow(0 10px 14px rgba(143, 124, 255, 0.35));
-  pointer-events: none;
-  animation: fhc-piensa 3.4s ease-in-out infinite;
-}
-
-@keyframes fhc-piensa {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  40% { transform: translateY(-6px) rotate(-6deg); }
-  70% { transform: translateY(-2px) rotate(4deg); }
-}
-
-/* Resuelto: un sello menta estampado en la esquina. */
-.fhc-sello {
-  position: absolute;
-  top: -18px;
-  right: 24px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border: 3px solid var(--menta-o);
-  border-radius: 16px;
-  background: var(--menta-s);
-  color: var(--menta-o);
-  font-family: var(--letra-mano);
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1;
-  rotate: 6deg;
-  box-shadow: 0 5px 0 var(--menta-o);
-}
-
-/* La vuelta al foro y las migas. */
-.fhc-migas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  padding-right: 120px;
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--tinta-3);
-}
-
-.fhc-migas a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: 11px;
-  background: var(--papel);
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--cat, var(--coral)) 40%, var(--cat-s, var(--coral-s)));
-  color: var(--tinta-2);
-  text-decoration: none;
-  transition: transform 0.2s var(--fo-muelle), color 0.15s ease;
-}
-
-.fhc-migas a:hover { color: var(--cat-o, var(--coral-o)); transform: translateY(-1px); }
-
-/* La categoría: su icono en una pegatina de su color y la nota a mano. */
-.fhc-cat {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 0.6rem;
-}
-
-.fhc-cat-icono {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  border: 4px solid var(--papel);
-  border-radius: 18px;
-  background: var(--cat, var(--coral));
-  color: var(--cat-t, #fff);
-  box-shadow: 0 5px 0 var(--cat-o, var(--coral-o));
-  rotate: -6deg;
-  transition: rotate 0.3s var(--fo-muelle);
-}
-
-.fhc-cat-icono:hover { rotate: 4deg; }
-
-.fhc-nota {
-  margin: 0;
-  font-family: var(--letra-mano);
-  font-size: 1.7rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--cat-o, var(--coral-o));
-  rotate: -2deg;
-}
-
-.fhc-titulo {
-  max-width: 24ch;
-  margin: 0.2rem 0 0;
-  font-family: var(--letra-titular);
-  font-size: clamp(2rem, 4.4vw, 3.2rem);
-  font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.022em;
-  color: var(--tinta);
-  overflow-wrap: anywhere;
-}
-
-/* Abajo: la firma en una ficha blanca y los datos del hilo en chips. */
-.fhc-pie {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 16px;
-  margin-top: 0.4rem;
-  padding-top: 1.1rem;
-  border-top: 2px dashed color-mix(in srgb, var(--cat, var(--coral)) 35%, transparent);
-}
-
-.fhc-firma {
-  padding: 8px 16px 8px 8px;
-  border-radius: 18px;
-  background: var(--papel);
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--cat, var(--coral)) 40%, var(--cat-s, var(--coral-s)));
-}
-
-.fhc-datos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.fhc-datos li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 12px;
-  background: var(--papel);
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--tinta-2);
-}
-
-.fhc-datos li svg { color: var(--cat-o, var(--coral-o)); }
-.fhc-datos li b { font-family: var(--letra-titular); font-size: 1rem; color: var(--tinta); }
-/* Todos los chips en blanco, que se lean sobre el pastel de cualquier
-   categoría; cada reacción lleva su icono en una pastilla de su color. */
-.fhc-datos li.is-interesante svg,
-.fhc-datos li.is-gracias svg,
-.fhc-datos li.is-yotambien svg {
-  box-sizing: content-box;
-  padding: 4px;
-  border-radius: 8px;
-}
-.fhc-datos li.is-interesante svg { background: var(--amarillo-s); color: var(--amarillo-o); }
-.fhc-datos li.is-gracias svg { background: var(--menta-s); color: var(--menta-o); }
-.fhc-datos li.is-yotambien svg { background: var(--cielo-s); color: var(--cielo-o); }
-.fhc-datos li.is-resuelto { background: var(--menta-s); color: var(--menta-o); }
-.fhc-datos li.is-resuelto svg { color: var(--menta-o); }
-
-@media (max-width: 640px) {
-  .fhc { margin-top: 2.2rem; padding: 1.3rem 1rem 1.3rem; border-radius: 28px; }
-  .fhc::before { width: 140px; height: 140px; border-radius: 0 28px 0 100%; }
-  .fhc > .fhc-pegatina { top: -34px; right: 10px; width: 70px; }
-  .fhc-sello { right: 12px; font-size: 1.3rem; padding: 8px 14px; }
-  .fhc-migas { padding-right: 76px; }
-  .fhc-cat-icono { width: 46px; height: 46px; border-radius: 15px; }
-  .fhc-nota { font-size: 1.4rem; }
-  .fhc-titulo { font-size: 1.85rem; }
-  .fhc-pie { gap: 10px; }
-  .fhc-firma { width: 100%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fhc > .fhc-pegatina { animation: none; }
-  .fhc-cat-icono { transition: none; }
-}
-
-/* ── Rejilla: hilo + columna ── */
-
-/* Una sola columna (23-11-2026): la pregunta y las respuestas a todo el
-   ancho; lo que iba en la columna lateral va en la barra del hilo y junto
-   al formulario de respuesta. */
-.fh-rejilla {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.fh-principal {
-  display: grid;
-  gap: 2.6rem;
-  min-width: 0;
-}
-
-/* ── La pregunta: la hoja ── */
-
-.fh-pregunta {
-  position: relative;
-  margin-top: 12px;
-  padding: 1.8rem 1.8rem 1.4rem 3.4rem;
-  border-radius: 26px;
-  background: var(--papel);
-  box-shadow: 0 7px 0 var(--gris-o);
-}
-
-/* La pestaña de su categoría, asomando por arriba. */
-.fh-pregunta::before {
-  content: "";
-  position: absolute;
-  top: -12px;
-  left: 2.2rem;
-  width: 78px;
-  height: 18px;
-  border-radius: 10px 10px 0 0;
-  background: var(--cat);
-  box-shadow: inset 0 -4px 0 var(--cat-o);
-}
-
-/* La línea del margen del cuaderno. */
-.fh-pregunta::after {
-  content: "";
-  position: absolute;
-  top: 1.4rem;
-  bottom: 1.4rem;
-  left: 1.7rem;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--cat);
-  opacity: 0.55;
-}
-
-.fh-texto-pregunta { font-size: 1.1rem; }
-
-/* Las imágenes: fotos pegadas, un poco torcidas, con borde blanco. */
-.fh-imagenes {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 1.1rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.fh-imagenes li:nth-child(odd) { transform: rotate(-1.2deg); }
-.fh-imagenes li:nth-child(even) { transform: rotate(1deg); }
-
-.fh-imagenes a {
-  display: block;
-  padding: 7px;
-  border-radius: 16px;
-  background: var(--papel);
-  box-shadow: 0 4px 0 var(--gris-o), 0 10px 18px -12px rgba(29, 27, 51, 0.5);
-  transition: transform 0.26s var(--fo-muelle);
-}
-
-@media (hover: hover) {
-  .fh-imagenes a:hover { transform: translateY(-3px) scale(1.02); }
-}
-
-.fh-imagenes img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 260px;
-  border-radius: 10px;
-  object-fit: cover;
-  background: var(--fondo);
-}
-
-/* En una réplica, más pequeñas. */
-.fh-imagenes--peq { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); margin-top: 0.9rem; }
-.fh-imagenes--peq img { max-height: 180px; }
-
-.fh-pregunta-pie {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  padding-top: 1.2rem;
-  border-top: 2px dashed var(--gris);
-}
-
-.fh-pregunta-acciones {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.fh-pregunta-acciones .fp-acciones { margin-top: 0; }
-
-/* «Editado»: una marca a mano. */
-.fh-editado {
-  font-family: var(--letra-mano);
-  font-size: 19px;
-  font-weight: 600;
-  color: var(--tinta-2);
-}
+/* ── Responder ── El bloque protagonista, con las normas al lado. */
+.fh-responder { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 2rem; margin-top: 2.4rem; padding: 2rem; border-radius: 22px; background: #d9d5f3; scroll-margin-top: 1.5rem; }
+.fh-responder-form { display: grid; gap: 1.2rem; align-content: start; min-width: 0; }
+.fh-antes { padding-left: 1.8rem; border-left: 1px solid #b9b1e4; }
+.fh-antes h3 { margin: 0; font-family: var(--letra-titular); font-size: 1.35rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
+.fh-antes ul { margin: 0.5rem 0 1rem; padding: 0; list-style: none; }
+.fh-antes li { padding: 0.6rem 0; border-top: 1px solid #b9b1e4; line-height: 1.4; }
+.fh-antes li:first-child { border-top: 0; }
+.fh-antes .fo-enlace { color: #4735b5; }
+.fh-cerrado { display: flex; align-items: center; gap: 0.7rem; margin: 2.4rem 0 0; padding: 1.2rem 1.5rem; border-radius: 16px; background: #1d1b33; color: #fff; font-size: 1.12rem; font-weight: 700; }
+.fh-cerrado.is-resuelto { background: #137a52; }
 
 /* ── Las respuestas ── */
+.fh-respuestas { margin-top: 2.8rem; }
+.fh-orden { display: flex; gap: 0.3rem; }
+.fh-orden a { display: grid; place-items: center; min-height: 44px; padding: 0 1rem; border-radius: 10px; color: #1d1b33; font-weight: 800; text-decoration: none; }
+.fh-orden a:hover { background: #ebe7fb; }
+.fh-orden a[aria-current] { background: #1d1b33; color: #fff; }
+.fh-lista, .fh-replicas { margin: 0; padding: 0; list-style: none; }
+.fh-resp { padding: 1.8rem 0; border-top: 1px solid #d9d6ea; scroll-margin-top: 1rem; }
+.fh-mensaje-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+.fh-pie { display: flex; flex-wrap: wrap; align-items: start; gap: 0.6rem; margin-top: 1.1rem; }
+/* Los botones, en la misma fila; lo que abren, debajo y a lo ancho. */
+.fh-pie .fp-acciones { display: contents; }
+.fh-pie .fp-acciones > :not(.fp-fila:first-child) { flex: 1 1 100%; order: 3; }
+.fh-pie > :is(.fp-invitacion, .fp-error) { flex: 1 1 100%; order: 3; }
 
-.fh-respuestas {
-  display: grid;
-  gap: 1.4rem;
+/* La elegida, la primera y en verde. */
+.fh-resp.is-ganadora { margin-bottom: 1.8rem; padding: 0 1.8rem 1.6rem; overflow: hidden; border: 2px solid #137a52; border-radius: 20px; }
+.fh-resp.is-ganadora + .fh-resp { border-top: 0; padding-top: 0; }
+.fh-elegida { margin: 0 -1.8rem 1.5rem; padding: 0.7rem 1.8rem; background: #137a52; color: #fff; font-size: 1.08rem; font-weight: 800; }
+
+/* Las réplicas, con una sola sangría. */
+.fh-replicas { margin: 1.5rem 0 0 1.6rem; padding-left: 1.6rem; border-left: 2px solid #b9b1e4; }
+.fh-replica { padding: 1.2rem 0; border-top: 1px solid #d9d6ea; scroll-margin-top: 1rem; }
+.fh-replica:first-child { padding-top: 0; border-top: 0; }
+.fh-replica:last-child { padding-bottom: 0; }
+.fh-replica .fo-texto { font-size: 1.2rem; }
+.fh-cita { margin: 0 0 0.5rem; color: #5d5a75; font-size: 0.98rem; }
+:is(.fh-resp, .fh-replica):target .fo-firma-alias { color: #b8334b; }
+
+/* ── Sigue leyendo ── Otras preguntas, en su propia hoja. */
+.fh-mas ul { margin: 0; padding: 0; border-top: 2px solid #1d1b33; list-style: none; }
+.fh-mas li + li { border-top: 1px solid #d9d6ea; }
+.fh-mas li a { display: grid; gap: 0.3rem; padding: 1rem 0; color: #1d1b33; text-decoration: none; }
+.fh-mas li:last-child a { padding-bottom: 0; }
+.fh-mas li b { font-family: var(--letra-titular); font-size: 1.4rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; overflow-wrap: anywhere; transition: color 0.15s; }
+.fh-mas li a:hover b { color: #b8334b; }
+.fh-mas li a > span { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; color: #5d5a75; font-size: 0.98rem; }
+.fh-mas .fo-sello { padding: 0.2rem 0.6rem; font-size: 0.88rem; }
+
+.fh-opiniones { margin: 2.4rem 0 1.4rem; padding-top: 1.4rem; border-top: 1px solid #d9d6ea; color: #5d5a75; }
+
+@media (max-width: 1160px) {
+  .fh-responder { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .fh-antes { padding: 1.4rem 0 0; border-top: 1px solid #b9b1e4; border-left: 0; }
 }
 
-.fh-respuestas-cab {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.8rem 1.2rem;
-}
-
-.fh-orden {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.fh-orden .tecla { margin-bottom: 0; }
-.fh-orden { padding-bottom: 6px; }
-
-.fh-lista {
-  display: grid;
-  gap: 2rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Una respuesta: una nota de papel con su trozo de cinta. */
-.fh-resp {
-  position: relative;
-  padding: 1.5rem 1.5rem 1.2rem;
-  border-radius: 22px;
-  background: var(--papel);
-  box-shadow: var(--fo-canto);
-  scroll-margin-top: 110px;
-}
-
-.fh-resp::before {
-  content: "";
-  position: absolute;
-  top: -11px;
-  left: 50%;
-  width: 92px;
-  height: 24px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--coral-s) 80%, transparent);
-  box-shadow: 0 1px 2px rgba(29, 27, 51, 0.12);
-  transform: translateX(-50%) rotate(-3deg);
-}
-
-.fh-lista > .fh-resp:nth-child(even)::before { transform: translateX(-50%) rotate(2.5deg); }
-
-/* El destino de un enlace (#r-…), un momento resaltado. */
-.fh-resp:target,
-.fh-replica:target { box-shadow: 0 5px 0 var(--gris-o), 0 0 0 4px var(--azul-s); }
-
-/* La elegida: menta, con su pegatina y la cinta en menta. */
-.fh-resp.is-ganadora {
-  border: 3px solid var(--menta);
-  box-shadow: 0 6px 0 var(--menta-o);
-}
-
-.fh-resp.is-ganadora::before { background: color-mix(in srgb, var(--menta-s) 85%, transparent); }
-
-.fh-pegatina {
-  position: absolute;
-  top: -30px;
-  right: -12px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 1px;
-  width: 92px;
-  height: 92px;
-  border: 4px solid var(--papel);
-  border-radius: 50%;
-  background: var(--menta);
-  box-shadow: 0 6px 14px -6px rgba(29, 27, 51, 0.45);
-  font-size: 0.75rem;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  /* Sobre menta, tinta: el blanco no llega al contraste. */
-  color: var(--tinta);
-  transform: rotate(10deg);
-  animation: fh-pegar 0.6s var(--fo-muelle) both;
-}
-
-@keyframes fh-pegar {
-  from { opacity: 0; transform: rotate(-20deg) scale(1.6); }
-}
-
-.fh-cinta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 1rem;
-  padding: 5px 11px;
-  border-radius: 10px;
-  background: var(--menta-s);
-  font-size: 0.8rem;
-  font-weight: 900;
-  color: var(--menta-o);
-}
-
-.fh-resp-dentro {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1.1rem;
-}
-
-/* El riel del «me gusta»: la tecla en vertical. */
-.fh-riel {
-  position: relative;
-}
-
-.fh-riel .fp-megusta.tecla {
-  flex-direction: column;
-  gap: 2px;
-  width: 58px;
-  padding: 10px 0 8px;
-}
-
-.fh-riel .fp-megusta.es-propio {
-  flex-direction: column;
-  gap: 2px;
-  width: 58px;
-  padding: 9px 0 7px;
-}
-
-.fh-riel .fp-megusta-texto {
-  font-size: 0.75rem;
-  font-weight: 900;
-  letter-spacing: 0;
-}
-
-/* Lo que sale al pulsar sin poder (la invitación, un error): flota al lado,
-   que en el riel no cabe. */
-.fh-riel .fp-invitacion,
-.fh-riel .fp-error {
-  position: absolute;
-  top: 0;
-  left: calc(100% + 10px);
-  z-index: 5;
-  width: min(340px, 72vw);
-  box-shadow: 0 14px 30px -14px rgba(29, 27, 51, 0.45);
-}
-
-.fh-resp-cuerpo { min-width: 0; }
-
-.fh-mensaje-cab {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem 1rem;
-  margin-bottom: 0.9rem;
-}
-
-/* ── Las réplicas: notas pequeñas, colgadas ── */
-
-.fh-replicas {
-  display: grid;
-  gap: 0.9rem;
-  margin: 1.3rem 0 0;
-  padding: 0 0 0 1.2rem;
-  border-left: 3px dashed var(--gris);
-  list-style: none;
-}
-
-.fh-replica {
-  position: relative;
-  padding: 1rem 1.1rem 0.6rem;
-  border-radius: 18px;
-  background: var(--fondo);
-  box-shadow: 0 3px 0 var(--gris);
-  scroll-margin-top: 110px;
-}
-
-/* El enganche con la línea punteada. */
-.fh-replica::before {
-  content: "";
-  position: absolute;
-  top: 1.4rem;
-  left: calc(-1.2rem - 3px);
-  width: calc(1.2rem - 2px);
-  border-top: 3px dashed var(--gris);
-}
-
-.fh-replica .fh-mensaje-cab { margin-bottom: 0.6rem; }
-.fh-replica .fo-texto { font-size: 0.98rem; }
-
-.fh-cita {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin: 0 0 0.5rem;
-  font-family: var(--letra-mano);
-  font-size: 20px;
-  color: var(--tinta-2);
-}
-
-.fh-cita b { color: var(--cat-o); font-weight: 700; }
-
-.fh-replica-pie {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0.6rem;
-  margin-top: 0.8rem;
-}
-
-.fh-replica-pie > .fp-acciones { flex: 1 1 260px; margin-top: 0; }
-
-/* ── Cerrado / responder ── */
-
-.fh-cerrado {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin: 0;
-  padding: 1rem 1.15rem;
-  border: 3px solid var(--gris-o);
-  border-radius: 18px;
-  background: var(--gris);
-  font-weight: 800;
-  line-height: 1.45;
-  color: var(--tinta-2);
-}
-
-.fh-cerrado-icono {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: var(--tinta-3);
-  color: #fff;
-}
-
-.fh-cerrado.is-resuelto { border-color: var(--menta); background: var(--menta-s); color: var(--menta-o); }
-.fh-cerrado.is-resuelto .fh-cerrado-icono { background: var(--menta); }
-
-.fh-responder {
-  padding: 1.5rem 1.5rem 0.8rem;
-  border-radius: 26px;
-  background: var(--coral-s);
-  box-shadow: 0 6px 0 color-mix(in srgb, var(--coral) 45%, var(--coral-s));
-  scroll-margin-top: 110px;
-}
-
-.fh-responder-titulo {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 1rem;
-  font-family: var(--letra-titular);
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: var(--tinta);
-}
-
-.fh-responder-icono {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: var(--coral);
-  box-shadow: 0 4px 0 var(--coral-o);
-  color: #fff;
-}
-
-/* ── La zona de respuesta: el formulario y, al lado, el pósit de las normas ── */
-
-.fh-responder-zona {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  align-items: start;
-  gap: 1.8rem;
-}
-
-/* Antes de responder: un pósit amarillo. */
-.fh-recordatorio {
-  padding: 1.25rem 1.25rem 1.15rem;
-  border-radius: 6px 6px 22px 6px;
-  background: var(--amarillo-s);
-  box-shadow: 0 10px 14px -10px rgba(29, 27, 51, 0.45);
-  transform: rotate(1.4deg);
-}
-
-.fh-recordatorio h2 {
-  margin: 0 0 0.6rem;
-  font-family: var(--letra-mano);
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--tinta);
-}
-
-.fh-recordatorio ul {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0 0 0.9rem;
-  padding: 0;
-  list-style: none;
-}
-
-.fh-recordatorio li {
-  position: relative;
-  padding-left: 1.2rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--tinta-2);
-}
-
-.fh-recordatorio li::before {
-  content: "";
-  position: absolute;
-  top: 0.5em;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--coral);
-}
-
-.fh-recordatorio a {
-  font-size: 0.9rem;
-  font-weight: 900;
-  color: var(--tinta);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-.fh-recordatorio a:hover { color: var(--coral-o); }
-
-/* ── Pie: opiniones ── */
-
-.fh-opiniones {
-  max-width: 70ch;
-  margin: 3rem 0 0;
-  font-family: var(--letra-mano);
-  font-size: 21px;
-  line-height: 1.3;
-  color: var(--tinta-2);
-}
-
-/* ── Tableta y móvil ── */
-
-@media (max-width: 1000px) {
-  /* El pósit, encima del formulario: se lee antes de escribir. */
-  .fh-responder-zona { grid-template-columns: minmax(0, 1fr); }
-  .fh-responder-zona .fh-recordatorio { order: -1; transform: rotate(0.6deg); }
-}
-
-@media (max-width: 640px) {
-  .fh-pregunta { padding: 1.5rem 1.1rem 1.2rem 2.4rem; }
-  .fh-pregunta::after { left: 1.1rem; }
-  .fh-pregunta::before { left: 1.6rem; }
-  .fh-resp { padding: 1.4rem 1rem 1rem; }
-  .fh-resp-dentro { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
-  /* En el móvil el riel se tumba: el «me gusta» va arriba, en horizontal. */
-  .fh-riel { order: -1; }
-  .fh-riel .fp-megusta.tecla,
-  .fh-riel .fp-megusta.es-propio { flex-direction: row; gap: 7px; width: auto; padding: 8px 13px; }
-  .fh-riel .fp-invitacion,
-  .fh-riel .fp-error { position: static; width: auto; margin-top: 0.6rem; box-shadow: none; }
-  .fh-pegatina { width: 80px; height: 80px; top: -28px; right: -6px; font-size: 0.75rem; letter-spacing: 0.02em; }
-  .fh-riel .fp-megusta-texto { font-size: 0.85rem; }
-  /* Un hilo largo con réplicas a 360 px: la sangría y el relleno, al mínimo,
-     para que la columna del texto no se quede en nada. */
-  .fh-replicas { padding-left: 0.7rem; }
-  .fh-replica { padding: 0.9rem 0.85rem 0.5rem; }
-  .fh-replica::before { left: calc(-0.7rem - 3px); width: calc(0.7rem - 2px); }
-  .fh-replica .fo-texto { font-size: 1rem; }
-  .fh-resp .fp-form--replica { padding: 0.9rem 0.85rem 0.4rem; }
-  .fh-responder { padding: 1.2rem 1rem 0.6rem; }
-  .fh-imagenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fh-pegatina { animation: none; }
-  .fh-imagenes a { transition: none; }
-  .fh-imagenes a:hover { transform: none; }
-}
-
-/* ══ 23-11-2026 · Seguir el hilo ══ */
-.fh-seguir {
-  display: grid;
-  justify-items: end;
-  gap: 0.5rem;
-  margin-left: auto;
-}
-
-.fh-seguir-tecla.tecla { gap: 7px; }
-
-/* La campana suena un momento al empezar a seguirlo. */
-.fh-seguir-tecla.is-siguiendo svg { transform-origin: 50% 10%; animation: fh-campana 0.7s ease-in-out 1; }
-
-@keyframes fh-campana {
-  0%, 100% { transform: rotate(0); }
-  20% { transform: rotate(-16deg); }
-  45% { transform: rotate(13deg); }
-  70% { transform: rotate(-7deg); }
-}
-
-/* Las fotos de un mensaje abren el visor: que se note que se pulsan. */
-.fh-imagenes a { cursor: zoom-in; }
-
-@media (max-width: 640px) {
-  .fh-seguir { width: 100%; justify-items: stretch; margin-left: 0; }
-  .fh-seguir-tecla.tecla { width: 100%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fh-seguir-tecla.is-siguiendo svg { animation: none; }
+@media (max-width: 719px) {
+  .fh-quien { gap: 1rem; }
+  .fh-seguir { justify-items: stretch; width: 100%; margin-left: 0; }
+  .fh-pregunta .fh-texto-pregunta { margin-top: 1.4rem; font-size: 1.3rem; }
+  .fh-imagenes img { height: 170px; }
+  .fh-responder { padding: 1.4rem 1.1rem; border-radius: 18px; }
+  .fh-responder .fo-boton--amarillo[type="submit"] { width: 100%; }
+  .fh-respuestas { margin-top: 2.2rem; }
+  .fh-resp.is-ganadora { padding: 0 1.1rem 1.2rem; }
+  .fh-elegida { margin: 0 -1.1rem 1.2rem; padding-inline: 1.1rem; }
+  .fh-replicas { margin-left: 0; padding-left: 1rem; }
+  .fh-orden { width: 100%; }
+  .fh-orden a { flex: 1; }
 }

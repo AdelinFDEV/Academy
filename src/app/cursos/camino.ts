@@ -1,20 +1,19 @@
 import type { EstadoCurso, EstadoExamen, ModuloBase } from "@/lib/cursos-progreso";
 
 /**
- * EL CAMINO de un curso (estilo «Cuaderno de estudio», 17-11-2026): las
- * paradas que pintan la ficha (`/cursos/<slug>`) y la tarjeta del catálogo.
- * Referencia: «El camino de un curso» en disenos/sistema.html.
+ * EL CAMINO de un curso: las paradas que pinta el temario de su ficha
+ * (`/cursos/<slug>`, FichaCurso.tsx).
  *
  *   módulo → examen del módulo → módulo → … → examen final → certificado
  *
- * Cada parada tiene un estado de nodo, con el significado del sistema:
- *  · `hecho`   (menta): lecciones del módulo completadas, o examen aprobado.
- *  · `actual`  (naranja que late): por donde va el alumno. Sin progreso, el
- *    primer módulo: «empieza aquí».
- *  · `abierto` : se puede hacer ya, pero no es lo siguiente (el admin, que lo
+ * Cada parada tiene un estado, que la ficha enseña con una etiqueta de color y
+ * su texto (nunca con un dibujo):
+ *  · `hecho`  : lecciones del módulo completadas, o examen aprobado.
+ *  · `actual` : por donde va el alumno. Sin progreso, el primer módulo.
+ *  · `abierto`: se puede hacer ya, pero no es lo siguiente (el admin, que lo
  *    ve todo abierto, o un examen ya disponible).
- *  · `espera`  : examen suspendido; se repite pasadas 24 h.
- *  · `bloq`    (gris; los exámenes siguen lila): aún no se abre.
+ *  · `espera` : examen suspendido; se repite pasadas 24 h.
+ *  · `bloq`   : aún no se abre.
  *
  * No decide nada: traduce `estadoCurso()` (cursos-progreso.ts), la misma regla
  * que usa el aula. Si cambia una regla, cambia allí y esto la sigue.
@@ -59,7 +58,7 @@ const SIN_HACER: ParadaExamen = { nodo: "bloq", nota: null, espera: null };
 
 /**
  * Las paradas del camino. Sin `progreso` (sin sesión o sin empezar), el camino
- * del curso tal cual: el primer módulo late y el resto espera.
+ * del curso tal cual: el primer módulo es el actual y el resto espera.
  */
 export function caminoDe(modulos: ModuloBase[], progreso: EstadoCurso | null, conCertificado: boolean): Camino {
   if (!progreso) {

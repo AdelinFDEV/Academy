@@ -1,163 +1,194 @@
 /* Los cursos en la portada para quien entra sin sesión (CursosInicio.tsx,
-   24-12-2026, rama rediseno-conversion). Solo en el ordenador: por debajo de
-   1024 px sigue saliendo la sección del camino (cursos-home.css). */
+   24-12-2026, rama rediseno-conversion). Con sesión sale
+   la sección del camino (cursos-home.css). */
 
-.ci { display: none; }
+/* En tinta, como el hero: entre el lila de las guías y lo que viene. */
+.ci {
+  padding: clamp(2.75rem, 4vw, 3.75rem) clamp(1.5rem, 4vw, 2.5rem);
+  background: #1d1b33;
+  color: #fff;
+  font-family: var(--letra-texto);
+  color-scheme: dark;
+}
 
-@media (min-width: 1024px) {
-  .home-page--anonimo > .ch { display: none; }
+.ci-inner { container-type: inline-size; max-width: 1180px; margin: 0 auto; }
 
-  /* En tinta, como el hero: entre el lila de las guías y lo que viene. */
-  .ci {
-    display: block;
-    padding: clamp(2.75rem, 4vw, 3.75rem) clamp(1.5rem, 4vw, 2.5rem);
-    background: #1d1b33;
-    color: #fff;
-    font-family: var(--letra-texto);
-    color-scheme: dark;
-  }
-  .ci-inner { container-type: inline-size; max-width: 1180px; margin: 0 auto; }
+/* ── El titular ── Dos líneas a todo el ancho: mide según el contenido, y la
+   segunda, la larga, llega de lado a lado en cualquier pantalla. */
+.ci-titulo {
+  margin: 0;
+  font-family: var(--letra-titular);
+  font-size: 5.62cqi;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
 
-  /* ── El titular ── Dos líneas a todo el ancho: mide según el contenido, y la
-     segunda, la larga, llega de lado a lado en cualquier pantalla. */
-  .ci-titulo {
-    margin: 0;
-    font-family: var(--letra-titular);
-    font-size: 5.62cqi;
-    font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.045em;
-    white-space: nowrap;
-  }
-  .ci-titulo-color { display: block; color: var(--amarillo); }
-  .ci-aviso { margin: 0.8rem 0 1.4rem; font-size: 1.24rem; font-weight: 600; line-height: 1.4; }
-  .ci-aviso strong { font-weight: 800; }
+.ci-titulo-color { display: block; color: var(--amarillo); }
 
-  /* ── El mosaico ── Tres filas de cuatro casillas; las formas, en
-     CursosInicio.tsx. */
-  .ci-lista {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: minmax(182px, auto);
-    gap: 0.9rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .ci-lista li { display: flex; }
+.ci-aviso { margin: 0.8rem 0 1.4rem; font-size: 1.24rem; font-weight: 600; line-height: 1.4; }
+
+.ci-aviso strong { font-weight: 800; }
+
+/* ── El mosaico ── Tres filas de cuatro casillas; las formas, en
+   CursosInicio.tsx. */
+.ci-lista {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(182px, auto);
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ci-lista li { display: flex; }
+
+.ci-curso {
+  --o: color-mix(in srgb, var(--c) 48%, #14122a);
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.15rem 1.2rem;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--o);
+  color: #fff;
+  text-decoration: none;
+  cursor: var(--puntero-mano, pointer);
+  transition: translate 0.22s, box-shadow 0.22s;
+}
+
+@media (hover: hover) {
+  .ci-curso:hover { translate: 0 -4px; box-shadow: 0 26px 36px -16px rgba(6, 5, 18, 0.85); }
+}
+
+.ci-curso:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; }
+
+/* La mancha y la pegatina, como en las tarjetas del hero. */
+.ci-mancha {
+  position: absolute;
+  top: -58px;
+  right: -50px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  transition: scale 0.35s;
+}
+
+.ci-pegatina {
+  position: absolute;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px rgba(13, 12, 29, 0.35));
+  transition: scale 0.35s;
+}
+
+@media (hover: hover) {
+  .ci-curso:hover .ci-mancha { scale: 1.12; }
+
+  .ci-curso:hover .ci-pegatina { scale: 1.06; }
+}
+
+/* ── El texto ── Igual en las tres formas: título, frase, línea y cifras.
+   Cambia el tamaño y dónde cae el dibujo. */
+.ci-curso strong {
+  position: relative;
+  font-family: var(--letra-titular);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.ci-gancho { position: relative; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+
+.ci-datos {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  align-self: stretch;
+  justify-content: space-between;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.34);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ci-datos b { font-family: var(--letra-titular); font-weight: 800; letter-spacing: -0.02em; }
+
+/* ── Las formas del PC y la tableta ── Las del móvil, más abajo. */
+@media (min-width: 720px) {
   .ci-ancha { grid-column: span 2; }
   .ci-alta { grid-row: span 2; }
 
-  .ci-curso {
-    --o: color-mix(in srgb, var(--c) 48%, #14122a);
-    position: relative;
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1.15rem 1.2rem;
-    overflow: hidden;
-    border-radius: 22px;
-    background: var(--o);
-    color: #fff;
-    text-decoration: none;
-    cursor: var(--puntero-mano, pointer);
-    transition: translate 0.22s, box-shadow 0.22s;
-  }
-  .ci-curso:hover { translate: 0 -4px; box-shadow: 0 26px 36px -16px rgba(6, 5, 18, 0.85); }
-  .ci-curso:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; }
-
-  /* La mancha y la pegatina, como en las tarjetas del hero. */
-  .ci-mancha {
-    position: absolute;
-    top: -58px;
-    right: -50px;
-    width: 190px;
-    height: 190px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.15);
-    transition: scale 0.35s;
-  }
-  .ci-pegatina {
-    position: absolute;
-    object-fit: contain;
-    filter: drop-shadow(0 6px 8px rgba(13, 12, 29, 0.35));
-    transition: scale 0.35s;
-  }
-  .ci-curso:hover .ci-mancha { scale: 1.12; }
-  .ci-curso:hover .ci-pegatina { scale: 1.06; }
-
-  /* ── El texto ── Igual en las tres formas: título, frase, línea y cifras.
-     Cambia el tamaño y dónde cae el dibujo. */
-  .ci-curso strong {
-    position: relative;
-    font-family: var(--letra-titular);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
-  .ci-gancho { position: relative; font-weight: 600; line-height: 1.35; text-wrap: balance; }
-  .ci-datos {
-    position: relative;
-    display: flex;
-    align-items: baseline;
-    align-self: stretch;
-    justify-content: space-between;
-    margin-top: auto;
-    border-top: 1px solid rgba(255, 255, 255, 0.34);
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .ci-datos b { font-family: var(--letra-titular); font-weight: 800; letter-spacing: -0.02em; }
-
   /* Pequeña: el dibujo arriba a la derecha y la línea de lado a lado. */
   .ci-peque .ci-curso { padding: 1.1rem 1.15rem 0.85rem; }
+
   .ci-peque .ci-pegatina { top: 36px; right: 12px; width: 92px; height: 88px; object-position: 100% 100%; }
+
   .ci-peque strong { max-width: 10rem; font-size: 1.32rem; }
+
   .ci-peque .ci-gancho { max-width: 9.4rem; margin-top: 0.35rem; font-size: 0.93rem; line-height: 1.3; }
+
   .ci-peque .ci-datos { padding-top: 0.5rem; font-size: 0.88rem; }
+
   .ci-peque .ci-datos b { font-size: 1.1rem; }
 
   /* Ancha: el texto a la izquierda, a lo grande, y el dibujo a la derecha,
      del alto de la tarjeta. */
   .ci-ancha .ci-curso { padding: 1.3rem 13.4rem 1.05rem 1.5rem; }
+
   .ci-ancha .ci-mancha { top: -70px; right: -70px; width: 320px; height: 320px; }
+
   .ci-ancha .ci-pegatina { top: 50%; right: 24px; width: 164px; height: 150px; translate: 0 -50%; }
+
   .ci-ancha strong { font-size: 2.05rem; white-space: nowrap; }
+
   .ci-ancha .ci-gancho { margin-top: 0.4rem; font-size: 1.06rem; }
+
   .ci-ancha .ci-datos { padding-top: 0.55rem; font-size: 0.96rem; }
+
   .ci-ancha .ci-datos b { font-size: 1.35rem; }
 
   /* Alta: el dibujo arriba, muy grande; debajo, el texto, con cada cifra
      encima de su nombre. */
   .ci-alta .ci-curso { padding: 9.9rem 1.3rem 1.15rem; }
+
   .ci-alta .ci-mancha { top: -90px; right: -80px; width: 340px; height: 340px; }
+
   .ci-alta .ci-pegatina { top: 18px; right: 18px; width: 176px; height: 134px; object-position: 100% 0; }
+
   .ci-alta strong { font-size: 1.95rem; }
+
   .ci-alta .ci-gancho { margin-top: 0.5rem; font-size: 1.06rem; }
+
   .ci-alta .ci-datos { padding-top: 0.7rem; font-size: 0.92rem; line-height: 1.25; }
+
   .ci-alta .ci-datos b { display: block; font-size: 1.6rem; line-height: 1.1; }
+}
 
-  /* La tecla, como las del hero: canto fino, sin contorno ni mayúsculas. */
-  .ci .tecla.ci-tecla {
-    margin-top: 1.6rem;
-    --h: 3px;
-    --r: 12px;
-    padding: 15px 22px;
-    border: 0;
-    border-radius: var(--r);
-    font-size: 1.02rem;
-    font-weight: 800;
-    letter-spacing: 0;
-    text-transform: none;
-  }
+/* La tecla, como las del hero: canto fino, sin contorno ni mayúsculas. */
+.ci .tecla.ci-tecla {
+  margin-top: 1.6rem;
+  --h: 3px;
+  --r: 12px;
+  padding: 15px 22px;
+  border: 0;
+  border-radius: var(--r);
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    .ci-curso, .ci-mancha, .ci-pegatina { transition: none; }
-    .ci-curso:hover { translate: none; }
-    .ci-curso:hover .ci-mancha, .ci-curso:hover .ci-pegatina { scale: none; }
-  }
+@media (prefers-reduced-motion: reduce) {
+  .ci-curso, .ci-mancha, .ci-pegatina { transition: none; }
+  .ci-curso:hover { translate: none; }
+  .ci-curso:hover .ci-mancha, .ci-curso:hover .ci-pegatina { scale: none; }
 }
 
 /* Por debajo de 1280 px, el dibujo de las anchas encoge. */
@@ -192,6 +223,103 @@
   .ci-alta .ci-gancho { font-size: 0.98rem; }
   .ci-alta .ci-datos { font-size: 0.82rem; }
   .ci-alta .ci-datos b { font-size: 1.4rem; }
+}
+
+/* La paginación solo existe en el móvil. */
+.ci-paginas { display: none; }
+
+/* ══ La tableta ══ El mismo mosaico en dos columnas. Las formas vuelven a
+   encajar sin huecos:
+
+     ancha ancha
+     peque alta
+     peque alta
+     ancha ancha
+     peque peque
+     ancha ancha */
+@media (max-width: 1023px) {
+  .ci { padding: 3rem 2.5rem; }
+  .ci-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 719px) {
+  .ci { padding: 2.6rem 20px 2.75rem; }
+  /* De corrido, sin partir por el color: tres líneas llenas de margen a margen
+     («Cursos detallados por / módulos, con exámenes y / certificado verificable.»). */
+  .ci-titulo { font-size: 8.35cqi; line-height: 1.06; white-space: normal; }
+  .ci-titulo-color { display: inline; }
+  .ci-aviso { margin: 0.9rem 0 1.2rem; font-size: clamp(0.96rem, 5cqi, 1.25rem); }
+  .ci-gancho { text-wrap: pretty; }
+
+  /* ── Páginas de cuatro ── Una larga, dos cortas y otra larga. Se pasan con
+     el dedo (PaginasCursos.tsx). Llegan hasta el borde de la
+     pantalla, y asoma el principio de la siguiente. */
+  .ci-lista {
+    --hueco: 0.7rem;
+    grid-template-columns: none;
+    grid-template-rows: auto auto auto;
+    grid-auto-columns: calc((100% - var(--hueco)) / 2);
+    grid-auto-rows: auto;
+    grid-auto-flow: column dense;
+    gap: var(--hueco);
+    margin-inline: -20px;
+    padding-inline: 20px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .ci-lista::-webkit-scrollbar { display: none; }
+  .ci-m-larga { grid-column: span 2; scroll-snap-align: start; scroll-snap-stop: always; }
+  .ci-lista li:nth-child(4n + 1) { grid-row: 1; }
+  .ci-lista li:nth-child(4n + 2),
+  .ci-lista li:nth-child(4n + 3) { grid-row: 2; }
+  .ci-lista li:nth-child(4n + 4) { grid-row: 3; }
+  .ci-curso { border-radius: 20px; }
+  .ci-curso:focus-visible { outline-offset: -4px; }
+
+  /* La larga: el texto a la izquierda y el dibujo arriba a la derecha. */
+  .ci-m-larga .ci-curso { padding: 1.1rem 1.1rem 0.8rem; }
+  .ci-m-larga .ci-mancha { top: -60px; right: -70px; width: 240px; height: 240px; }
+  .ci-m-larga .ci-pegatina { top: 14px; right: 12px; width: 96px; height: 96px; }
+  .ci-m-larga strong { max-width: calc(100% - 92px); font-size: min(5.9cqi, 1.6rem); }
+  .ci-m-larga .ci-gancho { max-width: calc(100% - 98px); min-height: 4.05em; margin: 0.4rem 0 0.8rem; font-size: 1rem; }
+  .ci-m-larga .ci-datos { padding-top: 0.5rem; font-size: 0.92rem; }
+  .ci-m-larga .ci-datos b { font-size: 1.2rem; }
+
+  /* La corta: el dibujo arriba. En media pantalla no caben las tres cifras:
+     se quedan las dos últimas. */
+  .ci-m-corta .ci-curso { padding: 5.9rem 0.85rem 0.7rem; }
+  .ci-m-corta .ci-mancha { top: -60px; right: -56px; width: 170px; height: 170px; }
+  .ci-m-corta .ci-pegatina { top: 12px; right: 12px; width: 84px; height: 74px; object-position: 100% 50%; }
+  /* «apalancamiento», la palabra más larga, entra hasta en 320 px. */
+  .ci-m-corta strong { font-size: min(5.3cqi, 1.4rem); }
+  .ci-m-corta .ci-gancho { margin: 0.35rem 0 0.7rem; font-size: 0.93rem; line-height: 1.3; }
+  .ci-m-corta .ci-datos { padding-top: 0.45rem; font-size: 0.76rem; line-height: 1.5; }
+  .ci-m-corta .ci-datos b { font-size: 1rem; }
+  .ci-m-corta .ci-datos span:first-child:not(:nth-last-child(-n + 2)) { display: none; }
+
+  /* Por dónde vas: un punto por página. Se ve pequeño, pero cada uno se toca
+     en 44 px de alto. */
+  .ci-paginas { display: flex; justify-content: center; margin: 0.35rem 0 -1rem; }
+  .ci-punto { display: flex; align-items: center; justify-content: center; min-width: 32px; height: 44px; padding: 0 5px; border: 0; background: none; }
+  .ci-punto::before { content: ""; width: 10px; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.3); transition: width 0.25s, background-color 0.25s; }
+  .ci-punto[aria-current]::before { width: 30px; background: var(--amarillo); }
+  .ci-punto:focus-visible { outline: 3px solid var(--azul); outline-offset: -3px; border-radius: 10px; }
+  .ci .tecla.ci-tecla { width: 100%; margin-top: 1rem; }
+}
+
+/* En los teléfonos más estrechos, las tarjetas se aprietan. */
+@media (max-width: 374px) {
+  .ci-m-corta .ci-curso { padding-inline: 0.7rem; }
+  .ci-m-corta strong { font-size: 4.9cqi; }
+  .ci-m-corta .ci-datos { font-size: 0.68rem; }
+  .ci-m-corta .ci-datos b { font-size: 0.86rem; }
+}
+@media (max-width: 340px) {
+  .ci-m-larga .ci-pegatina { width: 82px; height: 82px; }
+  .ci-m-larga strong,
+  .ci-m-larga .ci-gancho { max-width: calc(100% - 80px); }
 }
 
 /* En los monitores grandes crece igual que el hero (hero-inicio.css). */

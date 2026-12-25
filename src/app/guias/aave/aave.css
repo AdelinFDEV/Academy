@@ -1,11 +1,9 @@
-/* Guía «Qué es Aave». Prefijo: aave-. Lo común está en ../guias.css.
-   Estilo «Cuaderno de estudio» (ESTILO.md): las piezas son hojas de papel
-   con canto sobre el fondo lavanda; Guías = cielo. */
+/* Guía «Qué es Aave». Prefijo: aave-. Lo común está en ../guias.css.*/
 
 /* ── Calculadora del precio de liquidación ── */
-/* La mesa de trabajo la pone <Practica>: dentro, piezas blancas sobre la cuadrícula. */
+/* El marco lo pone <Practica>. */
 .aave-calc { display: grid; color: var(--tinta); color-scheme: light; }
-.aave-calc-ayuda { margin: 0 0 16px; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
+.aave-calc-ayuda { margin: 0 0 16px; font-family: var(--letra-texto); font-size: 17px; font-weight: 600; line-height: 1.5; color: #fff; }
 .aave-calc-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 18px; border-radius: 18px; background: var(--papel); }
 .aave-calc-campos label {
   display: grid;
@@ -14,9 +12,9 @@
   padding: 16px 18px;
   border-radius: 18px;
   background: var(--papel);
-  box-shadow: 0 4px 0 var(--gris-o);
+  box-shadow: inset 0 0 0 1px var(--linea);
 }
-.aave-calc-campos label > span { font-size: 14.5px; font-weight: 800; line-height: 1.4; color: var(--tinta); }
+.aave-calc-campos label > span { font-size: 15px; font-weight: 800; line-height: 1.4; color: var(--tinta); }
 .aave-calc-campos label > span strong {
   margin-left: 4px;
   font-family: var(--letra-titular);
@@ -28,10 +26,9 @@
 .aave-calc-campos input:not([type="range"]) {
   width: 100%;
   padding: 12px 14px;
-  border: 3px solid var(--gris);
+  border: 2px solid var(--gris);
   border-radius: 14px;
   background: var(--papel);
-  box-shadow: inset 0 3px 0 rgba(29, 27, 51, 0.05);
   font: 700 17px var(--letra-texto);
   color: var(--tinta);
   font-variant-numeric: tabular-nums;
@@ -51,15 +48,13 @@
   padding: 16px 18px;
   border-radius: 18px;
   background: var(--papel);
-  box-shadow: 0 4px 0 var(--gris-o);
+  box-shadow: inset 0 0 0 1px var(--linea);
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 .aave-calc-resultados span {
-  font-size: 12px;
-  font-weight: 900;
+  font-size: 15px;
+  font-weight: 800;
   line-height: 1.35;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--tinta-2);
 }
 .aave-calc-resultados strong {
@@ -71,21 +66,21 @@
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
-.aave-calc-resultados small { font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+.aave-calc-resultados small { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
 /* El factor de salud: cielo de base; menta si hay margen, amarillo si es justo, coral si ya se puede liquidar */
-.aave-calc-resultados .es-principal { background: var(--cielo-s); box-shadow: 0 4px 0 var(--cielo); }
+.aave-calc-resultados .es-principal { background: var(--cielo-s); }
 .aave-calc-resultados .es-principal span,
 .aave-calc-resultados .es-principal small,
 .aave-calc-resultados .es-principal strong { color: var(--cielo-o); }
-.aave-calc-resultados .es-verde { background: var(--menta-s); box-shadow: 0 4px 0 var(--menta); }
+.aave-calc-resultados .es-verde { background: var(--menta-s); }
 .aave-calc-resultados .es-verde span,
 .aave-calc-resultados .es-verde small,
 .aave-calc-resultados .es-verde strong { color: var(--menta-o); }
-.aave-calc-resultados .es-ambar { background: var(--amarillo-s); box-shadow: 0 4px 0 var(--amarillo); }
+.aave-calc-resultados .es-ambar { background: var(--amarillo-s); }
 .aave-calc-resultados .es-ambar span,
 .aave-calc-resultados .es-ambar small,
 .aave-calc-resultados .es-ambar strong { color: #7a5d00; }
-.aave-calc-resultados .es-rojo { background: var(--coral-s); box-shadow: 0 4px 0 var(--coral); }
+.aave-calc-resultados .es-rojo { background: var(--coral-s); }
 .aave-calc-resultados .es-rojo span,
 .aave-calc-resultados .es-rojo small,
 .aave-calc-resultados .es-rojo strong { color: var(--coral-o); }
@@ -95,7 +90,7 @@
   min-height: 3em;
   margin: 20px 0 0;
   padding: 16px 18px;
-  border: 3px solid var(--cielo);
+  border: 2px solid var(--cielo);
   border-radius: 18px;
   background: var(--cielo-s);
   font-size: 15.5px;
@@ -108,7 +103,7 @@
 .aave-calc-lectura.es-verde { border-color: var(--menta); background: var(--menta-s); color: var(--menta-o); }
 .aave-calc-lectura.es-ambar { border-color: var(--amarillo); background: var(--amarillo-s); color: #7a5d00; }
 .aave-calc-lectura.es-rojo { border-color: var(--coral); background: var(--coral-s); color: var(--coral-o); }
-.aave-calc-nota { margin: 14px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+.aave-calc-nota { margin: 14px 0 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: #c9c6e6; }
 
 /* ── La curva del tipo de interés ── */
 .aave-curva {
@@ -120,14 +115,13 @@
   color-scheme: light;
 }
 .aave-curva li { display: grid; grid-template-columns: 120px minmax(0, 1fr) 84px; gap: 14px; align-items: center; }
-.aave-curva-u { font-size: 14px; font-weight: 800; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.aave-curva-u { font-size: 15px; font-weight: 800; color: var(--tinta); font-variant-numeric: tabular-nums; }
 .aave-curva-barra { height: 16px; border-radius: 999px; background: var(--papel); overflow: hidden; }
 .aave-curva-barra span {
   display: block;
   height: 100%;
   border-radius: 999px;
   background: var(--cielo);
-  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.1), inset 0 3px 0 rgba(255, 255, 255, 0.35);
   transform-origin: left center;
   animation: aave-llenar 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
@@ -167,7 +161,7 @@
   .aave-calc-campos { padding: 14px; }
   .aave-calc-campos, .aave-calc-resultados { grid-template-columns: 1fr; }
   .aave-curva li { grid-template-columns: 88px minmax(0, 1fr) 60px; gap: 10px; }
-  .aave-curva-u { font-size: 13px; }
+  .aave-curva-u { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .aave-calc-resultados > div, .aave-calc-lectura { transition: none; }

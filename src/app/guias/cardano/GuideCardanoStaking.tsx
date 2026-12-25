@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Calculator } from "lucide-react";
 import Practica from "@/components/guias/Practica";
 
 /**
@@ -38,7 +37,7 @@ export default function GuideCardanoStaking() {
   const porEpoca = alAno / EPOCAS_AL_ANO;
 
   return (
-    <Practica titulo="Calculadora de staking de ADA" icono={<Calculator size={18} strokeWidth={2.4} />}>
+    <Practica titulo="Calculadora de staking de ADA">
       <div className="ada-calc">
         <div className="ada-calc-campos">
           <label htmlFor="ada-cantidad">

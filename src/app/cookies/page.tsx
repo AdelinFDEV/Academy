@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function CookiesPage() {
   return (
-    <LegalShell title="Política de Cookies" lastUpdated={LEGAL.ultimaActualizacion}>
+    <LegalShell ruta="/cookies" title="Política de Cookies" lastUpdated={LEGAL.ultimaActualizacion}>
 
       <p className="lg-intro">
         Esta política explica qué cookies y tecnologías de almacenamiento utilizamos, con qué finalidad y

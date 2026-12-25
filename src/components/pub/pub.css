@@ -1,0 +1,137 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   LAS PÁGINAS PÚBLICAS: lo común del diseño nuevo (24-12-2026)
+   ══════════════════════════════════════════════════════════════════════════
+   El mismo aspecto que la portada sin sesión y el foro: franjas a todo el
+   ancho (azul noche, lila o blanco), titulares grandes, líneas finas para
+   separar y un color por pieza. Aquí solo va lo que comparten VARIAS páginas;
+   lo de una sola, en su propio CSS (CODIGO.md).
+
+   Cómo se usa:
+     <div className="blog-page pb">
+       <SiteNav … />
+       <main className="pb-main"> <section className="pb-franja pb-franja--tinta"><div className="pb-in">…
+       <Footer />
+     </div>
+   Prefijo: pb-. */
+
+.pb { background: #fff; color: #1d1b33; font-family: var(--letra-texto); font-size: 1.05rem; font-weight: 600; line-height: 1.5; color-scheme: light; }
+
+/* El pie va pegado a la última franja. */
+.pb .pie { margin-top: 0; }
+
+.pb-main a, .pb-main button, .pb-main summary { cursor: var(--puntero-mano, pointer); }
+.pb-main :is(a, button, summary, input, select, textarea):focus-visible { outline: 3px solid #5642d6; outline-offset: 3px; }
+
+/* ── Las franjas ── De lado a lado; el contenido, centrado a 1.180 px. */
+.pb-franja { --pb-lado: clamp(1.25rem, 4vw, 2.5rem); padding: clamp(2.75rem, 4.4vw, 4rem) var(--pb-lado); }
+.pb-franja--tinta { background: #1d1b33; color: #fff; }
+.pb-franja--lila { background: #d9d5f3; }
+/* En el color de la pieza (`--pb-c`), siempre un tono con el que el blanco se lea. */
+.pb-franja--color { background: var(--pb-c, #5642d6); color: #fff; }
+.pb-franja:is(.pb-franja--tinta, .pb-franja--color) :is(a, button, summary):focus-visible { outline-color: var(--amarillo); }
+/* …salvo dentro de una tarjeta clara, donde el amarillo no se vería. */
+.pb-franja .pb-tarjeta:not(.pb-tarjeta--tinta) :is(a, button, summary):focus-visible { outline-color: #5642d6; }
+/* La primera, bajo la barra: del mismo azul, se leen como una sola pieza. */
+.pb-franja--hero { padding-top: clamp(1.5rem, 3vw, 2.75rem); }
+.pb-in { container-type: inline-size; max-width: 1180px; margin: 0 auto; }
+.pb-in--estrecho { max-width: 860px; }
+
+/* ── Titulares y textos ── */
+.pb-h1, .pb-h2, .pb-h3 { margin: 0; font-family: var(--letra-titular); font-weight: 800; letter-spacing: -0.045em; text-wrap: balance; overflow-wrap: anywhere; }
+.pb-h1 { font-size: clamp(2.3rem, 6.2cqi, 4.3rem); line-height: 1.02; }
+.pb-h2 { font-size: clamp(1.9rem, 4.6cqi, 3.1rem); line-height: 1.04; }
+.pb-h3 { font-size: 1.5rem; line-height: 1.12; letter-spacing: -0.035em; }
+/* La parte del titular que va en color: violeta sobre claro, amarillo sobre oscuro. */
+.pb-color { color: #5642d6; }
+:is(.pb-franja--tinta, .pb-franja--color) .pb-color { color: var(--amarillo); }
+.pb-lead { max-width: 42rem; margin: 1rem 0 0; font-size: 1.22rem; line-height: 1.45; text-wrap: pretty; }
+.pb-suave { color: #5d5a75; }
+:is(.pb-franja--tinta, .pb-franja--color) .pb-suave { color: #cbc5ef; }
+.pb-enlace { color: inherit; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.pb-enlace:hover { color: #b8334b; }
+.pb-franja--tinta .pb-enlace:hover { color: var(--amarillo); }
+/* Sobre el color de una pieza el amarillo no siempre se lee: la raya engorda. */
+.pb-franja--color .pb-enlace:hover { color: inherit; text-decoration-thickness: 3px; }
+/* Y dentro de una tarjeta clara, como sobre blanco. */
+.pb-franja .pb-tarjeta:not(.pb-tarjeta--tinta) .pb-enlace:hover { color: #b8334b; text-decoration-thickness: 2px; }
+
+/* Las migas, en las páginas de dentro. */
+.pb-migas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 1.2rem; padding: 0; list-style: none; font-size: 0.98rem; font-weight: 700; }
+.pb-migas a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.pb-migas li + li::before { content: "/"; margin-right: 0.5rem; opacity: 0.6; }
+
+/* ── Los botones ── Son las teclas de siempre (Tecla.tsx), sobrias como en la
+   portada: canto de 3 px, sin mayúsculas. Amarillo para la acción principal,
+   naranja para el registro, blanco para la secundaria. */
+.pb-main .tecla { --h: 3px; --r: 12px; padding: 15px 22px; font-size: 1.05rem; font-weight: 800; letter-spacing: 0; text-transform: none; }
+.pb-main .tecla.tecla--blanca { border: 0; border-radius: var(--r); }
+/* La letra, en tinta: el blanco sobre naranja se queda en unos 2,3:1. */
+.pb-main .tecla--naranja { --t: var(--tinta); }
+.pb-main .tecla--grande { --h: 4px; --r: 14px; padding: 19px 30px; font-size: 1.18rem; }
+.pb-main .tecla--peq { --r: 10px; padding: 10px 16px; font-size: 0.95rem; }
+/* Sobre blanco, la tecla blanca necesita su contorno. */
+.pb-main .tecla.tecla--blanca.pb-tecla-linea { box-shadow: inset 0 0 0 2px #1d1b33, 0 var(--h) 0 #1d1b33; }
+
+/* ── El registro (CtaRegistro.tsx) ── Google y el correo, uno sobre otro. */
+.pb-registro { display: flex; flex-direction: column; gap: 0.75rem; width: 100%; max-width: 25rem; }
+.pb-registro-pie { margin: 0.4rem 0 0; font-size: 0.95rem; }
+.pb-registro-pie a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.pb-registro--fila { flex-direction: row; flex-wrap: wrap; align-items: center; max-width: none; }
+.pb-registro--fila .tecla { flex: 0 1 19rem; }
+.pb-registro--fila .pb-registro-pie { flex: 1 1 100%; }
+
+/* ── Etiquetas ── */
+.pb-etiqueta { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.24rem 0.6rem; border-radius: 999px; background: rgba(29, 27, 51, 0.62); color: #fff; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.05em; line-height: 1.4; text-transform: uppercase; white-space: nowrap; }
+/* La base es translúcida: va sobre una portada o un color. Sobre blanco o
+   lila, `--tinta`; `--premium` ya es lisa, con un filo que la dibuja también
+   sobre una franja oscura. */
+.pb-etiqueta--tinta { background: #1d1b33; }
+.pb-etiqueta--premium { background: #1d1b33; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); color: var(--amarillo); }
+.pb-etiqueta--clara { background: #ebe7fb; color: #1d1b33; }
+.pb-etiqueta--gratis { background: #137a52; }
+.pb-etiqueta--amarilla { background: var(--amarillo); color: #1d1b33; }
+
+/* ── Una lista de ventajas ── Cada una con su visto. */
+.pb-checks { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+.pb-checks li { position: relative; padding-left: 2.2rem; line-height: 1.4; }
+.pb-checks li::before { content: ""; position: absolute; top: 0.05em; left: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--pb-check, #137a52) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 62% no-repeat; }
+
+/* ── Cifras en fila ── Separadas por una línea. Solo datos reales. */
+.pb-cifras { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; margin: 0; padding: 0; list-style: none; }
+.pb-cifras li { display: grid; align-content: start; gap: 0.2rem; padding: 0.2rem 1.6rem; border-left: 1px solid rgba(29, 27, 51, 0.2); }
+.pb-cifras li:first-child { padding-left: 0; border-left: 0; }
+:is(.pb-franja--tinta, .pb-franja--color) .pb-cifras li { border-color: rgba(255, 255, 255, 0.24); }
+.pb-cifras b { font-family: var(--letra-titular); font-size: clamp(1.9rem, 4cqi, 2.8rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.pb-cifras span { font-size: 1rem; line-height: 1.3; }
+
+/* ── Tarjetas ── */
+.pb-tarjeta { padding: clamp(1.3rem, 2.6cqi, 1.9rem); border-radius: 22px; background: #fff; color: #1d1b33; }
+.pb-tarjeta--lila { background: #ebe7fb; }
+.pb-tarjeta--tinta { background: #1d1b33; color: #fff; }
+
+/* ── Preguntas frecuentes ── Con <details>: se leen sin JavaScript. */
+.pb-faq { border-top: 2px solid #1d1b33; }
+.pb-faq details { border-bottom: 1px solid #d9d6ea; }
+.pb-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; font-family: var(--letra-titular); font-size: 1.3rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; text-wrap: balance; list-style: none; }
+.pb-faq summary::-webkit-details-marker { display: none; }
+.pb-faq summary::after { content: "+"; display: grid; flex: none; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 10px; background: #ebe7fb; font: 800 1.4rem/1 var(--letra-texto); }
+.pb-faq details[open] summary::after { content: "−"; background: #1d1b33; color: #fff; }
+.pb-faq details > :not(summary) { max-width: 60rem; margin: 0; padding: 0 0 1.2rem; color: #38345c; }
+
+/* ── El móvil ── */
+@media (max-width: 719px) {
+  .pb-franja { --pb-lado: 20px; padding-block: 2.5rem; }
+  .pb-franja--hero { padding-top: 1.4rem; }
+  .pb-lead { font-size: 1.12rem; }
+  .pb-registro, .pb-registro--fila { max-width: none; }
+  .pb-registro--fila .tecla { flex: 1 1 100%; }
+  .pb-cifras { grid-template-columns: 1fr 1fr; grid-auto-flow: row; gap: 1.2rem 0; }
+  .pb-cifras li { padding: 0.1rem 1rem; }
+  .pb-cifras li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .pb-faq summary { font-size: 1.18rem; }
+}
+
+/* En los monitores grandes crece igual que la portada (hero-inicio.css). */
+@media (min-width: 1600px) and (min-height: 920px) { .pb-in { zoom: 1.14; } }
+@media (min-width: 1900px) and (min-height: 1040px) { .pb-in { zoom: 1.28; } }
+@media (min-width: 2400px) and (min-height: 1250px) { .pb-in { zoom: 1.55; } }

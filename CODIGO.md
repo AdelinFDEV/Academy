@@ -9,7 +9,7 @@ Son cuatro cosas: dónde va cada estilo, qué no se tipa nunca, qué te bloquea 
 
 El CSS está dividido por módulo para no volver a acumular un `globals.css` gigante:
 
-- `src/app/globals.css` — solo estilos **compartidos** (variables, reset, tarjetas/badges/formularios reutilizados en 2+ secciones) y las fichas del estilo «Cuaderno de estudio» (`ESTILO.md`). Se carga en todas las rutas. La barra, el menú móvil y el pie tienen su propio archivo desde el 17-11-2026: `src/components/site-nav.css`, `menu-movil.css` y `footer.css`; las piezas del estilo, en `src/components/cuaderno/`.
+- `src/app/globals.css` — solo estilos **compartidos** (variables, reset, tarjetas/badges/formularios reutilizados en 2+ secciones) y las fichas del estilo «Cuaderno de estudio» (`ESTILO.md`). Se carga en todas las rutas. La barra, el menú móvil y el pie tienen su propio archivo desde el 17-11-2026: `src/components/site-nav.css`, `menu-indice.css` y `pie.css`; las piezas del estilo, en `src/components/cuaderno/`.
 - `src/app/guias/guias.css` — lo que comparten **todas** las guías. Importado en `src/app/guias/layout.tsx`.
 - `src/app/guias/listado.css` — solo el listado `/guias`. Importado en `src/app/guias/page.tsx`.
 - `src/app/guias/[slug]/[slug].css` — lo de cada guía. Importado en su `page.tsx`.
@@ -24,17 +24,18 @@ Cada guía es un componente React independiente (ver `/admin/guias-instrucciones
 
 - Crear `src/app/guias/[slug]/[slug].css` (o `.module.css`) exclusivo para esa guía, e importarlo solo en `src/app/guias/[slug]/page.tsx`.
 - **Añadirla al array `GUIDES` de `src/lib/guides.ts`.** No es solo para el listado: **el sitemap recorre ese array**, así que una guía que no esté ahí no la ve Google nunca. Y de ahí sale también la columna «Guías» del pie, que enlaza **todas** las guías desde **todas** las páginas: es lo que garantiza que ninguna se quede sin enlaces entrantes, como les pasó a cuatro hasta octubre de 2026.
-- `guias.css` se reserva para lo que de verdad comparten **todas** las guías: la estructura visual replicada en cada una (hero, cards, paleta oro/naranja) y componentes reutilizables entre guías. El listado `/guias` tiene el suyo, `listado.css`.
+- `guias.css` se reserva para lo que de verdad comparten **todas** las guías: la estructura visual replicada en cada una (cabecera, apartados, notas, tablas, ejercicios, quiz) y componentes reutilizables entre guías. El listado `/guias` tiene el suyo, `listado.css`.
 - Nunca dumpear el CSS de una guía concreta en `guias.css` "porque ya está importado ahí" — es exactamente lo que hace que ese archivo crezca sin control (ya pasó una vez: `guias.css` llegó a mezclar las tres primeras guías y el listado en casi 1.400 líneas, y se separó el 03-10-2026). Desde entonces `npm run check` **falla** si una guía no tiene su `.css`.
 - **El orden importa:** `guias.css` lo carga el layout, y por tanto **antes** que el `.css` de la guía. Una regla de la guía gana a una de `guias.css` con la misma especificidad. Si mueves una regla de un archivo a otro, comprueba que no deja detrás otra que antes la pisaba (un `@media` de móvil, típicamente).
 
 ### Cierre obligatorio de toda guía
 
-Las tres últimas piezas de `src/app/guias/[slug]/page.tsx` son fijas y van **siempre** en este orden, sin excepción:
+Las dos últimas piezas de `src/app/guias/[slug]/page.tsx` son fijas y van **siempre** en este orden, sin excepción:
 
-1. `<GuiasRelacionadas slug={SLUG} />` — **a la vista sin sesión**, o Googlebot, que entra sin ella, no ve los enlaces. Lo vigila `npm run check`.
-2. `<section className="gbc-section gbc-interactions-section">` con `<GuideInteractions />`
-3. `<Footer />`
+1. `<GuiaFinal slug={SLUG}>` con `<GuideInteractions />` dentro. Pone, por este orden, las reacciones (me gusta, guardar y compartir), las guías recomendadas y los botones «Volver arriba» y «Volver al inicio». Las recomendadas van **a la vista sin sesión**, o Googlebot, que entra sin ella, no ve los enlaces. Lo vigila `npm run check`.
+2. `<Footer />`
+
+**Las reacciones se ven siempre, y las tres piden cuenta** (24-12-2026, pedido por el admin): sin sesión, pulsarlas abre la invitación a registrarse. Las mismas salen en la guía destacada de la portada (`compacta`).
 
 > **Antes de la asesoría eran otras tres.** Entre las interacciones y el footer iba `<AsesoriaBand variant="guide" />`, retirada el 04-09-2026 de toda la web. El 03-10-2026 el admin confirmó que la asesoría **no vuelve**: la ruta `/asesoria` se borró y da 404. No la añadas a ninguna guía.
 

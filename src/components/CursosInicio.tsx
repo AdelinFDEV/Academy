@@ -1,20 +1,20 @@
 import Link from "next/link";
 import Image from "next/image";
 import Tecla from "@/components/cuaderno/Tecla";
+import PaginasCursos from "@/components/PaginasCursos";
 import type { CursoResumen } from "@/lib/cursos";
 import { PEGATINA_CURSO } from "@/lib/cursosPegatinas";
 import "./cursos-inicio.css";
 
 /**
- * Los cursos en la portada para quien entra SIN sesión, en el ordenador
+ * Los cursos en la portada para quien entra SIN sesión
  * (24-12-2026, rama rediseno-conversion; boceto «Los ocho a la vista»,
  * elegido por el admin entre cuatro). Todo el catálogo de un vistazo: una
  * tarjeta por curso, de su color sólido y con su pegatina, como las del hero.
  *
  * Los módulos, las lecciones y las horas de cada curso salen de la base de datos.
  *
- * De momento SOLO se ve en el ordenador (cursos-inicio.css): por debajo de
- * 1024 px, y con sesión, sigue saliendo CursosHome.
+ * Con sesión sale CursosHome.
  */
 
 /**
@@ -25,8 +25,14 @@ import "./cursos-inicio.css";
  *   ancha ancha peque alta
  *   peque ancha ancha alta
  *   peque peque ancha ancha
+ *
+ * En la tableta van en dos columnas y también encajan (cursos-inicio.css). En
+ * el móvil, en páginas de cuatro (PaginasCursos.tsx), con sus propias formas.
  */
 const FORMAS = ["ancha", "peque", "alta", "peque", "ancha", "peque", "peque", "ancha"] as const;
+
+/** En el móvil, cada página: una larga, dos cortas y otra larga. */
+const FORMAS_MOVIL = ["larga", "corta", "corta", "larga"] as const;
 
 /** Cuántos caben: una por forma. El resto está en /cursos, tras la tecla, que solo sale entonces. */
 const A_LA_VISTA = FORMAS.length;
@@ -84,9 +90,9 @@ export default function CursosInicio({ cursos }: { cursos: CursoResumen[] }) {
           Todos los cursos entran en la suscripción Premium, <strong>sin pagos adicionales.</strong>
         </p>
 
-        <ul className="ci-lista">
+        <PaginasCursos total={vistos.length}>
           {vistos.map((c, i) => (
-            <li key={c.slug} className={`ci-${FORMAS[i]}`}>
+            <li key={c.slug} className={`ci-${FORMAS[i]} ci-m-${FORMAS_MOVIL[i % FORMAS_MOVIL.length]}`}>
               <Link
                 href={`/cursos/${c.slug}`}
                 className="ci-curso"
@@ -94,7 +100,7 @@ export default function CursosInicio({ cursos }: { cursos: CursoResumen[] }) {
               >
                 <span className="ci-mancha" aria-hidden="true" />
                 {PEGATINA_CURSO[c.slug] && (
-                  <Image src={PEGATINA_CURSO[c.slug]} alt="" width={330} height={330} sizes="190px" className="ci-pegatina" draggable={false} />
+                  <Image src={PEGATINA_CURSO[c.slug]} alt="" width={330} height={330} sizes="(min-width: 2400px) 290px, (min-width: 1600px) 240px, 190px" className="ci-pegatina" draggable={false} />
                 )}
                 <strong>{TARJETAS[c.slug]?.corto ?? c.titulo}</strong>
                 <span className="ci-gancho">{TARJETAS[c.slug]?.gancho ?? c.subtitulo}</span>
@@ -108,7 +114,7 @@ export default function CursosInicio({ cursos }: { cursos: CursoResumen[] }) {
               </Link>
             </li>
           ))}
-        </ul>
+        </PaginasCursos>
 
         {/* Solo cuando haya más cursos que tarjetas: si caben todos, sobra. */}
         {cursos.length > A_LA_VISTA && (

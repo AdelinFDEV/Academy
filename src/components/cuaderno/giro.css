@@ -1,5 +1,5 @@
 /* El giro de una tarjeta (useGiro.ts): UNA sola animación para todas las
-   tarjetas que se dan la vuelta en la web —la de estudio (TarjetaEstudio), las
+   tarjetas que se dan la vuelta en la web —las
    de las guías (GuideFlipCards, la única pieza giratoria de las guías desde el
    30-11-2026) y el resumen del Diario—, para que todas se sientan igual
    (pedido por el admin el 17-11-2026). Antes cada una tenía su transición, y las tres giraban también
@@ -32,7 +32,7 @@
 }
 
 /* Las caras recortan su brillo. `:where` para no pisar la posición de quien
-   ya las coloca a su manera (TarjetaEstudio las pone en absoluto). */
+   ya las coloca a su manera. */
 :where(.giro > *) { position: relative; }
 .giro > * { overflow: hidden; }
 

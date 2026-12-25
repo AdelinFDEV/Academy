@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Tecla from "@/components/cuaderno/Tecla";
+import Boton from "@/components/foro/Boton";
 import { pedirForo } from "@/components/foro/pedir";
 import { sonar } from "@/lib/sonidos";
 
@@ -29,9 +29,9 @@ export function MarcarLeidos({ hay }: { hay: boolean }) {
 
   return (
     <>
-      <Tecla color="blanca" tamano="peq" disabled={enviando} onClick={marcar}>
+      <Boton tono="linea" tamano="peq" disabled={enviando} onClick={marcar}>
         {enviando ? "Marcando…" : "Marcar todos como leídos"}
-      </Tecla>
+      </Boton>
       {error && <span className="fp-error" role="alert">{error}</span>}
     </>
   );
@@ -110,10 +110,10 @@ export function DejarDeSeguir({ pregunta }: { pregunta: number }) {
   }
 
   return (
-    <span className="fm-dejar">
-      <Tecla color="blanca" tamano="peq" disabled={enviando} onClick={dejar}>
+    <span>
+      <Boton tono="linea" tamano="peq" disabled={enviando} onClick={dejar}>
         {enviando ? "Quitando…" : "Dejar de seguir"}
-      </Tecla>
+      </Boton>
       {error && <span className="fp-error" role="alert">{error}</span>}
     </span>
   );

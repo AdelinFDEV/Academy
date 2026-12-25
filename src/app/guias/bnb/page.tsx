@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Footprints, History, Layers, Server } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -15,9 +14,7 @@ import PanelDatos from "@/components/guias/PanelDatos";
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import GuiaCaptura from "@/components/guias/GuiaCaptura";
 import Practica from "@/components/guias/Practica";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideBnbQuema from "./GuideBnbQuema";
 import GuideBnbQuiz from "./GuideBnbQuiz";
@@ -120,7 +117,6 @@ export default async function BnbPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
@@ -128,15 +124,16 @@ export default async function BnbPage() {
           <span className="gbc-hero-gold">y para qué sirve sin Binance</span>
         </h1>
         <p className="gbc-respuesta">
-          <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>BNB es la criptomoneda que creó Binance, el mayor exchange del mundo, y el combustible de su
-          propia red, BNB Chain.</Anotacion></strong> Paga las comisiones de esa red, se deja en staking y daba
+          <strong>BNB es la criptomoneda que creó Binance, el mayor exchange del mundo, y el combustible de su
+          propia red, BNB Chain.</strong> Paga las comisiones de esa red, se deja en staking y daba
           ventajas dentro del exchange. Cada trimestre se destruye una parte, hasta dejar 100 millones.{" "}
-          <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={1300}>Binance cierra las cuentas de sus clientes en España el 31 de diciembre de 2026</Anotacion>: aquí
+          Binance cierra las cuentas de sus clientes en España el 31 de diciembre de 2026: aquí
           está qué queda de BNB sin él.
         </p>
         <p className="gbc-revisado">Revisada el <strong>19 de diciembre de 2026</strong> · Datos: la propia red, sus avisos oficiales, CoinGecko y DefiLlama</p>
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       {/* ── 1 ── */}
       <GuiaSeccion
@@ -151,7 +148,7 @@ export default async function BnbPage() {
           <p>
             BNB es la moneda de BNB Chain, una <Termino slug="blockchain">blockchain</Termino> creada por Binance. Antes
             se llamaba Binance Coin. Hoy sus siglas se leen como «Build and Build», y el cambio de nombre no es
-            casual: <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>la empresa lleva años intentando que la moneda no dependa de ella.</Anotacion>
+            casual: la empresa lleva años intentando que la moneda no dependa de ella.
           </p>
           <p>
             Nació en julio de 2017 como un vale de descuento. Quien pagaba las comisiones del{" "}
@@ -160,8 +157,8 @@ export default async function BnbPage() {
           </p>
           <p>
             BNB no se mina ni se emite: todas existen desde el principio, y desde entonces{" "}
-            <Anotacion tipo="circle" junta retraso={200}>solo pueden bajar</Anotacion>. Pero sigue cargando con su origen:{" "}
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>buena parte de su valor depende de cómo le vaya a una sola empresa</Anotacion>.
+            <strong>solo pueden bajar</strong>. Pero sigue cargando con su origen:{" "}
+            buena parte de su valor depende de cómo le vaya a una sola empresa.
           </p>
         </div>
 
@@ -200,7 +197,6 @@ export default async function BnbPage() {
         </div>
         <PanelDatos
           color="cielo"
-          icono={<Layers size={20} strokeWidth={2.6} />}
           rotulo="Sus dos vidas"
           titulo="Una depende del exchange; la otra, no"
         >
@@ -213,7 +209,7 @@ export default async function BnbPage() {
                 <li>Acceso a los repartos de monedas nuevas del exchange</li>
                 <li>Garantía para operar con <Termino slug="futuros">futuros</Termino> dentro de la plataforma</li>
               </ul>
-              <p><Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Todo esto exige tener cuenta en Binance.</Anotacion></p>
+              <p>Todo esto exige tener cuenta en Binance.</p>
             </li>
             <li>
               <small>Fuera de Binance</small>
@@ -223,14 +219,14 @@ export default async function BnbPage() {
                 <li>Se deja como fianza para validar: es su <Termino slug="staking">staking</Termino></li>
                 <li>Da voto en las decisiones técnicas de la red</li>
               </ul>
-              <p><Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>Todo esto se hace desde tu propia cartera, sin cuenta en ningún sitio.</Anotacion></p>
+              <p>Todo esto se hace desde tu propia cartera, sin cuenta en ningún sitio.</p>
             </li>
           </ul>
         </PanelDatos>
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             Durante años, la primera columna fue la razón por la que la gente compraba BNB.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Para quien vive en España, esa columna se acaba el 31 de diciembre de 2026</Anotacion>, como
+            <strong>Para quien vive en España, esa columna se acaba el 31 de diciembre de 2026</strong>, como
             verás más abajo. Lo que queda es la segunda.
           </p>
         </div>
@@ -247,7 +243,7 @@ export default async function BnbPage() {
       >
         <div className="gbc-body">
           <p>
-            No se mina: <Anotacion tipo="circle" junta retraso={200}>se destruye</Anotacion>. Cada tres meses, una
+            No se mina: <strong>se destruye</strong>. Cada tres meses, una
             cantidad de monedas se envía a una dirección de la que nadie puede sacarlas. A eso se le llama{" "}
             <Termino slug="quema-de-tokens">quema</Termino>, y el objetivo declarado es bajar de los 200 millones
             iniciales a 100 millones.
@@ -255,7 +251,7 @@ export default async function BnbPage() {
           <p>
             Cuánto se quema no lo decide nadie a mano. Lo calcula una fórmula publicada: el número de bloques del
             trimestre, multiplicado por mil y dividido entre el precio mediano más mil.{" "}
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>Por eso, cuando el precio baja, se queman más monedas</Anotacion>, aunque valgan menos
+            Por eso, cuando el precio baja, se queman más monedas, aunque valgan menos
             dólares. Estas son las quemas de 2026:
           </p>
         </div>
@@ -280,7 +276,7 @@ export default async function BnbPage() {
 
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
-            Suman 6,2 millones en un año: <Anotacion tipo="circle" junta retraso={200}>el 4,5 %</Anotacion> de los que había en enero. ¿Cuánto falta
+            Suman 6,2 millones en un año: <strong>el 4,5 %</strong> de los que había en enero. ¿Cuánto falta
             para los 100 millones? Depende del precio de cada trimestre. Muévelo tú:
           </p>
         </div>
@@ -298,7 +294,7 @@ export default async function BnbPage() {
           <p>
             <strong>Hay una segunda quema, mucho más pequeña.</strong> Desde 2021, una parte de las comisiones que
             se pagan en cada bloque se destruye al momento. En cinco años ha quemado unos 302.600 BNB. La última
-            semana, 444: <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>a ese ritmo, un año entero no llega al 2 % de una sola quema trimestral</Anotacion>.
+            semana, 444: a ese ritmo, un año entero no llega al 2 % de una sola quema trimestral.
           </p>
         </div>
 
@@ -312,15 +308,14 @@ export default async function BnbPage() {
           segundos, P el precio mediano y K = 1000. Las cuentas son nuestras, para un trimestre de 91,25 días.
         </p>
 
-        <Postit color="amarillo" giro={-1.5}>
-          <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" retraso={300} />
-          <div className="postit-titulo">Quemar no es regalar dinero</div>
-          <div className="postit-cuerpo">
-            <p>Que haya menos monedas solo sube el precio si la demanda se mantiene. <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>Una quema reduce
-            la oferta; no crea compradores.</Anotacion> Y cuando se llegue a 100 millones, las quemas trimestrales se
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">Quemar no es regalar dinero</div>
+          <div className="gbc-nota-cuerpo">
+            <p>Que haya menos monedas solo sube el precio si la demanda se mantiene. Una quema reduce
+            la oferta; no crea compradores. Y cuando se llegue a 100 millones, las quemas trimestrales se
             acaban.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── Anuncio de media guía ── */}
@@ -340,16 +335,16 @@ export default async function BnbPage() {
             BNB Chain es una copia adaptada de <Link href="/guias/ethereum">Ethereum</Link>. Es compatible con su{" "}
             <Termino slug="evm">máquina virtual</Termino>: usa las mismas direcciones, las mismas carteras y el mismo
             tipo de <Termino slug="smart-contract">contratos inteligentes</Termino>.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>La diferencia está en quién la mantiene.</Anotacion>
+            <strong>La diferencia está en quién la mantiene.</strong>
           </p>
           <p>
             Medimos la red el 19 de diciembre de 2026, en sus propios bloques. Saca un bloque cada 0,45 segundos. Un envío
             de BNB gasta 21.000 unidades de gas, y cada una costaba 0,00000000005 BNB: en total, 0,00000105 BNB,{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>unas cinco centésimas de céntimo</Anotacion>.
+            <strong>unas cinco centésimas de céntimo</strong>.
           </p>
           <p>
             ¿Por qué tan poco? Porque la validan pocos. En Ethereum lo hacen cientos de miles de participantes. En
-            BNB Chain, <Anotacion tipo="circle" junta animar={false}>45 <Termino slug="validador">validadores</Termino></Anotacion> que se turnan para producir bloques, elegidos por
+            BNB Chain, <strong>45 <Termino slug="validador">validadores</Termino></strong> que se turnan para producir bloques, elegidos por
             los BNB que los respaldan. Es una <Termino slug="prueba-de-participacion">prueba de participación</Termino>{" "}
             con muy pocas manos.
           </p>
@@ -368,7 +363,6 @@ export default async function BnbPage() {
         </div>
         <PanelDatos
           color="cielo"
-          icono={<Server size={20} strokeWidth={2.6} />}
           rotulo="Dólares digitales en cada red"
           titulo="BNB Chain, tercera en stablecoins"
         >
@@ -389,8 +383,8 @@ export default async function BnbPage() {
         </p>
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
-            Ese es el trato, y conviene decirlo claro. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>BNB Chain ofrece comisiones casi nulas a cambio de
-            concentrar el control.</Anotacion> En octubre de 2022 se vio la cara útil: los validadores pararon la red en
+            Ese es el trato, y conviene decirlo claro. BNB Chain ofrece comisiones casi nulas a cambio de
+            concentrar el control. En octubre de 2022 se vio la cara útil: los validadores pararon la red en
             horas para frenar un robo. Y se vio la otra: una red que unos pocos pueden parar no es una red que nadie
             pueda parar.
           </p>
@@ -408,31 +402,29 @@ export default async function BnbPage() {
       >
         <div className="gbc-body">
           <p>
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Hasta un 1,63 % al año</Anotacion>, según la página oficial el 19 de diciembre de 2026. Se
+            <strong>Hasta un 1,63 % al año</strong>, según la página oficial el 19 de diciembre de 2026. Se
             hace por <Termino slug="delegacion">delegación</Termino>: eliges un validador, le prestas el peso de tus BNB desde tu cartera y cobras
             una parte de lo que gana, menos su comisión.
           </p>
           <p>
             Lo que casi nadie explica es de dónde sale ese dinero.{" "}
-            <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>No sale de crear BNB nuevos, porque no se crean: sale de las comisiones que pagan los usuarios de la red.</Anotacion>{" "}
+            No sale de crear BNB nuevos, porque no se crean: sale de las comisiones que pagan los usuarios de la red.{" "}
             En otras redes, buena parte del rendimiento es emisión, y quien no participa ve cómo su parte se
             diluye. Aquí no pasa.
           </p>
           <p>
-            <SimboloEstudio tipo="flecha" color="azul" margen giro={40} semilla={5} animar={false} />
             Con números: 10 BNB al 1,63 % son 0,163 BNB en un año, unos 69 € al precio de hoy. Pero si el precio cae un 20 %,
             como en el último mes, pierdes en el precio más de lo que cobras en diez años. Para retirarlo hay una
             espera de 7 días. Si cambias de validador, la espera no se aplica y la comisión es del 0,002 %.
           </p>
         </div>
-        <Postit color="coral" giro={1.5}>
-          <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">«Hasta» es la palabra importante</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">«Hasta» es la palabra importante</div>
+          <div className="gbc-nota-cuerpo">
             <p>El 1,63 % es lo que paga el validador más generoso ese día. Cada uno cobra su comisión y su rendimiento
             cambia con la actividad de la red: si se usa menos, se paga menos.</p>
           </div>
-        </Postit>
+        </GuiaNota>
         <p className="gbc-fuente">
           Rendimiento, validadores y BNB en staking: bnbchain.org, página de staking, 19 de diciembre de 2026.
           Espera y comisión por cambiar de validador: documentación oficial de la red. El ejemplo es nuestro.
@@ -458,7 +450,7 @@ export default async function BnbPage() {
           <p>
             Para sus clientes de España ha llegado por fases. Primero, nada de ingresar ni comprar: solo vender y
             retirar. El 7 de noviembre, un portavoz confirmó a CoinDesk que las cuentas afectadas{" "}
-            <Anotacion tipo="circle" junta retraso={200}>se cierran el 31 de diciembre de 2026</Anotacion>.
+            <strong>se cierran el 31 de diciembre de 2026</strong>.
           </p>
         </div>
 
@@ -471,21 +463,20 @@ export default async function BnbPage() {
           <p>
             <strong>Y desde el 29 de noviembre cobra por quedarse.</strong> El 0,025 % del saldo cada mes, con un
             mínimo de 10 USDC, según los correos que publicó la prensa.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>En un saldo pequeño, el mínimo se lo come todo.</Anotacion> Con 300 € dentro, el 0,025 %
+            <strong>En un saldo pequeño, el mínimo se lo come todo.</strong> Con 300 € dentro, el 0,025 %
             serían 8 céntimos, pero pagas 10 USDC, unos 9,40 €: un 3 % al mes. Quien tenga menos que la comisión, lo
             pierde entero.
           </p>
           <p>¿Qué significa esto para la moneda? Tres cosas.</p>
           <ul>
-            <li><strong>BNB no desaparece.</strong> <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>La moneda vive en BNB Chain, que no es una empresa ni necesita licencia.</Anotacion> Puedes tenerla en tu propia <Termino slug="wallet">cartera</Termino> y usarla como siempre.</li>
-            <li><strong>Pierde su primera vida.</strong> Sin cuenta en Binance no hay descuentos ni repartos. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Para un residente en España, BNB es solo el gas de una red.</Anotacion></li>
+            <li><strong>BNB no desaparece.</strong> La moneda vive en BNB Chain, que no es una empresa ni necesita licencia. Puedes tenerla en tu propia <Termino slug="wallet">cartera</Termino> y usarla como siempre.</li>
+            <li><strong>Pierde su primera vida.</strong> Sin cuenta en Binance no hay descuentos ni repartos. <strong>Para un residente en España, BNB es solo el gas de una red.</strong></li>
             <li><strong>Se sigue comprando con euros.</strong> El 19 de diciembre la tenían Kraken, Bitvavo, Bitstamp y Bit2Me, todas con licencia. O se cambia por otra moneda en un <Termino slug="dex">exchange descentralizado</Termino>.</li>
           </ul>
         </div>
 
         <PanelDatos
           color="lila"
-          icono={<Footprints size={20} strokeWidth={2.6} />}
           rotulo="Si aún tienes saldo en Binance"
           titulo="Antes del 31 de diciembre, en cinco pasos"
         >
@@ -503,7 +494,7 @@ export default async function BnbPage() {
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             Es un buen ejemplo de por qué la <Termino slug="autocustodia">autocustodia</Termino> no es una manía de
-            puristas. <Anotacion tipo="underline" color="var(--menta)" grosor={2} retraso={300}>Quien tenía sus BNB en una cartera propia no ha tenido que hacer nada.</Anotacion> Quien
+            puristas. Quien tenía sus BNB en una cartera propia no ha tenido que hacer nada. Quien
             los tenía en el exchange ha recibido un plazo y una factura.
           </p>
           <p>
@@ -530,15 +521,14 @@ export default async function BnbPage() {
           diciembre de 2026. Fiscalidad: el cálculo completo, en la guía de{" "}
           <Link href="/guias/fiscalidad-cripto-espana">fiscalidad de las criptomonedas en España</Link>.
         </p>
-        <Postit color="coral" giro={-1.5}>
-          <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">Haz caso a tu cuenta, no a las redes</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">Haz caso a tu cuenta, no a las redes</div>
+          <div className="gbc-nota-cuerpo">
             <p>La situación ha cambiado varias veces en pocos meses. Lee el correo que te haya enviado Binance y
             actúa según lo que diga tu cuenta. Lo escrito aquí refleja lo publicado hasta el 19 de diciembre de
             2026.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 7 ── */}
@@ -552,13 +542,12 @@ export default async function BnbPage() {
       >
         <div className="gbc-body">
           <p>
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Ninguna otra moneda grande tiene una historia tan pegada a la de una empresa.</Anotacion> Estas
+            <strong>Ninguna otra moneda grande tiene una historia tan pegada a la de una empresa.</strong> Estas
             son las fechas que explican su precio y sus riesgos.
           </p>
         </div>
         <PanelDatos
           color="amarillo"
-          icono={<History size={20} strokeWidth={2.6} />}
           rotulo="De 2017 a 2026"
           titulo="Ocho fechas que mueven BNB"
         >
@@ -595,33 +584,32 @@ export default async function BnbPage() {
       >
         <div className="gbc-body">
           <p>
-            <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1}>Enviarla por la red equivocada.</Anotacion></strong> Como esta red usa las mismas
+            <strong>Enviarla por la red equivocada.</strong> Como esta red usa las mismas
             direcciones que Ethereum, un envío a la red que no es llega a una dirección que parece la tuya. Las
             plataformas la llaman «BSC» o «BEP20», por su tipo de token, primo del{" "}
             <Termino slug="erc-20">ERC-20</Termino> de Ethereum. Si el destino es un exchange que no admite esa red,
-            pueden perderse. <SimboloEstudio tipo="check" color="menta" className="bnb-check" animar={false} />Comprueba la red en los dos extremos.
+            pueden perderse. Comprueba la red en los dos extremos.
           </p>
           <p>
-            <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={250}>Quedarte sin BNB para el gas.</Anotacion></strong> <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>En BNB Chain, toda operación se paga en BNB.</Anotacion> Puedes
+            <strong>Quedarte sin BNB para el gas.</strong> En BNB Chain, toda operación se paga en BNB. Puedes
             tener mil dólares en USDT y no poder moverlos por no tener unas centésimas de céntimo en BNB.{" "}
-            <SimboloEstudio tipo="check" color="menta" className="bnb-check" semilla={4} animar={false} />Deja siempre un poco.
+            Deja siempre un poco.
           </p>
           <p>
-            <strong><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={500}>Fiarte de una moneda porque «está en BNB Chain».</Anotacion></strong> Crear una moneda en esta
+            <strong>Fiarte de una moneda porque «está en BNB Chain».</strong> Crear una moneda en esta
             red cuesta céntimos. Por eso es terreno favorito de los proyectos que nacen para vaciar el bolsillo de
             quien entra: los <Termino slug="pump-and-dump">inflados y abandonados</Termino>. Que algo funcione sobre BNB
             Chain no dice nada de quién lo ha creado.
           </p>
         </div>
-        <Postit color="amarillo" giro={-2}>
-          <SimboloEstudio tipo="asterisco" color="cielo" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">Lo que pagas de verdad no es la red</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">Lo que pagas de verdad no es la red</div>
+          <div className="gbc-nota-cuerpo">
             <p>Es la tarifa fija de la plataforma por retirar. Bitvavo cobra 0,00094 BNB, unos 40 céntimos:{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>casi mil veces lo que cuesta el envío en la red</Anotacion>. Mira esa cifra antes de elegir
+            <strong>casi mil veces lo que cuesta el envío en la red</strong>. Mira esa cifra antes de elegir
             dónde comprar.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 9 ── */}
@@ -634,17 +622,15 @@ export default async function BnbPage() {
         enUnaLinea="BNB vale un 67 % menos que en octubre de 2025 y depende de una empresa que ha salido de la UE y sufrió en 2026 el mayor robo de la historia."
       >
         <div className="gbc-body">
-          <Llave color="azul" semilla={9}>
           <ul>
-            <li><strong>El precio.</strong> BNB marcó su <Termino slug="ath">máximo histórico</Termino>, 1.369,99 dólares, el 13 de octubre de 2025. El 19 de diciembre de 2026 valía 454,55: <Anotacion tipo="circle" junta animar={false}>un 67 % menos</Anotacion>. En el último año ha perdido un 47 %, y su <Termino slug="volatilidad">volatilidad</Termino> sigue siendo alta.</li>
-            <li><strong>Depende de una empresa.</strong> Ninguna otra moneda de este tamaño está tan ligada a una compañía. <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={200}>Lo que le pase a Binance con un regulador se nota en el precio de BNB.</Anotacion></li>
-            <li><strong>El exchange puede caer.</strong> El 29 de octubre de 2026 robaron a Binance unos 6.340 millones de dólares, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>el mayor robo de criptomonedas de la historia</Anotacion>. Lo cubrió con su dinero; el siguiente golpe quizá no se pueda cubrir.</li>
-            <li><strong>La regulación ya ha golpeado.</strong> <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={400}>La salida de la Unión Europea no es una hipótesis: ha ocurrido.</Anotacion> Nada impide que se repita en otros mercados.</li>
+            <li><strong>El precio.</strong> BNB marcó su <Termino slug="ath">máximo histórico</Termino>, 1.369,99 dólares, el 13 de octubre de 2025. El 19 de diciembre de 2026 valía 454,55: <strong>un 67 % menos</strong>. En el último año ha perdido un 47 %, y su <Termino slug="volatilidad">volatilidad</Termino> sigue siendo alta.</li>
+            <li><strong>Depende de una empresa.</strong> Ninguna otra moneda de este tamaño está tan ligada a una compañía. Lo que le pase a Binance con un regulador se nota en el precio de BNB.</li>
+            <li><strong>El exchange puede caer.</strong> El 29 de octubre de 2026 robaron a Binance unos 6.340 millones de dólares, el mayor robo de criptomonedas de la historia. Lo cubrió con su dinero; el siguiente golpe quizá no se pueda cubrir.</li>
+            <li><strong>La regulación ya ha golpeado.</strong> <strong>La salida de la Unión Europea no es una hipótesis: ha ocurrido.</strong> Nada impide que se repita en otros mercados.</li>
             <li><strong>La red está concentrada.</strong> 45 validadores activos. Eficaz, y un punto de presión: pueden parar la red, como en 2022.</li>
             <li><strong>Su <Termino slug="bridge">puente</Termino> ya falló.</strong> El robo de 2022 creó 2 millones de monedas de la nada. Se contuvo, pero demostró que podía pasar.</li>
             <li><strong>La quema no sostiene el precio.</strong> En 2026 se destruyó el 4,5 % de las monedas y el precio cayó a menos de la mitad.</li>
           </ul>
-          </Llave>
         </div>
         <p className="gbc-fuente">Precio y máximo: CoinGecko, 19 de diciembre de 2026.</p>
         <DisclaimerRiesgo variante="general" />

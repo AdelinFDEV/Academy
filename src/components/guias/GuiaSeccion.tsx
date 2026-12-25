@@ -1,34 +1,19 @@
 import type { ReactNode } from "react";
-import SimboloEstudio, { type TipoSimbolo } from "@/components/cuaderno/SimboloEstudio";
 
 /**
- * Una SECCIÓN de una guía, como capítulo del cuaderno (03-12-2026, pedido por
- * el admin: «un elemento que las guías implementen y les dé un plus en diseño,
- * interfaz y lectura»). Sustituye al `<section className="gbc-section">` escrito
- * a mano, con su antetítulo y su `<h2>`.
+ * Un APARTADO de una guía: una tarjeta blanca con la cabecera de su color
+ * (número, rótulo y título) y, al final, su resumen «En una línea».
  *
- * Lo que pone, y que antes no había:
- *  · Un COLOR por sección. Lo heredan el separador del borde, el número, el
- *    antetítulo, la raya del título, la línea del margen y las viñetas. Las
- *    marcas de estudio NO: su color tiene significado (ESTILO.md) y no cambia.
- *  · El número del capítulo, como una teclita.
- *  · «En una línea»: el resumen de la sección, al final. Es texto de verdad,
- *    va en el HTML del servidor.
- *  · Garabatos al margen, FUERA de la hoja y solo en pantallas anchas. Nunca
- *    detrás del texto. Ya dibujados, sin animación: no compiten con las marcas.
- *  · Un hueco opcional para una pegatina junto al título.
+ * El color es solo identidad: lo heredan la cabecera, el resumen y los puntos
+ * de las listas. Conviene que dos apartados seguidos no lo repitan.
  *
- * Los topes los pone el componente para no acabar en cómic (estilo descartado):
- * un color por sección, tres garabatos, una pegatina como mucho por sección.
- * Y la regla de las pegatinas (admin, 03-12-2026): cada guía lleva entre 2 y
- * 4, mejor nuevas o en otra postura que repetidas, y nunca en una sección de
- * riesgos, errores, dinero o con el descargo.
+ * La pegatina es opcional: entre 2 y 4 por guía, mejor nuevas o en otra postura
+ * que repetidas, y nunca en un apartado de riesgos, errores, dinero o con el
+ * descargo.
  *
- * Estilos en src/app/guias/guias.css («El capítulo»).
+ * Estilos en src/app/guias/guias.css («Los apartados»).
  */
 export type ColorSeccion = "cielo" | "coral" | "menta" | "amarillo" | "lila";
-
-const GARABATOS: TipoSimbolo[] = ["estrella", "aro", "asterisco", "flecha", "check"];
 
 export default function GuiaSeccion({
   id,
@@ -42,42 +27,32 @@ export default function GuiaSeccion({
 }: {
   /** El ancla: la misma que en `SECCIONES`. */
   id: string;
-  /** El número de la sección dentro de la guía, empezando por 1. */
+  /** El número del apartado dentro de la guía, empezando por 1. */
   n: number;
   color?: ColorSeccion;
-  /** El antetítulo a mano («Lo básico», «La pregunta de siempre»). */
+  /** Lo que va junto al número («Lo básico», «La pregunta de siempre»). */
   rotulo: string;
   /** El texto del `<h2>`. */
   titulo: ReactNode;
-  /** El resumen de la sección en una frase. Se pinta al final. */
+  /** El resumen del apartado en una frase. Se pinta al final. */
   enUnaLinea?: ReactNode;
-  /** Ruta de una pegatina del cuaderno (`/cuaderno/<nombre>-pegatina.webp`). Decoración. */
+  /** Ruta de una pegatina (`/cuaderno/<nombre>-pegatina.webp`). Decoración. */
   pegatina?: string;
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={`gbc-section gbc-cap gbc-cap--${color}${pegatina ? " gbc-cap--pegatina" : ""}`}>
-      <div className="gbc-cap-garabatos" aria-hidden="true">
-        {[0, 1, 2].map((i) => (
-          <SimboloEstudio
-            key={i}
-            tipo={GARABATOS[(n + i * 2) % GARABATOS.length]}
-            color={i === 1 ? "amarillo" : color}
-            semilla={n * 7 + i}
-            giro={((n * 37 + i * 53) % 50) - 25}
-            tamano={44 + ((n + i) % 3) * 10}
-            animar={false}
-            className={`gbc-cap-garabato gbc-cap-garabato--${(n + i) % 2 ? "izq" : "der"} gbc-cap-garabato--${i}`}
-          />
-        ))}
-      </div>
+    <section id={id} className={`gbc-section gbc-cap gbc-cap--${color}`}>
       <div className="gbc-gc">
-        <div className="gbc-cap-cab">
-          <span className="gbc-cap-n" aria-hidden="true">{String(n).padStart(2, "0")}</span>
-          <div className="gbc-ey">{rotulo}</div>
+        <header className="gbc-cap-cab">
+          <div className="gbc-cap-titular">
+            <p className="gbc-ey">
+              <span aria-hidden="true">{String(n).padStart(2, "0")}</span>{" "}
+              <span>{rotulo}</span>
+            </p>
+            <h2 className="gbc-title">{titulo}</h2>
+          </div>
           {pegatina ? <img src={pegatina} alt="" className="gbc-cap-pegatina" loading="lazy" draggable={false} /> : null}
-        </div>
-        <h2 className="gbc-title">{titulo}</h2>
+        </header>
         {children}
         {enUnaLinea ? (
           <p className="gbc-cap-linea">

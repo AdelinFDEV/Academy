@@ -1,951 +1,414 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   /glosario/[termino] — la ficha de cada término
+   /glosario/[termino] — la ficha de un término (page.tsx)
+   ══════════════════════════════════════════════════════════════════════════
+   Diseño de las páginas públicas (25-12-2026, ESTILO-PUBLICO.md), rehecho
+   desde cero: del «Cuaderno de estudio» no queda nada. Es un artículo, así
+   que manda la lectura: letra cómoda, unos 70 caracteres por línea y las
+   piezas del texto (tablas, gráficos, avisos) sobrias, con líneas.
 
-   Estilo «Cuaderno de estudio» (17-11-2026; ESTILO.md, disenos/sistema.html),
-   en el AMARILLO del diccionario. Una ficha de estudio cómoda de leer: la
-   cabecera es la ficha de cartulina con su pestaña de letra; el texto, una hoja
-   de papel a buena medida; las preguntas frecuentes, tarjetas que se abren; y
-   los «ver también», fichas sobre la mesa.
+   Toda la página va en DOS COLUMNAS que no cambian de sitio (`--tf-cols`): a
+   la izquierda, los nombres (el término, el índice, el título de cada
+   apartado); a la derecha, lo que se lee (la definición, el texto, las
+   preguntas). En la tableta y el móvil, una debajo de otra.
 
-   Aquí van también los estilos de las tres piezas que solo usa esta página:
-   `TerminoCta` (.tcta), `TerminoVideo` (.tvid) y `GuardarTermino` (.fe-guardar).
+   El color del diccionario es el NARANJA, en su tono oscuro (`--naranja-o`):
+   la tarjeta de la definición, los números y las barras de los gráficos.
+
+   Lo común (franjas, titulares, teclas, registro, etiquetas, preguntas) está
+   en pub.css. Aquí van también los estilos de las cuatro piezas que solo usa
+   esta página: `GuardarTermino` (.tf-guardar), `DefinicionRapida` (.tf-pop),
+   `TerminoCta` (.tcta) y `TerminoVideo` (.tvid).
 
    El texto de `extended` llega con las clases `.prose-*` (PLANTILLA-DICCIONARIO,
-   «El marcado de las piezas visuales»), cuyo estilo base oscuro vive en
-   globals.css porque lo comparte el aula de los cursos. Aquí se repinta en
-   claro, siempre bajo `.fe .termino-body`, para no tocar el aula.
-
-   Se ve bien por sí sola sin depender de la base de globals.css.
-   ══════════════════════════════════════════════════════════════════════════ */
-
-.fe {
-  position: relative;
-  /* `svh`: en el móvil, `vh` cuenta la barra del navegador escondida. */
-  min-height: 100vh;
-  min-height: 100svh;
-  overflow-x: hidden;
-  background: var(--fondo);
-  color: var(--tinta);
-  font-family: var(--letra-texto);
-}
-
-.fe,
-.fe * { color-scheme: light; }
-
-.fe-main {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem) clamp(3.5rem, 7vw, 5rem);
-}
-
-/* ── Migas ────────────────────────────────────────────────────────────────── */
-
-.fe-migas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 2.6rem;
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: var(--tinta-2);
-}
-
-.fe-migas a {
-  padding: 4px 10px;
-  border-radius: 10px;
-  background: var(--papel);
-  box-shadow: 0 3px 0 var(--gris);
-  color: var(--tinta-2);
-  text-decoration: none;
-  transition: color 0.15s, transform 0.2s cubic-bezier(0.34, 1.8, 0.5, 1);
-}
-
-.fe-migas a:hover { color: var(--tinta); transform: translateY(1px); }
-.fe-migas a:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
-
-/* Con el dedo, las migas a 44 px de alto. */
-@media (pointer: coarse) {
-  .fe-migas a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; }
-}
-.fe-migas-sep { color: var(--tinta-3); }
-.fe-migas-actual { color: var(--tinta); font-weight: 900; }
-
-/* ── La cabecera: el cromo del listado ────────────────────────────────────────
-   El mismo cromo que en /glosario (glosario.css, 20-11-2026), en grande: el
-   marco del color de su categoría, con su canto; arriba, sobre el marco y su
-   trama de puntos blancos, la categoría, el número y el término; abajo, la
-   cartulina blanca con la definición. */
-
-.fe-cab {
-  --c: var(--amarillo);
-  --co: var(--amarillo-o);
-  --ct: var(--tinta);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 12px;
-  border-radius: 30px;
-  background-color: var(--c);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.3) 1.6px, transparent 2px);
-  background-size: 14px 14px;
-  box-shadow:
-    0 10px 0 var(--co),
-    0 34px 50px -36px rgba(29, 27, 51, 0.5),
-    inset 0 2px 0 rgba(255, 255, 255, 0.4);
-}
-
-.fe-cab--trading { --c: var(--naranja); --co: var(--naranja-o); --ct: #fff; }
-.fe-cab--defi { --c: var(--lila); --co: var(--lila-o); --ct: #fff; }
-.fe-cab--seguridad { --c: var(--menta); --co: var(--menta-o); }
-.fe-cab--básicos { --c: var(--cielo); --co: var(--cielo-o); }
-
-/* La categoría, el número y «Guardar», sobre el marco. */
-.fe-cab-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 6px 8px 0;
-}
-
-.fe-cab-datos {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-/* La categoría, en una etiqueta blanca con su tono oscuro. */
-.fe-cat {
-  display: inline-flex;
-  padding: 5px 11px;
-  border-radius: 10px;
-  background: var(--papel);
-  color: var(--co);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.fe-num {
-  font-size: 13px;
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-  color: var(--ct);
-}
-
-.fe-guardar.tecla { margin-bottom: 6px; }
-
-.fe-guardar-caja {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px 10px;
-}
-
-/* Si guardar falla: el error del sistema, en coral y con letra normal. */
-.fe-guardar-error {
-  margin-bottom: 6px;
-  padding: 4px 10px;
-  border-radius: 10px;
-  background: var(--coral-s);
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--coral-o);
-}
-
-.fe-titulo {
-  margin: 0;
-  padding: 0.7rem 8px 1rem;
-  font-family: var(--letra-titular);
-  font-size: clamp(2.4rem, 6.4vw, 4rem);
-  font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  color: var(--ct);
-  overflow-wrap: anywhere;
-}
-
-/* La definición corta hace de entradilla: es la respuesta en una línea, en
-   la cartulina blanca del cromo. */
-.fe-lead {
-  margin: 0;
-  padding: clamp(1.1rem, 3vw, 1.6rem) clamp(1.1rem, 3vw, 1.8rem);
-  border-radius: 20px;
-  background: var(--papel);
-  font-size: clamp(1.1rem, 2.2vw, 1.28rem);
-  font-weight: 700;
-  line-height: 1.6;
-  color: var(--tinta-2);
-}
-
-/* ── La cuenta, debajo de la definición (TerminoCta) ──────────────────────────
-   La colección de cromos (20-11-2026): a la izquierda (arriba en el móvil) un
-   abanico de tres cromos —el de delante es este término, los otros dos boca
-   abajo— con una nota a mano; a la derecha, el titular, las ventajas en fila
-   y los botones. */
-
-.tcta {
-  display: grid;
-  grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.2fr);
-  gap: 1.4rem 2.2rem;
-  align-items: center;
-  margin: 2.6rem 0 0;
-  padding: clamp(1.3rem, 3.5vw, 2rem);
-  border-radius: 28px;
-  background-color: var(--papel);
-  background-image: radial-gradient(var(--gris) 1.4px, transparent 1.8px);
-  background-size: 22px 22px;
-  box-shadow: 0 7px 0 var(--gris-o);
-}
-
-/* El abanico. */
-.tcta-coleccion {
-  position: relative;
-  height: 190px;
-}
-
-.tcta-cromo {
-  position: absolute;
-  left: 50%;
-  top: 6px;
-  width: 116px;
-  height: 156px;
-  border-radius: 16px;
-}
-
-/* Los dorsos: lavanda con trama de puntos y un «?» en el centro. */
-.tcta-cromo--dorso {
-  display: grid;
-  place-items: center;
-  border: 7px solid var(--papel);
-  background-color: var(--lila-s);
-  background-image: radial-gradient(var(--lila) 1.4px, transparent 1.8px);
-  background-size: 12px 12px;
-  box-shadow: 0 5px 0 var(--gris-o);
-  font-family: var(--letra-titular);
-  font-size: 46px;
-  font-weight: 800;
-  color: var(--lila-o);
-}
-
-.tcta-cromo--1 { transform: translateX(-118%) rotate(-12deg); }
-.tcta-cromo--2 { transform: translateX(18%) rotate(11deg); }
-
-/* El de delante: el mismo cromo del listado, en pequeño. */
-.tcta-cromo--frente {
-  --c: var(--amarillo);
-  --co: var(--amarillo-o);
-  --ct: var(--tinta);
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 7px;
-  background: var(--c);
-  box-shadow: 0 6px 0 var(--co), 0 18px 24px -14px rgba(29, 27, 51, 0.5);
-  transform: translateX(-50%) rotate(-2deg);
-}
-
-.tcta-cromo--trading { --c: var(--naranja); --co: var(--naranja-o); --ct: #fff; }
-.tcta-cromo--defi { --c: var(--lila); --co: var(--lila-o); --ct: #fff; }
-.tcta-cromo--seguridad { --c: var(--menta); --co: var(--menta-o); }
-.tcta-cromo--básicos { --c: var(--cielo); --co: var(--cielo-o); }
-
-.tcta-cromo-cat {
-  align-self: flex-start;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: var(--papel);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--co);
-}
-
-.tcta-cromo-nombre {
-  padding: 0 2px;
-  font-family: var(--letra-titular);
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--ct);
-  overflow-wrap: anywhere;
-}
-
-/* La cartulina blanca de abajo, con dos renglones de «texto». */
-.tcta-cromo-carton {
-  flex: 1;
-  border-radius: 10px;
-  background:
-    linear-gradient(var(--gris) 0 0) 10px 14px / 70% 5px no-repeat,
-    linear-gradient(var(--gris) 0 0) 10px 26px / 50% 5px no-repeat,
-    var(--papel);
-}
-
-.tcta-nota {
-  position: absolute;
-  left: 50%;
-  bottom: -4px;
-  font-family: var(--letra-mano);
-  font-size: 24px;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--naranja-o);
-  transform: translateX(-50%) rotate(-3deg);
-}
-
-.tcta-title {
-  margin: 0;
-  font-family: var(--letra-titular);
-  font-size: clamp(1.35rem, 2.8vw, 1.7rem);
-  font-weight: 800;
-  line-height: 1.18;
-  color: var(--tinta);
-  overflow-wrap: anywhere;
-}
-
-.tcta-sub {
-  margin: 0.45rem 0 0;
-  font-weight: 600;
-  line-height: 1.55;
-  color: var(--tinta-2);
-}
-
-/* Las ventajas, como etiquetas menta en fila. */
-.tcta-ventajas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tcta-ventajas li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 11px;
-  background: var(--menta-s);
-  font-size: 0.85rem;
-  font-weight: 800;
-  line-height: 1.3;
-  color: var(--tinta);
-}
-
-.tcta-ventajas svg { flex: none; color: var(--menta-o); }
-
-.tcta-accion {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 6px 12px;
-  margin-top: 1.2rem;
-}
-
-
-/* ── El texto: una hoja de papel a buena medida ───────────────────────────── */
-
-.fe .termino-body {
-  margin: 2.6rem 0 0;
-  padding: clamp(1.4rem, 5vw, 3rem) clamp(1.1rem, 5vw, 3.2rem);
-  border-radius: 32px;
-  background: var(--papel);
-  box-shadow: 0 7px 0 var(--gris-o);
-  color: var(--tinta-2);
-  font-size: clamp(1.04rem, 1.6vw, 1.12rem);
-  font-weight: 500;
-  line-height: 1.75;
-  overflow-wrap: break-word;
-}
-
-.fe .termino-body > :first-child { margin-top: 0; }
-.fe .termino-body > :last-child { margin-bottom: 0; }
-
-.fe .termino-body h2,
-.fe .termino-body h3,
-.fe .termino-body h4 {
-  margin: 2.6rem 0 0.8rem;
-  font-family: var(--letra-titular);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--tinta);
-}
-
-.fe .termino-body h2 { font-size: clamp(1.55rem, 3.4vw, 2rem); }
-.fe .termino-body h3 { font-size: clamp(1.25rem, 2.6vw, 1.45rem); }
-
-/* Una tira de rotulador amarillo encima de cada apartado: se ve dónde empieza. */
-.fe .termino-body h2::before {
-  content: "";
-  display: block;
-  width: 46px;
-  height: 9px;
-  margin-bottom: 14px;
-  border-radius: 999px;
-  background: var(--amarillo);
-  box-shadow: 0 3px 0 var(--amarillo-o);
-}
-
-.fe .termino-body p { margin: 0 0 1.15rem; }
-
-.fe .termino-body strong { color: var(--tinta); font-weight: 800; }
-
-.fe .termino-body a {
-  color: var(--azul-o);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--azul);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-  transition: background-color 0.15s;
-}
-
-.fe .termino-body a:hover { background: var(--azul-s); text-decoration-color: var(--azul-o); }
-.fe .termino-body a:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: 4px; }
-
-.fe .termino-body ul,
-.fe .termino-body ol {
-  margin: 0 0 1.2rem;
-  padding-left: 1.5rem;
-}
-
-.fe .termino-body li { margin-bottom: 0.5rem; }
-.fe .termino-body li::marker { color: var(--amarillo-o); font-weight: 900; }
-
-.fe .termino-body blockquote {
-  margin: 1.6rem 0;
-  padding: 1rem 1.3rem;
-  border: 0;
-  border-left: 6px solid var(--amarillo);
-  border-radius: 6px 18px 18px 6px;
-  background: var(--amarillo-s);
-  color: var(--tinta);
-  font-style: normal;
-  font-weight: 700;
-}
-
-.fe .termino-body code {
-  padding: 2px 7px;
-  border-radius: 7px;
-  background: var(--fondo);
-  color: var(--lila-o);
-  font-size: 0.9em;
-}
-
-.fe .termino-body hr {
-  margin: 2.2rem 0;
-  border: 0;
-  border-top: 3px dashed var(--gris);
-}
-
-.fe .termino-body mark { background: var(--amarillo-s); color: inherit; }
-
-/* ── Las piezas visuales del texto (.prose-*) ── */
-
-/* «En veinte segundos» y los avisos son pósits (vestirTexto les añade las
-   clases de `Postit`; el papel, la cinta y el giro salen de postit.css).
-   Aquí solo la letra de dentro. Colores: el resumen y
-   la información, amarillo; el riesgo (`--warning`, `--danger`), coral; lo
-   que está bien (`--tip`), menta. */
-.fe .termino-body .prose-resumen { font-weight: 600; }
-
-.fe .termino-body .prose-resumen-title {
-  display: inline-block;
-  margin-bottom: 0.5rem;
-  font-family: var(--letra-mano);
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.fe .termino-body .prose-resumen p { margin: 0; }
-.fe .termino-body .prose-resumen p + p { margin-top: 0.55rem; }
-
-.fe .termino-body .prose-callout-body {
-  font-size: 0.98em;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--tinta);
-}
-
-.fe .termino-body .prose-callout-body > :last-child { margin-bottom: 0; }
-.fe .termino-body .prose-callout-body strong { font-weight: 900; }
-
-/* Tablas: papel con su cabecera amarilla y esquinas redondas. */
-.fe .termino-body .prose-table {
-  width: 100%;
-  margin: 1.6rem 0;
-  border-collapse: separate;
-  border-spacing: 0;
-  overflow: hidden;
-  border: 3px solid var(--gris);
-  border-radius: 20px;
-  font-size: 0.93em;
-  line-height: 1.5;
-}
-
-.fe .termino-body .prose-table th {
-  padding: 0.75rem 1rem;
-  border: 0;
-  background: var(--amarillo-s);
-  color: var(--tinta);
-  font-weight: 900;
-  text-align: left;
-}
-
-.fe .termino-body .prose-table td {
-  padding: 0.7rem 1rem;
-  border: 0;
-  border-top: 2px solid var(--gris);
-  color: var(--tinta-2);
-  font-weight: 600;
-}
-
-.fe .termino-body .prose-table tr:nth-child(even) td { background: var(--fondo); }
-
-/* Gráfico de barras: las barras gruesas con relieve del sistema (07). */
-.fe .termino-body .prose-chart {
-  margin: 1.6rem 0;
-  padding: 1.3rem 1.4rem;
-  border: 3px solid var(--gris);
-  border-radius: 22px;
-  background: var(--papel);
-}
-
-.fe .termino-body .prose-chart-title {
-  margin-bottom: 1rem;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--tinta-2);
-}
-
-.fe .termino-body .prose-chart-row { gap: 0.8rem; margin-bottom: 0.75rem; }
-
-.fe .termino-body .prose-chart-label {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--tinta-2);
-}
-
-.fe .termino-body .prose-chart-track {
-  height: 16px;
-  border-radius: 999px;
-  background: var(--gris);
-}
-
-.fe .termino-body .prose-chart-fill {
-  border-radius: 999px;
-  background: var(--amarillo);
-  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.1), inset 0 3px 0 rgba(255, 255, 255, 0.4);
-  animation: fe-llenar 1.4s cubic-bezier(0.3, 1.3, 0.5, 1) both;
-}
-
-@keyframes fe-llenar { from { width: 0; } }
-
-.fe .termino-body .prose-chart-value {
-  font-family: var(--letra-titular);
-  font-size: 0.98rem;
-  font-weight: 800;
-  color: var(--tinta);
-}
-
-/* Comparación a dos columnas: dos tarjetas con su color. */
-.fe .termino-body .prose-vs {
-  gap: 1rem;
-  margin: 1.8rem 0;
-}
-
-.fe .termino-body .prose-vs-lado {
-  padding: 1.15rem 1.2rem;
-  border: 0;
-  border-top: 10px solid var(--azul);
-  border-radius: 22px;
-  background: var(--azul-s);
-}
-
-.fe .termino-body .prose-vs-lado--b {
-  border-top-color: var(--menta);
-  background: var(--menta-s);
-}
-
-.fe .termino-body .prose-vs-title {
-  margin: 0 0 0.2rem;
-  font-family: var(--letra-titular);
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: var(--tinta);
-}
-
-.fe .termino-body .prose-vs-sub {
-  margin: 0 0 0.8rem;
-  font-size: 11.5px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  color: var(--tinta-2);
-}
-
-.fe .termino-body .prose-vs-lado li {
-  padding-left: 1.4rem;
-  font-size: 0.93em;
-  font-weight: 700;
-  line-height: 1.55;
-  color: var(--tinta);
-}
-
-.fe .termino-body .prose-vs-lado li::before {
-  top: 0.15em;
-  width: auto;
-  height: auto;
-  border-radius: 0;
-  background: none;
-  content: "·";
-  font-weight: 900;
-  opacity: 1;
-}
-
-/* A favor y en contra: menta y coral (acierto y fallo), no los colores de las cifras. */
-.fe .termino-body .prose-vs-lado li[data-tono="favor"] { color: var(--menta-o); }
-.fe .termino-body .prose-vs-lado li[data-tono="favor"]::before { content: "+"; }
-.fe .termino-body .prose-vs-lado li[data-tono="contra"] { color: var(--coral-o); }
-.fe .termino-body .prose-vs-lado li[data-tono="contra"]::before { content: "−"; }
-
-/* La cifra que para el ojo, en la letra de titulares y con rotulador. */
-.fe .termino-body .prose-dato {
-  align-items: center;
-  gap: 1.2rem;
-  margin: 1.8rem 0;
-  padding: 1.2rem 1.4rem;
-  border: 0;
-  border-radius: 22px;
-  background: var(--fondo);
-  box-shadow: inset 0 0 0 3px var(--gris);
-}
-
-.fe .termino-body .prose-dato-cifra {
-  padding: 0 0.15em;
-  background: linear-gradient(transparent 58%, var(--amarillo) 58%);
-  font-family: var(--letra-titular);
-  font-size: clamp(1.8rem, 4.4vw, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--tinta);
-}
-
-.fe .termino-body .prose-dato-texto {
-  font-size: 0.95em;
-  font-weight: 700;
-  line-height: 1.55;
-  color: var(--tinta-2);
-}
-
-/* Con el recuadro lila dibujado (MarcasEstudio), la cifra suelta el rotulador. */
-.fe .termino-body .prose-dato-cifra.me-recuadrada { background: none; }
-
-/* Hitos: la línea del tiempo, con los puntos como teclitas amarillas. */
-.fe .termino-body .prose-hitos { padding-left: 2rem; }
-
-.fe .termino-body .prose-hitos::before {
-  left: 8px;
-  width: 0;
-  border-left: 3px dashed var(--gris-o);
-  background: none;
-}
-
-.fe .termino-body .prose-hito { margin-bottom: 1.2rem; }
-
-.fe .termino-body .prose-hito::before {
-  left: calc(-2rem + 1px);
-  top: 0.15em;
-  width: 18px;
-  height: 18px;
-  border-radius: 6px;
-  background: var(--amarillo);
-  box-shadow: 0 3px 0 var(--amarillo-o);
-}
-
-.fe .termino-body .prose-hito-fecha {
-  font-size: 12.5px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  color: #7a5d00;
-}
-
-.fe .termino-body .prose-hito p {
-  font-size: 0.97em;
-  font-weight: 600;
-  color: var(--tinta-2);
-}
-
-/* Pasos numerados: cada número, una tecla. */
-.fe .termino-body .prose-pasos li {
-  margin-bottom: 0.85rem;
-  padding: 1rem 1.2rem 1rem 3.7rem;
-  border: 0;
-  border-radius: 18px;
-  background: var(--fondo);
-  font-size: 0.97em;
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-.fe .termino-body .prose-pasos li::before {
-  left: 1rem;
-  top: 0.9rem;
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
-  background: var(--amarillo);
-  box-shadow: 0 4px 0 var(--amarillo-o);
-  font-family: var(--letra-titular);
-  font-size: 0.95rem;
-  color: var(--tinta);
-}
-
-/* Con su aro dibujado a boli (MarcasEstudio), el número deja de ser tecla. */
-.fe .termino-body .prose-pasos li { --me-num-x: 1rem; --me-num-y: 0.9rem; --me-num-tam: 30px; }
-.fe .termino-body .prose-pasos li.me-con-aro::before {
-  background: none;
-  box-shadow: none;
-  font-size: 1.05rem;
-  color: var(--tinta);
-}
-
-/* El corchete del cierre (MarcasEstudio) entra detrás del último párrafo:
-   que siga sin margen debajo. */
-.fe .termino-body > p:has(+ svg.rough-annotation:last-child) { margin-bottom: 0; }
-
-/* ── Preguntas frecuentes: tarjetas que se abren ──────────────────────────────
-   Siguen siendo <details>: el texto está en el HTML desde el principio (lo lee
-   Google aunque esté plegado) y `AcordeonesSuaves` las abre con suavidad. */
-
-.fe-h2 {
-  margin: 0 0 1.2rem;
-  font-family: var(--letra-titular);
-  font-size: clamp(1.6rem, 3.6vw, 2.1rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--tinta);
-}
-
-.fe-faq { margin: 3.2rem 0 0; }
-
-.fe-faq-item {
-  margin-bottom: 14px;
-  overflow: hidden;
-  border-radius: 22px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
-  transition: box-shadow 0.25s, transform 0.3s cubic-bezier(0.34, 1.6, 0.5, 1);
-}
-
+   «El marcado de las piezas visuales»). Su estilo de siempre vive en
+   globals.css, bajo `.prose-content`, porque lo comparte el aula; aquí el
+   texto NO lleva esa clase y cada pieza se pinta entera en esta hoja, bajo
+   `.tf-texto`.
+
+   Prefijo: tf-. */
+
+/* Las dos columnas. La de lectura mide 42 rem como mucho (unos 70 caracteres
+   por línea) y nunca más del 62 % del ancho, para que a la de los títulos le
+   quede sitio en una pantalla estrecha. */
+.tf { --tf-cols: minmax(0, 1fr) minmax(0, min(42rem, 62%)); --tf-hueco: clamp(2rem, 5cqi, 4rem); }
+
+/* ══ 1 · EL HERO ══ El término a la izquierda; a la derecha, su definición. */
+.tf-hero { display: grid; grid-template-columns: var(--tf-cols); grid-template-rows: auto auto 1fr; grid-template-areas: "migas migas" "nombre def" "cuenta def"; column-gap: var(--tf-hueco); padding-bottom: clamp(0.25rem, 1.4cqi, 1.1rem); }
+.tf-migas { grid-area: migas; }
+
+/* La columna del término mide su propio ancho: el titular se ajusta a ella y
+   su palabra más larga entra siempre entera (`--tf-ancho`, lo que mide esa
+   palabra en veces la letra: lo calcula page.tsx). */
+.tf-nombre { grid-area: nombre; min-width: 0; container-type: inline-size; }
+.pb-h1.tf-h1 { font-size: min(var(--tf-tope, 4.3rem), 15cqi, calc(100cqi / var(--tf-ancho, 8))); line-height: 1; overflow-wrap: normal; }
+/* El tope baja con la columna (15cqi): en una estrecha, «Pump and Dump» se
+   iba a tres líneas. Y un nombre de varias palabras va más pequeño: si no,
+   ocupaba medio hero. */
+/* En dos columnas el tope sube a 18cqi: con 15, entre 900 y 1.100 px el
+   término se quedaba en 41–47 px, casi un subtítulo al lado de su definición.
+   Medido en las 248 fichas: ninguna palabra se sale de la columna y ningún
+   nombre corto pasa de dos líneas. En una columna (móvil) se queda en 15. */
+@media (min-width: 900px) {
+  .pb-h1.tf-h1 { font-size: min(var(--tf-tope, 4.3rem), 18cqi, calc(100cqi / var(--tf-ancho, 8))); }
+}
+.tf-h1--medio { --tf-tope: 3.4rem; }
+.tf-h1--largo { --tf-tope: 2.75rem; }
+
+/* La definición corta: una tarjeta en el naranja del diccionario, la misma
+   que enseña el hero del listado. Detrás, un círculo grande y liso, un tono
+   más claro. */
+.tf-def { position: relative; grid-area: def; align-self: start; overflow: hidden; isolation: isolate; padding: clamp(1.4rem, 2.6cqi, 2rem); border-radius: 24px; background: var(--naranja-o); color: #fff; }
+.tf-def::before { content: ""; position: absolute; z-index: -1; top: -150px; right: -110px; width: 320px; height: 320px; border-radius: 50%; background: color-mix(in srgb, var(--naranja) 14%, var(--naranja-o)); }
+.tf-def-cab { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin: 0 0 0.85rem; font-size: 0.98rem; font-weight: 800; }
+.tf-def-texto { margin: 0; font-size: clamp(1.22rem, 2.05cqi, 1.42rem); font-weight: 700; line-height: 1.42; text-wrap: pretty; }
+/* Una definición de varias frases, un punto más pequeña: en grande llenaba el hero. */
+.tf-def--larga .tf-def-texto { font-size: clamp(1.12rem, 1.8cqi, 1.24rem); line-height: 1.45; }
+
+/* La cuenta, bajo su raya y al pie de la columna: sin sesión, una línea; con
+   sesión, el botón de guardar. */
+.tf-hero-cuenta { grid-area: cuenta; align-self: end; margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid #45416b; }
+.tf-hero-aviso { display: flex; align-items: flex-start; gap: 0.6rem; margin: 0; color: #cbc5ef; font-size: 1rem; line-height: 1.45; }
+.tf-hero-aviso svg { flex: none; margin-top: 0.15em; color: var(--amarillo); }
+.tf-hero-aviso .pb-enlace { color: #fff; white-space: nowrap; }
+
+/* ── Guardar el término (GuardarTermino.tsx) ── */
+/* La nota, siempre debajo del botón: al guardar, nada cambia de sitio. */
+.tf-guardar { display: grid; justify-items: start; gap: 0.75rem; }
+.tf-guardar-tecla[aria-pressed="true"] svg { color: var(--naranja-o); }
+.tf-guardar-nota { margin: 0; color: #cbc5ef; font-size: 1rem; line-height: 1.4; }
+.tf-guardar-nota .pb-enlace { color: #fff; white-space: nowrap; }
+.tf-guardar-error { color: #ffb3c0; font-weight: 800; }
+
+/* ══ 2 · LA FICHA ══ Las filas comparten las dos columnas de `.tf-cuerpo`
+   (subgrid): el título de cada una a la izquierda y lo suyo a la derecha.
+   `.termino-body` no hace caja (`display: contents`): la entrada y los
+   apartados son filas de esta misma rejilla. */
+.tf-cuerpo { display: grid; grid-template-columns: var(--tf-cols); column-gap: var(--tf-hueco); counter-reset: tf-apartado; }
+.tf-ficha { display: contents; }
+
+/* La primera fila: el índice (o el título de una ficha corta) y la entrada. */
+.tf-indice, .tf-h2--solo { grid-area: 1 / 1; }
+.tf-entrada { grid-area: 1 / 2; }
+.tf-rotulo { margin: 0; color: #5d5a75; font-size: 0.82rem; font-weight: 900; letter-spacing: 0.05em; line-height: 1.4; text-transform: uppercase; }
+
+/* El índice: una fila por apartado, con su número. No se queda fijo. */
+.tf-indice ol { margin: 0.7rem 0 0; padding: 0; border-top: 2px solid #1d1b33; list-style: none; counter-reset: tf-indice; }
+.tf-indice li { border-bottom: 1px solid #d9d6ea; counter-increment: tf-indice; }
+.tf-indice a { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); padding: 0.72rem 0; color: #1d1b33; font-size: 1rem; font-weight: 700; line-height: 1.3; text-decoration: none; text-wrap: pretty; transition: color 0.15s; }
+.tf-indice a::before { content: counter(tf-indice, decimal-leading-zero); color: var(--naranja-o); font-weight: 900; font-variant-numeric: tabular-nums; }
+.tf-indice a:hover { color: var(--naranja-o); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* Una fila: bajo su raya, de lado a lado. */
+.tf-fila { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; margin-top: clamp(2.2rem, 4.4cqi, 3.4rem); padding-top: clamp(1.5rem, 2.8cqi, 2.1rem); border-top: 2px solid #1d1b33; }
+/* Al llegar desde el índice, la raya de la fila queda a la vista, con aire. */
+.tf-fila[id] { scroll-margin-top: 1.2rem; }
+.tf-h2[id] { scroll-margin-top: calc(clamp(1.5rem, 2.8cqi, 2.1rem) + 1.2rem); }
+.tf-h2 { margin: 0; font-family: var(--letra-titular); font-size: clamp(1.6rem, 2.9cqi, 1.95rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
+/* Los apartados y las preguntas van numerados, como en el índice. El número
+   es un adorno: el lector de pantalla no lo lee (`/ ""`). */
+.tf-fila--numerada { counter-increment: tf-apartado; }
+.tf-fila--numerada > .tf-h2::before { content: counter(tf-apartado, decimal-leading-zero); content: counter(tf-apartado, decimal-leading-zero) / ""; display: block; margin-bottom: 0.6rem; color: var(--naranja-o); font: 900 0.98rem/1 var(--letra-texto); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+/* El título de una fila que no es del texto, con su enlace debajo. */
+.tf-lado { display: grid; justify-items: start; gap: 0.9rem; }
+
+/* ── El texto ── */
+.tf-texto { color: #38345c; font-size: 1.14rem; line-height: 1.7; overflow-wrap: break-word; }
+.tf-texto > :first-child { margin-top: 0; }
+.tf-texto > :last-child { margin-bottom: 0; }
+.tf-texto p { margin: 0 0 1.2rem; text-wrap: pretty; }
+.tf-texto strong { color: #1d1b33; font-weight: 800; }
+.tf-texto em { font-style: italic; }
+.tf-texto h3 { margin: 2rem 0 0.7rem; color: #1d1b33; font-family: var(--letra-titular); font-size: 1.4rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.035em; }
+/* Los enlaces del texto y los de alguna respuesta que cita otra ficha. */
+.tf-texto a, .tf-fila .pb-faq p a { color: #4735b5; font-weight: 800; text-decoration: underline; text-decoration-color: #b9b1e4; text-decoration-thickness: 2px; text-underline-offset: 3px; transition: text-decoration-color 0.15s; }
+.tf-texto a:hover, .tf-fila .pb-faq p a:hover { text-decoration-color: currentColor; }
+.tf-texto :is(ul, ol) { margin: 0 0 1.2rem; padding-left: 1.4rem; }
+.tf-texto ul { list-style: disc; }
+.tf-texto ol { list-style: decimal; }
+.tf-texto li { margin-bottom: 0.45rem; }
+.tf-texto li::marker { color: var(--naranja-o); font-weight: 800; }
+.tf-texto code { padding: 0.1em 0.4em; border-radius: 6px; background: #ebe7fb; color: #1d1b33; font-family: ui-monospace, monospace; font-size: 0.9em; }
+.tf-texto sup { font-size: 0.72em; line-height: 0; }
+
+/* ── Las piezas del texto (.prose-*) ── */
+
+/* «En veinte segundos»: lo que se lleva quien no sigue leyendo. */
+.tf-texto .prose-resumen { margin: 0 0 1.6rem; padding: 1.35rem 1.5rem 1.45rem; border-radius: 20px; background: #ebe7fb; color: #1d1b33; line-height: 1.6; }
+.tf-texto .prose-resumen-title { display: block; margin-bottom: 0.6rem; color: #4735b5; font-size: 0.82rem; font-weight: 900; letter-spacing: 0.05em; line-height: 1.4; text-transform: uppercase; }
+.tf-texto .prose-resumen p { margin: 0; }
+.tf-texto .prose-resumen p + p { margin-top: 0.7rem; }
+
+/* Los avisos: una caja lisa del color de lo que dicen (riesgo, coral; lo que
+   está bien, verde; una nota, lila) y un icono de una línea. El emoji del
+   texto se queda para el lector de pantalla, sin pintarse. */
+.tf-texto .prose-callout { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.9rem; margin: 1.7rem 0; padding: 1.1rem 1.3rem 1.15rem; border: 0; border-radius: 18px; background: #ebe7fb; color: #1d1b33; }
+.tf-texto .prose-callout--warning, .tf-texto .prose-callout--danger { background: #ffe2e7; }
+.tf-texto .prose-callout--tip { background: #d9f5e9; }
+.tf-texto .prose-callout-icon { width: 1.55rem; height: 1.55rem; margin-top: 0.08rem; overflow: hidden; background: center / contain no-repeat; color: transparent; font-size: 0; line-height: 0; }
+.tf-texto .prose-callout--info .prose-callout-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234735b5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 11v5.5M12 7.5v.1'/%3E%3C/svg%3E"); }
+.tf-texto .prose-callout--warning .prose-callout-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f2339' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.4 21.8 20.2H2.2z'/%3E%3Cpath d='M12 10v4.6M12 17.3v.1'/%3E%3C/svg%3E"); }
+.tf-texto .prose-callout--danger .prose-callout-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f2339' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.6h8l5.4 5.4v8L16 21.4H8L2.6 16V8z'/%3E%3Cpath d='M12 7.6v5M12 16.2v.1'/%3E%3C/svg%3E"); }
+.tf-texto .prose-callout--tip .prose-callout-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e6040' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m7.8 12.3 2.9 2.9 5.5-5.6'/%3E%3C/svg%3E"); }
+.tf-texto .prose-callout-body { color: inherit; font-size: 1.06rem; line-height: 1.55; }
+.tf-texto .prose-callout-body > :last-child { margin-bottom: 0; }
+
+/* Las tablas: filas con línea, sin cajas. */
+.tf-texto .prose-table { width: 100%; margin: 1.8rem 0; border-collapse: collapse; border-top: 2px solid #1d1b33; font-size: 1rem; line-height: 1.45; }
+.tf-texto .prose-table th { padding: 0.75rem 1.1rem 0.7rem 0; border: 0; border-bottom: 1px solid #d9d6ea; background: none; color: #5d5a75; font-size: 0.82rem; font-weight: 900; letter-spacing: 0.04em; line-height: 1.3; text-align: left; text-transform: uppercase; vertical-align: bottom; }
+.tf-texto .prose-table td { padding: 0.8rem 1.1rem 0.8rem 0; border: 0; border-bottom: 1px solid #d9d6ea; color: #38345c; vertical-align: top; }
+/* Gana a la fila alterna de globals.css (`.prose-table tr:nth-child(even) td`). */
+.tf-texto .prose-table tr:nth-child(n) td { background: none; }
+.tf-texto .prose-table td:first-child { color: #1d1b33; font-weight: 800; }
+.tf-texto .prose-table :is(th, td):last-child { padding-right: 0; }
+
+/* El gráfico de barras: las etiquetas en su columna, para que todas las
+   barras empiecen a la misma altura, y las cifras alineadas a la derecha. */
+.tf-texto .prose-chart { display: grid; grid-template-columns: fit-content(46%) minmax(4rem, 1fr) auto; gap: 0.75rem 1rem; margin: 1.8rem 0; padding: 1.15rem 0 1.25rem; border-top: 2px solid #1d1b33; border-bottom: 1px solid #d9d6ea; }
+.tf-texto .prose-chart-title { grid-column: 1 / -1; margin-bottom: 0.25rem; color: #1d1b33; font-size: 1.02rem; font-weight: 800; line-height: 1.3; text-wrap: balance; }
+.tf-texto .prose-chart-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.tf-texto .prose-chart-label { color: #38345c; font-size: 1rem; line-height: 1.3; text-wrap: balance; }
+.tf-texto .prose-chart-track { height: 12px; overflow: hidden; border-radius: 999px; background: #ebe7fb; }
+.tf-texto .prose-chart-fill { height: 100%; border-radius: 999px; background: var(--naranja-o); }
+.tf-texto .prose-chart-value { color: #1d1b33; font-family: var(--letra-titular); font-size: 1.08rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+/* La comparación a dos columnas: cada lado bajo su raya, con un visto en lo
+   que juega a favor y un aspa en lo que juega en contra. */
+.tf-texto .prose-vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2rem; margin: 1.9rem 0; }
+.tf-texto .prose-vs-lado { padding-top: 0.95rem; border-top: 2px solid #1d1b33; }
+.tf-texto .prose-vs-title { margin: 0; color: #1d1b33; font-family: var(--letra-titular); font-size: 1.34rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; }
+.tf-texto .prose-vs-sub { margin: 0.3rem 0 0.75rem; color: #5d5a75; font-size: 0.82rem; font-weight: 900; letter-spacing: 0.04em; line-height: 1.35; text-transform: uppercase; }
+.tf-texto .prose-vs-lado ul { margin: 0; padding: 0; list-style: none; }
+.tf-texto .prose-vs-lado li { position: relative; margin: 0; padding: 0.62rem 0 0.62rem 2.1rem; border-top: 1px solid #d9d6ea; color: #1d1b33; font-size: 1rem; line-height: 1.4; }
+.tf-texto .prose-vs-lado li::before { content: ""; position: absolute; top: 0.62rem; left: 0; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #ebe7fb; }
+.tf-texto .prose-vs-lado li[data-tono="favor"]::before { background: #137a52 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 62% no-repeat; }
+.tf-texto .prose-vs-lado li[data-tono="contra"]::before { background: #ffe2e7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8334b' stroke-width='3.6' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center / 62% no-repeat; }
+
+/* La cifra que para el ojo: en tinta, con el número en amarillo. Si la cifra
+   es larga, el texto baja debajo. */
+.tf-texto .prose-dato { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.6rem; margin: 1.9rem 0; padding: 1.4rem 1.6rem 1.5rem; border: 0; border-radius: 20px; background: #1d1b33; color: #fff; }
+.tf-texto .prose-dato-cifra { flex: 0 1 auto; min-width: 0; color: var(--amarillo); font-family: var(--letra-titular); font-size: clamp(2rem, 4.6cqi, 2.9rem); font-weight: 800; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+.tf-texto .prose-dato-texto { flex: 1 1 17rem; color: #fff; font-size: 1.04rem; line-height: 1.5; }
+.tf-texto .prose-dato :is(strong, a) { color: inherit; }
+.tf-texto .prose-dato a { text-decoration-color: rgba(255, 255, 255, 0.55); }
+/* Sobre la tinta, el aro del foco va en amarillo: el violeta no se vería. */
+.pb-main .tf-texto .prose-dato a:focus-visible { outline-color: var(--amarillo); }
+
+/* Los hitos: una línea del tiempo, con su punto en cada fecha. */
+.tf-texto .prose-hitos { position: relative; margin: 1.9rem 0; padding-left: 1.9rem; }
+.tf-texto .prose-hitos::before { content: ""; position: absolute; top: 0.55rem; bottom: 0.55rem; left: 5px; width: 2px; background: #d9d6ea; }
+.tf-texto .prose-hito { position: relative; margin-bottom: 1.3rem; }
+.tf-texto .prose-hito:last-child { margin-bottom: 0; }
+.tf-texto .prose-hito::before { content: ""; position: absolute; top: 0.42em; left: -1.9rem; width: 12px; height: 12px; border-radius: 50%; background: var(--naranja-o); box-shadow: 0 0 0 4px #fff; }
+.tf-texto .prose-hito-fecha { display: block; color: var(--naranja-o); font-size: 0.98rem; font-weight: 900; line-height: 1.35; }
+.tf-texto .prose-hito p { margin: 0.2rem 0 0; font-size: 1.06rem; line-height: 1.55; }
+
+/* Los pasos: en filas con línea, cada uno con su número. */
+.tf-texto .prose-pasos { margin: 1.8rem 0; padding: 0; border-top: 2px solid #1d1b33; list-style: none; counter-reset: tf-paso; }
+.tf-texto .prose-pasos li { position: relative; margin: 0; padding: 0.95rem 0 0.95rem 3rem; border-bottom: 1px solid #d9d6ea; font-size: 1.06rem; line-height: 1.55; counter-increment: tf-paso; }
+.tf-texto .prose-pasos li::before { content: counter(tf-paso); position: absolute; top: 0.9rem; left: 0; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 10px; background: #1d1b33; color: #fff; font: 800 1rem/1 var(--letra-titular); }
+
+/* ── Las preguntas ── La raya de arriba ya la pone la fila. */
+.tf-fila .pb-faq { border-top: 0; }
+.tf-fila .pb-faq details:first-child summary { padding-top: 0; }
+
+/* ── Los términos relacionados y las guías ── En filas con línea; cada una,
+   entera, lleva a su página. */
+.tf-lista { margin: 0; padding: 0; list-style: none; }
+.tf-lista > li { border-bottom: 1px solid #d9d6ea; }
+.tf-lista > li:first-child > .tf-guia, .tf-lista > .tf-rel:first-child { padding-top: 0; }
+.tf-rel { position: relative; display: grid; grid-template-columns: minmax(0, auto) auto minmax(0, 1fr); grid-template-areas: "nombre tema ir" "def def def"; align-items: center; gap: 0.4rem 0.8rem; padding: 1.1rem 0; }
+.tf-rel-nombre { grid-area: nombre; margin: 0; font-family: var(--letra-titular); font-size: 1.34rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+.tf-rel-nombre a { color: inherit; text-decoration: none; transition: color 0.15s; }
+/* El enlace cubre la fila entera, y el aro del foco la rodea. */
+.tf-rel-nombre a::after { content: ""; position: absolute; inset: 0 -0.5rem; border-radius: 12px; }
+.pb-main .tf-rel-nombre a:focus-visible { outline: 0; }
+.tf-rel-nombre a:focus-visible::after { outline: 3px solid #5642d6; }
+.tf-rel .tf-tema { grid-area: tema; }
+.tf-rel p { grid-area: def; margin: 0; color: #38345c; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.tf-rel .tf-ir { grid-area: ir; justify-self: end; }
+.tf-ir { color: var(--naranja-o); font-weight: 800; white-space: nowrap; }
 @media (hover: hover) {
-  .fe-faq-item:not([open]):hover { transform: translateY(2px); box-shadow: 0 4px 0 var(--gris-o); }
+  .tf-rel:hover .tf-rel-nombre a { color: var(--naranja-o); }
+  .tf-rel:hover .tf-ir, .tf-sigue li:hover .tf-ir { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 }
 
-.fe-faq-item[open]:not([data-acordeon="cerrando"]) {
-  box-shadow: 0 6px 0 var(--amarillo-o);
-}
+/* El tema de cada término, con los mismos colores que en el listado. */
+.tf-tema { display: inline-flex; padding: 0.2rem 0.6rem; border-radius: 8px; background: #ebe7fb; color: #1d1b33; font-size: 0.88rem; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+.tf-tema--basicos { background: var(--cielo-s); color: var(--cielo-o); }
+.tf-tema--trading { background: var(--naranja-s); color: var(--naranja-o); }
+.tf-tema--defi { background: #dcd5fa; color: #4735b5; }
+.tf-tema--seguridad { background: var(--menta-s); color: #0e6040; }
 
-.fe-faq-item summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.05rem 1.2rem 1.05rem 1.3rem;
-  cursor: var(--puntero-mano, pointer);
-  list-style: none;
-  -webkit-tap-highlight-color: transparent;
-}
+/* Una guía: su portada, entera (1600 × 845), y al lado de qué va. */
+.tf-guia { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); align-items: center; gap: 1.3rem; padding: 1.1rem 0; color: inherit; text-decoration: none; }
+.tf-guia-portada.guia-portada { aspect-ratio: 1600 / 845; border-radius: 12px; }
+.tf-guia-texto { display: grid; gap: 0.25rem; min-width: 0; line-height: 1.4; }
+.tf-guia-texto strong { font-family: var(--letra-titular); font-size: 1.34rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; transition: color 0.15s; }
+.tf-guia-texto span { color: #38345c; font-size: 1rem; text-wrap: pretty; }
+.tf-guia-texto small { color: #5d5a75; font-size: 0.95rem; font-weight: 800; text-wrap: balance; }
+.tf-guia:hover strong { color: var(--naranja-o); }
 
-.fe-faq-item summary::-webkit-details-marker { display: none; }
+/* ══ 3 · LA CUENTA (TerminoCta.tsx) ══ En tinta: el texto y el registro; al
+   lado, en una tarjeta blanca, lo que da. La misma que cierra el listado. */
+.tcta { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: center; gap: clamp(2rem, 5cqi, 4.5rem); }
+.tcta .pb-registro { margin-top: 1.6rem; }
+.tcta-ventajas ul { margin: 1rem 0 0; padding: 0; list-style: none; }
+.tcta-ventajas li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0.1rem 0.9rem; padding: 0.95rem 0; border-top: 1px solid #d9d6ea; line-height: 1.35; }
+.tcta-ventajas li:last-child { padding-bottom: 0; }
+.tcta-ventajas li svg { grid-row: 1 / 3; margin-top: 0.1rem; color: #5642d6; }
+.tcta-ventajas li b { font-weight: 800; }
+.tcta-ventajas li span { color: #5d5a75; font-size: 1rem; text-wrap: pretty; }
 
-.fe-faq-item summary:focus-visible { outline: 3px solid var(--azul); outline-offset: -3px; border-radius: 22px; }
+/* ══ 4 · POR DÓNDE SEGUIR ══ */
 
-.fe-faq-item[open]:not([data-acordeon="cerrando"]) summary { background: var(--amarillo); }
+/* El último vídeo del canal (TerminoVideo.tsx): una tarjeta blanca con la
+   miniatura a un lado. El marco lleva proporción fija: recorta las franjas
+   negras de la miniatura de YouTube. */
+.tvid { display: grid; grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr); align-items: center; gap: clamp(1.4rem, 3.4cqi, 2.8rem); margin-top: 1.6rem; padding: clamp(0.9rem, 1.6cqi, 1.15rem); border-radius: 24px; background: #fff; }
+.tvid-marco { display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 16px; background: #1d1b33; }
+.tvid-marco img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tvid-texto { display: grid; justify-items: start; gap: 0.55rem; min-width: 0; padding-right: clamp(0rem, 1.6cqi, 1.2rem); }
+.tvid-datos { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0; color: #5d5a75; font-size: 0.82rem; font-weight: 900; letter-spacing: 0.05em; line-height: 1.4; text-transform: uppercase; }
+.tvid-datos span { white-space: nowrap; }
+.tvid-datos b { color: #1d1b33; }
+.tvid .pb-h3 a { color: inherit; text-decoration: none; }
+.tvid .pb-h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tvid-botones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.5rem; margin-top: 0.7rem; }
 
-.fe-faq-q {
-  font-family: var(--letra-titular);
-  font-size: clamp(1.05rem, 2.2vw, 1.2rem);
-  font-weight: 800;
-  line-height: 1.3;
-  color: var(--tinta);
-}
-
-/* El signo: una teclita blanca con un «+» que gira y se queda en «×». */
-.fe-faq-signo {
-  position: relative;
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  background: var(--papel);
-  box-shadow: inset 0 0 0 2px var(--gris), 0 4px 0 var(--gris-o);
-  transition: transform 0.35s cubic-bezier(0.34, 1.8, 0.5, 1);
-}
-
-.fe-faq-signo::before,
-.fe-faq-signo::after {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--tinta);
-}
-
-.fe-faq-signo::after { transform: rotate(90deg); }
-
-.fe-faq-item[open]:not([data-acordeon="cerrando"]) .fe-faq-signo { transform: rotate(135deg); }
-
-.fe-faq-item p {
-  margin: 0;
-  padding: 1rem 1.3rem 1.25rem;
-  font-size: 1.02rem;
-  font-weight: 600;
-  line-height: 1.7;
-  color: var(--tinta-2);
-}
-
-/* ── El último vídeo del canal (TerminoVideo) ─────────────────────────────── */
-
-.tvid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: center;
-  margin: 3.2rem 0 0;
-  padding: clamp(1rem, 3vw, 1.4rem);
-  border-radius: 30px;
-  background: var(--papel);
-  box-shadow: 0 7px 0 var(--gris-o);
-}
-
-.tvid-thumb {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  border-radius: 20px;
-  background: var(--gris);
-  transform: rotate(-1.2deg);
-  box-shadow: 0 6px 0 var(--gris-o);
-  transition: transform 0.35s cubic-bezier(0.34, 1.6, 0.5, 1);
-}
-
+/* Las otras piezas: tres columnas bajo una raya, separadas por líneas. Cada
+   una, entera, lleva a su página. */
+.tf-sigue { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.8rem 0 0; padding: 0; border-top: 2px solid #1d1b33; list-style: none; }
+.tf-sigue li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; padding: 1.5rem 1.7rem 0.4rem; border-left: 1px solid #b9b1e4; }
+.tf-sigue li:first-child { padding-left: 0; border-left: 0; }
+.tf-sigue li:last-child { padding-right: 0; }
+.tf-sigue .pb-h3 { margin-top: 0.2rem; }
+.tf-sigue .pb-h3 a { color: inherit; text-decoration: none; transition: color 0.15s; }
+.tf-sigue .pb-h3 a::after { content: ""; position: absolute; inset: 0; }
+.tf-sigue p { margin: 0; color: #38345c; line-height: 1.45; text-wrap: pretty; }
+/* Sobre lila, el violeta oscuro: el de siempre se queda corto de contraste. */
+.tf-sigue .tf-ir { margin-top: auto; padding-top: 0.5rem; color: #4735b5; }
 @media (hover: hover) {
-  .tvid-thumb:hover { transform: rotate(0deg) translateY(-3px); }
-}
-.tvid-thumb:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; }
-
-.tvid-thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  .tf-sigue li:hover .pb-h3 a { color: #4735b5; }
 }
 
-.tvid-velo { display: none; }
+/* ══ LA DEFINICIÓN AL VUELO (DefinicionRapida.tsx) ══ Lo que se abre al pulsar
+   un término enlazado en el texto: una tarjeta blanca, centrada, sobre la
+   página oscurecida. Es un <dialog> nativo: el velo es su `::backdrop`. */
+.tf-pop { width: min(30rem, calc(100% - 2.5rem)); max-width: none; max-height: calc(100dvh - 2.5rem); margin: auto; padding: 0; overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: 24px; background: #fff; color: #1d1b33; }
+.tf-pop::backdrop { background: rgba(29, 27, 51, 0.66); }
+.tf-pop[open] { animation: tf-pop 0.18s ease-out both; }
+@keyframes tf-pop { from { opacity: 0; translate: 0 10px; } }
+.tf-pop-in { display: grid; gap: 0.8rem; padding: 1.4rem 1.6rem 1.6rem; }
+.tf-pop-cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.tf-pop-x { display: grid; flex: none; place-items: center; width: 2.3rem; height: 2.3rem; padding: 0; border: 0; border-radius: 10px; background: #ebe7fb; color: #1d1b33; transition: background-color 0.15s, color 0.15s; }
+.tf-pop-x:hover { background: #1d1b33; color: #fff; }
+.tf-pop-nombre { margin: 0; font-family: var(--letra-titular); font-size: 1.85rem; font-weight: 800; line-height: 1.06; letter-spacing: -0.04em; text-wrap: balance; overflow-wrap: anywhere; }
+.tf-pop-def { margin: 0; color: #38345c; font-size: 1.1rem; line-height: 1.55; text-wrap: pretty; }
+.tf-pop-botones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.55rem; }
+.tf-pop-nota { margin: 0; color: #5d5a75; font-size: 0.95rem; line-height: 1.4; }
+/* En los monitores grandes crece con la página (el `zoom` de `.pb-in`, pub.css). */
+@media (min-width: 1600px) and (min-height: 920px) { .tf-pop { zoom: 1.14; } }
+@media (min-width: 1900px) and (min-height: 1040px) { .tf-pop { zoom: 1.28; } }
+@media (min-width: 2400px) and (min-height: 1250px) { .tf-pop { zoom: 1.55; } }
 
-.tvid-texto {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.55rem;
-  min-width: 0;
-}
+/* ══ La tableta ══ Las dos columnas pasan a una: el título de cada fila,
+   encima de lo suyo. El texto conserva su medida de lectura. */
+@media (max-width: 899px) {
+  /* Toda la página, a la medida de lectura y centrada: el término, su texto
+     y las franjas de debajo empiezan en el mismo borde. */
+  .tf .pb-in { max-width: 42rem; }
+  .tf-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "migas" "nombre" "def" "cuenta"; }
+  .tf-def { margin-top: 1.4rem; }
+  .tf-hero-cuenta { margin-top: 1.4rem; }
 
-.tvid-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: 10px;
-  background: var(--coral-s);
-  color: var(--coral-o);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
+  .tf-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .tf-indice, .tf-h2--solo, .tf-entrada { grid-area: auto; }
+  /* Primero la entrada y después el índice: quien llega del buscador sigue
+     leyendo la respuesta, y el índice le espera antes del primer apartado. */
+  .tf-indice { order: 1; margin-top: 2.2rem; }
+  .tf-fila { order: 2; row-gap: 1.15rem; }
+  .tf-h2--solo { margin-bottom: 1.15rem; }
+  .tf-fila .pb-faq details:first-child summary { padding-top: 0.2rem; }
 
-.tvid-title {
-  margin: 0;
-  font-family: var(--letra-titular);
-  font-size: clamp(1.15rem, 2.4vw, 1.35rem);
-  font-weight: 800;
-  line-height: 1.25;
-}
-
-.tvid-title a { color: var(--tinta); text-decoration: none; }
-.tvid-title a:hover { text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 4px; }
-
-.tvid-sub {
-  margin: 0;
-  font-weight: 600;
-  line-height: 1.55;
-  color: var(--tinta-2);
-}
-
-.tvid-botones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  margin-top: 0.4rem;
-}
-
-/* ── Volver ── */
-
-.fe-volver {
-  margin: 3rem 0 0;
-  text-align: center;
-}
-
-/* ── Tableta y móvil ──────────────────────────────────────────────────────── */
-
-@media (max-width: 720px) {
   .tcta { grid-template-columns: minmax(0, 1fr); }
-  .tcta-accion { flex-direction: column; align-items: stretch; }
-  .tcta-accion .tecla { width: 100%; }
-  .tvid { grid-template-columns: minmax(0, 1fr); }
-  .fe .termino-body .prose-vs { grid-template-columns: 1fr; }
-  .fe .termino-body .prose-dato { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-
-  /* Una tabla ancha se desliza en vez de romper la hoja. */
-  .fe .termino-body .prose-table { display: block; overflow-x: auto; }
+  /* El vídeo, a medias con su texto: en una columna tan estrecha la miniatura
+     se quedaba pequeña y con aire por arriba y por abajo. */
+  .tvid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tf-sigue li { padding-inline: 1.2rem; }
 }
 
-@media (max-width: 480px) {
-  .fe-volver .tecla { white-space: normal; text-align: center; }
-  .tvid-botones .tecla { flex: 1 1 100%; }
-  /* «Crear cuenta gratis» con sus dos iconos no cabe en una línea a 360 px:
-     la caja la recortaba. Que parta. */
-  .tcta-accion .tecla { padding-inline: 16px; white-space: normal; text-align: center; }
-  /* Las tablas del texto: más prietas, para que casi nunca haga falta
-     deslizarlas. */
-  .fe .termino-body .prose-table { font-size: 0.88em; hyphens: auto; }
-  .fe .termino-body .prose-table th,
-  .fe .termino-body .prose-table td { padding: 0.6rem 0.7rem; }
+/* En la tableta en vertical, los dos botones del registro en fila: uno sobre
+   otro dejaban media franja vacía. */
+@media (min-width: 720px) and (max-width: 899px) {
+  .tcta .pb-registro { flex-direction: row; flex-wrap: wrap; max-width: none; }
+  .tcta .pb-registro .tecla { flex: 1 1 16rem; }
+  .tcta .pb-registro-pie { flex: 1 1 100%; }
+}
+
+/* ══ El móvil ══ Una columna y los botones a todo el ancho. */
+@media (max-width: 719px) {
+  .tf-h1--medio { --tf-tope: 2.7rem; }
+  .tf-h1--largo { --tf-tope: 2.3rem; }
+  .tf-def { margin-top: 1.2rem; padding: 1.25rem 1.2rem 1.4rem; border-radius: 20px; }
+  .tf-def-texto { font-size: 1.17rem; }
+  .tf-def--larga .tf-def-texto { font-size: 1.08rem; }
+  .tf-hero-aviso .pb-enlace { white-space: normal; }
+  .tf-guardar { justify-items: stretch; }
+  .tf-guardar-tecla { min-height: 48px; }
+
+  .tf-texto { font-size: 1.08rem; line-height: 1.65; }
+  .tf-h2 { font-size: 1.62rem; }
+  .tf-fila { margin-top: 2.3rem; padding-top: 1.4rem; }
+  .tf-indice a { padding: 0.85rem 0; }
+
+  .tf-texto .prose-resumen { padding: 1.15rem 1.15rem 1.25rem; border-radius: 18px; }
+  .tf-texto .prose-callout { gap: 0.7rem; padding: 1rem 1.05rem 1.05rem; border-radius: 16px; }
+  /* Una tabla ancha se desliza dentro de su caja en vez de romper la página. */
+  .tf-texto .prose-table { display: block; overflow-x: auto; font-size: 0.96rem; }
+  .tf-texto .prose-table :is(th, td) { padding-right: 0.8rem; }
+  /* Con cuatro columnas o más, cada una conserva un ancho que se lee y la
+     tabla llega hasta el borde de la pantalla. Los anchos están medidos para
+     que la cuarta asome cortada: así se ve que la tabla sigue. */
+  .tf-texto .prose-table:has(th:nth-child(4)) { width: calc(100% + var(--pb-lado)); margin-right: calc(-1 * var(--pb-lado)); padding-right: var(--pb-lado); overscroll-behavior-x: contain; }
+  .tf-texto .prose-table:has(th:nth-child(4)) :is(th, td) { min-width: 7.6rem; }
+  .tf-texto .prose-table:has(th:nth-child(4)) :is(th, td):first-child { min-width: 5.5rem; }
+  /* El gráfico: la etiqueta y su cifra en una línea; debajo, la barra. */
+  .tf-texto .prose-chart { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.95rem; }
+  .tf-texto .prose-chart-row { grid-template-areas: "etiqueta cifra" "barra barra"; row-gap: 0.4rem; align-items: end; }
+  .tf-texto .prose-chart-label { grid-area: etiqueta; }
+  .tf-texto .prose-chart-value { grid-area: cifra; }
+  .tf-texto .prose-chart-track { grid-area: barra; }
+  .tf-texto .prose-vs { grid-template-columns: minmax(0, 1fr); }
+  .tf-texto .prose-dato { padding: 1.25rem 1.2rem 1.35rem; border-radius: 18px; }
+  .tf-texto .prose-dato-texto { flex-basis: 100%; }
+
+  /* Un término relacionado, de arriba abajo: el nombre, su tema, la
+     definición y, al pie, «Leer la ficha». */
+  .tf-rel { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nombre" "tema" "def" "ir"; justify-items: start; gap: 0.45rem; }
+  .tf-rel .tf-ir { justify-self: start; }
+  .tf-guia { grid-template-columns: 7rem minmax(0, 1fr); gap: 0.95rem; }
+
+  .tf-pop { width: calc(100% - 40px); border-radius: 20px; }
+  .tf-pop-in { padding: 1.15rem 1.2rem 1.3rem; }
+  .tf-pop-nombre { font-size: 1.62rem; }
+  .tf-pop-botones { flex-direction: column; }
+  .tf-pop-botones .tecla { min-height: 48px; }
+
+  .tvid { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.3rem; padding: 0.8rem 0.8rem 1.2rem; border-radius: 20px; }
+  .tvid-texto { padding: 0 0.4rem; }
+  .tvid-botones { flex-direction: column; align-items: stretch; width: 100%; }
+  .tvid-botones .tecla { min-height: 48px; }
+  .tvid-botones .pb-enlace { align-self: center; padding: 0.4rem 0; }
+
+  /* Por dónde seguir: una debajo de otra, con su línea. */
+  .tf-sigue { grid-template-columns: minmax(0, 1fr); }
+  .tf-sigue li, .tf-sigue li:first-child, .tf-sigue li:last-child { padding: 1.3rem 0; border-top: 1px solid #b9b1e4; border-left: 0; }
+  .tf-sigue li:first-child { border-top: 0; }
+  .tf-sigue li:last-child { padding-bottom: 0; }
+  .tf-sigue .tf-ir { margin-top: 0; padding-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fe-faq-item,
-  .fe-faq-signo,
-  .tvid-thumb,
-  .fe-migas a { transition: none; }
-  .fe .termino-body .prose-chart-fill { animation: none; }
+  .tf-indice a, .tf-texto a, .tf-fila .pb-faq p a, .tf-rel-nombre a, .tf-guia-texto strong, .tf-sigue .pb-h3 a, .tf-pop-x { transition: none; }
+  .tf-pop[open] { animation: none; }
 }

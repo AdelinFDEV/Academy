@@ -1,129 +1,159 @@
 /* Los vídeos del canal en la portada para quien entra sin sesión
-   (VideosInicio.tsx, 24-12-2026, rama rediseno-conversion). Solo en el
-   ordenador: por debajo de 1024 px sigue saliendo youtube-latest.css. */
+   (VideosInicio.tsx, 24-12-2026, rama rediseno-conversion). Con sesión
+   sale youtube-latest.css. */
 
-.vi { display: none; }
-
-@media (min-width: 1024px) {
-  .home-page--anonimo > .ytl { display: none; }
-
-  .vi {
-    display: block;
-    padding: clamp(2.75rem, 4vw, 3.75rem) clamp(1.5rem, 4vw, 2.5rem);
-    background: #1d1b33;
-    color: #fff;
-    font-family: var(--letra-texto);
-    color-scheme: dark;
-  }
-  .vi-inner { container-type: inline-size; max-width: 1180px; margin: 0 auto; }
-
-  /* ── El titular ── En una línea, con la tecla a su derecha. */
-  .vi-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.8rem; }
-  .vi-titulo {
-    margin: 0;
-    font-family: var(--letra-titular);
-    font-size: 5cqi;
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.045em;
-    white-space: nowrap;
-  }
-  .vi-titulo-color { color: var(--amarillo); }
-  /* En el rojo de YouTube. */
-  .vi .tecla.vi-tecla {
-    --c: #e3122c;
-    --o: #970a1b;
-    --h: 3px;
-    --r: 12px;
-    flex: 1; /* llena el hueco hasta casi tocar el titular */
-    justify-content: center;
-    padding: 14px 20px;
-    border: 0;
-    border-radius: var(--r);
-    font-size: 1.02rem;
-    font-weight: 800;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  /* ── Las tarjetas ── La miniatura entera, sin nada encima; el texto, con la
-     misma lectura que los cursos: tema, gancho, línea y datos. */
-  .vi-rejilla { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); gap: 0.9rem; }
-  .vi-rejilla--uno { grid-template-columns: minmax(0, 46rem); }
-  .vi-lista { display: grid; grid-auto-rows: 1fr; gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
-  .vi-lista li { display: flex; }
-  .vi-video {
-    position: relative;
-    display: flex;
-    flex: 1;
-    overflow: hidden;
-    border-radius: 20px;
-    background: #2d2a4d;
-    color: #fff;
-    text-decoration: none;
-    cursor: var(--puntero-mano, pointer);
-    transition: background-color 0.2s, translate 0.22s;
-  }
-  .vi-video:hover { translate: 0 -3px; background: #3a3663; }
-  .vi-video:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
-  .vi-marco { display: block; flex: none; aspect-ratio: 16 / 9; overflow: hidden; background: #14122a; }
-  .vi-marco img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .vi-texto { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-  .vi-texto strong { font-family: var(--letra-titular); font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
-  .vi-datos {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-top: auto;
-    border-top: 1px solid rgba(255, 255, 255, 0.24);
-    color: #d9d6f2;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .vi-datos b { color: #fff; font-family: var(--letra-titular); font-weight: 800; letter-spacing: -0.02em; }
-
-  /* El último, en grande y con color propio: el tema llena la tarjeta. */
-  .vi-grande { flex-direction: column; background: #5642d6; }
-  .vi-grande:hover { background: #6350e4; }
-  .vi-grande .vi-texto { padding: 1.15rem 1.5rem 0.9rem; }
-  .vi-grande strong { font-size: 2.6rem; line-height: 1.02; letter-spacing: -0.045em; }
-  .vi-grande strong.vi-corto { font-size: 4.3rem; line-height: 0.98; }
-  .vi-grande strong.vi-entero { margin-bottom: 0.95rem; font-size: 2.4rem; line-height: 1.08; letter-spacing: -0.035em; }
-  .vi-grande .vi-gancho { margin: 0.5rem 0 0.95rem; color: var(--amarillo); font-size: 1.75rem; font-weight: 800; line-height: 1.2; }
-  .vi-grande .vi-datos { padding-top: 0.6rem; border-top-color: rgba(255, 255, 255, 0.36); color: #fff; font-size: 1.06rem; }
-  .vi-grande .vi-datos b { font-size: 1.6rem; }
-
-  /* Los anteriores, en fila. */
-  .vi-fila { min-height: 7.75rem; }
-  .vi-fila .vi-marco { position: relative; width: 41%; aspect-ratio: auto; }
-  /* La miniatura de YouTube es 4:3, con franjas negras arriba y abajo: se
-     agranda un tercio y se centra, y las franjas caen siempre fuera. */
-  .vi-fila .vi-marco img { position: absolute; top: -16.67%; left: 0; height: 133.34%; }
-  .vi-fila .vi-texto { padding: 0.75rem 1.1rem 0.5rem; }
-  .vi-fila strong {
-    display: -webkit-box;
-    overflow: hidden;
-    font-size: 1.36rem;
-    line-height: 1.08;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-  .vi-fila strong.vi-corto { font-size: 1.75rem; letter-spacing: -0.04em; }
-  .vi-fila strong.vi-entero { font-size: 1.26rem; line-height: 1.12; -webkit-line-clamp: 3; }
-  .vi-fila .vi-gancho {
-    overflow: hidden;
-    margin: 0.2rem 0 0.45rem;
-    color: var(--amarillo);
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.25;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .vi-fila .vi-datos { padding-top: 0.4rem; font-size: 0.88rem; }
-  .vi-fila .vi-datos b { font-size: 1.05rem; }
+.vi {
+  padding: clamp(2.75rem, 4vw, 3.75rem) clamp(1.5rem, 4vw, 2.5rem);
+  background: #1d1b33;
+  color: #fff;
+  font-family: var(--letra-texto);
+  color-scheme: dark;
 }
+
+.vi-inner { container-type: inline-size; max-width: 1180px; margin: 0 auto; }
+
+/* ── El titular ── En una línea, con la tecla a su derecha. */
+.vi-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.8rem; }
+
+.vi-titulo {
+  margin: 0;
+  font-family: var(--letra-titular);
+  font-size: 5cqi;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.vi-titulo-color { color: var(--amarillo); }
+
+/* En el rojo de YouTube. */
+.vi .tecla.vi-tecla {
+  --c: #e3122c;
+  --o: #970a1b;
+  --h: 3px;
+  --r: 12px;
+  flex: 1; /* llena el hueco hasta casi tocar el titular */
+  justify-content: center;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: var(--r);
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ── Las tarjetas ── La miniatura entera, sin nada encima; el texto, con la
+   misma lectura que los cursos: tema, gancho, línea y datos. */
+.vi-rejilla { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); gap: 0.9rem; }
+
+.vi-rejilla--uno { grid-template-columns: minmax(0, 46rem); }
+
+.vi-lista { display: grid; grid-auto-rows: 1fr; gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
+
+.vi-lista li { display: flex; }
+
+.vi-video {
+  position: relative;
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #2d2a4d;
+  color: #fff;
+  text-decoration: none;
+  cursor: var(--puntero-mano, pointer);
+  transition: background-color 0.2s, translate 0.22s;
+}
+
+@media (hover: hover) {
+  .vi-video:hover { translate: 0 -3px; background: #3a3663; }
+}
+
+.vi-video:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+
+.vi-marco { display: block; flex: none; aspect-ratio: 16 / 9; overflow: hidden; background: #14122a; }
+
+.vi-marco img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.vi-texto { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+
+.vi-texto strong { font-family: var(--letra-titular); font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+
+.vi-datos {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  color: #d9d6f2;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.vi-datos b { color: #fff; font-family: var(--letra-titular); font-weight: 800; letter-spacing: -0.02em; }
+
+/* El último, en grande y con color propio: el tema llena la tarjeta. */
+.vi-grande { flex-direction: column; background: #5642d6; }
+
+@media (hover: hover) {
+  .vi-grande:hover { background: #6350e4; }
+}
+
+.vi-grande .vi-texto { padding: 1.15rem 1.5rem 0.9rem; }
+
+.vi-grande strong { font-size: 2.6rem; line-height: 1.02; letter-spacing: -0.045em; }
+
+.vi-grande strong.vi-corto { font-size: 4.3rem; line-height: 0.98; }
+
+.vi-grande strong.vi-entero { margin-bottom: 0.95rem; font-size: 2.4rem; line-height: 1.08; letter-spacing: -0.035em; }
+
+.vi-grande .vi-gancho { margin: 0.5rem 0 0.95rem; color: var(--amarillo); font-size: 1.75rem; font-weight: 800; line-height: 1.2; }
+
+.vi-grande .vi-datos { padding-top: 0.6rem; border-top-color: rgba(255, 255, 255, 0.36); color: #fff; font-size: 1.06rem; }
+
+.vi-grande .vi-datos b { font-size: 1.6rem; }
+
+/* Los anteriores, en fila. */
+.vi-fila { min-height: 7.75rem; }
+
+.vi-fila .vi-marco { position: relative; width: 41%; aspect-ratio: auto; }
+
+/* La miniatura de YouTube es 4:3, con franjas negras arriba y abajo: se
+   agranda un tercio y se centra, y las franjas caen siempre fuera. */
+.vi-fila .vi-marco img { position: absolute; top: -16.67%; left: 0; height: 133.34%; }
+
+.vi-fila .vi-texto { padding: 0.75rem 1.1rem 0.5rem; }
+
+.vi-fila strong {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 1.36rem;
+  line-height: 1.08;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.vi-fila strong.vi-corto { font-size: 1.75rem; letter-spacing: -0.04em; }
+
+.vi-fila strong.vi-entero { font-size: 1.26rem; line-height: 1.12; -webkit-line-clamp: 3; }
+
+.vi-fila .vi-gancho {
+  overflow: hidden;
+  margin: 0.2rem 0 0.45rem;
+  color: var(--amarillo);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vi-fila .vi-datos { padding-top: 0.4rem; font-size: 0.88rem; }
+
+.vi-fila .vi-datos b { font-size: 1.05rem; }
 
 @media (min-width: 1024px) and (max-width: 1199px) {
   .vi-grande strong { font-size: 2.2rem; }
@@ -145,7 +175,50 @@
   .vi-video:hover { translate: none; }
 }
 
+/* ══ El móvil y la tableta ══ */
+@media (max-width: 1023px) {
+  .vi { padding: 3rem 2.5rem; }
+  .vi-rejilla { grid-template-columns: minmax(0, 1fr); }
+  .vi-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 719px) {
+  .vi { padding: 2.6rem 20px 2.75rem; }
+  /* La tecla baja al final: primero los vídeos. */
+  .vi-inner { display: flex; flex-direction: column; }
+  .vi-cabecera { display: contents; }
+  .vi-titulo { margin-bottom: 1.2rem; font-size: 11.2cqi; white-space: normal; }
+  .vi-titulo-color { display: block; }
+  .vi .tecla.vi-tecla { flex: none; order: 1; margin-top: 1rem; }
+  .vi-rejilla,
+  .vi-lista { gap: 0.7rem; }
+  .vi-lista { grid-template-columns: minmax(0, 1fr); }
+
+  .vi-grande .vi-texto { padding: 1rem 1.1rem 0.75rem; }
+  .vi-grande strong { font-size: 2rem; }
+  .vi-grande strong.vi-corto { font-size: min(12.4cqi, 4.3rem); }
+  .vi-grande strong.vi-entero { font-size: 1.8rem; }
+  .vi-grande .vi-gancho { margin: 0.4rem 0 0.8rem; font-size: 1.3rem; }
+  .vi-grande .vi-datos { font-size: 0.98rem; }
+  .vi-grande .vi-datos b { font-size: 1.3rem; }
+
+  .vi-fila { min-height: 6.9rem; border-radius: 18px; }
+  .vi-fila .vi-marco { width: 39%; }
+  .vi-fila .vi-texto { padding: 0.65rem 0.85rem 0.45rem; }
+  .vi-fila strong { font-size: 1.16rem; }
+  .vi-fila strong.vi-corto { font-size: 1.36rem; }
+  .vi-fila strong.vi-entero { font-size: 1.05rem; }
+  .vi-fila .vi-gancho { display: -webkit-box; font-size: 0.92rem; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .vi-fila .vi-datos { font-size: 0.8rem; }
+  .vi-fila .vi-datos b { font-size: 0.98rem; }
+}
+
 /* En los monitores grandes crece igual que el hero (hero-inicio.css). */
 @media (min-width: 1600px) and (min-height: 920px) { .vi-inner { zoom: 1.14; } }
 @media (min-width: 1900px) and (min-height: 1040px) { .vi-inner { zoom: 1.28; } }
 @media (min-width: 2400px) and (min-height: 1250px) { .vi-inner { zoom: 1.55; } }
+
+/* En los teléfonos más estrechos, los datos del vídeo grande en una línea. */
+@media (max-width: 374px) {
+  .vi-grande .vi-datos { font-size: 0.9rem; }
+  .vi-grande .vi-datos b { font-size: 1.15rem; }
+}

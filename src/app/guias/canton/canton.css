@@ -1,18 +1,16 @@
-/* Guía «Qué es Canton Network». Prefijo: cc-. Lo común está en ../guias.css.
-   Estilo «Cuaderno de estudio» (ESTILO.md): papel sobre lavanda, color cielo de Guías. */
+/* Guía «Qué es Canton Network». Prefijo: cc-. Lo común está en ../guias.css.*/
 
 /* ── Simulador de emisión ── */
-/* La mesa de trabajo la pone <Practica>: dentro, piezas blancas sobre la cuadrícula. */
+/* El marco lo pone <Practica>. */
 .cc-sim { display: grid; color: var(--tinta); color-scheme: light; }
-.cc-sim-ayuda-cab { margin: 0 0 16px; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
+.cc-sim-ayuda-cab { margin: 0 0 16px; font-family: var(--letra-texto); font-size: 17px; font-weight: 600; line-height: 1.5; color: #fff; }
 .cc-sim-campo { display: grid; gap: 10px; margin-bottom: 16px; padding: 16px 18px; border-radius: 18px; background: var(--papel); }
 .cc-sim-etiqueta { font-size: 15px; font-weight: 800; color: var(--tinta); }
 .cc-sim-etiqueta strong { font-family: var(--letra-titular); font-size: 20px; font-weight: 800; color: var(--cielo-o); font-variant-numeric: tabular-nums; }
-.cc-sim-ayuda { font-family: var(--letra-mano); font-size: 22px; font-weight: 600; line-height: 1.2; color: var(--tinta-2); }
+.cc-sim-ayuda { font-family: var(--letra-texto); font-size: 17px; font-weight: 600; line-height: 1.5; color: var(--tinta-2); }
 
-/* Los plazos: teclas pequeñas (la elegida, cielo). */
+/* Los plazos: botones (el elegido, en violeta). */
 .cc-sim-plazos { display: flex; flex-wrap: wrap; gap: 8px 10px; }
-.cc-sim-plazos .tecla { min-height: 44px; }
 
 /* El deslizador es el común de las guías (guias.css): aquí no se redibuja. */
 
@@ -24,17 +22,17 @@
   padding: 16px 18px;
   border-radius: 18px;
   background: var(--papel);
-  box-shadow: 0 4px 0 var(--gris-o);
+  box-shadow: inset 0 0 0 1px var(--linea);
 }
-.cc-sim-resultados span { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.cc-sim-resultados span { font-size: 15px; font-weight: 800; color: var(--tinta-2); }
 .cc-sim-resultados strong { font-family: var(--letra-titular); font-size: 24px; font-weight: 800; line-height: 1.1; color: var(--tinta); font-variant-numeric: tabular-nums; }
-.cc-sim-resultados small { font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+.cc-sim-resultados small { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
 /* La dilución es el riesgo para quien tiene CC: amarillo de aviso. */
-.cc-sim-resultados .es-principal { background: var(--amarillo-s); box-shadow: 0 4px 0 var(--amarillo); }
+.cc-sim-resultados .es-principal { background: var(--amarillo-s); }
 .cc-sim-resultados .es-principal span,
 .cc-sim-resultados .es-principal small { color: #7a5d00; }
 .cc-sim-resultados .es-principal strong { font-size: 30px; color: var(--tinta); }
-.cc-sim-nota { margin: 18px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+.cc-sim-nota { margin: 18px 0 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: #c9c6e6; }
 
 /* ── Lo que puedes hacer y lo que no ── */
 .cc-puedes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
@@ -42,17 +40,15 @@
   padding: 22px;
   border-radius: 24px;
   background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
+  box-shadow: inset 0 0 0 1px var(--linea);
 }
 .cc-puedes-titulo {
   display: inline-block;
   margin: 0 0 14px;
   padding: 6px 12px;
   border-radius: 10px;
-  font-size: 12.5px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 800;
 }
 .cc-puedes-col--si .cc-puedes-titulo { background: var(--menta-s); color: var(--menta-o); }
 .cc-puedes-col--no .cc-puedes-titulo { background: var(--coral-s); color: var(--coral-o); }
@@ -61,17 +57,12 @@
 .cc-puedes-col--si li::marker { color: var(--menta-o); }
 .cc-puedes-col--no li::marker { color: var(--coral-o); }
 
-/* ══ El cuaderno de quien la ha estudiado (marcas de estudio, 17-11-2026) ══
-   Anotacion, SimboloEstudio y Postit (src/components/cuaderno/). Lo común
-   (margen de los pósits, estrella de la respuesta) está en ../guias.css. */
-
 /* Lo que sí y lo que no: su check y su «¡ojo!», en la esquina de cada hoja. */
 .cc-puedes-col { position: relative; }
-.cc-puedes-simbolo { --se-tam: 30px; position: absolute; top: 16px; right: 18px; }
 
 @media (max-width: 760px) {
   .cc-sim-campo { padding: 14px; }
-  .cc-sim-plazos .tecla { flex: 1 1 calc(33% - 10px); padding-left: 8px; padding-right: 8px; }
+  .cc-sim-plazos .gbc-boton { flex: 1 1 calc(33% - 10px); padding-left: 8px; padding-right: 8px; }
   .cc-sim-resultados { grid-template-columns: 1fr; }
   .cc-sim-resultados strong { font-size: 22px; }
   .cc-puedes { grid-template-columns: 1fr; }
@@ -80,10 +71,10 @@
 
 /* Listas en tarjetas pastel (gbc-pasteles pone --c-s, --c y --c-o) */
 .cc-lista { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.cc-lista li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 6px 16px; padding: 14px 16px; border-radius: 14px; background: var(--c-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)); }
+.cc-lista li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 6px 16px; padding: 14px 16px; border-radius: 14px; background: var(--c-s); }
 .cc-lista strong { font-family: var(--letra-titular); font-size: 1rem; font-weight: 800; line-height: 1.3; color: var(--c-o); }
 .cc-lista p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--tinta); }
-.cc-lista small { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 600; color: var(--tinta-2); }
+.cc-lista small { display: block; margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--tinta-2); }
 
 /* Preguntas frecuentes */
 .cc-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }

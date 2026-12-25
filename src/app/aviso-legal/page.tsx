@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AvisoLegalPage() {
   return (
-    <LegalShell title="Aviso Legal" lastUpdated={LEGAL.ultimaActualizacion}>
+    <LegalShell ruta="/aviso-legal" title="Aviso Legal" lastUpdated={LEGAL.ultimaActualizacion}>
 
       <section>
         <h2>1. Datos identificativos del titular</h2>

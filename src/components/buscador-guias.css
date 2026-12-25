@@ -23,8 +23,12 @@
   transition: border-color 0.15s;
 }
 .bg-caja svg { flex: none; color: #5642d6; }
+.bg-corta { display: none; }
 .bg-caja:hover { border-color: #a99df0; }
 .bg-caja:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+/* Al volver de la ventana con el dedo o el ratón (también en el menú, que pone
+   su propio aro). */
+.bg-caja.bg-caja[data-sin-aro]:focus-visible { outline: none; }
 
 /* ── La ventana ── El <dialog> es toda la pantalla; la hoja, lo que se ve. */
 .bg-dialogo {
@@ -53,6 +57,12 @@
 /* Solo la opacidad: animar el desenfoque mismo va a tirones. */
 @keyframes bg-velo { from { opacity: 0; } }
 
+/* Los recortes de la hoja mientras viaja (los anima BuscadorGuias.tsx).
+   Registrados: sin su tipo, el navegador no sabe animarlos. */
+@property --corte-derecha { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --corte-abajo { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --redondeo { syntax: "<length>"; inherits: false; initial-value: 22px; }
+
 .bg-hoja {
   display: flex;
   flex-direction: column;
@@ -60,7 +70,10 @@
   height: min(620px, calc(100vh - 48px));
   margin: 0 auto;
   overflow: hidden;
-  border-radius: 22px;
+  /* El mismo que el del recorte: con uno fijo, las esquinas de arriba no
+     llegaban a las de la caja y saltaban al final. */
+  border-radius: var(--redondeo);
+  clip-path: inset(0 var(--corte-derecha) var(--corte-abajo) 0 round var(--redondeo));
   background: var(--papel);
   transform-origin: 0 0;
   will-change: transform, clip-path;
@@ -98,6 +111,10 @@
   transition: background-color 0.15s;
 }
 .bg-cerrar:hover { background: var(--lila-s); }
+/* La caja no tiene aspa: aparece y se va por el camino, no de golpe. */
+.bg-cerrar { animation: bg-aparece 0.4s 0.5s ease both; }
+.bg-dialogo[data-cerrando] .bg-cerrar { opacity: 0; transition: opacity 0.3s; animation: none; }
+@keyframes bg-aparece { from { opacity: 0; } }
 .bg-cerrar:focus-visible { outline: 3px solid var(--azul); }
 
 /* Lo de debajo entra mientras la hoja se despliega. */
@@ -168,6 +185,40 @@
   cursor: var(--puntero-mano, pointer);
 }
 
+/* ══ El móvil y la tableta ══ La hoja, igual de ancha que la caja, y el campo,
+   calcado a ella (alto, márgenes y letra; con menos de 16 px, el iPhone acerca
+   la página al escribir): al ir y al volver no cambia de escala. */
+@media (max-width: 1023px) {
+  .bg-dialogo { padding-inline: 40px; }
+  .bg-hoja { width: 100%; }
+  .bg-campo { gap: 0.75rem; height: var(--alto-caja, 56px); padding: 0 0.4rem 0 calc(1.1rem + 2px); }
+  .bg-campo > svg { width: 20px; height: 20px; }
+  .bg-campo input { font-size: 1rem; }
+}
+
+/* ══ El móvil ══ En el centro de lo que deja a la vista el teclado, con sitio
+   para cuatro guías justas (`EN_MOVIL`). */
+@media (max-width: 719px) {
+  .bg-larga { display: none; }
+  .bg-corta { display: inline; }
+  .bg-dialogo {
+    --vista: var(--a-la-vista, 100dvh);
+    --alto-hoja: min(430px, var(--vista) - 32px);
+    padding: calc(var(--vista-arriba, 0px) + (var(--vista) - var(--alto-hoja)) / 2) 20px 0;
+    transition: padding-top 0.3s ease;
+  }
+  .bg-hoja {
+    height: var(--alto-hoja);
+    /* Si el teclado la encoge a medio viaje, el campo no llega a taparse. */
+    clip-path: inset(0 var(--corte-derecha) min(var(--corte-abajo), 100% - 48px) 0 round var(--redondeo));
+  }
+  .bg-cuenta { padding: 0.8rem 1.1rem 0.4rem; }
+  .bg-lista { padding: 0 0.4rem 0.4rem; }
+  .bg-guia { gap: 0.85rem; padding: 0.5rem; }
+  .bg-texto > span { display: -webkit-box; overflow: hidden; font-size: 0.93rem; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .bg-datos { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .bg-dialogo::backdrop, .bg-cuerpo { animation: none; transition: none; }
+  .bg-dialogo, .bg-dialogo::backdrop, .bg-cuerpo, .bg-cerrar { animation: none; transition: none; }
 }

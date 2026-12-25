@@ -1,167 +1,109 @@
-/* La página 404 (not-found.tsx) y la de error (error.tsx), estilo «Cuaderno
-   de estudio» (ESTILO.md, 17-11-2026): el texto a un lado y, al otro, una
-   tarjeta de estudio que se gira sobre un mazo, con la cifra grande detrás.
-   De la misma familia que el hero de la portada (hero-cuaderno.css). La
-   barra de error.tsx es la tira de site-nav.css, con la marca y el altavoz. */
+/* ══════════════════════════════════════════════════════════════════════════
+   LA PÁGINA 404 Y LA DE ERROR — not-found.tsx, error.tsx y DestinosEstado.tsx
+   ══════════════════════════════════════════════════════════════════════════
+   Diseño de las páginas públicas (25-12-2026, ESTILO-PUBLICO.md), rehecho
+   desde cero para las dos: del estilo «Cuaderno de estudio» no queda nada.
 
-.pe {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  overflow-x: clip;
-  background: var(--fondo);
-  color: var(--tinta);
-  font-family: var(--letra-texto);
-  color-scheme: light;
+     1. El hero, en tinta: qué ha pasado, dicho claro, y los dos botones. A
+        la derecha, en grande y casi del color del fondo, la cifra de la 404
+        (en la de error, la palabra).
+     2. Adónde ir, sobre lila: una hoja blanca con las piezas de la web, una
+        por fila y con línea entre ellas (como el diccionario y el foro).
+
+   Lo común (franjas, titulares, teclas, etiquetas) está en pub.css; la barra
+   de error.tsx es la de site-nav.css. Prefijo: pe-. */
+
+/* ══ 1 · EL HERO ══ */
+.pe-hero { display: flex; align-items: center; justify-content: space-between; gap: clamp(2rem, 4.6cqi, 4rem); padding-block: clamp(0.6rem, 2.4cqi, 2rem) clamp(0.8rem, 2.6cqi, 2.2rem); }
+.pe-texto { flex: 1 1 auto; min-width: 0; max-width: 46rem; }
+
+/* El sello de arriba, como el de las fichas de las herramientas. */
+.pe-sello { display: inline-flex; margin: 0 0 1.1rem; padding: 0.3rem 0.8rem; border-radius: 999px; background: #34315a; color: var(--amarillo); font-size: 0.8rem; font-weight: 900; letter-spacing: 0.05em; line-height: 1.4; text-transform: uppercase; }
+
+/* El titular, siempre en sus dos líneas: lo que pasa y, debajo y en color, el qué. */
+.pe-linea { display: block; }
+
+.pe-acciones { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
+
+/* El código del fallo, por si alguien lo manda al avisar: discreto. */
+.pe-digest { margin: 1.3rem 0 0; color: #cbc5ef; font-size: 0.95rem; overflow-wrap: anywhere; }
+
+/* La cifra: tipografía grande y lisa, un tono por encima de la tinta. Es
+   forma, no texto: va con aria-hidden y no se puede seleccionar. El espaciado
+   negativo saca la última letra de su caja: el relleno de la derecha se lo
+   devuelve, para que acabe justo en el borde de la página. */
+.pe-cifra { flex: none; margin: 0; padding-right: 0.06em; color: #2d2a50; font-family: var(--letra-titular); font-size: clamp(10rem, 22cqi, 16rem); font-weight: 800; line-height: 0.78; letter-spacing: -0.06em; white-space: nowrap; user-select: none; }
+/* En la de error no hay cifra que enseñar: la palabra, que es más larga. */
+.pe-cifra--palabra { font-size: clamp(8rem, 17cqi, 12.5rem); }
+
+/* ══ 2 · ADÓNDE IR ══ Una hoja blanca sobre el lila. */
+.pe-hoja { margin-top: 1.5rem; padding: 0.5rem clamp(1.2rem, 2.6cqi, 2rem); border-radius: 24px; background: #fff; }
+.pe-destinos { margin: 0; padding: 0; list-style: none; }
+
+/* Cada pieza, una fila: el nombre y su etiqueta, qué es y, a la derecha, lo
+   que pasa al pulsar, en el color de la pieza (--pe-c). */
+.pe-destino { position: relative; display: grid; grid-template-columns: 17.5rem minmax(0, 1fr) auto; align-items: center; column-gap: 1.6rem; margin-inline: -0.9rem; padding: 1.3rem 0.9rem; border-radius: 14px; transition: background-color 0.15s; }
+/* La línea entre filas es de la fila de arriba y no llega a los bordes
+   redondeados del resalte. */
+.pe-destino + .pe-destino::before { content: ""; position: absolute; top: 0; right: 0.9rem; left: 0.9rem; height: 1px; background: #d9d6ea; }
+.pe-destino-nombre { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.8rem; }
+.pe-destino .pb-h3 { font-size: 1.7rem; }
+.pe-destino .pb-h3 a { color: inherit; text-decoration: none; transition: color 0.15s; }
+/* El enlace cubre la fila entera, y el aro del foco también. */
+.pe-destino .pb-h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.pb-main .pe-destino .pb-h3 a:focus-visible { outline: 0; }
+.pe-destino .pb-h3 a:focus-visible::after { outline: 3px solid #5642d6; outline-offset: -1px; }
+.pe-destino p { margin: 0; color: #4b4863; line-height: 1.45; text-wrap: pretty; }
+/* En el ordenador, entre el nombre y la acción: con su medida y en dos líneas
+   parejas. De lado a lado, unas cabían en una y a otras les colgaba «el final.». */
+@media (min-width: 1024px) {
+  .pe-destino p { max-width: 35rem; text-wrap: balance; }
+}
+.pe-destino-ir { color: var(--pe-c, #5642d6); font-weight: 800; white-space: nowrap; }
+@media (hover: hover) {
+  .pe-destino:hover { background: #f4f2fd; }
+  .pe-destino:hover .pb-h3 a { color: var(--pe-c, #5642d6); }
+  .pe-destino:hover .pe-destino-ir { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 }
 
-.pe-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 2rem) clamp(2rem, 5vw, 3.5rem);
+/* La cuenta gratis, en una línea bajo la hoja: solo para quien no ha entrado. */
+.pe-cuenta { margin: 1.4rem 0 0; text-wrap: pretty; }
+/* El enlace no se parte: si no cabe, baja entero. */
+.pe-cuenta .pb-enlace { white-space: nowrap; }
+
+/* En el portátil pequeño, la columna de los nombres, más justa: lo que gana
+   se lo lleva el texto. */
+@media (max-width: 1199px) {
+  .pe-destino { grid-template-columns: 15.5rem minmax(0, 1fr) auto; column-gap: 1.3rem; }
 }
 
-.pe-nota {
-  display: inline-block;
-  margin: 0;
-  font-family: var(--letra-mano);
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--coral-o);
-  transform: rotate(-2deg);
+/* ══ La tableta ══ La cifra ya no cabe al lado del texto; cada fila, en dos
+   líneas: el nombre y la acción arriba, y debajo qué es. */
+@media (max-width: 1023px) {
+  .pe-cifra { display: none; }
+  .pe-destino { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.5rem; }
+  .pe-destino p { grid-row: 2; grid-column: 1 / -1; }
 }
 
-.pe-titulo {
-  margin: 0.4rem 0 0;
-  font-family: var(--letra-titular);
-  font-size: clamp(2.3rem, 5.2vw, 3.8rem);
-  font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  color: var(--tinta);
-}
+/* ══ El móvil ══ Una columna y los botones a todo el ancho. La hoja, de borde
+   a borde, como el listado del foro. */
+@media (max-width: 719px) {
+  .pe-sello { margin-bottom: 0.9rem; }
+  .pe-acciones { flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+  .pe-acciones .tecla { display: flex; width: 100%; min-height: 48px; }
 
-.pe-lead {
-  max-width: 44ch;
-  margin: 1.2rem 0 0;
-  font-size: 1.15rem;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--tinta-2);
-}
-
-.pe-acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 1.8rem;
-}
-
-.pe-codigo {
-  display: inline-flex;
-  margin: 0.6rem 0 0;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: var(--gris);
-  color: var(--tinta-2);
-  font-size: 13px;
-  font-weight: 800;
-  overflow-wrap: anywhere;
-}
-
-/* ── La mesa ──────────────────────────────────────────────────────────────── */
-
-.pe-mesa {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 430px;
-}
-
-/* La cifra grande, dibujada a contorno detrás de todo. */
-.pe-cifra {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  font-family: var(--letra-titular);
-  font-size: clamp(7rem, 17vw, 12rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 3px var(--gris-o);
-  transform: translate(-50%, -54%) rotate(-6deg);
-  pointer-events: none;
-  user-select: none;
-}
-
-/* Dos tarjetas del mazo asoman detrás de la que se gira. */
-.pe-mazo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 250px;
-  height: 320px;
-  margin: -160px 0 0 -125px;
-  border-radius: 24px;
-  box-shadow: 0 5px 0 var(--gris-o);
-}
-
-.pe-mazo--1 { background: var(--gris); transform: rotate(-9deg) translate(-14px, 6px); }
-.pe-mazo--2 { background: #eceffc; transform: rotate(5deg) translate(10px, -4px); }
-
-.pe-mesa .pe-tarjeta {
-  position: relative;
-  z-index: 1;
-  transform: rotate(-2deg);
-  animation: pe-cae 0.8s cubic-bezier(0.34, 1.56, 0.5, 1) both;
-}
-
-@keyframes pe-cae {
-  from { opacity: 0; transform: translateY(-40px) rotate(-14deg); }
-  to { opacity: 1; transform: rotate(-2deg); }
-}
-
-.pe-flecha {
-  position: absolute;
-  right: clamp(0px, 3vw, 30px);
-  bottom: 4px;
-  margin: 0;
-  font-family: var(--letra-mano);
-  font-size: 23px;
-  color: var(--tinta-2);
-  transform: rotate(-4deg);
-}
-
-/* ── Tableta y móvil ──────────────────────────────────────────────────────── */
-
-@media (max-width: 900px) {
-  .pe-main {
-    grid-template-columns: minmax(0, 1fr);
-    text-align: left;
-  }
-
-  .pe-mesa { min-height: 400px; }
-}
-
-@media (max-width: 560px) {
-  .pe-acciones .tecla { flex: 1 1 100%; }
-
-  .pe-mesa .pe-tarjeta,
-  .pe-mazo {
-    width: 230px;
-    height: 296px;
-  }
-
-  .pe-mazo { margin: -148px 0 0 -115px; }
-  .pe-flecha { display: none; }
+  .pe-hoja { margin: 1.3rem calc(-1 * var(--pb-lado)) 0; padding: 0.3rem var(--pb-lado); border-radius: 0; }
+  /* Si debajo de la hoja no hay nada (la de error; la 404 con sesión), llega
+     hasta el pie: una tira lila vacía entre las dos no decía nada. */
+  .pe-franja-destinos:not(:has(.pe-cuenta)) { padding-bottom: 0; }
+  .pe-destino { grid-template-columns: minmax(0, 1fr); row-gap: 0.45rem; margin-inline: 0; padding: 1.15rem 0; border-radius: 0; }
+  .pe-destino + .pe-destino::before { right: 0; left: 0; }
+  .pe-destino .pb-h3 { font-size: 1.55rem; }
+  .pe-destino .pb-h3 a::after { border-radius: 6px; }
+  .pe-destino p { grid-row: auto; }
+  .pe-cuenta { margin-top: 1.2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pe-mesa .pe-tarjeta { animation: none; }
+  .pe-destino, .pe-destino .pb-h3 a { transition: none; }
 }

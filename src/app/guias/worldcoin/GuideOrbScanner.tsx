@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { Eye, Check, X, Scan } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 import { sonar } from "@/lib/sonidos";
+import Practica from "@/components/guias/Practica";
 
 type ScanState = "idle" | "scanning" | "verified" | "rejected";
 
@@ -58,13 +59,10 @@ export default function GuideOrbScanner() {
   };
 
   return (
-    <div className="wld-orb">
-      <div className="wld-orb-cab">
-        <h3 className="wld-orb-titulo">Simulador: escaneo del Orb</h3>
-        <p className="wld-orb-pista">
+    <Practica titulo="Simulador: escaneo del Orb" hoja>
+      <p className="wld-orb-pista">
           Así es como World ID decide en segundos si eres un humano único — o un bot intentando colarse.
         </p>
-      </div>
 
       <div className="wld-orb-escena">
         <div className={`wld-orb-esfera wld-orb-esfera--${state}`} aria-hidden="true">
@@ -113,19 +111,19 @@ export default function GuideOrbScanner() {
       <div className="wld-orb-mandos">
         {state === "idle" && (
           <>
-            <Tecla color="naranja" onClick={() => start(false)}>
+            <BotonGuia onClick={() => start(false)}>
               <Scan size={18} aria-hidden="true" />
               Escanear iris humano
-            </Tecla>
-            <Tecla color="blanca" onClick={() => start(true)}>
+            </BotonGuia>
+            <BotonGuia tipo="opcion" onClick={() => start(true)}>
               Intentar colar una foto (bot)
-            </Tecla>
+            </BotonGuia>
           </>
         )}
         {(state === "verified" || state === "rejected") && (
-          <Tecla color="cielo" onClick={reset}>Reiniciar simulador</Tecla>
+          <BotonGuia tipo="opcion" onClick={reset}>Reiniciar simulador</BotonGuia>
         )}
       </div>
-    </div>
+    </Practica>
   );
 }

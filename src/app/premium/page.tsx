@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
+import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import {
-  Check, X, ArrowRight, Crown, ShieldCheck, Lock, Zap, CreditCard, LineChart, CalendarRange, Trophy,
-  EyeOff, Radio, Coins, Layers, GraduationCap, Smile, BookOpenText, ClipboardCheck, Scale,
-  Award, MessagesSquare, Infinity as Siempre,
-} from "lucide-react";
+import { CreditCard, Crown, ShieldCheck, Zap } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
-import Certificado from "@/components/aula/Certificado";
 import Tecla from "@/components/cuaderno/Tecla";
-import TeclaPremium from "@/components/cuaderno/TeclaPremium";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import { IconoCursos, IconoDiario, IconoPortfolio } from "@/components/IconosAnimados";
-import { CoinGeckoGlyph } from "@/components/BrandMarks";
-import { PREMIUM_PRICE_EUR, precioEur } from "@/lib/stripe";
-import { cursoPorSlug, cursosPublicados, duracion } from "@/lib/cursos";
+import BotonPremium from "@/components/pub/BotonPremium";
+import PortadaCurso from "@/app/cursos/PortadaCurso";
+import { BREAKDOWNS, MILESTONES } from "@/components/trading/tjStats";
+import { INSTAGRAM_DM_URL } from "@/lib/contacto";
+import { cursosPublicados, duracion } from "@/lib/cursos";
+import { temasDelForo } from "@/lib/foro/datos/hilos";
+import { foroALaVista } from "@/lib/foro/permisos";
+import { GLOSARIO_CON_PAGINA } from "@/lib/glosario";
+import { guiasVisibles } from "@/lib/guiasVisibles";
+import { herramienta } from "@/lib/herramientas";
+import { resumenPortfolioPublico } from "@/lib/portfolio-publico";
 import { PREGUNTAS_FRECUENTES } from "@/lib/preguntas-frecuentes";
+import { PREMIUM_PRICE_EUR, precioEur } from "@/lib/stripe";
+import "@/components/pub/pub.css";
 import "./premium.css";
 
 export const metadata: Metadata = {
@@ -28,54 +31,124 @@ export const metadata: Metadata = {
 };
 
 /**
- * /premium — la página que vende la suscripción.
+ * /premium — la página que vende la suscripción. A ella llevan todos los
+ * «Ver todo lo que incluye» de la web.
  *
- * Pasada al estilo «Cuaderno de estudio» el 17-11-2026 (ESTILO.md,
- * disenos/sistema.html). Premium es naranja de marca y cierra en un bloque de
- * tinta; dentro, cada pieza lleva el color de su sección: Diario azul,
- * Portfolio menta y Cursos lila. Todos los botones son `<Tecla>`.
+ * Rehecha desde cero el 25-12-2026 en el estilo de las páginas públicas
+ * (ESTILO-PUBLICO.md), hermana de /cursos y de las fichas del Portfolio y del
+ * Diario: franjas a todo el ancho, titulares en dos colores, líneas finas y
+ * ningún dibujo. Color: el violeta de Premium, con el amarillo de la acción.
+ *
+ * Es UNA página; según quién mira cambian las llamadas y lo que sobra:
+ *  · sin sesión → el botón de Premium (/api/checkout pasa solo por el registro
+ *    y vuelve al pago) y dos salidas discretas: entrar, o la cuenta gratis;
+ *  · con sesión y sin Premium → el mismo botón, directo al pago;
+ *  · ya Premium (o admin) → no se le vende nada: ve que lo tiene, sus accesos
+ *    (cada herramienta, y sus certificados), cómo gestionar la suscripción y
+ *    las preguntas. Ni piezas, ni comparación, ni pasos, ni cierre.
+ *
+ * De arriba abajo, para quien aún no es Premium:
+ *  1. Hero (tinta): qué es, lo que incluye en cuatro líneas y, al lado, el
+ *     plan: el precio en grande, el botón y las tres garantías.
+ *  2. Las piezas (lila), cada una en su color y con sus cifras reales: los
+ *     cursos a todo el ancho, con sus portadas, y debajo el portfolio, el
+ *     diario y el foro. Cada una enlaza a su página.
+ *  3. La cuenta gratis frente a Premium (blanco): una tabla, fila a fila, y
+ *     debajo las dos puertas.
+ *  4. El alta y la baja, paso a paso (tinta).
+ *  5. Preguntas frecuentes (blanco): todas las de la fuente única
+ *     (preguntas-frecuentes.ts).
+ *  6. El cierre (violeta): el precio y el botón otra vez. Y, detrás, el
+ *     descargo de riesgo (DisclaimerRiesgo, el único de la web).
  *
  * Todo lo que se promete existe y se puede comprobar:
- *  · Cursos: los datos salen de Supabase (los publicados), nunca a mano.
- *  · El foro está abierto desde el 13-11-2026 y publicar en él es de Premium
- *    (FORO.md): por eso sale como incluido.
- *  · La insignia «Miembro Fundador» existe (logros.tsx: primer pago Premium).
- *  · El precio queda fijado mientras la suscripción siga activa (FAQ).
- *  · Se cancela desde «Mi perfil», en el portal de Stripe.
- *
- *  · Del Diario solo se dice lo que hace (src/components/trading/): cuentas,
- *    calendario, desgloses, emociones, riesgo e hitos. No da avisos ni lee
- *    los datos por nadie: no se promete.
+ *  · Las cifras salen de los datos: los cursos publicados (Supabase), el
+ *    resumen público del portfolio (solo agregados: ni monedas ni importes),
+ *    los hitos y los desgloses del diario (tjStats.ts), los temas del foro,
+ *    las guías visibles y los términos con página. Si un dato no llega, esa
+ *    cifra no sale: mejor sin ella que con una equivocada.
+ *  · El foro: leer es de todos; preguntar, responder y valorar, de Premium
+ *    (FORO.md). Si el foro no está abierto para quien mira, no se anuncia.
+ *  · La insignia «Miembro Fundador» se da con el primer pago (webhook de
+ *    Stripe, logros.tsx: `first-premium`).
+ *  · El precio queda fijado mientras siga la suscripción, y se cancela desde
+ *    «Mi perfil», en el portal de Stripe (las dos cosas, en las preguntas).
+ *  · Del Diario y del Portfolio solo se dice lo que hacen (sus fichas lo
+ *    detallan): ni avisos, ni señales, ni conexión con exchanges.
  *
  * Lo que se quitó el 06-11-2026 por no ser verdad (reseñas inventadas, «+100
  * traders», «soporte prioritario», «cancela en 1 clic») no vuelve: presentar
  * reseñas que no son de clientes reales lo prohíbe la normativa europea.
  */
 
+// El precio sale de la misma constante que cobra Stripe: nunca a mano.
 const PRECIO = precioEur(PREMIUM_PRICE_EUR);
 const PRECIO_DIA = precioEur(Math.round((PREMIUM_PRICE_EUR / 30) * 100) / 100);
 
-/** Free frente a Premium. */
-const COMPARA: { label: string; free: boolean; premium: boolean }[] = [
-  { label: "Guías interactivas con quiz y logros", free: true, premium: true },
-  { label: "Diccionario cripto", free: true, premium: true },
-  { label: "Predicción de Precio", free: true, premium: true },
-  { label: "Logros y rachas", free: true, premium: true },
-  { label: "Leer el foro", free: true, premium: true },
-  { label: "Diario de Trading", free: false, premium: true },
-  { label: "Portfolio Adelin: spot y DCA de bitcoin", free: false, premium: true },
-  { label: "Cursos con examen y certificado", free: false, premium: true },
-  { label: "Insignia de Miembro Fundador", free: false, premium: true },
-  { label: "Preguntar y responder en el foro", free: false, premium: true },
-];
+const nf = (n: number) => new Intl.NumberFormat("es-ES").format(n);
 
-/** El color de cada pregunta, en rueda: la tarjeta lo toma al abrirse. */
-const COLORES_PREGUNTA = ["naranja", "azul", "menta", "lila", "cielo", "coral"] as const;
+/** Los hitos con niveles del diario, de la misma lista que usa (sin el súper hito). */
+const HITOS = MILESTONES.filter((m) => m.group !== "leyenda").length;
+/** Por cuántos lados desglosa el diario el resultado: par, estrategia, dirección, día y hora. */
+const DESGLOSES = Object.keys(BREAKDOWNS).length;
 
-/** El botón de compra: va al checkout de Stripe (que manda al registro si hace falta). */
-function Cta({ texto, ancho = false, tamano = "grande" }: { texto: string; ancho?: boolean; tamano?: "normal" | "grande" }) {
+/** Las fichas públicas de las dos herramientas y dónde se abren, del catálogo (fuente única). */
+const PORTFOLIO = herramienta("portfolio");
+const DIARIO = herramienta("diario");
+
+const NUMERO = ["", "Una pieza", "Dos piezas", "Tres piezas", "Cuatro piezas"];
+
+/** Las tres garantías, las mismas en el hero y en el cierre. */
+function Garantias() {
   return (
-    <TeclaPremium tamano={tamano} ancho={ancho}>{texto}</TeclaPremium>
+    <ul className="pm-garantias">
+      <li><ShieldCheck size={18} strokeWidth={2.4} aria-hidden="true" />Sin permanencia</li>
+      <li><Zap size={18} strokeWidth={2.4} aria-hidden="true" />Acceso inmediato</li>
+      <li><CreditCard size={18} strokeWidth={2.4} aria-hidden="true" />Pago seguro con Stripe</li>
+    </ul>
+  );
+}
+
+/** Una celda de la comparación: incluido o no, con su texto para el lector de pantalla. */
+function Marca({ si }: { si: boolean }) {
+  return (
+    <span className={si ? "pm-si" : "pm-no"}>
+      <span className="sr-only">{si ? "Incluido" : "No incluido"}</span>
+    </span>
+  );
+}
+
+/**
+ * Una pieza de Premium, en su color: su nombre, lo que es en una frase, sus
+ * cifras reales, lo que trae en filas y el botón que lleva a su página, donde
+ * se ve por dentro. Con `lado`, va a todo el ancho y lleva
+ * algo más (las portadas de los cursos): a la derecha en el ordenador y, en el
+ * móvil, tras las cifras, que es donde va en el HTML.
+ */
+function Pieza({ id, tono, nombre, lema, datos, filas, accion, lado }: {
+  id: string;
+  tono: "cursos" | "portfolio" | "diario" | "foro";
+  nombre: string;
+  lema: ReactNode;
+  /** Sus cifras (o, en el foro, sus temas). Sin datos, la franja no sale. */
+  datos: ReactNode;
+  filas: ReactNode[];
+  accion: ReactNode;
+  lado?: ReactNode;
+}) {
+  return (
+    <article id={id} className={`pm-pieza pm-pieza--${tono}${lado ? " pm-pieza--ancha" : ""}`}>
+      <header className="pm-pieza-cab">
+        <h3 className="pm-pieza-nombre">{nombre}</h3>
+        <p>{lema}</p>
+      </header>
+      {datos ? <div className="pm-pieza-datos">{datos}</div> : null}
+      {lado}
+      <ul className="pm-filas">
+        {filas.map((f, i) => <li key={i}>{f}</li>)}
+      </ul>
+      <div className="pm-pieza-pie">{accion}</div>
+    </article>
   );
 }
 
@@ -83,396 +156,476 @@ export default async function PremiumPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  const [{ data: profile }, cursos] = await Promise.all([
+  // El perfil y todo lo que no depende de quién mira, a la vez. Lo que puede
+  // fallar por su cuenta (el foro, las guías) no tumba la página: sin dato.
+  const [{ data: profile }, cursos, cartera, guias, foroAbierto, temasForo] = await Promise.all([
     user ? supabase.from("profiles").select("role, full_name").eq("id", user.id).single() : Promise.resolve({ data: null }),
     cursosPublicados(),
+    resumenPortfolioPublico(),
+    guiasVisibles().catch(() => []),
+    foroALaVista(!!user),
+    temasDelForo().catch(() => []),
   ]);
   const role = profile?.role ?? "free";
   const isPremium = role === "premium" || role === "admin";
-  const nombre = (profile as { full_name?: string | null } | null)?.full_name || user?.email?.split("@")[0] || null;
-  const textoCta = user ? "Hazme Premium" : "Empezar ahora";
+  // Su nombre de pila, si lo ha puesto: solo para saludar a quien ya es Premium.
+  const nombre = (profile as { full_name?: string | null } | null)?.full_name?.trim().split(/\s+/)[0] || null;
 
-  // El primer curso publicado, completo: su logro y su color para la muestra del certificado.
-  const destacado = cursos[0] ? await cursoPorSlug(cursos[0].slug) : null;
+  // Los totales de los cursos publicados: crecen solos con cada curso nuevo.
+  // Un examen por módulo más el final de cada curso, como en /cursos.
+  const total = cursos.length;
+  const totalModulos = cursos.reduce((t, c) => t + c.modulos, 0);
   const totalLecciones = cursos.reduce((t, c) => t + c.lecciones, 0);
   const totalMinutos = cursos.reduce((t, c) => t + c.minutos, 0);
+  const losCursos = total > 1 ? `Los ${nf(total)} cursos` : total === 1 ? "El curso" : "Todos los cursos";
 
-  const certificado = destacado ? (
-    <Certificado
-      muestra
-      nombre={nombre ?? "Tu nombre aquí"}
-      curso={destacado.curso.titulo}
-      logro={destacado.curso.logro}
-      notaFinal={8.75}
-      notaModulos={8.4}
-      notaExamen={9}
-      fecha={destacado.curso.updated_at}
-      codigo="XXXXXXXXXX"
-      color={destacado.curso.color}
-    />
-  ) : null;
+  const temas = foroAbierto ? temasForo : [];
+  const numPiezas = 3 + (foroAbierto ? 1 : 0);
+
+  /* ── Lo que incluye, en una línea por pieza: el hero de quien compra y los
+        accesos de quien ya es Premium. Cada una, a su sección de más abajo
+        o, con Premium, a la herramienta. ── */
+  const incluye: { id: string; nombre: string; union: string; texto: string; abrir: string }[] = [
+    { id: "cursos", nombre: losCursos, union: ", ", texto: "con examen y certificado", abrir: "/cursos" },
+    { id: "portfolio", nombre: PORTFOLIO.label, union: ": ", texto: "mi cartera real, en spot y DCA de Bitcoin", abrir: PORTFOLIO.premiumHref ?? "/portfolio" },
+    { id: "diario", nombre: DIARIO.label, union: ": ", texto: "tus operaciones y tus cifras, calculadas solas", abrir: DIARIO.premiumHref ?? "/dashboard/trading" },
+    ...(foroAbierto ? [{ id: "foro", nombre: "Foro", union: ": ", texto: "preguntar y responder", abrir: "/foro" }] : []),
+  ];
+  // Lo mismo, en una frase, para el cierre.
+  const todo = `${losCursos}, el ${PORTFOLIO.label}${foroAbierto ? `, el ${DIARIO.label} y el foro` : ` y el ${DIARIO.label}`}.`;
+
+  /* ── La cuenta gratis frente a Premium. Cada fila se puede comprobar: las
+        guías y el diccionario se leen sin cuenta y la cuenta añade el quiz y
+        guardar; la calculadora pierde su tope con la cuenta; los logros son
+        de la cuenta (herramientas.ts); y el foro se lee sin Premium. ── */
+  const gratis: { nombre: string; texto: string; href?: string }[] = [
+    { nombre: "Guías de criptomonedas", texto: `${guias.length > 0 ? `Las ${nf(guias.length)}, enteras` : "Enteras"}, con su quiz y su logro`, href: "/guias" },
+    { nombre: "Diccionario", texto: `${nf(GLOSARIO_CON_PAGINA.length)} términos explicados, y guardar los tuyos`, href: "/glosario" },
+    { nombre: "Calculadora de precio", texto: "Sin límite de cálculos", href: "/calculadora" },
+    // Los logros piden sesión: a quien no ha entrado no se le enlaza una página que le rebota al acceso.
+    { nombre: "Logros y racha", texto: "Lo que vas completando, en tu panel", href: user ? "/logros" : undefined },
+    ...(foroAbierto ? [{ nombre: "Foro: leer", texto: "Todas las preguntas y sus respuestas", href: "/foro" }] : []),
+  ];
+  const dePago: { nombre: string; texto: string; href?: string }[] = [
+    { nombre: "Cursos", texto: `${total > 0 ? `${losCursos}, con` : "Con"} examen y certificado`, href: "/cursos" },
+    { nombre: PORTFOLIO.label, texto: "Mi cartera real: spot y DCA de Bitcoin", href: PORTFOLIO.paginaPublica },
+    { nombre: DIARIO.label, texto: "Tus operaciones y tus estadísticas", href: DIARIO.paginaPublica },
+    ...(foroAbierto ? [{ nombre: "Foro: participar", texto: "Preguntar, responder y valorar", href: "/foro" }] : []),
+    { nombre: "Logro «Miembro Fundador»", texto: "Con tu primer pago, para siempre en tu perfil" },
+  ];
+
+  /* ── El alta y la baja. Lo que pasa de verdad: /api/checkout manda al
+        registro a quien no ha entrado y vuelve solo al pago (Stripe); al
+        confirmarse, la cuenta pasa a Premium; y la baja se hace en el portal
+        de Stripe, desde «Mi perfil». A quien ya ha entrado no se le cuenta el
+        primer paso: ya lo dio. ── */
+  const pasos: { titulo: string; texto: string }[] = [
+    ...(user ? [] : [{
+      titulo: "Crea tu cuenta",
+      texto: "Con Google o con tu correo. Si ya tienes una, entras con ella. Después pasas solo al pago.",
+    }]),
+    {
+      titulo: "Paga con tarjeta",
+      texto: "A través de Stripe, con el pago cifrado. Nosotros nunca vemos los datos de tu tarjeta.",
+    },
+    {
+      titulo: "Entra al momento",
+      texto: "En cuanto Stripe confirma el pago, tu cuenta tiene abierto todo lo de Premium.",
+    },
+    {
+      // Corto a propósito: cabe en una línea, como los otros tres, y los textos
+      // de los cuatro pasos arrancan pegados a su título.
+      titulo: "Cancela cuando quieras",
+      texto: "Desde «Mi perfil», en el portal seguro de Stripe. Mantienes el acceso hasta el final del periodo que ya has pagado.",
+    },
+  ];
 
   return (
-    <div className="blog-page pm-pagina">
-      <SiteNav user={!!user} isPremium={isPremium} />
+    <div className="blog-page pb">
+      <SiteNav user={!!user} isPremium={isPremium} isAdmin={role === "admin"} />
 
-      <main className="pm">
-        {isPremium ? (
-          /* ── Quien ya es Premium: sus accesos, no la venta ── */
-          <section className="pm-socio" aria-labelledby="pm-socio-titulo">
-            <span className="pm-pegatina pm-socio-pegatina" aria-hidden="true">Tu<br />Premium</span>
-            <p className="pm-mano">todo desbloqueado</p>
-            <h1 id="pm-socio-titulo" className="pm-socio-titulo">Ya eres <span className="fluor">Premium</span></h1>
-            <p className="pm-socio-sub">Tienes todo desbloqueado. Gracias por apoyar el proyecto.</p>
-            <ul className="pm-socio-accesos">
-              <li>
-                <Link href="/dashboard/trading" className="pm-acceso pm-c-azul">
-                  <span className="pm-acceso-ic" aria-hidden="true"><IconoDiario size={22} /></span>
-                  <span className="pm-acceso-txt"><strong>Diario de Trading</strong><small>Apunta tu próxima operación</small></span>
-                  <ArrowRight className="pm-acceso-flecha" size={18} aria-hidden="true" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/portfolio" className="pm-acceso pm-c-menta">
-                  <span className="pm-acceso-ic" aria-hidden="true"><IconoPortfolio size={22} /></span>
-                  <span className="pm-acceso-txt"><strong>Portfolio Adelin</strong><small>Mira las últimas compras</small></span>
-                  <ArrowRight className="pm-acceso-flecha" size={18} aria-hidden="true" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/cursos" className="pm-acceso pm-c-lila">
-                  <span className="pm-acceso-ic" aria-hidden="true"><IconoCursos size={22} /></span>
-                  <span className="pm-acceso-txt"><strong>Cursos</strong><small>Sigue donde lo dejaste</small></span>
-                  <ArrowRight className="pm-acceso-flecha" size={18} aria-hidden="true" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/dashboard/certificados" className="pm-acceso pm-c-amarillo">
-                  <span className="pm-acceso-ic" aria-hidden="true"><Award size={22} /></span>
-                  <span className="pm-acceso-txt"><strong>Mis certificados</strong><small>Tu vitrina</small></span>
-                  <ArrowRight className="pm-acceso-flecha" size={18} aria-hidden="true" />
-                </Link>
-              </li>
-            </ul>
-            <Tecla href="/dashboard/perfil#suscripcion" color="blanca" tamano="peq">Gestionar mi suscripción</Tecla>
-          </section>
-        ) : (
-          <>
-            {/* ── Hero: la promesa, el precio y las tres piezas sobre la mesa ── */}
-            <section className="pm-hero" aria-labelledby="pm-titulo">
-              <div className="pm-hero-texto">
-                <span className="pm-sello"><Crown size={14} aria-hidden="true" /> AdelinBTC Premium</span>
-                <h1 id="pm-titulo" className="pm-titulo">
-                  Opera con <Anotacion tipo="circle" retraso={350}>método</Anotacion>.{" "}
-                  <span className="pm-titulo-2">Aprende con <span className="fluor">certificado</span>.</span>
-                </h1>
-                <p className="pm-lead">
-                  Tu <strong>Diario de Trading</strong>, la <strong>cartera real de AdelinBTC</strong> en directo
-                  y <strong>cursos con examen y certificado</strong>. Una sola suscripción, todo incluido.
-                </p>
-
-                <div className="pm-compra">
-                  <Cta texto={textoCta} />
-                  <p className="pm-compra-precio">
-                    <strong>{PRECIO}</strong><span>/mes</span>
-                    <small>Unos {PRECIO_DIA} al día · Sin permanencia</small>
+      <main className="pb-main pm">
+        {/* ── 1 · El hero ── */}
+        <section className="pb-franja pb-franja--tinta pb-franja--hero pm-hero" aria-labelledby="pm-titulo">
+          <div className="pb-in">
+            {isPremium ? (
+              /* Quien ya es Premium: que lo tiene, y por dónde entrar. */
+              <div className="pm-hero-rejilla pm-hero-rejilla--socio">
+                <div className="pm-hero-texto">
+                  <p className="pm-sello">
+                    <Crown size={14} strokeWidth={2.4} fill="currentColor" aria-hidden="true" /> Premium activo
                   </p>
-                </div>
-
-                <ul className="pm-confianza">
-                  <li><Lock size={14} aria-hidden="true" /> Pago seguro con Stripe</li>
-                  <li><Zap size={14} aria-hidden="true" /> Acceso inmediato</li>
-                  <li><ShieldCheck size={14} aria-hidden="true" /> Cancela cuando quieras</li>
-                </ul>
-              </div>
-
-              {/* Las tres piezas, como tarjetas sobre la mesa. Decorativo: son
-                  dibujos de cada herramienta, no datos de nadie. */}
-              <div className="pm-mesa" aria-hidden="true">
-                <div className="pm-carta pm-carta--diario pm-c-azul">
-                  <span className="pm-carta-cab">
-                    <span className="pm-carta-ic"><IconoDiario size={16} /></span> Diario de Trading
-                  </span>
-                  <span className="pm-carta-kpis">
-                    <span><small>Win rate</small><b>58 %</b></span>
-                    <span><small>P&amp;L</small><b className="es-sube">+12,4 %</b></span>
-                    <span><small>Esperanza</small><b>+0,4R</b></span>
-                  </span>
-                  <svg className="pm-carta-curva" viewBox="0 0 300 80" preserveAspectRatio="none">
-                    <path className="pm-curva-relleno" d="M0 70 L30 64 L60 67 L90 54 L120 58 L150 44 L180 48 L210 34 L240 38 L270 22 L300 12 L300 80 L0 80 Z" />
-                    <path className="pm-curva-linea" d="M0 70 L30 64 L60 67 L90 54 L120 58 L150 44 L180 48 L210 34 L240 38 L270 22 L300 12" pathLength={1} />
-                  </svg>
-                </div>
-
-                <div className="pm-carta pm-carta--portfolio pm-c-menta">
-                  <span className="pm-carta-cab">
-                    <span className="pm-carta-ic"><IconoPortfolio size={16} /></span> Portfolio Adelin
-                    <span className="pm-directo"><span className="pm-directo-punto" /> En directo</span>
-                  </span>
-                  <span className="pm-carta-pestanas"><span className="is-activa">Spot</span><span>DCA</span></span>
-                  <span className="pm-carta-filas">
-                    {[78, 54, 36].map((w, i) => (
-                      <span key={i} className="pm-carta-fila">
-                        <span className={`pm-moneda pm-moneda--${i}`} />
-                        <span className="pm-barrita"><i style={{ width: `${w}%` }} /></span>
-                        <span className="pm-velo"><Lock size={11} /></span>
-                      </span>
-                    ))}
-                  </span>
-                </div>
-
-                {certificado && (
-                  <div className="pm-carta-cert">
-                    {certificado}
+                  <h1 id="pm-titulo" className="pb-h1 pm-titulo pm-titulo--socio">
+                    Ya eres <span className="pb-color">Premium</span>
+                  </h1>
+                  <p className="pb-lead">
+                    {nombre ? `${nombre}, tienes` : "Tienes"} todo desbloqueado. Gracias por apoyar el proyecto.
+                  </p>
+                  <div className="pm-socio-acciones">
+                    <Tecla href="/dashboard" color="amarillo" tamano="grande">Ir a mi panel</Tecla>
+                    <Tecla href="/dashboard/perfil#suscripcion" color="blanca" tamano="grande">Gestionar mi suscripción</Tecla>
                   </div>
-                )}
-
-                <span className="pm-mano pm-mesa-nota">una suscripción, las tres piezas</span>
-              </div>
-            </section>
-
-            {/* ── Franja: todo lo que entra ── */}
-            <section className="pm-franja" aria-label="Qué incluye Premium">
-              <span className="pm-c-azul"><IconoDiario size={17} /> Diario de Trading</span>
-              <span className="pm-c-menta"><IconoPortfolio size={17} /> Portfolio Adelin</span>
-              <span className="pm-c-lila"><IconoCursos size={17} /> Cursos</span>
-              <span className="pm-c-amarillo"><Award size={16} /> Certificados</span>
-              <span className="pm-c-naranja"><Trophy size={16} /> Insignia de Fundador</span>
-              <span className="pm-c-coral"><MessagesSquare size={16} /> Participar en el foro</span>
-            </section>
-
-            {/* ── 01 · Diario de Trading ── */}
-            <section className="pm-pieza pm-c-azul" aria-labelledby="pm-diario">
-              <div className="pm-pieza-texto">
-                <span className="pm-num">01</span>
-                <span className="pm-kicker"><IconoDiario size={15} /> Diario de Trading</span>
-                <h2 id="pm-diario" className="pm-h2">Deja de operar de memoria</h2>
-                <p className="pm-p">
-                  Apuntas cada operación en un minuto y el diario hace las cuentas. Así ves cómo operas de verdad, no
-                  cómo crees que operas: dónde ganas, dónde pierdes y cuánto arriesgas.
-                </p>
-                <ul className="pm-lista">
-                  <li><span className="pm-lista-ic"><LineChart size={16} /></span> <span><strong>Diez estadísticas</strong> y tu curva de capital</span></li>
-                  <li><span className="pm-lista-ic"><CalendarRange size={16} /></span> <span><strong>Calendario</strong> y desglose por par, estrategia, día y hora</span></li>
-                  <li><span className="pm-lista-ic"><Smile size={16} /></span> <span><strong>Tus emociones</strong> de cada día, junto a tus resultados</span></li>
-                  <li><span className="pm-lista-ic"><Scale size={16} /></span> <span><strong>Tu riesgo</strong> en cada operación y cuánto cumples tu plan</span></li>
-                  <li><span className="pm-lista-ic"><Trophy size={16} /></span> <span><strong>Hitos con niveles</strong> que premian la disciplina</span></li>
-                  <li><span className="pm-lista-ic"><EyeOff size={16} /></span> <span><strong>Privado</strong>: solo lo ves tú</span></li>
-                </ul>
-                <Tecla href="/herramientas/diario" color="azul" tamano="peq">
-                  Ver el Diario por dentro <ArrowRight size={15} strokeWidth={2.6} aria-hidden="true" />
-                </Tecla>
-              </div>
-
-              <div className="pm-pieza-arte" aria-hidden="true">
-                {/* Una hoja del diario: lo que se apunta y lo que sale solo. */}
-                <div className="pm-panel pm-hoja">
-                  <span className="pm-hoja-cab"><span>Operación nueva</span><span className="pm-hoja-chip">BTC · Long</span></span>
-                  <span className="pm-hoja-linea"><small>Riesgo</small><b>1 % de la cuenta</b></span>
-                  <span className="pm-hoja-linea"><small>Por qué entro</small><b className="pm-hoja-mano">rompe el máximo semanal</b></span>
-                  <span className="pm-hoja-linea"><small>Cómo me siento</small><b>Bien</b></span>
-                  <span className="pm-hoja-sale">
-                    <span><small>Win rate</small><b>58 %</b></span>
-                    <span><small>P&amp;L medio</small><b className="es-sube">+26 $</b></span>
-                    <span><small>Ratio R</small><b>1,8</b></span>
-                  </span>
-                  <span className="pm-hoja-hito"><Trophy size={14} /> Disciplina de riesgo · Nivel 2</span>
                 </div>
-              </div>
-            </section>
 
-            {/* ── 02 · Portfolio Adelin ── */}
-            <section className="pm-pieza pm-pieza--inversa pm-c-menta" aria-labelledby="pm-portfolio">
-              <div className="pm-pieza-texto">
-                <span className="pm-num">02</span>
-                <span className="pm-kicker"><IconoPortfolio size={15} /> Portfolio Adelin</span>
-                <h2 id="pm-portfolio" className="pm-h2">La cartera real, sin capturas ni promesas</h2>
-                <p className="pm-p">
-                  Qué compra AdelinBTC, a qué precio y cómo va, actualizado con precios de mercado. También las
-                  posiciones que pierden.
-                </p>
-                <ul className="pm-lista">
-                  <li><span className="pm-lista-ic"><Radio size={16} /></span> <span><strong>Precios y rentabilidad</strong> en directo</span></li>
-                  <li><span className="pm-lista-ic"><Layers size={16} /></span> <span><strong>Cartera spot</strong>, moneda a moneda</span></li>
-                  <li><span className="pm-lista-ic"><Coins size={16} /></span> <span><strong>DCA de bitcoin</strong>, compra a compra</span></li>
-                  <li><span className="pm-lista-ic"><CoinGeckoGlyph size={15} /></span> <span>Datos de mercado de <strong>CoinGecko</strong></span></li>
-                </ul>
-                <Tecla href="/herramientas/portfolio" color="menta" tamano="peq">
-                  Ver cómo funciona <ArrowRight size={15} strokeWidth={2.6} aria-hidden="true" />
-                </Tecla>
-              </div>
-              <div className="pm-pieza-arte" aria-hidden="true">
-                <div className="pm-panel pm-cartera">
-                  <span className="pm-cartera-cab"><span>Spot</span><span className="pm-directo"><span className="pm-directo-punto" /> En directo</span></span>
-                  {/* Sin nombres de monedas: es un dibujo, no la cartera de verdad. */}
-                  {[82, 64, 48, 30].map((w, i) => (
-                    <span key={i} className="pm-cartera-fila">
-                      <span className={`pm-moneda pm-moneda--${i}`} />
-                      <span className="pm-barrita"><i style={{ width: `${w}%` }} /></span>
-                      <span className="pm-velo pm-velo--ancho"><Lock size={12} /></span>
-                    </span>
-                  ))}
-                  <span className="pm-cartera-pie"><Lock size={13} /> Las cifras se ven con Premium</span>
-                </div>
-              </div>
-            </section>
-
-            {/* ── 03 · Cursos ── */}
-            <section className="pm-pieza pm-c-lila" aria-labelledby="pm-cursos">
-              <div className="pm-pieza-texto">
-                <span className="pm-num">03</span>
-                <span className="pm-kicker"><IconoCursos size={15} /> Cursos</span>
-                <h2 id="pm-cursos" className="pm-h2">Aprende en orden, y termina con tu certificado</h2>
-                <p className="pm-p">
-                  Cursos completos, módulo a módulo y a tu ritmo, con un examen en cada módulo. Al aprobar el final
-                  recibes un certificado con tu nombre, verificable, que se queda en tu vitrina para siempre.
-                </p>
-                {cursos.length > 0 && (
-                  <ul className="pm-cursos">
-                    {cursos.map((c) => (
-                      <li key={c.slug}>
-                        <Link href={`/cursos/${c.slug}`} className="pm-curso" style={{ "--cc": c.color } as React.CSSProperties}>
-                          <span className="pm-curso-ic" aria-hidden="true"><GraduationCap size={18} /></span>
-                          <span className="pm-curso-txt">
-                            <strong>{c.titulo}</strong>
-                            <small>{c.modulos} módulos · {c.lecciones} lecciones · {duracion(c.minutos)}</small>
-                          </span>
-                          <ArrowRight className="pm-curso-flecha" size={16} aria-hidden="true" />
+                <nav className="pm-plan" aria-label="Tus accesos de Premium">
+                  <p className="pm-plan-cab">Entra por donde quieras</p>
+                  <ul className="pm-accesos">
+                    {incluye.map((p) => (
+                      <li key={p.id}>
+                        <Link href={p.abrir}>
+                          <b>{p.id === "cursos" ? "Cursos" : p.nombre}</b>
+                          <span>{p.texto.charAt(0).toUpperCase() + p.texto.slice(1)}</span>
                         </Link>
                       </li>
                     ))}
+                    <li>
+                      <Link href="/dashboard/certificados"><b>Mis certificados</b><span>Los que has ganado, en tu vitrina</span></Link>
+                    </li>
                   </ul>
-                )}
-                <ul className="pm-lista pm-lista--compacta">
-                  <li><span className="pm-lista-ic"><BookOpenText size={16} /></span> <span><strong>{totalLecciones} lecciones</strong> con gráficos y minijuegos ({duracion(totalMinutos)})</span></li>
-                  <li><span className="pm-lista-ic"><ClipboardCheck size={16} /></span> <span><strong>Examen en cada módulo</strong> y final con nota de 0 a 10</span></li>
-                  <li><span className="pm-lista-ic"><Siempre size={16} /></span> <span><strong>Todos los cursos</strong> que se publiquen, sin pagar aparte</span></li>
-                </ul>
-                <Tecla href="/cursos" color="lila" tamano="peq">
-                  Ver los cursos <ArrowRight size={15} strokeWidth={2.6} aria-hidden="true" />
-                </Tecla>
+                </nav>
               </div>
-              {certificado && (
-                <div className="pm-pieza-arte" aria-hidden="true">
-                  <div className="pm-cert-escena">
-                    <span className="pm-postit">así será el tuyo</span>
-                    <div className="pm-cert-marco">{certificado}</div>
-                  </div>
+            ) : (
+              <div className="pm-hero-rejilla">
+                <div className="pm-hero-texto">
+                  <p className="pm-sello">
+                    <Crown size={14} strokeWidth={2.4} fill="currentColor" aria-hidden="true" /> Un solo plan
+                  </p>
+                  {/* Tres líneas fijas: cada una entra entera en su columna (premium.css). */}
+                  <h1 id="pm-titulo" className="pb-h1 pm-titulo">
+                    <span className="pm-linea">AdelinBTC Premium:</span>{" "}
+                    <span className="pm-linea pb-color">opera con método,</span>{" "}
+                    <span className="pm-linea pb-color">aprende con certificado</span>
+                  </h1>
+                  {/* Que es un solo plan ya lo dicen el sello y el titular de
+                      la sección siguiente: aquí, lo que se paga y lo que se
+                      tiene a cambio. */}
+                  <p className="pb-lead">
+                    Todo lo de pago de la academia, sin niveles ni extras. Pagas un mes y tienes todo ese mes.
+                  </p>
                 </div>
-              )}
+
+                {/* El plan: el precio en grande, el botón y las garantías. En
+                    el móvil va justo debajo del texto, antes de la lista. */}
+                <aside className="pm-plan" aria-label="El precio de Premium">
+                  <p className="pm-plan-cab">Todo incluido, por</p>
+                  <p className="pm-plan-precio">
+                    <strong>{PRECIO}</strong> <span>al mes</span>
+                  </p>
+                  <p className="pm-plan-nota">
+                    Unos {PRECIO_DIA} al día. El precio se te queda fijado mientras sigas suscrito.
+                  </p>
+                  <BotonPremium tamano="grande" ancho />
+                  <Garantias />
+                  {/* Solo para quien no ha entrado: la puerta de quien ya tiene
+                      cuenta (vuelve solo al pago) y, para quien no se decide,
+                      la cuenta gratis. */}
+                  {!user && (
+                    <ul className="pm-otras">
+                      <li>¿Ya tienes cuenta? <Link href="/login?next=/api/checkout">Inicia sesión</Link></li>
+                      <li>¿Aún no te decides? <Link href="/register?next=/premium">Crea tu cuenta gratis</Link></li>
+                    </ul>
+                  )}
+                </aside>
+
+                {/* Lo que incluye, en una línea por pieza: cada una baja a su ficha. */}
+                <ul className="pb-checks pm-incluye" aria-label="Lo que incluye Premium">
+                  {incluye.map((p) => (
+                    <li key={p.id}>
+                      <a href={`#${p.id}`} className="pb-enlace">{p.nombre}</a>{p.union}{p.texto}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {!isPremium && (
+          <>
+            {/* ── 2 · Las piezas, cada una en su color ── */}
+            <section className="pb-franja pb-franja--lila pm-formas" aria-labelledby="pm-piezas">
+              <div className="pb-in">
+                <header className="pm-cab">
+                  <h2 id="pm-piezas" className="pb-h2">
+                    {NUMERO[numPiezas]}. <span className="pb-color">Una sola suscripción.</span>
+                  </h2>
+                  <p className="pb-lead">Cada una, con lo que trae dentro y un enlace para verla antes de decidir.</p>
+                </header>
+
+                {/* Los cursos, a todo el ancho: son la pieza con más dentro. */}
+                <Pieza
+                  id="cursos"
+                  tono="cursos"
+                  nombre="Cursos"
+                  lema={
+                    total > 0
+                      ? <>Aprende en orden y termina con tu certificado: {duracion(totalMinutos)} de clase, por módulos y a tu ritmo.</>
+                      : "Aprende en orden, por módulos y a tu ritmo, y termina con tu certificado."
+                  }
+                  datos={total > 0 && (
+                    <ul className="pb-cifras">
+                      <li><b>{nf(total)}</b><span>{total === 1 ? "curso" : "cursos"}</span></li>
+                      <li><b>{nf(totalLecciones)}</b><span>lecciones</span></li>
+                      <li><b>{nf(totalModulos + total)}</b><span>exámenes</span></li>
+                    </ul>
+                  )}
+                  filas={[
+                    <><b>Examen en cada módulo</b> y examen final, con nota de 0 a 10.</>,
+                    <><b>Certificado verificable</b> con tu nombre: sigue siendo tuyo aunque dejes Premium.</>,
+                    <><b>Los cursos que se publiquen</b>, también incluidos, sin pagar aparte.</>,
+                  ]}
+                  accion={<Tecla href="/cursos" color="blanca">{total > 1 ? `Ver los ${nf(total)} cursos` : "Ver los cursos"}</Tecla>}
+                  lado={total > 0 && (
+                    /* Las portadas de verdad, cada una a su curso. */
+                    <ul className="pm-cursos" aria-label="Los cursos publicados">
+                      {cursos.map((c) => (
+                        <li key={c.slug}>
+                          <Link href={`/cursos/${c.slug}`} style={{ "--c": c.color } as CSSProperties}>
+                            <span className="pm-curso-portada">
+                              <PortadaCurso slug={c.slug} titulo={c.titulo} sizes="(max-width: 1199px) 25vw, (min-width: 1900px) 190px, 150px" />
+                            </span>
+                            <span className="pm-curso-titulo">{c.titulo}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                />
+
+                <div className={`pm-trio${foroAbierto ? "" : " pm-trio--dos"}`}>
+                  <Pieza
+                    id="portfolio"
+                    tono="portfolio"
+                    nombre={PORTFOLIO.label}
+                    lema="Mi cartera real, posición a posición. También lo que va en pérdidas."
+                    datos={cartera ? (
+                      <ul className="pb-cifras">
+                        <li><b>{nf(cartera.posiciones)}</b><span>{cartera.posiciones === 1 ? "posición" : "posiciones"} en spot</span></li>
+                        {cartera.dca && (
+                          <li><b>{nf(cartera.dca.compras)}</b><span>{cartera.dca.compras === 1 ? "compra" : "compras"} de DCA</span></li>
+                        )}
+                      </ul>
+                    ) : (
+                      <p>Dos carteras, cada una por su lado: spot y DCA de Bitcoin.</p>
+                    )}
+                    filas={[
+                      <><b>Cada moneda</b>, con su precio de entrada, su P&amp;L y su peso en la cartera.</>,
+                      <><b>El DCA de Bitcoin</b>, compra a compra: fecha, importe y precio.</>,
+                      <><b>Precios de mercado</b> de CoinGecko, al abrir la página.</>,
+                      <><b>Sin señales ni avisos:</b> es para aprender a gestionar, no para copiar.</>,
+                    ]}
+                    accion={<Tecla href={PORTFOLIO.paginaPublica ?? "/herramientas/portfolio"} color="blanca">Ver cómo es por dentro</Tecla>}
+                  />
+
+                  <Pieza
+                    id="diario"
+                    tono="diario"
+                    nombre={DIARIO.label}
+                    lema="Tú apuntas cada operación; el diario hace las cuentas."
+                    datos={
+                      <ul className="pb-cifras">
+                        <li><b>{nf(HITOS)}</b><span>hitos con niveles</span></li>
+                        <li><b>{nf(DESGLOSES)}</b><span>desgloses de tu resultado</span></li>
+                      </ul>
+                    }
+                    filas={[
+                      <><b>Tus cifras, al día:</b> acierto, profit factor, esperanza y drawdown.</>,
+                      <><b>Calendario y curva de capital</b>, y tu resultado por par, estrategia, dirección, día y hora.</>,
+                      <><b>Tu ánimo de cada día</b>, cruzado con tus resultados.</>,
+                      <><b>Privado:</b> solo lo ves tú.</>,
+                    ]}
+                    accion={<Tecla href={DIARIO.paginaPublica ?? "/herramientas/diario"} color="blanca">Ver cómo es por dentro</Tecla>}
+                  />
+
+                  {foroAbierto && (
+                    <Pieza
+                      id="foro"
+                      tono="foro"
+                      nombre="Foro"
+                      lema="Pregunta lo que no te ha quedado claro, y ayuda a quien viene detrás."
+                      datos={temas.length > 0 ? (
+                        <ul className="pm-temas" aria-label="Temas del foro">
+                          {temas.map((t) => (
+                            <li key={t.slug}><Link href={`/foro/${t.slug}`}>{t.nombre}</Link></li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p>Preguntas y respuestas de la comunidad.</p>
+                      )}
+                      filas={[
+                        <><b>Preguntar y responder</b>, con imágenes si hacen falta.</>,
+                        <><b>Me gusta, etiquetas</b> y la mejor respuesta, que elige quien pregunta.</>,
+                        <><b>Avisos</b> en la web cuando alguien te responde.</>,
+                        <><b>Leerlo es gratis:</b> míralo antes de suscribirte.</>,
+                      ]}
+                      accion={<Tecla href="/foro" color="blanca">Entrar al foro</Tecla>}
+                    />
+                  )}
+                </div>
+              </div>
             </section>
 
-            {/* ── Miembro Fundador: un logro, en amarillo ── */}
-            <section className="pm-fundador" aria-labelledby="pm-fundador">
-              <span className="pm-pegatina pm-fundador-pegatina" aria-hidden="true">Miembro<br />Fundador</span>
-              <div>
-                <span className="pm-kicker">Con tu primer pago</span>
-                <h2 id="pm-fundador" className="pm-h2">Insignia de Miembro Fundador, para siempre en tu perfil</h2>
-                <p className="pm-p">
-                  Con tu primer pago Premium desbloqueas el logro especial «Miembro Fundador»: la marca de quien apoyó el
-                  proyecto desde el principio. Y tu precio queda fijado mientras mantengas la suscripción.
+            {/* ── 3 · La cuenta gratis frente a Premium ── */}
+            <section className="pb-franja" aria-labelledby="pm-compara">
+              <div className="pb-in">
+                <header className="pm-cab">
+                  <h2 id="pm-compara" className="pb-h2">
+                    Lo gratuito sigue siendo tuyo. <span className="pb-color pm-bloque">Premium abre lo demás.</span>
+                  </h2>
+                  <p className="pb-lead">Qué da la cuenta gratis y qué añade la suscripción, fila a fila.</p>
+                </header>
+
+                <table className="pm-tabla">
+                  <caption className="sr-only">Qué incluye la cuenta gratis y qué incluye Premium</caption>
+                  <colgroup>
+                    <col />
+                    <col className="pm-col-plan" />
+                    <col className="pm-col-plan" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col"><span className="sr-only">Qué incluye</span></th>
+                      <th scope="col">
+                        <span className="pm-plan-nombre"><span className="pm-solo-pc">Cuenta </span>gratis</span>
+                        <small>0€</small>
+                      </th>
+                      <th scope="col" className="pm-de-premium">
+                        <span className="pm-plan-nombre">Premium</span>
+                        <small>{PRECIO}<span className="pm-solo-pc"> al mes</span></small>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="pm-grupo"><th scope="rowgroup">Con la cuenta gratis</th><td /><td className="pm-de-premium" /></tr>
+                    {gratis.map((f) => (
+                      <tr key={f.nombre}>
+                        <th scope="row">
+                          <span className="pm-rotulo">
+                            {f.href ? <Link href={f.href}>{f.nombre}</Link> : <b>{f.nombre}</b>} <span>{f.texto}</span>
+                          </span>
+                        </th>
+                        <td><Marca si /></td>
+                        <td className="pm-de-premium"><Marca si /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tbody>
+                    <tr className="pm-grupo"><th scope="rowgroup">Solo con Premium</th><td /><td className="pm-de-premium" /></tr>
+                    {dePago.map((f) => (
+                      <tr key={f.nombre}>
+                        <th scope="row">
+                          <span className="pm-rotulo">
+                            {f.href ? <Link href={f.href}>{f.nombre}</Link> : <b>{f.nombre}</b>} <span>{f.texto}</span>
+                          </span>
+                        </th>
+                        <td><Marca si={false} /></td>
+                        <td className="pm-de-premium"><Marca si /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+
+                {/* Las dos puertas, bajo sus columnas: la llamada de mitad de
+                    página. A quien ya ha entrado no se le pide registrarse. */}
+                <div className="pm-puertas">
+                  <p className="pm-puertas-texto">
+                    {user
+                      ? "La cuenta gratis ya la tienes. Lo de Premium se abre en cuanto se confirma el pago."
+                      : "La cuenta gratis no pide tarjeta. Y si empiezas por ella, te haces Premium cuando quieras."}
+                  </p>
+                  <BotonPremium className="pm-puerta-premium" />
+                  {!user && (
+                    <Tecla href="/register?next=/premium" color="blanca" className="pb-tecla-linea pm-puerta-gratis">Crear cuenta gratis</Tecla>
+                  )}
+                </div>
+              </div>
+            </section>
+
+            {/* ── 4 · El alta y la baja ── */}
+            <section className="pb-franja pb-franja--tinta" aria-labelledby="pm-alta">
+              <div className="pb-in">
+                <header className="pm-cab">
+                  <h2 id="pm-alta" className="pb-h2">
+                    El alta, paso a paso. <span className="pb-color pm-bloque">Y la baja, cuando quieras.</span>
+                  </h2>
+                </header>
+                <ol className={`pm-pasos pm-pasos--${pasos.length}`}>
+                  {pasos.map((p, i) => (
+                    <li key={p.titulo}>
+                      <span className="pm-paso-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                      <h3 className="pm-paso-titulo">{p.titulo}</h3>
+                      <p>{p.texto}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </section>
+          </>
+        )}
+
+        {/* ── 5 · Preguntas frecuentes ── Las de la fuente única, todas. */}
+        <section className="pb-franja" aria-labelledby="pm-faq">
+          <div className="pb-in">
+            <div className="pm-faq">
+              <div className="pm-faq-lado">
+                <h2 id="pm-faq" className="pb-h2">Preguntas <span className="pb-color">frecuentes</span></h2>
+                <p className="pb-suave">
+                  {isPremium ? "Lo que conviene saber de tu suscripción." : "Lo que conviene saber antes de suscribirte."}
+                </p>
+                <p>
+                  <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="pb-enlace">
+                    ¿No está tu duda? Escríbeme por Instagram
+                  </a>
                 </p>
               </div>
-            </section>
-
-            {/* ── El precio, en el bloque de tinta ── */}
-            <section className="pm-precio" aria-labelledby="pm-precio">
-              <div className="pm-precio-texto">
-                <span className="pm-sello"><Crown size={14} aria-hidden="true" /> Un solo plan</span>
-                <h2 id="pm-precio" className="pm-h2">Todo incluido. Sin <span className="pm-fluor-naranja">letra pequeña</span>.</h2>
-                <p className="pm-p">Ni niveles, ni extras de pago, ni permanencia. Pagas un mes y tienes todo ese mes.</p>
-                <ul className="pm-precio-datos">
-                  <li><strong>{PRECIO_DIA}</strong><span>al día</span></li>
-                  <li><strong>3</strong><span>piezas de pago</span></li>
-                  <li><strong>0</strong><span>permanencia</span></li>
-                </ul>
-                <p className="pm-mano pm-mano--clara">y el precio se te queda fijado</p>
-              </div>
-
-              <div className="pm-tarjeta">
-                <span className="pm-tarjeta-cab"><span className="pm-tarjeta-ic" aria-hidden="true"><Crown size={20} /></span> Premium</span>
-                <p className="pm-tarjeta-importe">{PRECIO}<small>/mes</small></p>
-                <p className="pm-tarjeta-dia">Unos {PRECIO_DIA} al día</p>
-                <ul className="pm-tarjeta-lista">
-                  <li><span className="pm-check" aria-hidden="true"><Check size={13} strokeWidth={3.4} /></span> Diario de Trading</li>
-                  <li><span className="pm-check" aria-hidden="true"><Check size={13} strokeWidth={3.4} /></span> Portfolio Adelin: spot y DCA en directo</li>
-                  <li><span className="pm-check" aria-hidden="true"><Check size={13} strokeWidth={3.4} /></span> Todos los cursos, con certificado</li>
-                  <li><span className="pm-check" aria-hidden="true"><Check size={13} strokeWidth={3.4} /></span> Insignia de Miembro Fundador</li>
-                  <li><span className="pm-check" aria-hidden="true"><Check size={13} strokeWidth={3.4} /></span> Preguntar y responder en el foro</li>
-                  <li><span className="pm-check" aria-hidden="true"><Check size={13} strokeWidth={3.4} /></span> Todo lo gratuito, también</li>
-                </ul>
-                <Cta texto={textoCta} ancho />
-                <p className="pm-tarjeta-pie"><CreditCard size={14} aria-hidden="true" /> Pago cifrado con Stripe · Cancela cuando quieras</p>
-                {!user && (
-                  <p className="pm-tarjeta-login">¿Ya tienes cuenta? <Link href="/login?next=/api/checkout">Inicia sesión</Link></p>
-                )}
-              </div>
-            </section>
-
-            {/* ── Gratis frente a Premium ── */}
-            <section className="pm-seccion" aria-labelledby="pm-compara">
-              <header className="pm-cab">
-                <span className="pm-kicker pm-kicker--menta">Gratis frente a Premium</span>
-                <h2 id="pm-compara" className="pm-h2">Lo gratuito sigue siendo <span className="fluor">tuyo</span></h2>
-              </header>
-              <div className="pm-tabla" role="table" aria-label="Qué incluye cada plan">
-                <div className="pm-tabla-fila pm-tabla-cab" role="row">
-                  <span role="columnheader">Qué incluye</span>
-                  <span role="columnheader">Gratis</span>
-                  <span role="columnheader" className="is-premium"><Crown size={13} aria-hidden="true" /> Premium</span>
-                </div>
-                {COMPARA.map((f) => (
-                  <div key={f.label} className="pm-tabla-fila" role="row">
-                    <span role="cell">{f.label}</span>
-                    <span role="cell">
-                      {f.free
-                        ? <span className="pm-si"><Check size={15} strokeWidth={3.2} aria-label="Incluido" /></span>
-                        : <span className="pm-no"><X size={14} strokeWidth={3} aria-label="No incluido" /></span>}
-                    </span>
-                    <span role="cell" className="is-premium">
-                      {f.premium
-                        ? <span className="pm-si"><Check size={15} strokeWidth={3.2} aria-label="Incluido" /></span>
-                        : <span className="pm-no"><X size={14} strokeWidth={3} aria-label="No incluido" /></span>}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* ── Preguntas: tarjetas que se hunden al pulsarlas y se abren con
-                rebote. La altura la anima AcordeonesSuaves (layout raíz), que
-                marca `data-acordeon` mientras abre o cierra. ── */}
-            <section className="pm-seccion pm-faq" aria-labelledby="pm-faq">
-              <div className="pm-faq-lado">
-                <p className="pm-mano pm-mano--naranja">antes de suscribirte</p>
-                <h2 id="pm-faq" className="pm-h2">Preguntas <Anotacion tipo="underline" color="var(--azul)">frecuentes</Anotacion></h2>
-                <p className="pm-p">Lo que más me preguntan sobre Premium, contestado sin rodeos.</p>
-              </div>
-              <div className="pm-faq-lista">
-                {PREGUNTAS_FRECUENTES.map((f, i) => (
-                  <details key={f.q} className={`pm-pregunta pm-c-${COLORES_PREGUNTA[i % COLORES_PREGUNTA.length]}`}>
-                    <summary>
-                      <span className="pm-pregunta-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="pm-pregunta-q">{f.q}</span>
-                      <span className="pm-pregunta-icono" aria-hidden="true"><ArrowRight size={16} strokeWidth={3} /></span>
-                    </summary>
-                    <div className="pm-respuesta"><p>{f.a}</p></div>
+              <div className="pb-faq">
+                {PREGUNTAS_FRECUENTES.map((f) => (
+                  <details key={f.q}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
                   </details>
                 ))}
               </div>
-            </section>
+            </div>
+          </div>
+        </section>
 
-            {/* ── Cierre ── */}
-            <section className="pm-final" aria-labelledby="pm-final">
-              <span className="pm-pegatina pm-final-pegatina" aria-hidden="true">Sin<br />perma-<br />nencia</span>
-              <p className="pm-mano pm-mano--naranja">¿empezamos?</p>
-              <h2 id="pm-final" className="pm-final-titulo">Empieza hoy. Opera con método y aprende con certificado.</h2>
-              <p className="pm-p">{PRECIO} al mes · Sin permanencia · Acceso inmediato</p>
-              <Cta texto={user ? "Hazme Premium" : "Hazte Premium"} />
-            </section>
+        {/* ── 6 · El cierre: el precio y el botón otra vez ── */}
+        {!isPremium && (
+          <section className="pb-franja pb-franja--color pm-cierre" aria-labelledby="pm-cierre">
+            <div className="pb-in">
+              <div className="pm-cierre-rejilla">
+                <div>
+                  <h2 id="pm-cierre" className="pb-h2">
+                    Todo incluido, <span className="pb-color pm-bloque">por {PRECIO} al mes</span>
+                  </h2>
+                  {/* «Sin permanencia» ya va al lado, en las garantías. */}
+                  <p className="pb-lead">
+                    {todo} Si no te convence, te das de baja desde tu perfil.
+                  </p>
+                </div>
+                <div className="pm-cierre-accion">
+                  <BotonPremium tamano="grande" ancho />
+                  <Garantias />
+                  {!user && (
+                    <ul className="pm-otras">
+                      <li>¿Ya tienes cuenta? <Link href="/login?next=/api/checkout">Inicia sesión</Link></li>
+                    </ul>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
-            <DisclaimerRiesgo variante="portfolio" />
-          </>
+        {/* ── El descargo de riesgo, el único de la web, donde ha ido siempre
+            en esta página: después de la última llamada. ── */}
+        {!isPremium && (
+          <div className="pb-franja pm-descargo">
+            <div className="pb-in">
+              <DisclaimerRiesgo variante="portfolio" />
+            </div>
+          </div>
         )}
       </main>
 

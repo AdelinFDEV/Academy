@@ -1,7 +1,4 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import Tecla from "@/components/cuaderno/Tecla";
+import type { CSSProperties } from "react";
 
 export interface ApartadoLegal {
   id: string;
@@ -10,54 +7,35 @@ export interface ApartadoLegal {
 }
 
 /**
- * El índice de las páginas legales (LegalShell): una tecla por apartado. La
- * del apartado que se está leyendo se enciende en naranja, como el nodo
- * «actual» del camino de los cursos. Su CSS vive en legal-shell.css.
+ * El índice de las páginas legales (LegalShell): el título a un lado y, al
+ * otro, los apartados en dos columnas que se leen de arriba abajo, con una
+ * línea entre fila y fila. Cada uno lleva a su apartado.
+ *
+ * Es HTML sin JavaScript: va arriba y no persigue al scroll (el admin rechazó
+ * lo anclado), así que ya no hay «apartado actual» que encender. Su CSS vive
+ * en legal-shell.css.
  */
 export default function IndiceLegal({ apartados }: { apartados: ApartadoLegal[] }) {
-  const [actual, setActual] = useState<string | null>(null);
-
-  useEffect(() => {
-    const secciones = apartados
-      .map((a) => document.getElementById(a.id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (secciones.length === 0) return;
-
-    // El apartado actual es el primero que asoma en la mitad de arriba de la
-    // pantalla.
-    const visibles = new Set<string>();
-    const observador = new IntersectionObserver(
-      (entradas) => {
-        for (const e of entradas) {
-          if (e.isIntersecting) visibles.add(e.target.id);
-          else visibles.delete(e.target.id);
-        }
-        const primero = apartados.find((a) => visibles.has(a.id));
-        if (primero) setActual(primero.id);
-      },
-      { rootMargin: "-24px 0px -55% 0px" },
-    );
-    secciones.forEach((s) => observador.observe(s));
-    return () => observador.disconnect();
-  }, [apartados]);
+  // Las filas que hacen falta para repartirlos en dos columnas: sin decirlo,
+  // la rejilla los pondría de lado a lado (1 y 2 arriba, 3 y 4 debajo…).
+  const filas = Math.ceil(apartados.length / 2);
 
   return (
-    <nav className="lg-indice" aria-label="Índice del documento">
-      <p className="lg-indice-nota" aria-hidden="true">índice</p>
-      <ol className="lg-indice-lista">
+    <nav id="lg-indice" className="lg-indice" aria-labelledby="lg-indice-titulo">
+      <div className="lg-indice-cab">
+        <h2 id="lg-indice-titulo" className="pb-h2">Índice</h2>
+        <p>{apartados.length} {apartados.length === 1 ? "apartado" : "apartados"}</p>
+      </div>
+
+      {/* `role`: sin viñetas, Safari deja de anunciarla como lista. El número
+          va pintado aparte y callado: el de la lista ya lo dice. */}
+      <ol role="list" className="lg-indice-lista" style={{ "--lg-filas": filas } as CSSProperties}>
         {apartados.map((a) => (
           <li key={a.id}>
-            <Tecla
-              href={`#${a.id}`}
-              color={actual === a.id ? "naranja" : "blanca"}
-              tamano="peq"
-              ancho
-              className="lg-indice-tecla"
-              aria-current={actual === a.id ? "location" : undefined}
-            >
-              <span className="lg-indice-num">{a.numero}</span>
-              <span className="lg-indice-txt">{a.titulo}</span>
-            </Tecla>
+            <a href={`#${a.id}`}>
+              <span className="lg-indice-num" aria-hidden="true">{a.numero}</span>
+              <span>{a.titulo}</span>
+            </a>
           </li>
         ))}
       </ol>

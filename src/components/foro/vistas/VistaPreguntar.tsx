@@ -1,6 +1,4 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Info, Lightbulb, ShieldAlert } from "lucide-react";
 import MarcoForo from "@/components/foro/MarcoForo";
 import FormPregunta from "@/components/foro/participar/FormPregunta";
 import Invitacion from "@/components/foro/participar/Invitacion";
@@ -27,31 +25,14 @@ export default function VistaPreguntar({
   categorias: { slug: string; nombre: string }[];
 }) {
   return (
-    <MarcoForo conSesion={conSesion}>
-      {/* La cabecera (23-11-2026, rehecha a petición del admin): corta, sin
-          migas ni entradilla, porque quien llega aquí ya sabe a qué viene.
-          Una franja en el coral del foro con el título y, a la derecha, el
-          boli escribiendo y el «?» asomando. */}
-      <header className="fqc">
-        <div className="fqc-texto">
-          <h1 className="fqc-titulo">Nueva pregunta</h1>
-          <p className="fqc-nota">la comunidad te responde</p>
-        </div>
-        <div className="fqc-pegatinas" aria-hidden="true">
-          <Image src="/cuaderno/boli-pegatina.webp" alt="" width={130} height={458} className="fqc-boli" draggable={false} />
-          <Image src="/cuaderno/pregunta-pegatina.webp" alt="" width={225} height={300} className="fqc-pregunta" draggable={false} />
-        </div>
-      </header>
+    <MarcoForo conSesion={conSesion} sitio="preguntar">
+      <h1 className="fo-titulo">Haz tu pregunta</h1>
+      <p className="fo-entradilla">Escríbela con tus palabras y la comunidad te responde.</p>
 
-      {aviso && (
-        <p className="fo-aviso" role="status">
-          <Info size={18} strokeWidth={2.2} aria-hidden="true" />
-          <span>{aviso}</span>
-        </p>
-      )}
+      {aviso && <p className="fo-aviso" role="status">{aviso}</p>}
 
-      <div className="fq-rejilla">
-        <div className="fq-principal">
+      <div className={`fq-rejilla${motivo === null ? "" : " is-invitacion"}`}>
+        <div>
           {motivo === null ? (
             <>
               <FormPregunta categorias={categorias} />
@@ -65,12 +46,9 @@ export default function VistaPreguntar({
         </div>
 
         <aside className="fq-lateral" aria-label="Consejos">
-          <section className="fq-caja fq-caja--postit">
-            <h2 className="fq-caja-titulo">
-              <Lightbulb size={20} strokeWidth={2.4} aria-hidden="true" />
-              Una buena pregunta
-            </h2>
-            <ol className="fq-pasos">
+          <section className="fq-caja">
+            <h2>Una buena pregunta</h2>
+            <ol>
               <li><b>El título es la pregunta.</b> Entera, en una frase, como se la harías a alguien.</li>
               <li><b>Cuenta el contexto.</b> Qué has hecho, qué esperabas y qué ha pasado.</li>
               <li><b>Una duda por pregunta.</b> Si tienes dos, haz dos: así cada una encuentra su respuesta.</li>
@@ -79,11 +57,8 @@ export default function VistaPreguntar({
           </section>
 
           <section className="fq-caja fq-caja--cuidado">
-            <h2 className="fq-caja-titulo">
-              <span className="fq-caja-icono" aria-hidden="true"><ShieldAlert size={18} strokeWidth={2.5} /></span>
-              Nunca publiques
-            </h2>
-            <ul className="fq-nunca">
+            <h2>Nunca publiques</h2>
+            <ul>
               <li>Frases semilla ni claves privadas</li>
               <li>Teléfonos, correos ni datos personales</li>
               <li>Enlaces o códigos de referido</li>

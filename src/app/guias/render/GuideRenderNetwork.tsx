@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Play, RotateCcw, Cpu } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import { Play, RotateCcw } from "lucide-react";
+import BotonGuia from "@/components/guias/BotonGuia";
 import { sonar } from "@/lib/sonidos";
+import Practica from "@/components/guias/Practica";
 
 // Simulador didáctico: una imagen 3D se divide en tiles y la red los reparte
 // entre varias GPUs ociosas que renderizan en paralelo. Ilustra por qué el
@@ -99,15 +100,10 @@ export default function GuideRenderNetwork() {
   const nodeLoad = NODES.map((n) => rendered.filter((r) => r === n.id).length);
 
   return (
-    <div className="render-sim">
-      <div className="render-sim-head">
-        <span className="render-sim-eyebrow">
-          <Cpu size={13} aria-hidden="true" /> Simulador · renderizado distribuido
-        </span>
-        <span className="render-sim-progress">
+    <Practica titulo="Simulador de renderizado distribuido" hoja>
+      <span className="render-sim-progress">
           {done ? "Render completo" : running ? `Renderizando… ${Math.round(elapsed * 100)}%` : `${TOTAL} tiles pendientes`}
         </span>
-      </div>
 
       <div className="render-sim-body">
         {/* Lienzo de tiles */}
@@ -154,21 +150,21 @@ export default function GuideRenderNetwork() {
 
       <div className="render-sim-actions">
         {!running ? (
-          <Tecla color="naranja" onClick={start}>
+          <BotonGuia onClick={start}>
             <Play size={16} aria-hidden="true" />
             {done ? "Renderizar de nuevo" : "Lanzar el trabajo de render"}
-          </Tecla>
+          </BotonGuia>
         ) : (
-          <Tecla color="naranja" disabled>
+          <BotonGuia disabled>
             Renderizando {doneCount}/{TOTAL} tiles…
-          </Tecla>
+          </BotonGuia>
         )}
         {(done || running) && (
-          <Tecla color="blanca" tamano="peq" onClick={reset}>
+          <BotonGuia tipo="opcion" onClick={reset}>
             <RotateCcw size={14} aria-hidden="true" /> Reiniciar
-          </Tecla>
+          </BotonGuia>
         )}
       </div>
-    </div>
+    </Practica>
   );
 }

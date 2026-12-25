@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Users } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -15,9 +14,7 @@ import PanelDatos from "@/components/guias/PanelDatos";
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import GuiaCaptura from "@/components/guias/GuiaCaptura";
 import Practica from "@/components/guias/Practica";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideBittensorReparto from "./GuideBittensorReparto";
 import GuideBittensorQuiz from "./GuideBittensorQuiz";
@@ -80,7 +77,6 @@ export default async function BittensorPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
@@ -88,15 +84,16 @@ export default async function BittensorPage() {
           <span className="gbc-hero-gold">y quién se lleva lo que emite cada día</span>
         </h1>
         <p className="gbc-respuesta">
-          <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Bittensor es una red que paga en TAO, su criptomoneda, a quien aporta inteligencia artificial
-          útil.</Anotacion></strong> Se divide en <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={1300}>más de cien subredes</Anotacion>, cada una con una tarea: responder a un chat, entrenar
+          <strong>Bittensor es una red que paga en TAO, su criptomoneda, a quien aporta inteligencia artificial
+          útil.</strong> Se divide en más de cien subredes, cada una con una tarea: responder a un chat, entrenar
           un modelo, alquilar potencia de cálculo. Unos participantes hacen el trabajo, otros lo puntúan, y la red
-          reparte entre ellos <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} animar={false} junta>unos 3.600 TAO</Anotacion> nuevos al día. Como Bitcoin, tiene un tope de 21 millones y{" "}
+          reparte entre ellos <strong>unos 3.600 TAO</strong> nuevos al día. Como Bitcoin, tiene un tope de 21 millones y{" "}
           <Termino slug="halving">halvings</Termino>.
         </p>
         <p className="gbc-revisado">Revisada el <strong>20 de diciembre de 2026</strong> · Datos leídos en la propia red y en CoinGecko ese día</p>
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       {/* ── 1 ── */}
       <GuiaSeccion
@@ -119,8 +116,8 @@ export default async function BittensorPage() {
               <Termino slug="blockchain">blockchain</Termino> de Bittensor crea TAO nuevo y lo reparte entre quienes
               han hecho el trabajo más valioso. Es la misma idea que paga a un{" "}
               <Termino slug="minero">minero</Termino> de <Termino slug="bitcoin">Bitcoin</Termino>, con una
-              diferencia de fondo. En Bitcoin se paga por gastar energía en un cálculo inútil; <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>en Bittensor, por
-              producir algo que otro participante considera útil</Anotacion>.
+              diferencia de fondo. En Bitcoin se paga por gastar energía en un cálculo inútil; <strong>en Bittensor, por
+              producir algo que otro participante considera útil</strong>.
             </p>
             <p>
               Detrás está la Opentensor Foundation, creada por Jacob Steeves y Ala Shaabana. La red arrancó en enero
@@ -135,7 +132,7 @@ export default async function BittensorPage() {
               <tbody>
                 <tr><td><strong>Precio de 1 TAO</strong></td><td>160 euros (171 dólares)</td></tr>
                 <tr><td><strong><Termino slug="market-cap">Capitalización</Termino></strong></td><td>Unos 1.880 millones de euros, puesto 39</td></tr>
-                <tr><td><strong><Termino slug="ath">Máximo histórico</Termino></strong></td><td>757,60 dólares, en marzo de 2024: hoy está <Anotacion tipo="circle" relleno={[4, 8]} junta retraso={300}>un 77 %</Anotacion> por debajo</td></tr>
+                <tr><td><strong><Termino slug="ath">Máximo histórico</Termino></strong></td><td>757,60 dólares, en marzo de 2024: hoy está <strong>un 77 %</strong> por debajo</td></tr>
                 <tr><td><strong>TAO emitidos</strong></td><td>11,85 millones de un máximo de 21</td></tr>
                 <tr><td><strong>En staking</strong></td><td>7,55 millones, el 64 % de lo emitido</td></tr>
               </tbody>
@@ -147,18 +144,17 @@ export default async function BittensorPage() {
             inferencia, almacenamiento, predicciones) y la cadena paga en TAO según lo que aporta cada uno. Mineros
             producen, validadores puntúan y quienes hacen staking respaldan a los validadores.
           </GuiaCaptura>
-          <Postit color="amarillo" giro={-2}>
-            <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" retraso={400} />
-            <div className="postit-titulo">En qué se parece a Render, y en qué no</div>
-            <div className="postit-cuerpo">
+          <GuiaNota color="amarillo">
+            <div className="gbc-nota-titulo">En qué se parece a Render, y en qué no</div>
+            <div className="gbc-nota-cuerpo">
               <p>
                 Las dos se meten en el saco de «cripto e IA», pero cobran de forma opuesta. En la red de{" "}
                 <Link href="/guias/render"> Render</Link> un cliente encarga un trabajo concreto, lo paga y los{" "}
-                <Termino slug="nodo">nodos</Termino> que lo hacen cobran por él. En Bittensor <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>la mayor parte del pago no viene de clientes: viene de la
-                emisión de la red</Anotacion>. Esa diferencia explica casi todo lo bueno y lo malo que leerás abajo.
+                <Termino slug="nodo">nodos</Termino> que lo hacen cobran por él. En Bittensor la mayor parte del pago no viene de clientes: viene de la
+                emisión de la red. Esa diferencia explica casi todo lo bueno y lo malo que leerás abajo.
               </p>
             </div>
-          </Postit>
+          </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 2 ── */}
@@ -175,7 +171,7 @@ export default async function BittensorPage() {
               La red no hace una sola cosa. Se divide en <Termino slug="subred">subredes</Termino>, cada una con su
               número y su encargo. La 64, Chutes, sirve modelos de lenguaje a quien paga por usarlos: lo que se
               llama <Termino slug="inferencia">inferencia</Termino>. Otras entrenan modelos entre muchos ordenadores,
-              predicen precios o alquilan tarjetas gráficas. Ojo: aquí <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>una subred no es una blockchain aparte</Anotacion>, como en
+              predicen precios o alquilan tarjetas gráficas. Ojo: aquí una subred no es una blockchain aparte, como en
               Avalanche. Todas viven en la misma cadena; lo que cambia es la tarea. El 20 de diciembre de 2026, la
               propia cadena contaba 142 redes registradas, la raíz incluida, con un límite de 160.
             </p>
@@ -183,7 +179,6 @@ export default async function BittensorPage() {
           </div>
           <PanelDatos
             color="lila"
-            icono={<Users size={20} strokeWidth={2.6} />}
             rotulo="Dentro de una subred"
             titulo="Tres papeles y lo que cobra cada uno"
           >
@@ -203,11 +198,10 @@ export default async function BittensorPage() {
           </p>
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
-              <SimboloEstudio tipo="estrella" margen semilla={7} animar={false} />
-              La pieza que lo une todo se llama <Anotacion tipo="circle" junta>Yuma</Anotacion>. Es el <Termino slug="mecanismo-de-consenso">mecanismo de
+              La pieza que lo une todo se llama <strong>Yuma</strong>. Es el <Termino slug="mecanismo-de-consenso">mecanismo de
               consenso</Termino> de cada subred, y funciona como un tribunal de jueces. Cada{" "}
-              <Termino slug="validador">validador</Termino> puntúa a los mineros. <Anotacion tipo="underline" color="var(--lila)" retraso={500}>Yuma junta esas notas, dando más
-              peso a los validadores con más TAO detrás</Anotacion>, y recorta las que se apartan mucho de la mayoría. Así, un
+              <Termino slug="validador">validador</Termino> puntúa a los mineros. Yuma junta esas notas, dando más
+              peso a los validadores con más TAO detrás, y recorta las que se apartan mucho de la mayoría. Así, un
               validador que puntúe a su amigo por encima de lo que opinan los demás no consigue nada.
             </p>
             <p>
@@ -219,7 +213,7 @@ export default async function BittensorPage() {
             <p>
               Desde el 7 de octubre de 2026, con la versión 475 de la red, hay una alternativa. El propietario de una
               subred puede elegir el modo «Null»: puntúa un solo validador, el que tenga más TAO detrás, y la subred
-              admite hasta 2.500 plazas. Es más simple y escala mejor, pero <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>deja la nota en manos de una sola parte</Anotacion>.
+              admite hasta 2.500 plazas. Es más simple y escala mejor, pero deja la nota en manos de una sola parte.
             </p>
           </div>
       </GuiaSeccion>
@@ -236,7 +230,7 @@ export default async function BittensorPage() {
           <div className="gbc-body">
             <p>
               Las cuentas de la emisión de Bittensor caben en tres líneas. Sale un bloque cada 12 segundos: 7.200 al
-              día. Desde diciembre de 2025, cada bloque emite <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} junta>0,5 TAO</Anotacion>. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={500}>Son 3.600 TAO diarios para toda la red</Anotacion>, que se
+              día. Desde diciembre de 2025, cada bloque emite <strong>0,5 TAO</strong>. <strong>Son 3.600 TAO diarios para toda la red</strong>, que se
               reparten primero entre subredes y después, dentro de cada una, entre sus tres papeles.
             </p>
             <p>
@@ -256,12 +250,11 @@ export default async function BittensorPage() {
               ¿Y qué decide la parte de cada subred? La demanda de su token: cuánto TAO entra a hacer staking en
               ella. La fórmula exacta cambia a menudo. En noviembre de 2025, Taoflow la ató a las entradas netas de
               TAO; en junio de 2026 se sustituyó por otra basada en el precio medio de ese token. No te quedes con un
-              porcentaje concreto. Quédate con la idea: <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>las subredes compiten por atraer TAO, y la que lo consigue
-              cobra más emisión</Anotacion>.
+              porcentaje concreto. Quédate con la idea: <strong>las subredes compiten por atraer TAO, y la que lo consigue
+              cobra más emisión</strong>.
             </p>
             <p>
-              <SimboloEstudio tipo="asterisco" color="cielo" margen semilla={12} animar={false} />
-              Un detalle que la calculadora no puede enseñar: muchas subredes <Anotacion tipo="circle" junta animar={false}>no pagan a sus mineros</Anotacion>. A 16 de abril
+              Un detalle que la calculadora no puede enseñar: muchas subredes <strong>no pagan a sus mineros</strong>. A 16 de abril
               de 2026, 67 de las 128 <Termino slug="quema-de-tokens">quemaban</Termino> el 99 % o más del incentivo
               de minería, según datos de Taostats recogidos por FalconX. Con Taoflow les convenía: menos pago a
               mineros era menos venta de su token. Desde junio de 2026, quemar resta a la subred la misma parte de su
@@ -289,17 +282,16 @@ export default async function BittensorPage() {
               febrero de 2025 y le dio esa decisión al mercado.
             </p>
             <p>
-              Desde entonces, cada subred tiene <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={300}>su propio token, llamado alfa</Anotacion>, y un{" "}
+              Desde entonces, cada subred tiene su propio token, llamado alfa, y un{" "}
               <Termino slug="liquidity-pool">fondo de liquidez</Termino> que lo cruza con TAO. Funciona como un{" "}
               <Termino slug="amm">AMM</Termino>: si entra TAO, el alfa sube de precio; si sale, baja. Cada token
               alfa tiene, como TAO, un tope de 21 millones y su propia curva de halvings.
             </p>
             <p>
-              <SimboloEstudio tipo="exclamacion" color="naranja" margen semilla={9} />
               Aquí está la parte que más confunde. Hacer <Termino slug="staking">staking</Termino> en una subred ya
-              no es «bloquear TAO»: <Anotacion tipo="underline" color="var(--lila)" retraso={400}>es cambiarlo por el alfa de esa subred, al precio del fondo en ese momento</Anotacion>. Al
-              salir, el cambio se deshace al precio de entonces. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Puedes recuperar más TAO del que pusiste o bastante
-              menos</Anotacion>, y en un fondo pequeño el <Termino slug="slippage">slippage</Termino> de una operación grande se
+              no es «bloquear TAO»: es cambiarlo por el alfa de esa subred, al precio del fondo en ese momento. Al
+              salir, el cambio se deshace al precio de entonces. Puedes recuperar más TAO del que pusiste o bastante
+              menos, y en un fondo pequeño el <Termino slug="slippage">slippage</Termino> de una operación grande se
               nota.
             </p>
           </div>
@@ -338,9 +330,9 @@ export default async function BittensorPage() {
       >
           <div className="gbc-body">
             <p>
-              TAO copia el calendario de Bitcoin con un matiz. <Anotacion tipo="underline" color="var(--lila)" retraso={300}>El halving no se
-              activa por número de bloques, sino por cantidad emitida</Anotacion>: <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>cada vez que se emite la mitad de lo que
-              queda hasta 21 millones, la emisión por bloque se parte por dos</Anotacion>.
+              TAO copia el calendario de Bitcoin con un matiz. El halving no se
+              activa por número de bloques, sino por cantidad emitida: <strong>cada vez que se emite la mitad de lo que
+              queda hasta 21 millones, la emisión por bloque se parte por dos</strong>.
             </p>
           </div>
           <div className="gbc-tabla-caja">
@@ -348,7 +340,7 @@ export default async function BittensorPage() {
               <thead><tr><th>Tramo</th><th>Se activa al llegar a</th><th>TAO por bloque</th><th>TAO al día</th><th>Cuándo</th></tr></thead>
               <tbody>
                 <tr><td><strong>Inicio</strong></td><td>0</td><td>1</td><td>7.200</td><td>Enero de 2021</td></tr>
-                <tr><td><SimboloEstudio tipo="estrella" className="tao-tabla-estrella" semilla={8} animar={false} /><strong>1.er halving</strong></td><td>10,5 millones</td><td>0,5</td><td>3.600</td><td>15 de diciembre de 2025</td></tr>
+                <tr><td><strong>1.er halving</strong></td><td>10,5 millones</td><td>0,5</td><td>3.600</td><td>15 de diciembre de 2025</td></tr>
                 <tr><td><strong>2.º halving</strong></td><td>15,75 millones</td><td>0,25</td><td>1.800</td><td>Hacia finales de 2029 o 2030 (estimación)</td></tr>
                 <tr><td><strong>3.er halving</strong></td><td>18,375 millones</td><td>0,125</td><td>900</td><td>Años después</td></tr>
               </tbody>
@@ -374,13 +366,13 @@ export default async function BittensorPage() {
             </p>
             <p>
               Desde el 16 de diciembre hay, además, una quema. La versión 508 de la red añadió una tasa sobre los
-              fondos de liquidez de las subredes que <Anotacion tipo="underline" color="var(--menta)" grosor={2} retraso={200}>retira TAO y alfa de esos fondos y los destruye</Anotacion>. La Opentensor
+              fondos de liquidez de las subredes que retira TAO y alfa de esos fondos y los destruye. La Opentensor
               Foundation calcula que son unos 1.000 TAO al día, de modo que la oferta neta crecería unos 2.600 al día en
               lugar de 3.600. Es una estimación del proyecto. Y no adelanta los halvings: el contador de lo emitido,
               que es el que los activa, no la descuenta.
             </p>
             <p>
-              ¿Y el precio? <Anotacion tipo="underline" color="var(--coral)" retraso={300}>El halving no lo sube por sí solo.</Anotacion> El día del primero, TAO <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} animar={false} junta>cayó un 8 %</Anotacion>, según Forklog. Su
+              ¿Y el precio? El halving no lo sube por sí solo. El día del primero, TAO <strong>cayó un 8 %</strong>, según Forklog. Su
               máximo histórico sigue siendo el de marzo de 2024, 757,60 dólares; el 20 de diciembre de 2026 cotizaba a
               170,73 dólares, unos 160 €, con una capitalización de unos 2.000 millones de dólares, según CoinGecko.
             </p>
@@ -393,8 +385,8 @@ export default async function BittensorPage() {
               Otra novedad de diciembre afecta a la seguridad. El 17 de diciembre de 2026, las claves con las que los
               validadores producen y cierran bloques pasaron a{" "}
               <Termino slug="criptografia-poscuantica">firmas poscuánticas</Termino>, y la red puede activar en
-              minutos un interruptor de emergencia para proteger el resto de cuentas. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Quien tiene TAO no tiene que
-              hacer nada.</Anotacion>
+              minutos un interruptor de emergencia para proteger el resto de cuentas. <strong>Quien tiene TAO no tiene que
+              hacer nada.</strong>
             </p>
           </div>
           <GuiaCaptura archivo="/capturas/bittensor/theblock-firmas-poscuanticas.webp">
@@ -416,11 +408,11 @@ export default async function BittensorPage() {
       >
           <div className="gbc-body">
             <p>
-              <Anotacion tipo="bracket" lados="left" color="var(--azul)" relleno={[2, 6, 2, 6]} iteraciones={1}>
+
                 Para saber si Bittensor funciona hay que separar dos dineros. Uno es la emisión: TAO nuevo que la red
                 crea y reparte. El otro, lo que pagan clientes de fuera por usar lo que producen las subredes. El
                 primero lo garantiza el protocolo. El segundo es el que demostraría que la red vale algo por sí misma.
-              </Anotacion>
+
             </p>
           </div>
           <div className="tao-balanza">
@@ -437,19 +429,19 @@ export default async function BittensorPage() {
           </div>
           <div className="gbc-body" style={{ marginTop: 26 }}>
             <p>
-              Con esas dos cifras, la emisión vale <Anotacion tipo="circle" junta>unas catorce veces</Anotacion> lo que la red cobra en comisiones. No miden
+              Con esas dos cifras, la emisión vale <strong>unas catorce veces</strong> lo que la red cobra en comisiones. No miden
               exactamente lo mismo. La emisión va al precio de hoy, y una parte ni se paga: se quema. Las comisiones
               son de primavera, y los ingresos de cada subred por sus servicios van aparte; algunas los usan para
-              recomprar su propio token. Pero el orden de magnitud es claro. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={400}>Hoy a los mineros de Bittensor les paga,
-              sobre todo, la emisión.</Anotacion>
+              recomprar su propio token. Pero el orden de magnitud es claro. <strong>Hoy a los mineros de Bittensor les paga,
+              sobre todo, la emisión.</strong>
             </p>
             <p>
               Hay uso real, y conviene no negarlo. Chutes anunció en noviembre de 2025 que había superado el millón de
               dólares de ingresos en 90 días, con más de 10.000 diarios. Sus modelos se ofrecen a través de
               OpenRouter, un mercado de modelos que usan programadores de todo el mundo. Templar entrenaba modelos repartidos
               entre ordenadores de desconocidos, hasta que su equipo se marchó en abril de 2026. Pero el interés está
-              muy concentrado: a 1 de mayo de 2026, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>solo 9 subredes tenían más de 1.000 cuentas comprando o vendiendo
-              su token en una semana</Anotacion>, según FalconX.
+              muy concentrado: a 1 de mayo de 2026, solo 9 subredes tenían más de 1.000 cuentas comprando o vendiendo
+              su token en una semana, según FalconX.
             </p>
           </div>
           <GuiaCaptura archivo="/capturas/bittensor/falconx-estado-bittensor.webp">
@@ -478,11 +470,10 @@ export default async function BittensorPage() {
       >
           <div className="gbc-body">
             <p>
-              <SimboloEstudio tipo="exclamacion" color="coral" margen semilla={14} animar={false} />
               Ninguna norma española habla de Bittensor, y la Dirección General de Tributos no ha resuelto ninguna
-              consulta sobre sus tokens alfa. Así que <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>lo que sigue no es un criterio oficial</Anotacion>: es la lectura
-              prudente de la academia, aplicando las reglas generales. El problema es que <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>dTAO convierte en
-              operaciones sujetas cosas que parecen simples gestiones de staking</Anotacion>.
+              consulta sobre sus tokens alfa. Así que lo que sigue no es un criterio oficial: es la lectura
+              prudente de la academia, aplicando las reglas generales. El problema es que <strong>dTAO convierte en
+              operaciones sujetas cosas que parecen simples gestiones de staking</strong>.
             </p>
           </div>
           <div className="gbc-tabla-caja">
@@ -490,7 +481,7 @@ export default async function BittensorPage() {
               <thead><tr><th>Lo que haces</th><th>Qué es para Hacienda</th><th>Cómo se calcula</th></tr></thead>
               <tbody>
                 <tr><td><strong>Cobrar recompensas de staking</strong>, en TAO o en alfa</td><td>Rendimiento del capital mobiliario, en la base del ahorro</td><td>Valor en euros el día que las recibes, aunque no vendas</td></tr>
-                <tr><td><strong>Pasar TAO a una subred</strong></td><td><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} animar={false} junta>Permuta</Anotacion>: cambias TAO por otro criptoactivo</td><td>Ganancia o pérdida entre lo que te costó el TAO y lo que valía al cambiarlo</td></tr>
+                <tr><td><strong>Pasar TAO a una subred</strong></td><td><strong>Permuta</strong>: cambias TAO por otro criptoactivo</td><td>Ganancia o pérdida entre lo que te costó el TAO y lo que valía al cambiarlo</td></tr>
                 <tr><td><strong>Sacar alfa de una subred</strong></td><td>Otra permuta, ahora de alfa a TAO</td><td>Lo mismo, con el coste de ese alfa</td></tr>
                 <tr><td><strong>Mover tu delegación en el root</strong></td><td>Sin cambio de moneda: no parece haber permuta</td><td>Nada que declarar por el movimiento</td></tr>
               </tbody>
@@ -503,8 +494,8 @@ export default async function BittensorPage() {
           </p>
           <div className="gbc-body" style={{ marginTop: 24 }}>
             <p>
-              Un ejemplo. Compraste 10 TAO a 200 € y hoy valen 250 €. Los pasas a una subred: con ese criterio, <Anotacion tipo="underline" color="var(--lila)" retraso={300}>tienes una
-              ganancia de 500 € que declarar, aunque no hayas tocado un euro</Anotacion>. Si ese alfa luego cae a la mitad, la pérdida existe,
+              Un ejemplo. Compraste 10 TAO a 200 € y hoy valen 250 €. Los pasas a una subred: con ese criterio, tienes una
+              ganancia de 500 € que declarar, aunque no hayas tocado un euro. Si ese alfa luego cae a la mitad, la pérdida existe,
               pero solo cuenta cuando lo cambies de vuelta. Y cada recompensa que cobres se suma aparte, a precio del
               día.
             </p>
@@ -532,14 +523,13 @@ export default async function BittensorPage() {
               fue en julio de 2024.
             </p>
           </div>
-          <Postit color="coral" giro={1.5}>
-            <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
-            <div className="postit-titulo">El robo de julio de 2024, y por qué se paró la red</div>
-            <div className="postit-cuerpo">
+          <GuiaNota color="coral">
+            <div className="gbc-nota-titulo">El robo de julio de 2024, y por qué se paró la red</div>
+            <div className="gbc-nota-cuerpo">
               <p>
                 El 2 de julio de 2024 se robaron unos 32.000 TAO, cerca de 8 millones de dólares, de carteras de
-                usuarios. La blockchain no se rompió. <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>Alguien subió al repositorio público de Python una versión falsa
-                de la librería de Bittensor, la 6.12.2.</Anotacion> Llevaba un <Termino slug="malware">malware</Termino> que
+                usuarios. La blockchain no se rompió. Alguien subió al repositorio público de Python una versión falsa
+                de la librería de Bittensor, la 6.12.2. Llevaba un <Termino slug="malware">malware</Termino> que
                 enviaba la <Termino slug="clave-privada">clave privada</Termino> de quien la usaba a un servidor del
                 atacante.
               </p>
@@ -550,17 +540,15 @@ export default async function BittensorPage() {
                 recogido por The Block el 4 de julio de 2024.
               </p>
             </div>
-          </Postit>
+          </GuiaNota>
           <div className="gbc-body" style={{ marginTop: 24 }}>
-            <Llave color="coral">
             <ul>
-              <li><strong>Concentración.</strong> En abril de 2026 Covenant, el equipo detrás de tres de las quince mayores subredes, se marchó y cerró sus subredes. Sus alfas cayeron hasta un 40 % al instante y <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>TAO, un 24 % en horas</Anotacion>, según FalconX. El modo Null, además, deja la nota de una subred en manos de un solo validador.</li>
+              <li><strong>Concentración.</strong> En abril de 2026 Covenant, el equipo detrás de tres de las quince mayores subredes, se marchó y cerró sus subredes. Sus alfas cayeron hasta un 40 % al instante y TAO, un 24 % en horas, según FalconX. El modo Null, además, deja la nota de una subred en manos de un solo validador.</li>
               <li><strong>Gobernanza poco clara.</strong> Covenant alegó que el cofundador Jacob Steeves seguía mandando de hecho tras dejar la dirección de la fundación en febrero de 2026; él lo negó. Las reglas de la <Termino slug="gobernanza">gobernanza</Termino> cambian a menudo, con varias versiones de la red en una sola semana.</li>
               <li><strong>Emisión sin clientes.</strong> Si los ingresos reales no crecen, la red reparte TAO nuevo entre quienes lo venden para pagar sus servidores. Es presión vendedora diaria.</li>
               <li><strong>Doble riesgo en las subredes.</strong> El alfa suma su propia <Termino slug="volatilidad">volatilidad</Termino> a la de TAO, y en fondos pequeños la <Termino slug="liquidez">liquidez</Termino> es escasa: en mayo de 2026 solo cuatro aguantaban una compra de un millón de dólares sin que su precio se moviera más de un 2 %.</li>
-              <li><strong>Tu propia seguridad.</strong> El robo de 2024 entró por el ordenador del usuario. <Anotacion tipo="underline" color="var(--menta)" retraso={500}>Instala software solo desde la fuente oficial</Anotacion> y no guardes claves sin cifrar.</li>
+              <li><strong>Tu propia seguridad.</strong> El robo de 2024 entró por el ordenador del usuario. Instala software solo desde la fuente oficial y no guardes claves sin cifrar.</li>
             </ul>
-            </Llave>
           </div>
           <DisclaimerRiesgo variante="general" />
       </GuiaSeccion>

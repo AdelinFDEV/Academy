@@ -5,16 +5,15 @@ import type { YouTubeVideo } from "@/lib/youtube";
 import "./videos-inicio.css";
 
 /**
- * Los vídeos del canal en la portada para quien entra SIN sesión, en el
- * ordenador (24-12-2026, rama rediseno-conversion; boceto «La lista», elegido
+ * Los vídeos del canal en la portada para quien entra SIN sesión
+ * (24-12-2026, rama rediseno-conversion; boceto «La lista», elegido
  * por el admin entre cuatro). El último en grande y los cuatro anteriores al
  * lado, todos con la misma lectura que los cursos: tema, gancho, línea y datos.
  *
  * Todo son enlaces a YouTube: no se incrusta ningún reproductor, así que no se
  * carga nada de Google con cookies hasta que el visitante pulsa.
  *
- * De momento SOLO se ve en el ordenador (videos-inicio.css): por debajo de
- * 1024 px, y con sesión, sigue saliendo YouTubeLatest.
+ * Con sesión sale YouTubeLatest.
  */
 
 /**

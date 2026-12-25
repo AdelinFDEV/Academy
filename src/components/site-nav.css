@@ -1,20 +1,10 @@
-/* La barra de arriba (SiteNav.tsx y lo que cuelga de ella: NavPrincipal,
-   NavForo, NavSaludo, el botón del menú y el altavoz). Estilo «Cuaderno de
-   estudio» desde el 17-11-2026: una tira de papel que cuelga sobre el fondo
-   lavanda, con su canto, la marca en la letra de titulares y cada enlace con el color de su
-   sección (ESTILO.md). Referencia: disenos/version-o-equilibrio.html.
+/* La barra de arriba, la misma en toda la web (SiteNav.tsx; 24-12-2026, rama
+   rediseno-conversion): azul noche, los enlaces en texto y los controles como
+   iconos sueltos. Sin cajas ni contornos. La usa también error.tsx. El menú a
+   pantalla completa tiene su propio archivo: menu-indice.css.
 
-   Vivió en globals.css hasta ese día. Lo importan SiteNav, LegalShell y
-   error.tsx (las páginas legales y la de error llevan la misma tira, solo con
-   la marca y el altavoz). El menú a pantalla completa tiene su propio
-   archivo: menu-movil.css.
-
-   NO se queda pegada arriba al hacer scroll (repaso del 17-11-2026: el admin
-   rechazó las barras ancladas). Solo con el menú abierto pasa a `fixed`,
-   porque entonces es la cabecera de una ventana modal: la marca, el altavoz y
-   el botón de cerrar tienen que verse aunque la página esté desplazada. */
-
-/* ── La tira ──────────────────────────────────────────────────────────────── */
+   NO se queda pegada arriba al hacer scroll (el admin rechazó las barras
+   ancladas). Solo con el menú abierto, porque entonces es su cabecera. */
 
 .blog-nav {
   position: relative;
@@ -23,47 +13,35 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem;
-  /* Alto FIJO, no derivado del contenido: el menú abierto (menu-movil.css)
-     deja su hueco exacto debajo. El valor está en :root (globals.css). */
+  /* Alto FIJO: el menú abierto (menu-indice.css) deja su hueco exacto debajo.
+     El valor está en :root (globals.css). */
   height: var(--nav-h);
   padding: 0 clamp(1rem, 2.4vw, 2rem);
-  /* Recta, sin esquinas redondeadas (pedido por el admin el 30-11-2026). */
-  border-radius: 0;
-  background: var(--papel);
-  color: var(--tinta);
+  background: #1d1b33;
+  color: #fff;
   font-family: var(--letra-texto);
-  color-scheme: light;
-  box-shadow:
-    0 4px 0 var(--gris-o),
-    0 16px 30px -22px rgba(29, 27, 51, 0.5);
+  color-scheme: dark;
 }
 
-/* Con el menú abierto (BlogMobileMenu), la tira se queda arriba sobre la
-   ventana del menú, esté donde esté la página: el scroll está bloqueado, así
-   que el hueco que deja en el flujo queda tapado por el propio menú. */
-.blog-nav:has(.btn-hamburger.open) {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-}
+/* Con el menú abierto (BlogMobileMenu), si la página estaba algo desplazada,
+   la barra baja lo mismo (`--mm-bajada`) para quedar arriba. Sigue ocupando su
+   sitio, así que nada de lo de detrás se mueve. */
+.blog-nav:has(.btn-hamburger.open) { top: var(--mm-bajada, 0px); }
 
-/* La marca: «Adelin» en tinta y «BTC» en naranja, en la letra de los
-   titulares. Se ladea un poco al pasar el ratón, como una pegatina. */
+.blog-nav a:focus-visible,
+.blog-nav button:focus-visible { outline-color: var(--amarillo); }
+
+/* ── La marca ── El logo mide según esta letra (globals.css, `.marca-logo`). */
 .blog-brand {
   position: relative;
   z-index: 500;
   justify-self: start;
   display: inline-flex;
-  align-items: baseline;
-  font-family: var(--letra-titular);
+  align-items: center;
   font-size: 1.7rem;
-  font-weight: 800;
   line-height: 1;
   letter-spacing: -0.025em;
-  color: var(--tinta);
   text-decoration: none;
-  white-space: nowrap;
   transition: transform 0.26s cubic-bezier(0.34, 1.8, 0.5, 1);
 }
 
@@ -71,1499 +49,281 @@
   .blog-brand:hover { transform: rotate(-3deg) scale(1.03); }
 }
 
-.blog-brand:focus-visible {
-  outline: 3px solid var(--azul);
-  outline-offset: 4px;
+.blog-brand:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 4px; border-radius: 8px; }
+
+/* ── Los enlaces (NavEnlaces.tsx) ── */
+.blog-nav-center { display: flex; grid-column: 2; align-items: center; justify-self: center; }
+
+.nav-enlace {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 1.05rem;
   border-radius: 8px;
-}
-
-.blog-nav-center {
-  grid-column: 2;
-  justify-self: center;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-/* Tercera columna: redes, altavoz, cuenta y el menú. Ocupa el alto de la barra
-   para que el desplegable del nombre cuelgue desde su borde inferior. */
-.blog-nav-end {
-  grid-column: 3;
-  justify-self: end;
-  align-self: stretch;
-  display: flex;
-  align-items: center;
-  /* El mismo hueco entre todas las teclas de la barra (8 px), también entre
-     grupos: antes iban de 4 a 15 px sin criterio (repaso del 17-11-2026). */
-  gap: 8px;
-}
-
-/* ── Las tres piezas de pago (NavPrincipal.tsx) ────────────────────────────
-   Una bandeja lavanda donde descansan; la de la página en la que estás es una
-   tecla de su color, con su canto. La ficha de su tono suave se desliza
-   (framer-motion) hasta la que tiene el ratón encima. */
-
-/* --t, el texto sobre la base: tinta sobre menta (contraste), blanco en el resto. */
-/* En la barra, Cursos (lila) y el Diario (azul) se separan un poco más que en
-   el resto de la web: son tonos vecinos y, sobre la cápsula lavanda, se
-   confundían (pedido por el admin el 17-11-2026). Cursos tira hacia un violeta
-   rosado y el Diario hacia el cielo; siguen siendo su color de sección. */
-.nav-tono--azul {
-  --c: color-mix(in srgb, var(--azul) 55%, var(--cielo));
-  --o: color-mix(in srgb, var(--azul-o) 70%, var(--cielo-o));
-  --s: color-mix(in srgb, color-mix(in srgb, var(--azul) 55%, var(--cielo)) 18%, var(--papel));
-  --t: #fff;
-}
-.nav-tono--menta { --c: var(--menta); --o: var(--menta-o); --s: var(--menta-s); --t: var(--tinta); }
-.nav-tono--lila {
-  --c: color-mix(in srgb, var(--lila) 40%, var(--coral));
-  --o: color-mix(in srgb, var(--lila-o) 46%, var(--coral-o));
-  --s: color-mix(in srgb, color-mix(in srgb, var(--lila) 40%, var(--coral)) 25%, var(--papel));
-  --t: #fff;
-}
-
-.nav-principal {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin: 0;
-  /* 52 px de alto: más aire arriba y abajo (pedido por el admin el
-     17-11-2026). Queda centrada con las teclas de la barra (46 px con su
-     canto). Abajo, sitio para el canto de 4 px de las piezas. */
-  padding: 5px 9px 9px;
-  list-style: none;
-  border-radius: 20px;
-  /* Más ancha y en lavanda (elegido por el admin el 17-11-2026, opción C):
-     antes era el mismo lavanda que el fondo de la página y apenas se veía.
-     Un borde fino de su tono la dibuja como una bandeja. */
-  background: color-mix(in srgb, var(--lila) 14%, var(--papel));
-  box-shadow:
-    inset 0 0 0 2px color-mix(in srgb, var(--lila) 32%, var(--papel)),
-    inset 0 3px 0 rgba(29, 27, 51, 0.05);
-}
-
-.nav-principal > li {
-  display: flex;
-  align-items: center;
-}
-
-.nav-principal-enlace {
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  height: 38px;
-  padding: 0 0.95rem 0 0.4rem;
-  border-radius: 13px;
-  font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: -0.005em;
-  white-space: nowrap;
-  text-decoration: none;
-  /* En reposo cada pieza ya lleva su color: papel de su tono suave y el
-     texto en su lateral (contraste AA, ESTILO.md). Pedido por el admin el
-     17-11-2026: que la barra no se vea toda igual. */
-  background: var(--s);
-  color: var(--o);
-  /* Un canto fino de su color: como todo botón de la web, es una tecla
-     (ESTILO.md). Eran las únicas de la barra sin él (repaso del 17-11-2026). */
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.55),
-    0 4px 0 color-mix(in srgb, var(--c) 45%, var(--s));
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    color 0.2s ease,
-    transform 0.26s cubic-bezier(0.34, 1.8, 0.5, 1),
-    box-shadow 0.26s cubic-bezier(0.34, 1.8, 0.5, 1);
-}
-
-.nav-principal-enlace:hover,
-.nav-principal-enlace:focus-visible {
-  outline: none;
-}
-
-.nav-principal-enlace:focus-visible {
-  box-shadow: 0 0 0 3px var(--azul);
-}
-
-/* La ficha que se desliza: su tono, un punto más vivo, con un canto fino. */
-.nav-principal-ficha {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: color-mix(in srgb, var(--c) 22%, var(--s));
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 55%, transparent);
-}
-
-/* Donde estás: la tecla de su color. */
-.nav-principal-enlace.is-activo {
-  background: var(--c);
-  color: var(--t);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.3),
-    0 4px 0 var(--o);
-}
-
-.nav-principal-enlace:active {
-  transform: translateY(4px);
-  box-shadow: inset 0 3px 5px rgba(29, 27, 51, 0.1), 0 0 0 transparent;
-  transition-duration: 0.06s;
-}
-
-.nav-principal-enlace.is-activo:active {
-  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.2), 0 1px 0 var(--o);
-}
-
-.nav-principal-icono {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
-  background: var(--papel);
-  color: var(--o);
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--c) 35%, transparent);
-  transition: transform 0.3s cubic-bezier(0.34, 1.8, 0.5, 1), background 0.2s ease;
-}
-
-.nav-principal-enlace:hover .nav-principal-icono,
-.nav-principal-enlace:focus-visible .nav-principal-icono {
-  transform: rotate(-8deg) scale(1.06);
-}
-
-.nav-principal-enlace.is-activo .nav-principal-icono {
-  background: rgba(255, 255, 255, 0.24);
-  color: var(--t);
-  box-shadow: none;
-}
-
-/* ── El foro (NavForo.tsx) ────────────────────────────────────────────────
-   Fuera de la bandeja y distinto de las piezas: es donde está la gente. Una
-   tecla blanca con tres caras y un punto que late; el coral, el color del
-   foro, entra al pasar el ratón, y dentro del foro la tecla es coral. */
-
-.nav-foro {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  height: 42px;
-  margin-bottom: 4px;
-  padding: 0 1rem 0 8px;
-  border: 2px solid var(--coral-s);
-  border-radius: 14px;
-  background: var(--coral-s);
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--coral) 45%, var(--coral-s));
-  font-size: 0.9rem;
-  font-weight: 800;
-  white-space: nowrap;
-  text-decoration: none;
-  color: var(--coral-o);
-  outline: none;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    transform 0.26s cubic-bezier(0.34, 1.8, 0.5, 1),
-    box-shadow 0.26s cubic-bezier(0.34, 1.8, 0.5, 1),
-    background 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.nav-foro-caras {
-  display: inline-flex;
-  align-items: center;
-}
-
-.nav-foro-cara.avatar-usuario {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--coral-s);
-  animation: nav-foro-turno 3.6s ease-in-out infinite;
-  transition: margin 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
-}
-
-.nav-foro-cara + .nav-foro-cara { margin-left: -8px; }
-.nav-foro-cara:nth-child(2) { animation-delay: 0.4s; }
-.nav-foro-cara:nth-child(3) { animation-delay: 0.8s; }
-
-@keyframes nav-foro-turno {
-  0%, 70%, 100% { transform: translateY(0); }
-  35% { transform: translateY(-2px); }
-}
-
-/* El bocadillo de diálogo (17-11-2026, en lugar del punto que latía): de vez
-   en cuando se mece y da un saltito, como una conversación en marcha. */
-.nav-foro-bocadillo {
-  flex: none;
-  color: var(--coral);
-  transform-origin: 30% 90%;
-  animation: nav-foro-bocadillo 4.2s ease-in-out infinite;
-}
-
-@keyframes nav-foro-bocadillo {
-  0%, 72%, 100% { transform: none; }
-  78% { transform: translateY(-2px) rotate(-12deg); }
-  86% { transform: translateY(0) rotate(8deg); }
-  93% { transform: rotate(-3deg); }
-}
-
-.nav-foro:hover,
-.nav-foro:focus-visible {
-  border-color: color-mix(in srgb, var(--coral) 22%, var(--coral-s));
-  background: color-mix(in srgb, var(--coral) 22%, var(--coral-s));
-  box-shadow: 0 4px 0 var(--coral);
-}
-
-.nav-foro:hover .nav-foro-cara.avatar-usuario,
-.nav-foro:focus-visible .nav-foro-cara.avatar-usuario {
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--coral) 22%, var(--coral-s));
-}
-
-.nav-foro:hover .nav-foro-cara + .nav-foro-cara,
-.nav-foro:focus-visible .nav-foro-cara + .nav-foro-cara { margin-left: -4px; }
-
-.nav-foro:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; }
-
-.nav-foro:active {
-  transform: translateY(4px);
-  box-shadow: 0 0 0 var(--coral);
-  transition-duration: 0.06s;
-}
-
-/* Dentro del foro: la tecla coral. */
-.nav-foro.is-activo {
-  border-color: var(--coral);
-  background: var(--coral);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 4px 0 var(--coral-o);
   color: #fff;
+  font-size: 1.02rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.15s;
 }
 
-.nav-foro.is-activo .nav-foro-cara.avatar-usuario { box-shadow: 0 0 0 2px var(--coral); }
-.nav-foro.is-activo .nav-foro-bocadillo { color: #fff; animation: none; }
+.nav-enlace:hover { background: rgba(255, 255, 255, 0.1); }
 
-/* El foro en la barra del móvil (NavForoMovil): una tecla coral, solo por
-   debajo de 1280 px, donde el de escritorio se esconde, y solo con sesión. */
-.nav-foro--movil { display: none; }
+/* La sección en la que estás. */
+.nav-enlace[aria-current] { color: var(--amarillo); }
 
-/* El foro en el móvil: el mismo botón de las tres caras, más compacto para
-   caber entre la marca y tu foto (17-11-2026). */
-.nav-foro.nav-foro--movil {
-  gap: 0.35rem;
-  height: 34px;
-  margin-bottom: 3px;
-  padding: 0 0.55rem 0 5px;
-  border-width: 1.5px;
-  border-radius: 11px;
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--coral) 45%, var(--coral-s));
-  font-size: 0.78rem;
-}
+.nav-enlace:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 0; }
 
-.nav-foro--movil .nav-foro-bocadillo { width: 15px; height: 15px; }
+/* La barrita que separa el foro, siempre el último. */
+.nav-separador { flex: none; width: 2px; height: 22px; margin: 0 0.4rem; border-radius: 2px; background: currentColor; opacity: 0.4; }
 
-.nav-foro--movil .nav-foro-cara.avatar-usuario { width: 19px; height: 19px; }
-.nav-foro--movil .nav-foro-cara + .nav-foro-cara { margin-left: -8px; }
+/* ── Los controles de la derecha ── */
+.blog-nav-end { display: flex; grid-column: 3; align-items: center; align-self: stretch; justify-self: end; gap: 8px; }
 
-/* En los teléfonos más estrechos (360 px o menos), sin el bocadillo: así la
-   fila cabe entera. */
-@media (max-width: 360px) {
-  .nav-foro--movil .nav-foro-bocadillo { display: none; }
-  .nav-foro.nav-foro--movil { padding-right: 0.65rem; }
-}
+.nav-redes { display: flex; align-items: center; gap: 0.5rem; }
 
-/* ── Las redes: Instagram (mensaje directo) y YouTube (el canal) ────────────
-   Dos teclas blancas gemelas con el icono en su color de marca. Se ven donde
-   hay sitio: entre 900 y 1279 px (sin las piezas en el centro) y desde 1440.
-   En medio, y en el móvil, viven en el menú. */
+.nav-sonido { display: flex; }
 
-.nav-redes {
-  display: none;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-/* Cada tecla de la derecha, su tono pastel (pedido por el admin el
-   17-11-2026: que no se vea todo igual). El canto es su color a medias, para
-   que siga leyéndose como tecla sin gritar. Las redes conservan el icono en
-   su color de marca: Instagram sobre lila (su degradado tira a morado) y
-   YouTube sobre amarillo, para no confundirse con el coral del foro. */
-.blog-nav .tecla.nav-red--instagram {
-  --c: var(--lila-s);
-  --o: color-mix(in srgb, var(--lila) 45%, var(--lila-s));
-  --t: #d62976;
-}
-.blog-nav .tecla.nav-red--youtube {
-  --c: var(--amarillo-s);
-  --o: color-mix(in srgb, var(--amarillo) 70%, var(--amarillo-s));
-  --t: #e01b1b;
-}
-
-@media (min-width: 900px) and (max-width: 1279px), (min-width: 1440px) {
-  .nav-redes { display: inline-flex; }
-}
-
-/* ── El altavoz: una etiqueta que cuelga de la barra ─────────────────────
-   Pedido por el admin el 17-11-2026: fuera de la fila de botones, colgando
-   por debajo de la marca, como la etiqueta de un cuaderno atada con un
-   cordel. Se mece despacio todo el rato y, al pulsarlo, da un balanceo de
-   péndulo que se apaga solo (`is-meciendo`, lo pone InterruptorSonido).
-   Sigue siempre a la vista: también con el menú abierto, encima de su hoja
-   (z-index 500, por encima de .mm). Libera además un hueco en la fila de la
-   derecha, que en el móvil es justo lo que faltaba. */
-/* La barra reserva debajo el hueco donde cuelga la etiqueta (cordel +
-   etiqueta + canto): así no tapa nada de la página, que empieza debajo. Con el
-   menú abierto la barra es fija y el hueco lo deja la propia hoja. */
-.blog-nav:has(.nav-sonido) { margin-bottom: 56px; }
-.blog-nav:has(.btn-hamburger.open) { margin-bottom: 0; }
-
-.nav-sonido {
-  /* Largo y grueso lo bastante para leerse como un cordel del que cuelga
-     (con 8 px y 2 de grosor apenas asomaba un punto, repaso del 17-11-2026). */
-  --cordel: 16px;
-  position: absolute;
-  top: 100%;
-  left: calc(clamp(1rem, 2.4vw, 2rem) + 18px);
-  z-index: 500;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  /* El cordel sale de debajo del canto de la barra (4 px). */
-  padding-top: calc(var(--cordel) + 4px);
-  transform-origin: 50% 0;
-  animation: nav-sonido-vaiven 6s ease-in-out infinite;
-}
-
-/* La cuerda: trenzada, color yute, colgando directamente del borde de la
-   barra hasta la etiqueta, sin argolla ni puntos (el admin la quiso así,
-   17-11-2026), por donde entra (pedido por el admin el
-   17-11-2026: el cordel liso no le convencía). Va por encima de la etiqueta
-   para que se vea entrar en el ojal. El trenzado son franjas en diagonal de
-   dos tonos de yute, con un brillo a un lado y sombra al otro para que tenga
-   volumen. */
-.nav-sonido::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 1;
-  width: 4px;
-  height: calc(var(--cordel) + 9px);
-  border-radius: 3px;
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.35), transparent 45%, rgba(74, 46, 18, 0.28)),
-    repeating-linear-gradient(-58deg, #dcb88d 0 2.5px, #b58654 2.5px 4.5px);
-  box-shadow: 0 1px 1px rgba(74, 46, 18, 0.25);
-  transform: translateX(-50%);
-}
-
-
-/* La etiqueta, con el ojal por donde pasa el cordel. Su color dice el estado
-   (pedido por el admin el 17-11-2026: que se vea con claridad):
-    · encendido → naranja pastel, y las ondas del altavoz laten;
-    · apagado → gris, el altavoz tachado y la etiqueta quieta (el silencio no
-      se mueve). El estado lo da `aria-pressed` («Silenciar» pulsado). */
-.nav-sonido .tecla--blanca {
-  /* Un punto más vivo que el naranja suave de la paleta: sobre el fondo
-     lavanda, el suave se quedaba pálido y costaba verlo. */
-  --c: color-mix(in srgb, var(--naranja) 30%, var(--naranja-s));
-  --o: color-mix(in srgb, var(--naranja) 70%, var(--naranja-s));
-  --t: var(--naranja-o);
-  --r: 12px 12px 14px 14px;
-  width: 40px;
-  height: 42px;
-  padding-top: 7px;
-  transition:
-    transform 0.3s cubic-bezier(0.34, 1.8, 0.5, 1),
-    scale 0.3s cubic-bezier(0.34, 2.2, 0.5, 1),
-    box-shadow 0.3s cubic-bezier(0.34, 1.8, 0.5, 1),
-    background-color 0.25s ease,
-    color 0.25s ease,
-    filter 0.15s ease;
-}
-
-.nav-sonido .tecla--blanca[aria-pressed="true"] {
-  --c: var(--gris);
-  --o: var(--gris-o);
-  --t: var(--tinta-3);
-}
-
-
-/* Las dos ondas del altavoz (Volume2: el 2.º y el 3.º trazo) laten por turnos. */
-.nav-sonido .tecla[aria-pressed="false"] svg path:nth-child(2),
-.nav-sonido .tecla[aria-pressed="false"] svg path:nth-child(3) {
-  animation: nav-sonido-onda 1.6s ease-in-out infinite;
-}
-
-.nav-sonido .tecla[aria-pressed="false"] svg path:nth-child(3) { animation-delay: 0.25s; }
-
-@keyframes nav-sonido-onda {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-
-/* Apagado: quieta. */
-.nav-sonido:has(.tecla[aria-pressed="true"]) { animation: none; }
-
-.nav-sonido .tecla--blanca svg { width: 18px; height: 18px; }
-
-/* En el móvil la etiqueta solo cuelga en la portada, y nunca con el menú
-   abierto: entonces el altavoz está dentro del menú (pedido por el admin el
-   17-11-2026). Sin ella, la barra no reserva su hueco. SonidoColgante marca
-   la de la portada con `es-portada`. */
-@media (max-width: 899px) {
-  .nav-sonido:not(.es-portada) { display: none; }
-
-  .blog-nav:has(.nav-sonido:not(.es-portada)) { margin-bottom: 0; }
-
-  /* Con el menú abierto, la etiqueta se recoge: sube hacia la barra, como si
-     se enrollara su cuerda, y se desvanece (0,25 s). Al cerrar, espera a que
-     la persiana termine de subir (0,65 s, menu-movil.css) y baja colgando con
-     un rebote, como si se soltara. Antes reaparecía de golpe y se cruzaba con
-     la animación del menú (avisado por el admin el 17-11-2026). Se anima con
-     `translate` y `scale`, que no pisan el `rotate` del vaivén. */
-  .nav-sonido.es-portada {
-    transition:
-      translate 0.55s cubic-bezier(0.34, 1.7, 0.5, 1) 0.68s,
-      scale 0.55s cubic-bezier(0.34, 1.7, 0.5, 1) 0.68s,
-      opacity 0.2s ease 0.68s,
-      visibility 0s linear 0.68s;
-  }
-
-  .blog-nav:has(.btn-hamburger.open) .nav-sonido.es-portada {
-    translate: 0 -34px;
-    scale: 0.6;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition:
-      translate 0.25s cubic-bezier(0.55, 0, 0.75, 0.2),
-      scale 0.25s cubic-bezier(0.55, 0, 0.75, 0.2),
-      opacity 0.22s ease,
-      visibility 0s linear 0.25s;
-  }
-}
-
-@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
-  .nav-sonido.es-portada,
-  .blog-nav:has(.btn-hamburger.open) .nav-sonido.es-portada { transition: none; }
-}
-
-@keyframes nav-sonido-vaiven {
-  0%, 100% { rotate: -2.5deg; }
-  50% { rotate: 2.5deg; }
-}
-
-/* Al pulsarlo: un balanceo de péndulo que se va apagando (también al
-   apagarlo: es el último movimiento antes de quedarse quieta). */
-.nav-sonido.is-meciendo,
-.nav-sonido.is-meciendo:has(.tecla[aria-pressed="true"]) { animation: nav-sonido-pendulo 1.3s cubic-bezier(0.25, 0.1, 0.25, 1) both; }
-
-@keyframes nav-sonido-pendulo {
-  0% { rotate: 0deg; }
-  14% { rotate: 16deg; }
-  32% { rotate: -11deg; }
-  50% { rotate: 7deg; }
-  66% { rotate: -4deg; }
-  82% { rotate: 2deg; }
-  100% { rotate: 0deg; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-sonido,
-  .nav-sonido.is-meciendo,
-  .nav-sonido.is-meciendo:has(.tecla[aria-pressed="true"]),
-  .nav-sonido .tecla svg path { animation: none; }
-}
-
-/* El menú, en menta mientras está cerrado; abierto es la tecla tinta. */
-.blog-nav .btn-hamburger.tecla--blanca {
-  --c: var(--menta-s);
-  --o: color-mix(in srgb, var(--menta) 50%, var(--menta-s));
-  --t: var(--menta-o);
-}
-
-/* ── Visitante sin cuenta: entrar o registrarse ────────────────────────────
-   Los dos a la vista, también en el teléfono (desde el 07-09-2026): «Entrar»
-   en blanco, «Registrarse» en naranja. */
-
-.nav-acceso {
+/* Los iconos: las redes, el altavoz y el menú. */
+.nav-icono,
+.blog-nav-end .tecla.tecla--icono {
+  --h: 0px;
+  --t: #fff;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  /* Sin esto, un centro que crezca podría partir el texto en dos líneas. */
-  flex-shrink: 0;
-}
-
-/* ── El botón del menú (BlogMobileMenu.tsx) ──────────────────────────────── */
-
-.btn-hamburger {
-  position: relative;
-  z-index: 500;
-}
-
-.hamburger-lines {
-  display: flex;
-  flex-direction: column;
   justify-content: center;
-  gap: 4px;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  transform: none;
+  transition: background-color 0.18s;
 }
 
-.hamburger-lines span {
-  display: block;
-  width: 18px;
-  height: 2.5px;
-  border-radius: 2px;
-  background: currentColor;
-  transform-origin: center;
-  transition:
-    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
-    opacity 0.2s ease,
-    width 0.2s ease;
+.nav-icono:hover,
+.blog-nav-end .tecla.tecla--icono:hover { background: rgba(255, 255, 255, 0.14); }
+
+.nav-icono:active,
+.blog-nav-end .tecla.tecla--icono:active { background: rgba(255, 255, 255, 0.24); }
+
+.nav-icono:focus-visible,
+.blog-nav-end .tecla.tecla--icono:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 0; }
+
+.nav-icono svg,
+.blog-nav-end .tecla--icono svg { width: 20px; height: 20px; }
+
+/* Las teclas de la barra y de su menú: solo su canto, sin sombra difusa. */
+.blog-nav .tecla { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 var(--h) 0 var(--o); }
+
+@media (hover: hover) {
+  .blog-nav .tecla:hover { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 calc(var(--h) - 2px) 0 var(--o); }
 }
 
-/* La línea de en medio, más corta: un detalle que la distingue de un icono
-   genérico. */
-.hamburger-lines span:nth-child(2) {
-  width: 12px;
-  margin-left: auto;
-}
+.blog-nav .tecla:active,
+.blog-nav .tecla.is-pulsada { box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.18), 0 0 0 var(--o); }
 
-.btn-hamburger.open .hamburger-lines span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-.btn-hamburger.open .hamburger-lines span:nth-child(2) { opacity: 0; width: 0; }
-.btn-hamburger.open .hamburger-lines span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
-/* ── La tarjeta de quien ha iniciado sesión (NavSaludo.tsx) ─────────────────
-   Una tecla blanca con la moneda, el nombre de pila y el plan. Ocupa el alto
-   de la barra para que el desplegable cuelgue desde su borde inferior. */
-
-.nav-saludo-wrap {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  align-self: stretch;
-}
-
-.tecla.nav-saludo {
-  gap: 0.6rem;
-  height: 44px;
-  padding: 0 0.75rem 0 5px;
+/* «Entrar», para quien no tiene sesión. */
+.blog-nav .tecla.nav-entrar {
+  --h: 3px;
+  min-height: 40px;
+  margin: 0 0.5rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 10px;
+  font-size: 0.98rem;
+  font-weight: 800;
   letter-spacing: 0;
   text-transform: none;
 }
 
-/* ── Las teclas de la barra, con el grosor del foro ──
-   Pedido por el admin el 17-11-2026: las de la derecha (redes, altavoz,
-   Entrar, Registrarse, tu tarjeta y el menú) se veían más gruesas que el
-   botón del foro. Ahora todas tienen su canto de 4 px y su alto de 42 px. */
-.blog-nav .tecla { --h: 4px; }
+/* ── El botón del menú (BlogMobileMenu.tsx) ── */
+.btn-hamburger { z-index: 500; }
 
-/* Y la misma PROFUNDIDAD que el foro: solo su canto, sin la sombra difusa que
-   las teclas llevan en el resto de la web. Con ella, las de la derecha
-   parecían flotar más que el foro y que las piezas del centro (repaso del
-   17-11-2026). Se hunden igual que siempre. */
-.blog-nav .tecla {
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.35),
-    0 var(--h) 0 var(--o);
+.hamburger-lines { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+
+.hamburger-lines span {
+  display: block;
+  width: 20px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease, width 0.2s ease;
 }
 
-@media (hover: hover) {
-  .blog-nav .tecla:hover {
-    box-shadow:
-      inset 0 2px 0 rgba(255, 255, 255, 0.35),
-      0 calc(var(--h) - 2px) 0 var(--o);
-  }
-}
+.btn-hamburger.open .hamburger-lines span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.btn-hamburger.open .hamburger-lines span:nth-child(2) { width: 0; opacity: 0; }
+.btn-hamburger.open .hamburger-lines span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-.blog-nav .tecla:active,
-.blog-nav .tecla.is-pulsada {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 4px 8px rgba(0, 0, 0, 0.18),
-    0 0 0 var(--o);
-}
+/* ── Tu cuenta (NavSaludo.tsx) ── La foto y el nombre; al pulsar, tus páginas. */
+.nav-saludo-wrap { position: relative; display: flex; align-items: center; align-self: stretch; }
 
-@media (min-width: 601px) {
-  /* 36 px (antes 42): teclas más pequeñas para que la barra respire
-     (pedido por el admin el 30-11-2026). */
-  .blog-nav .tecla--peq:not(.tecla--icono) { min-height: 36px; padding-block: 6px; font-size: 12.5px; }
-  .blog-nav .tecla--icono.tecla--peq,
-  .blog-nav .tecla.nav-saludo { height: 36px; }
-  .blog-nav .tecla--icono.tecla--peq { width: 36px; }
-  .blog-nav .tecla--icono svg { width: 16px; height: 16px; }
-
-  /* Tu foto, a la medida de la tecla de 36 px: con 34 px no cabía dentro
-     (36 menos los 2 px del borde por arriba y por abajo) y quedaba cortada
-     (30-11-2026). */
-  .blog-nav .tecla.nav-saludo { gap: 0.5rem; padding-left: 4px; }
-  .blog-nav .nav-saludo-avatar { width: 26px; height: 26px; border-radius: 8px; }
-  .blog-nav .nav-saludo-corona { top: -7px; right: -7px; width: 15px; height: 15px; }
-  .blog-nav .nav-saludo-corona svg { width: 9px; height: 9px; }
-  .nav-saludo-nombre { font-size: 0.84rem; }
-  .nav-saludo-plan { font-size: 0.6rem; }
-}
-
-/* Tu tarjeta, en naranja suave: el color de la marca. */
-.blog-nav .tecla--blanca.nav-saludo {
-  --c: var(--naranja-s);
-  --o: color-mix(in srgb, var(--naranja) 45%, var(--naranja-s));
-}
-
-/* La moneda: la inicial (o la foto) en un cuadrado redondeado naranja. */
-.nav-saludo-avatar {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--papel);
-  font-family: var(--letra-titular);
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--naranja-o);
-}
-
-/* La foto de perfil (`AvatarUsuario`) llena la moneda y hereda sus esquinas. */
-.nav-saludo-foto {
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-}
-
-/* La cara, centrada también en pequeño. */
-.nav-saludo-foto .avatar-usuario-img { object-position: center 30%; }
-
-/* La coronita de Premium y Admin, en la esquina de la moneda. */
-.nav-saludo-corona {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  display: grid;
-  place-items: center;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: var(--naranja);
-  color: #fff;
-  box-shadow: 0 0 0 2px var(--naranja-s);
-}
-
-.nav-saludo-texto {
+.nav-saludo {
   display: flex;
-  flex-direction: column;
-  gap: 0.12rem;
-  line-height: 1.15;
-  text-align: left;
+  align-items: center;
+  gap: 0.55rem;
+  height: 40px;
+  padding: 0 0.6rem 0 0.4rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font: 700 1rem/1 var(--letra-texto);
+  cursor: var(--puntero-mano, pointer);
+  transition: background-color 0.18s;
 }
 
-.nav-saludo-nombre {
-  /* 14ch y no 11: un nombre de pila como "Maximiliano" se cortaba. */
-  max-width: 14ch;
-  overflow: hidden;
+.nav-saludo:hover,
+.nav-saludo[aria-expanded="true"] { background: rgba(255, 255, 255, 0.14); }
+
+.nav-saludo:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 0; }
+
+.nav-saludo-foto.avatar-usuario {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
   font-size: 0.9rem;
-  font-weight: 800;
-  color: var(--tinta);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.nav-saludo-plan {
-  font-size: 0.64rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--tinta-2);
-}
+/* Sin foto elegida, la inicial. */
+.nav-saludo-foto.avatar-usuario:not(.is-variante) { background: var(--amarillo); color: var(--tinta); font-weight: 800; }
 
-.nav-saludo.is-premium .nav-saludo-plan { color: var(--naranja-o); }
+.nav-saludo-nombre { max-width: 14ch; overflow: hidden; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
 
-.nav-saludo-flecha {
-  color: var(--naranja-o);
-  transition: transform 0.3s cubic-bezier(0.34, 1.8, 0.5, 1);
-}
+.nav-saludo-flecha { flex: none; transition: rotate 0.2s; }
+.nav-saludo[aria-expanded="true"] .nav-saludo-flecha { rotate: 180deg; }
 
-.nav-saludo.is-abierto .nav-saludo-flecha { transform: rotate(180deg); }
-
-/* En estrecho queda solo la moneda: el texto empujaría al menú fuera de la
-   barra, pero el acceso al panel tiene que seguir estando. */
-@media (max-width: 1023px) {
-  .nav-saludo-texto,
-  .nav-saludo-flecha { display: none; }
-  .tecla.nav-saludo { width: 44px; padding: 0; }
-}
-
-/* ── El desplegable: una hoja de papel ── */
-
-/* ── El desplegable: una ficha de alumno ──────────────────────────────────
-   Rehecho el 17-11-2026 (pedido por el admin: mejorar la animación y el
-   diseño para que encaje con la web). Una ficha de papel que baja desde tu
-   tarjeta, con un pico que apunta a ella:
-    · cabecera naranja suave, el color de tu tarjeta, con un saludo a mano;
-    · filas como las del menú grande: icono de su color (dashboard cielo,
-      perfil menta, cerrar sesión coral) y una flecha que asoma al pasar;
-    · se despliega como una hoja que cae (giro en X desde arriba, con muelle),
-      las filas entran una tras otra y los iconos saltan; al cerrar se pliega
-      hacia arriba (`is-cerrando`, NavSaludo la mantiene 0,22 s). */
 .nav-saludo-menu {
   position: absolute;
-  top: calc(100% + 0.75rem);
+  top: calc(100% - 8px);
   right: 0;
   z-index: 500;
-  width: 272px;
-  padding: 0 0.55rem 0.55rem;
-  border-radius: 22px;
-  background: var(--papel);
-  color: var(--tinta);
-  box-shadow:
-    0 0 0 2px var(--gris),
-    0 6px 0 var(--gris-o),
-    0 28px 44px -24px rgba(29, 27, 51, 0.5);
-  transform-origin: calc(100% - 34px) -10px;
-  animation: nav-saludo-desplegar 0.46s cubic-bezier(0.34, 1.4, 0.64, 1) both;
-}
-
-/* El pico que apunta a la tarjeta, del naranja de la cabecera. */
-.nav-saludo-menu::before {
-  content: "";
-  position: absolute;
-  top: -7px;
-  right: 30px;
-  width: 16px;
-  height: 16px;
-  border-radius: 4px 0 0 0;
-  background: color-mix(in srgb, var(--naranja) 22%, var(--naranja-s));
-  box-shadow: -2px -2px 0 0 var(--gris);
-  transform: rotate(45deg);
-}
-
-@keyframes nav-saludo-desplegar {
-  0% { opacity: 0; transform: perspective(700px) rotateX(-62deg) translateY(-10px) scale(0.96); }
-  45% { opacity: 1; }
-  100% { opacity: 1; transform: none; }
-}
-
-.nav-saludo-menu.is-cerrando {
-  pointer-events: none;
-  animation: nav-saludo-plegar 0.22s cubic-bezier(0.55, 0, 0.75, 0.2) both;
-}
-
-@keyframes nav-saludo-plegar {
-  to { opacity: 0; transform: perspective(700px) rotateX(-55deg) translateY(-8px) scale(0.96); }
-}
-
-/* La cabecera: tu franja naranja suave, que llega hasta los bordes. */
-.nav-saludo-cabecera {
-  position: relative;
-  display: flex;
-  align-items: center;
-  /* Con aire para que la corona de la foto no roce el saludo. */
-  gap: 1.1rem;
-  margin: 0 -0.55rem 0.5rem;
-  padding: 1rem 1rem 0.95rem;
-  border-radius: 22px 22px 0 0;
-  background: color-mix(in srgb, var(--naranja) 22%, var(--naranja-s));
-}
-
-.nav-saludo-avatar--grande {
-  width: 52px;
-  height: 52px;
-  border-radius: 15px;
-  font-size: 1.35rem;
-  box-shadow: 0 0 0 3px var(--papel), 0 4px 0 3px color-mix(in srgb, var(--naranja) 45%, var(--naranja-s));
-  rotate: -4deg;
-}
-
-.nav-saludo-avatar--grande .nav-saludo-corona { box-shadow: 0 0 0 2px var(--papel); }
-
-.nav-saludo-cabecera-texto {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  width: 250px;
+  padding: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  background: #2a2747;
+  box-shadow: 0 26px 40px -18px rgba(6, 5, 18, 0.85);
+  transform-origin: calc(100% - 40px) 0;
+  animation: nav-saludo-abrir 0.2s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.nav-saludo-menu.is-cerrando { pointer-events: none; animation: nav-saludo-abrir 0.14s ease-in reverse both; }
+
+@keyframes nav-saludo-abrir {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+}
+
+.nav-saludo-quien {
+  display: flex;
+  flex-direction: column;
   gap: 0.15rem;
-  min-width: 0;
+  margin-bottom: 0.4rem;
+  padding: 0.55rem 0.7rem 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  overflow-wrap: anywhere;
 }
 
-/* El saludo a mano, que se escribe solo al abrir. */
-.nav-saludo-hola {
-  font-family: var(--letra-mano);
-  font-size: 19px;
-  line-height: 1;
-  color: var(--naranja-o);
-  transform: rotate(-3deg);
-  transform-origin: left center;
-  animation: nav-saludo-escribir 0.6s cubic-bezier(0.45, 0, 0.25, 1) 0.2s backwards;
-}
+.nav-saludo-quien strong { font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; }
 
-@keyframes nav-saludo-subrayar {
-  from { stroke-dashoffset: 1; }
-}
+.nav-saludo-quien span { color: var(--amarillo); font-size: 0.9rem; font-weight: 700; }
 
-@keyframes nav-saludo-escribir {
-  from { clip-path: inset(-30% 100% -30% 0); }
-  to { clip-path: inset(-30% -6% -30% 0); }
-}
-
-.nav-saludo-cabecera-nombre {
-  max-width: 100%;
-  overflow: hidden;
-  font-family: var(--letra-titular);
-  font-size: 1.1rem;
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--tinta);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.nav-saludo-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  margin-top: 0.2rem;
-  padding: 0.22rem 0.55rem;
-  border-radius: 8px;
-  background: var(--papel);
-  font-size: 0.66rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--tinta-2);
-}
-
-.nav-saludo-chip.is-premium { color: var(--naranja-o); }
-
-/* Los dibujos de la cabecera (cinta, garabatos y subrayado) solo salen en el
-   móvil (más abajo). */
-.nav-saludo-garabato,
-.nav-saludo-cinta,
-.nav-saludo-subrayado { display: none; }
-
-.nav-saludo-nombre-caja { display: block; max-width: 100%; }
-
-/* En el ordenador, el nombre largo («Mi dashboard»); el corto, en el móvil. */
-.nav-saludo-corto { display: none; }
-
-/* ── Las filas ── */
-.nav-saludo-lista {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.nav-saludo-lista > * {
-  animation: nav-saludo-fila 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
-  animation-delay: calc(0.1s + var(--i, 0) * 0.055s);
-}
-
-@keyframes nav-saludo-fila {
-  from { opacity: 0; transform: translateX(14px); }
-}
-
-.nav-saludo-item,
-.nav-saludo-premium,
-.nav-saludo-salir {
-  --c: var(--cielo);
-  --o: var(--cielo-o);
-  --s: var(--cielo-s);
+.nav-saludo-menu a,
+.nav-saludo-menu button {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  width: 100%;
-  min-height: 48px;
-  padding: 0.45rem 0.7rem 0.45rem 0.45rem;
+  min-height: 44px;
+  padding: 0 0.7rem;
   border: 0;
-  border-radius: 14px;
-  background: transparent;
-  font-family: inherit;
-  font-size: 0.92rem;
-  font-weight: 800;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font: 700 1rem/1.2 var(--letra-texto);
   text-align: left;
   text-decoration: none;
-  white-space: nowrap;
-  color: var(--tinta);
   cursor: var(--puntero-mano, pointer);
-  transition: background 0.16s ease, color 0.16s ease, transform 0.26s cubic-bezier(0.34, 1.8, 0.5, 1);
+  transition: background-color 0.15s;
 }
 
-.nav-saludo-item--menta { --c: var(--menta); --o: var(--menta-o); --s: var(--menta-s); }
-.nav-saludo-item--lila { --c: var(--lila); --o: var(--lila-o); --s: var(--lila-s); }
-.nav-saludo-salir { --c: var(--coral); --o: var(--coral-o); --s: var(--coral-s); color: var(--tinta-2); }
+.nav-saludo-menu a:hover,
+.nav-saludo-menu button:hover { background: rgba(255, 255, 255, 0.1); }
 
-/* El icono de cada fila: una teclita de su color suave, con su canto. Salta
-   un poco después de que entre su fila (hereda su --i). */
-.nav-saludo-icono {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 34px;
-  height: 34px;
-  margin-bottom: 3px;
-  border-radius: 11px;
-  background: var(--s);
-  color: var(--o);
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 45%, var(--s));
-  animation: nav-saludo-salto 0.45s cubic-bezier(0.34, 1.9, 0.5, 1) backwards;
-  animation-delay: calc(0.22s + var(--i, 0) * 0.055s);
-  transition: transform 0.3s cubic-bezier(0.34, 1.8, 0.5, 1), background 0.16s ease;
+.nav-saludo-menu a:focus-visible,
+.nav-saludo-menu button:focus-visible { outline: 3px solid var(--amarillo); outline-offset: -3px; }
+
+/* ── Anchos ── */
+
+/* A los lados, lo mismo: los enlaces quedan en el centro de la pantalla. */
+@media (min-width: 1120px) {
+  .blog-nav { grid-template-columns: 1fr auto 1fr; }
 }
-
-@keyframes nav-saludo-salto {
-  from { transform: scale(0.3) rotate(-24deg); }
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .nav-enlace { padding: 0 0.7rem; }
 }
-
-/* La flecha que asoma al pasar el ratón. */
-.nav-saludo-ir {
-  margin-left: auto;
-  color: var(--o);
-  opacity: 0;
-  transform: translateX(-6px);
-  transition: opacity 0.18s ease, transform 0.26s cubic-bezier(0.34, 1.8, 0.5, 1);
+/* Seis enlaces: más juntos, y las redes se quedan en el menú. */
+@media (min-width: 1120px) and (max-width: 1279px) {
+  .nav-enlace { padding: 0 0.65rem; font-size: 0.98rem; }
+  .nav-redes { display: none; }
 }
-
-.nav-saludo-item:hover,
-.nav-saludo-item:focus-visible,
-.nav-saludo-salir:hover,
-.nav-saludo-salir:focus-visible {
-  background: var(--s);
-  outline: none;
-}
-
-.nav-saludo-item:hover .nav-saludo-icono,
-.nav-saludo-item:focus-visible .nav-saludo-icono,
-.nav-saludo-salir:hover .nav-saludo-icono,
-.nav-saludo-salir:focus-visible .nav-saludo-icono {
-  background: var(--papel);
-  transform: rotate(-8deg) scale(1.06);
-}
-
-.nav-saludo-item:hover .nav-saludo-ir,
-.nav-saludo-item:focus-visible .nav-saludo-ir {
-  opacity: 1;
-  transform: none;
-}
-
-.nav-saludo-item:active,
-.nav-saludo-salir:active { transform: translateY(2px); transition-duration: 0.06s; }
-
-/* El paso a Premium, solo para quien no lo es: en naranja, como una tecla. */
-.nav-saludo-premium {
-  margin: 0.2rem 0;
-  padding-left: 0.8rem;
-  background: var(--naranja-s);
-  color: var(--naranja-o);
-  box-shadow: 0 3px 0 var(--naranja);
-}
-
-.nav-saludo-premium svg:last-child { margin-left: auto; }
-
-.nav-saludo-premium:hover,
-.nav-saludo-premium:focus-visible {
-  transform: translateY(1px);
-  box-shadow: 0 2px 0 var(--naranja);
-  outline: none;
-}
-
-/* Cerrar sesión, separada: deshace algo, no lleva a ninguna parte. */
-.nav-saludo-salir-caja {
-  display: block;
-  margin-top: 0.3rem;
-  padding-top: 0.35rem;
-  border-top: 2px dashed var(--gris);
-}
-
-.nav-saludo-salir:hover,
-.nav-saludo-salir:focus-visible { color: var(--coral-o); }
-
-/* ── Anchos ───────────────────────────────────────────────────────────────── */
-
-/* Por debajo de 1280 px las tres piezas y el foro de escritorio no caben
-   junto a la marca y los accesos (medido sin sesión, que es el caso más
-   ancho): van en el menú, y el foro pasa a su tecla de móvil. */
-/* ── El centro, centrado entre el logo y los accesos (23-11-2026) ──
-   Antes iba en el centro exacto de la pantalla, pero como los accesos de la
-   derecha (redes, la tarjeta de la cuenta y el menú) son mucho más anchos que
-   el logo, el hueco de la izquierda era casi el triple del de la derecha y se
-   veía descentrado (avisado por el admin). Ahora la cápsula y el foro quedan
-   a la MISMA distancia del logo que de los accesos: la columna del medio
-   ocupa todo el hueco y el grupo se centra dentro. */
-@media (min-width: 1280px) {
-  .blog-nav { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .blog-brand { justify-self: start; }
-  .blog-nav-center { justify-self: center; gap: 8px; }
-}
-
-@media (max-width: 1279px) {
-  .blog-nav-center { display: none; }
-  .nav-foro--movil { display: inline-flex; }
-}
-
-/* Y la barra, más baja. Se declara sobre la propia barra y no en :root porque
-   aquí solo la necesita ella. */
 @media (max-width: 1200px) {
-  .blog-nav {
-    --nav-h: 58px;
-    padding: 0 1.1rem;
-  }
-
+  .blog-nav { --nav-h: 58px; padding: 0 1.1rem; }
   .blog-brand { font-size: 1.5rem; }
 }
+/* Los enlaces, en el menú. */
+@media (max-width: 1119px) {
+  .blog-nav-center { display: none; }
+}
 
-/* Teléfonos: marca, altavoz, accesos y menú tienen que caber en una línea
-   hasta en 360 px, sin esconder ni «Entrar» ni «Registrarse». El sitio sale
-   de las teclas (más ceñidas), de los huecos y de la marca. */
+/* ══ El móvil y la tableta ══ El logo, «Entrar» (o tu foto) y el menú. */
+@media (max-width: 1023px) {
+  /* Los márgenes de la página: 20 px, y 40 en la tableta. */
+  .blog-nav { padding: 0 2.5rem; }
+  .nav-redes,
+  .nav-sonido,
+  .nav-saludo-nombre,
+  .nav-saludo-flecha { display: none; }
+  .blog-nav-end { gap: 6px; }
+  /* Todo centrado a la vista en la misma línea, no solo sus cajas: en el logo
+     cuenta la palabra (la gorra sobresale por arriba, y el dibujo trae aire a
+     la izquierda) y en la tecla, también su canto de 3 px. */
+  .blog-nav .marca-logo { translate: -2.9% -7.7%; }
+  .blog-nav .tecla.nav-entrar { min-height: 35px; margin: 0 0 3px; padding: 0 1rem; font-size: 0.92rem; }
+  /* 44 px para el dedo, con el dibujo alineado al margen de la página. */
+  .blog-nav-end .tecla.btn-hamburger { width: 44px; height: 44px; margin-right: -10px; }
+  .hamburger-lines span { width: 24px; }
+  .nav-saludo { justify-content: center; width: 44px; height: 44px; padding: 0; }
+  .nav-saludo-foto.avatar-usuario { width: 32px; height: 32px; }
+}
+@media (max-width: 719px) {
+  .blog-nav { padding: 0 20px; }
+  /* A todo el ancho de la página, con sus márgenes. */
+  .nav-saludo-wrap { position: static; }
+  .nav-saludo-menu { top: calc(100% + 2px); right: 20px; left: 20px; width: auto; transform-origin: calc(100% - 60px) 0; }
+}
 @media (max-width: 600px) {
   .blog-nav { gap: 0.5rem; }
-  /* La marca lleva a la portada: 44 px de alto para el dedo, sin ocupar más ancho. */
-  .blog-brand { align-items: center; min-height: 44px; font-size: 1.3rem; }
-  /* Un solo hueco entre todos los botones de la derecha, el mismo en la fila
-     y dentro de Entrar/Registrarse: la barra, simétrica (pedido por el admin
-     el 17-11-2026). 12 px bastan para no pisar con el dedo el botón vecino. */
-  .blog-nav-end { gap: 12px; }
-  .nav-acceso { gap: 12px; }
-
-  /* Teclas más pequeñas para que la barra respire (30-11-2026). El dedo sigue
-     teniendo sus 44 px gracias a la zona invisible de más abajo. */
-  .blog-nav .tecla--peq:not(.tecla--icono) {
-    min-height: 34px;
-    padding: 7px 9px;
-    font-size: 11.5px;
-  }
-
-  .blog-nav .tecla--icono.tecla--peq,
-  .tecla.nav-saludo {
-    width: 34px;
-    height: 34px;
-  }
-
-  .blog-nav .tecla--icono svg { width: 16px; height: 16px; }
-  .nav-saludo-avatar { width: 27px; height: 27px; border-radius: 8px; }
-
-  /* Las teclas se ven más ceñidas, pero el dedo sigue teniendo 44 px de
-     alto donde acertar: una zona invisible que desborda la tecla por arriba
-     y por abajo (y apenas a los lados, para no pisar a la vecina). */
-  /* Solo hacia arriba y abajo, nunca de lado: con el dedo, tu foto y el
-     menú, pegados, se pisaban la zona y a veces se abría el menú al querer
-     abrir tu perfil (avisado por el admin el 17-11-2026). Se anulan aquí el
-     ancho y el centrado que tecla.css le da a esta zona en pantallas táctiles. */
-  .blog-nav .tecla--peq::after {
-    content: "";
-    position: absolute;
-    inset: min(0px, calc((100% - 44px) / 2)) 0;
-    width: auto;
-    height: auto;
-    transform: none;
-  }
-
-  /* Y el menú, separado de tu foto: es lo que más se pulsa sin querer. */
+  .blog-brand { min-height: 44px; font-size: 1.3rem; }
 }
-
 @media (max-width: 480px) {
-  /* Sin hueco de rejilla: la columna del centro está vacía y sus dos huecos
-     eran 13 px que aquí no sobran. */
-  /* 18 px a cada lado: la barra respira y queda centrada (pedido por el
-     admin el 17-11-2026; antes, 10 px). */
-  .blog-nav { padding: 0 18px; gap: 0; }
+  .blog-nav { gap: 0; }
   .blog-brand { font-size: 1.15rem; }
-  .blog-nav-end { gap: 12px; }
-  .nav-acceso { gap: 12px; }
-
-  /* 30 px de alto, como el resto de botones de la barra a este ancho
-     (antes 34; más pequeños para dejar aire, 30-11-2026). */
-  .blog-nav .tecla--peq:not(.tecla--icono) {
-    min-height: 30px;
-    padding: 6px 8px;
-    font-size: 11px;
-    letter-spacing: 0.01em;
-  }
-
-  .blog-nav .tecla--icono.tecla--peq,
-  .tecla.nav-saludo {
-    width: 30px;
-    height: 30px;
-  }
-
-  .blog-nav .tecla--icono svg { width: 15px; height: 15px; }
-  .nav-saludo-avatar { width: 24px; height: 24px; border-radius: 7px; }
-  .hamburger-lines span { width: 14px; }
-  .hamburger-lines span:nth-child(2) { width: 9px; }
 }
-
-@media (max-width: 360px) {
-  .blog-nav { padding: 0 14px; }
-  .blog-brand { font-size: 1.05rem; }
-  /* En los más estrechos, todos los huecos a 8 px (iguales entre sí): con 12,
-     la marca y «Entrar» quedaban pegadas. */
-  .blog-nav-end,
-  .nav-acceso { gap: 8px; }
-}
-
-/* Los teléfonos de 320 px: la marca algo más pequeña para que, sin sesión,
-   «Entrar» no quede pegada a ella con el margen nuevo. */
-@media (max-width: 340px) {
-  .blog-nav { padding: 0 12px; }
-  .blog-brand { font-size: 0.98rem; }
-}
+@media (max-width: 360px) { .blog-brand { font-size: 1.05rem; } }
+@media (max-width: 340px) { .blog-brand { font-size: 0.98rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   .blog-brand,
-  .nav-principal-enlace,
-  .nav-principal-icono,
-  .nav-foro,
-  .nav-foro-cara.avatar-usuario,
-  .nav-saludo-flecha,
-  .hamburger-lines span { transition: none; }
-
-  .blog-brand:hover,
-  .nav-principal-enlace:hover .nav-principal-icono { transform: none; }
-
-  .nav-foro-cara.avatar-usuario,
-  .nav-foro-bocadillo,
+  .hamburger-lines span,
+  .nav-saludo-flecha { transition: none; }
+  .blog-brand:hover { transform: none; }
   .nav-saludo-menu,
-  .nav-saludo-menu.is-cerrando,
-  .nav-saludo-hola,
-  .nav-saludo-subrayado path,
-  .nav-saludo-lista > *,
-  .nav-saludo-icono { animation: none; }
-}
-
-/* ══ El desplegable de tu cuenta, en el móvil (17-11-2026) ═════════════════
-   Pedido por el admin: centrado en la pantalla y con el espacio mejor
-   aprovechado. Ocupa el ancho de la pantalla con el mismo margen que la barra
-   a cada lado, y es una ficha centrada (más abajo). El pico sigue apuntando a tu foto: su
-   distancia al borde derecho es la tecla del menú (34 px), el hueco (12 px u
-   8 px) y media foto (17 px), menos medio pico (8 px). */
-@media (max-width: 600px) {
-  .nav-saludo-menu {
-    position: fixed;
-    top: calc(var(--nav-h, 58px) + 12px);
-    left: 18px;
-    right: 18px;
-    width: auto;
-    transform-origin: calc(100% - 63px) -10px;
-  }
-
-  .nav-saludo-menu::before { right: 55px; }
-
-  /* ── La ficha del alumno (rediseño del 17-11-2026) ──
-     Pedido por el admin: «sigo viendo mucho espacio libre arriba». En una
-     fila (foto y texto) quedaba un hueco a la derecha que no llenaba nada.
-     Ahora la cabecera se centra: la foto arriba y, debajo, el saludo, tu
-     nombre y tu plan. Las acciones son tres teclas iguales en una fila, con
-     la misma anatomía que las del menú del móvil (menu-movil.css): fondo
-     pastel, canto de 5 px de su color y el icono en una teclita sólida con su
-     propio canto. */
-  .nav-saludo-cabecera {
-    flex-direction: column;
-    gap: 0.55rem;
-    padding: 1.1rem 1rem 1rem;
-    text-align: center;
-  }
-
-  .nav-saludo-avatar--grande {
-    width: 76px;
-    height: 76px;
-    border-radius: 22px;
-    font-size: 1.8rem;
-  }
-
-  .nav-saludo-cabecera-texto {
-    flex: none;
-    align-items: center;
-    gap: 0.2rem;
-    max-width: 100%;
-  }
-
-  .nav-saludo-hola { font-size: 21px; transform-origin: center; }
-
-  /* ── Los dibujos de la cabecera (17-11-2026) ──
-     Pedido por el admin: detalles creativos del cuaderno en la franja. La
-     foto va pegada con dos trocitos de cinta lila, en las esquinas de abajo
-     hay dos garabatos de margen (una moneda de bitcoin y una gráfica que
-     sube, simétricos) y tu nombre lleva un subrayado a mano que se dibuja al
-     abrir. Todo es decoración (aria-hidden). */
-  .nav-saludo-cinta {
-    display: block;
-    position: absolute;
-    bottom: -4px;
-    width: 30px;
-    height: 12px;
-    background: color-mix(in srgb, var(--lila) 45%, transparent);
-    /* Los bordes cortados de la cinta, en zigzag. */
-    clip-path: polygon(0 0, 8% 25%, 0 50%, 8% 75%, 0 100%, 100% 100%, 92% 75%, 100% 50%, 92% 25%, 100% 0);
-    pointer-events: none;
-  }
-
-  .nav-saludo-cinta--izq { left: -11px; rotate: 40deg; }
-  .nav-saludo-cinta--der { right: -11px; rotate: -40deg; }
-
-  .nav-saludo-garabato {
-    display: block;
-    position: absolute;
-    bottom: 14px;
-    width: 40px;
-    height: 40px;
-    overflow: visible;
-    fill: none;
-    stroke: color-mix(in srgb, var(--naranja-o) 55%, var(--naranja-s));
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    pointer-events: none;
-  }
-
-  /* La moneda, bastante más abajo y con el trazo más marcado (18-11-2026,
-     pedido por el admin): arriba quedaba tapada y apenas se entendía. */
-  .nav-saludo-garabato--moneda {
-    bottom: -8px;
-    left: 14px;
-    stroke: color-mix(in srgb, var(--naranja-o) 85%, var(--naranja-s));
-    stroke-width: 2.4;
-    rotate: -12deg;
-  }
-  .nav-saludo-garabato--grafica { right: 18px; rotate: 6deg; }
-
-  .nav-saludo-nombre-caja { position: relative; }
-
-  .nav-saludo-subrayado {
-    display: block;
-    position: absolute;
-    left: -4px;
-    right: -4px;
-    bottom: -7px;
-    width: calc(100% + 8px);
-    height: 9px;
-    overflow: visible;
-    fill: none;
-    stroke: var(--naranja);
-    stroke-width: 3;
-    stroke-linecap: round;
-  }
-
-  .nav-saludo-subrayado path {
-    stroke-dasharray: 1;
-    animation: nav-saludo-subrayar 0.6s cubic-bezier(0.45, 0, 0.25, 1) 0.5s backwards;
-  }
-
-  .nav-saludo-chip { margin-top: 0.55rem; }
-  .nav-saludo-cabecera-nombre { font-size: 1.5rem; }
-
-  .nav-saludo-lista {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    padding: 0.35rem 0.15rem 0.4rem;
-  }
-
-  /* «Hazte Premium», si toca, encima de las tres y a lo ancho. */
-  .nav-saludo-premium { grid-column: 1 / -1; order: -1; margin: 0 0 0.2rem; }
-
-  .nav-saludo-item,
-  .nav-saludo-salir {
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.45rem;
-    min-height: 0;
-    height: calc(100% - 5px);
-    padding: 0.75rem 0.3rem 0.6rem;
-    border-radius: 16px;
-    background: var(--s);
-    box-shadow:
-      inset 0 2px 0 rgba(255, 255, 255, 0.6),
-      0 5px 0 color-mix(in srgb, var(--c) 50%, var(--s)),
-      0 12px 18px -12px rgba(29, 27, 51, 0.3);
-    font-family: var(--letra-titular);
-    font-size: 0.86rem;
-    line-height: 1.15;
-    text-align: center;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    color: var(--o);
-  }
-
-  /* El icono, una teclita sólida de su color con su canto. */
-  .nav-saludo-item .nav-saludo-icono,
-  .nav-saludo-salir .nav-saludo-icono {
-    width: 40px;
-    height: 40px;
-    margin-bottom: 4px;
-    border-radius: 12px;
-    background: var(--c);
-    color: #fff;
-    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 4px 0 var(--o);
-  }
-
-  .nav-saludo-item--menta .nav-saludo-icono { color: var(--tinta); }
-
-  .nav-saludo-item:hover,
-  .nav-saludo-item:focus-visible,
-  .nav-saludo-salir:hover,
-  .nav-saludo-salir:focus-visible {
-    background: color-mix(in srgb, var(--c) 22%, var(--s));
-    color: var(--o);
-  }
-
-  .nav-saludo-item:hover .nav-saludo-icono,
-  .nav-saludo-item:focus-visible .nav-saludo-icono,
-  .nav-saludo-salir:hover .nav-saludo-icono,
-  .nav-saludo-salir:focus-visible .nav-saludo-icono { background: var(--c); }
-
-  /* Al pulsar, la tecla baja y el canto desaparece, como en el menú. */
-  .nav-saludo-item:active,
-  .nav-saludo-salir:active {
-    transform: translateY(5px);
-    box-shadow: inset 0 4px 8px rgba(29, 27, 51, 0.12), 0 0 0 transparent;
-  }
-
-  /* Sin la flecha: con el dedo no hay «pasar el ratón». */
-  .nav-saludo-ir { display: none; }
-
-  /* Nombres de una palabra, como las teclas del menú: «Dashboard», «Perfil». */
-  .nav-saludo-largo { display: none; }
-  .nav-saludo-corto { display: inline; }
-
-  /* Cerrar sesión ya se distingue por su coral: sin la raya de separación. */
-  .nav-saludo-salir-caja { margin: 0; padding: 0; border: 0; }
-}
-
-@media (max-width: 360px) {
-  .nav-saludo-menu { left: 14px; right: 14px; transform-origin: calc(100% - 57px) -10px; }
-  .nav-saludo-menu::before { right: 51px; }
-}
-
-@media (max-width: 340px) {
-  .nav-saludo-menu { left: 12px; right: 12px; transform-origin: calc(100% - 59px) -10px; }
-  .nav-saludo-menu::before { right: 51px; }
-}
-
-/* ══ La barra con más cuerpo y personalidad (18-11-2026, pedido por el
-   admin) ══ En el ordenador. Todas las teclas llevan el contorno de rotulador
-   de la portada (tinta, esquinas algo desiguales) y un canto más hondo; las
-   piezas del centro crecen un poco y su icono va en una teclita de su color
-   sólido, ladeada; la bandeja que las agrupa se dibuja con un trazo
-   discontinuo, como un recuadro hecho a mano. */
-@media (min-width: 720px) {
-  .nav-principal {
-    gap: 7px;
-    padding: 5px 8px 9px;
-    border: 2px dashed color-mix(in srgb, var(--lila) 45%, var(--papel));
-    border-radius: 22px 18px 23px 17px / 18px 23px 17px 22px;
-    box-shadow: inset 0 3px 0 rgba(29, 27, 51, 0.04);
-  }
-
-  .nav-principal-enlace {
-    height: 36px; /* antes 42 (30-11-2026) */
-    padding: 0 0.85rem 0 0.35rem;
-    border: 2px solid var(--tinta);
-    border-radius: 14px 12px 15px 11px / 12px 15px 11px 14px;
-    font-size: 0.86rem;
-    font-weight: 900;
-    box-shadow:
-      inset 0 2px 0 rgba(255, 255, 255, 0.55),
-      0 4px 0 color-mix(in srgb, var(--c) 70%, var(--tinta));
-  }
-
-  .nav-principal-enlace.is-activo {
-    box-shadow:
-      inset 0 2px 0 rgba(255, 255, 255, 0.3),
-      0 4px 0 color-mix(in srgb, var(--o) 80%, var(--tinta));
-  }
-
-  .nav-principal-ficha { border-radius: 12px 10px 13px 9px / 10px 13px 9px 12px; }
-
-  /* El icono, en una teclita de su color sólido, algo ladeada. */
-  .nav-principal-icono {
-    width: 24px;
-    height: 24px;
-    border: 1.5px solid var(--tinta);
-    background: var(--c);
-    color: var(--t);
-    box-shadow: 0 2px 0 var(--o);
-    rotate: -5deg;
-  }
-
-  .nav-principal > li:nth-child(even) .nav-principal-icono { rotate: 5deg; }
-
-  .nav-principal-enlace.is-activo .nav-principal-icono {
-    background: var(--papel);
-    color: var(--o);
-    box-shadow: 0 2px 0 rgba(29, 27, 51, 0.25);
-  }
-
-  /* El foro, con su contorno. */
-  .nav-foro {
-    height: 38px; /* antes 44 (30-11-2026) */
-    border-color: var(--tinta);
-    border-radius: 15px 13px 16px 12px / 13px 16px 12px 15px;
-    font-size: 0.86rem;
-    font-weight: 900;
-    box-shadow: 0 4px 0 color-mix(in srgb, var(--coral) 70%, var(--tinta));
-  }
-
-  /* Las teclas de la derecha (redes, tu cuenta, el menú, entrar y registrarse). */
-  .blog-nav .tecla {
-    --h: 5px;
-    border: 2px solid var(--tinta);
-    border-radius: 14px 12px 15px 11px / 12px 15px 11px 14px;
-  }
-
-  .blog-nav .tecla.nav-red--instagram { rotate: -3deg; }
-  .blog-nav .tecla.nav-red--youtube { rotate: 3deg; }
-}
-
-/* Las teclas de la barra con contorno de rotulador también en el móvil
-   (18-11-2026, pedido por el admin: «Entrar», blanca sin borde, no se
-   distinguía del fondo). */
-.blog-nav .tecla {
-  border: 2px solid var(--tinta);
-  border-radius: 14px 12px 15px 11px / 12px 15px 11px 14px;
-}
-
-/* ══ En el ordenador (24-12-2026, rama rediseno-conversion) ═══════════════
-   Dos cambios pedidos por el admin, solo a partir de 1024 px:
-
-   1. El altavoz deja de colgar: es una tecla pequeña al lado del logo, sin
-      cuerda ni vaivén («más minimalista»). La barra ya no reserva debajo el
-      hueco de 56 px de la etiqueta.
-   2. El borde de abajo de la barra, casi invisible: sin canto, solo una
-      sombra muy difuminada («que no se vea como una tarjeta; muy sutil»). */
-.blog-nav-inicio {
-  grid-column: 1;
-  justify-self: start;
-  display: flex;
-  align-items: center;
-}
-
-@media (min-width: 1024px) {
-  .blog-nav {
-    box-shadow: 0 14px 30px -18px rgba(29, 27, 51, 0.13);
-  }
-  .blog-nav:has(.nav-sonido) { margin-bottom: 0; }
-
-  .blog-nav-inicio { gap: 0.85rem; }
-
-  .nav-sonido,
-  .nav-sonido.is-meciendo,
-  .nav-sonido.is-meciendo:has(.tecla[aria-pressed="true"]) {
-    position: relative;
-    top: auto;
-    left: auto;
-    padding-top: 0;
-    animation: none;
-  }
-  .nav-sonido::before { display: none; }
-
-  /* La tecla, pequeña y cuadrada, con poco canto. */
-  .nav-sonido .tecla--blanca {
-    --h: 4px;
-    --r: 11px;
-    width: 34px;
-    height: 34px;
-    padding-top: 0;
-  }
-  .nav-sonido .tecla--blanca svg { width: 16px; height: 16px; }
+  .nav-saludo-menu.is-cerrando { animation: none; }
 }

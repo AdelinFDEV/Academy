@@ -144,12 +144,19 @@ export function Aviso({ tipo, titulo, children }: { tipo: TipoAviso; titulo: str
   );
 }
 
-/** La raya discontinua con su nota a mano entre el formulario y Google. */
-export function Separador({ children }: { children: ReactNode }) {
+/**
+ * «Continuar con Google» y la raya que lo separa del formulario. Va el primero:
+ * es un clic.
+ */
+export function ConGoogle({ onClick }: { onClick: () => void }) {
   return (
-    <p className="acc-separador">
-      <span>{children}</span>
-    </p>
+    <>
+      <Tecla color="blanca" ancho onClick={onClick}>
+        <GoogleIcon />
+        Continuar con Google
+      </Tecla>
+      <p className="acc-separador">o con tu correo</p>
+    </>
   );
 }
 

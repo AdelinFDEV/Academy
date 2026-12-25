@@ -52,7 +52,7 @@ function AdoptionChart() {
             <g key={i}>
               <circle cx={x} cy={y} r={4} fill="#ffffff" stroke="#0e709b" strokeWidth={2.5} />
               {i % 2 === 0 && (
-                <text x={x} y={H - 6} textAnchor="middle" fontSize={12} fill="#5f5c7d">{d.yr}</text>
+                <text x={x} y={H - 6} textAnchor={i === ADOPTION.length - 1 ? "end" : "middle"} fontSize={12} fill="#5f5c7d">{d.yr}</text>
               )}
             </g>
           );

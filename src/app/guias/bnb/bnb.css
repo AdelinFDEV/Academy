@@ -1,6 +1,4 @@
-/* Guía «Qué es BNB». Prefijo: bnb-. Lo común está en ../guias.css.
-   Estilo «Cuaderno de estudio» (ESTILO.md). Las cajas (PanelDatos, Practica,
-   GuiaSeccion) las pone guias.css: aquí solo se coloca lo de dentro. */
+/* Guía «Qué es BNB». Prefijo: bnb-. Lo común está en ../guias.css.*/
 
 /* ── Las dos vidas, dentro de un PanelDatos: dos tarjetas en pastel ── */
 .bnb-vidas { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; }
@@ -8,33 +6,30 @@
   padding: 20px 22px;
   border-radius: 20px;
   background: var(--c-s);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o));
 }
-.bnb-vidas small { display: block; font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.bnb-vidas small { display: block; font-size: 15px; font-weight: 800; color: var(--tinta-2); }
 .bnb-vidas h3 { margin: 4px 0 12px; font-family: var(--letra-titular); font-size: 20px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
 .bnb-vidas ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--tinta); }
 .bnb-vidas li li::marker { color: var(--c-o); }
-.bnb-vidas p { margin: 14px 0 0; padding-top: 12px; border-top: 2px dashed color-mix(in srgb, var(--c) 55%, var(--c-s)); font-size: 14px; font-weight: 800; color: var(--tinta); }
+.bnb-vidas p { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--c) 55%, var(--c-s)); font-size: 15px; font-weight: 800; color: var(--tinta); }
 
-/* ── Calculadora de la quema. La mesa de trabajo la pone <Practica>:
-   dentro, piezas blancas sobre la cuadrícula. ── */
+/* ── Calculadora de la quema. El marco lo pone <Practica>. ── */
 .bnb-quema { display: grid; color: var(--tinta); }
-.bnb-quema-ayuda { margin: 0 0 16px; font-family: var(--letra-mano); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--cielo-o); }
+.bnb-quema-ayuda { margin: 0 0 16px; font-family: var(--letra-texto); font-size: 17px; font-weight: 600; line-height: 1.5; color: #fff; }
 .bnb-quema-barra { height: 18px; border-radius: 999px; background: var(--papel); box-shadow: inset 0 0 0 2px var(--gris-o); overflow: hidden; }
 .bnb-quema-barra span {
   display: block;
   height: 100%;
   border-radius: 999px;
   background: var(--amarillo);
-  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.1);
   transform-origin: left center;
   animation: bnb-llenar 1.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 /* Crece con transform, no con width: no obliga a recalcular la página. */
 @keyframes bnb-llenar { from { transform: scaleX(0); } }
-.bnb-quema-escala { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 12.5px; font-weight: 800; color: var(--tinta-2); }
+.bnb-quema-escala { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 15px; font-weight: 800; color: #c9c6e6; }
 .bnb-quema-escala span { line-height: 1.3; }
-.bnb-quema-escala span:nth-child(2) { font-weight: 900; text-align: center; color: var(--tinta); }
+.bnb-quema-escala span:nth-child(2) { font-weight: 800; text-align: center; color: #fff; }
 .bnb-quema-escala span:last-child { text-align: right; }
 .bnb-quema-campo { display: grid; gap: 4px; margin-top: 18px; padding: 16px 18px; border-radius: 16px; background: var(--papel); }
 .bnb-quema-campo > span { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; font-size: 15px; font-weight: 800; color: var(--tinta); }
@@ -44,23 +39,21 @@
 .bnb-quema-resultados { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; margin-top: 14px; }
 .bnb-quema-resultados > div { display: grid; gap: 6px; align-content: start; padding: 16px 18px; border-radius: 18px; background: var(--papel); }
 .bnb-quema-resultados .es-principal { background: var(--amarillo-s); box-shadow: inset 0 0 0 2px var(--amarillo); }
-.bnb-quema-resultados span { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.bnb-quema-resultados span { font-size: 15px; font-weight: 800; color: var(--tinta-2); }
 .bnb-quema-resultados strong { font-family: var(--letra-titular); font-size: 24px; font-weight: 800; line-height: 1.1; color: var(--tinta); font-variant-numeric: tabular-nums; }
 .bnb-quema-resultados .es-principal strong { font-size: 30px; }
-.bnb-quema-resultados small { font-size: 13.5px; font-weight: 700; color: var(--tinta-2); }
-.bnb-quema-nota { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--papel); font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+.bnb-quema-resultados small { font-size: 15px; font-weight: 700; color: var(--tinta-2); }
+.bnb-quema-nota { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--papel); font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
 
 /* ── Tarjetas numeradas dentro de un PanelDatos: historia, pasos y validadores ── */
 .bnb-fichas { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
-.bnb-fichas--tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .bnb-fichas li {
   position: relative;
   padding: 16px 18px 16px 64px;
   border-radius: 18px;
   background: var(--c-s);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o));
 }
-.bnb-fichas:not(.bnb-fichas--tres) li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.bnb-fichas li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .bnb-fichas li > span {
   position: absolute;
   top: 16px;
@@ -71,13 +64,12 @@
   height: 34px;
   border-radius: 50%;
   background: var(--c);
-  box-shadow: 0 4px 0 var(--c-o);
   font-family: var(--letra-titular);
   font-size: 17px;
   font-weight: 800;
   color: var(--tinta);
 }
-.bnb-fichas small { display: block; font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-2); }
+.bnb-fichas small { display: block; font-size: 15px; font-weight: 800; color: var(--tinta-2); }
 .bnb-fichas h3 { margin: 3px 0 6px; font-family: var(--letra-titular); font-size: 18px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
 .bnb-fichas p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
 
@@ -91,10 +83,9 @@
   padding: 12px 14px;
   border-radius: 14px;
   background: var(--c-s);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s));
 }
-.bnb-barra-nombre { font-size: 14.5px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
-.bnb-barra-nombre small { display: block; font-size: 12px; font-weight: 700; color: var(--tinta-2); }
+.bnb-barra-nombre { font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.bnb-barra-nombre small { display: block; font-size: 15px; font-weight: 700; color: var(--tinta-2); }
 .bnb-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
 .bnb-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
 .bnb-barras strong { min-width: 6.4em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
@@ -102,16 +93,9 @@
 /* ── Preguntas frecuentes: cada pregunta, un h3 con aire encima ── */
 .bnb-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
 .bnb-preguntas h3:first-child { margin-top: 0; }
-
-/* Delante del remedio, su check. */
-.bnb-check { --se-tam: 1.15em; margin-right: 0.25em; vertical-align: -0.22em; }
-
-@media (max-width: 860px) {
-  .bnb-fichas--tres { grid-template-columns: 1fr; }
-}
 @media (max-width: 760px) {
   .bnb-vidas, .bnb-quema-resultados, .bnb-fichas { grid-template-columns: 1fr; }
-  .bnb-quema-escala { gap: 8px; font-size: 12px; }
+  .bnb-quema-escala { gap: 8px; font-size: 15px; }
   .bnb-fichas li { padding: 14px 14px 14px 58px; }
   .bnb-fichas li > span { left: 12px; }
   .bnb-barras li { grid-template-columns: minmax(0, 1fr) auto; }

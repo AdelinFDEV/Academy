@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { Lock, Unlock, ShieldAlert } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 import { sonar } from "@/lib/sonidos";
+import Practica from "@/components/guias/Practica";
 
 type AttackState = "idle" | "classic" | "quantum" | "cracked";
 
@@ -51,13 +52,10 @@ export default function GuideQuantumGame() {
   };
 
   return (
-    <div className="bcq">
-      <div>
-        <h3 className="bcq-titulo">Simulador: Ataque a ECDSA-256</h3>
-        <p className="bcq-sub">
+    <Practica titulo="Simulador: ataque a ECDSA-256" hoja>
+      <p className="bcq-sub">
           Descifra la clave privada a partir de una clave pública expuesta.
         </p>
-      </div>
 
       <div className="bcq-pantalla">
         <div className={`bcq-candado${attackState === "cracked" ? " cracked" : ""}`}>
@@ -100,26 +98,25 @@ export default function GuideQuantumGame() {
       </div>
 
       <div className="bcq-controles">
-        <Tecla
-          color="cielo"
+        <BotonGuia
+          tipo="opcion"
           onClick={() => { setAttackState("classic"); setProgress(0); }}
           disabled={attackState !== "idle" && attackState !== "cracked"}
         >
           Superordenador Clásico
-        </Tecla>
-        <Tecla
-          color="lila"
+        </BotonGuia>
+        <BotonGuia
           onClick={() => { setAttackState("quantum"); setProgress(0); }}
           disabled={attackState !== "idle" && attackState !== "cracked"}
         >
           Ordenador Cuántico (Shor)
-        </Tecla>
-        {/* El ataque clásico no termina nunca: sin esta tecla, el simulador
+        </BotonGuia>
+        {/* El ataque clásico no termina nunca: sin este botón, el simulador
             se quedaba bloqueado tras probarlo. */}
         {attackState !== "idle" && (
-          <Tecla color="blanca" onClick={reset}>Reiniciar</Tecla>
+          <BotonGuia tipo="opcion" onClick={reset}>Reiniciar</BotonGuia>
         )}
       </div>
-    </div>
+    </Practica>
   );
 }

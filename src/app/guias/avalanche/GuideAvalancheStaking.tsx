@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 
 /**
  * Calculadora del staking de AVAX con la fórmula de la documentación oficial
@@ -74,12 +74,12 @@ export default function GuideAvalancheStaking() {
       <p className="avax-calc-ayuda">Elige cómo y cuánto tiempo bloqueas</p>
 
       <div className="avax-calc-modos" role="group" aria-label="Cómo haces staking">
-        <Tecla tamano="peq" color={modo === "delegar" ? "cielo" : "blanca"} aria-pressed={modo === "delegar"} onClick={() => cambiarModo("delegar")}>
+        <BotonGuia tipo="opcion" aria-pressed={modo === "delegar"} onClick={() => cambiarModo("delegar")}>
           Delegar en un validador
-        </Tecla>
-        <Tecla tamano="peq" color={modo === "validar" ? "cielo" : "blanca"} aria-pressed={modo === "validar"} onClick={() => cambiarModo("validar")}>
+        </BotonGuia>
+        <BotonGuia tipo="opcion" aria-pressed={modo === "validar"} onClick={() => cambiarModo("validar")}>
           Montar mi validador
-        </Tecla>
+        </BotonGuia>
       </div>
 
       <div className="avax-calc-campos">

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Activity, Flame, Layers, Users } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -15,9 +14,7 @@ import PanelDatos from "@/components/guias/PanelDatos";
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import GuiaCaptura from "@/components/guias/GuiaCaptura";
 import Practica from "@/components/guias/Practica";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideAvalancheStaking from "./GuideAvalancheStaking";
 import GuideAvalancheQuiz from "./GuideAvalancheQuiz";
@@ -120,7 +117,6 @@ export default async function AvalanchePage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
@@ -128,15 +124,16 @@ export default async function AvalanchePage() {
           <span className="gbc-hero-gold">y la red de tres cadenas que hay detrás</span>
         </h1>
         <p className="gbc-respuesta">
-          <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Avalanche es una blockchain para ejecutar aplicaciones, y AVAX es su criptomoneda.</Anotacion></strong> Se
+          <strong>Avalanche es una blockchain para ejecutar aplicaciones, y AVAX es su criptomoneda.</strong> Se
           divide en tres cadenas con tareas distintas, y la que más se usa, la C-Chain, funciona igual que Ethereum.
           Confirma las operaciones en torno a un segundo{" "}
-          <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={1300}>preguntando a validadores elegidos al azar</Anotacion>, y deja que cualquier empresa monte su propia red
+          preguntando a validadores elegidos al azar, y deja que cualquier empresa monte su propia red
           conectada a ella. AVAX paga las comisiones, que se queman, y se bloquea en staking para proteger la red.
         </p>
         <p className="gbc-revisado">Revisada el <strong>19 de diciembre de 2026</strong> · Datos leídos en la propia red y en su explorador oficial ese día</p>
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       {/* ── 1 ── */}
       <GuiaSeccion
@@ -164,7 +161,7 @@ export default async function AvalanchePage() {
           <p>
             Avalanche compite en la misma liga que <Link href="/guias/ethereum">Ethereum</Link> o{" "}
             <Link href="/guias/solana">Solana</Link>: redes donde se construyen aplicaciones de dinero.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>Su rasgo propio no es ser la más rápida, sino la forma de organizarse.</Anotacion> Divide el
+            <strong>Su rasgo propio no es ser la más rápida, sino la forma de organizarse.</strong> Divide el
             trabajo en tres cadenas y permite que cada empresa tenga una red a medida sin salir del ecosistema.
           </p>
         </div>
@@ -174,7 +171,7 @@ export default async function AvalanchePage() {
             <tbody>
               <tr><td><strong>Precio de 1 AVAX</strong></td><td>5,74 euros (6,12 dólares)</td></tr>
               <tr><td><strong><Termino slug="market-cap">Capitalización</Termino></strong></td><td>Unos 2.566 millones de euros, puesto 28</td></tr>
-              <tr><td><strong><Termino slug="ath">Máximo histórico</Termino></strong></td><td>144,96 dólares, el 21 de noviembre de 2021: hoy está <Anotacion tipo="circle" relleno={[4, 8]} junta retraso={300}>un 95,5 %</Anotacion> por debajo</td></tr>
+              <tr><td><strong><Termino slug="ath">Máximo histórico</Termino></strong></td><td>144,96 dólares, el 21 de noviembre de 2021: hoy está <strong>un 95,5 %</strong> por debajo</td></tr>
               <tr><td><strong>AVAX emitidos</strong></td><td>477,26 millones de un máximo de 720</td></tr>
             </tbody>
           </table>
@@ -200,7 +197,6 @@ export default async function AvalanchePage() {
         </div>
         <PanelDatos
           color="cielo"
-          icono={<Layers size={20} strokeWidth={2.6} />}
           rotulo="La red primaria"
           titulo="Tres cadenas, tres trabajos"
         >
@@ -221,29 +217,28 @@ export default async function AvalanchePage() {
           <p>
             La C-Chain ejecuta la máquina virtual de Ethereum, la <Termino slug="evm">EVM</Termino>: el mismo
             «procesador» que interpreta los programas de Ethereum.{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>Un contrato escrito para Ethereum funciona en Avalanche sin reescribirlo.</Anotacion> Las direcciones
+            Un contrato escrito para Ethereum funciona en Avalanche sin reescribirlo. Las direcciones
             tienen el mismo formato, 0x seguido de 40 caracteres, y MetaMask se conecta añadiendo la red con su
             identificador, el 43114.
           </p>
           <p>
-            <Anotacion tipo="underline" color="var(--coral)" animar={false}>Ser compatible no significa ser parte de Ethereum.</Anotacion> Avalanche no es una{" "}
+            Ser compatible no significa ser parte de Ethereum. Avalanche no es una{" "}
             <Termino slug="capa-2">capa 2</Termino>: no apunta nada en Ethereum ni toma prestada su seguridad. Tus ETH
             no aparecen en Avalanche, y un USDC de Avalanche no es el mismo que uno de Ethereum aunque tu cartera use la
             misma dirección en las dos.
           </p>
         </div>
-        <Postit color="coral" giro={1.5}>
-          <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">El error típico: enviar AVAX por la cadena que no toca</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">El error típico: enviar AVAX por la cadena que no toca</div>
+          <div className="gbc-nota-cuerpo">
             <p>Al retirar AVAX de un <Termino slug="exchange">exchange</Termino>, algunos te dejan elegir entre la X-Chain
             y la C-Chain.{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>Si lo que quieres es usar aplicaciones, elige la C-Chain</Anotacion>: lo que llegue a la X-Chain no se ve
+            Si lo que quieres es usar aplicaciones, elige la C-Chain: lo que llegue a la X-Chain no se ve
             en MetaMask y tendrás que traspasarlo. Una dirección 0x es de la C-Chain; una que empieza por «X-avax1», de
             la X-Chain. Para hacer staking, los AVAX tienen que estar en la P-Chain: carteras como Core, la de Ava
             Labs, hacen ese traspaso por ti.</p>
           </div>
-        </Postit>
+        </GuiaNota>
         <p className="gbc-fuente">Cadenas e identificador de red: documentación oficial de la red primaria.</p>
       </GuiaSeccion>
 
@@ -263,18 +258,17 @@ export default async function AvalanchePage() {
             <Termino slug="bitcoin">Bitcoin</Termino> lo resuelve con <Termino slug="prueba-de-trabajo">minería</Termino>.
             La mayoría de redes de <Termino slug="prueba-de-participacion">prueba de participación</Termino>, con rondas
             de votación en las que participa todo el conjunto de validadores. Avalanche hace otra cosa:{" "}
-            <Anotacion tipo="circle" junta retraso={200}>muestreo aleatorio</Anotacion>.
+            <strong>muestreo aleatorio</strong>.
           </p>
           <p>
             Funciona como un rumor que se confirma. Cada validador que duda entre dos bloques{" "}
-            <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} retraso={500}>pregunta a 20 validadores elegidos al azar</Anotacion> cuál prefieren, ponderados por lo que
+            <strong>pregunta a 20 validadores elegidos al azar</strong> cuál prefieren, ponderados por lo que
             cada uno tiene en staking. Si 15 de los 20 le dan la misma respuesta, cuenta un acierto y vuelve a preguntar.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Cuando suma 20 aciertos seguidos, la decisión es definitiva.</Anotacion>
+            <strong>Cuando suma 20 aciertos seguidos, la decisión es definitiva.</strong>
           </p>
         </div>
         <PanelDatos
           color="lila"
-          icono={<Users size={20} strokeWidth={2.6} />}
           rotulo="Las tres cifras del consenso"
           titulo="Preguntar, contar y repetir"
         >
@@ -287,14 +281,14 @@ export default async function AvalanchePage() {
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
             Cuando Avalanche acepta un bloque,{" "}
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>no hay vuelta atrás</Anotacion>: eso es la <Termino slug="finalidad">finalidad</Termino>. En Bitcoin se suele
+            no hay vuelta atrás: eso es la <Termino slug="finalidad">finalidad</Termino>. En Bitcoin se suele
             esperar una hora para darlo por seguro, y en Ethereum la finalidad formal llega a los unos 13 minutos. Un
             exchange puede abonar un depósito en Avalanche casi al momento, sin esperar varias{" "}
             <Termino slug="confirmacion">confirmaciones</Termino>.
           </p>
           <p>
             El método tiene una condición, como todos:{" "}
-            <Anotacion tipo="underline" color="var(--coral)" animar={false}>funciona mientras la mayor parte de lo que hay en staking esté en manos de validadores honrados</Anotacion>.
+            funciona mientras la mayor parte de lo que hay en staking esté en manos de validadores honrados.
             El 19 de diciembre de 2026 había 610 validadores, y los 15 mayores reunían el 22,7 % del peso.
           </p>
         </div>
@@ -318,13 +312,13 @@ export default async function AvalanchePage() {
       >
         <div className="gbc-body">
           <p>
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Una Avalanche L1 es una blockchain propia que una empresa o un proyecto monta dentro del ecosistema.</Anotacion>{" "}
+            Una Avalanche L1 es una blockchain propia que una empresa o un proyecto monta dentro del ecosistema.{" "}
             Elige sus validadores, sus reglas, su moneda para pagar comisiones y, si quiere, quién puede usarla.
           </p>
           <p>
             Hasta 2024 se llamaban <Termino slug="subred">subredes</Termino>, y cada validador debía validar también la
             red primaria, con 2.000 AVAX bloqueados. La actualización Etna lo cambió el 16 de diciembre de 2024:{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>los validadores de una L1 ya no bloquean los 2.000 AVAX ni validan la red primaria.</Anotacion> Pagan
+            <strong>los validadores de una L1 ya no bloquean los 2.000 AVAX ni validan la red primaria.</strong> Pagan
             una cuota continua a la P-Chain, que empezó en torno a 1,33 AVAX al mes por validador. Se comunican entre sí
             con un sistema de mensajes propio, sin <Termino slug="bridge">puentes</Termino> de terceros.
           </p>
@@ -341,13 +335,12 @@ export default async function AvalanchePage() {
         </div>
         <div className="gbc-body" style={{ marginTop: 20 }}>
           <p>
-            <Anotacion tipo="underline" color="var(--coral)" retraso={200}>Una L1 de Avalanche con diez validadores es tan segura como esos diez validadores, ni más ni menos.</Anotacion>{" "}
+            Una L1 de Avalanche con diez validadores es tan segura como esos diez validadores, ni más ni menos.{" "}
             Estas fueron las más activas de julio a septiembre de 2026:
           </p>
         </div>
         <PanelDatos
           color="amarillo"
-          icono={<Activity size={20} strokeWidth={2.6} />}
           rotulo="Operaciones de julio a septiembre de 2026"
           titulo="Dos de las tres más activas son videojuegos"
         >
@@ -379,7 +372,7 @@ export default async function AvalanchePage() {
         <div className="gbc-body">
           <p>
             El uso que más ha crecido en Avalanche no es especulativo.{" "}
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Es la tokenización</Anotacion>: convertir un activo tradicional, como una participación en un fondo de
+            Es la tokenización: convertir un activo tradicional, como una participación en un fondo de
             deuda pública, en una ficha que se mueve por la cadena.
           </p>
           <ul>
@@ -393,7 +386,7 @@ export default async function AvalanchePage() {
             Ahora, la otra cara. Las direcciones activas al día de la C-Chain pasaron de unas 621.000 de media en el
             segundo trimestre de 2026 a unas 144.000 en el tercero. El 19 de diciembre la red procesaba unas 20
             operaciones por segundo, con 13,3 de media en el último mes.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Avalanche está ganando empresas y perdiendo, por ahora, usuarios de a pie.</Anotacion>
+            <strong>Avalanche está ganando empresas y perdiendo, por ahora, usuarios de a pie.</strong>
           </p>
         </div>
         <GuiaCaptura archivo="/capturas/avalanche/explorador-avalanche.webp">
@@ -419,19 +412,18 @@ export default async function AvalanchePage() {
           <p>
             AVAX tiene tres usos: pagar comisiones en las tres cadenas, bloquearse en staking para validar y pagar la
             cuota de los validadores de las L1. Nunca habrá más de{" "}
-            <Anotacion tipo="circle" junta retraso={200}>720 millones</Anotacion>. La mitad, 360 millones, se creó al arrancar. La otra mitad se va creando para
+            <strong>720 millones</strong>. La mitad, 360 millones, se creó al arrancar. La otra mitad se va creando para
             pagar el staking, cada vez más despacio: la fórmula reparte una fracción de lo que falta por emitir. El 19
             de diciembre de 2026 había 477,26 millones emitidos; quedan 242,7 millones por crear.
           </p>
           <p>
-            <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={200}>Toda comisión que pagas en AVAX en la red primaria se destruye</Anotacion>: es una{" "}
+            Toda comisión que pagas en AVAX en la red primaria se destruye: es una{" "}
             <Termino slug="quema-de-tokens">quema de tokens</Termino> total. En total se han quemado unos 5,2 millones.
             Pero la balanza del último trimestre medido es clara:
           </p>
         </div>
         <PanelDatos
           color="coral"
-          icono={<Flame size={20} strokeWidth={2.6} />}
           rotulo="Julio a septiembre de 2026"
           titulo="Se crea unas 44 veces más de lo que se quema"
         >
@@ -447,9 +439,9 @@ export default async function AvalanchePage() {
         </PanelDatos>
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>La quema existe, pero hoy no frena casi nada</Anotacion>, y AVAX sigue teniendo{" "}
+            La quema existe, pero hoy no frena casi nada, y AVAX sigue teniendo{" "}
             <Termino slug="inflacion">inflación</Termino>.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={700}>Lo que limita la emisión es el tope de 720 millones, no la quema.</Anotacion>
+            <strong>Lo que limita la emisión es el tope de 720 millones, no la quema.</strong>
           </p>
         </div>
         <p className="gbc-fuente">
@@ -485,7 +477,7 @@ export default async function AvalanchePage() {
               <tr><td><strong>Mínimo</strong></td><td>2.000 AVAX</td><td>25 AVAX</td></tr>
               <tr><td><strong>Plazo</strong></td><td>De 48 horas a 1 año</td><td>De 2 semanas a 1 año, dentro del plazo del validador</td></tr>
               <tr><td><strong>Salida anticipada</strong></td><td>No existe</td><td>No existe</td></tr>
-              <tr><td><strong>Condición para cobrar</strong></td><td><Termino slug="nodo">Nodo</Termino> activo <Anotacion tipo="circle" relleno={[4, 8]} junta retraso={200}>el 90 %</Anotacion> del tiempo</td><td>Que tu validador cumpla esa misma condición</td></tr>
+              <tr><td><strong>Condición para cobrar</strong></td><td><Termino slug="nodo">Nodo</Termino> activo <strong>el 90 %</strong> del tiempo</td><td>Que tu validador cumpla esa misma condición</td></tr>
               <tr><td><strong>Comisión</strong></td><td>Cobras la de tus delegadores</td><td>Pagas la del validador, del 2 % en adelante</td></tr>
             </tbody>
           </table>
@@ -494,12 +486,12 @@ export default async function AvalanchePage() {
           <h3 className="gbc-sub">Sin castigo, pero todo o nada</h3>
           <p>
             Avalanche no aplica <Termino slug="slashing">slashing</Termino>:{" "}
-            <Anotacion tipo="underline" color="var(--menta)" animar={false}>la red no te quita lo depositado aunque el validador falle</Anotacion>.{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={200}>Lo que pierde es la recompensa, y la pierde entera: por debajo del 90 % de tiempo activo no hay pago parcial.</Anotacion>
+            la red no te quita lo depositado aunque el validador falle.{" "}
+            Lo que pierde es la recompensa, y la pierde entera: por debajo del 90 % de tiempo activo no hay pago parcial.
           </p>
           <h3 className="gbc-sub">El plazo pesa más de lo que parece</h3>
           <p>
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>La fórmula paga más por año cuanto más largo es el bloqueo</Anotacion>, y Helicon ha ensanchado la
+            <strong>La fórmula paga más por año cuanto más largo es el bloqueo</strong>, y Helicon ha ensanchado la
             diferencia. Desde el 21 de diciembre de 2026, dos semanas cobran a una tasa del 7,673 % y un año entero, del
             12 %. Con la oferta de hoy, un año bloqueado rinde en torno a un 6,1 % bruto.
           </p>
@@ -519,15 +511,14 @@ export default async function AvalanchePage() {
             emitido, en 610 validadores y 45.690 delegaciones.
           </p>
         </div>
-        <Postit color="coral" giro={-1.5}>
-          <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" semilla={9} retraso={300} />
-          <div className="postit-titulo">El rendimiento está en AVAX, y AVAX ha perdido la mitad en un año</div>
-          <div className="postit-cuerpo">
-            <p><Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Un 6 % al año en AVAX no compensa una caída del precio</Anotacion>, y durante el plazo no puedes
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">El rendimiento está en AVAX, y AVAX ha perdido la mitad en un año</div>
+          <div className="gbc-nota-cuerpo">
+            <p>Un 6 % al año en AVAX no compensa una caída del precio, y durante el plazo no puedes
             vender lo bloqueado. Además, cada AVAX nuevo que reparte el staking aumenta la oferta: quien no hace staking
             ve cómo su parte de la red se encoge.</p>
           </div>
-        </Postit>
+        </GuiaNota>
         <p className="gbc-fuente">
           Reglas de Helicon y tasas: documentación oficial, «Helicon Upgrade» y «AVAX Token». Staking, validadores y
           comisión mediana: lectura propia de la P-Chain, 19 de diciembre de 2026. Rendimientos: cálculo propio con la
@@ -552,7 +543,7 @@ export default async function AvalanchePage() {
           </p>
           <p>
             <strong>Hacienda.</strong>{" "}
-            <Anotacion tipo="underline" color="var(--menta)" retraso={200}>Tener AVAX guardado no tributa.</Anotacion> Lo que cuenta es lo que haces con ellos:
+            Tener AVAX guardado no tributa. Lo que cuenta es lo que haces con ellos:
           </p>
         </div>
         <div className="gbc-tabla-caja">
@@ -583,16 +574,14 @@ export default async function AvalanchePage() {
         enUnaLinea="AVAX vale un 95,5 % menos que en 2021, sigue creando monedas, pierde usuarios de a pie y sus L1 no heredan la seguridad de la red."
       >
         <div className="gbc-body">
-          <Llave color="azul" semilla={9}>
           <ul>
             <li><strong>El precio.</strong> El 19 de diciembre de 2026 cotizaba un 95,5 % por debajo de su máximo de 2021, y la mitad que hace un año. Esa <Termino slug="volatilidad">volatilidad</Termino> es la de cualquier <Termino slug="altcoin">altcoin</Termino>.</li>
-            <li><strong>La dilución.</strong> Quedan 242,7 millones de AVAX por crear, y <Anotacion tipo="underline" color="var(--coral)" retraso={200}>la quema de comisiones no compensa ni una pequeña parte</Anotacion>.</li>
+            <li><strong>La dilución.</strong> Quedan 242,7 millones de AVAX por crear, y la quema de comisiones no compensa ni una pequeña parte.</li>
             <li><strong>El uso de a pie, a la baja.</strong> Las direcciones activas de la C-Chain cayeron más de dos tercios en un trimestre. La tesis depende de empresas cuyos proyectos tardan años y pueden irse a otra red.</li>
             <li><strong>Pocas L1 hacen mucho.</strong> Gunzilla sola hizo más operaciones que las dos L1 siguientes juntas. Si una de ellas se marcha, se nota.</li>
             <li><strong>Las L1 no heredan la seguridad.</strong> Una L1 pequeña puede tener pocos validadores, y si fallan, la red primaria no responde por ella.</li>
-            <li><strong>El bloqueo.</strong> <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Lo que pones en staking no se puede sacar antes de tiempo</Anotacion>, aunque el precio se hunda ese mismo día.</li>
+            <li><strong>El bloqueo.</strong> <strong>Lo que pones en staking no se puede sacar antes de tiempo</strong>, aunque el precio se hunda ese mismo día.</li>
           </ul>
-          </Llave>
         </div>
         <p className="gbc-fuente">Precio: CoinGecko, 19 de diciembre de 2026. Uso de la red y de las L1: Blockworks Advisory, tercer trimestre de 2026.</p>
         <DisclaimerRiesgo variante="general" />

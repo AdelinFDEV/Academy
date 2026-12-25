@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CalendarClock, Coins, Footprints, Layers, Lightbulb, PieChart } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -14,9 +13,7 @@ import Termino from "@/components/Termino";
 import PanelDatos from "@/components/guias/PanelDatos";
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import Practica from "@/components/guias/Practica";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideZcashTransacciones from "./GuideZcashTransacciones";
 import GuideZcashQuiz from "./GuideZcashQuiz";
@@ -144,7 +141,6 @@ export default async function ZcashPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
@@ -152,14 +148,15 @@ export default async function ZcashPage() {
           <span className="gbc-hero-gold">la privacidad que eliges tú</span>
         </h1>
         <p className="gbc-respuesta">
-          <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Zcash es una criptomoneda nacida en 2016 que te deja elegir, en cada pago, si es público como
-          en Bitcoin o privado.</Anotacion></strong> Con una dirección blindada se ocultan quién paga, quién cobra y cuánto.{" "}
-          <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={1300}>Esa privacidad es opcional</Anotacion>: en diciembre de 2026 solo el 29 % de los ZEC está blindado. Tenerla es
+          <strong>Zcash es una criptomoneda nacida en 2016 que te deja elegir, en cada pago, si es público como
+          en Bitcoin o privado.</strong> Con una dirección blindada se ocultan quién paga, quién cobra y cuánto.{" "}
+          Esa privacidad es opcional: en diciembre de 2026 solo el 29 % de los ZEC está blindado. Tenerla es
           legal en España; cambiarla por euros en una plataforma europea puede complicarse desde julio de 2027.
         </p>
         <p className="gbc-revisado">Revisada el <strong>8 de diciembre de 2026</strong> · Datos: ZecStats, las propuestas oficiales de Zcash (ZIP), CoinGecko y la normativa europea</p>
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       {/* ── 1 ── */}
       <GuiaSeccion
@@ -179,11 +176,11 @@ export default async function ZcashPage() {
           </p>
           <p>
             Frente a Bitcoin, la diferencia es esa segunda forma: en Bitcoin todo pago queda a la vista para
-            siempre. Frente a Monero, la diferencia cabe en una palabra: <strong><Anotacion tipo="circle" junta retraso={200}>opcional</Anotacion></strong>.
+            siempre. Frente a Monero, la diferencia cabe en una palabra: <strong>opcional</strong>.
             En la <Link href="/guias/monero">guía de Monero</Link> verás que allí todo pago es privado y no se
             puede desactivar. En Zcash conviven dos mundos en la misma{" "}
-            <Termino slug="blockchain">blockchain</Termino>: <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>direcciones transparentes, que lo enseñan todo, y
-            direcciones blindadas, que lo ocultan</Anotacion>.
+            <Termino slug="blockchain">blockchain</Termino>: direcciones transparentes, que lo enseñan todo, y
+            direcciones blindadas, que lo ocultan.
           </p>
           <p>
             La idea sale de un artículo académico de 2014, Zerocash, firmado por siete criptógrafos. La red
@@ -193,7 +190,7 @@ export default async function ZcashPage() {
             Esa empresa ya no dirige el proyecto. En enero de 2026 su equipo entero la dejó y fundó ZODL, que
             hoy hace la <Termino slug="wallet">cartera</Termino> más usada, Zodl (antes Zashi). Junto a ZODL
             trabajan la Zcash Foundation, Shielded Labs y varios grupos financiados con becas.{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>No hay una única empresa al mando</Anotacion>, y el programa es de{" "}
+            No hay una única empresa al mando, y el programa es de{" "}
             <Termino slug="codigo-abierto">código abierto</Termino>.
           </p>
         </div>
@@ -258,15 +255,14 @@ export default async function ZcashPage() {
 
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
-            <SimboloEstudio tipo="exclamacion" color="coral" margen semilla={6} animar={false} />
             El error típico está en las dos filas del medio. Si blindas 2,5 ZEC y diez minutos después
             desblindas 2,5 ZEC, la cadena no une las dos operaciones, pero cualquiera puede sospecharlo.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>La privacidad la da mover el dinero <strong>dentro</strong> del fondo blindado, no entrar y salir.</Anotacion>
+            La privacidad la da mover el dinero <strong>dentro</strong> del fondo blindado, no entrar y salir.
           </p>
           <p>
             Hay una puerta que abres tú. Cada dirección blindada tiene su{" "}
-            <Termino slug="clave-de-visualizacion">clave de visualización</Termino>: <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>quien la tenga puede ver
-            tus operaciones, pero no gastar</Anotacion>. Sirve para enseñarle tus cuentas a un asesor o a una auditoría sin
+            <Termino slug="clave-de-visualizacion">clave de visualización</Termino>: quien la tenga puede ver
+            tus operaciones, pero no gastar. Sirve para enseñarle tus cuentas a un asesor o a una auditoría sin
             hacerlas públicas para todos.
           </p>
         </div>
@@ -284,7 +280,7 @@ export default async function ZcashPage() {
       >
         <div className="gbc-body">
           <p>
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Zcash funciona con una idea: demostrar que algo es cierto sin enseñar por qué.</Anotacion> Eso es una{" "}
+            <strong>Zcash funciona con una idea: demostrar que algo es cierto sin enseñar por qué.</strong> Eso es una{" "}
             <Termino slug="prueba-de-conocimiento-cero">prueba de conocimiento cero</Termino>. El ejemplo de
             siempre: probar que eres mayor de edad sin enseñar tu fecha de nacimiento.
           </p>
@@ -298,7 +294,7 @@ export default async function ZcashPage() {
             Las primeras tenían un precio. Para crearlas hacía falta una{" "}
             <Termino slug="configuracion-de-confianza">configuración de confianza</Termino>: una ceremonia que
             fabrica unos parámetros y debe destruir después las claves usadas para hacerlos. Si alguien las
-            hubiera guardado, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>podría fabricar ZEC falsos dentro del fondo blindado, y nadie lo vería</Anotacion>.
+            hubiera guardado, podría fabricar ZEC falsos dentro del fondo blindado, y nadie lo vería.
           </p>
           <p>
             En octubre de 2016 la ceremonia la hicieron seis personas en lugares distintos; bastaba con que
@@ -307,9 +303,8 @@ export default async function ZcashPage() {
             aportaciones entre sus dos fases.
           </p>
           <p>
-            <SimboloEstudio tipo="estrella" margen semilla={8} retraso={200} />
             El paso que lo cambió todo llegó el 31 de mayo de 2022. Ese día se activó Orchard, un fondo con
-            un sistema de pruebas nuevo, Halo 2, <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={400}>que no necesita ceremonia</Anotacion>. Cada cambio de este tipo es un{" "}
+            un sistema de pruebas nuevo, Halo 2, que no necesita ceremonia. Cada cambio de este tipo es un{" "}
             <Termino slug="hard-fork">hard fork</Termino> pactado, y a lo largo de diez años ha dejado cuatro
             fondos:
           </p>
@@ -317,7 +312,6 @@ export default async function ZcashPage() {
 
         <PanelDatos
           color="amarillo"
-          icono={<Layers size={20} strokeWidth={2.6} />}
           rotulo="Dónde está el ZEC blindado"
           titulo="Cuatro fondos, 4,97 millones de ZEC"
         >
@@ -354,14 +348,13 @@ export default async function ZcashPage() {
         <div className="gbc-body">
           <p>
             Quitar la ceremonia no quitó todos los riesgos. El 29 de mayo de 2026 se encontró un fallo en el
-            circuito de pruebas de Orchard. <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={200}>Permitía crear ZEC de la nada sin dejar rastro</Anotacion>, y
+            circuito de pruebas de Orchard. Permitía crear ZEC de la nada sin dejar rastro, y
             llevaba abierto desde que Orchard se activó: cuatro años.
           </p>
         </div>
 
         <PanelDatos
           color="lila"
-          icono={<CalendarClock size={20} strokeWidth={2.6} />}
           rotulo="2026, mes a mes"
           titulo="Del hallazgo al fondo nuevo, en dos meses"
         >
@@ -386,20 +379,20 @@ export default async function ZcashPage() {
           <p>
             Lo difícil no era arreglarlo, sino otra pregunta: ¿alguien lo había usado antes? Los avisos
             oficiales dicen que no hay pruebas de ello. Shielded Labs fue más precisa: lo cree improbable,
-            pero no puede descartarlo. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Probar que nunca se fabricó una moneda falsa es imposible en un fondo
-            donde las cantidades no se ven.</Anotacion>
+            pero no puede descartarlo. <strong>Probar que nunca se fabricó una moneda falsa es imposible en un fondo
+            donde las cantidades no se ven.</strong>
           </p>
           <p>
             Por eso existe Ironwood. Orchard ya no recibe pagos, y solo se puede salir de él hacia el fondo
-            nuevo. Esa salida pasa por un <strong><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} animar={false} junta>torniquete</Anotacion></strong>, una regla de contabilidad{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>que no deja sacar más ZEC de los que entraron de forma verificable</Anotacion>. Si
+            nuevo. Esa salida pasa por un <strong>torniquete</strong>, una regla de contabilidad{" "}
+            que no deja sacar más ZEC de los que entraron de forma verificable. Si
             alguien hubiera fabricado monedas falsas, se quedarían atrapadas dentro.
           </p>
           <p>
             El precio es doble: cada dueño tiene que mover sus ZEC, y la cantidad que cruza de un fondo a otro
             queda a la vista. Las carteras lo suavizan partiendo el traslado en cifras redondas y espaciadas.
             El 8 de diciembre de 2026 quedaban en Orchard 310.340 ZEC:{" "}
-            <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>más del 90 % ya había cruzado</Anotacion>, y el torniquete no ha saltado.
+            más del 90 % ya había cruzado, y el torniquete no ha saltado.
           </p>
           <p>
             Ironwood nació además con una comprobación que Orchard no tuvo. El día de su activación, el equipo
@@ -409,22 +402,21 @@ export default async function ZcashPage() {
           </p>
         </div>
 
-        <Postit color="amarillo" giro={-2}>
-          <SimboloEstudio tipo="nb" color="naranja" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">Ya había pasado una vez</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">Ya había pasado una vez</div>
+          <div className="gbc-nota-cuerpo">
             <p>El 1 de marzo de 2018, Ariel Gabizon, ingeniero de la empresa que creó Zcash, encontró otro fallo
             de falsificación, en las pruebas del fondo original. Se arregló en silencio con Sapling, en octubre
             de 2018, y se hizo público el 5 de febrero de 2019. Tampoco se encontraron pruebas de que se usara.{" "}
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Dos fallos en diez años</Anotacion>, los dos hallados por gente que trabajaba para el proyecto, es lo que
+            Dos fallos en diez años, los dos hallados por gente que trabajaba para el proyecto, es lo que
             tienes que saber antes de comprar.</p>
           </div>
-        </Postit>
+        </GuiaNota>
 
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             Mover los fondos también tiene fecha de caducidad. La actualización NU7 dejó de aceptar el formato
-            de operación que usaba Sprout, el fondo de 2016. Los <Anotacion tipo="circle" relleno={[4, 8]} animar={false} junta>12.224 ZEC</Anotacion>{" "}
+            de operación que usaba Sprout, el fondo de 2016. Los <strong>12.224 ZEC</strong>{" "}
             que nadie había sacado, unos 8,6 millones de euros, no se pueden gastar. No se han destruido, pero
             la propia propuesta avisa de que la posibilidad de gastarlos quizá no vuelva nunca.
           </p>
@@ -442,20 +434,19 @@ export default async function ZcashPage() {
       >
         <div className="gbc-body">
           <p>
-            <SimboloEstudio tipo="estrella" margen semilla={11} retraso={200} />
             El 8 de diciembre de 2026 había 4,97 millones de ZEC en fondos blindados. Son el{" "}
-            <Anotacion tipo="circle" retraso={400} junta>29,1 %</Anotacion> de los 17,08 millones emitidos. El otro 70 % está en direcciones transparentes, a la vista
+            <strong>29,1 %</strong> de los 17,08 millones emitidos. El otro 70 % está en direcciones transparentes, a la vista
             como en Bitcoin, y un 0,5 % espera en la hucha del desarrollo.
           </p>
           <p>
-            Hay un matiz que casi nadie cuenta: <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>ese porcentaje no está subiendo</Anotacion>. Según las gráficas de
+            Hay un matiz que casi nadie cuenta: ese porcentaje no está subiendo. Según las gráficas de
             ZecStats, rondaba el 30,7 % en diciembre de 2025, cayó al 25,5 % en julio de 2026, tras el fallo de
             Orchard, y se ha recuperado solo en parte. En el mismo periodo el precio se multiplicó: ha entrado
             mucho dinero en Zcash, pero no en su parte privada.
           </p>
           <p>
             Te afecta por una razón sencilla: en privacidad, te escondes entre los demás. Ese grupo se llama{" "}
-            <Termino slug="conjunto-de-anonimato">conjunto de anonimato</Termino>, y <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>cuanto más grande, mejor</Anotacion>.
+            <Termino slug="conjunto-de-anonimato">conjunto de anonimato</Termino>, y <strong>cuanto más grande, mejor</strong>.
             Si casi nadie blinda, los pocos que lo hacen destacan, y es más fácil relacionar lo que entra con
             lo que sale.
           </p>
@@ -473,8 +464,8 @@ export default async function ZcashPage() {
             La parte transparente tiene su utilidad: es la que permite a cada{" "}
             <Termino slug="exchange">exchange</Termino> y a los <Termino slug="etp">fondos cotizados</Termino>{" "}
             trabajar con ZEC sin tocar la privacidad. Lo que no cambia es la{" "}
-            <Termino slug="fungibilidad">fungibilidad</Termino>. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Un ZEC con historial transparente sí arrastra su
-            pasado</Anotacion>, igual que un bitcoin, hasta que pasa un tiempo dentro del fondo blindado.
+            <Termino slug="fungibilidad">fungibilidad</Termino>. Un ZEC con historial transparente sí arrastra su
+            pasado, igual que un bitcoin, hasta que pasa un tiempo dentro del fondo blindado.
           </p>
         </div>
         <p className="gbc-fuente">
@@ -511,7 +502,7 @@ export default async function ZcashPage() {
               <tr><td><strong>Recompensa por bloque</strong></td><td>3,125 BTC</td><td>0,52 ZEC</td></tr>
               <tr><td><strong>Monedas nuevas al día</strong></td><td>Unas 450 BTC</td><td>Unos 1.800 ZEC</td></tr>
               <tr><td><strong>Halvings</strong></td><td>2012, 2016, 2020 y 2024</td><td>Noviembre de 2020 y de 2024; el próximo, hacia noviembre de 2028</td></tr>
-              <tr><td><strong>Quién cobra el bloque</strong></td><td>El <Termino slug="minero">minero</Termino>, entero</td><td><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[2, 5]} animar={false}>El minero, el 80 %; el 20 %, el desarrollo</Anotacion></td></tr>
+              <tr><td><strong>Quién cobra el bloque</strong></td><td>El <Termino slug="minero">minero</Termino>, entero</td><td><strong>El minero, el 80 %; el 20 %, el desarrollo</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -523,18 +514,16 @@ export default async function ZcashPage() {
 
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
-            <SimboloEstudio tipo="estrella" color="naranja" margen semilla={12} animar={false} />
             Hagamos la cuenta que no suele hacerse. Salen 3.456 bloques al día, a 0,52 ZEC cada uno: unos
             1.800 ZEC nuevos. A 707 €, son <strong>1,27 millones de euros diarios</strong> que alguien tiene que
             comprar para que el precio se mantenga. En un año, 657.000 ZEC: una{" "}
-            <Termino slug="inflacion">inflación</Termino> del 3,8 %, <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>casi cinco veces la de Bitcoin</Anotacion>, que ronda el 0,8 %. Y así se
+            <Termino slug="inflacion">inflación</Termino> del 3,8 %, casi cinco veces la de Bitcoin, que ronda el 0,8 %. Y así se
             reparte cada día:
           </p>
         </div>
 
         <PanelDatos
           color="menta"
-          icono={<PieChart size={20} strokeWidth={2.6} />}
           rotulo="A dónde van los ZEC nuevos"
           titulo="1.800 ZEC al día, unos 1,27 millones de euros"
         >
@@ -555,14 +544,13 @@ export default async function ZcashPage() {
 
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Ese 20 % para el desarrollo es la seña de identidad de Zcash</Anotacion>, y la fuente de casi todas sus
+            <strong>Ese 20 % para el desarrollo es la seña de identidad de Zcash</strong>, y la fuente de casi todas sus
             discusiones. Ha pasado por cuatro etapas:
           </p>
         </div>
 
         <PanelDatos
           color="cielo"
-          icono={<Coins size={20} strokeWidth={2.6} />}
           rotulo="El 20 % que no va al minero"
           titulo="Cuatro repartos en diez años"
         >
@@ -589,10 +577,10 @@ export default async function ZcashPage() {
             Lo último: en una consulta cerrada el 30 de noviembre de 2026, los poseedores apoyaron llevar
             también el 8 % de las becas a una hucha cerrada y bajar los bloques a 20 segundos. Las
             organizaciones del proyecto lo dieron por acordado el 1 de diciembre, para una actualización
-            llamada NU7.1. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>No tiene fecha, y hay mineros que se oponen</Anotacion>.
+            llamada NU7.1. No tiene fecha, y hay mineros que se oponen.
           </p>
           <p>
-            NU7 añadió una pieza más: <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>el 60 % de las comisiones de cada operación sale de la circulación</Anotacion>, y el
+            NU7 añadió una pieza más: el 60 % de las comisiones de cada operación sale de la circulación, y el
             minero se queda el resto. Ese dinero no se destruye: volverá a emitirse como recompensa a partir
             de un bloque que, al ritmo actual, llegará hacia 2031. Hoy pesa poco: en su primer mes apartó unos
             30 ZEC, cuando la red emite 1.800 al día.
@@ -617,7 +605,7 @@ export default async function ZcashPage() {
       >
         <div className="gbc-body">
           <p>
-            Usar Zcash en privado tiene un requisito: <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>una cartera tuya</Anotacion>. Mientras tus ZEC estén en un
+            Usar Zcash en privado tiene un requisito: <strong>una cartera tuya</strong>. Mientras tus ZEC estén en un
             exchange, no hay privacidad que valga: la plataforma sabe quién eres, porque te pidió el documento
             en su proceso de <Termino slug="kyc">KYC</Termino>, y sabe lo que tienes.
           </p>
@@ -631,7 +619,6 @@ export default async function ZcashPage() {
 
         <PanelDatos
           color="lila"
-          icono={<Footprints size={20} strokeWidth={2.6} />}
           rotulo="Paso a paso"
           titulo="Del exchange a un pago privado, en cinco pasos"
         >
@@ -685,14 +672,14 @@ export default async function ZcashPage() {
       >
         <div className="gbc-body">
           <p>
-            <Anotacion tipo="underline" color="var(--menta)" grosor={2} retraso={200}>Sí, Zcash es legal en España: puedes tener ZEC en tu cartera, recibirlo y enviarlo.</Anotacion> Lo
+            Sí, Zcash es legal en España: puedes tener ZEC en tu cartera, recibirlo y enviarlo. Lo
             que cambia en 2027 no te obliga a ti, sino a las plataformas.
           </p>
           <p>
             <strong>La norma.</strong> El Reglamento (UE) 2024/1624 prohíbe a bancos y plataformas de
-            criptomonedas, <Anotacion tipo="circle" retraso={600}>desde el 10 de julio de 2027</Anotacion>, mantener cuentas que permitan ocultar operaciones,
+            criptomonedas, <strong>desde el 10 de julio de 2027</strong>, mantener cuentas que permitan ocultar operaciones,
             también mediante monedas que refuerzan el anonimato. Y las define como las que ocultan los datos
-            del envío «de forma sistemática u opcional». <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Ese «opcional» describe a Zcash.</Anotacion>
+            del envío «de forma sistemática u opcional». Ese «opcional» describe a Zcash.
           </p>
           <p>
             El reglamento no nombra ninguna moneda, y no hemos encontrado una lista ni una guía de las
@@ -738,7 +725,7 @@ export default async function ZcashPage() {
             Un ejemplo: compras 1 ZEC por 500 € y lo vendes por 707 €. Ganas 207 €, y al 19 % del primer tramo
             del ahorro pagas unos 39 €. No hay ninguna consulta de la Dirección General de Tributos sobre
             monedas de privacidad: se aplica el criterio general, y que un pago no se vea en la cadena{" "}
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>no cambia lo que tienes que declarar</Anotacion>.
+            no cambia lo que tienes que declarar.
           </p>
           <p>
             Sobre lo que Hacienda llega a saber: la directiva europea <Termino slug="dac8">DAC8</Termino>{" "}
@@ -748,17 +735,16 @@ export default async function ZcashPage() {
           </p>
         </div>
 
-        <Postit color="amarillo" giro={1.5}>
-          <SimboloEstudio tipo="asterisco" color="naranja" className="postit-esquina" semilla={9} animar={false} />
-          <div className="postit-titulo">Lo que conviene guardar</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">Lo que conviene guardar</div>
+          <div className="gbc-nota-cuerpo">
             <p>Si un día tienes que justificar de dónde salen unos ZEC que pasaron por el fondo blindado, tu
-            prueba es la clave de visualización: <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>enseña tus movimientos sin dar acceso al dinero</Anotacion>. Lo que
+            prueba es la clave de visualización: enseña tus movimientos sin dar acceso al dinero. Lo que
             sí tienes que apuntar tú es el precio en euros de cada compra y de cada cambio. Cómo se calcula la
             ganancia lo explica la guía de{" "}
             <Link href="/guias/fiscalidad-cripto-espana">fiscalidad de las criptomonedas en España</Link>.</p>
           </div>
-        </Postit>
+        </GuiaNota>
         <p className="gbc-fuente">
           Norma europea: artículos 2, 79 y 90 del Reglamento (UE) 2024/1624. Cotización en euros: datos
           públicos de cada plataforma, 8 de diciembre de 2026. Permuta: consulta V0999-18 de la Dirección
@@ -778,15 +764,14 @@ export default async function ZcashPage() {
       >
         <PanelDatos
           color="coral"
-          icono={<Lightbulb size={20} strokeWidth={2.6} />}
           rotulo="Lo que se oye, y lo que pasa"
           titulo="Tres frases que conviene desmontar"
         >
           <ul className="zec-ideas gbc-pasteles">
-            {IDEAS.map((idea, i) => (
+            {IDEAS.map(idea => (
               <li key={idea.mal}>
-                <p className="zec-idea-mal"><Anotacion tipo="underline" error color="var(--coral)" grosor={2.5} iteraciones={1} retraso={i * 250}>{idea.mal}</Anotacion></p>
-                <p><SimboloEstudio tipo="check" color="menta" className="zec-idea-check" semilla={4 + i} animar={false} />{idea.bien}</p>
+                <p className="zec-idea-mal">{idea.mal}</p>
+                <p>{idea.bien}</p>
               </li>
             ))}
           </ul>
@@ -807,17 +792,15 @@ export default async function ZcashPage() {
             Los riesgos de Zcash son de dos tipos: los de la red, que afectan a quien la usa, y los de la
             moneda, que afectan a quien compra ZEC.
           </p>
-          <Llave color="azul" semilla={9}>
           <ul>
-            <li><strong>La criptografía puede fallar.</strong> Ha pasado dos veces, en 2018 y en 2026. Las dos se cerraron sin pruebas de abuso, pero <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={200}>en un fondo blindado nadie puede demostrar que no lo hubo</Anotacion>.</li>
+            <li><strong>La criptografía puede fallar.</strong> Ha pasado dos veces, en 2018 y en 2026. Las dos se cerraron sin pruebas de abuso, pero en un fondo blindado nadie puede demostrar que no lo hubo.</li>
             <li><strong>La salida europea puede cerrarse.</strong> Desde el 10 de julio de 2027, si las plataformas tienen que retirar ZEC, se irá su <Termino slug="liquidez">liquidez</Termino> en euros.</li>
             <li><strong>La privacidad depende de ti.</strong> Blindar y desblindar la misma cantidad en poco tiempo, o usar direcciones transparentes por comodidad, te deja a la vista.</li>
             <li><strong>Las migraciones dejan monedas atrás.</strong> NU7 dejó 12.224 ZEC de Sprout sin poder gastarse. Si guardas ZEC en una cartera antigua, sigue las actualizaciones.</li>
             <li><strong>Quién manda está en discusión.</strong> En 2026 el equipo principal dejó su empresa, el reparto del 20 % del bloque se está renegociando y los mineros discrepan del último acuerdo.</li>
-            <li><strong>Pocas manos tienen mucho.</strong> El fondo de Grayscale guardaba 558.099 ZEC el 4 de diciembre de 2026, y la empresa Cypherpunk, 341.859: entre los dos, <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>más del 5 % de todos los ZEC</Anotacion>.</li>
-            <li><strong>El precio.</strong> Su <Termino slug="volatilidad">volatilidad</Termino> es extrema. En 2026 ZEC valió 197 dólares en marzo y 1.653 en septiembre. Al conocerse el fallo de Orchard cayó de 621 a 362 dólares en tres días. El 8 de diciembre costaba 768: <Anotacion tipo="circle" junta animar={false}>un 54 % menos</Anotacion> que en su máximo del año.</li>
+            <li><strong>Pocas manos tienen mucho.</strong> El fondo de Grayscale guardaba 558.099 ZEC el 4 de diciembre de 2026, y la empresa Cypherpunk, 341.859: entre los dos, más del 5 % de todos los ZEC.</li>
+            <li><strong>El precio.</strong> Su <Termino slug="volatilidad">volatilidad</Termino> es extrema. En 2026 ZEC valió 197 dólares en marzo y 1.653 en septiembre. Al conocerse el fallo de Orchard cayó de 621 a 362 dólares en tres días. El 8 de diciembre costaba 768: <strong>un 54 % menos</strong> que en su máximo del año.</li>
           </ul>
-          </Llave>
         </div>
         <p className="gbc-fuente">
           Precios diarios: CoinGecko, 8 de diciembre de 2026. ZEC de Cypherpunk: su nota de resultados del 16

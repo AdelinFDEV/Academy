@@ -53,7 +53,3 @@ export function guardarConsentimiento(valor: Consentimiento): void {
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: valor }));
 }
 
-/** ¿Puede cargarse algo que no sea estrictamente necesario? */
-export function aceptaNoEsenciales(): boolean {
-  return leerConsentimiento() === "all";
-}

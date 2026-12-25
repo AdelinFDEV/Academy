@@ -12,6 +12,7 @@ import RegistroVisita from "@/components/RegistroVisita";
 import StreakTracker from "@/components/StreakTracker";
 import GlosarioPopupGlobal, { type TerminoCorto } from "@/components/GlosarioPopupGlobal";
 import AcordeonesSuaves from "@/components/AcordeonesSuaves";
+import ScrollControlado from "@/components/ScrollControlado";
 import SonidosGlobales from "@/components/SonidosGlobales";
 import { GLOSARIO_CON_PAGINA } from "@/lib/glosario";
 
@@ -73,7 +74,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={CLASES_LETRAS} style={{ fontFamily: "var(--letra-texto)" }}>
+    // `data-scroll-behavior`: con el scroll suave de globals.css, sin esta marca
+    // Next anima la subida al cambiar de página y se ve pasar entera.
+    <html lang="es" data-scroll-behavior="smooth" className={CLASES_LETRAS} style={{ fontFamily: "var(--letra-texto)" }}>
       <head>
       </head>
       <body suppressHydrationWarning>
@@ -89,6 +92,7 @@ export default function RootLayout({
         <StreakTracker />
         <GlosarioPopupGlobal terminos={TERMINOS_POPUP} />
         <AcordeonesSuaves />
+        <ScrollControlado />
         {/* El sonido al escribir y el clic de las tarjetas que no son teclas. */}
         <SonidosGlobales />
         {/* Cloudflare Web Analytics: sin cookies, así que no depende del

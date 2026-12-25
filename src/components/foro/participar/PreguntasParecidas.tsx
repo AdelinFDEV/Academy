@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, ExternalLink, Lightbulb, MessageCircle } from "lucide-react";
-import { colorDe } from "@/components/foro/categorias";
 import type { HiloSugerido } from "@/lib/foro/tipos";
 
 /**
@@ -41,20 +39,15 @@ export default function PreguntasParecidas({ titulo }: { titulo: string }) {
   return (
     <aside className="fq-parecidas" aria-live="polite" aria-label="Preguntas parecidas que ya están en el foro">
       <p className="fq-parecidas-titulo">
-        <span className="fq-parecidas-icono" aria-hidden="true"><Lightbulb size={16} strokeWidth={2.6} /></span>
         ¿Es alguna de estas?
-        <small>puede que ya esté respondida</small>
+        <small>Puede que ya esté respondida</small>
       </p>
       <ul>
         {hilos.map((h) => (
-          <li key={h.id} style={colorDe(h.categoria.slug)}>
+          <li key={h.id}>
             <a href={`/foro/${h.id}-${h.slug}`} target="_blank" rel="noopener" className="fq-parecida">
-              <span className={`fq-parecida-estado${h.resuelto ? " is-resuelta" : ""}`}>
-                {h.resuelto ? <Check size={13} strokeWidth={3.4} aria-hidden="true" /> : <MessageCircle size={13} strokeWidth={2.8} aria-hidden="true" />}
-                {h.resuelto ? "resuelta" : h.respuestas === 1 ? "1 respuesta" : `${h.respuestas} respuestas`}
-              </span>
               <b>{h.titulo}</b>
-              <ExternalLink size={14} strokeWidth={2.6} aria-hidden="true" className="fq-parecida-fuera" />
+              <small>{h.resuelto ? "Resuelta" : h.respuestas === 0 ? "Sin respuestas" : h.respuestas === 1 ? "1 respuesta" : `${h.respuestas} respuestas`}</small>
               <span className="sr-only"> (se abre en otra pestaña)</span>
             </a>
           </li>

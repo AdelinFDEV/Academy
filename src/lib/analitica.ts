@@ -198,5 +198,3 @@ export async function cargarAnalitica(dias: Periodo) {
     usuarios,
   };
 }
-
-export type Analitica = Awaited<ReturnType<typeof cargarAnalitica>>;

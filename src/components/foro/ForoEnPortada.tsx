@@ -28,17 +28,12 @@ import "@/app/foro/portada.css";
 export default async function ForoEnPortada({ conSesion }: { conSesion: boolean }) {
   if (!(await foroALaVista(conSesion))) return null;
   const [hilos, temas] = await Promise.all([
-    ultimosHilos(3).catch(() => []),
+    ultimosHilos(conSesion ? 3 : 1).catch(() => []),
     conSesion ? [] : temasDelForo().catch(() => []),
   ]);
   if (hilos.length === 0) return null;
-  return (
-    <>
-      {/* Sin sesión y en el ordenador, la versión nueva (foro-inicio.css). */}
-      {!conSesion && <ForoInicio ultimo={hilos[0]} temas={temas} />}
-      <BloqueForoEnPortada hilos={hilos} />
-    </>
-  );
+  // Sin sesión, la versión nueva (foro-inicio.css).
+  return conSesion ? <BloqueForoEnPortada hilos={hilos} /> : <ForoInicio ultimo={hilos[0]} temas={temas} />;
 }
 
 /**

@@ -90,17 +90,17 @@ export default function ResetPasswordPage() {
   }
 
   const titulo = done ? (
-    <>Contraseña <span className="fluor">actualizada</span></>
+    "Contraseña actualizada"
   ) : error && !ready ? (
     "Enlace inválido"
   ) : !ready ? (
     "Verificando enlace…"
   ) : (
-    <>Elige una <span className="fluor">nueva contraseña</span></>
+    "Elige una nueva contraseña"
   );
 
   return (
-    <AccesoShell nota="Contraseña nueva" titulo={titulo}>
+    <AccesoShell titulo={titulo}>
       {done ? (
         <Aviso tipo="ok" titulo="Guardada">
           Tu contraseña se ha guardado correctamente. Redirigiendo...

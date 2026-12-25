@@ -18,7 +18,7 @@ La regla que las gobierna a todas: **si vas a cambiar algo de aquí, primero ent
 | Cualquier script de terceros, el banner de cookies, GA4 | [Analítica y consentimiento](#analítica-dos-capas-y-el-banner-manda-sobre-una-de-ellas) |
 | El dominio, el DNS, una redirección | [El sitio vive SIN www](#el-sitio-vive-sin-www--no-lo-inviertas-nunca) |
 | `sitemap.ts`, `robots.ts`, canónicas, JSON-LD, Search Console | [Rastreo e indexación](#rastreo-e-indexación) |
-| `src/lib/herramientas.ts`, una ficha de herramienta, `detalle.css` | [Las herramientas](#las-herramientas-el-catálogo-sus-fichas-y-sus-trampas) |
+| `src/lib/herramientas.ts`, una ficha de herramienta, `ficha.css` | [Las herramientas](#las-herramientas-el-catálogo-sus-fichas-y-sus-trampas) |
 
 ---
 
@@ -263,9 +263,9 @@ Los helpers `destinoPorRuta()` y `detalleDe()` deciden el destino según quién 
 
 #### El sistema visual de las fichas
 
-**`src/app/herramientas/detalle.css`** define el lenguaje de las páginas de herramienta y del diccionario: fondo técnico con rejilla y orbes, cabeceras de sección numeradas, marcas de agua, tarjetas con cuerpo y el cierre con halo. Hereda de la antigua página de asesoría, que era la mejor resuelta del sitio.
+**`src/app/herramientas/ficha.css`** (prefijo `ht-`) es el esqueleto de las dos fichas de herramienta, `/herramientas/portfolio` y `/herramientas/diario`, rehechas el 24-12-2026 en el estilo de las páginas públicas ([`ESTILO-PUBLICO.md`](./ESTILO-PUBLICO.md)). Su cabecera lista cada clase y para qué sirve: el hero con el sello, el titular en líneas y el botón con el precio; las dos hojas a la par con su muestra rotulada «Ejemplo»; las filas con línea; la llamada de mitad de página; la tabla comparativa; y las preguntas. Lo propio de cada ficha va en su CSS (`pa-` el Portfolio, `dt-` el Diario) y lo común a todas las páginas públicas, en `src/components/pub/pub.css` (`pb-`).
 
-Para una página nueva de este tipo: importa `detalle.css`, envuélvela en `.det-main` con su `--det-accent` y usa las piezas ya existentes. **Ojo con los fallbacks claros**: la primera versión de `/herramientas` usaba `var(--surface-card, #fff)` y las tarjetas salían en blanco sobre el fondo oscuro.
+Para una ficha nueva: copia la estructura de una de las dos (hero en tinta con las cifras reales de la pieza en su color, lo que ves dentro, la comparación, la franja en el color de la pieza, las preguntas y el cierre con `<TarjetaPremium aqui="…"/>`) y dale su color con `.ht--<color>`. **Las muestras de la herramienta se hacen en HTML y CSS y se rotulan «Ejemplo»** si sus cifras no son reales: nunca una captura ni un dato inventado sin rotular.
 
 #### Un solo descargo de responsabilidad
 

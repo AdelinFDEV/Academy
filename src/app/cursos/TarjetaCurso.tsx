@@ -1,203 +1,132 @@
 import Link from "next/link";
-import { ArrowRight, Award, BookOpenText, Check, Clock3, Layers } from "lucide-react";
-import Tecla, { type ColorTecla } from "@/components/cuaderno/Tecla";
-import TeclaPremium from "@/components/cuaderno/TeclaPremium";
-import Certificado from "@/components/aula/Certificado";
-import type { Certificado as CertificadoAlumno, Curso, CursoResumen, Sesion } from "@/lib/cursos";
-import { duracion, formatoNota, type ModuloBase } from "@/lib/cursos-progreso";
-import { iconoCurso } from "@/lib/logros";
-import type { Camino } from "./camino";
+import Tecla from "@/components/cuaderno/Tecla";
+import type { Curso, CursoResumen } from "@/lib/cursos";
+import { duracion, formatoNota } from "@/lib/cursos-progreso";
 import PortadaCurso from "./PortadaCurso";
 
 /**
- * La tarjeta de un curso en el catálogo (/cursos), estilo «Cuaderno de
- * estudio» (17-11-2026). El mismo formato para todos los cursos (CURSOS.md §4):
+ * La tarjeta de un curso en el catálogo (/cursos), en el diseño de las páginas
+ * públicas (24-12-2026, ESTILO-PUBLICO.md). El mismo formato para todos los
+ * cursos (CURSOS.md §4), de arriba abajo:
  *
- *  1. La «foto» de la portada, pegada con cinta del color del curso, con su
- *     nivel y su estado. Si el alumno aprobó, su certificado real asoma y
- *     lleva a su vitrina.
- *  2. El sello con el icono del logro (`iconoCurso`).
- *  3. Título (enlaza a la ficha), subtítulo y tres datos.
- *  4. Según cómo lo lleve el alumno: sin empezar, los módulos; empezado, la
- *     barra y el siguiente paso; aprobado, la nota y el logro. Siempre, el
- *     camino en pequeño: un nodo por módulo, su examen, el final y la meta.
- *  5. Las teclas: la principal según el caso y «Ver temario».
+ *  1. Su portada (lo único que se conserva del estilo anterior), con el nivel
+ *     encima: el dibujo va siempre a la derecha y la izquierda queda libre.
+ *     En el móvil la portada es una miniatura y el nivel va sobre el título.
+ *  2. El título, que enlaza a la ficha, y lo que se aprende (su subtítulo).
+ *  3. Solo con sesión y algo hecho: por dónde va el alumno, o su nota.
+ *  4. Módulos, lecciones y horas, separados por una línea.
  *
- * Todo sale de los datos (`page.tsx` los lee): ni una cifra de adorno.
+ * **Toda la tarjeta lleva a la ficha** (`/cursos/<slug>`): el enlace del
+ * título se estira por encima (`::after`). Lo que además se puede pulsar (la
+ * tecla del aula de quien es Premium, «Ver tu certificado») queda por delante.
+ *
+ * Todo sale de los datos (`page.tsx` los lee): ni una cifra escrita a mano.
+ * Los estilos, en catalogo.css (prefijo `cat-`).
  */
 
 export type Avance =
-  | { tipo: "nuevo"; camino: Camino }
-  | { tipo: "empezado"; camino: Camino; porcentaje: number; hechas: number; total: number; siguiente: string | null }
-  | { tipo: "aprobado"; camino: Camino; nota: number; cert: CertificadoAlumno };
+  | { tipo: "nuevo" }
+  | { tipo: "empezado"; porcentaje: number; hechas: number; total: number; siguiente: string | null }
+  | { tipo: "aprobado"; nota: number };
 
-/** El botón principal de un curso según quién mire y cómo lo lleva. */
-function ctaDe(slug: string, sesion: Sesion | null, avance: Avance): { href: string; texto: string; color: ColorTecla; bloqueado?: boolean } {
-  if (avance.tipo === "aprobado" && sesion && !sesion.esPremium) {
-    return { href: "/dashboard/certificados", texto: "Ver tu certificado", color: "amarillo" };
-  }
-  // Directo al pago (10-11-2026, pedido por el admin): /api/checkout manda
-  // antes al registro si no hay sesión y vuelve solo a Stripe.
-  if (!sesion || !sesion.esPremium) return { href: "/api/checkout", texto: "Desbloquear con Premium", color: "naranja", bloqueado: true };
-  if (avance.tipo === "aprobado") return { href: `/aula/${slug}`, texto: "Entrar al curso", color: "lila" };
-  if (avance.tipo === "empezado") return { href: `/aula/${slug}`, texto: "Continuar el curso", color: "lila" };
-  return { href: `/aula/${slug}`, texto: "Empezar el curso", color: "lila" };
-}
-
-/** El camino en pequeño: decorativo, lo que cuenta ya lo dice el texto de la tarjeta. */
-function MiniCamino({ camino }: { camino: Camino }) {
-  return (
-    <ol className="cu-mini" aria-hidden="true">
-      {camino.modulos.map((p) => (
-        <li key={p.modulo.id} className="cu-mini-tramo">
-          <span className={`cu-mini-nodo is-${p.nodo}`}>
-            {p.nodo === "hecho" ? <Check size={14} strokeWidth={3.4} /> : p.modulo.orden}
-          </span>
-          <span className={`cu-mini-examen is-${p.examen.nodo}`} />
-        </li>
-      ))}
-      <li className="cu-mini-tramo">
-        <span className={`cu-mini-nodo cu-mini-nodo--final is-${camino.final.nodo}`}>
-          {camino.final.nodo === "hecho" ? <Check size={14} strokeWidth={3.4} /> : "?"}
-        </span>
-      </li>
-      <li className="cu-mini-tramo">
-        <span className={`cu-mini-meta is-${camino.meta}`}>
-          <Award size={16} strokeWidth={2.4} />
-        </span>
-      </li>
-    </ol>
-  );
-}
+/** La tecla que abre el aula: solo para quien es Premium, que puede entrar. */
+const ENTRAR: Record<Avance["tipo"], string> = {
+  nuevo: "Empezar el curso",
+  empezado: "Continuar el curso",
+  aprobado: "Entrar al curso",
+};
 
 export default function TarjetaCurso({
   curso,
   resumen,
-  modulos,
   reciente,
-  sesion,
+  esPremium,
   avance,
 }: {
   curso: Curso;
-  resumen: CursoResumen | undefined;
-  modulos: ModuloBase[];
-  /** Su posición en el catálogo, desde 1. */
-  /** El último del catálogo, si hay más de uno: lleva el pósit. */
+  resumen: CursoResumen;
+  /** El último publicado, si hay más de uno: lleva su etiqueta. */
   reciente: boolean;
-  sesion: Sesion | null;
+  /** Quien mira puede entrar al aula. */
+  esPremium: boolean;
   avance: Avance;
 }) {
-  const cta = ctaDe(curso.slug, sesion, avance);
-  const nModulos = resumen?.modulos ?? modulos.length;
-  const nLecciones = resumen?.lecciones ?? modulos.reduce((t, m) => t + m.lecciones.length, 0);
+  const porcentaje = avance.tipo === "aprobado" ? 100 : avance.tipo === "empezado" ? avance.porcentaje : 0;
 
   return (
-    <article className={`cu-curso cu-curso--${avance.tipo}`} style={{ "--c": curso.color } as React.CSSProperties}>
-      {/* La foto de la portada, pegada con cinta. */}
-      <div className="cu-curso-foto">
-        <span className="cu-cinta cu-cinta--izq" aria-hidden="true" />
-        <div className="cu-curso-portada">
-          <PortadaCurso slug={curso.slug} titulo={curso.titulo} />
-        </div>
-        <span className="cu-curso-chips">
-          <span className="cu-chip cu-chip--papel">{curso.nivel}</span>
-          {avance.tipo === "aprobado" && (
-            <span className="cu-chip cu-chip--menta"><Check size={12} strokeWidth={3} aria-hidden="true" /> Aprobado</span>
-          )}
-          {avance.tipo === "empezado" && <span className="cu-chip cu-chip--naranja">En curso</span>}
-          {/* Sin la etiqueta «Premium» (19-11-2026, pedido por el admin): ya lo
-              dice la página entera y el botón de cada tarjeta. */}
-        </span>
-        {reciente && avance.tipo === "nuevo" && <span className="cu-postit">El más reciente</span>}
-        {avance.tipo === "aprobado" && (
-          /* El certificado del alumno, asomando: premia al que termina. */
-          <Link href="/dashboard/certificados" className="cu-curso-cert" aria-label={`Ver tu certificado de ${curso.titulo}`}>
-            <Certificado
-              nombre={avance.cert.nombre}
-              curso={curso.titulo}
-              logro={curso.logro}
-              notaFinal={avance.cert.nota_final}
-              notaModulos={avance.cert.nota_modulos}
-              notaExamen={avance.cert.nota_examen}
-              fecha={avance.cert.created_at}
-              codigo={avance.cert.codigo}
-              color={curso.color}
-            />
-          </Link>
-        )}
+    <article className="cat-curso" style={{ "--c": curso.color } as React.CSSProperties}>
+      <div className="cat-curso-portada">
+        <PortadaCurso
+          slug={curso.slug}
+          titulo={curso.titulo}
+          sizes="(max-width: 719px) 240px, (max-width: 1023px) 50vw, (min-width: 2400px) 620px, (min-width: 1600px) 500px, 400px"
+        />
       </div>
+      {/* Fuera de la portada: en el ordenador van sobre ella y en el móvil, donde
+          la portada es una miniatura, encima del título (catalogo.css). */}
+      <p className="cat-curso-etiquetas">
+        <span className="pb-etiqueta"><span className="sr-only">Nivel </span>{curso.nivel}</span>
+        {avance.tipo === "aprobado" && <span className="pb-etiqueta pb-etiqueta--gratis">Aprobado</span>}
+        {avance.tipo === "empezado" && <span className="pb-etiqueta pb-etiqueta--amarilla">En curso</span>}
+        {reciente && avance.tipo === "nuevo" && <span className="pb-etiqueta pb-etiqueta--amarilla">El más reciente</span>}
+      </p>
 
-      <div className="cu-curso-cuerpo">
-        <div className="cu-curso-cab">
-          <span className="cu-curso-sello" aria-hidden="true">{iconoCurso(curso.slug, 26)}</span>
-        </div>
-        <h2 className="cu-curso-titulo">
+      <div className="cat-curso-cuerpo">
+        <h3 className="cat-curso-titulo">
           <Link href={`/cursos/${curso.slug}`}>{curso.titulo}</Link>
-        </h2>
-        {curso.subtitulo && <p className="cu-curso-sub">{curso.subtitulo}</p>}
+        </h3>
+        {curso.subtitulo && <p className="cat-curso-sub">{curso.subtitulo}</p>}
 
-        <ul className="cu-curso-datos">
-          <li><Layers size={14} aria-hidden="true" /> {nModulos} {nModulos === 1 ? "módulo" : "módulos"}</li>
-          <li><BookOpenText size={14} aria-hidden="true" /> {nLecciones} {nLecciones === 1 ? "lección" : "lecciones"}</li>
-          <li><Clock3 size={14} aria-hidden="true" /> {duracion(resumen?.minutos ?? 0)}</li>
-        </ul>
-
-        {avance.tipo === "nuevo" ? (
-          /* Sin empezar: lo que se aprende, módulo a módulo. */
-          <ol className="cu-curso-temario" aria-label={`Módulos de ${curso.titulo}`}>
-            {modulos.map((m) => (
-              <li key={m.id}>
-                <span>{String(m.orden).padStart(2, "0")}</span>
-                {m.titulo}
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <div className="cu-curso-avance">
-            <div className="cu-curso-avance-fila">
+        {avance.tipo !== "nuevo" && (
+          <div className="cat-avance">
+            <p className="cat-avance-fila">
               <strong>
                 {avance.tipo === "aprobado"
-                  ? `Completado con un ${formatoNota(avance.nota)}`
+                  ? `Aprobado con un ${formatoNota(avance.nota)}`
                   : `${avance.hechas} de ${avance.total} lecciones`}
               </strong>
-              <span className="cu-curso-pct">{avance.tipo === "aprobado" ? 100 : avance.porcentaje} %</span>
-            </div>
+              <span>{porcentaje} %</span>
+            </p>
             <span
-              className="cu-barra"
+              className="cat-barra"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-valuenow={avance.tipo === "aprobado" ? 100 : avance.porcentaje}
+              aria-valuenow={porcentaje}
               aria-label={`Progreso en ${curso.titulo}`}
             >
-              <i style={{ width: `${avance.tipo === "aprobado" ? 100 : avance.porcentaje}%` }} />
+              <i style={{ width: `${porcentaje}%` }} />
             </span>
-            <p className="cu-curso-siguiente">
-              {avance.tipo === "aprobado" ? (
-                <><Award size={14} aria-hidden="true" /> Logro «{curso.logro}» conseguido</>
-              ) : avance.siguiente ? (
-                <>Siguiente: <b>{avance.siguiente}</b></>
-              ) : (
-                <><Award size={14} aria-hidden="true" /> Al aprobar: certificado y logro «{curso.logro}»</>
-              )}
-            </p>
+            {avance.tipo === "aprobado" ? (
+              /* Lo ganado se ve siempre, también si se dejó Premium (CURSOS.md §9). */
+              <p className="cat-avance-pie">
+                <Link href="/dashboard/certificados" className="cat-avance-enlace">Ver tu certificado</Link>
+              </p>
+            ) : (
+              avance.siguiente && <p className="cat-avance-pie">Siguiente: <b>{avance.siguiente}</b></p>
+            )}
           </div>
         )}
 
-        <MiniCamino camino={avance.camino} />
+        <ul className="cat-curso-datos">
+          <li><b>{resumen.modulos}</b> {resumen.modulos === 1 ? "módulo" : "módulos"}</li>
+          <li><b>{resumen.lecciones}</b> {resumen.lecciones === 1 ? "lección" : "lecciones"}</li>
+          {/* Solo las lecciones: la ficha suma además lo que duran los exámenes. */}
+          {resumen.minutos > 0 && <li><b>{duracion(resumen.minutos)}</b></li>}
+        </ul>
 
-        <div className="cu-curso-acciones">
-          {/* Sin Premium, el botón de Premium de toda la web (19-11-2026). */}
-          {cta.bloqueado ? (
-            <TeclaPremium href={cta.href} />
-          ) : (
-            <Tecla href={cta.href} color={cta.color} prefetch={cta.href.startsWith("/api/") ? false : undefined}>
-              {cta.texto}
-              <ArrowRight size={16} strokeWidth={2.6} aria-hidden="true" />
-            </Tecla>
-          )}
-          <Tecla href={`/cursos/${curso.slug}`} color="blanca">Ver temario</Tecla>
-        </div>
+        {/* Quien ya es Premium entra al aula desde aquí, sin pasar por la ficha. */}
+        {esPremium && (
+          <Tecla
+            href={`/aula/${curso.slug}`}
+            color={avance.tipo === "empezado" ? "amarillo" : "blanca"}
+            tamano="peq"
+            ancho
+            className={avance.tipo === "empezado" ? "cat-curso-entrar" : "cat-curso-entrar pb-tecla-linea"}
+          >
+            {ENTRAR[avance.tipo]}
+          </Tecla>
+        )}
       </div>
     </article>
   );

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AtSign, Scale } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -15,9 +14,7 @@ import PanelDatos from "@/components/guias/PanelDatos";
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import GuiaCaptura from "@/components/guias/GuiaCaptura";
 import Practica from "@/components/guias/Practica";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideNearAlmacenamiento from "./GuideNearAlmacenamiento";
 import GuideNearQuiz from "./GuideNearQuiz";
@@ -106,7 +103,6 @@ export default async function NearPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
@@ -114,15 +110,16 @@ export default async function NearPage() {
           <span className="gbc-hero-gold">y en qué se diferencia de las demás redes</span>
         </h1>
         <p className="gbc-respuesta">
-          <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>NEAR Protocol es una blockchain para ejecutar aplicaciones, pensada para que usarla se parezca
-          a usar internet</Anotacion></strong>: las cuentas tienen nombre, como «lucia.near», y enviar dinero cuesta en torno a
+          <strong>NEAR Protocol es una blockchain para ejecutar aplicaciones, pensada para que usarla se parezca
+          a usar internet</strong>: las cuentas tienen nombre, como «lucia.near», y enviar dinero cuesta en torno a
           una centésima de céntimo. Escala{" "}
-          <Anotacion tipo="underline" color="var(--azul)" grosor={2} retraso={1300}>repartiendo el trabajo en fragmentos que funcionan en paralelo</Anotacion>. Su moneda, NEAR, paga
+          repartiendo el trabajo en fragmentos que funcionan en paralelo. Su moneda, NEAR, paga
           las comisiones, respalda los datos que guardas y se usa para el staking.
         </p>
         <p className="gbc-revisado">Revisada el <strong>19 de diciembre de 2026</strong> · Datos leídos en la propia red ese día</p>
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       {/* ── 1 ── */}
       <GuiaSeccion
@@ -140,7 +137,7 @@ export default async function NearPage() {
             <Termino slug="validador">validadores</Termino>, sobre la que se ejecutan{" "}
             <Termino slug="smart-contract">contratos inteligentes</Termino>. Compite en la misma liga que Ethereum o
             Solana, pero ha puesto el foco en otra cosa:{" "}
-            <Anotacion tipo="underline" color="var(--azul)" retraso={300}>que quien la usa no tenga que entender direcciones, redes ni comisiones</Anotacion>.
+            que quien la usa no tenga que entender direcciones, redes ni comisiones.
           </p>
           <p>
             Sus fundadores venían de la inteligencia artificial, no de las criptomonedas. Illia Polosukhin había
@@ -183,12 +180,11 @@ export default async function NearPage() {
           <p>
             En Bitcoin o en Ethereum, tu cuenta es una dirección: una ristra de letras y números que nadie recuerda.
             En NEAR Protocol puede ser un nombre. Hay tres formas de cuenta,{" "}
-            <Anotacion tipo="underline" color="var(--lila)" retraso={300}>y las tres reciben NEAR igual</Anotacion>:
+            y las tres reciben NEAR igual:
           </p>
         </div>
         <PanelDatos
           color="cielo"
-          icono={<AtSign size={20} strokeWidth={2.6} />}
           rotulo="Tres formas de cuenta"
           titulo="Un nombre o una ristra, y las tres valen"
         >
@@ -215,30 +211,27 @@ export default async function NearPage() {
             <Termino slug="clave-privada">clave privada</Termino>: quien la tiene, lo puede todo. En NEAR una cuenta
             puede tener varias claves, y cada una con sus permisos.
           </p>
-          <Llave color="azul">
           <ul>
             <li><strong>Clave de acceso total.</strong> Mueve fondos, añade o borra claves. Es la que protege tu <Termino slug="seed-phrase">frase semilla</Termino>.</li>
             <li><strong>Clave de llamada a funciones.</strong> Solo puede usar un contrato concreto, no puede enviar NEAR y tiene un tope para gastar en comisiones. Es la que deja una aplicación en tu navegador para no pedirte firma a cada clic.</li>
           </ul>
-          </Llave>
           <p>
             Esa segunda llave es la razón de que muchas aplicaciones de NEAR no te pidan confirmar cada movimiento. Es
             cómodo, y su daño está acotado:{" "}
-            <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>si alguien la roba, puede usar esa aplicación en tu nombre, pero no vaciarte la cuenta</Anotacion>.
+            si alguien la roba, puede usar esa aplicación en tu nombre, pero no vaciarte la cuenta.
           </p>
         </div>
-        <Postit color="coral" giro={1.5}>
-          <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">El error típico con los nombres</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">El error típico con los nombres</div>
+          <div className="gbc-nota-cuerpo">
             <p>Un nombre legible también se puede imitar.{" "}
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>«lucia.near» y «luc1a.near» son cuentas distintas</Anotacion>, y la segunda puede ser de un
+            «lucia.near» y «luc1a.near» son cuentas distintas, y la segunda puede ser de un
             estafador. Es la versión con nombres del{" "}
             <Termino slug="envenenamiento-de-direcciones">envenenamiento de direcciones</Termino>. Copia el nombre de
             un sitio de confianza, compruébalo letra a letra y, si es la primera vez, envía antes una cantidad
             pequeña.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 3 ── */}
@@ -254,13 +247,13 @@ export default async function NearPage() {
           <p>
             Una blockchain normal es una sola fila: todos los validadores procesan todas las operaciones. NEAR usa{" "}
             <Termino slug="sharding">sharding</Termino>:{" "}
-            <Anotacion tipo="underline" color="var(--azul)" retraso={200}>parte la red en fragmentos que trabajan a la vez</Anotacion>, cada uno con un grupo de cuentas. Su
-            diseño se llama <strong><Anotacion tipo="circle" junta animar={false}>Nightshade</Anotacion></strong>.
+            parte la red en fragmentos que trabajan a la vez, cada uno con un grupo de cuentas. Su
+            diseño se llama <strong>Nightshade</strong>.
           </p>
           <p>
             Lo particular de Nightshade es que los fragmentos no son redes separadas. Cada bloque recoge un trozo de
             cada fragmento, así que{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>sigue habiendo una sola cadena y una sola historia</Anotacion>. Para ti es invisible: no
+            <strong>sigue habiendo una sola cadena y una sola historia</strong>. Para ti es invisible: no
             eliges fragmento ni ves en cuál está tu cuenta.
           </p>
           <p>
@@ -292,7 +285,7 @@ export default async function NearPage() {
             <Link href="/guias/ethereum">Ethereum</Link> deja su red principal lenta y manda el tráfico a{" "}
             <Termino slug="capa-2">capas 2</Termino> construidas encima. <Link href="/guias/solana">Solana</Link> lo
             hace todo en una sola fila con máquinas muy potentes.{" "}
-            <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>NEAR reparte el trabajo dentro de la propia red, y eso le permite crecer añadiendo fragmentos.</Anotacion>
+            NEAR reparte el trabajo dentro de la propia red, y eso le permite crecer añadiendo fragmentos.
           </p>
         </div>
       </GuiaSeccion>
@@ -311,11 +304,10 @@ export default async function NearPage() {
       >
         <div className="gbc-body">
           <p>
-            <SimboloEstudio tipo="estrella" margen semilla={14} animar={false} />
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={200}>Guardar datos en NEAR Protocol no se paga: se respalda.</Anotacion>{" "}
-            <Anotacion tipo="underline" color="var(--lila)" retraso={900}>Por cada 100.000 bytes que ocupe tu cuenta, 1 NEAR de tu saldo queda inmovilizado.</Anotacion> Es lo que la
+            <strong>Guardar datos en NEAR Protocol no se paga: se respalda.</strong>{" "}
+            Por cada 100.000 bytes que ocupe tu cuenta, 1 NEAR de tu saldo queda inmovilizado. Es lo que la
             red llama <em>storage staking</em>. El NEAR sigue siendo tuyo, pero no lo puedes mover mientras los datos
-            existan. <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Si los borras, se libera.</Anotacion>
+            existan. Si los borras, se libera.
           </p>
           <p>
             El motivo es económico. Cada dato que se guarda lo tienen que conservar los validadores mientras exista.
@@ -326,7 +318,7 @@ export default async function NearPage() {
           <ul>
             <li><strong>Al recibir un token por primera vez.</strong> El contrato de ese token tiene que apuntar tu saldo, y te pide un depósito por el sitio que ocupa. En wNEAR y en la <Termino slug="stablecoin">stablecoin</Termino> USDT son 0,00125 NEAR: 125 bytes.</li>
             <li><strong>Al intentar vaciar tu cuenta.</strong> Si ocupa más de lo que la red regala, no puedes enviar todo tu saldo: una parte respalda tus propios datos. Las cuentas que ocupan menos de 770 bytes pueden quedarse a cero.</li>
-            <li><strong>Si despliegas un contrato.</strong> El código cuenta como datos. <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>Un contrato de 200 kB inmoviliza 2 NEAR.</Anotacion></li>
+            <li><strong>Si despliegas un contrato.</strong> El código cuenta como datos. Un contrato de 200 kB inmoviliza 2 NEAR.</li>
           </ul>
           <p>Pon tus números:</p>
         </div>
@@ -366,10 +358,10 @@ export default async function NearPage() {
             pagar a quien construía aplicaciones sin que tuviera que cobrarte aparte.
           </p>
           <p>
-            <Anotacion tipo="circle" junta>Ya no es así.</Anotacion> El 3 de julio de 2026, la cámara de gobierno de NEAR Protocol, la House of
+            <strong>Ya no es así.</strong> El 3 de julio de 2026, la cámara de gobierno de NEAR Protocol, la House of
             Stake, ratificó la propuesta HSP-027, aprobada por 46 votos a 2. La versión 2.14 del software de la red,
             publicada el 26 de octubre de 2026, lleva ese reparto a cero:{" "}
-            <strong><Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 5]} junta retraso={400}>toda la comisión se quema</Anotacion></strong>.
+            <strong>toda la comisión se quema</strong>.
           </p>
         </div>
 
@@ -381,21 +373,20 @@ export default async function NearPage() {
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
             Conviene saberlo porque{" "}
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>la mayoría de las guías en español todavía cuenta el 30 % como vigente</Anotacion>. Y porque cambia lo
+            la mayoría de las guías en español todavía cuenta el 30 % como vigente. Y porque cambia lo
             que significa la actividad de la red: cada operación ahora retira NEAR de la circulación en lugar de
             repartirlo.
           </p>
         </div>
-        <Postit color="amarillo" giro={-2}>
-          <SimboloEstudio tipo="asterisco" color="cielo" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">Que se queme no significa que haya menos NEAR</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">Que se queme no significa que haya menos NEAR</div>
+          <div className="gbc-nota-cuerpo">
             <p>Con comisiones de una centésima de céntimo, lo que se quema es poco frente a lo que se crea. La prueba
             está en la cuenta: el 14 de noviembre de 2026 había 1.311,7 millones de NEAR, y el 19 de diciembre,
             1.314,8.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>La <Termino slug="quema-de-tokens">quema</Termino> frena la <Termino slug="inflacion">inflación</Termino>, no la anula.</Anotacion></p>
+            <strong>La <Termino slug="quema-de-tokens">quema</Termino> frena la <Termino slug="inflacion">inflación</Termino>, no la anula.</strong></p>
           </div>
-        </Postit>
+        </GuiaNota>
         <p className="gbc-fuente">
           Ratificación: foro de gobernanza de NEAR, HSP-027 (3 de julio de 2026). Recuento de votos: Forklog y The
           Defiant. Estado de la red: parámetro de recompensa por gas quemado, a cero en la versión de protocolo 89.
@@ -421,20 +412,19 @@ export default async function NearPage() {
           </p>
           <p>
             Lo que se reparte sale de monedas nuevas. Desde el 30 de octubre de 2025, la red crea como máximo{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>un 2,5 % de NEAR al año</Anotacion>; antes era un 5 %. De cada emisión, el 90 % va a los
+            un 2,5 % de NEAR al año; antes era un 5 %. De cada emisión, el 90 % va a los
             validadores y a quienes delegan en ellos, y el 10 % a la cuenta del tesoro del protocolo.
           </p>
           <p>
             El 19 de diciembre de 2026 había 606 millones de NEAR en staking, el 46,1 % del total. El 90 % de ese
             2,5 % repartido entre menos de la mitad de las monedas da un 4,9 % bruto anual. Con un validador que cobre
             el 10 %, te queda un 4,4 %.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Falta restar lo que no sale en el folleto: en ese mismo año, la cantidad total de NEAR crece otro 2,5 %.</Anotacion>
+            <strong>Falta restar lo que no sale en el folleto: en ese mismo año, la cantidad total de NEAR crece otro 2,5 %.</strong>
           </p>
           <p>Así quedan 1.000 NEAR al cabo de un año, en tres casos:</p>
         </div>
         <PanelDatos
           color="lila"
-          icono={<Scale size={20} strokeWidth={2.6} />}
           rotulo="1.000 NEAR, un año después"
           titulo="Lo que cuenta es tu parte del total"
         >
@@ -459,7 +449,7 @@ export default async function NearPage() {
           <p>
             El 16 de noviembre de 2026 la House of Stake ratificó la propuesta HSP-029, que baja la emisión máxima del
             2,5 % al 1,6 % de forma gradual, a lo largo de 24 meses.{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} animar={false}>A 19 de diciembre ninguna versión del programa de la red la aplica</Anotacion>, y su activación
+            A 19 de diciembre ninguna versión del programa de la red la aplica, y su activación
             no se espera antes de mediados de febrero de 2027. Cuando llegue, bajará el rendimiento bruto, y también la
             dilución de quien no hace staking.
           </p>
@@ -476,18 +466,17 @@ export default async function NearPage() {
             cartera, en NEAR quedan bloqueadas mientras las tienes en staking. Al retirarlas esperas cuatro{" "}
             <Termino slug="epoca">épocas</Termino>. Cada época son 43.200 bloques, unas 7,6 horas al ritmo actual.
             Como la cuenta empieza al cerrar la época en curso, la espera va de unas 30 a unas 38 horas.{" "}
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Durante ese tiempo no cobras ni puedes vender.</Anotacion>
+            Durante ese tiempo no cobras ni puedes vender.
           </p>
         </div>
-        <Postit color="coral" giro={1.5}>
-          <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">El staking no protege del precio</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">El staking no protege del precio</div>
+          <div className="gbc-nota-cuerpo">
             <p>Todo lo anterior se mide en NEAR. Ganar un 1,8 % de peso en la red no compensa una caída del 25 % en un
             mes, como la de noviembre a diciembre de 2026.{" "}
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>El staking reparte la tarta; no decide cuánto vale.</Anotacion></p>
+            El staking reparte la tarta; no decide cuánto vale.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 7 ── */}
@@ -510,8 +499,8 @@ export default async function NearPage() {
             qué red está cada cosa. Su pieza central son las <strong>firmas en cadena</strong>, en marcha desde el 8
             de agosto de 2024. Un grupo de nodos firma operaciones en nombre de tu cuenta de NEAR mediante{" "}
             <Termino slug="computacion-multiparte">computación multiparte</Termino>:{" "}
-            <Anotacion tipo="underline" color="var(--lila)" retraso={300}>cada uno aporta un trozo de la firma y ninguno tiene la clave entera</Anotacion>.{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Así, desde «lucia.near» puedes controlar una dirección de Bitcoin o de Ethereum.</Anotacion>
+            cada uno aporta un trozo de la firma y ninguno tiene la clave entera.{" "}
+            <strong>Así, desde «lucia.near» puedes controlar una dirección de Bitcoin o de Ethereum.</strong>
           </p>
           <p>
             Encima funcionan los <strong>NEAR Intents</strong>. Dices qué quieres, por ejemplo cambiar bitcoin por
@@ -532,9 +521,8 @@ export default async function NearPage() {
             que ni quien opera la máquina vea lo que le preguntas.
           </p>
           <p>
-            <SimboloEstudio tipo="exclamacion" color="coral" margen semilla={9} animar={false} />
             Una advertencia sobre todo esto.{" "}
-            <Anotacion tipo="underline" color="var(--coral)" retraso={300}>Que los Intents muevan miles de millones no significa que el token NEAR gane valor con ello</Anotacion>: la
+            Que los Intents muevan miles de millones no significa que el token NEAR gane valor con ello: la
             mayor parte de ese dinero son otras monedas que cruzan de una red a otra. Las cifras de la IA las publica
             el propio proyecto y no las ha auditado nadie de fuera.
           </p>
@@ -561,7 +549,7 @@ export default async function NearPage() {
           </p>
           <p>
             <strong>Hacienda.</strong>{" "}
-            <Anotacion tipo="underline" color="var(--menta)" retraso={200}>Mientras tus NEAR solo estén en tu cuenta, no hay nada que declarar por ellos.</Anotacion> Las situaciones
+            Mientras tus NEAR solo estén en tu cuenta, no hay nada que declarar por ellos. Las situaciones
             propias de NEAR Protocol se tratan así:
           </p>
         </div>
@@ -592,16 +580,14 @@ export default async function NearPage() {
         enUnaLinea="NEAR no tiene tope de monedas, sus reglas han cambiado tres veces en un año y vale un 88 % menos que en enero de 2022."
       >
         <div className="gbc-body">
-          <Llave color="azul" semilla={9}>
           <ul>
-            <li><strong>La emisión sin techo.</strong> <Anotacion tipo="underline" color="var(--coral)" retraso={200}>El protocolo no fija un número final de NEAR</Anotacion>: cada época crea monedas nuevas, y con las comisiones actuales la quema retira una fracción mínima de lo que entra.</li>
+            <li><strong>La emisión sin techo.</strong> El protocolo no fija un número final de NEAR: cada época crea monedas nuevas, y con las comisiones actuales la quema retira una fracción mínima de lo que entra.</li>
             <li><strong>Las reglas cambian.</strong> En un año se ha rebajado la inflación, se ha suprimido el reparto a los desarrolladores y se ha aprobado otra rebaja de la emisión. La de 2025 salió adelante aunque la primera votación de la comunidad no alcanzó el umbral, y hubo validadores que lo criticaron.</li>
             <li><strong>La competencia.</strong> Ethereum, Solana y decenas de redes buscan a los mismos usuarios y desarrolladores, y casi todas prometen lo mismo: rápida y barata.</li>
-            <li><strong>Las piezas nuevas.</strong> Firmas en cadena, Intents y NEAR AI son recientes. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Un fallo en el grupo de nodos que firma por ti afectaría a fondos en otras redes.</Anotacion></li>
+            <li><strong>Las piezas nuevas.</strong> Firmas en cadena, Intents y NEAR AI son recientes. <strong>Un fallo en el grupo de nodos que firma por ti afectaría a fondos en otras redes.</strong></li>
             <li><strong>Los nombres se imitan.</strong> Una cuenta legible facilita el engaño de los nombres parecidos y el <Termino slug="phishing">phishing</Termino>.</li>
             <li><strong>El precio.</strong> NEAR es una <Termino slug="altcoin">altcoin</Termino> con mucha <Termino slug="volatilidad">volatilidad</Termino>: el 19 de diciembre de 2026 estaba un 88 % por debajo de los 20,44 dólares de enero de 2022, y había perdido un 25 % en un mes.</li>
           </ul>
-          </Llave>
         </div>
         <p className="gbc-fuente">Precio y máximo: CoinGecko, 19 de diciembre de 2026.</p>
         <DisclaimerRiesgo variante="general" />

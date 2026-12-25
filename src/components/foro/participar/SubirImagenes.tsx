@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { ImagePlus, X } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import Boton from "@/components/foro/Boton";
 import { pedirForo } from "@/components/foro/pedir";
 import { sonar } from "@/lib/sonidos";
 
@@ -108,16 +108,15 @@ export default function SubirImagenes({
     <div className="fp-imagenes">
       <div className="fp-fila fp-fila--entre">
         {nota && <span className="fq-nota">{nota}</span>}
-        <Tecla
-          color="amarillo"
+        <Boton
+          tono="linea"
           tamano="peq"
-          className="fp-imagenes-boton"
           disabled={subiendo || bloqueado || imagenes.length >= max}
           onClick={() => archivo.current?.click()}
         >
-          <span className="fp-imagenes-icono" aria-hidden="true"><ImagePlus size={16} strokeWidth={2.6} /></span>
+          <ImagePlus size={18} strokeWidth={2.4} aria-hidden="true" />
           {subiendo ? "Subiendo…" : imagenes.length ? `Añadir otra (${imagenes.length}/${max})` : "Añadir imagen"}
-        </Tecla>
+        </Boton>
       </div>
       <input ref={archivo} type="file" accept={TIPOS.join(",")} multiple={max > 1} hidden onChange={subir} />
       {imagenes.length > 0 && (
@@ -130,10 +129,8 @@ export default function SubirImagenes({
               ) : (
                 <span className="fq-sin-vista">{img.nombre}</span>
               )}
-              <Tecla
-                color="coral"
-                tamano="peq"
-                icono
+              <button
+                type="button"
                 className="fq-quitar"
                 disabled={bloqueado}
                 aria-label={`Quitar ${img.nombre}`}
@@ -143,7 +140,7 @@ export default function SubirImagenes({
                 }}
               >
                 <X size={18} strokeWidth={3} aria-hidden="true" />
-              </Tecla>
+              </button>
             </li>
           ))}
         </ul>

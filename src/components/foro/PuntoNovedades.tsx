@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 /**
- * El punto rojo de «Lo mío» en la cabecera del foro (23-11-2026, pedido por el
+ * El punto rojo de «Lo mío» en el panel del foro (23-11-2026, pedido por el
  * admin): cuántas novedades tiene sin leer (respuestas, réplicas, me gusta,
  * etiquetas, ganadora, moderación). El listado del foro es igual para todos y
  * se puede guardar en caché, así que lo personal NO va en él: se pide aparte,
@@ -26,7 +26,7 @@ export default function PuntoNovedades() {
 
   if (sinLeer <= 0) return null;
   return (
-    <span className="flc-punto">
+    <span className="fo-novedades">
       <span aria-hidden="true">{sinLeer > 9 ? "9+" : sinLeer}</span>
       <span className="sr-only">{sinLeer === 1 ? "1 novedad sin leer" : `${sinLeer} novedades sin leer`}</span>
     </span>

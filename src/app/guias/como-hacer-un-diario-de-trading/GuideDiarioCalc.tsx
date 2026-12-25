@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Scale, Target } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import BotonGuia from "@/components/guias/BotonGuia";
+import Practica from "@/components/guias/Practica";
 
 /**
  * Los dos cálculos que un diario de trading tiene que poder hacer, para
@@ -72,18 +73,18 @@ export default function GuideDiarioCalc() {
   const minimo = (1 / (1 + ratio)) * 100;
 
   return (
-    <div className="dtg-calc">
+    <Practica titulo="Apunta una operación y mide tu método" hoja>
       {/* ── 1 · La operación ── */}
       <div className="dtg-calc-bloque">
         <div className="dtg-calc-cab">
-          <span className="dtg-calc-ey"><Target size={14} aria-hidden="true" /> Apunta una operación</span>
+          <span className="dtg-calc-ey">Apunta una operación</span>
           <div className="dtg-dir" role="group" aria-label="Dirección de la operación">
-            <Tecla tamano="peq" color={dir === "long" ? "cielo" : "blanca"} aria-pressed={dir === "long"} onClick={() => setDir("long")}>
+            <BotonGuia tipo="opcion" aria-pressed={dir === "long"} onClick={() => setDir("long")}>
               <ArrowUpRight size={14} aria-hidden="true" /> Long
-            </Tecla>
-            <Tecla tamano="peq" color={dir === "short" ? "cielo" : "blanca"} aria-pressed={dir === "short"} onClick={() => setDir("short")}>
+            </BotonGuia>
+            <BotonGuia tipo="opcion" aria-pressed={dir === "short"} onClick={() => setDir("short")}>
               <ArrowDownRight size={14} aria-hidden="true" /> Short
-            </Tecla>
+            </BotonGuia>
           </div>
         </div>
 
@@ -134,7 +135,7 @@ export default function GuideDiarioCalc() {
       {/* ── 2 · El método ── */}
       <div className="dtg-calc-bloque">
         <div className="dtg-calc-cab">
-          <span className="dtg-calc-ey"><Scale size={14} aria-hidden="true" /> ¿Tu método gana dinero?</span>
+          <span className="dtg-calc-ey">¿Tu método gana dinero?</span>
         </div>
 
         <label className="dtg-slider">
@@ -161,6 +162,6 @@ export default function GuideDiarioCalc() {
       </div>
 
       <p className="dtg-pie">Cálculo orientativo, sin comisiones ni diferencias en el precio de ejecución. No se guarda nada.</p>
-    </div>
+    </Practica>
   );
 }

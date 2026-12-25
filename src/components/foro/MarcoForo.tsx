@@ -1,35 +1,55 @@
+import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
-import GarabatosForo from "@/components/foro/GarabatosForo";
+import Boton from "@/components/foro/Boton";
+import BuscadorForo from "@/components/foro/BuscadorForo";
+import PestanasForo, { type SitioForo } from "@/components/foro/PestanasForo";
+import { temasDelForo } from "@/lib/foro/datos/hilos";
 import "@/app/foro/foro.css";
 
 /**
- * El marco de todas las pantallas del foro: la barra, la hoja y el pie.
+ * El marco de todas las pantallas del foro, a todo el ancho (24-12-2026,
+ * elegido por el admin: «que no quede encapsulado»): bajo la barra, una
+ * cabecera oscura con el buscador, el botón de preguntar y las pestañas; el
+ * contenido, sobre lila; y el pie.
  *
- * Estilo «Cuaderno de estudio» desde el 17-11-2026 (ESTILO.md): el fondo
- * lavanda de la casa con una cuadrícula de cuaderno que se desvanece hacia
- * abajo, quieta (un degradado que se pinta una vez), y el coral del foro.
- *
- * `tono` cambia el color de acento de la pantalla (las variables `--cat`,
- * `--cat-o` y `--cat-s`): el de su categoría dentro de un hilo o de un
- * listado filtrado, el amarillo de los logros en el ranking. Sin él, coral.
+ * El contenido va en una hoja blanca. La pantalla que reparte el suyo en
+ * varias piezas (el listado, un hilo) pide `hoja={false}` y las pone ella.
  */
-export default function MarcoForo({
+export default async function MarcoForo({
   conSesion,
-  tono,
+  sitio,
+  tema,
+  hoja = true,
+  busqueda,
   children,
 }: {
   conSesion: boolean;
-  tono?: React.CSSProperties;
+  /** Lo que se marca en las pestañas: un sitio del foro o el tema que se lee. */
+  sitio?: SitioForo;
+  tema?: string;
+  hoja?: boolean;
+  /** En la página de resultados: lo buscado, y si el cursor empieza en la caja. */
+  busqueda?: { texto: string; enfocar: boolean };
   children: React.ReactNode;
 }) {
+  // Sin los temas el foro se lee igual: las pestañas salen solo con lo demás.
+  const temas = await temasDelForo().catch(() => []);
   return (
-    <div className="blog-page fo-pagina" style={tono}>
+    <div className="blog-page fo-pagina">
       <SiteNav user={conSesion} />
-      <div className="fo-cuadricula" aria-hidden="true" />
-      {/* Garabatos de conversación en el fondo, detrás de todo (23-11-2026). */}
-      <GarabatosForo />
-      <main className="fo-main">{children}</main>
+      <div className="fo-cab">
+        <div className="fo-cab-in">
+          <div className="fo-cab-fila">
+            <Link href="/foro" className="fo-cab-titulo">El foro</Link>
+            {/* Antes de preguntar, mira si ya está respondido. */}
+            <BuscadorForo inicial={busqueda?.texto} enfocar={busqueda?.enfocar} />
+            {sitio !== "preguntar" && <Boton href="/foro/preguntar" className="fo-cab-preguntar">Hacer una pregunta</Boton>}
+          </div>
+          <PestanasForo temas={temas} tema={tema} sitio={sitio} conSesion={conSesion} />
+        </div>
+      </div>
+      <main className="fo-main">{hoja ? <div className="fo-hoja">{children}</div> : children}</main>
       <Footer />
     </div>
   );

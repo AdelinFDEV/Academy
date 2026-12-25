@@ -4,6 +4,7 @@ import TrazoVisible from "@/components/cuaderno/TrazoVisible";
 import type { GuideMeta } from "@/lib/guides";
 import { guiasVisiblesRecientes } from "@/lib/guiasVisibles";
 import GuiaPortada from "@/components/GuiaPortada";
+import GuideInteractions from "@/components/GuideInteractions";
 import GuideSearch from "@/components/GuideSearch";
 import BuscadorViajero from "@/components/BuscadorViajero";
 import Tecla from "@/components/cuaderno/Tecla";
@@ -98,7 +99,7 @@ export default async function GuidesHomeSection() {
                 <SimboloEstudio tipo="flecha" color="azul" giro={95} tamano={34} semilla={4} retraso={500} className="gh-buscar-flecha" />
               </p>
               <div className="gh-buscar">
-                <GuideSearch ventanaEnMovil />
+                <GuideSearch />
               </div>
             </BuscadorViajero>
             <Tecla href="/guias" color="blanca" className="gh-todas">
@@ -128,9 +129,12 @@ export default async function GuidesHomeSection() {
                 <p className="gh-logro">
                   Al acabarla ganas el logro <b>{nueva.badge}</b>
                 </p>
-                <Tecla href={`/guias/${nueva.slug}`} color="cielo" className="gh-empezar">
-                  Empezar la guía
-                </Tecla>
+                <div className="gh-nueva-pie">
+                  <Tecla href={`/guias/${nueva.slug}`} color="cielo" className="gh-empezar">
+                    Empezar la guía
+                  </Tecla>
+                  <GuideInteractions guideSlug={nueva.slug} isLoggedIn compacta tono="claro" />
+                </div>
               </div>
             </div>
           </article>

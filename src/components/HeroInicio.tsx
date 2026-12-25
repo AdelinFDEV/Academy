@@ -7,7 +7,7 @@ import { detalleDe, herramienta } from "@/lib/herramientas";
 import "./hero-inicio.css";
 
 /**
- * El hero de la portada para quien entra SIN sesión, en el ordenador
+ * El hero de la portada para quien entra SIN sesión
  * (24-12-2026, rama rediseno-conversion; pedido por el admin: «más
  * profesional, que quien entra nuevo vea directamente lo que tiene, directo
  * al CTA, sin tanto ruido»).
@@ -27,9 +27,7 @@ import "./hero-inicio.css";
  * dicen; el foro se lee gratis y publicar es de Premium (/premium, COMPARA).
  * Ninguna cifra se escribe a mano: llegan contadas desde la página.
  *
- * De momento SOLO se ve en el ordenador (hero-inicio.css): por debajo de
- * 1024 px sigue saliendo HeroCuaderno. Mientras conviven hay dos <h1> en el
- * HTML; hay que dejar uno solo antes de llevar esta rama a producción.
+ * Lleva el único <h1> de la portada. Con sesión sale HeroCuaderno, con el suyo.
  */
 
 type Tono = "lila" | "menta" | "azul" | "coral" | "cielo";
@@ -122,7 +120,7 @@ export default function HeroInicio({ guias, terminos, cursos, foro }: {
           {/* Para qué sirve, no qué hay: las cuatro piezas ya están en las
               tarjetas de al lado, y repetirlas aquí era decirlo dos veces. */}
           <p className="hi-lead">
-            Aprende desde cero, sigue mis operaciones y lleva la cuenta de todo tu trading.
+            Aprende desde cero, sigue mis operaciones y&nbsp;lleva la cuenta de todo tu trading.
           </p>
 
           {/* El registro, en el propio hero: con Google no hay formulario,

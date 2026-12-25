@@ -135,8 +135,7 @@
 }
 
 /* El rótulo del paso: el número en una bolita con canto y el título. */
-.djf-leyenda,
-.djk-cab {
+.djf-leyenda {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -151,8 +150,7 @@
   color: var(--tinta);
 }
 
-.djf-leyenda > b,
-.djk-cab > b {
+.djf-leyenda > b {
   display: grid;
   place-items: center;
   width: 38px;
@@ -167,8 +165,7 @@
   transform: rotate(-4deg);
 }
 
-.djf-leyenda .dj-chip,
-.djk-cab .dj-chip { margin-left: auto; font-family: var(--letra-texto); letter-spacing: 0; }
+.djf-leyenda .dj-chip { margin-left: auto; font-family: var(--letra-texto); letter-spacing: 0; }
 
 .djf-fila {
   display: grid;
@@ -185,22 +182,6 @@
   padding-bottom: 14px;
   font-size: 15.5px;
 }
-
-/* Notas: el contador a la derecha de la etiqueta. */
-.dj-campo > .djf-label-cuenta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.djf-cuenta {
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--tinta-3);
-}
-
-.djf-cuenta.is-cerca { color: #7a5d00; }
 
 /* ── Las elecciones: teclas grandes que se quedan hundidas ── */
 .djf-opciones {
@@ -358,8 +339,6 @@
 .djf-resumen-nota { justify-self: start; font-size: 23px; }
 
 
-
-
 .djf-resumen-fecha {
   font-size: 13.5px;
   font-weight: 700;
@@ -443,8 +422,6 @@
   opacity: 0.35;
 }
 
-.djf-resumen .djf-riesgo { margin-top: 8px; }
-
 /* ── El pie: atrás, la nota y la acción ── */
 .djf-pie {
   display: flex;
@@ -486,16 +463,6 @@
   margin: 0;
   padding: 0;
   border: 0;
-}
-
-.djk-cab > b { background: var(--lila); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 4px 0 var(--lila-o); }
-
-.djk-sub {
-  margin-top: -6px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--tinta-2);
 }
 
 .djk-huecos {
@@ -591,7 +558,6 @@
 .djk-soltar.is-encima .djk-boceto { opacity: 0.3; }
 
 .djk-soltar > :not(.djk-boceto) { position: relative; }
-
 
 
 .djk-soltar strong {

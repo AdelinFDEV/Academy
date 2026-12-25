@@ -7,7 +7,7 @@ import Link from "next/link";
 import Turnstile from "@/components/Turnstile";
 import Tecla from "@/components/cuaderno/Tecla";
 import AccesoShell from "@/components/acceso/AccesoShell";
-import { Aviso, Campo, CampoClave, GoogleIcon, RequisitosClave, Separador, useSonidoDeError } from "@/components/acceso/Campos";
+import { Aviso, Campo, CampoClave, ConGoogle, RequisitosClave, useSonidoDeError } from "@/components/acceso/Campos";
 import { passwordChecks } from "@/lib/passwordRules";
 import { MENSAJE_DOMINIO_NO_PERMITIDO, emailPermitido } from "@/lib/emailPolicy";
 import { bloquearScroll } from "@/components/trading/useVentanaMovil";
@@ -41,7 +41,7 @@ function RegisterForm() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
-  // La ventanita que avisa de que solo valen Gmail y Proton Mail.
+  // La ventanita que avisa de que ese proveedor de correo no se admite.
   const [avisoDominio, setAvisoDominio] = useState(false);
   // Con la ventanita del correo abierta, la página no se mueve (como todas
   // las ventanas emergentes de la web).
@@ -145,7 +145,7 @@ function RegisterForm() {
         isPwPolicy
           ? "La contraseña no cumple todos los requisitos indicados abajo."
           : isDbGeneric
-            ? "No hemos podido crear la cuenta con ese correo. Prueba con otra dirección de Gmail o Proton."
+            ? "No hemos podido crear la cuenta con ese correo. Prueba con otra dirección."
             : isEmailSend
               ? "No pudimos enviarte el correo de confirmación ahora mismo. Inténtalo de nuevo en unos minutos."
               : rawMsg
@@ -167,14 +167,16 @@ function RegisterForm() {
     });
   }
 
+  const entrar = safeNext() ? `/login?next=${encodeURIComponent(safeNext()!)}` : "/login";
+
   if (success) {
     return (
-      <AccesoShell nota="¡Ya casi está!" titulo={<>Revisa tu <span className="fluor">email</span></>}>
+      <AccesoShell titulo="Revisa tu correo" talla="grande">
         <Aviso tipo="ok" titulo="Te hemos escrito">
           Te hemos enviado un enlace de confirmación a <strong>{email}</strong>. Ábrelo para activar tu cuenta
           {vieneAPagar ? " y pasarás directamente al pago." : "."}
         </Aviso>
-        <Tecla href={safeNext() ? `/login?next=${encodeURIComponent(safeNext()!)}` : "/login"} tamano="grande" ancho>
+        <Tecla href={entrar} tamano="grande" ancho>
           Volver al login
         </Tecla>
       </AccesoShell>
@@ -183,34 +185,15 @@ function RegisterForm() {
 
   return (
     <AccesoShell
-      nota={vieneAPagar ? "Paso 1 de 2" : "Empieza aquí"}
-      // La misma escena del inicio de sesión (18-11-2026), para que las dos
-      // pantallas se vean iguales; con su flecha al formulario en el móvil.
-      ilustracion="/cuaderno/login-pegatina.webp"
-      // En el ordenador, «Tu contraseña necesita» va a la izquierda, bajo la
-      // escena (18-11-2026, pedido por el admin); en el formulario se oculta.
-      // Copia visual: la que leen los lectores de pantalla es la del formulario.
+      titulo={vieneAPagar ? "Crea tu cuenta y pasas al pago" : "Crea tu cuenta gratis"}
+      talla={vieneAPagar ? "larga" : "media"}
+      // En el ordenador, «Tu contraseña necesita» va a la izquierda
+      // (18-11-2026, pedido por el admin); en el formulario se oculta. Copia
+      // visual: la que leen los lectores de pantalla es la del formulario.
       lado={<RequisitosClave id="requisitos-clave-lado" password={password} />}
-      titulo={
-        vieneAPagar ? (
-          <>Crea tu cuenta y pasas <span className="fluor">al pago</span></>
-        ) : (
-          <>Crea tu <span className="fluor">cuenta</span></>
-        )
-      }
-     
+      aparte={{ pregunta: "¿Ya tienes cuenta?", texto: "Entrar", href: entrar }}
     >
-      {/* Quien viene a pagar ve Google primero: un clic, sin formulario y sin
-          esperar el email de confirmación. Es el camino más corto al pago. */}
-      {vieneAPagar && (
-        <>
-          <Tecla color="blanca" ancho onClick={handleGoogle}>
-            <GoogleIcon />
-            Continuar con Google
-          </Tecla>
-          <Separador>o con tu email</Separador>
-        </>
-      )}
+      <ConGoogle onClick={handleGoogle} />
 
       <form onSubmit={handleRegister} className="acc-form">
         <Campo
@@ -235,7 +218,7 @@ function RegisterForm() {
           spellCheck={false}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="tu@gmail.com"
+          placeholder="tu@email.com"
           required
           // Sin nota fija (18-11-2026, pedido por el admin): si el correo es de
           // otro proveedor, se avisa en una ventanita al salir del campo.
@@ -284,20 +267,9 @@ function RegisterForm() {
         </Tecla>
       </form>
 
-      {!vieneAPagar && (
-        <>
-          <Separador>o continúa con</Separador>
-
-          <Tecla color="blanca" ancho onClick={handleGoogle}>
-            <GoogleIcon />
-            Continuar con Google
-          </Tecla>
-        </>
-      )}
-
       <p className="acc-pie">
         ¿Ya tienes cuenta?{" "}
-        <Link href={safeNext() ? `/login?next=${encodeURIComponent(safeNext()!)}` : "/login"}>Inicia sesión</Link>
+        <Link href={entrar}>Inicia sesión</Link>
       </p>
 
       {avisoDominio && (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 
 /**
  * «¿Cuánto pesa tu compra?»: el lector elige una de las cinco poscuánticas y
@@ -69,16 +69,15 @@ export default function GuidePoscuanticasLiquidez({
 
       <div className="pq-calc-monedas" role="group" aria-label="Moneda">
         {monedas.map((x) => (
-          <Tecla
+          <BotonGuia
             key={x.id}
-            tamano="peq"
-            color={x.id === elegida ? "cielo" : "blanca"}
+            tipo="opcion"
             aria-pressed={x.id === elegida}
             className="pq-moneda"
             onClick={() => setElegida(x.id)}
           >
             {x.nombre}
-          </Tecla>
+          </BotonGuia>
         ))}
       </div>
 

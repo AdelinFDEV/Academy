@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Scale } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 
 /**
  * Simulador de la cobertura de Ethena, en dos pestañas:
@@ -137,12 +137,12 @@ export default function GuideEthenaCobertura() {
     <div className="ena-sim">
       <p className="ena-sim-ayuda">Mueve el precio o el funding y mira el respaldo</p>
       <div className="ena-sim-tabs" role="group" aria-label="Qué quieres simular">
-        <Tecla tamano="peq" color={tab === "precio" ? "cielo" : "blanca"} aria-controls="ena-panel" aria-pressed={tab === "precio"} onClick={() => setTab("precio")}>
+        <BotonGuia tipo="opcion" aria-controls="ena-panel" aria-pressed={tab === "precio"} onClick={() => setTab("precio")}>
           Si ETH se mueve
-        </Tecla>
-        <Tecla tamano="peq" color={tab === "funding" ? "cielo" : "blanca"} aria-controls="ena-panel" aria-pressed={tab === "funding"} onClick={() => setTab("funding")}>
+        </BotonGuia>
+        <BotonGuia tipo="opcion" aria-controls="ena-panel" aria-pressed={tab === "funding"} onClick={() => setTab("funding")}>
           Si cambia el funding
-        </Tecla>
+        </BotonGuia>
       </div>
       <div id="ena-panel">{tab === "precio" ? <Precio /> : <Funding />}</div>
     </div>

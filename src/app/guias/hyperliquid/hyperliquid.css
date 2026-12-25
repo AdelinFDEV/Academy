@@ -1,57 +1,5 @@
-/* ==========================================================================
-   hyperliquid.css — estilos EXCLUSIVOS de la guía /guias/hyperliquid
-   Solo clases propias de esta guía (simulador de libro de órdenes on-chain),
-   en el estilo «Cuaderno de estudio» (ESTILO.md, disenos/sistema.html): la
-   pieza es una hoja de papel con su canto; Guías = color cielo.
-   Las clases compartidas (gbc-*, wq-*) viven en guias.css.
-   ========================================================================== */
-
-.hl-ob {
-  margin-top: 28px;
-  padding: 26px;
-  border-radius: 26px;
-  background: var(--papel);
-  box-shadow: 0 6px 0 var(--gris-o);
-  color: var(--tinta);
-  color-scheme: light;
-}
-
-.hl-ob-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-
-.hl-ob-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: var(--cielo-s);
-  color: var(--cielo-o);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* Chip de estado: menta, como «✓ Completada» en sistema.html. */
-.hl-ob-live {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 11px;
-  border-radius: 99px;
-  background: var(--menta-s);
-  color: var(--menta-o);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+/* Solo la guía /guias/hyperliquid: el libro de órdenes. Prefijo: hl-.
+   Lo compartido por todas las guías vive en ../guias.css. */
 
 .hl-ob-side {
   display: flex;
@@ -104,7 +52,7 @@
   position: relative;
   z-index: 2;
   font-size: 15px;
-  font-weight: 900;
+  font-weight: 800;
 }
 .hl-ob-price.ask { color: var(--coral-o); }
 .hl-ob-price.bid { color: var(--menta-o); }
@@ -112,7 +60,7 @@
 .hl-ob-size {
   position: relative;
   z-index: 2;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--tinta-2);
 }
@@ -127,10 +75,8 @@
   border-radius: 14px;
   background: var(--cielo-s);
   color: var(--cielo-o);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 .hl-ob-mid strong {
@@ -158,7 +104,7 @@
   border-radius: 10px;
   background: var(--naranja-s);
   color: var(--naranja-o);
-  font-weight: 900;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
@@ -166,10 +112,8 @@
   display: flex;
   justify-content: space-between;
   margin-top: 8px;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 800;
   color: var(--tinta-2);
 }
 
@@ -183,16 +127,13 @@
   padding: 16px 18px;
   border-radius: 18px;
   background: var(--fondo);
-  box-shadow: 0 4px 0 var(--gris-o);
   text-align: center;
 }
 
 .hl-ob-res-lbl {
   display: block;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 800;
   color: var(--tinta-2);
   margin-bottom: 6px;
 }
@@ -215,10 +156,10 @@
   gap: 10px;
   margin: 18px 0 0;
   padding: 14px 16px;
-  border: 3px solid var(--cielo);
+  border: 2px solid var(--cielo);
   border-radius: 18px;
   background: var(--cielo-s);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.55;
   color: var(--cielo-o);
@@ -233,7 +174,6 @@
   .hl-ob-result { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
-  .hl-ob { padding: 18px 16px; border-radius: 24px; }
   .hl-ob-row { padding: 7px 10px; }
   .hl-ob-mid { padding: 8px 10px; gap: 8px; }
 }
@@ -242,15 +182,3 @@
   .hl-ob-row, .hl-ob-eat { transition: none; }
 }
 
-/* ══ Marcas de estudio (17-11-2026) ══
-   Lo común (margen de los pósits, estrella de la respuesta, símbolos al
-   margen) está en guias.css, «Marcas de estudio». Aquí solo el ancho de los
-   pósits que se quedan en su sitio: el del texto, no el de la página. */
-.hl-nota { max-width: 760px; }
-
-/* Nada blanco sobre blanco (30-11-2026, revisión de las guías publicadas): las
-   piezas propias, en el pastel de su papel, con borde y canto de su color. */
-.hl-ob {
-  background: color-mix(in srgb, var(--lila) 10%, var(--papel));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lila) 32%, var(--papel)), 0 6px 0 color-mix(in srgb, var(--lila) 45%, var(--gris-o));
-}

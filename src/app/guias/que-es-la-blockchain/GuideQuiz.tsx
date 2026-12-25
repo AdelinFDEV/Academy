@@ -62,7 +62,7 @@ const PREGUNTAS: PreguntaQuiz[] = [
 
 /**
  * El quiz de la primera guía. Desde el 17-11-2026 usa el motor común
- * (GuideQuizBase) con el estilo «Cuaderno de estudio»; conserva sus textos.
+ * (GuideQuizBase); conserva sus textos.
  */
 export default function GuideQuiz() {
   return (

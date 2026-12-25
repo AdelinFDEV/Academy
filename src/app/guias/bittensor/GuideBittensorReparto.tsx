@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Tecla from "@/components/cuaderno/Tecla";
+import BotonGuia from "@/components/guias/BotonGuia";
 
 /**
  * Cómo se reparte un día de emisión de Bittensor dentro de una subred.
@@ -60,17 +60,16 @@ export default function GuideBittensorReparto() {
 
       <div className="tao-epocas" role="group" aria-label="Emisión por bloque">
         {EPOCAS.map((e) => (
-          <Tecla
+          <BotonGuia
             key={e.id}
-            tamano="peq"
-            color={epoca === e.id ? "cielo" : "blanca"}
+            tipo="opcion"
             aria-pressed={epoca === e.id}
             className="tao-epoca"
             onClick={() => setEpoca(e.id)}
           >
             <span>{e.nombre}</span>
             <small>{num(e.porBloque, 2)} TAO por bloque</small>
-          </Tecla>
+          </BotonGuia>
         ))}
       </div>
 

@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Network, RotateCcw, Check } from "lucide-react";
-import Tecla from "@/components/cuaderno/Tecla";
+import { RotateCcw, Check } from "lucide-react";
+import BotonGuia from "@/components/guias/BotonGuia";
 import { sonar } from "@/lib/sonidos";
+import Practica from "@/components/guias/Practica";
 
 const VALIDATORS = 8;
 // Nº de validadores que coinciden en cada ronda de consenso (didáctico).
@@ -27,13 +28,8 @@ export default function GuideXrpConsensus() {
   const reset = () => setRound(0);
 
   return (
-    <div className="xrp-cs">
-      <div className="xrp-cs-head">
-        <span className="xrp-cs-eyebrow">
-          <Network size={14} aria-hidden="true" /> Consenso del XRP Ledger · RPCA
-        </span>
-        <span className="xrp-cs-round">Ronda {round}</span>
-      </div>
+    <Practica titulo="Consenso del XRP Ledger (RPCA)" hoja>
+      <span className="xrp-cs-round">Ronda {round}</span>
 
       {/* Validadores (UNL) */}
       <div className="xrp-cs-nodes" aria-hidden="true">
@@ -79,19 +75,18 @@ export default function GuideXrpConsensus() {
 
       {/* Controles */}
       <div className="xrp-cs-actions">
-        <Tecla
-          color="naranja"
+        <BotonGuia
           className="xrp-cs-avanzar"
           onClick={nextRound}
           disabled={validated}
         >
           {validated ? "Consenso alcanzado" : "Siguiente ronda de consenso"}
-        </Tecla>
+        </BotonGuia>
         {round > 0 && (
-          <Tecla color="blanca" tamano="peq" onClick={reset}>
+          <BotonGuia tipo="opcion" onClick={reset}>
             <RotateCcw size={14} aria-hidden="true" />
             Reiniciar
-          </Tecla>
+          </BotonGuia>
         )}
       </div>
 
@@ -99,6 +94,6 @@ export default function GuideXrpConsensus() {
         Cada nodo confía en una lista de validadores (su <em>Unique Node List</em> o UNL). No hay minería:
         el ledger se cierra en segundos cuando una supermayoría de esos validadores coincide en el mismo estado.
       </p>
-    </div>
+    </Practica>
   );
 }

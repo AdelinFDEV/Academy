@@ -1,0 +1,49 @@
+/* Las reacciones de una guía (GuideInteractions.tsx, prefijo gre-): al final
+   de cada guía y en la guía destacada de la portada. */
+
+.gre { position: relative; display: flex; flex: none; gap: 10px; }
+.gre-boton { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; padding: 0 1.15rem; border: 0; border-radius: 12px; background: rgba(255, 255, 255, 0.14); color: #fff; font: 800 1rem var(--letra-texto); white-space: nowrap; cursor: var(--puntero-mano, pointer); transition: background-color 0.15s; }
+.gre-boton:hover { background: rgba(255, 255, 255, 0.24); }
+.gre-boton:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+.gre-boton[aria-pressed="true"] { background: #fff; color: #1d1b33; }
+.gre-boton[aria-pressed="true"] svg { fill: currentColor; }
+.gre-boton--gusta[aria-pressed="true"] svg { color: #d63a55; }
+.gre-boton--guarda[aria-pressed="true"] svg { color: #5642d6; }
+
+/* Solo los iconos. */
+.gre--compacta { gap: 8px; }
+.gre--compacta .gre-boton { width: 46px; min-height: 46px; padding: 0; }
+.gre-aviso { position: absolute; right: 0; bottom: calc(100% + 8px); padding: 6px 12px; border-radius: 9px; background: #fff; box-shadow: 0 10px 22px -10px rgba(29, 27, 51, 0.6); color: #1d1b33; font: 800 0.95rem/1.3 var(--letra-texto); white-space: nowrap; }
+
+/* Sobre una tarjeta blanca. */
+.gre--claro .gre-boton { background: #ebe7fb; color: #1d1b33; }
+.gre--claro .gre-boton:hover { background: #dcd6f7; }
+.gre--claro .gre-boton:focus-visible { outline-color: #5642d6; }
+
+/* ── La invitación, para quien no tiene cuenta ── */
+.gre-ventana { width: min(440px, calc(100vw - 32px)); max-width: none; margin: auto; padding: 0; border: 0; border-radius: 20px; background: #1d1b33; color: #fff; font-family: var(--letra-texto); }
+.gre-ventana::backdrop { background: rgba(29, 27, 51, 0.72); }
+.gre-ventana[open] { animation: gre-ventana 0.2s ease-out; }
+@keyframes gre-ventana { from { opacity: 0; translate: 0 12px; } }
+.gre-hoja { position: relative; padding: 28px; white-space: normal; }
+.gre-cerrar { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: inherit; cursor: var(--puntero-mano, pointer); }
+.gre-cerrar:hover { background: rgba(255, 255, 255, 0.14); }
+.gre-titulo { margin: 0; padding-right: 46px; font-family: var(--letra-titular); font-size: 1.8rem; font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; }
+.gre-texto { margin: 0.8rem 0 1.3rem; font-size: 1.05rem; font-weight: 600; line-height: 1.5; }
+.gre-crear { display: grid; place-items: center; min-height: 52px; border-radius: 12px; background: var(--amarillo); color: #1d1b33; font-size: 1.08rem; font-weight: 800; text-decoration: none; cursor: var(--puntero-mano, pointer); }
+.gre-crear:hover { background: #ffdf70; }
+.gre-entrar { margin: 1rem 0 0; font-size: 1rem; font-weight: 600; text-align: center; }
+.gre-entrar a { color: #fff; font-weight: 800; text-underline-offset: 4px; }
+.gre-ventana :is(a, button):focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+
+/* En la tableta y el móvil, al final de la guía van a lo ancho. */
+@media (max-width: 1023px) {
+  .gre:not(.gre--compacta) .gre-boton { flex: 1; }
+}
+@media (max-width: 719px) {
+  .gre:not(.gre--compacta) { gap: 8px; }
+  .gre:not(.gre--compacta) .gre-boton { flex-direction: column; gap: 4px; min-height: 62px; padding: 0 4px; font-size: 0.95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gre-ventana[open] { animation: none; }
+}

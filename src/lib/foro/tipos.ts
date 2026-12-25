@@ -205,6 +205,8 @@ export type HiloEnListado = {
   resuelto: boolean;
   fijado: boolean;
   yoTambien: number;
+  /** El alias de quien respondió el último, si alguien ha respondido y sigue firmando. */
+  ultimoEnResponder?: string | null;
   /** Solo en el buscador: el título partido, con lo que coincide marcado. */
   tituloMarcado?: { texto: string; marca: boolean }[];
 };
@@ -228,16 +230,29 @@ export type HiloSugerido = {
   resuelto: boolean;
 };
 
+/** Lo que se puede pedir ver en el listado. «comunes»: las dudas que más gente comparte. */
+export type FiltroForo = "recientes" | "sin-responder" | "resueltas" | "comunes";
+
+export const FILTROS_FORO: { id: FiltroForo; nombre: string }[] = [
+  { id: "recientes", nombre: "Recientes" },
+  { id: "sin-responder", nombre: "Sin responder" },
+  { id: "resueltas", nombre: "Resueltas" },
+  { id: "comunes", nombre: "Más comunes" },
+];
+
+/** El filtro de una URL (`?ver=…`). Lo que no sea uno de ellos, el de siempre. */
+export function filtroDe(bruto: unknown): FiltroForo {
+  return FILTROS_FORO.find((f) => f.id === bruto)?.id ?? "recientes";
+}
+
 export type ListadoForo = {
-  categorias: CategoriaForo[];
   /** La categoría que se está viendo, o null si son todas. */
   categoria: CategoriaForo | null;
+  filtro: FiltroForo;
   hilos: HiloEnListado[];
   pagina: number;
   paginas: number;
   total: number;
-  /** Las cifras de todo el foro, para la cabecera. */
-  cifras: { preguntas: number; respuestas: number; resueltas: number };
 };
 
 /** Una respuesta o una réplica, tal como se pinta. */

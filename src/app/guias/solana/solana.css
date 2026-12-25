@@ -1,10 +1,9 @@
-/* Guía «Qué es Solana». Prefijo: sol-. Lo común está en ../guias.css.
-   Estilo «Cuaderno de estudio» (ESTILO.md): guías = color cielo. */
+/* Guía «Qué es Solana». Prefijo: sol-. Lo común está en ../guias.css.*/
 
-/* ── Calculadora de costes: una hoja de papel ── */
-/* El marco (mesa de trabajo) es el común de las prácticas: Practica.tsx. */
+/* ── Calculadora de costes ── */
+/* El marco es el común de las prácticas: Practica.tsx. */
 .sol-costes { color: var(--tinta); }
-.sol-costes-campos { display: grid; gap: 20px; padding: 18px 20px; border-radius: 18px; background: var(--cielo-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cielo) 45%, var(--cielo-s)); }
+.sol-costes-campos { display: grid; gap: 20px; padding: 18px 20px; border-radius: 18px; background: var(--cielo-s); }
 .sol-costes-campos label { display: grid; gap: 10px; }
 .sol-costes-campos label > span { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; min-width: 0; font-size: 15px; font-weight: 800; color: var(--tinta); }
 .sol-costes-campos label strong { font-family: var(--letra-titular); font-size: 20px; font-weight: 800; color: var(--naranja-o); font-variant-numeric: tabular-nums; }
@@ -14,10 +13,9 @@
 /* Campo de texto, como en sistema.html «Formularios» */
 .sol-costes-precio input {
   width: 100%; max-width: 220px; padding: 12px 14px;
-  border: 3px solid var(--gris); border-radius: 14px;
+  border: 2px solid var(--gris); border-radius: 14px;
   background: var(--papel); color: var(--tinta);
   font: inherit; font-family: var(--letra-texto); font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 3px 0 rgba(29, 27, 51, 0.05);
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -25,25 +23,13 @@
 
 .sol-costes-filas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
 /* Ninguna tarjeta en blanco: cada resultado, en su pastel. */
-.sol-costes-filas > div { --c: var(--amarillo); --c-o: var(--amarillo-o); --c-s: var(--amarillo-s); display: grid; gap: 4px; padding: 18px 20px; border-radius: 18px; background: var(--c-s); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 45%, var(--c-s)), 0 4px 0 color-mix(in srgb, var(--c) 60%, var(--gris-o)); }
+.sol-costes-filas > div { --c: var(--amarillo); --c-o: var(--amarillo-o); --c-s: var(--amarillo-s); display: grid; gap: 4px; padding: 18px 20px; border-radius: 18px; background: var(--c-s); }
 .sol-costes-filas > div.es-deposito { --c: var(--menta); --c-o: var(--menta-o); --c-s: var(--menta-s); }
-.sol-costes-filas span { font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-o); }
-.sol-costes-filas small { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tinta-2); }
+.sol-costes-filas span { font-size: 15px; font-weight: 800; color: var(--c-o); }
+.sol-costes-filas small { display: block; margin-top: 2px; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tinta-2); }
 .sol-costes-filas strong { font-family: var(--letra-titular); font-size: 30px; font-weight: 800; line-height: 1.15; color: var(--tinta); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.sol-costes-filas em { font-size: 13px; font-style: normal; font-weight: 700; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
-.sol-costes-nota { margin: 16px 0 0; font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
-
-
-
-/* ══ El cuaderno de quien la ha estudiado (marcas de estudio, 17-11-2026) ══
-   Las piezas en src/components/cuaderno/; lo común en ../guias.css. Aquí solo
-   la colocación propia de esta guía. */
-
-/* El asterisco de la nota de la calculadora. */
-.sol-fuente-asterisco { --se-tam: 15px; margin-right: 5px; vertical-align: -2px; }
-
-/* Delante del remedio, su check. */
-.sol-check { --se-tam: 1.15em; margin-right: 0.25em; vertical-align: -0.22em; }
+.sol-costes-filas em { font-size: 15px; font-style: normal; font-weight: 700; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.sol-costes-nota { margin: 16px 0 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: #c9c6e6; }
 
 @media (max-width: 760px) {
   .sol-costes-filas { grid-template-columns: 1fr; }
@@ -86,9 +72,9 @@
   background: var(--c);
   color: var(--tinta);
   font-family: var(--letra-titular);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
-  box-shadow: 0 2px 0 var(--c-o), 0 0 0 4px color-mix(in srgb, var(--coral) 9%, var(--papel));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--coral) 9%, var(--papel));
 }
 
 .sol-parada-tarjeta {
@@ -97,11 +83,10 @@
   padding: 12px 16px 14px;
   border-radius: 16px;
   background: var(--c-s);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 40%, var(--c-s)), 0 3px 0 color-mix(in srgb, var(--c) 55%, var(--gris-o));
 }
 
 .sol-parada-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.sol-parada-fecha { font-size: 12px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; color: var(--c-o); }
+.sol-parada-fecha { font-size: 15px; font-weight: 800; color: var(--c-o); }
 .sol-parada-horas {
   padding: 2px 10px;
   border-radius: 999px;
@@ -134,9 +119,9 @@
 @media (max-width: 768px) {
   .sol-paradas-lista::before { left: 21px; }
   .sol-parada { grid-template-columns: 44px minmax(0, 1fr); gap: 8px; align-items: start; }
-  .sol-parada-nodo { width: 44px; height: 26px; margin-top: 10px; font-size: 11.5px; }
+  .sol-parada-nodo { width: 44px; height: 26px; margin-top: 10px; font-size: 15px; }
   .sol-parada-tarjeta { padding: 10px 12px 12px; }
-  .sol-parada-causa { font-size: 14px; }
+  .sol-parada-causa { font-size: 15px; }
 }
 
 /* ── La cuenta del staking (30-11-2026, rehecha: «tienes contenido de sobra
@@ -162,10 +147,10 @@
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.sol-cuenta-op i { font-style: normal; font-size: 1.5rem; color: var(--tinta-3); }
-.sol-cuenta-op .es-paga { background: var(--cielo-s); color: var(--cielo-o); }
+.sol-cuenta-op i { font-style: normal; font-size: 1.5rem; }
+.sol-cuenta-op .es-paga { background: var(--cielo-s); color: var(--tinta); }
 .sol-cuenta-op .es-nuevo { background: var(--coral-s); color: var(--coral-o); }
-.sol-cuenta-op .es-real { background: var(--menta); color: #0c3a27; box-shadow: 0 3px 0 var(--menta-o); }
+.sol-cuenta-op .es-real { background: var(--menta); color: var(--tinta); }
 
 /* Las tres barras. */
 .sol-cuenta-barras { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -178,12 +163,11 @@
   padding: 10px 14px;
   border-radius: 14px;
   background: color-mix(in srgb, var(--b) 14%, var(--papel));
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--b) 40%, var(--papel));
 }
 .sol-cuenta-barras .es-nuevo { --b: var(--coral); }
-.sol-cuenta-barras .es-real { --b: var(--menta); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--menta) 55%, var(--papel)), 0 3px 0 color-mix(in srgb, var(--menta) 45%, var(--gris-o)); }
+.sol-cuenta-barras .es-real { --b: var(--menta); }
 
-.sol-cuenta-nombre { font-size: 14px; font-weight: 800; line-height: 1.3; color: var(--tinta-2); }
+.sol-cuenta-nombre { font-size: 15px; font-weight: 800; line-height: 1.3; color: var(--tinta-2); }
 .sol-cuenta-barras .es-real .sol-cuenta-nombre { color: var(--tinta); }
 
 .sol-cuenta-barra {
@@ -198,7 +182,6 @@
   height: 100%;
   border-radius: inherit;
   background: var(--b);
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.08);
 }
 
 .sol-cuenta-barras strong {
@@ -208,7 +191,7 @@
   font-weight: 800;
   text-align: right;
   font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--b) 60%, var(--tinta));
+  color: var(--tinta);
 }
 
 @media (max-width: 768px) {

@@ -2,6 +2,30 @@
  * Cómo se buscan las guías por su nombre. La usan los dos buscadores: el de
  * siempre (`GuideSearch`) y la ventana de la portada (`BuscadorGuias`).
  */
+import type { GuideMeta } from "@/lib/guides";
+import type { GuiaEnBuscador } from "@/components/BuscadorGuias";
+
+export const NIVEL: Record<GuideMeta["difficulty"], string> = {
+  "básico": "Básico",
+  "intermedio": "Intermedio",
+  "avanzado": "Avanzado",
+};
+
+/** Una guía, con lo justo que enseña la ventana del buscador. */
+export function paraBuscador(
+  g: Pick<GuideMeta, "slug" | "title" | "shortTitle" | "description" | "gancho" | "difficulty" | "readTime" | "portada" | "topics">,
+): GuiaEnBuscador {
+  return {
+    slug: g.slug,
+    title: g.title,
+    shortTitle: g.shortTitle,
+    frase: g.gancho ?? g.description,
+    datos: `${NIVEL[g.difficulty]} · ${g.readTime}`,
+    nivel: g.difficulty === "básico" ? "basico" : g.difficulty,
+    portada: g.portada,
+    temas: g.topics.join(" "),
+  };
+}
 
 /** Sin tildes ni mayúsculas: «Ripple» y «ripple», «Ondo» y «ondó» son lo mismo. */
 export function plano(t: string): string {

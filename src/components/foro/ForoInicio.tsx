@@ -5,7 +5,7 @@ import type { HiloEnListado } from "@/lib/foro/tipos";
 import "./foro-inicio.css";
 
 /**
- * El foro en la portada para quien entra SIN sesión, en el ordenador
+ * El foro en la portada para quien entra SIN sesión
  * (24-12-2026, rama rediseno-conversion; boceto «La pregunta», elegido por el
  * admin entre cuatro). La protagonista es la caja para preguntar y, debajo,
  * siempre a la vista, el último post del foro (pedido por el admin).
@@ -14,8 +14,7 @@ import "./foro-inicio.css";
  * Premium, y dejar escribir a quien aún no puede publicar sería hacerle
  * perder lo escrito.
  *
- * De momento SOLO se ve en el ordenador (foro-inicio.css): por debajo de
- * 1024 px, y con sesión, sigue saliendo BloqueForoEnPortada.
+ * Con sesión sale BloqueForoEnPortada.
  */
 export default function ForoInicio({ ultimo, temas }: { ultimo: HiloEnListado; temas: { slug: string; nombre: string }[] }) {
   return (
@@ -65,6 +64,8 @@ export default function ForoInicio({ ultimo, temas }: { ultimo: HiloEnListado; t
                   ? "Sé el primero en responder"
                   : `${ultimo.respuestas} ${ultimo.respuestas === 1 ? "respuesta" : "respuestas"}`}
             </span>
+            {/* Solo en el ordenador. Va pintado: la tarjeta entera es el enlace. */}
+            <span className="fi-ultimo-leer" aria-hidden="true">Leer el post</span>
           </span>
         </Link>
       </div>

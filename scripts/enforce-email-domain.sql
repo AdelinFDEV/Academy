@@ -1,6 +1,7 @@
 -- Ejecutar en Supabase SQL Editor
 --
--- Solo se aceptan cuentas de Gmail y Proton Mail.
+-- Solo se aceptan cuentas de Gmail, Outlook, iCloud y Proton Mail.
+-- Se puede ejecutar entero y más de una vez.
 --
 -- Va en un trigger sobre auth.users y no en la web a propósito: el registro
 -- llama a Supabase DESDE EL NAVEGADOR, así que cualquier validación en React es
@@ -28,6 +29,9 @@ as $$
   select case
     when dominio in ('gmail.com', 'googlemail.com')
       then replace(split_part(parte_local, '+', 1), '.', '') || '@gmail.com'
+    -- @me.com y @mac.com son el mismo buzón que su @icloud.com.
+    when dominio in ('icloud.com', 'me.com', 'mac.com')
+      then split_part(parte_local, '+', 1) || '@icloud.com'
     else split_part(parte_local, '+', 1) || '@' || dominio
   end
   from partes;
@@ -58,9 +62,11 @@ begin
 
   if dominio not in (
     'gmail.com', 'googlemail.com',
+    'outlook.com', 'outlook.es',
+    'icloud.com', 'me.com', 'mac.com',
     'proton.me', 'protonmail.com', 'protonmail.ch', 'pm.me'
   ) then
-    raise exception 'Solo se aceptan correos de Gmail y Proton Mail (recibido: %)', dominio
+    raise exception 'Solo se aceptan correos de Gmail, Outlook, iCloud y Proton Mail (recibido: %)', dominio
       using errcode = 'check_violation';
   end if;
 

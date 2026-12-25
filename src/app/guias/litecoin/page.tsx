@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Coins, Footprints, FlaskConical, Pickaxe, ShieldAlert } from "lucide-react";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
@@ -14,9 +13,7 @@ import Termino from "@/components/Termino";
 import PanelDatos from "@/components/guias/PanelDatos";
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import Practica from "@/components/guias/Practica";
-import Anotacion from "@/components/cuaderno/Anotacion";
-import Postit from "@/components/cuaderno/Postit";
-import SimboloEstudio, { Llave } from "@/components/cuaderno/SimboloEstudio";
+import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideLitecoinPago from "./GuideLitecoinPago";
 import GuideLitecoinQuiz from "./GuideLitecoinQuiz";
@@ -127,7 +124,6 @@ export default async function LitecoinPage() {
       <GuideBreadcrumbJsonLd slug={SLUG} />
       <SiteNav {...d.nav} />
 
-      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
@@ -135,14 +131,15 @@ export default async function LitecoinPage() {
           <span className="gbc-hero-gold">y cuánto tarda y cuesta un pago de verdad</span>
         </h1>
         <p className="gbc-respuesta">
-          <SimboloEstudio tipo="estrella" margen className="gbc-respuesta-estrella" retraso={200} />
-          <strong><Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Litecoin es una criptomoneda creada en 2011 a partir del código de Bitcoin, pensada para
-          pagos más rápidos y baratos.</Anotacion></strong> Añade un bloque cada 2,5 minutos en vez de cada 10 y tendrá como
-          máximo 84 millones de monedas, llamadas LTC. Enviarlo cuesta menos de un céntimo. <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={1300}>Pero si lo ingresas en un
-          exchange, esperas casi lo mismo que con bitcoin</Anotacion>: aquí está medido.
+          <strong>Litecoin es una criptomoneda creada en 2011 a partir del código de Bitcoin, pensada para
+          pagos más rápidos y baratos.</strong> Añade un bloque cada 2,5 minutos en vez de cada 10 y tendrá como
+          máximo 84 millones de monedas, llamadas LTC. Enviarlo cuesta menos de un céntimo. Pero si lo ingresas en un
+          exchange, esperas casi lo mismo que con bitcoin: aquí está medido.
         </p>
         <p className="gbc-revisado">Revisada el <strong>16 de diciembre de 2026</strong> · Datos: la red de Litecoin, Blockchair, CoinGecko y las propias plataformas</p>
       </header>
+
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
       {/* ── 1 ── */}
       <GuiaSeccion
@@ -164,11 +161,11 @@ export default async function LitecoinPage() {
           <p>
             La creó Charlie Lee, entonces ingeniero de Google, en octubre de 2011. Tomó el programa de Bitcoin,
             que es de <Termino slug="codigo-abierto">código abierto</Termino>, y lo modificó. Lo resumió con una
-            imagen que aún se repite: <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>si Bitcoin es el oro digital, Litecoin quiere ser la plata.</Anotacion> Más
+            imagen que aún se repite: <strong>si Bitcoin es el oro digital, Litecoin quiere ser la plata.</strong> Más
             abundante, más rápida de mover y pensada para el gasto diario.
           </p>
           <p>
-            Fue una de las primeras <Termino slug="altcoin">altcoins</Termino>. <Anotacion tipo="circle" junta animar={false}>No tiene empresa detrás.</Anotacion> La
+            Fue una de las primeras <Termino slug="altcoin">altcoins</Termino>. <strong>No tiene empresa detrás.</strong> La
             impulsa una fundación sin ánimo de lucro, la Litecoin Foundation, que paga parte del desarrollo con
             donaciones.
           </p>
@@ -217,8 +214,8 @@ export default async function LitecoinPage() {
           <table className="gbc-tabla">
             <thead><tr><th></th><th>Bitcoin</th><th>Litecoin</th></tr></thead>
             <tbody>
-              <tr><td><strong>Un bloque cada…</strong></td><td>10 minutos</td><td><Anotacion tipo="circle" relleno={[4, 8]} junta animar={false}>2,5 minutos</Anotacion></td></tr>
-              <tr><td><strong>Monedas como máximo</strong></td><td>21 millones</td><td><Anotacion tipo="circle" relleno={[4, 8]} junta animar={false}>84 millones</Anotacion></td></tr>
+              <tr><td><strong>Un bloque cada…</strong></td><td>10 minutos</td><td><strong>2,5 minutos</strong></td></tr>
+              <tr><td><strong>Monedas como máximo</strong></td><td>21 millones</td><td><strong>84 millones</strong></td></tr>
               <tr><td><strong>Monedas ya emitidas</strong></td><td>20,1 millones (95,8 %)</td><td>77,9 millones (92,8 %)</td></tr>
               <tr><td><strong><Termino slug="algoritmo-de-minado">Algoritmo de minado</Termino></strong></td><td>SHA-256</td><td>Scrypt</td></tr>
               <tr><td><strong>Premio por bloque hoy</strong></td><td>3,125 BTC</td><td>6,25 LTC</td></tr>
@@ -233,14 +230,13 @@ export default async function LitecoinPage() {
         </p>
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
-            <SimboloEstudio tipo="estrella" margen semilla={7} animar={false} />
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Todo encaja con un cuatro.</Anotacion> Bloques cuatro veces más seguidos y cuatro veces más monedas.{" "}
-            <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={700}>Así el calendario de emisión es el mismo que el de Bitcoin</Anotacion>, solo que repartido en
+            <strong>Todo encaja con un cuatro.</strong> Bloques cuatro veces más seguidos y cuatro veces más monedas.{" "}
+            Así el calendario de emisión es el mismo que el de Bitcoin, solo que repartido en
             unidades más pequeñas. Por eso un LTC barato no es una ganga: hay cuatro veces más.
           </p>
           <p>
-            Y hay una diferencia de tamaño que pesa más que las otras. <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>Litecoin vale unas 275 veces menos que
-            Bitcoin.</Anotacion> Eso se nota en su seguridad y en lo fácil que es mover su precio.
+            Y hay una diferencia de tamaño que pesa más que las otras. Litecoin vale unas 275 veces menos que
+            Bitcoin. Eso se nota en su seguridad y en lo fácil que es mover su precio.
           </p>
         </div>
       </GuiaSeccion>
@@ -257,8 +253,8 @@ export default async function LitecoinPage() {
       >
         <div className="gbc-body">
           <p>
-            Casi todas las explicaciones se quedan en «2,5 minutos por bloque». <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Eso no es lo que tarda un
-            pago.</Anotacion> Un pago se da por bueno cuando lleva varias{" "}
+            Casi todas las explicaciones se quedan en «2,5 minutos por bloque». <strong>Eso no es lo que tarda un
+            pago.</strong> Un pago se da por bueno cuando lleva varias{" "}
             <Termino slug="confirmacion">confirmaciones</Termino>, es decir, varios bloques desde que entró en la
             cadena. Cuántas, lo decide quien cobra: un <Termino slug="exchange">exchange</Termino>, una tienda o tú.
           </p>
@@ -283,7 +279,7 @@ export default async function LitecoinPage() {
         </p>
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
-            <Anotacion tipo="underline" color="var(--lila)" retraso={300}>La ventaja de los 2,5 minutos casi desaparece.</Anotacion> Una confirmación de Litecoin protege menos que una de
+            La ventaja de los 2,5 minutos casi desaparece. Una confirmación de Litecoin protege menos que una de
             Bitcoin, porque detrás hay mucha menos potencia de cálculo. Las plataformas lo compensan pidiendo más.
           </p>
           <p>
@@ -311,7 +307,7 @@ export default async function LitecoinPage() {
           <p>
             Con la <strong>comisión mediana</strong>, la del pago que queda justo en medio, la distancia se achica:
             un céntimo en Bitcoin y tres centésimas de céntimo en Litecoin. Un mes antes, la de Bitcoin era de 13
-            céntimos. Esa es la diferencia de fondo: <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>en Litecoin el coste apenas se mueve.</Anotacion>
+            céntimos. Esa es la diferencia de fondo: en Litecoin el coste apenas se mueve.
           </p>
         </div>
         <p className="gbc-fuente">
@@ -319,15 +315,14 @@ export default async function LitecoinPage() {
           un envío de 141 bytes virtuales. Medianas de 24 horas: Blockchair, 16 de diciembre y 14 de noviembre de
           2026.
         </p>
-        <Postit color="amarillo" giro={-2}>
-          <SimboloEstudio tipo="asterisco" color="cielo" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">Lo que pagas de verdad no es la red</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">Lo que pagas de verdad no es la red</div>
+          <div className="gbc-nota-cuerpo">
             <p>Es la tarifa fija de la plataforma por retirar. Bitvavo cobra 0,011 LTC, unos 42 céntimos:{" "}
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>más de mil veces lo que cuesta el envío en la red</Anotacion>. Aun así sale a cuenta frente a
+            <strong>más de mil veces lo que cuesta el envío en la red</strong>. Aun así sale a cuenta frente a
             bitcoin, por el que pide 0,000031 BTC, unos 1,27 €.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 4 ── */}
@@ -345,22 +340,21 @@ export default async function LitecoinPage() {
             exige mucha memoria, para que se pudiera minar con un ordenador corriente.
           </p>
           <p>
-            <Anotacion tipo="circle" junta animar={false}>Esa idea no duró.</Anotacion> Hacia 2014 llegaron las máquinas <Termino slug="asic">ASIC</Termino> para Scrypt, y{" "}
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>hoy minar Litecoin en casa no sale a cuenta</Anotacion>. La potencia de la red, su{" "}
+            <strong>Esa idea no duró.</strong> Hacia 2014 llegaron las máquinas <Termino slug="asic">ASIC</Termino> para Scrypt, y{" "}
+            hoy minar Litecoin en casa no sale a cuenta. La potencia de la red, su{" "}
             <Termino slug="hash-rate">hash rate</Termino>, ronda los 2,1 PH/s: unos dos mil billones de cálculos
             por segundo. Casi todo sale de granjas profesionales.
           </p>
           <p>
             Desde septiembre de 2014, Dogecoin admite la <Termino slug="mineria-fusionada">minería
             fusionada</Termino> con Litecoin. Las dos usan Scrypt, así que{" "}
-            <Anotacion tipo="underline" color="var(--azul)" retraso={300}>un minero protege ambas redes con el mismo trabajo y cobra los dos premios</Anotacion>. Lo
+            un minero protege ambas redes con el mismo trabajo y cobra los dos premios. Lo
             que casi nadie cuenta es cómo se reparten:
           </p>
         </div>
 
         <PanelDatos
           color="amarillo"
-          icono={<Coins size={20} strokeWidth={2.6} />}
           rotulo="El premio de un minero cada 2,5 minutos"
           titulo="De cada 100 euros, 81 llegan de Dogecoin"
         >
@@ -383,7 +377,7 @@ export default async function LitecoinPage() {
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             Tiene su lado bueno. Ese segundo sueldo sostiene la red aunque el premio en LTC se parta por la mitad
-            cada cuatro años. <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>El lado malo es la dependencia.</Anotacion> Si Dogecoin se hundiera, a muchos mineros
+            cada cuatro años. El lado malo es la dependencia. Si Dogecoin se hundiera, a muchos mineros
             dejarían de salirles las cuentas, y con ellos se iría la protección de Litecoin.
           </p>
           <p>
@@ -394,7 +388,6 @@ export default async function LitecoinPage() {
 
         <PanelDatos
           color="cielo"
-          icono={<Pickaxe size={20} strokeWidth={2.6} />}
           rotulo="Quién pone los bloques"
           titulo="Tres grupos suman el 72 %"
         >
@@ -429,8 +422,8 @@ export default async function LitecoinPage() {
       >
         <div className="gbc-body">
           <p>
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Entre finales de julio y primeros de agosto de 2027, en el bloque 3.360.000.</Anotacion> Cada 840.000 bloques,
-            unos cuatro años, <Anotacion tipo="underline" color="var(--azul)" grosor={2} animar={false}>el premio por bloque se reduce a la mitad</Anotacion>. Es
+            <strong>Entre finales de julio y primeros de agosto de 2027, en el bloque 3.360.000.</strong> Cada 840.000 bloques,
+            unos cuatro años, el premio por bloque se reduce a la mitad. Es
             el <Termino slug="halving">halving</Termino>, el mismo mecanismo de Bitcoin. Esta vez bajará de 6,25 a
             3,125 LTC.
           </p>
@@ -461,13 +454,13 @@ export default async function LitecoinPage() {
         </p>
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>En dos de los tres, un año después LTC valía menos.</Anotacion> Un halving reduce las monedas nuevas, pero su
+            En dos de los tres, un año después LTC valía menos. Un halving reduce las monedas nuevas, pero su
             fecha se conoce desde 2011 y no trae compradores. Tres casos tampoco dan para una regla, ni en un
             sentido ni en el otro.
           </p>
           <p>
             Lo que sí cambia es la <Termino slug="inflacion">inflación</Termino>. Hoy es del{" "}
-            <Anotacion tipo="circle" junta animar={false}>1,7 %</Anotacion> al año, el doble que la de Bitcoin. Tras el halving bajará a algo más del 0,8 %. Y los
+            <strong>1,7 %</strong> al año, el doble que la de Bitcoin. Tras el halving bajará a algo más del 0,8 %. Y los
             mineros dependerán aún más de Dogecoin: a precios de hoy, el LTC sería solo uno de cada diez euros de su
             premio.
           </p>
@@ -486,14 +479,13 @@ export default async function LitecoinPage() {
       >
         <div className="gbc-body">
           <p>
-            <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>El papel más útil de Litecoin ha sido el de laboratorio.</Anotacion> Como su código es casi el de Bitcoin, sirve
+            <strong>El papel más útil de Litecoin ha sido el de laboratorio.</strong> Como su código es casi el de Bitcoin, sirve
             para probar mejoras con dinero real antes de llevarlas a la red grande.
           </p>
         </div>
 
         <PanelDatos
           color="menta"
-          icono={<FlaskConical size={20} strokeWidth={2.6} />}
           rotulo="Lo que estrenó"
           titulo="Tres pruebas con dinero de verdad"
         >
@@ -527,13 +519,13 @@ export default async function LitecoinPage() {
           </p>
           <p>
             MWEB son las siglas de MimbleWimble Extension Blocks. Sus direcciones empiezan por «ltcmweb1». El 16 de
-            diciembre de 2026 guardaba 483.135 LTC, <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>un 0,6 % de los que existen</Anotacion>. El resto de Litecoin es
+            diciembre de 2026 guardaba 483.135 LTC, un 0,6 % de los que existen. El resto de Litecoin es
             tan visible en un <Termino slug="explorador-de-bloques">explorador de bloques</Termino> como Bitcoin.
           </p>
           <p>
             Por eso no es una <Termino slug="moneda-de-privacidad">moneda de privacidad</Termino> como{" "}
             <Link href="/guias/monero">Monero</Link>, donde todo va oculto siempre. Se parece más a{" "}
-            <Link href="/guias/zcash">Zcash</Link>: <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>una moneda pública con una puerta a la privacidad.</Anotacion>
+            <Link href="/guias/zcash">Zcash</Link>: <strong>una moneda pública con una puerta a la privacidad.</strong>
           </p>
           <p>
             Esa puerta tuvo un precio. En junio de 2022, los cinco grandes exchanges de Corea del Sur anunciaron
@@ -545,15 +537,14 @@ export default async function LitecoinPage() {
           Saldo de MWEB: leído en el bloque 3.231.000 de la red, 16 de diciembre de 2026. Incluye los 85.034 LTC
           congelados que explica el apartado siguiente.
         </p>
-        <Postit color="coral" giro={1.5}>
-          <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">No envíes LTC desde MWEB a un exchange</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">No envíes LTC desde MWEB a un exchange</div>
+          <div className="gbc-nota-cuerpo">
             <p>Kraken avisa de que los ingresos hechos con MWEB no se abonan y pueden perderse, también si acaban
             de salir de esa zona. Antes de ingresar, pásalos primero a una dirección normal tuya y envíalos desde
             ahí.</p>
           </div>
-        </Postit>
+        </GuiaNota>
       </GuiaSeccion>
 
       {/* ── 7 ── */}
@@ -567,13 +558,12 @@ export default async function LitecoinPage() {
       >
         <div className="gbc-body">
           <p>
-            Litecoin lleva funcionando desde 2011, y no consta que nadie haya roto su parte de siempre, la heredada de Bitcoin. MWEB es otra historia. <Anotacion tipo="underline" color="var(--coral)" grosor={2} retraso={300}>En 2026 la atacaron dos veces por el mismo sitio</Anotacion>, y las guías en español que leímos al preparar esta no lo cuentan.
+            Litecoin lleva funcionando desde 2011, y no consta que nadie haya roto su parte de siempre, la heredada de Bitcoin. MWEB es otra historia. En 2026 la atacaron dos veces por el mismo sitio, y las guías en español que leímos al preparar esta no lo cuentan.
           </p>
         </div>
 
         <PanelDatos
           color="coral"
-          icono={<ShieldAlert size={20} strokeWidth={2.6} />}
           rotulo="Marzo a septiembre de 2026"
           titulo="Dos ataques al mismo punto, y cuatro arreglos"
         >
@@ -602,7 +592,7 @@ export default async function LitecoinPage() {
           </p>
           <p>
             <strong>Qué se aprende.</strong> Reescribir bloques es lo que temes cuando cobras: el pago que habías
-            visto desaparece. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>Aquel día desaparecieron 13 bloques, uno más de los 12 que pide Kraken.</Anotacion> Las
+            visto desaparece. <strong>Aquel día desaparecieron 13 bloques, uno más de los 12 que pide Kraken.</strong> Las
             confirmaciones reducen el riesgo, no lo eliminan.
           </p>
           <p>
@@ -631,7 +621,6 @@ export default async function LitecoinPage() {
 
         <PanelDatos
           color="lila"
-          icono={<Footprints size={20} strokeWidth={2.6} />}
           rotulo="Paso a paso"
           titulo="De tus euros a tu cartera, en cinco pasos"
         >
@@ -649,22 +638,21 @@ export default async function LitecoinPage() {
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             Tenerlo en tu <Termino slug="wallet">cartera</Termino> es{" "}
-            <Termino slug="autocustodia">autocustodia</Termino>: <Anotacion tipo="underline" color="var(--menta)" grosor={2} animar={false}>te protege de que el exchange quiebre o deje de
-            ofrecerlo</Anotacion>, como pasó en Corea. A cambio, si pierdes tu{" "}
+            <Termino slug="autocustodia">autocustodia</Termino>: te protege de que el exchange quiebre o deje de
+            ofrecerlo, como pasó en Corea. A cambio, si pierdes tu{" "}
             <Termino slug="seed-phrase">frase semilla</Termino>, nadie puede devolverte las monedas. Para cantidades
             que no vayas a mover, lo más seguro es una <Termino slug="cold-wallet">cartera fría</Termino>.
           </p>
         </div>
-        <Postit color="coral" giro={-1.5}>
-          <SimboloEstudio tipo="exclamacion" color="coral" className="postit-esquina" retraso={400} />
-          <div className="postit-titulo">Si usas Electrum-LTC, léelo</div>
-          <div className="postit-cuerpo">
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">Si usas Electrum-LTC, léelo</div>
+          <div className="gbc-nota-cuerpo">
             <p>A principios de diciembre de 2026 la Litecoin Foundation avisó de que se está robando con un fallo de
             sus versiones antiguas. El truco: tu pago parece atascado, subes la comisión y, sin verlo, firmas un
             envío al ladrón. No subas la comisión de un pago atascado sin revisar entera la dirección de
             destino.</p>
           </div>
-        </Postit>
+        </GuiaNota>
         <p className="gbc-fuente">
           Plataformas con mercado en euros: sus API públicas, 16 de diciembre de 2026. Fallo de Electrum: aviso
           CVE-2026-117601 de la base de datos de GitHub; el aviso de la fundación, por la prensa.
@@ -683,7 +671,7 @@ export default async function LitecoinPage() {
         <div className="gbc-body">
           <p>
             <strong>Hacienda.</strong> Litecoin tributa como cualquier otra criptomoneda. Lo que choca con su idea
-            de dinero para el día a día es esto: <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} retraso={300}>cada pago con LTC es una venta</Anotacion>, aunque sea un café.
+            de dinero para el día a día es esto: <strong>cada pago con LTC es una venta</strong>, aunque sea un café.
           </p>
         </div>
         <div className="gbc-tabla-caja">
@@ -700,7 +688,6 @@ export default async function LitecoinPage() {
         </div>
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
-            <SimboloEstudio tipo="flecha" color="azul" margen giro={40} semilla={5} animar={false} />
             Con números: compraste 2 LTC a 25 € cada uno y pagas con ellos una cena cuando valen 38,35 €. Entregas
             76,70 € que te costaron 50 €. Has ganado 26,70 €, y al 19 % del primer tramo de la <Termino slug="base-del-ahorro">base del ahorro</Termino> son unos 5 €. El
             cálculo completo está en la guía de{" "}
@@ -709,7 +696,7 @@ export default async function LitecoinPage() {
           <p>
             <strong>El ETF.</strong> En Estados Unidos hay un <Termino slug="etf-de-bitcoin">ETF al contado</Termino> desde octubre de 2025, el Canary Litecoin
             ETF (LTCC). Es pequeño: a 30 de septiembre de 2026 guardaba 214.247 LTC, unos 14 millones de dólares.{" "}
-            <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>Un particular español no puede comprarlo</Anotacion>, porque no publica el{" "}
+            Un particular español no puede comprarlo, porque no publica el{" "}
             <Termino slug="kid">documento de datos fundamentales</Termino> que exige la UE. Lo que sí cotiza en
             Europa son <Termino slug="etp">ETP</Termino> respaldados por LTC, como el de CoinShares, con un coste
             del 1,5 % al año.
@@ -717,11 +704,11 @@ export default async function LitecoinPage() {
           <p>
             <strong>La norma de julio de 2027.</strong> El reglamento europeo contra el blanqueo prohíbe a las
             plataformas operar con monedas que refuercen el anonimato desde el{" "}
-            <Anotacion tipo="box" color="var(--lila)" grosor={2} relleno={[1, 4]} animar={false}>10 de julio de 2027</Anotacion>. En su definición entran también las que ocultan los datos solo si el usuario lo elige, y MWEB es justo eso.
+            <strong>10 de julio de 2027</strong>. En su definición entran también las que ocultan los datos solo si el usuario lo elige, y MWEB es justo eso.
           </p>
           <p>
-            ¿Retirarán Litecoin? <Anotacion tipo="underline" color="var(--lila)" grosor={2} retraso={300}>A diciembre de 2026 no hemos encontrado ninguna lista ni aclaración
-            oficial.</Anotacion> Puede que baste con rechazar los envíos de MWEB, como ya hace Kraken, o puede que alguna
+            ¿Retirarán Litecoin? A diciembre de 2026 no hemos encontrado ninguna lista ni aclaración
+            oficial. Puede que baste con rechazar los envíos de MWEB, como ya hace Kraken, o puede que alguna
             plataforma prefiera no arriesgarse. La norma obliga a las empresas: no te prohíbe a ti tener LTC.
           </p>
         </div>
@@ -742,17 +729,15 @@ export default async function LitecoinPage() {
         enUnaLinea="Litecoin vale un 90 % menos que en su máximo de 2021, depende de Dogecoin y compite con formas de pagar que no existían en 2011."
       >
         <div className="gbc-body">
-          <Llave color="azul" semilla={9}>
           <ul>
-            <li><strong>El precio.</strong> LTC marcó su <Termino slug="ath">máximo histórico</Termino>, 410 dólares, en mayo de 2021. El 16 de diciembre de 2026 valía 40,90: <Anotacion tipo="circle" junta animar={false}>un 90 % menos</Anotacion>. Solo en el último año ha perdido un 49 %, y su <Termino slug="volatilidad">volatilidad</Termino> sigue siendo alta.</li>
-            <li><strong>Su razón de ser se ha estrechado.</strong> Pagar barato y rápido ya lo hacen las <Termino slug="stablecoin">stablecoins</Termino> en redes baratas, sin el vaivén del precio. <Anotacion tipo="highlight" color="var(--amarillo)" grosor={2} iteraciones={1} animar={false}>Litecoin compite con eso, no solo con Bitcoin.</Anotacion></li>
+            <li><strong>El precio.</strong> LTC marcó su <Termino slug="ath">máximo histórico</Termino>, 410 dólares, en mayo de 2021. El 16 de diciembre de 2026 valía 40,90: <strong>un 90 % menos</strong>. Solo en el último año ha perdido un 49 %, y su <Termino slug="volatilidad">volatilidad</Termino> sigue siendo alta.</li>
+            <li><strong>Su razón de ser se ha estrechado.</strong> Pagar barato y rápido ya lo hacen las <Termino slug="stablecoin">stablecoins</Termino> en redes baratas, sin el vaivén del precio. <strong>Litecoin compite con eso, no solo con Bitcoin.</strong></li>
             <li><strong>Depende de Dogecoin.</strong> De ahí llegan cuatro de cada cinco euros del premio de sus mineros. Si ese ingreso cae, cae la potencia que protege la red.</li>
             <li><strong>Minería concentrada.</strong> Dos grupos juntaron el 55 % de los bloques del último mes. De ponerse de acuerdo, podrían intentar un <Termino slug="ataque-del-51">ataque del 51 %</Termino>.</li>
             <li><strong>MWEB puede volver a fallar.</strong> Es código complejo y más reciente que el resto, y en 2026 lo atacaron dos veces.</li>
-            <li><strong>La regulación europea.</strong> Si las plataformas leen la norma de 2027 en su sentido más amplio, <Anotacion tipo="underline" color="var(--coral)" grosor={2} animar={false}>podrían dejar de ofrecerlo</Anotacion>.</li>
+            <li><strong>La regulación europea.</strong> Si las plataformas leen la norma de 2027 en su sentido más amplio, podrían dejar de ofrecerlo.</li>
             <li><strong>Un mercado menor.</strong> Se negocian unos 300 millones de euros al día. Con menos <Termino slug="liquidez">liquidez</Termino>, una venta grande mueve más el precio.</li>
           </ul>
-          </Llave>
           <p>
             Hay un dato que retrata el momento. La empresa cotizada que más apostó por él, Lite Strategy, compró
             929.548 LTC en 2025. A 30 de septiembre de 2026 le quedaban 751.798.

@@ -1,215 +1,88 @@
-/* /premium/gracias — la pantalla tras pagar (page.tsx). Estilo «Cuaderno de
-   estudio» (17-11-2026, ESTILO.md): una hoja de papel sobre el fondo lavanda,
-   los pasos como un camino corto y los botones-tecla. Antes vivía en
-   globals.css (`premium-gate-*` y `gracias-*`), que solo usaba esta página. */
+/* ══════════════════════════════════════════════════════════════════════════
+   /premium/gracias — LA PANTALLA DE DESPUÉS DE PAGAR (page.tsx)
+   ══════════════════════════════════════════════════════════════════════════
+   Rehecha desde cero el 25-12-2026 en el estilo de las páginas públicas
+   (ESTILO-PUBLICO.md): del estilo «Cuaderno de estudio» no queda nada. Una
+   sola franja en tinta, a toda la pantalla, con la marca arriba (no lleva la
+   barra de la web). Lo común (franja, titular, teclas) está en
+   components/pub/pub.css.
 
-.gr-pagina {
-  background: var(--fondo);
-  color: var(--tinta);
-  font-family: var(--letra-texto);
-  color-scheme: light;
-}
+   Dos estados: mientras se confirma el pago, el titular y la espera, en una
+   columna; ya confirmado, a un lado lo que pasa ahora y, al otro, las tres
+   piezas (.gr-pieza), cada una en su color.
 
-.gr-pagina * { color-scheme: light; }
+   Solo lo carga src/app/premium/gracias/page.tsx. Prefijo: gr-. */
 
-.gr {
-  display: grid;
-  place-items: center;
-  min-height: 100svh;
-  padding: clamp(2.5rem, 8vw, 5rem) clamp(1rem, 4vw, 2rem);
-}
+/* La página entera, en tinta y al alto de la pantalla: el contenido queda
+   centrado aunque sea poco (el estado de espera). */
+.pb.gr { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background: #1d1b33; color: #fff; color-scheme: dark; }
 
-.gr-hoja {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  max-width: 640px;
-  padding: clamp(2.25rem, 6vw, 3.25rem) clamp(1.25rem, 5vw, 2.75rem) clamp(1.75rem, 5vw, 2.5rem);
-  border-radius: clamp(28px, 5vw, 36px);
-  background: var(--papel);
-  text-align: center;
-  box-shadow: 0 8px 0 var(--gris-o), 0 40px 60px -40px rgba(29, 27, 51, 0.45);
-}
+/* La marca, donde está en la barra de la web. El logo mide según esta letra
+   (globals.css, `.marca-logo`). */
+.gr-cabeza { display: flex; flex: none; align-items: center; height: var(--nav-h, 84px); padding: 0 clamp(1rem, 2.4vw, 2rem); }
+.gr-marca { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.7rem; line-height: 1; text-decoration: none; }
+.gr-marca:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 4px; border-radius: 8px; }
 
-.gr-pegatina {
-  position: absolute;
-  top: -24px;
-  right: clamp(12px, 6vw, 40px);
-  display: grid;
-  place-items: center;
-  width: 92px;
-  height: 92px;
-  border: 4px solid #fff;
-  border-radius: 50%;
-  background: var(--naranja);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 900;
-  line-height: 1.08;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  box-shadow: 0 6px 14px -6px rgba(29, 27, 51, 0.45);
-  transform: rotate(10deg);
-  animation: gr-pegar 0.7s 0.2s cubic-bezier(0.34, 1.8, 0.5, 1) both;
-}
+.gr-main { display: flex; flex: 1; flex-direction: column; }
+.gr-franja { display: grid; flex: 1; align-items: center; padding-top: clamp(1rem, 3vw, 2.5rem); padding-bottom: clamp(2.5rem, 7vw, 5rem); }
+/* Dentro de una rejilla, el contenedor mediría lo que su contenido (y, al ser
+   un contenedor de tamaño, nada): se le dice que ocupe el ancho. */
+.gr-franja > .pb-in { width: 100%; }
 
-@keyframes gr-pegar {
-  from { opacity: 0; transform: rotate(40deg) scale(0.4); }
-}
+/* En espera, una columna; confirmado, el texto y las piezas. */
+.gr-rejilla { max-width: 46rem; }
+.gr-texto { min-width: 0; }
+.gr-rejilla--activa { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5cqi, 4.5rem); max-width: none; }
 
-.gr-icono {
-  display: grid;
-  place-items: center;
-  width: 76px;
-  height: 76px;
-  border-radius: 24px;
-  background: var(--naranja-s);
-  color: var(--naranja-o);
-  box-shadow: 0 6px 0 var(--gris-o);
-}
-
-.gr-hoja.is-activa .gr-icono {
-  background: var(--naranja);
-  color: #fff;
-  box-shadow: 0 6px 0 var(--naranja-o);
-}
-
+/* El estado, arriba: confirmando (amarillo sobre tinta) o confirmado (verde). */
+.gr-sello { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0 0 1.1rem; padding: 0.3rem 0.8rem; border-radius: 999px; background: #34315a; color: var(--amarillo); font-size: 0.8rem; font-weight: 900; letter-spacing: 0.05em; line-height: 1.4; text-transform: uppercase; }
+.gr-sello--hecho { background: #137a52; color: #fff; }
 .gr-girando { animation: gr-girar 0.9s linear infinite; }
+@keyframes gr-girar { to { rotate: 360deg; } }
 
-@keyframes gr-girar { to { transform: rotate(360deg); } }
+/* Qué pasa ahora, en filas con línea. */
+.gr-ahora { margin: 1.6rem 0 0; padding: 0; border-top: 2px solid #fff; list-style: none; }
+.gr-ahora li { padding: 0.85rem 0; border-bottom: 1px solid #45416b; color: #cbc5ef; line-height: 1.4; text-wrap: pretty; }
+.gr-ahora b { color: #fff; font-weight: 800; }
+.gr-ahora a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.gr-ahora a:hover { color: var(--amarillo); }
 
-.gr-mano {
-  margin: 18px 0 0;
-  font-family: var(--letra-mano);
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--naranja-o);
-  transform: rotate(-2deg);
-}
+.gr-acciones { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
+.gr-ayuda { margin: 1.3rem 0 0; font-size: 0.98rem; line-height: 1.4; text-wrap: pretty; }
+.gr-ayuda a { color: inherit; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.gr-ayuda a:hover { color: var(--amarillo); }
 
-.gr-titulo {
-  margin: 6px 0 0;
-  font-family: var(--letra-titular);
-  font-size: clamp(2rem, 5vw, 2.8rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-
-.gr-sub {
-  max-width: 44ch;
-  margin: 12px 0 0;
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--tinta-2);
-}
-
-/* Los pasos: un camino corto, de arriba abajo. */
-.gr-pasos {
-  position: relative;
-  display: grid;
-  gap: 14px;
-  width: 100%;
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-}
-
-/* El tramo que une los nodos. */
-.gr-pasos::before {
-  content: "";
-  position: absolute;
-  top: 30px;
-  bottom: 30px;
-  left: 33px;
-  width: 6px;
-  border-radius: 3px;
-  background: repeating-linear-gradient(180deg, var(--gris-o) 0 8px, transparent 8px 14px);
-}
-
-.gr-paso {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 13px 16px 13px 14px;
-  border-radius: 20px;
-  background: var(--fondo);
-}
-
-.gr-paso-num {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--gris);
-  color: var(--tinta-3);
-  font-weight: 900;
-  font-size: 16px;
-  box-shadow: 0 4px 0 var(--gris-o);
-}
-
-.gr-paso--hecho { background: var(--menta-s); }
-.gr-paso--hecho .gr-paso-num { background: var(--menta); color: var(--tinta); box-shadow: 0 4px 0 var(--menta-o); }
-
-.gr-paso--activo { background: var(--naranja-s); box-shadow: inset 0 0 0 3px var(--naranja); }
-
-.gr-paso--activo .gr-paso-num {
-  background: var(--naranja);
-  color: #fff;
-  box-shadow: 0 4px 0 var(--naranja-o), 0 0 0 7px rgba(255, 138, 31, 0.2);
-  animation: gr-latir 1.6s ease-in-out infinite;
-}
-
-@keyframes gr-latir {
-  50% { box-shadow: 0 4px 0 var(--naranja-o), 0 0 0 12px rgba(255, 138, 31, 0.05); }
-}
-
-.gr-paso div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.gr-paso strong { font-family: var(--letra-titular); font-size: 18px; font-weight: 800; color: var(--tinta); }
-.gr-paso span { font-size: 14.5px; font-weight: 600; line-height: 1.5; color: var(--tinta-2); }
-.gr-paso b { font-weight: 900; color: var(--tinta); }
-.gr-paso a { font-weight: 900; color: var(--tinta); text-decoration: underline; text-decoration-color: var(--menta); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-
-.gr-acciones {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 26px;
-}
-
-.gr-ayuda {
-  margin: 14px 0 0;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--tinta-2);
-}
-
-.gr-ayuda a {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  color: var(--azul-o);
-  font-weight: 900;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-@media (max-width: 520px) {
-  .gr-acciones .tecla { flex: 1 1 100%; white-space: normal; text-align: center; }
+/* ── Las tres piezas ── Cada una, una tarjeta en su color que lleva a ella:
+   el nombre, su primer paso y una frase. */
+.gr-piezas-cab { margin: 0 0 0.9rem; font-family: var(--letra-texto); font-size: 0.82rem; font-weight: 900; letter-spacing: 0.05em; line-height: 1.4; text-transform: uppercase; }
+.gr-piezas ul { display: grid; gap: 0.9rem; margin: 0; padding: 0; list-style: none; }
+.gr-pieza { --gr-c: #5642d6; display: grid; gap: 0.3rem; padding: 1.25rem 1.45rem 1.35rem; border-radius: 22px; background: var(--gr-c); color: #fff; line-height: 1.4; text-decoration: none; transition: translate 0.2s; }
+.gr-pieza--cursos { --gr-c: var(--lila-o); }
+.gr-pieza--diario { --gr-c: var(--azul-o); }
+.gr-pieza--portfolio { --gr-c: var(--menta-o); }
+.gr-pieza-nombre { font-size: 0.82rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; }
+.gr-pieza b { font-family: var(--letra-titular); font-size: 1.5rem; font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; }
+.gr-pieza span:last-child { text-wrap: pretty; }
+@media (hover: hover) {
+  .gr-pieza:hover { translate: 0 -3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gr-pegatina,
-  .gr-paso--activo .gr-paso-num { animation: none; }
   .gr-girando { animation-duration: 2.4s; }
+  .gr-pieza { transition: none; }
+  .gr-pieza:hover { translate: none; }
+}
+
+/* ══ La tableta y el móvil ══ Una columna: el texto y, debajo, las piezas. */
+@media (max-width: 899px) {
+  .gr-rejilla--activa { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
+  .gr-franja { align-items: start; }
+}
+@media (max-width: 719px) {
+  .gr-cabeza { height: 58px; padding: 0 20px; }
+  .gr-marca { font-size: 1.3rem; }
+  .gr-sello { margin-bottom: 0.9rem; }
+  .gr-acciones { flex-direction: column; margin-top: 1.5rem; }
+  .gr-acciones .tecla { width: 100%; }
+  .gr-pieza { padding: 1.1rem 1.2rem 1.2rem; border-radius: 20px; }
 }

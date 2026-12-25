@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { avisoDeModo } from "@/components/foro/modo";
 import VistaPreguntar from "@/components/foro/vistas/VistaPreguntar";
-import { listado } from "@/lib/foro/datos/hilos";
+import { temasDelForo } from "@/lib/foro/datos/hilos";
 import { entradaAlForo, motivoParaNoParticipar } from "@/lib/foro/permisos";
 
 export const dynamic = "force-dynamic";
@@ -25,14 +25,14 @@ export default async function PreguntarPage() {
   if (!visible) notFound();
 
   const motivo = usuarioId ? await motivoParaNoParticipar(usuarioId) : "sin_sesion";
-  const datos = motivo === null ? await listado(null, 1) : null;
+  const temas = motivo === null ? await temasDelForo() : [];
 
   return (
     <VistaPreguntar
       conSesion={usuarioId !== null}
       aviso={avisoDeModo(modo)}
       motivo={motivo}
-      categorias={datos ? datos.categorias.map((c) => ({ slug: c.slug, nombre: c.nombre })) : []}
+      categorias={temas}
     />
   );
 }
