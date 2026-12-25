@@ -1,7 +1,7 @@
 # El estilo de la web — directo y minimalista
 
 **Toda la web va en este estilo**, la que ve una visita sin sesión (24-12-2026) y la que pide sesión
-(25-12-2026), en la rama `rediseno-conversion`. Nació en la portada sin sesión y en el foro, aprobados
+(25-12-2026); se publicó ese mismo día. Nació en la portada sin sesión y en el foro, aprobados
 por el admin sección a sección. Lo propio de una pantalla de trabajo está en «Las pantallas de dentro».
 `/admin` va también en él desde el mismo día. Queda fuera el texto de las guías, que tiene su propio diseño
 (`/admin/guias-instrucciones` § «Diseño»). Las teclas, los sonidos y las portadas se explican en

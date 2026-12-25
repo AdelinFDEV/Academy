@@ -20,12 +20,12 @@ Y lo que obliga a lo anterior: **este archivo se mantiene al día siempre**. Si 
 
 ---
 
-## ▶ RELEVO — rediseño de la web en el estilo público (rama `rediseno-conversion`)
+## ▶ RELEVO — rediseño de la web en el estilo público (publicado el 25-12-2026)
 
 **El rediseño está construido entero** (25-12-2026): todo lo que ve la visita sin sesión y todo lo que pide sesión. Queda lo que depende del admin.
 
 - **La norma del estilo**: [`ESTILO-PUBLICO.md`](./ESTILO-PUBLICO.md). Su tabla «Las referencias vivas» dice, pantalla por pantalla, qué archivos la forman y qué prefijo de clases usa.
-- **La rama no está fusionada en `master`**, que es de donde sale la web publicada: sigue con el diseño anterior hasta que el admin pida publicarla, y **antes hay que ejecutar el SQL de la tarea 00w**. El commit, la subida y la fusión los decide siempre él. Lo pendiente de commit, con `git status`.
+- **Publicado el 25-12-2026**: la rama `rediseno-conversion` se fusionó en `master`. El commit, la subida y la fusión los decide siempre el admin.
 - **`.env.development.local`** (no entra en git): lleva una clave pública de prueba de Cloudflare para que la casilla de «no soy un robot» salga siempre en local. Es temporal: **se borra cuando el admin diga «quítala»**.
 - **Nunca `next build`** con el servidor de desarrollo abierto.
 
@@ -42,9 +42,9 @@ Y lo que obliga a lo anterior: **este archivo se mantiene al día siempre**. Si 
 
 ## Funcionalidades pedidas
 
-### 00w. Registro con Outlook e iCloud (24-12-2026): falta el SQL
+### 00w. Registro con Outlook e iCloud: probar con cuentas reales
 
-- [ ] **Ejecutar en Supabase [`scripts/enforce-email-domain.sql`](./scripts/enforce-email-domain.sql), entero.** Lo hace el admin, en el SQL Editor; se puede lanzar más de una vez. **Antes de publicar la rama `rediseno-conversion`**: la web de esa rama ya admite Outlook e iCloud, y sin el SQL Supabase rechaza el alta con un mensaje genérico. Después, probar un registro con un `@outlook.com` y otro con un `@icloud.com`.
+- [ ] El SQL (`scripts/enforce-email-domain.sql`) está ejecutado (comprobado el 25-12-2026: `normalizar_email` ya trata `@me.com` como iCloud). Falta **probar un registro real** con un `@outlook.com` y otro con un `@icloud.com`.
 
 ### 00m. Guía «Criptomonedas poscuánticas»: publicada el 08-12-2026, lo que queda
 
