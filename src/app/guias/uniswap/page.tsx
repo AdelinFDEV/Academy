@@ -231,7 +231,7 @@ export default async function UniswapPage() {
             <li>
               <span aria-hidden="true">1</span>
               <h3>Ten una cartera propia con algo para pagar la red.</h3>
-              <p>Cada operación paga <Termino slug="gas">gas</Termino> en la moneda de la red: ETH en Ethereum y en sus <Termino slug="capa-2">capas 2</Termino>, BNB en BNB Chain. Sin esa moneda no puedes mover nada, aunque tengas otros tokens.</p>
+              <p>Cada operación paga <Termino slug="gas">gas</Termino> en la moneda de la red: ETH en Ethereum y en sus <Termino slug="capa-2">capas 2</Termino>, BNB en <Link href="/guias/bnb">BNB Chain</Link>. Sin esa moneda no puedes mover nada, aunque tengas otros tokens.</p>
             </li>
             <li>
               <span aria-hidden="true">2</span>

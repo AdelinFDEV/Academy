@@ -448,7 +448,7 @@ export default async function AavePage() {
               arriesgados. La idea es que un mercado nuevo no empiece de cero, sino que tire de la liquidez del hub.
             </p>
             <p>
-              Desde entonces ha llegado a Avalanche, a Arc, la <Termino slug="capa-1">capa 1</Termino> de
+              Desde entonces ha llegado a <Link href="/guias/avalanche">Avalanche</Link>, a Arc, la <Termino slug="capa-1">capa 1</Termino> de
               Circle, y a Base. Aun así, <strong>v3 sigue siendo
               casi todo Aave</strong>. Según el informe de 180 días de Aave Labs, a 1 de octubre de 2026 había 1.340 millones
               de dólares depositados en v4, frente a 31.900 millones en v3. El 20 de diciembre, DefiLlama daba unos 970

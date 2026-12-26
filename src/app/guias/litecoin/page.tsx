@@ -30,8 +30,7 @@ import "./litecoin.css";
  * Dogecoin, el precio un año después de cada halving, el fallo de MWEB de
  * marzo y abril de 2026 comprobado en la propia cadena, y Hacienda.
  *
- * No enlaza a la guía de Bitcoin Cash, que sigue en borrador: así se puede
- * publicar sola. Cuando aquella se publique, el sitio del enlace es la frase
+ * Enlaza a la guía de Bitcoin Cash (publicada el 26-12-2026) desde la frase
  * de la sección «laboratorio» sobre la partición de 2017.
  *
  * LO QUE CADUCA, y de dónde sale cada cifra (todo leído el 16-12-2026; el
@@ -514,7 +513,7 @@ export default async function LitecoinPage() {
         <div className="gbc-body" style={{ marginTop: 26 }}>
           <p>
             Aquella pelea por el tamaño de los bloques acabó partiendo Bitcoin en dos en agosto de 2017, con un{" "}
-            <Termino slug="hard-fork">hard fork</Termino> del que nació Bitcoin Cash. Litecoin pasó por el mismo
+            <Termino slug="hard-fork">hard fork</Termino> del que nació <Link href="/guias/bitcoin-cash">Bitcoin Cash</Link>. Litecoin pasó por el mismo
             cambio sin romperse.
           </p>
           <p>

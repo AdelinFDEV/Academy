@@ -130,7 +130,7 @@ export default async function SuiPage() {
               <Termino slug="validador">validadores</Termino>, sobre la que se ejecutan{" "}
               <Termino slug="smart-contract">contratos inteligentes</Termino>. Esos validadores se eligen por{" "}
               <Termino slug="prueba-de-participacion">prueba de participación</Termino>: pesan más cuantos más SUI
-              les confían los usuarios. Compite con Ethereum, Solana o Avalanche por alojar aplicaciones de
+              les confían los usuarios. Compite con Ethereum, Solana o <Link href="/guias/avalanche">Avalanche</Link> por alojar aplicaciones de
               finanzas, juegos y pagos.
             </p>
             <p>

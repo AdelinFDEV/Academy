@@ -288,7 +288,9 @@ export default async function RenderPage() {
               el token de <strong>RNDR a RENDER</strong>. Desde entonces, el proyecto ha surfeado la
               narrativa que lo cambió todo en 2024: la unión de <strong>IA y DePIN</strong>. Las mismas GPUs
               que renderizan gráficos sirven para entrenar y ejecutar modelos de inteligencia artificial, y
-              eso colocó a Render en el centro de una de las tesis de inversión más calientes del sector.
+              eso colocó a Render en el centro de una de las tesis de inversión más calientes del sector. Otra red
+              que paga por trabajo de IA, con un reparto muy distinto, es{" "}
+              <Link href="/guias/bittensor">Bittensor</Link>.
             </p>
           </div>
 

@@ -539,8 +539,8 @@ export default async function ChainlinkPage() {
           <p>
             Cuando LUNA cayó por debajo, el oráculo siguió diciendo 0,10 mientras en el mercado valía unas
             diez veces menos. Hubo quien lo aprovechó: compró LUNA casi regalada, la dejó como garantía en
-            aplicaciones de préstamos que la valoraban a 0,10 y se llevó dinero bueno. Venus, en BNB Chain,
-            perdió unos 11,2 millones de dólares, y Blizz Finance, en Avalanche, unos 8,3 millones y cerró.
+            aplicaciones de préstamos que la valoraban a 0,10 y se llevó dinero bueno. Venus, en <Link href="/guias/bnb">BNB Chain</Link>,
+            perdió unos 11,2 millones de dólares, y Blizz Finance, en <Link href="/guias/avalanche">Avalanche</Link>, unos 8,3 millones y cerró.
           </p>
           <p>
 

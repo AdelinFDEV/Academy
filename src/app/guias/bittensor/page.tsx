@@ -172,7 +172,7 @@ export default async function BittensorPage() {
               número y su encargo. La 64, Chutes, sirve modelos de lenguaje a quien paga por usarlos: lo que se
               llama <Termino slug="inferencia">inferencia</Termino>. Otras entrenan modelos entre muchos ordenadores,
               predicen precios o alquilan tarjetas gráficas. Ojo: aquí una subred no es una blockchain aparte, como en
-              Avalanche. Todas viven en la misma cadena; lo que cambia es la tarea. El 20 de diciembre de 2026, la
+              <Link href="/guias/avalanche">Avalanche</Link>. Todas viven en la misma cadena; lo que cambia es la tarea. El 20 de diciembre de 2026, la
               propia cadena contaba 142 redes registradas, la raíz incluida, con un límite de 160.
             </p>
             <p>Dentro de cada subred hay tres papeles, y cada uno cobra una parte fija de lo que emite:</p>
