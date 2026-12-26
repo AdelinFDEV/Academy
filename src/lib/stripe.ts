@@ -13,8 +13,8 @@ import Stripe from "stripe";
  *
  * Historial: 19,99 € de lanzamiento (00w3cvgC86CGbKReVTaZi02), 49,99 € desde
  * septiembre de 2026 (28E7sL4Tqe583el00ZaZi03) y de nuevo 19,99 € desde el
- * 15-11-2026, con este enlace. Si cambia, cambia también el precio a mano en
- * `BlogMobileMenu.tsx`, que es de cliente y no puede importar este archivo.
+ * 15-11-2026, con este enlace. El importe que enseña la web está solo en
+ * `PREMIUM_PRICE_EUR`, más abajo: al menú le llega desde `SiteNav`.
  */
 export const PAYMENT_LINK =
   process.env.STRIPE_PAYMENT_LINK ??
