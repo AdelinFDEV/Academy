@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import PaginasCursos from "@/components/PaginasCursos";
 import type { CursoResumen } from "@/lib/cursos";
@@ -31,7 +32,7 @@ const FORMAS = ["ancha", "peque", "alta", "peque", "ancha", "peque", "peque", "a
 /** En el móvil, cada página: una larga, dos cortas y otra larga. */
 const FORMAS_MOVIL = ["larga", "corta", "corta", "larga"] as const;
 
-/** Cuántos caben: una por forma. El resto está en /cursos, tras la tecla, que solo sale entonces. */
+/** Cuántos caben: una por forma. El resto está en /cursos, tras la tecla. */
 const A_LA_VISTA = FORMAS.length;
 
 /**
@@ -83,11 +84,19 @@ export default function CursosInicio({ cursos, premium = false }: { cursos: Curs
           Cursos detallados por módulos,{" "}
           <span className="ci-titulo-color">con exámenes y certificado verificable.</span>
         </h2>
-        <p className="ci-aviso">
-          {premium
-            ? <>Entran todos en tu Premium: <strong>empieza el que quieras.</strong></>
-            : <>Todos los cursos entran en la suscripción Premium, <strong>sin pagos adicionales.</strong></>}
-        </p>
+        {/* El aviso y la tecla del catálogo, siempre a la vista (26-12-2026,
+            pedido por el admin: sin ella se pasaba por la sección sin saber que
+            eran cursos ni a dónde ir). En el móvil la tecla baja bajo las tarjetas. */}
+        <div className="ci-cab">
+          <p className="ci-aviso">
+            {premium
+              ? <>Entran todos en tu Premium: <strong>empieza el que quieras.</strong></>
+              : <>Todos los cursos entran en la suscripción Premium, <strong>sin pagos adicionales.</strong></>}
+          </p>
+          <Tecla href="/cursos" color="amarillo" className="ci-tecla">
+            Ver los {cursos.length} cursos <ArrowRight size={18} strokeWidth={3} aria-hidden="true" />
+          </Tecla>
+        </div>
 
         <PaginasCursos total={vistos.length}>
           {vistos.map((c, i) => (
@@ -115,10 +124,6 @@ export default function CursosInicio({ cursos, premium = false }: { cursos: Curs
           ))}
         </PaginasCursos>
 
-        {/* Solo cuando haya más cursos que tarjetas: si caben todos, sobra. */}
-        {cursos.length > A_LA_VISTA && (
-          <Tecla href="/cursos" color="blanca" className="ci-tecla">Ver los {cursos.length} cursos</Tecla>
-        )}
       </div>
     </section>
   );

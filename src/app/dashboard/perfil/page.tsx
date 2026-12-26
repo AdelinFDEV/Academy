@@ -124,7 +124,7 @@ export default async function PerfilPage({
     ...(insignias ?? []).map((b) => b.badge_id as string),
     ...logrosCursos.filter((c) => c.conseguido).map((c) => `curso-${c.slug}`),
   ]);
-  const { defs, total: logrosTotales } = coleccionDeLogros(ganados, logrosCursos, esPremium);
+  const { defs, total: logrosTotales } = coleccionDeLogros(ganados, logrosCursos);
   const logros = defs.filter((b) => isEarned(ganados, b)).length;
 
   // Los pasos para completar el perfil. Solo lo que depende del usuario y

@@ -44,13 +44,15 @@ type Pieza = {
   etiqueta: "premium" | string;
 };
 
-export default function HeroInicio({ guias, terminos, cursos, foro }: {
+export default function HeroInicio({ guias, terminos, cursos, horas, foro }: {
   /** Guías publicadas. */
   guias: number;
   /** Términos del diccionario con página propia. */
   terminos: number;
   /** Cursos publicados. */
   cursos: number;
+  /** Horas de clase entre todos los cursos, redondeadas. */
+  horas: number;
   /** Si el foro está abierto para quien mira. Cerrado, su tarjeta es la de las guías. */
   foro: boolean;
 }) {
@@ -59,7 +61,8 @@ export default function HeroInicio({ guias, terminos, cursos, foro }: {
       id: "cursos",
       tono: "lila",
       nombre: "Cursos",
-      linea: cursos > 0 ? `${cursos} cursos con certificado` : "Con certificado",
+      // Las horas de clase pesan más que el número de cursos (pedido por el admin, 26-12-2026).
+      linea: cursos > 0 && horas > 0 ? `${cursos} cursos, ${horas} horas de clase` : cursos > 0 ? `${cursos} cursos con certificado` : "Con certificado",
       href: detalleDe(herramienta("cursos")),
       pegatina: "/cuaderno/cursos-pegatina.webp",
       etiqueta: "premium",

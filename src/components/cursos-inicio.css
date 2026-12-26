@@ -170,15 +170,20 @@
   .ci-alta .ci-datos b { display: block; font-size: 1.6rem; line-height: 1.1; }
 }
 
+/* El aviso a un lado y la tecla del catálogo al otro. */
+.ci-cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin: 0.8rem 0 1.4rem; }
+.ci-cab .ci-aviso { margin: 0; }
+
 /* La tecla, como las del hero: canto fino, sin contorno ni mayúsculas. */
 .ci .tecla.ci-tecla {
-  margin-top: 1.6rem;
+  flex: none;
+  gap: 0.5rem;
   --h: 3px;
   --r: 12px;
   padding: 15px 22px;
   border: 0;
   border-radius: var(--r);
-  font-size: 1.02rem;
+  font-size: 1.08rem;
   font-weight: 800;
   letter-spacing: 0;
   text-transform: none;
@@ -246,7 +251,12 @@
      («Cursos detallados por / módulos, con exámenes y / certificado verificable.»). */
   .ci-titulo { font-size: 8.35cqi; line-height: 1.06; white-space: normal; }
   .ci-titulo-color { display: inline; }
-  .ci-aviso { margin: 0.9rem 0 1.2rem; font-size: clamp(0.96rem, 5cqi, 1.25rem); }
+  .ci-aviso { font-size: clamp(0.96rem, 5cqi, 1.25rem); }
+  /* La tecla baja bajo las tarjetas y sus puntos, a todo el ancho. */
+  .ci-inner { display: flex; flex-direction: column; }
+  .ci-cab { display: contents; }
+  .ci-cab .ci-aviso { margin: 0.9rem 0 1.2rem; }
+  .ci-cab .ci-tecla { order: 3; }
   .ci-gancho { text-wrap: pretty; }
 
   /* ── Páginas de cuatro ── Una larga, dos cortas y otra larga. Se pasan con
@@ -305,7 +315,7 @@
   .ci-punto::before { content: ""; width: 10px; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.3); transition: width 0.25s, background-color 0.25s; }
   .ci-punto[aria-current]::before { width: 30px; background: var(--amarillo); }
   .ci-punto:focus-visible { outline: 3px solid var(--azul); outline-offset: -3px; border-radius: 10px; }
-  .ci .tecla.ci-tecla { width: 100%; margin-top: 1rem; }
+  .ci .tecla.ci-tecla { width: 100%; margin-top: 1.6rem; }
 }
 
 /* En los teléfonos más estrechos, las tarjetas se aprietan. */

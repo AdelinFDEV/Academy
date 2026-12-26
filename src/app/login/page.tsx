@@ -55,7 +55,11 @@ function LoginForm() {
     });
 
     if (error) {
-      setError("Email o contraseña incorrectos");
+      // Si lo que falla es la comprobación de «no soy un robot», se dice: con
+      // «contraseña incorrecta» la persona repetía una contraseña que estaba bien.
+      setError(error.code === "captcha_failed"
+        ? "No hemos podido comprobar que no eres un robot. Vuelve a intentarlo."
+        : "Email o contraseña incorrectos");
       // El token de captcha es de un solo uso: se regenera para el reintento.
       setCaptchaToken("");
       setCaptchaKey((k) => k + 1);

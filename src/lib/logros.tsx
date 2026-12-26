@@ -455,20 +455,20 @@ export function logroDeCurso(c: Pick<LogroCurso, "slug" | "titulo" | "logro">): 
  *   actividad + uno por guía publicada + uno por curso publicado + los hitos
  *   del Diario de Trading (que también son logros).
  *
- * Los del diario solo se ganan con Premium: sin él (`conDiario` falso) cuentan
- * solo los que ya se tengan, para no enseñar logros imposibles. `earned` lleva
- * los ids de `user_badges` y, por cada certificado, `curso-<slug>`.
+ * Cuentan todos para todo el mundo (26-12-2026, pedido por el admin: «que se
+ * vea todo»): los del diario y los de los cursos piden Premium, y a quien no
+ * lo tiene se le enseñan bloqueados, no se le esconden. `earned` lleva los ids
+ * de `user_badges` y, por cada certificado, `curso-<slug>`.
  */
 export function coleccionDeLogros(
   earned: Set<string>,
   cursos: Pick<LogroCurso, "slug" | "titulo" | "logro">[],
-  conDiario: boolean,
 ): { defs: BadgeDef[]; total: number; conseguidos: number } {
   const defs = [
     ...BADGE_DEFS,
     ...GUIDE_BADGE_DEFS,
     ...cursos.map(logroDeCurso),
-    ...DIARIO_BADGE_DEFS.filter((b) => conDiario || isEarned(earned, b)),
+    ...DIARIO_BADGE_DEFS,
   ];
   return { defs, total: defs.length, conseguidos: defs.filter((b) => isEarned(earned, b)).length };
 }

@@ -32,6 +32,7 @@
 .lo-logro-nombre { margin-top: 0.75rem; overflow-wrap: anywhere; text-wrap: balance; }
 .lo-logro:hover .lo-logro-nombre { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .lo-logro-detalle { margin-top: 0.15rem; color: #5d5a75; font-size: 0.92rem; font-weight: 600; }
+.lo-logro-premium { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; gap: 0.3rem; color: #6a4a00; font-weight: 800; }
 
 /* ── La ficha de un logro ── */
 .lo-ficha-estado { margin: 0.4rem 0 0.8rem; color: #5d5a75; font-weight: 800; }

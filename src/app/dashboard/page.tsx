@@ -194,7 +194,7 @@ export default async function DashboardPage() {
   // ── Logros ──
   // La cuenta única de la web (`coleccionDeLogros`): actividad, guías, cursos
   // y los hitos del diario. La misma cifra que enseña «Mis logros».
-  const { defs: DASH_BADGES, total: logrosTotales } = coleccionDeLogros(earnedBadgeIds, logrosCursos, isPremium);
+  const { defs: DASH_BADGES, total: logrosTotales } = coleccionDeLogros(earnedBadgeIds, logrosCursos);
   const conseguidos = DASH_BADGES.filter((b) => isEarned(earnedBadgeIds, b));
   const badgesPct = logrosTotales ? Math.round((conseguidos.length / logrosTotales) * 100) : 0;
   // Los más recientes primero, por su fecha. Un hito del diario se guarda

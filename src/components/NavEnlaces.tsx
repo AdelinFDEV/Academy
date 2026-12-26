@@ -7,7 +7,7 @@ import { sonar } from "@/lib/sonidos";
 
 /**
  * Los enlaces de la barra, en texto (24-12-2026, rama rediseno-conversion):
- * las tres piezas de pago, lo gratuito y, siempre el último y tras una
+ * las tres piezas de pago, lo gratuito (con las guías delante: 26-12-2026) y, siempre el último y tras una
  * barrita, el foro (pedido por el admin). Donde no caben se esconden
  * (site-nav.css) y siguen en el menú.
  *
@@ -19,6 +19,7 @@ const ENLACES = [
   { ruta: "/cursos", label: "Cursos" },
   { ruta: "/portfolio", label: "Portfolio Adelin" },
   { ruta: "/dashboard/trading", label: "Diario de Trading" },
+  { ruta: "/guias", label: "Guías" },
   { ruta: "/glosario", label: "Diccionario" },
   { ruta: "/calculadora", label: "Calculadora" },
 ] as const;

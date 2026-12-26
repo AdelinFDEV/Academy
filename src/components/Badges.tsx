@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Star, X } from "lucide-react";
+import { Crown, Star, X } from "lucide-react";
 import {
   BADGE_DEFS, DIARIO_BADGE_DEFS, GUIDE_BADGE_DEFS, coleccionDeLogros, diarioLevel, isEarned, logroDeCurso,
   type BadgeDef, type BadgeStats,
@@ -66,12 +66,14 @@ type DatosLogro = {
 };
 
 /** Un logro en la rejilla: su medalla, su nombre y, si lo tiene, cuándo o qué nivel. Al pulsarlo se abre su ficha. */
-function LogroCard({ badge, earned, ids, onAbrir }: Pick<DatosLogro, "badge" | "earned" | "ids"> & { onAbrir: () => void }) {
+function LogroCard({ badge, earned, ids, isPremium, onAbrir }: Pick<DatosLogro, "badge" | "earned" | "ids" | "isPremium"> & { onAbrir: () => void }) {
   const got = isEarned(ids, badge);
   const fecha = earned.get(badge.id);
   let detalle: string | null = null;
   if (got && badge.diario) detalle = `Nivel ${diarioLevel(ids, badge)} de ${badge.diario.levels}`;
   else if (got) detalle = fecha ? dateStr(fecha) : "Recién conseguido";
+  // Los del diario y los de los cursos piden Premium: a quien no lo tiene se le dice.
+  const dePago = !got && !isPremium && Boolean(badge.diario || badge.cursoSlug);
 
   return (
     <li>
@@ -79,6 +81,7 @@ function LogroCard({ badge, earned, ids, onAbrir }: Pick<DatosLogro, "badge" | "
         <PegatinaLogro icono={badge.icon} color={colorDeLogro(badge)} conseguida={got} especial={badge.special} metal={badge.diario ? diarioLevel(ids, badge) : undefined} />
         <span className="lo-logro-nombre">{badge.label}</span>
         {!got && <span className="sr-only">(sin conseguir)</span>}
+        {dePago && <span className="lo-logro-detalle lo-logro-premium"><Crown size={12} fill="currentColor" aria-hidden="true" /> Premium</span>}
         {detalle && <span className="lo-logro-detalle">{detalle}</span>}
       </button>
     </li>
@@ -113,7 +116,7 @@ function FichaLogro({ badge, earned, ids, stats, isPremium, notaCurso, onCerrar 
   let estado: string;
   let pct: number | null = null;
   if (badge.diario) {
-    estado = level ? `Nivel ${level} de ${badge.diario.levels}${date ? ` · ${dateStr(date)}` : ""}` : "Aún sin niveles";
+    estado = level ? `Nivel ${level} de ${badge.diario.levels}${date ? ` · ${dateStr(date)}` : ""}` : isPremium ? "Aún sin niveles" : "Bloqueado: es un hito del Diario de Trading, que entra en Premium";
     pct = (level / badge.diario.levels) * 100;
   } else if (got) {
     estado = `Conseguido${date ? ` el ${dateStr(date)}` : " ahora"}${notaCurso !== undefined ? ` · nota ${notaTexto(notaCurso)}` : ""}`;
@@ -131,7 +134,7 @@ function FichaLogro({ badge, earned, ids, stats, isPremium, notaCurso, onCerrar 
   } else if (badge.cursoSlug) {
     accion = <Tecla href={`/cursos/${badge.cursoSlug}`} color="amarillo">{!got && isPremium ? "Hacer el curso" : "Ver el curso"}</Tecla>;
   } else if (badge.diario) {
-    accion = <Tecla href="/dashboard/trading#hitos" color="amarillo">Abrir mi diario</Tecla>;
+    accion = isPremium ? <Tecla href="/dashboard/trading#hitos" color="amarillo">Abrir mi diario</Tecla> : <BotonPremium href="/premium" />;
   } else if (badge.id === "first-premium" && !isPremium) {
     accion = <BotonPremium href="/premium" />;
   }
@@ -162,7 +165,7 @@ interface Props {
   initialMax: number;
   initialFeatured: boolean;
   initialEarned: { badge_id: string; unlocked_at: string }[];
-  /** Premium: ve los hitos del diario aunque aún no tenga ninguno. */
+  /** Premium: puede ganar los hitos del diario. Sin él los ve bloqueados. */
   showDiario: boolean;
   /** Un logro por curso publicado. Vacío si no hay cursos: la categoría no sale. */
   cursos?: LogroCurso[];
@@ -228,18 +231,18 @@ export default function Badges({ initialStreak, initialMax, initialFeatured, ini
   }, []);
 
   const ids = useMemo(() => new Set(earned.keys()), [earned]);
-  // Sin Premium solo se enseñan los del diario que ya se consiguieron: el resto no se puede ganar.
-  const diarioDefs = DIARIO_BADGE_DEFS.filter(b => showDiario || isEarned(ids, b));
+  // Se enseñan todos (26-12-2026): sin Premium, los del diario salen bloqueados.
+  const diarioDefs = DIARIO_BADGE_DEFS;
 
   const categories: { id: CategoryId; title: string; sub: string; defs: BadgeDef[] }[] = [
     { id: "actividad", title: "Actividad", sub: "Entra en la academia varios días seguidos y mantén tu racha.", defs: BADGE_DEFS },
     { id: "guias", title: "Guías", sub: "Completa el quiz de cada guía sin un solo fallo y gana su insignia.", defs: GUIDE_BADGE_DEFS },
     { id: "cursos", title: "Cursos", sub: "Aprueba el examen final de un curso y gana el suyo, con la nota que sacaste.", defs: cursoDefs },
-    { id: "diario", title: "Diario de Trading", sub: "Hitos que premian la disciplina al operar. Cada uno tiene varios niveles.", defs: diarioDefs },
+    { id: "diario", title: "Diario de Trading", sub: showDiario ? "Hitos que premian la disciplina al operar. Cada uno tiene varios niveles." : "Hitos que premian la disciplina al operar. Se ganan apuntando operaciones en el Diario de Trading, que entra en Premium.", defs: diarioDefs },
   ];
   const visible = categories.filter(c => c.defs.length > 0).map(c => ({ ...c, done: c.defs.filter(b => isEarned(ids, b)).length }));
   // El total sale de la cuenta única de la web (`coleccionDeLogros`): la misma del dashboard.
-  const { total, conseguidos: done } = coleccionDeLogros(ids, cursos, showDiario);
+  const { total, conseguidos: done } = coleccionDeLogros(ids, cursos);
 
   // El siguiente logro de racha, medido con la racha de hoy.
   const streakGoal = BADGE_DEFS
@@ -330,7 +333,7 @@ export default function Badges({ initialStreak, initialMax, initialFeatured, ini
                   </header>
                   <ul className="lo-rejilla">
                     {orden.map(b => (
-                      <LogroCard key={b.id} badge={b} earned={earned} ids={ids} onAbrir={() => abrir(b.id)} />
+                      <LogroCard key={b.id} badge={b} earned={earned} ids={ids} isPremium={showDiario} onAbrir={() => abrir(b.id)} />
                     ))}
                   </ul>
                 </div>

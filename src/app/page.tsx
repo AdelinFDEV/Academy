@@ -76,6 +76,7 @@ export default async function HomePage() {
           guias={guias.length}
           terminos={GLOSARIO_CON_PAGINA.length}
           cursos={cursos.length}
+          horas={Math.round(cursos.reduce((t, c) => t + c.minutos, 0) / 60)}
           foro={foroAbierto}
         />
       )}
@@ -137,7 +138,7 @@ async function HeroDeQuienHaEntrado({ userId, nombre, premium, admin, racha, for
       cuentas={{
         racha,
         guias: guias.filter((g) => ganados.has(g.badgeId)).length,
-        logros: coleccionDeLogros(ganados, logrosCursos, premium).conseguidos,
+        logros: coleccionDeLogros(ganados, logrosCursos).conseguidos,
         certificados: certificados.length,
       }}
     />
