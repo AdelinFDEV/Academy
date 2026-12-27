@@ -91,7 +91,7 @@ Todo leído el **27-12-2026** salvo que se diga otra cosa. «En cadena» = lectu
 - Bitvavo: no la lista (API). Bit2Me: su página da 404.
 
 ## 7 · Hacienda
-Minar: actividad económica, IAE 831.9 (DGT V3625-16 y V2012-21), según la ficha «minero» de esta web. Venta: FIFO. Cambio: permuta.
+Minar: actividad económica en el IAE, epígrafe 831.9 provisional, y no sujeta al IVA (DGT V3625-16). En el IRPF no hay consulta publicada: declararlo como ingreso de actividad es lectura prudente (corregido el 27-12-2026). Venta: FIFO. Cambio: permuta.
 
 ## 8 · Capturas
 `estudio-trabajo-util` (arXiv) · `together-modelo-no-disponible` (Together AI) · `pip3-tarjetas-admitidas` (propuestas de Pearl) · `cooperativas-mineria-pearl` (PearlTrack).

@@ -504,7 +504,7 @@ export default async function PearlPage() {
         color="menta"
         rotulo="Si vives en España"
         titulo="Pearl crypto desde España: comprar y Hacienda"
-        enUnaLinea="De las plataformas autorizadas que revisamos, Kraken es la que ofrece PEARL en España; minar tributa como actividad económica."
+        enUnaLinea="De las plataformas autorizadas que revisamos, Kraken es la que ofrece PEARL en España; vender tributa, y sobre lo que cobras al minar no hay criterio publicado para la renta."
       >
         <div className="gbc-body">
           <p>
@@ -525,7 +525,7 @@ export default async function PearlPage() {
             <tbody>
               <tr><td><strong>Vendes PEARL por euros</strong></td><td><Termino slug="ganancia-patrimonial">Ganancia o pérdida</Termino>. Salen primero los más antiguos, el método <Termino slug="fifo">FIFO</Termino></td></tr>
               <tr><td><strong>Los cambias por otra cripto</strong></td><td>Una <Termino slug="permuta">permuta</Termino>: tributa como una venta, aunque no toques un euro</td></tr>
-              <tr><td><strong>Los minas</strong></td><td>Actividad económica: alta en el IAE y cada cobro, a su valor en euros de ese día</td></tr>
+              <tr><td><strong>Los minas</strong></td><td>Es <Termino slug="actividad-economica">actividad económica</Termino> en el IAE. Para la renta no hay consulta publicada: lo prudente es declarar cada cobro como ingreso, a su valor en euros de ese día, y preguntar a un asesor</td></tr>
               <tr><td><strong>Vendes lo que minaste</strong></td><td>Otra ganancia o pérdida, contada desde el valor del día en que lo cobraste</td></tr>
             </tbody>
           </table>
@@ -533,12 +533,13 @@ export default async function PearlPage() {
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
             Ejemplo: compraste 100 PEARL en el récord, a 2,28 euros, y vendes a 1,29. Pierdes 99 euros, que se restan de
-            otras ganancias. Si los minaste cuando valían 2,28, ya declaraste 228 euros de ingreso, aunque hoy valgan 129.
+            otras ganancias. Si los minaste cuando valían 2,28, con esa lectura prudente habrías declarado 228 euros de ingreso,
+            aunque hoy valgan 129.
           </p>
         </div>
         <p className="gbc-fuente">
-          Mercados: API de Kraken y Bitvavo, 27 de diciembre de 2026. Minería: Dirección General de Tributos, consultas V3625-16 y
-          V2012-21. El método completo, en la guía de{" "}
+          Mercados: API de Kraken y Bitvavo, 27 de diciembre de 2026. Minería: Dirección General de Tributos, consulta V3625-16,
+          sobre el IAE y el IVA. El método completo, en la guía de{" "}
           <Link href="/guias/fiscalidad-cripto-espana">fiscalidad de las criptomonedas en España</Link>.
         </p>
       </GuiaSeccion>
