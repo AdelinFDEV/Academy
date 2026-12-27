@@ -155,18 +155,7 @@
 
 /* ── 4 · Por dónde seguir ── Tres columnas bajo una raya, separadas por
    líneas. Cada una, entera, lleva a su página. */
-.dc-sigue { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.6rem 0 0; padding: 0; border-top: 2px solid #1d1b33; list-style: none; }
-.dc-sigue li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; padding: 1.5rem 1.7rem 0.4rem; border-left: 1px solid #d9d6ea; }
-.dc-sigue li:first-child { padding-left: 0; border-left: 0; }
-.dc-sigue li:last-child { padding-right: 0; }
-.dc-sigue .pb-h3 { margin-top: 0.2rem; }
-.dc-sigue .pb-h3 a { color: inherit; text-decoration: none; transition: color 0.15s; }
-.dc-sigue .pb-h3 a::after { content: ""; position: absolute; inset: 0; }
-.dc-sigue p { margin: 0; color: #4b4863; line-height: 1.45; text-wrap: pretty; }
-.dc-sigue-ir { margin-top: auto; padding-top: 0.5rem; color: #5642d6; font-weight: 800; }
 @media (hover: hover) {
-  .dc-sigue li:hover .pb-h3 a { color: #5642d6; }
-  .dc-sigue li:hover .dc-sigue-ir { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 }
 
 /* ══ La tableta ══ La definición baja bajo el nombre: ya no caben tres columnas. */
@@ -189,7 +178,6 @@
 @media (max-width: 899px) {
   .dc-hero, .dc-cuenta { grid-template-columns: minmax(0, 1fr); }
   .dc-h1 { font-size: min(4.3rem, 9.4cqi); }
-  .dc-sigue li { padding-inline: 1.2rem; }
 }
 
 /* ══ La tableta en vertical ══ Una columna ancha: se aprovecha a lo ancho. */
@@ -232,11 +220,12 @@
   .dc-sugeridos a { padding: 0.6rem 0.85rem; }
   .dc-hero-cuenta { margin-top: 1.3rem; padding-top: 1.1rem; }
   .dc-hero-cuenta .pb-enlace { white-space: normal; }
-  /* La muestra, en corto: el término, su definición y el botón. Las
-     preguntas de su ficha alargaban el hero una pantalla entera. */
-  .dc-muestra { padding: 1.4rem 1.25rem 1.5rem; border-radius: 20px; }
-  .dc-muestra-sub, .dc-muestra-preguntas { display: none; }
-  .dc-muestra .tecla { display: flex; width: 100%; }
+  /* La muestra, fuera (27-12-2026): ocupaba una pantalla entera antes del
+     primer término, y lo que enseña se ve al abrir cualquier ficha. */
+  .dc-muestra { display: none; }
+  /* La definición, en dos renglones: entera se lee en su ficha. Así caben
+     dieciséis términos por página sin cansar el dedo. */
+  .dc-def { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 
   /* La hoja, de borde a borde y hasta el final de la franja, como el listado
      del foro: con márgenes a los lados, las definiciones se quedaban sin sitio. */
@@ -270,13 +259,8 @@
   .dc-cuenta-boton { display: flex; width: 100%; }
 
   /* Por dónde seguir: una debajo de otra, con su línea. */
-  .dc-sigue { grid-template-columns: minmax(0, 1fr); }
-  .dc-sigue li, .dc-sigue li:first-child, .dc-sigue li:last-child { padding: 1.3rem 0; border-top: 1px solid #d9d6ea; border-left: 0; }
-  .dc-sigue li:first-child { border-top: 0; }
-  .dc-sigue li:last-child { padding-bottom: 0; }
-  .dc-sigue-ir { margin-top: 0; padding-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dc-sugeridos a, .dc-letra-boton, .dc-guardar, .dc-quitar, .dc-fila-in, .dc-termino a, .dc-sigue .pb-h3 a { transition: none; }
+  .dc-sugeridos a, .dc-letra-boton, .dc-guardar, .dc-quitar, .dc-fila-in, .dc-termino a { transition: none; }
 }

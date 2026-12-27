@@ -371,3 +371,28 @@ a.fc-muestra-url { text-decoration: underline; text-underline-offset: 3px; }
   .fc-cifras b { font-size: 1.9rem; }
   .fc-cifras span { font-size: 0.92rem; }
 }
+
+/* ══ Mejoras del 27-12-2026 ══ */
+
+/* La descripción: la primera frase (para quién es), destacada. */
+.fc-desc-primera { display: block; margin-bottom: 0.7rem; color: #1d1b33; font-size: 1.22rem; font-weight: 800; line-height: 1.4; text-wrap: balance; }
+.fc-desc-mas { display: none; }
+
+/* Los demás cursos, antes del precio: las tarjetas del catálogo (catalogo.css). */
+.fc-otros { margin-bottom: clamp(2.6rem, 6cqi, 4.2rem); }
+.fc-otros .pb-h2 { margin-bottom: clamp(1.3rem, 3cqi, 2rem); }
+.fc-otros-todos { margin: 1.4rem 0 0; font-size: 1.05rem; }
+
+@media (max-width: 1023px) {
+  .fc-sabras:not(.fc-sabras--sola) .fc-desc-mas { order: 3; }
+}
+
+@media (max-width: 719px) {
+  /* El resto de la descripción, plegado: tres renglones y «Leer más». Sin
+     JavaScript: una casilla invisible (`.fc-desc-ver`) hace de interruptor. */
+  .fc-desc-ver:not(:checked) ~ .fc-desc .fc-desc-resto { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+  .fc-desc-mas { display: inline-flex; justify-self: start; margin-top: -0.6rem; padding: 0.5rem 0; color: #4735b5; font-size: 1.02rem; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
+  .fc-desc-mas span:last-child, .fc-desc-ver:checked ~ .fc-desc-mas span:first-child { display: none; }
+  .fc-desc-ver:checked ~ .fc-desc-mas span:last-child { display: inline; }
+  .fc-desc-ver:focus-visible ~ .fc-desc-mas { outline: 3px solid #5642d6; outline-offset: 3px; border-radius: 4px; }
+}

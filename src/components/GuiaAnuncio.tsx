@@ -5,7 +5,8 @@ import "./guia-anuncio.css";
 
 /**
  * El anuncio de las guías: la llamada a una de las piezas de pago, colocada
- * dentro de una guía gratuita. Las guías traen el tráfico de Google; esto es
+ * dentro de una guía gratuita (y, desde el 27-12-2026, al final de cada ficha
+ * del diccionario, según su tema). Las guías traen el tráfico de Google; esto es
  * lo que convierte ese tráfico en cuentas y en Premium.
  *
  * Reglas (el detalle, en /admin/guias-instrucciones, bloque «Anuncios»):
@@ -24,7 +25,7 @@ import "./guia-anuncio.css";
  */
 
 export type EstadoLector = "premium" | "cuenta" | "anonimo";
-export type ProductoAnuncio = "diario" | "portfolio" | "cursos" | "curso-fiscalidad" | "premium";
+export type ProductoAnuncio = "diario" | "portfolio" | "cursos" | "curso-fiscalidad" | "curso-seguridad" | "curso-defi" | "curso-bitcoin" | "premium";
 
 /** Las ilustraciones que hay en `public/anuncios/`: un curso concreto usa la de los cursos. */
 type Imagen = "diario" | "portfolio" | "cursos" | "premium";
@@ -86,6 +87,35 @@ const FICHAS: Record<ProductoAnuncio, Ficha> = {
     botonDentro: "Entrar al curso",
     imagen: "cursos",
   },
+  // Tres cursos más, para las fichas del diccionario de su mismo tema
+  // (27-12-2026). El titular es el subtítulo de cada curso en el catálogo.
+  "curso-seguridad": {
+    etiqueta: "Curso Seguridad cripto",
+    titulo: "Protege tus criptomonedas desde el primer día",
+    boton: "Ver el curso de seguridad",
+    destino: "/cursos/seguridad-cripto",
+    dentro: "/aula/seguridad-cripto",
+    botonDentro: "Entrar al curso",
+    imagen: "cursos",
+  },
+  "curso-defi": {
+    etiqueta: "Curso DeFi y stablecoins",
+    titulo: "Qué respalda un dólar digital y de dónde sale un rendimiento",
+    boton: "Ver el curso de DeFi",
+    destino: "/cursos/defi-y-stablecoins",
+    dentro: "/aula/defi-y-stablecoins",
+    botonDentro: "Entrar al curso",
+    imagen: "cursos",
+  },
+  "curso-bitcoin": {
+    etiqueta: "Curso Bitcoin y DCA a largo plazo",
+    titulo: "Qué es bitcoin y cómo comprarlo poco a poco, con un plan",
+    boton: "Ver el curso de Bitcoin",
+    destino: "/cursos/bitcoin-y-dca",
+    dentro: "/aula/bitcoin-y-dca",
+    botonDentro: "Entrar al curso",
+    imagen: "cursos",
+  },
   premium: {
     etiqueta: "AdelinBTC Premium",
     titulo: "Todo lo de la academia, en una sola suscripción",
@@ -104,6 +134,9 @@ const COLOR: Record<ProductoAnuncio, string> = {
   portfolio: "#137a52",
   cursos: "#5642d6",
   "curso-fiscalidad": "#5642d6",
+  "curso-seguridad": "#5642d6",
+  "curso-defi": "#5642d6",
+  "curso-bitcoin": "#5642d6",
   premium: "#b04a08",
 };
 

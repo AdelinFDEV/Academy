@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import type { Curso, CursoResumen } from "@/lib/cursos";
 import { duracion, formatoNota } from "@/lib/cursos-progreso";
@@ -15,6 +16,7 @@ import PortadaCurso from "./PortadaCurso";
  *  2. El título, que enlaza a la ficha, y lo que se aprende (su subtítulo).
  *  3. Solo con sesión y algo hecho: por dónde va el alumno, o su nota.
  *  4. Módulos, lecciones y horas, separados por una línea.
+ *  5. «Ver el temario», o la tecla del aula para quien es Premium.
  *
  * **Toda la tarjeta lleva a la ficha** (`/cursos/<slug>`): el enlace del
  * título se estira por encima (`::after`). Lo que además se puede pulsar (la
@@ -40,13 +42,17 @@ export default function TarjetaCurso({
   curso,
   resumen,
   reciente,
+  paraEmpezar = false,
   esPremium,
   avance,
 }: {
-  curso: Curso;
+  /** Solo lo que pinta: vale un `Curso` entero o su resumen del catálogo. */
+  curso: Pick<Curso, "slug" | "titulo" | "subtitulo" | "nivel" | "color">;
   resumen: CursoResumen;
   /** El último publicado, si hay más de uno: lleva su etiqueta. */
   reciente: boolean;
+  /** El curso por el que se recomienda empezar a quien llega de cero. */
+  paraEmpezar?: boolean;
   /** Quien mira puede entrar al aula. */
   esPremium: boolean;
   avance: Avance;
@@ -69,6 +75,7 @@ export default function TarjetaCurso({
         {avance.tipo === "aprobado" && <span className="pb-etiqueta pb-etiqueta--gratis">Aprobado</span>}
         {avance.tipo === "empezado" && <span className="pb-etiqueta pb-etiqueta--amarilla">En curso</span>}
         {reciente && avance.tipo === "nuevo" && <span className="pb-etiqueta pb-etiqueta--amarilla">El más reciente</span>}
+        {paraEmpezar && avance.tipo === "nuevo" && <span className="pb-etiqueta pb-etiqueta--amarilla">Empieza por aquí</span>}
       </p>
 
       <div className="cat-curso-cuerpo">
@@ -114,6 +121,14 @@ export default function TarjetaCurso({
           {/* Solo las lecciones: la ficha suma además lo que duran los exámenes. */}
           {resumen.minutos > 0 && <li><b>{duracion(resumen.minutos)}</b></li>}
         </ul>
+
+        {/* Que se note que la tarjeta se abre: toda ella lleva a la ficha, y esto
+            lo dice (27-12-2026). No es otro enlace: el del título ya la cubre. */}
+        {!esPremium && (
+          <p className="cat-curso-ver" aria-hidden="true">
+            Ver el temario <ArrowRight size={18} strokeWidth={2.8} />
+          </p>
+        )}
 
         {/* Quien ya es Premium entra al aula desde aquí, sin pasar por la ficha. */}
         {esPremium && (

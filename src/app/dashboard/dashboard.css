@@ -47,8 +47,6 @@
 
 /* El diario */
 .pl-diario { display: flex; flex-direction: column; }
-/* Las operaciones reparten el alto que les deje la columna de al lado. */
-.pl-diario > .dn-filas { display: grid; flex: 1; }
 .pl-diario-cifras { grid-template-columns: 1fr 1fr; margin: 1.5rem 0 1.8rem; }
 .pl-diario-cifras > :first-child { padding-left: 1px; }
 .pl-diario-cifras dd { margin-left: 0; }
@@ -60,14 +58,9 @@
 .pl-nuevo { color: #b8334b; font-weight: 800; }
 
 /* ── Las guías ── */
-.pl-guias { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5cqi, 4rem); }
-.pl-guias.is-una { grid-template-columns: minmax(0, 1fr); }
 .pl-guardada { display: flex; align-items: center; gap: 0.8rem; }
 .pl-guardada .dn-fila { flex: 1; min-width: 0; }
 .pl-guardada-portada { flex: 0 0 112px; border-radius: 10px; }
-.pl-hechas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); column-gap: 2rem; margin: 0; padding: 0; border-top: 1px solid #d9d6ea; list-style: none; }
-.pl-hechas a { display: block; padding: 0.72rem 0; border-bottom: 1px solid #d9d6ea; color: inherit; font-weight: 800; text-decoration: none; }
-.pl-hechas a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pl-portadas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin: 0; padding: 0; list-style: none; }
 .pl-portadas a { display: block; color: inherit; text-decoration: none; }
 .pl-portadas .guia-portada { margin-bottom: 0.8rem; border-radius: 18px; }
@@ -84,13 +77,6 @@
 .pl-nota { flex: none; text-align: right; }
 .pl-definicion { margin-top: 0.3rem; }
 
-/* ── Lo demás de su cuenta ── */
-.pl-accesos { padding-block: 1.6rem; }
-.pl-accesos ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; list-style: none; }
-.pl-accesos li + li { padding-left: 1.6rem; border-left: 1px solid #d9d6ea; }
-.pl-accesos a { display: block; padding: 0.5rem 0; color: inherit; text-decoration: none; }
-.pl-accesos b { font-size: 1.12rem; }
-.pl-accesos a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* ── Premium ── */
 .pl-premium { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6cqi, 5rem); align-items: center; }
@@ -100,7 +86,7 @@
 .pl-precio small { font-family: var(--letra-texto); font-size: 1.1rem; font-weight: 700; letter-spacing: 0; }
 
 @media (max-width: 959px) {
-  .pl-dos, .pl-guias { grid-template-columns: minmax(0, 1fr); }
+  .pl-dos { grid-template-columns: minmax(0, 1fr); }
   .pl-cifras { grid-template-columns: 1fr 1fr; gap: 1.4rem 0; }
   .pl-cifra--racha { grid-column: 1 / -1; padding: 0 0 1.4rem; border-bottom: 1px solid #45416b; }
   .pl-cifra--racha + .pl-cifra { padding-left: 0; border-left: 0; }
@@ -115,8 +101,148 @@
   .pl-op { gap: 0.6rem; }
   .pl-op-pnl { flex: 0 0 auto; min-width: 4.9rem; }
   .pl-guardada-portada { flex-basis: 84px; }
-  .pl-hechas { grid-template-columns: 1fr 1fr; column-gap: 1.2rem; }
   .pl-portadas { grid-template-columns: minmax(0, 1fr); }
-  .pl-accesos ul { grid-template-columns: minmax(0, 1fr); }
-  .pl-accesos li + li { padding-left: 0; border-top: 1px solid #d9d6ea; border-left: 0; }
 }
+
+/* ══ Mejoras del 27-12-2026 ══ */
+
+/* ── Las tres piezas de pago, para la cuenta gratuita ── En su color y con su
+   dibujo, como las del hero de la portada. Toda la tarjeta lleva a la página
+   que la explica: el enlace del nombre se estira por encima. */
+.pl-piezas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
+.pl-pieza { --plp: var(--azul-o); position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; min-height: 15.5rem; overflow: hidden; padding: 1.4rem 1.5rem 1.5rem; border-radius: 24px; background: var(--plp); color: #fff; transition: translate 0.2s, box-shadow 0.2s; }
+.pl-pieza--cursos { --plp: var(--lila-o); }
+.pl-pieza--portfolio { --plp: var(--menta-o); }
+.pl-pieza::before { content: ""; position: absolute; z-index: -1; top: -70px; right: -60px; width: 240px; height: 240px; border-radius: 50%; background: color-mix(in srgb, var(--plp) 84%, #fff); }
+.pl-pieza-dibujo { position: absolute; top: 14px; right: 14px; width: 108px; height: 108px; object-fit: contain; rotate: 4deg; filter: drop-shadow(0 6px 8px rgba(13, 12, 29, 0.4)); pointer-events: none; transition: rotate 0.3s, scale 0.3s; }
+.pl-pieza-etiqueta { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.28rem 0.7rem; border-radius: 999px; background: #1d1b33; color: var(--amarillo); font-size: 0.78rem; font-weight: 900; letter-spacing: 0.05em; line-height: 1.3; text-transform: uppercase; }
+.pl-pieza-nombre { margin: auto 0 0; padding-top: 5rem; font-family: var(--letra-titular); font-size: 1.95rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; }
+.pl-pieza-nombre a { color: inherit; text-decoration: none; }
+.pl-pieza-nombre a::after { content: ""; position: absolute; inset: 0; border-radius: 24px; }
+.pl-pieza-nombre a:focus-visible { outline: 0; }
+.pl-pieza:focus-within { outline: 3px solid #1d1b33; outline-offset: 3px; }
+.pl-pieza-linea { margin: 0.4rem 0 0; font-size: 1.04rem; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.pl-pieza-ir { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; padding: 0.6rem 1rem; border-radius: 12px; background: #fff; color: #1d1b33; font-size: 1rem; font-weight: 800; line-height: 1.2; }
+.pl-pieza-ir svg { flex: none; transition: translate 0.15s; }
+@media (hover: hover) {
+  .pl-pieza:hover { translate: 0 -3px; box-shadow: 0 14px 26px -14px rgba(13, 12, 29, 0.55); }
+  .pl-pieza:hover .pl-pieza-dibujo { rotate: -5deg; scale: 1.08; }
+  .pl-pieza:hover .pl-pieza-ir svg { translate: 4px 0; }
+}
+/* Sin el diario (solo lo ve Premium), lo que quede va a todo el ancho. */
+.pl-dos--suelta { grid-template-columns: minmax(0, 1fr); }
+.pl-dos--suelta:not(:has(.dn-hoja)) { display: none; }
+
+/* ── El Portfolio Adelin, para Premium ── Una franja en su verde: el dibujo,
+   qué es, cómo va hoy y la puerta. */
+.pl-cartera { position: relative; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 1.2rem 2rem; overflow: hidden; padding: 1.5rem 1.8rem; border-radius: 24px; background: var(--menta-o); color: #fff; }
+.pl-cartera::before { content: ""; position: absolute; z-index: -1; top: -120px; left: -90px; width: 300px; height: 300px; border-radius: 50%; background: color-mix(in srgb, var(--menta-o) 84%, #fff); }
+.pl-cartera-dibujo { width: 92px; height: 92px; object-fit: contain; rotate: -4deg; filter: drop-shadow(0 6px 8px rgba(13, 12, 29, 0.4)); }
+.pl-cartera-titulo { margin: 0; font-family: var(--letra-titular); font-size: 1.9rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; }
+.pl-cartera-texto p { margin: 0.35rem 0 0; font-size: 1.02rem; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.pl-cartera-cifras { display: flex; margin: 0; }
+.pl-cartera-cifras > div { padding: 0.1rem 1.4rem; border-left: 1px solid rgba(255, 255, 255, 0.34); }
+.pl-cartera-cifras > div:first-child { padding-left: 0; border-left: 0; }
+.pl-cartera-cifras dt { font-size: 0.92rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.pl-cartera-cifras dd { margin: 0.15rem 0 0; font-family: var(--letra-titular); font-size: 1.9rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+.pl-cartera .tecla { flex: none; }
+
+@media (max-width: 1099px) {
+  .pl-cartera { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .pl-cartera-cifras { grid-column: 1 / -1; grid-row: 2; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, 0.34); }
+}
+@media (max-width: 899px) {
+  .pl-piezas { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+  /* En fila: el texto a la izquierda y el dibujo, más pequeño, a la derecha. */
+  .pl-pieza { min-height: 0; padding: 1.2rem 6.6rem 1.25rem 1.25rem; border-radius: 20px; }
+  .pl-pieza-nombre { margin-top: 0.7rem; padding-top: 0; font-size: 1.7rem; }
+  .pl-pieza-nombre a::after { border-radius: 20px; }
+  .pl-pieza-dibujo { top: 50%; right: 12px; width: 84px; height: 84px; translate: 0 -50%; }
+  .pl-pieza::before { top: 50%; right: -70px; width: 200px; height: 200px; translate: 0 -50%; }
+  .pl-pieza-ir { margin-top: 0.8rem; }
+}
+@media (max-width: 719px) {
+  .pl-cartera { grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; padding: 1.3rem 1.25rem 1.35rem; border-radius: 20px; }
+  .pl-cartera-dibujo { grid-row: 1; grid-column: 2; width: 76px; height: 76px; }
+  .pl-cartera-texto { grid-row: 1; grid-column: 1; }
+  .pl-cartera-cifras { grid-row: 2; }
+  .pl-cartera-cifras > div { flex: 1; padding-inline: 0.9rem; }
+  .pl-cartera-cifras dd { font-size: 1.55rem; }
+  .pl-cartera .tecla { grid-column: 1 / -1; display: flex; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .pl-pieza, .pl-pieza-dibujo, .pl-pieza-ir svg { transition: none; } }
+
+/* ══ El panel, con color (27-12-2026) ══ Pedido por el admin: «que no sea todo
+   tan monócromo». Cada hoja lleva una cabecera en su color, con su icono, y
+   lo que antes era un enlace subrayado es un botón con flecha. */
+.pl-hoja { --plh: #1d1b33; --plh-t: #fff; --plp: clamp(1.25rem, 2.4vw, 2rem); padding: 0; overflow: hidden; border: 0; }
+.pl-hoja--diario { --plh: var(--azul-o); }
+.pl-hoja--cursos { --plh: var(--lila-o); }
+.pl-hoja--foro { --plh: #b8334b; }
+.pl-hoja--logros { --plh: var(--amarillo); --plh-t: #1d1b33; }
+.pl-hoja--certificados { --plh: var(--menta-o); }
+.pl-hoja--diccionario { --plh: var(--naranja-o); }
+.pl-hoja > .dn-hoja-cab { flex-wrap: nowrap; margin: 0; padding: 1rem var(--plp); background: var(--plh); color: var(--plh-t); }
+.pl-hoja > .dn-hoja-cab .dn-h2 { display: flex; align-items: center; gap: 0.7rem; min-width: 0; font-size: clamp(1.35rem, 2.4cqi, 1.7rem); }
+.pl-hoja > :not(.dn-hoja-cab) { margin-inline: var(--plp); }
+.pl-hoja > .dn-hoja-cab + * { margin-top: 1.4rem; }
+.pl-hoja > :last-child:not(.dn-hoja-cab) { margin-bottom: var(--plp); }
+.pl-cab-icono { display: grid; flex: none; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: color-mix(in srgb, var(--plh-t) 18%, transparent); }
+/* El botón de una cabecera (y el de «Tus guías»). */
+.pl-ir { display: inline-flex; flex: none; align-items: center; gap: 0.35rem; padding: 0.5rem 0.9rem; border-radius: 11px; background: #fff; color: #1d1b33; font-size: 0.98rem; font-weight: 800; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background-color 0.15s; }
+.pl-ir svg { flex: none; transition: translate 0.15s; }
+.pl-ir:hover svg { translate: 3px 0; }
+.pl-ir:hover { background: #ebe7fb; }
+.pl-hoja--logros .pl-ir, .pl-ir--tinta { background: #1d1b33; color: #fff; }
+.pl-hoja--logros .pl-ir:hover, .pl-ir--tinta:hover { background: #38345c; }
+.pl-hoja .pl-ir:focus-visible { outline: 3px solid var(--plh-t); outline-offset: 3px; }
+/* Cada hoja tiñe sus barras y sus cifras con su color. */
+.pl-hoja--cursos { --dn-c: var(--lila-o); }
+.pl-hoja--logros { --dn-c: #e0a800; }
+.pl-hoja--certificados .pl-nota .dn-numero { color: var(--menta-o); }
+.pl-hoja--cursos .pl-avance b { color: var(--lila-o); }
+/* El diario: las operaciones, a su alto (estiradas, una sola dejaba un hueco). */
+.pl-diario > .dn-filas { flex: none; }
+
+/* ── Tus guías ── */
+.pl-guias-cab { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.6rem; }
+.pl-guias-avance { display: flex; align-items: center; gap: 0.8rem; margin: 0.8rem 0 0; color: #4b4863; font-size: 1.02rem; }
+.pl-guias-avance .dn-barra { --dn-c: var(--cielo-o); flex: 0 0 min(16rem, 40vw); height: 10px; }
+.pl-guias-avance b { color: #1d1b33; }
+.pl-guias { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 1.4rem; }
+.pl-guias-caja { min-width: 0; padding: clamp(1.25rem, 2.4vw, 1.8rem); border-radius: 22px; background: var(--cielo-s); }
+.pl-guias-caja--siguientes { background: var(--lila-s); }
+.pl-guias-rotulo { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 1rem; font-family: var(--letra-titular); font-size: 1.35rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; }
+.pl-guias-rotulo svg { flex: none; padding: 5px; border-radius: 50%; background: var(--cielo-o); color: #fff; box-sizing: content-box; }
+.pl-guias-caja--siguientes .pl-guias-rotulo svg { background: var(--lila-o); }
+.pl-guias-caja .dn-filas { border-top-color: #b8dcec; }
+.pl-guias-caja .dn-filas > * { border-bottom-color: #b8dcec; }
+.pl-guias-caja .dn-filas > :last-child { border-bottom: 0; }
+.pl-guias-vacio { display: grid; justify-items: start; gap: 0.9rem; }
+.pl-guias-vacio p { margin: 0; color: #38345c; line-height: 1.45; text-wrap: pretty; }
+/* Las siguientes: las mismas filas que las guardadas, con una flecha al final. */
+.pl-guias-caja--siguientes .dn-filas, .pl-guias-caja--siguientes .dn-filas > * { border-color: #cfc8f5; }
+.pl-siguiente-ir { display: grid; flex: none; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 10px; background: #fff; color: var(--lila-o); transition: translate 0.15s; }
+.pl-guardada:hover .pl-siguiente-ir { translate: 3px 0; }
+
+/* ── El pie: tres tarjetas de color (pub.css, .pb-sigue) ── */
+.pl-accesos .pb-sigue { margin-top: 0; }
+.pl-accesos .pb-sigue-pieza--perfil { --ps-c: #1d1b33; }
+.pl-accesos .pb-sigue-pieza--diccionario { --ps-c: var(--naranja-o); }
+.pl-accesos .pb-sigue-pieza--calculadora { --ps-c: var(--cielo-o); }
+.pl-accesos .pb-sigue-nombre { padding-top: 4.6rem; }
+
+@media (max-width: 959px) {
+  .pl-guias { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 899px) {
+  .pl-accesos .pb-sigue-nombre { padding-top: 0; }
+}
+@media (max-width: 719px) {
+  .pl-hoja > .dn-hoja-cab { padding-block: 0.85rem; }
+  .pl-cab-icono { width: 2.1rem; height: 2.1rem; }
+  .pl-ir { padding: 0.45rem 0.7rem; font-size: 0.92rem; }
+  .pl-guias-cab { align-items: flex-start; }
+  .pl-guias-avance { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .pl-ir, .pl-ir svg { transition: none; } }

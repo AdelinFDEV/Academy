@@ -52,12 +52,13 @@ export default function TarjetaPremium({
   conSesion = false,
   accionPremium,
 }: {
-  aqui: Pieza;
+  /** La pieza de la página en la que se está. Sin ella (la portada), ninguna va marcada. */
+  aqui?: Pieza;
   esPremium?: boolean;
   conSesion?: boolean;
   accionPremium?: ReactNode;
 }) {
-  const piezas = [aqui, ...ORDEN.filter((p) => p !== aqui)];
+  const piezas = aqui ? [aqui, ...ORDEN.filter((p) => p !== aqui)] : ["cursos" as const, ...ORDEN.filter((p) => p !== "cursos")];
 
   return (
     <section className="tp" id="suscribirse" aria-labelledby="tp-titulo">

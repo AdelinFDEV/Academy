@@ -104,7 +104,7 @@ interface LiveData {
  *   · Con uno solo repetido, son miles («1.000.000», «1,000,000»).
  *   · Con una sola coma, decimal, salvo «1,000»: tres cifras exactas tras un
  *     entero que no es 0 se leen como miles, igual que antes.
- *   · Con un solo punto, decimal, como siempre («55.5B»).
+ *   · Con un solo punto, decimal, como siempre («63.7B»).
  */
 function normalizarSignos(s: string): string {
   const comas = (s.match(/,/g) ?? []).length;
@@ -162,7 +162,7 @@ function fmtShort(n: number): string {
 }
 
 /**
- * La misma capitalización, dicha en español: «555.000 millones de dólares».
+ * La misma capitalización, dicha en español: «637.000 millones de dólares».
  * La «B» y la «T» de la cifra grande son las abreviaturas inglesas (billion,
  * trillion), y en español un billón es otra cosa: escrita, no hay duda.
  */
@@ -251,7 +251,7 @@ const SUPPLY_PRESETS = [
   { label: "100M",        value: 100e6   },
   { label: "1B",          value: 1e9     },
   { label: "10B",         value: 10e9    },
-  { label: "55.5B (XRP)", value: 55.5e9  },
+  { label: "63.7B (XRP)", value: 63.7e9  },
   { label: "100B",        value: 100e9   },
   { label: "1T",          value: 1e12    },
 ];
@@ -270,6 +270,19 @@ const COIN_HREF: Record<keyof LiveData, string> = {
 };
 
 // ── Component ──────────────────────────────────────────────
+/**
+ * Los dos ejemplos de un toque: dos monedas que todo el mundo conoce y un
+ * precio redondo que se oye a menudo (27-12-2026; el segundo era «1T a $1»,
+ * y una «T» sola no se entendía). Las monedas en circulación, redondeadas, de
+ * CoinGecko ese día: XRP, unos 63.700 millones (eran 55.500, de una cifra
+ * antigua); Dogecoin, unos 157.000 millones. La de XRP es también la del
+ * botón de «Cantidades habituales».
+ */
+const EJEMPLOS = [
+  { nombre: "XRP a $10", precio: "10", monedas: "63.7B" },
+  { nombre: "Dogecoin a $1", precio: "1", monedas: "157B" },
+];
+
 export default function CalculadoraClient({ isLoggedIn }: { isLoggedIn: boolean }) {
   const [supplyRaw, setSupplyRaw] = useState("");
   const [priceRaw,  setPriceRaw]  = useState("");
@@ -380,7 +393,7 @@ export default function CalculadoraClient({ isLoggedIn }: { isLoggedIn: boolean 
       </p>
 
       {/* ══ La lectura ══ La respuesta, en grande. */}
-      <div className="cp-lectura">
+      <div className={`cp-lectura${!hasResult && !agotado ? " is-vacia" : ""}`}>
         {agotado ? (
           /* Muro suave: se enseña DESPUÉS de tres resultados, nunca antes,
              para que quien llega de una búsqueda vea funcionar la herramienta
@@ -412,16 +425,28 @@ export default function CalculadoraClient({ isLoggedIn }: { isLoggedIn: boolean 
                     capitalización sería
                   </>
                 ) : (
-                  "La capitalización de mercado que haría falta para ese precio"
+                  "Escribe un precio y las monedas en circulación, o prueba con un ejemplo:"
                 )}
               </span>
             </p>
-            <p className={`cp-cifra${hasResult ? "" : " is-vacia"}${cifraLarga ? " is-larga" : ""}`}>
-              {hasResult ? fmtMC(displayMC) : "$0"}
-            </p>
+            {/* Sin datos, los dos ejemplos a un toque en el sitio de la cifra
+                (27-12-2026): antes salía un «$0» enorme, lo primero que se veía
+                en el móvil, y parecía una herramienta vacía. Ocupan el mismo
+                alto que la cifra: al salir el primer resultado, nada salta. */}
+            {hasResult ? (
+              <p className={`cp-cifra${cifraLarga ? " is-larga" : ""}`}>{fmtMC(displayMC)}</p>
+            ) : (
+              <div className="cp-cifra is-vacia" role="group" aria-label="Ejemplos">
+                {/* Solo en el móvil, donde es lo único que dice la caja vacía (calculadora.css). */}
+                <span className="cp-vacia-rotulo" aria-hidden="true">Prueba un ejemplo</span>
+                {EJEMPLOS.map((e) => (
+                  <Tecla key={e.nombre} tamano="peq" color="amarillo" onClick={() => probar(e.precio, e.monedas)}>{e.nombre}</Tecla>
+                ))}
+              </div>
+            )}
             {/* Siempre ocupa su línea: al salir el primer resultado, nada salta. */}
             <p className="cp-cifra-letra">
-              {hasResult ? enPalabras(neededMC) : "Precio × monedas en circulación"}
+              {hasResult ? enPalabras(neededMC) : "Precio × monedas en circulación = capitalización de mercado"}
             </p>
             <div className="cp-veredicto">
               {feasCfg ? (
@@ -439,7 +464,7 @@ export default function CalculadoraClient({ isLoggedIn }: { isLoggedIn: boolean 
               ) : hasResult ? (
                 <span>{liveError ? "Sin datos de mercado: pulsa «Reintentar»." : "Comparando con el mercado…"}</span>
               ) : (
-                <span>Escribe los dos datos o prueba un ejemplo.</span>
+                <span>Verás si ese precio es factible, comparado con el mercado de hoy.</span>
               )}
             </div>
           </>
@@ -476,7 +501,7 @@ export default function CalculadoraClient({ isLoggedIn }: { isLoggedIn: boolean 
           </div>
 
           <div className="cp-campo">
-            {/* Lo que se ha entendido («55.50B»), junto al rótulo: dentro del
+            {/* Lo que se ha entendido («63.70B»), junto al rótulo: dentro del
                 campo, en el móvil tapaba una cifra larga. */}
             <div className="cp-campo-cab">
               <label htmlFor="cp-oferta">Monedas en circulación</label>
@@ -507,7 +532,7 @@ export default function CalculadoraClient({ isLoggedIn }: { isLoggedIn: boolean 
             </div>
             <p className="cp-ayuda" id="cp-oferta-ayuda">
               Su <Link href="/glosario/oferta-circulante">oferta circulante</Link>. Admite abreviaturas: 500M,
-              55.5B, 1T.
+              63.7B, 1T.
             </p>
           </div>
         </div>
@@ -532,11 +557,15 @@ export default function CalculadoraClient({ isLoggedIn }: { isLoggedIn: boolean 
           </div>
         </div>
 
-        <div>
+        {/* Los ejemplos: sin datos van arriba, en el sitio de la cifra; con un
+            resultado a la vista, aquí, para probar el otro. Mientras tanto no
+            se ven pero guardan su hueco: la columna mide siempre lo mismo. */}
+        <div className={hasResult ? undefined : "cp-ejemplos-espera"} aria-hidden={!hasResult} inert={!hasResult}>
           <p className="cp-atajos-rotulo" id="cp-ejemplos">O prueba un ejemplo</p>
           <div className="cp-teclas cp-teclas--dos" role="group" aria-labelledby="cp-ejemplos">
-            <Tecla tamano="peq" color="tinta" onClick={() => probar("10", "55.5B")}>XRP a $10</Tecla>
-            <Tecla tamano="peq" color="tinta" onClick={() => probar("1", "1T")}>1T a $1</Tecla>
+            {EJEMPLOS.map((e) => (
+              <Tecla key={e.nombre} tamano="peq" color="tinta" onClick={() => probar(e.precio, e.monedas)}>{e.nombre}</Tecla>
+            ))}
           </div>
         </div>
 

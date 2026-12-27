@@ -7,6 +7,7 @@ import SiteNav from "@/components/SiteNav";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Tecla, { type TamanoTecla } from "@/components/cuaderno/Tecla";
+import BarraCompra from "@/components/pub/BarraCompra";
 import BotonPremium from "@/components/pub/BotonPremium";
 import TarjetaPremium from "@/components/TarjetaPremium";
 import { animoInfo } from "@/components/trading/tjDias";
@@ -290,7 +291,7 @@ function Compra({ premium, tamano = "normal", nota = false }: {
     );
   }
   return (
-    <div className="pb-compra">
+    <div className="pb-compra" data-compra>
       <BotonPremium tamano={tamano} />
       <p className="pb-precio">
         <strong>{PRECIO}</strong> <span>al mes</span>
@@ -354,18 +355,26 @@ export default async function FichaDiarioPage() {
                   <span className="ht-linea pb-color">tú apuntas,</span>{" "}
                   <span className="ht-linea pb-color">él hace las cuentas</span>
                 </h1>
+                {/* Una frase y tres marcas (27-12-2026): el párrafo largo se
+                    leía de corrido y nada destacaba. */}
                 <p className="pb-lead">
-                  Apunta cada operación con su plan, su resultado y cómo estabas ese día. El diario calcula
-                  tu <Link href="/glosario/win-rate" className="pb-enlace">win rate</Link>, tu{" "}
-                  <Link href="/glosario/curva-de-capital" className="pb-enlace">curva de capital</Link>,
-                  tu <Link href="/glosario/drawdown" className="pb-enlace">drawdown</Link> y dónde ganas y dónde
-                  pierdes.
+                  Apunta cada operación en tu diario de trading y él te dice dónde ganas y dónde pierdes.
                 </p>
+                <ul className="pb-checks ht-checks">
+                  <li>
+                    Tu <Link href="/glosario/win-rate" className="pb-enlace">win rate</Link>, tu{" "}
+                    <Link href="/glosario/curva-de-capital" className="pb-enlace">curva de capital</Link> y
+                    tu <Link href="/glosario/drawdown" className="pb-enlace">drawdown</Link>, calculados solos
+                  </li>
+                  <li>Tu resultado por par, estrategia, dirección, día y hora</li>
+                  <li>Privado: solo lo ves tú</li>
+                </ul>
 
                 <Compra premium={isPremium} tamano="grande" nota />
 
                 {/* Solo para quien no ha entrado: la puerta de quien ya paga y,
-                    para quien no se decide, la cuenta gratis. */}
+                    para quien no se decide, las muestras de más abajo (una
+                    cuenta gratis no abre el diario, 27-12-2026). */}
                 {!user && (
                   <ul className="pb-otras">
                     <li>
@@ -373,8 +382,8 @@ export default async function FichaDiarioPage() {
                       <Link href={`/login?next=${encodeURIComponent(ABRIR)}`} className="pb-enlace">Inicia sesión</Link>
                     </li>
                     <li>
-                      ¿Aún no te decides?{" "}
-                      <Link href="/register" className="pb-enlace">Crea tu cuenta gratis</Link>
+                      ¿Dudas?{" "}
+                      <a href="#dt-dentro" className="pb-enlace">Míralo por dentro<span className="pb-flecha" aria-hidden="true">↓</span></a>
                     </li>
                   </ul>
                 )}
@@ -525,28 +534,7 @@ export default async function FichaDiarioPage() {
                       </div>
                     </dl>
                   </div>
-                  <figcaption>
-                    Una operación de ejemplo, con los siete pasos del formulario.
-                  </figcaption>
                 </figure>
-
-                {/* No repite los pasos, que ya se ven en la muestra: dice cómo
-                    se apunta (todo comprobado en TjTradeForm.tsx y
-                    TjTradeLog.tsx). */}
-                <ul className="ht-filas">
-                  <li>
-                    <b>Siete pasos, cuatro obligatorios:</b> el par, si vas{" "}
-                    <Link href="/glosario/long-short" className="pb-enlace">long o short</Link>, el plan y cómo acabó.
-                  </li>
-                  <li><b>El riesgo, a la vista:</b> al poner el plan ves
-                    tu <Link href="/glosario/ratio-riesgo-beneficio" className="pb-enlace">ratio riesgo/beneficio</Link> y qué parte de la cuenta arriesgas.</li>
-                  <li>
-                    <b>Plan y resultado, por separado:</b> si cerraste distinto del plan, apuntas
-                    el <Link href="/glosario/pnl" className="pb-enlace">P&amp;L</Link> real.
-                  </li>
-                  <li><b>El gráfico, guardado:</b> una captura de antes de entrar y otra al salir.</li>
-                  <li><b>Se puede corregir:</b> editas o borras una operación cuando quieras.</li>
-                </ul>
               </article>
 
               {/* ── Lo que devuelve ── */}
@@ -603,22 +591,7 @@ export default async function FichaDiarioPage() {
                       <li><i className="dt-dia--cero" /><Link href="/glosario/breakeven" className="pb-enlace">Breakeven</Link></li>
                     </ul>
                   </div>
-                  <figcaption>
-                    Un mes de ejemplo. Al pulsar un día ves sus operaciones.
-                  </figcaption>
                 </figure>
-
-                <ul className="ht-filas">
-                  <li><b>De un vistazo:</b> tu balance, tu acierto, tu mejor y tu peor operación, y tu racha.</li>
-                  <li>
-                    <b>Calidad del sistema:</b> <Link href="/glosario/profit-factor" className="pb-enlace">profit factor</Link>,{" "}
-                    <Link href="/glosario/esperanza-matematica" className="pb-enlace">esperanza</Link>, caída máxima y
-                    ratio ganancia/pérdida.
-                  </li>
-                  <li><b>Calendario:</b> cada día en verde o en rojo, por mes o por año.</li>
-                  <li><b>Curva de capital:</b> tu cuenta, operación a operación, y su drawdown.</li>
-                  <li><b>Desglose:</b> tu resultado por par, estrategia, dirección, día y hora.</li>
-                </ul>
               </article>
             </div>
 
@@ -651,46 +624,47 @@ export default async function FichaDiarioPage() {
               </h2>
             </header>
 
-            {/* Dos columnas desde la definición: a la izquierda, qué es y qué
-                cambia; a la derecha, la ficha de para quién es. Así el texto
-                no deja media franja vacía a su lado. */}
-            <div className="dt-vs">
-              <div>
-                <p className="pb-lead dt-def">
-                  Un <Link href="/glosario/diario-de-trading" className="pb-enlace">diario de trading</Link> (en
-                  inglés, <i lang="en">trading journal</i>) es el registro de todas tus operaciones: qué hiciste,
-                  cuánto arriesgaste, cómo salió y por qué entraste. Sirve para medir cómo operas de verdad: la
-                  memoria recuerda los aciertos y olvida las pérdidas.
-                </p>
+            {/* De arriba abajo (27-12-2026): la definición, la comparación
+                en dos paneles (lo de sin diario, apagado; lo del diario, en
+                su color) y, debajo, tres fichas cortas. Antes eran una tabla
+                de líneas finas y una caja con tres bloques: mucho gris. */}
+            <p className="pb-lead dt-def">
+              Un <Link href="/glosario/diario-de-trading" className="pb-enlace">diario de trading</Link> (en
+              inglés, <i lang="en">trading journal</i>) es el registro de todas tus operaciones: qué hiciste,
+              cuánto arriesgaste, cómo salió y por qué entraste. Sirve para medir cómo operas de verdad: la
+              memoria recuerda los aciertos y olvida las pérdidas.
+            </p>
 
-                {/* Una lista y no una tabla: en el móvil cada pareja va una
-                    debajo de otra. Los rótulos de arriba son para la vista;
-                    cada frase lleva el suyo para el lector de pantalla. */}
-                <div className="ht-compara">
-                  <p className="ht-compara-cab" aria-hidden="true">
-                    <span>Sin diario</span>
-                    <span>Con el Diario de Trading</span>
-                  </p>
-                  <ul>
-                    {COMPARA.map((c) => (
-                      <li key={c.aqui}>
-                        <span><span className="sr-only">Sin diario: </span>{c.otros}</span>
-                        <span><span className="sr-only">Con el Diario de Trading: </span>{c.aqui}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+            {/* Una lista y no una tabla: en el móvil cada pareja va una
+                debajo de otra. Los rótulos de arriba son para la vista;
+                cada frase lleva el suyo para el lector de pantalla. */}
+            <div className="ht-compara">
+              <p className="ht-compara-cab" aria-hidden="true">
+                <span>Sin diario</span>
+                <span>Con el Diario de Trading</span>
+              </p>
+              <ul>
+                {COMPARA.map((c) => (
+                  <li key={c.aqui}>
+                    <span><span className="sr-only">Sin diario: </span>{c.otros}</span>
+                    <span><span className="sr-only">Con el Diario de Trading: </span>{c.aqui}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-              {/* Para quién es, con la misma claridad lo que no hace y, para
-                  quien prefiere no pagar, la guía gratuita. */}
-              <aside className="dt-encaje" aria-label="Para quién es el diario, qué no es y la guía gratuita">
-                <h3 className="pb-h3">Para quién es</h3>
+            {/* Para quién es, con la misma claridad lo que no hace y, para
+                quien prefiere no pagar, la guía gratuita. */}
+            <div className="dt-encaje">
+              <section className="dt-encaje-caja" aria-labelledby="dt-para-quien">
+                <h3 id="dt-para-quien" className="pb-h3">Para quién es</h3>
                 <ul className="pb-checks">
                   <li>Para quien opera y quiere saber si gana por método o por suerte.</li>
                   <li>Para cualquier mercado: el par lo escribes tú, sea cripto, un índice o una acción.</li>
                 </ul>
-                <h3 className="pb-h3">Lo que no es</h3>
+              </section>
+              <section className="dt-encaje-caja" aria-labelledby="dt-no-es">
+                <h3 id="dt-no-es" className="pb-h3">Lo que no es</h3>
                 <ul className="pb-checks dt-aspas">
                   <li>No opera por ti ni te dice qué comprar: no hay señales.</li>
                   <li>
@@ -698,13 +672,15 @@ export default async function FichaDiarioPage() {
                     importa tu histórico: las operaciones las apuntas tú.
                   </li>
                 </ul>
-                <h3 className="pb-h3">Si prefieres un Excel</h3>
+              </section>
+              <section className="dt-encaje-caja dt-encaje-caja--tinta" aria-labelledby="dt-excel">
+                <h3 id="dt-excel" className="pb-h3">Si prefieres un Excel</h3>
                 <p>
                   También sirve. La guía gratuita{" "}
                   <Link href="/guias/como-hacer-un-diario-de-trading" className="pb-enlace">cómo hacer un diario de trading</Link>{" "}
                   te explica qué apuntar y qué cifras mirar.
                 </p>
-              </aside>
+              </section>
             </div>
           </div>
         </section>
@@ -799,15 +775,25 @@ export default async function FichaDiarioPage() {
             es una <section> con su titular: la franja es solo el fondo. ── */}
         <div className="pb-franja pb-franja--lila">
           <div className="pb-in">
-            <TarjetaPremium
-              aqui="diario"
-              esPremium={isPremium}
-              conSesion={!!user}
-              accionPremium={<Tecla href={ABRIR} color="amarillo" tamano="grande" ancho>Abrir mi diario</Tecla>}
-            />
+<div data-compra>
+                          <TarjetaPremium
+                aqui="diario"
+                esPremium={isPremium}
+                conSesion={!!user}
+                accionPremium={<Tecla href={ABRIR} color="amarillo" tamano="grande" ancho>Abrir mi diario</Tecla>}
+              />
+            </div>
           </div>
         </div>
       </main>
+
+      {/* La barra de compra del móvil: la ficha mide unas diez pantallas. */}
+      {!isPremium && (
+        <BarraCompra>
+          <p className="pb-barra-precio"><strong>{PRECIO}</strong> al mes<small>Sin permanencia</small></p>
+          <BotonPremium />
+        </BarraCompra>
+      )}
 
       <Footer />
     </div>

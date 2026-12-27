@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Bookmark, Crown } from "lucide-react";
+import { Bookmark } from "lucide-react";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuiaPortada from "@/components/GuiaPortada";
+import GuiaAnuncio, { type ProductoAnuncio } from "@/components/GuiaAnuncio";
+import SiguePor from "@/components/pub/SiguePor";
 import TerminoCta from "@/components/TerminoCta";
 import TerminoVideo from "@/components/TerminoVideo";
 import GuardarTermino from "@/components/GuardarTermino";
@@ -21,6 +23,7 @@ import {
   GLOSARIO_CATEGORIAS,
   GLOSARIO_CON_PAGINA,
   buscarTermino,
+  type GlosarioCategoria,
   type GlosarioTerm,
 } from "@/lib/glosario";
 import { CLASE_TEMA } from "../tipos";
@@ -67,6 +70,14 @@ export async function generateStaticParams() {
 
 /** Cualquier slug fuera de esa lista es un 404, no una página vacía. */
 export const dynamicParams = false;
+
+/** La pieza de pago que se anuncia al final de la ficha, según el tema del término. */
+const ANUNCIO: Record<GlosarioCategoria, ProductoAnuncio> = {
+  trading: "diario",
+  seguridad: "curso-seguridad",
+  defi: "curso-defi",
+  "básicos": "curso-bitcoin",
+};
 
 export async function generateMetadata(
   { params }: { params: Promise<{ termino: string }> }
@@ -392,43 +403,24 @@ export default async function TerminoPage({
 
         {/* ══ 4 · Por dónde seguir ══ El vídeo va aquí, al final: quien ha
             llegado hasta abajo ya ha decidido que el sitio le sirve. Y las
-            otras piezas, con la única mención a Premium de la página. */}
+            otras piezas. Lo de Premium de la página está todo en esta franja. */}
         <section className="pb-franja pb-franja--lila" aria-labelledby="tf-sigue-titulo">
           <div className="pb-in">
             <h2 id="tf-sigue-titulo" className="pb-h2">
               Ya sabes qué significa. <span className="pb-color">Ahora, a fondo.</span>
             </h2>
 
+            {/* La pieza de pago que toca al tema del término (27-12-2026): antes
+                todas las fichas acababan igual. Va aquí, después de la
+                respuesta y de la cuenta gratis, nunca encima. A quien ya es
+                Premium le abre la puerta en vez de venderle. */}
+            <div className="tf-anuncio">
+              <GuiaAnuncio producto={ANUNCIO[t.category]} estado={isPremium ? "premium" : user ? "cuenta" : "anonimo"} />
+            </div>
+
             <TerminoVideo />
 
-            <ul className="tf-sigue">
-              <li>
-                <span className="pb-etiqueta pb-etiqueta--gratis">Gratis</span>
-                <h3 className="pb-h3"><Link href="/guias">Guías</Link></h3>
-                <p>
-                  {guiasPublicas.length > 0 ? `${guiasPublicas.length} guías de criptomonedas` : "Guías de criptomonedas"}: cómo
-                  funciona cada una, para qué sirve y qué puede salir mal.
-                </p>
-                <span className="tf-ir" aria-hidden="true">Ver las guías</span>
-              </li>
-              <li>
-                <span className="pb-etiqueta pb-etiqueta--gratis">Gratis</span>
-                <h3 className="pb-h3"><Link href={calculadora.href ?? "/calculadora"}>Calculadora</Link></h3>
-                <p>{calculadora.desc}</p>
-                <span className="tf-ir" aria-hidden="true">Abrir la calculadora</span>
-              </li>
-              <li>
-                <span className="pb-etiqueta pb-etiqueta--premium">
-                  <Crown size={13} strokeWidth={2.4} fill="currentColor" aria-hidden="true" /> Premium
-                </span>
-                <h3 className="pb-h3"><Link href="/cursos">Cursos</Link></h3>
-                <p>
-                  {cursos.length > 0 ? `${cursos.length} cursos por módulos` : "Cursos por módulos"}, a tu ritmo, con examen
-                  en cada módulo y certificado al aprobar el final.
-                </p>
-                <span className="tf-ir" aria-hidden="true">Ver los cursos</span>
-              </li>
-            </ul>
+            <SiguePor guias={guiasPublicas.length} cursos={cursos.length} calculadora={calculadora.href ?? "/calculadora"} />
           </div>
         </section>
       </main>

@@ -100,6 +100,10 @@
 /* Módulos, lecciones y horas: abajo del todo, tras una línea. */
 .cat-curso-datos { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem 0.9rem; margin: auto 0 0; padding: 0.85rem 0 0; border-top: 1px solid #d9d6ea; list-style: none; color: #4b4863; font-size: 0.96rem; font-weight: 700; line-height: 1.25; white-space: nowrap; }
 .cat-curso-datos b { color: var(--cat-o); font-family: var(--letra-titular); font-size: 1.22rem; font-weight: 800; letter-spacing: -0.02em; }
+/* «Ver el temario»: dice que la tarjeta se abre. La flecha avanza al pasar por encima. */
+.cat-curso-ver { display: flex; align-items: center; gap: 0.4rem; margin: 0.9rem 0 0; color: var(--cat-o); font-size: 1.02rem; font-weight: 800; line-height: 1.2; }
+.cat-curso-ver svg { flex: none; transition: transform 0.15s; }
+.cat-curso:hover .cat-curso-ver svg { transform: translateX(4px); }
 .cat-curso .cat-curso-entrar { margin-top: 1rem; }
 
 /* La tarjeta de Premium, en tinta, en el hueco de la última fila. Mide su
@@ -125,9 +129,9 @@
 
 /* ── Cómo funciona ── Los pasos, `.pb-pasos`. */
 /* Las reglas de los exámenes, en una ficha lila bajo los pasos. */
-.cat-reglas { margin-top: clamp(1.8rem, 3.4cqi, 2.6rem); padding: 1.5rem 1.7rem; border-radius: 22px; background: #ebe7fb; }
-.cat-reglas b { color: #4735b5; white-space: nowrap; }
-.cat-reglas span { text-wrap: balance; }
+/* La cifra de un paso, bajo su texto. */
+.pb-pasos p:has(.cat-paso-dato) { display: flex; flex-direction: column; gap: 0.8rem; }
+.cat-paso-dato { align-self: flex-start; margin-top: auto; padding: 0.3rem 0.7rem; border-radius: 9px; background: #ebe7fb; color: #4735b5; font-size: 0.95rem; font-weight: 800; line-height: 1.3; }
 
 /* ── El certificado ── El texto y, al lado, lo que ve quien lo comprueba. */
 .cat-cert { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5.5cqi, 4.5rem); }
@@ -182,8 +186,6 @@
   .cat-hero .pb-h1 { font-size: clamp(1.7rem, 7.4cqi, 4.05rem); }
   .cat-hero::before { top: auto; right: -260px; bottom: -380px; }
   .cat-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cat-reglas { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; gap: 1.3rem 0; }
-  .cat-reglas li:nth-child(odd) { padding-left: 0; border-left: 0; }
 }
 @media (min-width: 720px) and (max-width: 799px) {
   /* En la tableta más estrecha, las tres cifras siguen cabiendo en su línea. */
@@ -213,11 +215,16 @@
   .cat-hero-acciones { flex-direction: column; align-items: stretch; margin-top: 1.4rem; }
   .cat-hero-acciones .tecla { width: 100%; }
   .cat-ficha { padding: 1.2rem 1.2rem 1.25rem; border-radius: 20px; }
-  .cat-ficha-rotulo { margin-bottom: 0.9rem; }
-  /* Los totales, más juntos: el catálogo empieza antes. */
-  .cat-cifras li { padding-block: 0.8rem; }
+  /* Los totales, en corto: cursos y lecciones en una fila y las horas debajo,
+     para que el catálogo empiece antes (27-12-2026). Módulos y exámenes ya
+     los cuenta cada tarjeta y la sección de cómo funciona. */
+  .cat-ficha-rotulo { display: none; }
+  .cat-cifras li { padding-block: 0 0.8rem; border-top: 0; }
+  .cat-cifras li:nth-child(even) { display: none; }
+  .cat-cifras li:nth-child(3) { padding-left: 1.2rem; border-right: 0; }
   .cat-cifras b { font-size: 2.1rem; }
-  .cat-horas { padding-top: 0.9rem; }
+  .cat-horas { padding-top: 0.8rem; }
+  .cat-curso-ver { grid-column: 1 / -1; margin-top: 0.8rem; }
   /* La parte en color de cada titular, en su línea: no se parte a medias. */
   .cat-cab .pb-color { display: block; }
   .cat-lista { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
@@ -238,12 +245,6 @@
   .cat-curso .cat-curso-entrar { padding-block: 14px; font-size: 1.02rem; }
   .cat-oferta-in { border-radius: 20px; }
   .cat-lista > .cat-oferta--vitrina { display: none; }
-  /* Las reglas, una por fila y con su línea: en dos columnas cada texto se
-     partía en tres y cuatro renglones. */
-  .cat-reglas { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0.5rem 1.2rem; border-radius: 20px; }
-  .cat-reglas li:nth-child(n) { grid-template-columns: 4.7rem minmax(0, 1fr); align-items: center; gap: 0.9rem; padding: 0.9rem 0; border-top: 1px solid #b9b1e4; border-left: 0; }
-  .cat-reglas li:first-child { border-top: 0; }
-  .cat-reglas b { font-size: 2rem; }
   .cat-muestra { border-radius: 20px; }
   .cat-muestra-ruta { display: none; }
   .cat-muestra-ok { font-size: 0.95rem; text-wrap: balance; }

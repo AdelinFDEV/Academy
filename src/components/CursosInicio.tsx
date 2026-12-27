@@ -1,3 +1,4 @@
+import { PREMIUM_PRICE_EUR, precioEur } from "@/lib/stripe";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -91,7 +92,7 @@ export default function CursosInicio({ cursos, premium = false }: { cursos: Curs
           <p className="ci-aviso">
             {premium
               ? <>Entran todos en tu Premium: <strong>empieza el que quieras.</strong></>
-              : <>Todos los cursos entran en la suscripción Premium, <strong>sin pagos adicionales.</strong></>}
+              : <>Todos los cursos entran en Premium por <strong>{precioEur(PREMIUM_PRICE_EUR)} al mes, sin pagos adicionales.</strong></>}
           </p>
           <Tecla href="/cursos" color="amarillo" className="ci-tecla">
             Ver los {cursos.length} cursos <ArrowRight size={18} strokeWidth={3} aria-hidden="true" />

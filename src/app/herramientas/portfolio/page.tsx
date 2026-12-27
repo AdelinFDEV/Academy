@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import SiteNav from "@/components/SiteNav";
 import Footer from "@/components/Footer";
 import Tecla, { type TamanoTecla } from "@/components/cuaderno/Tecla";
+import BarraCompra from "@/components/pub/BarraCompra";
 import BotonPremium from "@/components/pub/BotonPremium";
 import TarjetaPremium from "@/components/TarjetaPremium";
 import { formatoES } from "@/lib/formato";
@@ -182,7 +183,7 @@ function Compra({ premium, tamano = "normal", nota = false }: {
     );
   }
   return (
-    <div className="pb-compra">
+    <div className="pb-compra" data-compra>
       <BotonPremium tamano={tamano} />
       <p className="pb-precio">
         <strong>{PRECIO}</strong> <span>al mes</span>
@@ -265,17 +266,24 @@ export default async function FichaPortfolioPage() {
                   <span className="ht-linea pb-color">mi cartera real,</span>{" "}
                   <span className="ht-linea pb-color">posición a posición</span>
                 </h1>
+                {/* Una frase y tres marcas, como en la ficha del diario (27-12-2026). */}
                 <p className="pb-lead">
-                  Qué compro, a qué precio entro y cuánto lleva cada moneda, con precios de mercado. Mi cartera
-                  en <Link href="/glosario/spot" className="pb-enlace">spot</Link> y
-                  mi <Link href="/glosario/dca" className="pb-enlace">DCA</Link> de Bitcoin. También lo que va en
-                  pérdidas.
+                  Mi cartera real de criptomonedas: qué compro, a qué precio entro y cómo va cada moneda.
                 </p>
+                <ul className="pb-checks ht-checks">
+                  <li>
+                    Mi cartera en <Link href="/glosario/spot" className="pb-enlace">spot</Link> y
+                    mi <Link href="/glosario/dca" className="pb-enlace">DCA</Link> de Bitcoin, cada una por su lado
+                  </li>
+                  <li>Cada posición, con su precio de entrada y su rentabilidad</li>
+                  <li>También lo que va en pérdidas</li>
+                </ul>
 
                 <Compra premium={isPremium} tamano="grande" nota />
 
                 {/* Solo para quien no ha entrado: la puerta de quien ya paga y,
-                    para quien no se decide, la cuenta gratis. */}
+                    para quien no se decide, las muestras de más abajo (una
+                    cuenta gratis no abre el portfolio, 27-12-2026). */}
                 {!user && (
                   <ul className="pb-otras">
                     <li>
@@ -283,8 +291,8 @@ export default async function FichaPortfolioPage() {
                       <Link href={`/login?next=${encodeURIComponent(ABRIR)}`} className="pb-enlace">Inicia sesión</Link>
                     </li>
                     <li>
-                      ¿Aún no te decides?{" "}
-                      <Link href="/register" className="pb-enlace">Crea tu cuenta gratis</Link>
+                      ¿Dudas?{" "}
+                      <a href="#pa-dentro" className="pb-enlace">Míralo por dentro<span className="pb-flecha" aria-hidden="true">↓</span></a>
                     </li>
                   </ul>
                 )}
@@ -417,17 +425,6 @@ export default async function FichaPortfolioPage() {
                     {resumen && <> La tabla de verdad tiene hoy {resumen.posiciones} {resumen.posiciones === 1 ? "posición" : "posiciones"}.</>}
                   </figcaption>
                 </figure>
-
-                <ul className="ht-filas">
-                  <li>
-                    <b>De un vistazo:</b> valor, <Link href="/glosario/pnl" className="pb-enlace">P&amp;L</Link> y
-                    rentabilidad de la cartera.
-                  </li>
-                  <li><b>Destacadas:</b> la mejor posición, la peor y la que más pesa.</li>
-                  <li><b>Reparto:</b> cuánto pesa cada moneda en el total.</li>
-                  <li><b>Posiciones:</b> una a una, ordenadas por peso o por P&amp;L.</li>
-                  <li><b>Movimientos:</b> cada compra y cada venta, con fecha y precio.</li>
-                </ul>
               </article>
 
               {/* ── DCA ── */}
@@ -485,17 +482,6 @@ export default async function FichaPortfolioPage() {
                     )}
                   </figcaption>
                 </figure>
-
-                <ul className="ht-filas">
-                  <li><b>Rentabilidad:</b> la del DCA entero, y el bitcoin acumulado.</li>
-                  <li>
-                    <b><Link href="/glosario/precio-medio-de-compra" className="pb-enlace">Precio medio</Link>:</b> el
-                    de compra, frente al precio de hoy.
-                  </li>
-                  <li><b>Ritmo:</b> cada cuánto compro y cuánto, de media.</li>
-                  <li><b>Gráfico:</b> cada compra, en verde o en rojo según vaya hoy.</li>
-                  <li><b>Histórico:</b> todas las compras, con fecha, importe y precio.</li>
-                </ul>
               </article>
             </div>
 
@@ -636,15 +622,25 @@ export default async function FichaPortfolioPage() {
             es una <section> con su titular: la franja es solo el fondo. ── */}
         <div className="pb-franja pb-franja--lila">
           <div className="pb-in">
-            <TarjetaPremium
-              aqui="portfolio"
-              esPremium={isPremium}
-              conSesion={!!user}
-              accionPremium={<Tecla href={ABRIR} color="amarillo" tamano="grande" ancho>Abrir el portfolio</Tecla>}
-            />
+            <div data-compra>
+              <TarjetaPremium
+                aqui="portfolio"
+                esPremium={isPremium}
+                conSesion={!!user}
+                accionPremium={<Tecla href={ABRIR} color="amarillo" tamano="grande" ancho>Abrir el portfolio</Tecla>}
+              />
+            </div>
           </div>
         </div>
       </main>
+
+      {/* La barra de compra del móvil: la ficha mide unas diez pantallas. */}
+      {!isPremium && (
+        <BarraCompra>
+          <p className="pb-barra-precio"><strong>{PRECIO}</strong> al mes<small>Sin permanencia</small></p>
+          <BotonPremium />
+        </BarraCompra>
+      )}
 
       <Footer />
     </div>

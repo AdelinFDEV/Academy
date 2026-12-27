@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, Crown, Lock } from "lucide-react";
+import { ArrowDown, Check, Crown, Lock } from "lucide-react";
 import { PASOS } from "@/components/aula/ComoFunciona";
 import Tecla from "@/components/cuaderno/Tecla";
 import SiteNav from "@/components/SiteNav";
@@ -8,7 +8,9 @@ import Footer from "@/components/Footer";
 import BotonPremium from "@/components/pub/BotonPremium";
 import TarjetaPremium from "@/components/TarjetaPremium";
 import { cursoPorSlug, cursosPublicados, datosAlumno, duracion, sesionActual, type CursoCompleto, type CursoResumen, type NivelCurso, type Sesion } from "@/lib/cursos";
-import { ESPERA_TRAS_SUSPENSO_MS, estadoCurso, fechaLarga, formatoNota, NOTA_MINIMA_FINAL, notaCertificado, PESO_FINAL, PESO_MODULOS } from "@/lib/cursos-progreso";
+import { estadoCurso, fechaLarga, formatoNota, notaCertificado, PESO_FINAL, PESO_MODULOS } from "@/lib/cursos-progreso";
+import { INSTAGRAM_DM_URL } from "@/lib/contacto";
+import { PREGUNTAS_FRECUENTES } from "@/lib/preguntas-frecuentes";
 import { SITE_URL } from "@/lib/site";
 import { PREMIUM_PRICE_EUR, precioEur } from "@/lib/stripe";
 import TarjetaCurso, { type Avance } from "./TarjetaCurso";
@@ -64,6 +66,26 @@ const PRECIO = precioEur(PREMIUM_PRICE_EUR);
 
 /** El que va segundo en /cursos, tras el más reciente (19-11-2026, pedido por el admin). */
 const SEGUNDO = "analisis-tecnico-sin-humo";
+/** El curso que lleva «Empieza por aquí»: el básico que parte de cero (27-12-2026). */
+const PARA_EMPEZAR = "bitcoin-y-dca";
+
+/**
+ * Las dudas antes de pagar, en la página de los cursos: las dos propias de un
+ * curso y, de la fuente única (preguntas-frecuentes.ts), las de la suscripción
+ * que les tocan. Lo que responden está en PASOS y en el nivel de cada curso.
+ */
+const DE_PREMIUM = ["¿Los cursos se pagan aparte?", "Si cancelo, ¿pierdo mis certificados?", "¿Puedo cancelar cuando quiera?", "¿El precio me subirá más adelante?"];
+const PREGUNTAS = [
+  {
+    q: "¿Necesito saber algo antes de empezar?",
+    a: "Para los de nivel básico, no: parten de cero. Los de nivel intermedio van más a fondo: si llegas de cero, empieza por uno básico. Cada tarjeta dice su nivel, y la ficha de cada curso enseña el temario completo antes de suscribirte.",
+  },
+  {
+    q: "¿Qué pasa si suspendo un examen?",
+    a: "Nada grave: te dice qué lecciones repasar y lo repites a las 24 horas. No hay un máximo de intentos.",
+  },
+  ...DE_PREMIUM.flatMap((q) => PREGUNTAS_FRECUENTES.filter((f) => f.q === q)),
+];
 
 const NIVELES: NivelCurso[] = ["básico", "intermedio", "avanzado"];
 
@@ -139,13 +161,14 @@ export default async function CursosPage() {
   const modulos = publicados.flatMap((c) => c.modulos);
   const preguntasModulo = unico(modulos.map((m) => m.preguntas_examen));
   const preguntasFinal = unico(publicados.map((c) => c.curso.preguntas_final));
-  const notaParaAprobar = unico([...modulos.map((m) => m.nota_minima), NOTA_MINIMA_FINAL]);
-  const reglas = [
-    preguntasModulo !== null && { valor: nf(preguntasModulo), etiqueta: "preguntas en el examen de cada módulo" },
-    preguntasFinal !== null && { valor: nf(preguntasFinal), etiqueta: "preguntas en el examen final" },
-    notaParaAprobar !== null && { valor: formatoNota(notaParaAprobar), etiqueta: "sobre 10, la nota para aprobar" },
-    { valor: `${ESPERA_TRAS_SUSPENSO_MS / 3_600_000} h`, etiqueta: "de espera para repetir un examen suspendido" },
-  ].filter((r): r is { valor: string; etiqueta: string } => !!r);
+  // La cifra de cada paso: va dentro del paso que la explica (27-12-2026; antes
+  // había una caja aparte que repetía la nota y la espera, ya dichas en el texto).
+  const datoDelPaso: (string | null)[] = [
+    null,
+    null,
+    preguntasModulo !== null ? `${nf(preguntasModulo)} preguntas por examen` : null,
+    preguntasFinal !== null ? `${nf(preguntasFinal)} preguntas en el final` : null,
+  ];
 
   // La muestra del certificado: las notas se calculan con la fórmula de verdad.
   const pesoModulos = Math.round(PESO_MODULOS * 100);
@@ -198,8 +221,11 @@ export default async function CursosPage() {
                     <>
                       <div className="cat-hero-acciones">
                         <BotonPremium tamano="grande" />
-                        {/* La cuenta gratis, de segunda opción y solo para quien no ha entrado. */}
-                        {!sesion && <Tecla href="/register?next=/cursos" color="blanca" tamano="grande">Crear cuenta gratis</Tecla>}
+                        {/* La segunda opción baja al catálogo: una cuenta gratis no abre
+                            ningún curso, y ofrecerla aquí distraía de la compra (27-12-2026). */}
+                        <Tecla href="#catalogo" color="blanca" tamano="grande">
+                          {total === 1 ? "Ver el curso" : `Ver los ${nf(total)} cursos`} <ArrowDown size={18} strokeWidth={2.6} aria-hidden="true" />
+                        </Tecla>
                       </div>
                       <p className="cat-hero-pie">
                         <strong>{PRECIO} al mes, sin permanencia.</strong>{" "}
@@ -292,6 +318,7 @@ export default async function CursosPage() {
                       curso={t.curso}
                       resumen={t.cifras}
                       reciente={t.curso.slug === slugReciente}
+                      paraEmpezar={t.curso.slug === PARA_EMPEZAR}
                       esPremium={esPremium}
                       avance={t.avance}
                     />
@@ -351,15 +378,13 @@ export default async function CursosPage() {
                   <li key={p.titulo}>
                     <span className="pb-paso-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                     <h3 className="pb-paso-titulo">{p.titulo}</h3>
-                    <p>{p.texto}</p>
+                    <p>
+                      {p.texto}
+                      {datoDelPaso[i] && <strong className="cat-paso-dato">{datoDelPaso[i]}</strong>}
+                    </p>
                   </li>
                 ))}
               </ol>
-              <ul className="pb-cifras cat-reglas" aria-label="Los exámenes, en cifras">
-                {reglas.map((r) => (
-                  <li key={r.etiqueta}><b>{r.valor}</b> <span>{r.etiqueta}</span></li>
-                ))}
-              </ul>
             </div>
           </section>
 
@@ -421,6 +446,33 @@ export default async function CursosPage() {
               </div>
             </div>
           </section>
+
+          {/* ── Las dudas antes de pagar: solo para quien aún no es Premium ── */}
+          {!esPremium && (
+            <section className="pb-franja" aria-labelledby="cat-faq">
+              <div className="pb-in">
+                <div className="pb-preguntas">
+                  <div className="pb-preguntas-lado">
+                    <h2 id="cat-faq" className="pb-h2">Preguntas <span className="pb-color">frecuentes</span></h2>
+                    <p className="pb-suave">Lo que conviene saber antes de suscribirte.</p>
+                    <p>
+                      <a href={INSTAGRAM_DM_URL} target="_blank" rel="noopener noreferrer" className="pb-enlace">
+                        ¿No está tu duda? Escríbeme por Instagram
+                      </a>
+                    </p>
+                  </div>
+                  <div className="pb-faq">
+                    {PREGUNTAS.map((f) => (
+                      <details key={f.q}>
+                        <summary>{f.q}</summary>
+                        <p>{f.a}</p>
+                      </details>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
 
           {/* ── El cierre: solo para quien aún no tiene los cursos ── */}
           {!esPremium && (

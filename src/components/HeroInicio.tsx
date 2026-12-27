@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Crown } from "lucide-react";
+import { Check, Crown } from "lucide-react";
 import BotonGoogle from "@/components/BotonGoogle";
 import Tecla from "@/components/cuaderno/Tecla";
 import { detalleDe, herramienta } from "@/lib/herramientas";
@@ -80,7 +80,7 @@ export default function HeroInicio({ guias, terminos, cursos, horas, foro }: {
       id: "diario",
       tono: "azul",
       nombre: herramienta("diario").label,
-      linea: "Diez estadísticas de cómo operas",
+      linea: "Mira dónde fallas al operar",
       href: detalleDe(herramienta("diario")),
       pegatina: "/cuaderno/diario-pegatina.webp",
       etiqueta: "premium",
@@ -90,7 +90,7 @@ export default function HeroInicio({ guias, terminos, cursos, horas, foro }: {
           id: "foro",
           tono: "coral",
           nombre: "Foro",
-          linea: "Resuelve tus dudas",
+          linea: "Pregunta y te responden",
           href: "/foro",
           pegatina: "/cuaderno/burbujas-pegatina.webp",
           etiqueta: "Leerlo es gratis",
@@ -127,13 +127,19 @@ export default function HeroInicio({ guias, terminos, cursos, horas, foro }: {
           </p>
 
           {/* El registro, en el propio hero: con Google no hay formulario,
-              captcha ni correo de confirmación. */}
+              captcha ni correo de confirmación. Las dos teclas, con su color:
+              sin la naranja la columna se quedaba sosa (27-12-2026). */}
           <div className="hi-acciones">
             <BotonGoogle />
             <Tecla href="/register" ancho className="hi-cta">Crear cuenta con mi correo</Tecla>
           </div>
+          {/* Lo que da la cuenta gratis, en dos marcas. */}
+          <ul className="hi-ventajas">
+            <li><Check size={16} strokeWidth={3.4} aria-hidden="true" />Gratis y sin tarjeta</li>
+            <li><Check size={16} strokeWidth={3.4} aria-hidden="true" />Guarda guías y suma logros</li>
+          </ul>
           <p className="hi-pie">
-            Gratis y sin tarjeta. ¿Ya tienes cuenta? <Link href="/login">Entrar</Link>
+            ¿Ya tienes cuenta? <Link href="/login">Entrar</Link>
           </p>
         </div>
 
@@ -161,31 +167,25 @@ export default function HeroInicio({ guias, terminos, cursos, horas, foro }: {
       </div>
 
       {/* Lo que se usa sin cuenta: tres columnas en una franja al pie del hero
-          (boceto elegido por el admin el 24-12-2026). Solo informa: ni se
-          pulsa ni se selecciona, para no competir con el registro. Los iconos,
-          a color y con volumen, son de Fluent (Microsoft, licencia MIT). */}
+          (boceto elegido por el admin el 24-12-2026). Cada una lleva a su
+          página (27-12-2026: parecían enlaces y no lo eran). Los iconos, a
+          color y con volumen, son de Fluent (Microsoft, licencia MIT). */}
       <ul className="hi-gratis" aria-label="Gratis y sin registro">
-        <li>
-          <Image src="/iconos/guias.svg" alt="" width={48} height={48} unoptimized draggable={false} />
-          <span>
-            <strong>{guias} guías interactivas</strong>
-            <small>Cada criptomoneda, a fondo</small>
-          </span>
-        </li>
-        <li>
-          <Image src="/iconos/terminos.svg" alt="" width={48} height={48} unoptimized draggable={false} />
-          <span>
-            <strong>{terminos} términos explicados</strong>
-            <small>Sin tecnicismos y al grano</small>
-          </span>
-        </li>
-        <li>
-          <Image src="/iconos/calculadora.svg" alt="" width={48} height={48} unoptimized draggable={false} />
-          <span>
-            <strong>Calculadora de precio</strong>
-            <small>¿Puede llegar a ese precio?</small>
-          </span>
-        </li>
+        {[
+          { href: "/guias", icono: "guias", titulo: `${guias} guías interactivas`, linea: "Cada criptomoneda, a fondo" },
+          { href: "/glosario", icono: "terminos", titulo: `${terminos} términos explicados`, linea: "Sin tecnicismos y al grano" },
+          { href: detalleDe(herramienta("prediccion")), icono: "calculadora", titulo: "Calculadora de precio", linea: "¿Puede llegar a ese precio?" },
+        ].map((g) => (
+          <li key={g.href}>
+            <Link href={g.href}>
+              <Image src={`/iconos/${g.icono}.svg`} alt="" width={48} height={48} unoptimized draggable={false} />
+              <span>
+                <strong>{g.titulo}</strong>
+                <small>{g.linea}</small>
+              </span>
+            </Link>
+          </li>
+        ))}
       </ul>
     </section>
   );

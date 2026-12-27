@@ -130,23 +130,13 @@
 .gu-guia-titulo a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
 .pb-main .gu-guia-titulo a:focus-visible { outline: 0; }
 .gu-guia-frase { margin: 0 0 1.1rem; color: #4b4863; font-size: 1.02rem; line-height: 1.42; text-wrap: pretty; }
-/* Las secciones y el logro de su quiz: abajo del todo, tras una línea. */
+/* Las secciones y «Leer la guía»: abajo del todo, tras una línea. */
 .gu-guia-pie { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: auto 0 0; padding: 0.8rem 0 0; border-top: 1px solid #d9d6ea; list-style: none; color: #4b4863; font-size: 0.96rem; font-weight: 700; line-height: 1.25; }
 .gu-guia-pie li { flex: none; white-space: nowrap; }
 .gu-guia-pie b { color: var(--cielo-o); font-family: var(--letra-titular); font-size: 1.22rem; font-weight: 800; letter-spacing: -0.02em; }
-/* El nombre del logro se lee siempre entero: si un día llega uno que no entra
-   en su sitio, se parte en dos líneas; nunca se corta con puntos suspensivos. */
-.gu-guia-pie .gu-guia-logro { display: flex; flex: 0 1 auto; align-items: center; gap: 0.4rem; min-width: 0; text-align: right; text-wrap: balance; white-space: normal; }
-.gu-guia-logro svg { flex: none; color: var(--cielo-o); }
-/* En una tarjeta estrecha (el portátil pequeño, la tableta en vertical), uno
-   sobre otro en TODAS: el logro más largo, «Maestro del Libro de Órdenes», no
-   entra al lado de las secciones, y un pie de dos líneas en una tarjeta sí y
-   en la de al lado no descabalaba la fila. Con las tres columnas a su ancho
-   completo (378 px) entra, y van en una línea. */
-@container (max-width: 376px) {
-  .gu-guia-pie { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
-  .gu-guia-pie .gu-guia-logro { text-align: left; }
-}
+.gu-guia-pie .gu-guia-ver { display: flex; align-items: center; gap: 0.35rem; color: var(--cielo-o); font-size: 1.02rem; font-weight: 800; }
+.gu-guia-ver svg { flex: none; transition: transform 0.15s; }
+.gu-guia:hover .gu-guia-ver svg { transform: translateX(4px); }
 
 /* La cuenta gratis, en tinta, en el hueco de la última fila (solo para quien
    no ha entrado). Mide su propio ancho: en una casilla va en columna y, si
@@ -277,14 +267,9 @@
   .gu-h1 { font-size: min(4.3rem, 11.5cqi); }
   .gu-h1-corte { display: block; }
   .gu-hero-cuenta { margin-top: 1.3rem; padding-top: 1.1rem; }
-  /* La ficha, en corto: los dos totales y su nota. Las guías por nivel están
-     justo debajo, en los botones del listado: aquí alargaban el hero una
-     pantalla y lo primero tiene que ser elegir. */
-  .gu-ficha { padding: 1.2rem 1.2rem 1.25rem; border-radius: 20px; }
-  .gu-ficha-sub, .gu-niveles { display: none; }
-  .gu-cifras li { padding: 0.85rem 0 0.85rem 1.1rem; }
-  .gu-cifras li:first-child { padding: 0.85rem 0.9rem 0.85rem 0; }
-  .gu-ficha-pie { margin-top: 0; padding-top: 0.9rem; border-top: 0; }
+  /* La ficha de las cifras, fuera (27-12-2026): ocupaba media pantalla antes
+     de la primera guía, y lo que cuenta ya lo dicen el titular y los filtros. */
+  .gu-ficha { display: none; }
 
   /* La parte en color del titular, en su línea: no se parte a medias. */
   .gu-listado .pb-h2 .pb-color { display: block; }
@@ -306,7 +291,7 @@
      tres líneas acababan en una palabra suelta («…por qué mueve el / USDT»). */
   .gu-guia-titulo { grid-row: 2; grid-column: 2; align-self: start; margin: 0; font-size: 1.22rem; }
   .gu-guia-frase { grid-column: 1 / -1; margin: 0.75rem 0 0; }
-  /* Las secciones y el logro se ven al abrir la guía: aquí alargaban la lista. */
+  /* Las secciones se ven al abrir la guía: aquí alargaban la lista. */
   .gu-guia-pie { display: none; }
   /* En una columna no hay huecos que ocupar: la cuenta cierra la página que
      no llega a llenarse (la última, o un nivel con pocas guías), que si no se

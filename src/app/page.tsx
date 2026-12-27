@@ -8,6 +8,7 @@ import ForoEnPortada from "@/components/foro/ForoEnPortada";
 import HeroInicio from "@/components/HeroInicio";
 import HeroSesion from "@/components/HeroSesion";
 import GuiasInicio from "@/components/GuiasInicio";
+import TarjetaPremium from "@/components/TarjetaPremium";
 import { foroALaVista } from "@/lib/foro/permisos";
 import YouTubeLatestSection from "@/components/YouTubeLatestSection";
 import { resumenPortfolioPublico } from "@/lib/portfolio-publico";
@@ -59,7 +60,7 @@ export default async function HomePage() {
       {/* ── Nav ── */}
       <SiteNav user={!!user} isPremium={isPremium} userName={userName} isAdmin={isAdmin} />
 
-      {/* El orden de las secciones: hero, guías, cursos, foro y, la última,
+      {/* El orden de las secciones: hero, guías, cursos, foro, Premium y, la última,
           YouTube. Con sesión cambia el hero, que enseña lo suyo; lo demás es
           igual para todos. El hero lleva siempre el único <h1>. */}
       {user ? (
@@ -86,6 +87,17 @@ export default async function HomePage() {
       {/* ── Lo último del foro ──
           Solo sale si el foro existe para quien mira y hay preguntas. */}
       <ForoEnPortada conSesion={!!user} />
+
+      {/* ── El cierre de Premium: lo que incluye, el precio y el botón ──
+          Va tras el foro, que es una de las cuatro piezas que vende, y antes de
+          YouTube, que saca de la web (27-12-2026). Solo para quien aún no es Premium. */}
+      {!isPremium && (
+        <div className="pb-franja pb-franja--lila">
+          <div className="pb-in">
+            <TarjetaPremium conSesion={!!user} />
+          </div>
+        </div>
+      )}
 
       {/* ── Los últimos vídeos del canal: la última sección ──
           Va a youtube.com (lento y fuera de nuestro control), así que se

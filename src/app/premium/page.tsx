@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { CreditCard, Crown, ShieldCheck, Zap } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
@@ -7,6 +8,7 @@ import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
 import Tecla from "@/components/cuaderno/Tecla";
+import BarraCompra from "@/components/pub/BarraCompra";
 import BotonPremium from "@/components/pub/BotonPremium";
 import PortadaCurso from "@/app/cursos/PortadaCurso";
 import { BREAKDOWNS, MILESTONES } from "@/components/trading/tjStats";
@@ -125,7 +127,7 @@ function Marca({ si }: { si: boolean }) {
  * algo más (las portadas de los cursos): a la derecha en el ordenador y, en el
  * móvil, tras las cifras, que es donde va en el HTML.
  */
-function Pieza({ id, tono, nombre, lema, datos, filas, accion, lado }: {
+function Pieza({ id, tono, nombre, lema, datos, filas, accion, lado, pegatina }: {
   id: string;
   tono: "cursos" | "portfolio" | "diario" | "foro";
   nombre: string;
@@ -135,9 +137,12 @@ function Pieza({ id, tono, nombre, lema, datos, filas, accion, lado }: {
   filas: ReactNode[];
   accion: ReactNode;
   lado?: ReactNode;
+  /** Su dibujo, el mismo que en el hero de la portada: va en la esquina. */
+  pegatina?: string;
 }) {
   return (
-    <article id={id} className={`pm-pieza pm-pieza--${tono}${lado ? " pm-pieza--ancha" : ""}`}>
+    <article id={id} className={`pm-pieza pm-pieza--${tono}${lado ? " pm-pieza--ancha" : ""}${pegatina ? " pm-pieza--dibujo" : ""}`}>
+      {pegatina && <Image src={pegatina} alt="" width={200} height={200} className="pm-pieza-pegatina" draggable={false} />}
       <header className="pm-pieza-cab">
         <h3 className="pm-pieza-nombre">{nombre}</h3>
         <p>{lema}</p>
@@ -290,23 +295,22 @@ export default async function PremiumPage() {
                   <p className="pb-sello">
                     <Crown size={14} strokeWidth={2.4} fill="currentColor" aria-hidden="true" /> Un solo plan
                   </p>
-                  {/* Tres líneas fijas: cada una entra entera en su columna (premium.css). */}
+                  {/* Dos líneas fijas: cada una entra entera en su columna (premium.css). */}
                   <h1 id="pm-titulo" className="pb-h1 pm-titulo">
                     <span className="pm-linea">AdelinBTC Premium:</span>{" "}
-                    <span className="pm-linea pb-color">opera con método,</span>{" "}
-                    <span className="pm-linea pb-color">aprende con certificado</span>
+                    <span className="pm-linea pb-color">deja de operar a ciegas</span>
                   </h1>
                   {/* Que es un solo plan ya lo dicen el sello y el titular de
                       la sección siguiente: aquí, lo que se paga y lo que se
                       tiene a cambio. */}
                   <p className="pb-lead">
-                    Todo lo de pago de la academia, sin niveles ni extras. Pagas un mes y tienes todo ese mes.
+                    Aprende con cursos, mira cómo gestiono mi cartera real y mide cada operación tuya. Un solo plan, sin permanencia.
                   </p>
                 </div>
 
                 {/* El plan: el precio en grande, el botón y las garantías. En
                     el móvil va justo debajo del texto, antes de la lista. */}
-                <aside className="pm-plan" aria-label="El precio de Premium">
+                <aside className="pm-plan" aria-label="El precio de Premium" data-compra>
                   <p className="pm-plan-cab">Todo incluido, por</p>
                   <p className="pm-plan-precio">
                     <strong>{PRECIO}</strong> <span>al mes</span>
@@ -318,11 +322,12 @@ export default async function PremiumPage() {
                   <Garantias />
                   {/* Solo para quien no ha entrado: la puerta de quien ya tiene
                       cuenta (vuelve solo al pago) y, para quien no se decide,
-                      la cuenta gratis. */}
+                      la comparación de más abajo, donde sí está la cuenta gratis
+                      (aquí era una salida dentro de la caja del precio, 27-12-2026). */}
                   {!user && (
                     <ul className="pm-otras">
                       <li>¿Ya tienes cuenta? <Link href="/login?next=/api/checkout">Inicia sesión</Link></li>
-                      <li>¿Aún no te decides? <Link href="/register?next=/premium">Crea tu cuenta gratis</Link></li>
+                      <li>¿Aún no te decides? <a href="#pm-compara">Compara gratis y Premium<span className="pb-flecha" aria-hidden="true">↓</span></a></li>
                     </ul>
                   )}
                 </aside>
@@ -395,6 +400,7 @@ export default async function PremiumPage() {
                 <div className={`pm-trio${foroAbierto ? "" : " pm-trio--dos"}`}>
                   <Pieza
                     id="portfolio"
+                    pegatina="/cuaderno/portfolio-pegatina.webp"
                     tono="portfolio"
                     nombre={PORTFOLIO.label}
                     lema="Mi cartera real, posición a posición. También lo que va en pérdidas."
@@ -419,20 +425,24 @@ export default async function PremiumPage() {
 
                   <Pieza
                     id="diario"
+                    pegatina="/cuaderno/diario-pegatina.webp"
                     tono="diario"
                     nombre={DIARIO.label}
                     lema="Tú apuntas cada operación; el diario hace las cuentas."
                     datos={
-                      <ul className="pb-cifras">
-                        <li><b>{nf(HITOS)}</b><span>hitos con niveles</span></li>
-                        <li><b>{nf(DESGLOSES)}</b><span>desgloses de tu resultado</span></li>
+                      /* Lo que calcula, por su nombre: «17 hitos con niveles» no
+                         le decía nada a quien aún no lo ha abierto (27-12-2026). */
+                      <ul className="pm-temas" aria-label="Lo que calcula el diario">
+                        {["Acierto", "Profit factor", "Esperanza", "Drawdown", "Rachas", "Curva de capital", "Calendario"].map((c) => (
+                          <li key={c}><span>{c}</span></li>
+                        ))}
                       </ul>
                     }
                     filas={[
-                      <><b>Tus cifras, al día:</b> acierto, profit factor, esperanza y drawdown.</>,
-                      <><b>Calendario y curva de capital</b>, y tu resultado por par, estrategia, dirección, día y hora.</>,
+                      <><b>Tus cifras, al día:</b> se calculan solas con cada operación que apuntas.</>,
+                      <><b>Tu resultado, por {DESGLOSES} lados:</b> par, estrategia, dirección, día y hora.</>,
                       <><b>Tu ánimo de cada día</b>, cruzado con tus resultados.</>,
-                      <><b>Privado:</b> solo lo ves tú.</>,
+                      <><b>{nf(HITOS)} hitos con niveles</b>, que premian cómo operas antes que cuánto ganas. Y privado: solo lo ves tú.</>,
                     ]}
                     accion={<Tecla href={DIARIO.paginaPublica ?? "/herramientas/diario"} color="blanca">Ver cómo es por dentro</Tecla>}
                   />
@@ -440,6 +450,7 @@ export default async function PremiumPage() {
                   {foroAbierto && (
                     <Pieza
                       id="foro"
+                      pegatina="/cuaderno/burbujas-pegatina.webp"
                       tono="foro"
                       nombre="Foro"
                       lema="Pregunta lo que no te ha quedado claro, y ayuda a quien viene detrás."
@@ -527,7 +538,7 @@ export default async function PremiumPage() {
 
                 {/* Las dos puertas, bajo sus columnas: la llamada de mitad de
                     página. A quien ya ha entrado no se le pide registrarse. */}
-                <div className="pm-puertas">
+                <div className="pm-puertas" data-compra>
                   <p className="pm-puertas-texto">
                     {user
                       ? "La cuenta gratis ya la tienes. Lo de Premium se abre en cuanto se confirma el pago."
@@ -604,7 +615,7 @@ export default async function PremiumPage() {
                     {todo} Si no te convence, te das de baja desde tu perfil.
                   </p>
                 </div>
-                <div className="pm-cierre-accion">
+                <div className="pm-cierre-accion" data-compra>
                   <BotonPremium tamano="grande" ancho />
                   <Garantias />
                   {!user && (
@@ -628,6 +639,14 @@ export default async function PremiumPage() {
           </div>
         )}
       </main>
+
+      {/* La barra de compra del móvil: la página mide unas doce pantallas. */}
+      {!isPremium && (
+        <BarraCompra>
+          <p className="pb-barra-precio"><strong>{PRECIO}</strong> al mes<small>Todo incluido</small></p>
+          <BotonPremium />
+        </BarraCompra>
+      )}
 
       <Footer />
     </div>

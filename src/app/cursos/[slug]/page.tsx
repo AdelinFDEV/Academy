@@ -10,6 +10,8 @@ import { CURSO_SEO } from "@/lib/cursos-seo";
 import FichaCurso from "./FichaCurso";
 import "@/components/pub/pub.css";
 import "../cursos.css";
+// Las tarjetas de «otros cursos» son las del catálogo.
+import "../catalogo.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -65,7 +67,11 @@ export default async function FichaCursoPage({ params }: Props) {
   const { curso, modulos } = c;
   // Cuántos cursos entran en la suscripción: la ficha lo dice junto al precio.
   // Si el catálogo no responde llega vacío, y la ficha lo calla.
-  const totalCursos = (await cursosPublicados()).length;
+  const publicados = await cursosPublicados();
+  const totalCursos = publicados.length;
+  // Los tres que siguen a este en el catálogo, dando la vuelta al llegar al final.
+  const aqui = publicados.findIndex((p) => p.slug === slug);
+  const otros = [...publicados.slice(aqui + 1), ...publicados.slice(0, Math.max(aqui, 0))].filter((p) => p.slug !== slug).slice(0, 3);
 
   return (
     <>
@@ -104,7 +110,7 @@ export default async function FichaCursoPage({ params }: Props) {
           },
         ]}
       />
-      <FichaCurso c={c} sesion={sesion} alumno={alumno} progreso={progreso} seo={CURSO_SEO[slug]} totalCursos={totalCursos} />
+      <FichaCurso c={c} sesion={sesion} alumno={alumno} progreso={progreso} seo={CURSO_SEO[slug]} totalCursos={totalCursos} otros={otros} />
     </>
   );
 }

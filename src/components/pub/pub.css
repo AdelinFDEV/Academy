@@ -227,12 +227,67 @@
   .pb-paso-titulo { margin-top: 0.2rem; }
   .pb-pasos p { grid-column: 2; }
   .pb-paginas { gap: 0.6rem 0.8rem; padding-top: 1.3rem; }
-  /* Los números, en su fila; debajo, «anterior» y «siguiente» a medias. */
+  /* Los números, en su fila. */
   .pb-pag-numeros { order: -1; flex: 1 1 100%; flex-wrap: wrap; justify-content: center; }
-  .pb-pag--paso { flex: 1; height: 48px; }
+  /* Con los números ya se pasa de página: «Anterior» y «Siguiente» sobraban
+     y ocupaban una fila entera (27-12-2026). */
+  .pb-pag--paso { display: none; }
 }
 
 /* En los monitores grandes crece igual que la portada (hero-inicio.css). */
 @media (min-width: 1600px) and (min-height: 920px) { .pb-in { zoom: 1.14; } }
 @media (min-width: 1900px) and (min-height: 1040px) { .pb-in { zoom: 1.28; } }
 @media (min-width: 2400px) and (min-height: 1250px) { .pb-in { zoom: 1.55; } }
+
+/* ── «Ahora, a fondo» (SiguePor.tsx) ── Tres tarjetas de color con su dibujo:
+   por dónde seguir al acabar en el diccionario. */
+.pb-sigue { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+.pb-sigue-pieza { --ps-c: var(--cielo-o); position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; min-height: 15rem; overflow: hidden; padding: 1.4rem 1.5rem 1.5rem; border-radius: 22px; background: var(--ps-c); color: #fff; transition: translate 0.2s, box-shadow 0.2s; }
+.pb-sigue-pieza--calculadora { --ps-c: var(--naranja-o); }
+.pb-sigue-pieza--cursos { --ps-c: var(--lila-o); }
+/* La mancha de la esquina, bajo el dibujo. */
+.pb-sigue-pieza::before { content: ""; position: absolute; z-index: -1; top: -70px; right: -60px; width: 230px; height: 230px; border-radius: 50%; background: color-mix(in srgb, var(--ps-c) 82%, #fff); }
+.pb-sigue-dibujo { position: absolute; top: 14px; right: 14px; width: 104px; height: 104px; object-fit: contain; rotate: 4deg; filter: drop-shadow(0 6px 8px rgba(13, 12, 29, 0.4)); pointer-events: none; transition: rotate 0.3s, scale 0.3s; }
+.pb-sigue-etiqueta { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.28rem 0.7rem; border-radius: 999px; background: rgba(13, 12, 29, 0.45); font-size: 0.78rem; font-weight: 900; letter-spacing: 0.05em; line-height: 1.3; text-transform: uppercase; }
+.pb-sigue-etiqueta--premium { background: #1d1b33; color: var(--amarillo); }
+.pb-sigue-nombre { margin: auto 0 0; padding-top: 3.4rem; font-family: var(--letra-titular); font-size: 2rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; }
+.pb-sigue-nombre a { color: inherit; text-decoration: none; }
+.pb-sigue-nombre a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
+.pb-sigue-linea { margin: 0.4rem 0 0; font-size: 1.05rem; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.pb-sigue-ir { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; padding: 0.6rem 1rem; border-radius: 12px; background: #fff; color: #1d1b33; font-size: 1rem; font-weight: 800; line-height: 1.2; }
+.pb-sigue-ir svg { flex: none; transition: translate 0.15s; }
+.pb-main .pb-sigue-nombre a:focus-visible { outline: 0; }
+.pb-sigue-pieza:focus-within { outline: 3px solid #1d1b33; outline-offset: 3px; }
+@media (hover: hover) {
+  .pb-sigue-pieza:hover { translate: 0 -3px; box-shadow: 0 14px 26px -14px rgba(13, 12, 29, 0.55); }
+  .pb-sigue-pieza:hover .pb-sigue-dibujo { rotate: -5deg; scale: 1.08; }
+  .pb-sigue-pieza:hover .pb-sigue-ir svg { translate: 4px 0; }
+}
+@media (max-width: 899px) {
+  .pb-sigue { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+  /* En fila: el texto a la izquierda y el dibujo, más pequeño, a la derecha. */
+  .pb-sigue-pieza { min-height: 0; padding: 1.2rem 6.6rem 1.25rem 1.25rem; border-radius: 20px; }
+  .pb-sigue-nombre { margin-top: 0.7rem; padding-top: 0; font-size: 1.7rem; }
+  .pb-sigue-nombre a::after { border-radius: 20px; }
+  .pb-sigue-dibujo { top: 50%; right: 12px; width: 84px; height: 84px; translate: 0 -50%; }
+  .pb-sigue-pieza::before { top: 50%; right: -70px; width: 200px; height: 200px; translate: 0 -50%; }
+  .pb-sigue-ir { margin-top: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pb-sigue-pieza, .pb-sigue-dibujo, .pb-sigue-ir svg { transition: none; } }
+
+/* La flecha de un enlace que baja por la página: fuera del subrayado (en
+   bloque, la línea del enlace no pasa por debajo) y con su hueco. */
+.pb-flecha { display: inline-block; margin-left: 0.35em; font-weight: 800; text-decoration: none; }
+
+/* ── La barra de compra del móvil (BarraCompra.tsx) ── Solo existe en el móvil. */
+.pb-barra-compra { display: none; }
+@media (max-width: 719px) {
+  /* La barra: fija abajo, entra y sale deslizándose. */
+  .pb-barra-compra { position: fixed; right: 0; bottom: 0; left: 0; z-index: 300; display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: #1d1b33; box-shadow: 0 -10px 26px -12px rgba(6, 5, 18, 0.7); color: #fff; translate: 0 110%; transition: translate 0.25s ease-out; }
+  .pb-barra-compra[data-visible="true"] { translate: 0 0; }
+  .pb-barra-precio { margin: 0; font-size: 0.98rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+  .pb-barra-precio strong { font-family: var(--letra-titular); font-size: 1.45rem; font-weight: 800; letter-spacing: -0.04em; }
+  .pb-barra-precio small { display: block; margin-top: 0.15rem; color: #cbc5ef; font-size: 0.86rem; font-weight: 600; }
+  .pb-barra-compra .tecla { --h: 3px; --r: 12px; flex: none; padding: 12px 18px; font-size: 1rem; font-weight: 800; letter-spacing: 0; text-transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pb-barra-compra { transition: none; } }

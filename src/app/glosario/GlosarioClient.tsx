@@ -39,9 +39,13 @@ interface Props {
   registro: ReactNode;
 }
 
-/** Filas por página: en el ordenador y en el móvil, donde cada una ocupa el doble de alto. */
+/**
+ * Filas por página: dieciséis, también en el móvil (27-12-2026). Allí eran
+ * ocho, porque cada fila ocupaba el doble de alto, y salían 32 páginas; ahora
+ * la definición se queda en dos renglones (glosario.css) y caben las mismas.
+ */
 const POR_PAGINA = 16;
-const POR_PAGINA_MOVIL = 8;
+const POR_PAGINA_MOVIL = 16;
 
 /** El móvil es donde las filas pasan a una columna (glosario.css, 719 px). */
 const MOVIL = "(max-width: 719px)";

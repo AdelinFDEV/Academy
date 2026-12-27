@@ -6,7 +6,6 @@ import GuiaPortada from "@/components/GuiaPortada";
 import BuscadorGuias from "@/components/BuscadorGuias";
 import { NIVEL, paraBuscador } from "@/lib/buscarGuias";
 import Tecla from "@/components/cuaderno/Tecla";
-import GuideInteractions from "@/components/GuideInteractions";
 import "./guias-inicio.css";
 
 /**
@@ -66,7 +65,6 @@ export default async function GuiasInicio({ conSesion }: { conSesion: boolean })
                   </Tecla>
                   <Datos guia={ultima} />
                 </div>
-                <GuideInteractions guideSlug={ultima.slug} isLoggedIn={conSesion} compacta />
               </div>
               {/* Los temas, no la descripción: la portada y el título ya dicen
                   «Qué es…», y era la tercera vez. */}

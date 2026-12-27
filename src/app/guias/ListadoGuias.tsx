@@ -4,7 +4,7 @@ import { useMemo, useSyncExternalStore, type CSSProperties, type ReactNode } fro
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ChevronLeft, ChevronRight, Trophy } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 /**
  * La rejilla de /guias, con su filtro por nivel y su paginación (24-12-2026,
@@ -54,16 +54,19 @@ export interface GuiaListado {
   /** «15 min». */
   tiempo: string;
   secciones: number;
-  /** El nombre del logro que da su quiz. */
-  logro: string;
   portada?: string;
   /** El acercamiento de su miniatura en el móvil (GuideMeta.encuadre). */
   encuadre?: number;
 }
 
-/** Guías por página: tres filas de tres en el ordenador; ocho con dos columnas o una. */
-const POR_PAGINA = 9;
-const POR_PAGINA_ESTRECHA = 8;
+/**
+ * Guías por página: doce, que son cuatro filas de tres en el ordenador y seis
+ * de dos en la tableta (27-12-2026; eran nueve y ocho, y había que pasar cuatro
+ * páginas para ver treinta y dos guías). Una `?pag=` que ya no exista se queda
+ * en la última, más abajo.
+ */
+const POR_PAGINA = 12;
+const POR_PAGINA_ESTRECHA = 12;
 /** Columnas de la rejilla, a juego con listado.css (en el móvil es una, y ahí la oferta no sale). */
 const COLUMNAS = 3;
 const COLUMNAS_ESTRECHA = 2;
@@ -249,9 +252,12 @@ export default function ListadoGuias({ guias, niveles, oferta }: {
                 <p className="gu-guia-frase">{g.frase}</p>
                 <ul className="gu-guia-pie">
                   <li><b>{g.secciones}</b> secciones</li>
-                  <li className="gu-guia-logro">
-                    <Trophy size={16} strokeWidth={2.4} aria-hidden="true" />
-                    <span><span className="sr-only">Logro: </span>{g.logro}</span>
+                  {/* Que se note que la tarjeta se abre (27-12-2026): antes iba
+                      aquí el nombre del logro, que no le dice nada a quien aún
+                      no ha leído la guía. No es otro enlace: el del título ya
+                      cubre la tarjeta. */}
+                  <li className="gu-guia-ver" aria-hidden="true">
+                    Leer la guía <ArrowRight size={17} strokeWidth={2.8} />
                   </li>
                 </ul>
               </div>

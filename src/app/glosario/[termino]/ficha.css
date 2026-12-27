@@ -225,7 +225,7 @@
 .tf-ir { color: var(--naranja-o); font-weight: 800; white-space: nowrap; }
 @media (hover: hover) {
   .tf-rel:hover .tf-rel-nombre a { color: var(--naranja-o); }
-  .tf-rel:hover .tf-ir, .tf-sigue li:hover .tf-ir { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .tf-rel:hover .tf-ir { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 }
 
 /* El tema de cada término, con los mismos colores que en el listado. */
@@ -267,18 +267,8 @@
 
 /* Las otras piezas: tres columnas bajo una raya, separadas por líneas. Cada
    una, entera, lleva a su página. */
-.tf-sigue { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.8rem 0 0; padding: 0; border-top: 2px solid #1d1b33; list-style: none; }
-.tf-sigue li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; padding: 1.5rem 1.7rem 0.4rem; border-left: 1px solid #b9b1e4; }
-.tf-sigue li:first-child { padding-left: 0; border-left: 0; }
-.tf-sigue li:last-child { padding-right: 0; }
-.tf-sigue .pb-h3 { margin-top: 0.2rem; }
-.tf-sigue .pb-h3 a { color: inherit; text-decoration: none; transition: color 0.15s; }
-.tf-sigue .pb-h3 a::after { content: ""; position: absolute; inset: 0; }
-.tf-sigue p { margin: 0; color: #38345c; line-height: 1.45; text-wrap: pretty; }
 /* Sobre lila, el violeta oscuro: el de siempre se queda corto de contraste. */
-.tf-sigue .tf-ir { margin-top: auto; padding-top: 0.5rem; color: #4735b5; }
 @media (hover: hover) {
-  .tf-sigue li:hover .pb-h3 a { color: #4735b5; }
 }
 
 /* ══ La tableta ══ Las dos columnas pasan a una: el título de cada fila,
@@ -304,7 +294,6 @@
   /* El vídeo, a medias con su texto: en una columna tan estrecha la miniatura
      se quedaba pequeña y con aire por arriba y por abajo. */
   .tvid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tf-sigue li { padding-inline: 1.2rem; }
 }
 
 /* En la tableta en vertical, los dos botones del registro en fila: uno sobre
@@ -366,13 +355,13 @@
   .tvid-botones .pb-enlace { align-self: center; padding: 0.4rem 0; }
 
   /* Por dónde seguir: una debajo de otra, con su línea. */
-  .tf-sigue { grid-template-columns: minmax(0, 1fr); }
-  .tf-sigue li, .tf-sigue li:first-child, .tf-sigue li:last-child { padding: 1.3rem 0; border-top: 1px solid #b9b1e4; border-left: 0; }
-  .tf-sigue li:first-child { border-top: 0; }
-  .tf-sigue li:last-child { padding-bottom: 0; }
-  .tf-sigue .tf-ir { margin-top: 0; padding-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tf-indice a, .tf-texto a, .tf-fila .pb-faq p a, .tf-rel-nombre a, .tf-guia-texto strong, .tf-sigue .pb-h3 a { transition: none; }
+  .tf-indice a, .tf-texto a, .tf-fila .pb-faq p a, .tf-rel-nombre a, .tf-guia-texto strong { transition: none; }
 }
+
+/* El anuncio de la pieza de pago que toca al tema (GuiaAnuncio): aquí va
+   dentro de la franja, a su ancho y sin el margen que lleva en las guías. */
+.tf-anuncio { margin-top: clamp(1.3rem, 3cqi, 2rem); }
+.tf-anuncio .gan:nth-child(n) { width: 100%; margin: 0 0 1.4rem; }

@@ -219,35 +219,43 @@ export default async function CalculadoraPage() {
             <h2 id="cp-como" className="pb-h2">
               Cómo se usa <span className="pb-color">esta calculadora</span>
             </h2>
+            {/* Rehecha entera el 27-12-2026: eran tres columnas de texto sobre una
+                raya y una tabla de líneas finas, sin un solo color. Ahora, tres
+                fichas de color, cada una con su número grande y un ejemplo de lo
+                que se escribe (10 × 63.7B = 637B: la cuenta, no un veredicto), y
+                los cinco veredictos como un medidor, cada tramo en su color. */}
             <ol className="cp-pasos">
-              <li>
+              <li className="cp-paso cp-paso--1">
                 <span className="cp-paso-n" aria-hidden="true">1</span>
-                <h3 className="pb-h3">Escribe el precio objetivo</h3>
+                <h3 className="cp-paso-titulo">Escribe el precio objetivo</h3>
                 <p>El precio al que te gustaría ver la moneda, en dólares.</p>
+                <span className="cp-paso-muestra" aria-hidden="true"><small>Precio</small>$ 10</span>
               </li>
-              <li>
+              <li className="cp-paso cp-paso--2">
                 <span className="cp-paso-n" aria-hidden="true">2</span>
-                <h3 className="pb-h3">Añade las monedas en circulación</h3>
+                <h3 className="cp-paso-titulo">Añade las monedas en circulación</h3>
                 <p>
                   Cuántas hay ahora mismo en el mercado. Puedes abreviar: M son millones, B miles de millones y T
-                  billones (500M, 55.5B, 1T).
+                  billones (500M, 63.7B, 1T).
                 </p>
+                <span className="cp-paso-muestra" aria-hidden="true"><small>Monedas</small>63.7B</span>
               </li>
-              <li>
+              <li className="cp-paso cp-paso--3">
                 <span className="cp-paso-n" aria-hidden="true">3</span>
-                <h3 className="pb-h3">Lee el resultado</h3>
+                <h3 className="cp-paso-titulo">Lee el resultado</h3>
                 <p>
                   La capitalización que haría falta para ese precio, al lado de la
                   de <Link href="/glosario/bitcoin" className="pb-enlace">Bitcoin</Link> y Ethereum, con datos en
                   tiempo real. Si el número que sale es varias veces el de Bitcoin, ya tienes tu respuesta.
                 </p>
+                <span className="cp-paso-muestra cp-paso-muestra--total" aria-hidden="true"><small>Capitalización</small>$637B</span>
               </li>
             </ol>
 
             <div className="cp-lee">
               <div className="cp-lee-cab">
                 <div>
-                  <h3 className="pb-h3">Qué significa cada veredicto</h3>
+                  <h3 className="cp-lee-titulo">Qué significa <span className="pb-color">cada veredicto</span></h3>
                   <p>
                     No es una predicción ni un consejo de inversión: es una comprobación de si un precio objetivo se
                     sostiene. Sirve para descartar fantasías antes de poner dinero, que es la parte del{" "}
@@ -257,13 +265,15 @@ export default async function CalculadoraPage() {
                 </div>
                 <Tecla href="#calculadora" color="amarillo">Calcular mi moneda</Tecla>
               </div>
-              {/* De menos a más difícil, como el medidor de la calculadora. */}
+              {/* De menos a más difícil, como el medidor de la calculadora:
+                  cinco tramos pegados, cada uno en su color. */}
               <ol className="cp-niveles">
-                {ORDEN_VEREDICTOS.map((id) => {
+                {ORDEN_VEREDICTOS.map((id, i) => {
                   const v = FEASIBILITY[id];
                   return (
-                    <li key={id}>
-                      <strong className={`cp-sello cp-sello--${v.tono}`}>{v.label}</strong>
+                    <li key={id} className={`cp-nivel cp-nivel--${v.tono}`}>
+                      <span className="cp-nivel-n" aria-hidden="true">{i + 1}</span>
+                      <strong className="cp-nivel-nombre">{v.label}</strong>
                       <span className="cp-nivel-umbral">{v.umbral}</span>
                       <span className="cp-nivel-desc">{v.desc}</span>
                     </li>

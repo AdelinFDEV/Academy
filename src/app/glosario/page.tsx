@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Crown } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
@@ -12,6 +10,7 @@ import { GLOSARIO_ALFABETICO, GLOSARIO_CATEGORIAS, GLOSARIO_CON_PAGINA, buscarTe
 import { cursosPublicados } from "@/lib/cursos";
 import { guiasVisibles } from "@/lib/guiasVisibles";
 import { herramienta } from "@/lib/herramientas";
+import SiguePor from "@/components/pub/SiguePor";
 import "@/components/pub/pub.css";
 import "./glosario.css";
 
@@ -119,34 +118,7 @@ export default async function GlosarioPage() {
             <h2 id="dc-sigue-titulo" className="pb-h2">
               ¿Ya sabes qué significa? <span className="pb-color">Ahora, a fondo.</span>
             </h2>
-            <ul className="dc-sigue">
-              <li>
-                <span className="pb-etiqueta pb-etiqueta--gratis">Gratis</span>
-                <h3 className="pb-h3"><Link href="/guias">Guías</Link></h3>
-                <p>
-                  {guias.length > 0 ? `${guias.length} guías de criptomonedas` : "Guías de criptomonedas"}: cómo funciona
-                  cada una, para qué sirve y qué puede salir mal.
-                </p>
-                <span className="dc-sigue-ir" aria-hidden="true">Ver las guías</span>
-              </li>
-              <li>
-                <span className="pb-etiqueta pb-etiqueta--gratis">Gratis</span>
-                <h3 className="pb-h3"><Link href={calculadora.href ?? "/calculadora"}>Calculadora</Link></h3>
-                <p>{calculadora.desc}</p>
-                <span className="dc-sigue-ir" aria-hidden="true">Abrir la calculadora</span>
-              </li>
-              <li>
-                <span className="pb-etiqueta pb-etiqueta--premium">
-                  <Crown size={13} strokeWidth={2.4} fill="currentColor" aria-hidden="true" /> Premium
-                </span>
-                <h3 className="pb-h3"><Link href="/cursos">Cursos</Link></h3>
-                <p>
-                  {cursos.length > 0 ? `${cursos.length} cursos por módulos` : "Cursos por módulos"}, a tu ritmo, con examen
-                  en cada módulo y certificado al aprobar el final.
-                </p>
-                <span className="dc-sigue-ir" aria-hidden="true">Ver los cursos</span>
-              </li>
-            </ul>
+            <SiguePor guias={guias.length} cursos={cursos.length} calculadora={calculadora.href ?? "/calculadora"} />
           </div>
         </section>
       </main>

@@ -12,8 +12,7 @@ import "./guide-interactions.css";
  * por el admin): sin sesión, pulsar una abre la invitación a crearla, que
  * vuelve a la guía.
  *
- * Sale al final de cada guía (GuiaFinal) y en la guía destacada de la portada:
- *   · `compacta`: solo los iconos.
+ * Sale al final de cada guía (GuiaFinal):
  *   · `tono="claro"`: sobre una tarjeta blanca.
  *   · Sin `initialLiked` ni `initialSaved`, y con sesión, los pregunta al cargar.
  */
@@ -22,7 +21,6 @@ interface Props {
   isLoggedIn: boolean;
   initialLiked?: boolean;
   initialSaved?: boolean;
-  compacta?: boolean;
   tono?: "noche" | "claro";
 }
 
@@ -46,7 +44,7 @@ async function alternar(ruta: "guide-likes" | "guide-saves", guide_slug: string)
   return !!(datos.liked ?? datos.saved);
 }
 
-export default function GuideInteractions({ guideSlug, isLoggedIn, initialLiked, initialSaved, compacta, tono = "noche" }: Props) {
+export default function GuideInteractions({ guideSlug, isLoggedIn, initialLiked, initialSaved, tono = "noche" }: Props) {
   const [gusta, setGusta] = useState(!!initialLiked);
   const [guardada, setGuardada] = useState(!!initialSaved);
   const [ocupado, setOcupado] = useState(false);
@@ -121,23 +119,22 @@ export default function GuideInteractions({ guideSlug, isLoggedIn, initialLiked,
   }
 
   const vuelta = encodeURIComponent(`/guias/${guideSlug}`);
-  const clase = `gre${compacta ? " gre--compacta" : ""}${tono === "claro" ? " gre--claro" : ""}`;
+  const clase = `gre${tono === "claro" ? " gre--claro" : ""}`;
 
   return (
     <div className={clase}>
       <button type="button" className="gre-boton gre-boton--gusta" onClick={() => void reaccionar("gustar")} aria-pressed={gusta} aria-label="Me gusta">
         <Heart size={20} strokeWidth={2.4} aria-hidden="true" />
-        {!compacta && <span>Me gusta</span>}
+        <span>Me gusta</span>
       </button>
       <button type="button" className="gre-boton gre-boton--guarda" onClick={() => void reaccionar("guardar")} aria-pressed={guardada} aria-label="Guardar la guía">
         <Bookmark size={20} strokeWidth={2.4} aria-hidden="true" />
-        {!compacta && <span>{guardada ? "Guardada" : "Guardar"}</span>}
+        <span>{guardada ? "Guardada" : "Guardar"}</span>
       </button>
       <button type="button" className="gre-boton" onClick={() => void compartir()} aria-label="Compartir la guía">
         <Share2 size={20} strokeWidth={2.4} aria-hidden="true" />
-        {!compacta && <span>{compartida || "Compartir"}</span>}
+        <span>{compartida || "Compartir"}</span>
       </button>
-      {compacta && compartida && <span className="gre-aviso" aria-hidden="true">{compartida}</span>}
       <span className="sr-only" role="status">{compartida}</span>
 
       {!isLoggedIn && (

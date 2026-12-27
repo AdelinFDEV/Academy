@@ -135,7 +135,6 @@
 .gi-grande-titulo a:focus-visible::after { outline: 3px solid var(--azul); outline-offset: -3px; }
 
 /* Sobre el enlace que cubre la tarjeta: si no, no se podrían pulsar. */
-.gi-grande .gre { z-index: 1; align-self: flex-start; margin-top: 0.9rem; }
 
 .gi-temas {
   display: flex;

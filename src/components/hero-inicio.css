@@ -144,8 +144,23 @@
 /* La letra, en tinta: el blanco sobre naranja se queda en unos 2,3:1. */
 .hi-acciones .hi-cta { --t: var(--tinta); }
 
+/* Lo que da la cuenta gratis: dos marcas amarillas. */
+.hi-ventajas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+.hi-ventajas li { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.hi-ventajas svg { flex: none; padding: 3px; border-radius: 50%; background: var(--amarillo); color: var(--tinta); box-sizing: content-box; }
+
 .hi-pie {
-  margin: 1.15rem 0 0;
+  margin: 1rem 0 0;
   font-size: 0.95rem;
   font-weight: 600;
   color: #fff;
@@ -300,8 +315,8 @@
 /* ── La franja de lo gratuito ──
    Tres columnas centradas en una franja algo más clara que el hero, de lado
    a lado (24-12-2026, pedido por el admin). Cada una: icono grande a
-   color, el nombre y una línea que dice qué es. Solo
-   informa: no se pulsa ni se selecciona (pedido por el admin). */
+   color, el nombre y una línea que dice qué es. Cada una
+   es un enlace a su página (27-12-2026). */
 .hi-gratis {
   position: relative;
   display: flex;
@@ -313,9 +328,6 @@
   padding: 1.4rem 0;
   list-style: none;
   color: #fff;
-  cursor: default;
-  user-select: none;
-  -webkit-user-select: none;
 }
 
 /* El fondo, de borde a borde: lo que sobra lo recorta el hero. */
@@ -327,13 +339,21 @@
   background: #34315a;
 }
 
-.hi-gratis li {
+.hi-gratis li { padding: 0 clamp(0.6rem, 2vw, 2.2rem); }
+.hi-gratis a {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0.2rem clamp(1.4rem, 3.2vw, 3rem);
+  padding: 0.45rem 0.8rem;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
   white-space: nowrap;
+  transition: background-color 0.15s;
 }
+.hi-gratis a:hover { background: rgba(255, 255, 255, 0.1); }
+.hi-gratis a:hover strong { color: var(--amarillo); }
+.hi-gratis a:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
 
 .hi-gratis li + li { border-left: 1px solid rgba(255, 255, 255, 0.22); }
 
@@ -378,9 +398,8 @@
   .hi-acciones { flex-direction: row; max-width: none; }
   .hi-acciones > * { flex: 1; }
   .hi-gratis { margin-top: 3rem; }
-  .hi-gratis li { flex: 1; gap: 0.75rem; padding: 0.2rem 1rem; white-space: normal; }
-  .hi-gratis li:first-child { padding-left: 0; }
-  .hi-gratis li:last-child { padding-right: 0; }
+  .hi-gratis li { flex: 1; padding: 0 0.4rem; }
+  .hi-gratis a { gap: 0.75rem; padding: 0.4rem 0.6rem; white-space: normal; }
   .hi-gratis img { width: 40px; height: 40px; }
   .hi-gratis strong,
   .hi-gratis small { text-wrap: balance; }

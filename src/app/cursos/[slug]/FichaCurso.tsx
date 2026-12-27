@@ -9,7 +9,7 @@ import BotonPremium from "@/components/pub/BotonPremium";
 import SiteNav from "@/components/SiteNav";
 import TarjetaPremium from "@/components/TarjetaPremium";
 import Termino from "@/components/Termino";
-import type { CursoCompleto, DatosAlumno, Sesion } from "@/lib/cursos";
+import type { CursoCompleto, CursoResumen, DatosAlumno, Sesion } from "@/lib/cursos";
 import {
   duracion, fechaLarga, formatoNota, minutosTotales, NOTA_MINIMA_FINAL, notaCertificado, PESO_FINAL, PESO_MODULOS,
   type EstadoCurso,
@@ -19,6 +19,8 @@ import { SITE_URL } from "@/lib/site";
 import { PREMIUM_PRICE_EUR, precioEur } from "@/lib/stripe";
 import { caminoDe, cuandoRepetir, notaCorta, type Camino, type EstadoNodo, type ParadaExamen, type ParadaModulo } from "../camino";
 import PortadaCurso from "../PortadaCurso";
+import TarjetaCurso from "../TarjetaCurso";
+import BarraCompra from "@/components/pub/BarraCompra";
 import DatosCertificado from "./DatosCertificado";
 
 /**
@@ -74,6 +76,8 @@ interface Props {
   seo?: CursoSeo;
   /** Cuántos cursos hay publicados: todos entran en la misma suscripción. */
   totalCursos: number;
+  /** Otros cursos publicados, para enseñarlos antes del precio. Como mucho, tres. */
+  otros: CursoResumen[];
 }
 
 // El precio sale de la misma constante que cobra Stripe: nunca a mano.
@@ -194,7 +198,7 @@ function EstadoDeExamen({ examen, bloqueado }: { examen: ParadaExamen; bloqueado
   );
 }
 
-export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCursos }: Props) {
+export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCursos, otros }: Props) {
   const { curso, modulos } = c;
   const slug = curso.slug;
   const ruta = `/cursos/${slug}`;
@@ -305,7 +309,7 @@ export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCurs
       );
     }
     return (
-      <div className="pb-compra">
+      <div className="pb-compra" data-compra>
         {/* «Para seguir», solo a quien lo dejó a medias: con el curso aprobado no hay nada que seguir. */}
         <BotonPremium tamano={tamano}>{sesion && progreso && !cert ? "Hazte Premium para seguir" : "Hazte Premium"}</BotonPremium>
         <div className="pb-precio">
@@ -369,7 +373,8 @@ export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCurs
                   </ul>
                 )}
                 {/* Solo para quien no ha entrado: la puerta de quien ya paga y,
-                    para quien no se decide, la cuenta gratis. Las dos vuelven aquí. */}
+                    para quien no se decide, el temario (una cuenta gratis no
+                    abre el curso: ofrecerla aquí distraía, 27-12-2026). */}
                 {!sesion && (
                   <ul className="pb-otras">
                     <li>
@@ -378,7 +383,7 @@ export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCurs
                     </li>
                     <li>
                       ¿Aún no te decides?{" "}
-                      <Link href={`/register?next=${encodeURIComponent(ruta)}`} className="pb-enlace">Crea tu cuenta gratis</Link>
+                      <a href="#fc-temario" className="pb-enlace">Mira el temario<span className="pb-flecha" aria-hidden="true">↓</span></a>
                     </li>
                   </ul>
                 )}
@@ -465,7 +470,24 @@ export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCurs
                       <>De qué va <span className="pb-color">el curso</span></>
                     )}
                   </h2>
-                  {curso.descripcion && <p className="fc-desc">{enlazar(curso.descripcion)}</p>}
+                  {curso.descripcion && (() => {
+                    // La primera frase dice para quién es: va destacada. El resto
+                    // sigue en el mismo <p> (es el que lleva la consulta) y en el
+                    // móvil se pliega tras «Leer más», sin JavaScript (cursos.css).
+                    const corte = curso.descripcion.indexOf(". ");
+                    const primera = corte > 0 ? curso.descripcion.slice(0, corte + 1) : curso.descripcion;
+                    const resto = corte > 0 ? curso.descripcion.slice(corte + 2) : "";
+                    return (
+                      <>
+                        {resto && <input type="checkbox" id="fc-desc-ver" className="fc-desc-ver sr-only" aria-label="Leer la descripción entera" />}
+                        <p className="fc-desc">
+                          <strong className="fc-desc-primera">{enlazar(primera)}</strong>
+                          {resto && <> <span className="fc-desc-resto">{enlazar(resto)}</span></>}
+                        </p>
+                        {resto && <label htmlFor="fc-desc-ver" className="fc-desc-mas" aria-hidden="true"><span>Leer más</span><span>Leer menos</span></label>}
+                      </>
+                    );
+                  })()}
                 </div>
                 {curso.objetivos.length > 0 && (
                   <ol className="fc-objetivos">
@@ -780,7 +802,7 @@ export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCurs
           </div>
         </section>
 
-        {/* ── 7 · Preguntas frecuentes y el descargo del curso ── */}
+        {/* ── 7 · Preguntas frecuentes ── */}
         <div className="pb-franja">
           <div className="pb-in">
             {seo?.faq && seo.faq.length > 0 && (
@@ -805,7 +827,6 @@ export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCurs
                 </div>
               </section>
             )}
-            <DisclaimerRiesgo variante={curso.aviso} />
           </div>
         </div>
 
@@ -814,14 +835,52 @@ export default function FichaCurso({ c, sesion, alumno, progreso, seo, totalCurs
             es una <section> con su titular: la franja es solo el fondo. ── */}
         <div className="pb-franja pb-franja--lila">
           <div className="pb-in">
-            <TarjetaPremium
-              aqui="cursos"
-              esPremium={premium}
-              conSesion={!!sesion}
-              accionPremium={<Tecla href={alAula.href} color="amarillo" tamano="grande" ancho>{alAula.texto}</Tecla>}
-            />
+            {/* Los demás cursos: quien ve que este no es el suyo tiene adónde ir,
+                y se ve que entran todos (27-12-2026). */}
+            {otros.length > 0 && (
+              <section className="fc-otros" aria-labelledby="fc-otros">
+                <h2 id="fc-otros" className="pb-h2">
+                  {premium ? "Más cursos" : "Con la misma suscripción,"}{" "}
+                  <span className="pb-color">{premium ? "de tu Premium" : `${otrosCursos === 1 ? "otro curso" : `otros ${otrosCursos} cursos`}`}</span>
+                </h2>
+                <ul className="cat-lista">
+                  {otros.map((o) => (
+                    <li key={o.slug}>
+                      <TarjetaCurso curso={o} resumen={o} reciente={false} esPremium={false} avance={{ tipo: "nuevo" }} />
+                    </li>
+                  ))}
+                </ul>
+                {otrosCursos > otros.length && (
+                  <p className="fc-otros-todos"><Link href="/cursos" className="pb-enlace">Ver los {totalCursos} cursos</Link></p>
+                )}
+              </section>
+            )}
+            <div data-compra>
+              <TarjetaPremium
+                aqui="cursos"
+                esPremium={premium}
+                conSesion={!!sesion}
+                accionPremium={<Tecla href={alAula.href} color="amarillo" tamano="grande" ancho>{alAula.texto}</Tecla>}
+              />
+            </div>
           </div>
         </div>
+
+        {/* ── 9 · El descargo del curso: después del precio, para no cortar la
+            compra (27-12-2026). El texto, el de siempre (DisclaimerRiesgo). ── */}
+        <div className="pb-franja">
+          <div className="pb-in">
+            <DisclaimerRiesgo variante={curso.aviso} />
+          </div>
+        </div>
+
+        {/* La barra de compra del móvil, para quien aún no es Premium. */}
+        {!premium && (
+          <BarraCompra>
+            <p className="pb-barra-precio"><strong>{PRECIO}</strong> al mes<small>{otrosCursos > 0 ? `Los ${totalCursos} cursos` : "Sin permanencia"}</small></p>
+            <BotonPremium />
+          </BarraCompra>
+        )}
       </main>
 
       <Footer />

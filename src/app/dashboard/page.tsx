@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
+import Image from "next/image";
 import Link from "next/link";
-import { Crown, Shield } from "lucide-react";
+import { ArrowRight, Award, BookMarked, BookOpenText, Crown, GraduationCap, MessageCircle, NotebookPen, Shield, Sparkles, Trophy } from "lucide-react";
 import DashboardSavedGuides from "@/components/DashboardSavedGuides";
 import DashboardSavedTerms from "@/components/DashboardSavedTerms";
 import TwoFactorNudge from "@/components/TwoFactorNudge";
@@ -17,8 +18,9 @@ import { fechaLarga, formatoNota } from "@/lib/cursos-progreso";
 import { misPreguntas, novedadesDelForo } from "@/lib/foro/datos/mio";
 import { fraseDeAviso } from "@/lib/foro/tipos";
 import { GUIDES, GUIDES_NEWEST_FIRST } from "@/lib/guides";
-import { destinoPorRuta } from "@/lib/herramientas";
+import { destinoPorRuta, detalleDe, herramienta } from "@/lib/herramientas";
 import { coleccionDeLogros, diarioLevel, isEarned } from "@/lib/logros";
+import { resumenPortfolioPublico } from "@/lib/portfolio-publico";
 import { semanaDeRacha } from "@/lib/rachaSemana";
 import { getEffectiveStreak, todayStr } from "@/lib/streak";
 import { PREMIUM_PRICE_EUR, precioEur } from "@/lib/stripe";
@@ -32,6 +34,12 @@ function semanaActual(racha: number, ultimoDia: string | null | undefined) {
 function diaMes(iso: string): string {
   const [, m, d] = iso.slice(0, 10).split("-");
   return d && m ? `${d}/${m}` : iso;
+}
+
+/** Un porcentaje con su signo y una decimal, a la española: «+12,4 %», «−3,0 %». */
+function pctConSigno(n: number) {
+  const v = Math.abs(n).toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return `${n > 0 ? "+" : n < 0 ? "−" : ""}${v} %`;
 }
 
 /** La fecha de un logro, en palabras; vacía si no la tiene. */
@@ -108,6 +116,9 @@ export default async function DashboardPage() {
 
   const name = profile?.full_name || user.email?.split("@")[0] || "Usuario";
   const inicial = (name.trim().charAt(0) || "U").toUpperCase();
+  // En el saludo, solo el nombre de pila: el completo se partía en dos líneas
+  // y se comía media cabecera (27-12-2026).
+  const nombrePila = name.trim().split(/\s+/)[0] || name;
   const role = profile?.role || "free";
   const isAdmin = role === "admin";
   const isPremium = role === "premium" || isAdmin;
@@ -124,6 +135,7 @@ export default async function DashboardPage() {
     cursos,
     novedades,
     logrosCursos,
+    cartera,
   ] = await Promise.all([
     supabase
       .from("saved_terms")
@@ -159,6 +171,10 @@ export default async function DashboardPage() {
     novedadesDelForo(user.id, 3),
     // Un logro por curso publicado: se gana con el certificado, no con `user_badges`.
     logrosDeCursos(user.id),
+    // El Portfolio Adelin, en agregados (los mismos de su ficha pública): a
+    // quien es Premium, cómo va hoy; al resto, cuántas posiciones tiene. Si
+    // falla devuelve null y su tarjeta sale sin cifras.
+    resumenPortfolioPublico(),
   ]);
 
   // ── El foro: la tarjeta sale si tiene preguntas o si hay algo nuevo para él
@@ -190,6 +206,10 @@ export default async function DashboardPage() {
   // Una guía está completada cuando tiene su logro: el quiz con nota perfecta.
   const guiasHechas = GUIDES_NEWEST_FIRST.filter((g) => earnedBadgeIds.has(g.badgeId));
   const sinGuias = savedGuidesList.length === 0 && guiasHechas.length === 0;
+  // Las tres más nuevas que ni ha completado ni tiene ya guardadas.
+  const guiasPorLeer = GUIDES_NEWEST_FIRST.filter(
+    (g) => !earnedBadgeIds.has(g.badgeId) && !savedGuidesList.some((x) => x.slug === g.slug),
+  ).slice(0, 3);
 
   // ── Logros ──
   // La cuenta única de la web (`coleccionDeLogros`): actividad, guías, cursos
@@ -243,7 +263,7 @@ export default async function DashboardPage() {
           <div className="pl-hero">
             <div className="pl-saludo">
               {avatar && <AvatarUsuario avatar={avatar} inicial={inicial} className="pl-foto" />}
-              <h1 className="dn-h1 pl-h1">Hola, <span className="pb-color">{name}.</span></h1>
+              <h1 className="dn-h1 pl-h1">Hola, <span className="pb-color">{nombrePila}.</span></h1>
               <div className="pl-plan">
                 <span className={`pb-etiqueta ${isPremium ? "pb-etiqueta--premium" : "pb-etiqueta--clara"}`}>
                   {isPremium && <Crown size={13} aria-hidden="true" />}
@@ -313,21 +333,56 @@ export default async function DashboardPage() {
           {/* El aviso del segundo paso, si le falta: lo primero tras el saludo. */}
           <TwoFactorNudge />
 
-          <div className={`pl-dos${isPremium && totalOps > 0 ? "" : " is-sueltas"}`}>
-            <section className="dn-hoja pl-diario" aria-labelledby="pl-diario">
+          {/* A la cuenta gratuita, las tres piezas de pago en su color y con su
+              dibujo, como en el hero de la portada (27-12-2026): eran dos
+              hojas blancas con un párrafo, y el Portfolio ni salía. */}
+          {!isPremium && (
+            <ul className="pl-piezas" aria-label="Lo que abre Premium">
+              {[
+                {
+                  id: "diario",
+                  nombre: herramienta("diario").label,
+                  linea: "Apunta tus operaciones y mira dónde fallas",
+                  href: detalleDe(herramienta("diario")),
+                  dibujo: "/cuaderno/diario-pegatina.webp",
+                },
+                {
+                  id: "cursos",
+                  nombre: "Cursos",
+                  linea: "Por módulos, con examen y certificado",
+                  href: "/cursos",
+                  dibujo: "/cuaderno/cursos-pegatina.webp",
+                },
+                {
+                  id: "portfolio",
+                  nombre: herramienta("portfolio").label,
+                  linea: cartera
+                    ? `Mi cartera real: ${cartera.posiciones} ${cartera.posiciones === 1 ? "posición" : "posiciones"}${cartera.dca ? ` y ${cartera.dca.compras} compras de DCA` : ""}`
+                    : "Mi cartera real, posición a posición",
+                  href: detalleDe(herramienta("portfolio")),
+                  dibujo: "/cuaderno/portfolio-pegatina.webp",
+                },
+              ].map((p) => (
+                <li key={p.id} className={`pl-pieza pl-pieza--${p.id}`}>
+                  <Image src={p.dibujo} alt="" width={200} height={200} className="pl-pieza-dibujo" draggable={false} />
+                  <span className="pl-pieza-etiqueta"><Crown size={13} strokeWidth={2.4} fill="currentColor" aria-hidden="true" /> Premium</span>
+                  <h2 className="pl-pieza-nombre"><Link href={p.href}>{p.nombre}</Link></h2>
+                  <p className="pl-pieza-linea">{p.linea}</p>
+                  <span className="pl-pieza-ir" aria-hidden="true">Ver cómo es <ArrowRight size={18} strokeWidth={2.8} /></span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className={`pl-dos${isPremium && totalOps > 0 ? "" : " is-sueltas"}${isPremium ? "" : " pl-dos--suelta"}`}>
+            {isPremium && (
+            <section className="dn-hoja pl-hoja pl-hoja--diario pl-diario" aria-labelledby="pl-diario">
               <header className="dn-hoja-cab">
-                <h2 id="pl-diario" className="dn-h2">Tu diario</h2>
-                {isPremium && totalOps > 0 && <Link href={destinoDiario} className="pb-enlace">Abrir mi diario</Link>}
+                <h2 id="pl-diario" className="dn-h2"><span className="pl-cab-icono" aria-hidden="true"><NotebookPen size={20} strokeWidth={2.3} /></span>Tu diario</h2>
+                {totalOps > 0 && <Link href={destinoDiario} className="pl-ir">Abrir mi diario <ArrowRight size={17} strokeWidth={2.8} aria-hidden="true" /></Link>}
               </header>
 
-              {!isPremium ? (
-                <div className="dn-vacio">
-                  <p>
-                    Apunta cada operación y el diario te dice qué te funciona: resultado, acierto, tus mejores pares y tus errores repetidos.
-                  </p>
-                  <Tecla href={destinoDiario} color="blanca" className="pb-tecla-linea">Ver qué es el Diario</Tecla>
-                </div>
-              ) : totalOps === 0 ? (
+              {totalOps === 0 ? (
                 <div className="dn-vacio">
                   <p>Tu diario está listo. Apunta tu primera operación y aquí verás tu resultado y tu acierto.</p>
                   <Tecla href={destinoDiario} color="tinta">Apuntar la primera</Tecla>
@@ -360,12 +415,14 @@ export default async function DashboardPage() {
                 </>
               )}
             </section>
+            )}
 
             <div className="pl-columna">
-              <section className="dn-hoja" aria-labelledby="pl-cursos">
+              {(isPremium || enMarcha.length > 0) && (
+              <section className="dn-hoja pl-hoja pl-hoja--cursos" aria-labelledby="pl-cursos">
                 <header className="dn-hoja-cab">
-                  <h2 id="pl-cursos" className="dn-h2">Tus cursos</h2>
-                  {cursos.length > 0 && <Link href="/cursos" className="pb-enlace">Ver cursos</Link>}
+                  <h2 id="pl-cursos" className="dn-h2"><span className="pl-cab-icono" aria-hidden="true"><GraduationCap size={20} strokeWidth={2.3} /></span>Tus cursos</h2>
+                  {cursos.length > 0 && <Link href="/cursos" className="pl-ir">Ver cursos <ArrowRight size={17} strokeWidth={2.8} aria-hidden="true" /></Link>}
                 </header>
                 {enMarcha.length === 0 ? (
                   <div className="dn-vacio">
@@ -405,12 +462,13 @@ export default async function DashboardPage() {
                   </>
                 )}
               </section>
+              )}
 
               {hayForo && (
-                <section className="dn-hoja" aria-labelledby="pl-foro">
+                <section className="dn-hoja pl-hoja pl-hoja--foro" aria-labelledby="pl-foro">
                   <header className="dn-hoja-cab">
-                    <h2 id="pl-foro" className="dn-h2">{preguntas.length ? "Tus preguntas" : "Tu foro"}</h2>
-                    <Link href="/foro/mio" className="pb-enlace">Lo mío</Link>
+                    <h2 id="pl-foro" className="dn-h2"><span className="pl-cab-icono" aria-hidden="true"><MessageCircle size={20} strokeWidth={2.3} /></span>{preguntas.length ? "Tus preguntas" : "Tu foro"}</h2>
+                    <Link href="/foro/mio" className="pl-ir">Lo mío <ArrowRight size={17} strokeWidth={2.8} aria-hidden="true" /></Link>
                   </header>
                   <ul className="dn-filas">
                     {/* Lo nuevo lleva a «Lo mío»: allí se lee y se marca. */}
@@ -462,15 +520,61 @@ export default async function DashboardPage() {
               )}
             </div>
           </div>
+
+          {/* El Portfolio Adelin, para quien es Premium: cómo va hoy y la
+              puerta (27-12-2026; el panel enseñaba el diario, los cursos y el
+              foro, y de la tercera pieza de pago, nada). Si las cifras no
+              llegan, la tarjeta sale igual, sin ellas. */}
+          {isPremium && (
+            <section className="pl-cartera" aria-labelledby="pl-cartera">
+              <Image src="/cuaderno/portfolio-pegatina.webp" alt="" width={200} height={200} className="pl-cartera-dibujo" draggable={false} />
+              <div className="pl-cartera-texto">
+                <h2 id="pl-cartera" className="pl-cartera-titulo">{herramienta("portfolio").label}</h2>
+                <p>Mi cartera real, posición a posición. También lo que va en pérdidas.</p>
+              </div>
+              {cartera && (
+                <dl className="pl-cartera-cifras">
+                  <div>
+                    <dt>Cartera spot</dt>
+                    <dd>{pctConSigno(cartera.rentabilidadPct)}</dd>
+                  </div>
+                  {cartera.dca && (
+                    <div>
+                      <dt>DCA de Bitcoin</dt>
+                      <dd>{pctConSigno(cartera.dca.rentabilidadPct)}</dd>
+                    </div>
+                  )}
+                  <div>
+                    <dt>Posiciones</dt>
+                    <dd>{cartera.posiciones}</dd>
+                  </div>
+                </dl>
+              )}
+              <Tecla href={herramienta("portfolio").premiumHref ?? "/portfolio"} color="blanca">Abrir el portfolio</Tecla>
+            </section>
+          )}
         </div>
       </section>
 
-      {/* ── Sus guías: las guardadas y las completadas ── */}
-      <section className="pb-franja" aria-labelledby="pl-guias">
+      {/* ── Sus guías ── Rehecha el 27-12-2026: era un titular y una lista de
+          nombres sobre rayas. Ahora, cuántas lleva de las que hay, con su
+          barra; las guardadas a un lado (o cómo se guarda una, si no tiene) y,
+          al otro, las tres siguientes que le quedan, con su portada. */}
+      <section className="pb-franja pl-guias-franja" aria-labelledby="pl-guias">
         <div className="pb-in">
-          <header className="dn-hoja-cab">
-            <h2 id="pl-guias" className="dn-h2">{sinGuias ? "Por dónde empezar" : "Tus guías"}</h2>
-            <Link href="/guias" className="pb-enlace">Ver todas las guías</Link>
+          <header className="pl-guias-cab">
+            <div>
+              <h2 id="pl-guias" className="pb-h2">{sinGuias ? <>Por dónde <span className="pb-color">empezar</span></> : <>Tus <span className="pb-color">guías</span></>}</h2>
+              {!sinGuias && (
+                <p className="pl-guias-avance">
+                  <span className="dn-barra" role="progressbar" aria-valuemin={0} aria-valuemax={GUIDES.length} aria-valuenow={guiasHechas.length} aria-label="Guías completadas">
+                    <i style={{ width: `${(guiasHechas.length / Math.max(GUIDES.length, 1)) * 100}%` }} />
+                  </span>
+                  <b>{guiasHechas.length} de {GUIDES.length}</b> completadas
+                </p>
+              )}
+            </div>
+            <Link href="/guias" className="pl-ir pl-ir--tinta">Ver todas las guías <ArrowRight size={17} strokeWidth={2.8} aria-hidden="true" /></Link>
           </header>
           {sinGuias ? (
             <ul className="pl-portadas">
@@ -485,23 +589,46 @@ export default async function DashboardPage() {
               ))}
             </ul>
           ) : (
-            <div className={`pl-guias${savedGuidesList.length && guiasHechas.length ? "" : " is-una"}`}>
-              {savedGuidesList.length > 0 && (
-                <div>
-                  <h3 className="dn-h3 pl-h3">Guardadas para leer</h3>
+            <div className="pl-guias">
+              <section className="pl-guias-caja" aria-labelledby="pl-guardadas">
+                <h3 id="pl-guardadas" className="pl-guias-rotulo"><BookMarked size={19} strokeWidth={2.4} aria-hidden="true" />Guardadas para leer</h3>
+                {savedGuidesList.length > 0 ? (
                   <DashboardSavedGuides initialGuides={savedGuidesList} />
-                </div>
-              )}
-              {guiasHechas.length > 0 && (
-                <div>
-                  <h3 className="dn-h3 pl-h3">Completadas</h3>
-                  <ul className="pl-hechas">
-                    {guiasHechas.map((g) => (
-                      <li key={g.slug}><Link href={`/guias/${g.slug}`}>{g.shortTitle}</Link></li>
+                ) : (
+                  <div className="pl-guias-vacio">
+                    <p>Aún no has guardado ninguna. Pulsa el marcador al final de cualquier guía y te esperará aquí.</p>
+                    <Tecla href="/guias" color="tinta" tamano="peq">Buscar una guía</Tecla>
+                  </div>
+                )}
+              </section>
+              {/* Lo que le queda por leer, no lo que ya leyó (27-12-2026): las
+                  completadas ya se cuentan arriba y sus logros están en su
+                  sitio; aquí sirve más saber cuál es la siguiente. */}
+              <section className="pl-guias-caja pl-guias-caja--siguientes" aria-labelledby="pl-siguientes">
+                <h3 id="pl-siguientes" className="pl-guias-rotulo"><Sparkles size={19} strokeWidth={2.4} aria-hidden="true" />{guiasPorLeer.length > 0 ? "Tus siguientes guías" : "Las has leído todas"}</h3>
+                {guiasPorLeer.length > 0 ? (
+                  <ul className="dn-filas">
+                    {/* Las mismas filas que las guardadas de al lado (portada,
+                        título y nivel): los dos paneles se leen igual. */}
+                    {guiasPorLeer.map((g) => (
+                      <li key={g.slug} className="pl-guardada">
+                        <Link href={`/guias/${g.slug}`} className="dn-fila">
+                          <GuiaPortada guia={g} className="pl-guardada-portada" sizes="112px" />
+                          <span className="dn-crece">
+                            <b className="pl-fila-titulo">{g.title}</b>
+                            <span className="dn-detalle">Nivel {g.difficulty} · {g.readTime}</span>
+                          </span>
+                          <span className="pl-siguiente-ir" aria-hidden="true"><ArrowRight size={18} strokeWidth={2.8} /></span>
+                        </Link>
+                      </li>
                     ))}
                   </ul>
-                </div>
-              )}
+                ) : (
+                  <div className="pl-guias-vacio">
+                    <p>No te queda ninguna por completar. Cuando publique una nueva, saldrá aquí.</p>
+                  </div>
+                )}
+              </section>
             </div>
           )}
         </div>
@@ -510,10 +637,10 @@ export default async function DashboardPage() {
       {/* ── Sus logros y, al lado, sus certificados y su diccionario ── */}
       <section className="pb-franja pb-franja--lila">
         <div className={`pb-in${hayLado ? " pl-dos" : ""}`}>
-          <section className="dn-hoja" aria-labelledby="pl-logros">
+          <section className="dn-hoja pl-hoja pl-hoja--logros" aria-labelledby="pl-logros">
             <header className="dn-hoja-cab">
-              <h2 id="pl-logros" className="dn-h2">{conseguidos.length ? "Tus últimos logros" : "Tus primeros logros"}</h2>
-              <Link href="/dashboard/logros" className="pb-enlace">Ver todos</Link>
+              <h2 id="pl-logros" className="dn-h2"><span className="pl-cab-icono" aria-hidden="true"><Trophy size={20} strokeWidth={2.3} /></span>{conseguidos.length ? "Tus últimos logros" : "Tus primeros logros"}</h2>
+              <Link href="/dashboard/logros" className="pl-ir">Ver todos <ArrowRight size={17} strokeWidth={2.8} aria-hidden="true" /></Link>
             </header>
             {conseguidos.length === 0 ? (
               <p className="pl-entrada">Completa el quiz de una guía o entra unos días seguidos para conseguir el primero.</p>
@@ -548,10 +675,10 @@ export default async function DashboardPage() {
           {hayLado && (
             <div className="pl-columna">
               {certificados.length > 0 && (
-                <section className="dn-hoja" aria-labelledby="pl-certificados">
+                <section className="dn-hoja pl-hoja pl-hoja--certificados" aria-labelledby="pl-certificados">
                   <header className="dn-hoja-cab">
-                    <h2 id="pl-certificados" className="dn-h2">Tus certificados</h2>
-                    <Link href="/dashboard/certificados" className="pb-enlace">Ver todos</Link>
+                    <h2 id="pl-certificados" className="dn-h2"><span className="pl-cab-icono" aria-hidden="true"><Award size={20} strokeWidth={2.3} /></span>Tus certificados</h2>
+                    <Link href="/dashboard/certificados" className="pl-ir">Ver todos <ArrowRight size={17} strokeWidth={2.8} aria-hidden="true" /></Link>
                   </header>
                   <ul className="dn-filas">
                     {certificados.map((c) => (
@@ -569,11 +696,11 @@ export default async function DashboardPage() {
                 </section>
               )}
               {savedTermsList.length > 0 && (
-                <section className="dn-hoja" aria-labelledby="dh-terminos-titulo">
+                <section className="dn-hoja pl-hoja pl-hoja--diccionario" aria-labelledby="dh-terminos-titulo">
                   <header className="dn-hoja-cab">
                     {/* Este id lo enlazan el diccionario y sus fichas: no se cambia. */}
-                    <h2 id="dh-terminos-titulo" className="dn-h2">Tu diccionario</h2>
-                    <Link href="/glosario" className="pb-enlace">Ver todo</Link>
+                    <h2 id="dh-terminos-titulo" className="dn-h2"><span className="pl-cab-icono" aria-hidden="true"><BookOpenText size={20} strokeWidth={2.3} /></span>Tu diccionario</h2>
+                    <Link href="/glosario" className="pl-ir">Ver todo <ArrowRight size={17} strokeWidth={2.8} aria-hidden="true" /></Link>
                   </header>
                   <DashboardSavedTerms initialTerms={savedTermsList} />
                 </section>
@@ -583,13 +710,27 @@ export default async function DashboardPage() {
         </div>
       </section>
 
-      {/* ── Lo demás de su cuenta (Mi perfil, Diccionario y Calculadora: pedido por el admin) ── */}
+      {/* ── Lo demás de su cuenta (Mi perfil, Diccionario y Calculadora: pedido
+          por el admin) ── Tres tarjetas de color con su dibujo, las mismas del
+          «Ahora, a fondo» del diccionario (pub.css, `.pb-sigue`): eran tres
+          nombres sobre una raya (27-12-2026). */}
       <nav className="pb-franja pl-accesos" aria-label="Tu cuenta">
-        <ul className="pb-in">
-          <li><Link href="/dashboard/perfil"><b>Mi perfil</b><span className="dn-detalle">Tu alias, tu plan y tu seguridad</span></Link></li>
-          <li><Link href="/glosario"><b>Diccionario</b><span className="dn-detalle">Los términos, explicados</span></Link></li>
-          <li><Link href="/calculadora"><b>Calculadora</b><span className="dn-detalle">Predicción de precio</span></Link></li>
-        </ul>
+        <div className="pb-in">
+          <ul className="pb-sigue">
+            {[
+              { id: "perfil", href: "/dashboard/perfil", nombre: "Mi perfil", linea: "Tu alias, tu plan y tu seguridad", ir: "Abrir mi perfil", dibujo: "/cuaderno/pasaporte-sello-pegatina.webp" },
+              { id: "diccionario", href: "/glosario", nombre: "Diccionario", linea: "Los términos, explicados sin tecnicismos", ir: "Abrir el diccionario", dibujo: "/iconos/terminos.svg" },
+              { id: "calculadora", href: "/calculadora", nombre: "Calculadora", linea: "¿Puede llegar a ese precio? Compruébalo", ir: "Abrir la calculadora", dibujo: "/iconos/calculadora.svg" },
+            ].map((a) => (
+              <li key={a.id} className={`pb-sigue-pieza pb-sigue-pieza--${a.id}`}>
+                <Image src={a.dibujo} alt="" width={200} height={200} className="pb-sigue-dibujo" unoptimized={a.dibujo.endsWith(".svg")} draggable={false} />
+                <h2 className="pb-sigue-nombre"><Link href={a.href}>{a.nombre}</Link></h2>
+                <p className="pb-sigue-linea">{a.linea}</p>
+                <span className="pb-sigue-ir" aria-hidden="true">{a.ir} <ArrowRight size={18} strokeWidth={2.8} /></span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </nav>
 
       {/* ── Premium, solo a quien no lo tiene ── */}

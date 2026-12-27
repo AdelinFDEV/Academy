@@ -38,7 +38,11 @@
 .cp-lectura-frase { margin: 0; color: #5d5a75; font-size: 1.04rem; line-height: 1.35; }
 .cp-lectura-frase b { color: #1d1b33; font-weight: 800; }
 .cp-cifra { margin: 0.2rem 0 0; font-family: var(--letra-titular); font-size: clamp(3rem, 7.2cqi, 5.2rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -0.045em; overflow-wrap: anywhere; }
-.cp-cifra.is-vacia { color: #8a84b8; }
+.cp-ejemplos-espera { visibility: hidden; }
+.cp-vacia-rotulo { display: none; }
+/* Sin datos: los dos ejemplos, en el alto de una línea de la cifra. */
+.cp-cifra.is-vacia { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; min-height: 1em; }
+.cp-cifra.is-vacia .tecla { --h: 3px; --r: 12px; padding: 12px 20px; font-family: var(--letra-texto); font-size: 1.08rem; font-weight: 800; letter-spacing: 0; line-height: 1.2; text-transform: none; }
 .cp-cifra.is-larga { font-size: clamp(1.9rem, 4.4cqi, 3.2rem); line-height: 1.1; }
 .cp-cifra-letra { margin: 0.35rem 0 0; color: #5d5a75; font-size: 1.02rem; font-weight: 700; line-height: 1.3; }
 .cp-veredicto { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.8rem; min-height: 2.3rem; margin-top: 0.85rem; color: #38345c; line-height: 1.35; }
@@ -174,11 +178,21 @@
 .cp-ejemplo > p { margin: 0.5rem 0 0; color: #cbc5ef; text-align: right; }
 
 /* ══ 3 · CÓMO SE USA ══════════════════════════════════════════════════════ */
-.cp-pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 2.4rem; margin: 2rem 0 0; padding: 0; list-style: none; }
-.cp-pasos li { padding-top: 1.1rem; border-top: 2px solid #1d1b33; }
-.cp-paso-n { display: block; color: #5642d6; font-family: var(--letra-titular); font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
-.cp-pasos .pb-h3 { margin-top: 0.6rem; }
-.cp-pasos p { margin: 0.55rem 0 0; color: #38345c; line-height: 1.5; text-wrap: pretty; }
+/* ── Los tres pasos ── Tres fichas de color, del azul de la calculadora a la
+   tinta. Cada una: su número enorme al fondo, el título, el texto y, abajo,
+   un ejemplo de lo que se escribe, como un campo ya relleno. */
+.cp-pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: none; }
+.cp-paso { --cpp: var(--cielo-o); position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; padding: clamp(1.4rem, 2.6cqi, 1.9rem); border-radius: 24px; background: var(--cpp); color: #fff; }
+.cp-paso--2 { --cpp: var(--azul-o); }
+.cp-paso--3 { --cpp: #1d1b33; }
+.cp-paso-n { position: absolute; z-index: -1; top: -0.14em; right: 0.08em; color: color-mix(in srgb, var(--cpp) 86%, #fff); font-family: var(--letra-titular); font-size: 11rem; font-weight: 800; line-height: 1; letter-spacing: -0.06em; }
+.cp-paso-titulo { max-width: 13.5rem; margin: 0; font-family: var(--letra-titular); font-size: 1.6rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
+.cp-paso p { margin: 0.7rem 0 1.3rem; font-size: 1.05rem; font-weight: 600; line-height: 1.45; text-wrap: pretty; }
+.cp-paso .pb-enlace { color: #fff; }
+.cp-paso-muestra { display: inline-flex; align-items: baseline; gap: 0.7rem; margin-top: auto; padding: 0.65rem 1.1rem; border-radius: 14px; background: #fff; color: #1d1b33; font-family: var(--letra-titular); font-size: 1.7rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.cp-paso-muestra small { font-family: var(--letra-texto); font-size: 0.82rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; color: #5d5a75; }
+.cp-paso-muestra--total { background: var(--amarillo); }
+.cp-paso-muestra--total small { color: #1d1b33; }
 
 /* Para qué sirve (y para qué no) y, debajo, los cinco veredictos en fila, de
    menos a más difícil: la leyenda del medidor. */
@@ -189,13 +203,23 @@
 /* Las tres filas (sello, umbral y qué quiere decir) son las mismas para las
    cinco columnas (`subgrid`): aunque un umbral ocupe dos líneas, los textos de
    debajo empiezan todos a la misma altura. */
-.cp-niveles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); row-gap: 0.6rem; margin: 1.7rem 0 0; padding: 0; border-top: 2px solid #1d1b33; list-style: none; }
-.cp-niveles li { display: grid; grid-row: span 3; grid-template-rows: subgrid; justify-items: start; align-content: start; padding: 1.1rem 0.9rem 0.3rem; border-left: 1px solid #d9d6ea; }
-.cp-niveles li:first-child { padding-left: 0; border-left: 0; }
-.cp-niveles li:last-child { padding-right: 0; }
-.cp-niveles .cp-sello { padding: 0.32rem 0.68rem; font-size: 0.9rem; }
-.cp-nivel-umbral { font-family: var(--letra-titular); font-size: 1.15rem; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
-.cp-nivel-desc { color: #38345c; font-size: 0.98rem; line-height: 1.4; text-wrap: pretty; }
+.cp-lee-titulo { margin: 0; font-family: var(--letra-titular); font-size: clamp(1.8rem, 3.6cqi, 2.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; }
+/* El medidor: cinco tramos pegados, redondeado solo en los extremos. Cada uno,
+   en el color de su veredicto, con su número, su nombre, desde qué
+   capitalización se da y lo que quiere decir. */
+.cp-niveles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 0 4px; margin: 1.7rem 0 0; padding: 0; list-style: none; }
+.cp-nivel { --cpn: #137a52; --cpn-t: #fff; display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; row-gap: 0.5rem; padding: 1.3rem 1.2rem 1.4rem; background: var(--cpn); color: var(--cpn-t); }
+.cp-nivel:first-child { border-radius: 22px 0 0 22px; }
+.cp-nivel:last-child { border-radius: 0 22px 22px 0; }
+.cp-nivel--amarillo { --cpn: var(--amarillo); --cpn-t: #1d1b33; }
+.cp-nivel--naranja { --cpn: var(--naranja); --cpn-t: #1d1b33; }
+.cp-nivel--coral { --cpn: #b8334b; }
+/* El último, un punto más oscuro: comparte tono con el anterior. */
+.cp-nivel--coral:last-child { --cpn: #8a1f35; }
+.cp-nivel-n { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: color-mix(in srgb, var(--cpn-t) 16%, transparent); font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; line-height: 1; }
+.cp-nivel-nombre { font-family: var(--letra-titular); font-size: 1.35rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+.cp-nivel-umbral { align-self: start; justify-self: start; padding: 0.28rem 0.65rem; border-radius: 9px; background: color-mix(in srgb, var(--cpn-t) 14%, transparent); font-size: 0.92rem; font-weight: 800; line-height: 1.3; }
+.cp-nivel-desc { font-size: 0.98rem; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
 .cp-niveles-nota { margin: 1.2rem 0 0; color: #5d5a75; font-size: 0.95rem; line-height: 1.4; }
 
 /* ══ 4 · LA CUENTA GRATIS ═════════════════════════════════════════════════ */
@@ -243,16 +267,17 @@
 /* Por debajo de 1.200 px los cinco veredictos no caben en fila: van uno
    debajo de otro, con su umbral a la derecha. */
 @media (max-width: 1199px) {
-  .cp-niveles { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 0; }
-  .cp-niveles li { grid-row: auto; grid-template-rows: none; grid-template-columns: 13.5rem minmax(0, 1fr) auto; justify-items: stretch; align-items: center; gap: 0.4rem 1.2rem; padding: 0.85rem 0; border-left: 0; border-bottom: 1px solid #d9d6ea; }
-  .cp-niveles .cp-sello { justify-self: start; }
+  .cp-niveles { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 4px 0; }
+  .cp-nivel { grid-row: auto; grid-template-rows: none; grid-template-columns: 2rem minmax(9rem, 13rem) minmax(0, 1fr) auto; align-items: center; column-gap: 1.1rem; padding: 1rem 1.2rem; }
+  .cp-nivel:first-child { border-radius: 20px 20px 0 0; }
+  .cp-nivel:last-child { border-radius: 0 0 20px 20px; }
   .cp-nivel-desc { order: 2; }
-  .cp-nivel-umbral { order: 3; text-align: right; }
+  .cp-nivel-umbral { order: 3; align-self: center; }
   .cp-niveles-nota { margin-top: 0.8rem; }
 }
 
 /* En los portátiles estrechos la columna de los datos mide unos 300 px:
-   «55.5B (XRP)» necesita la letra un punto más pequeña. Y la blanca, más
+   «63.7B (XRP)» necesita la letra un punto más pequeña. Y la blanca, más
    estrecha, se aprieta un poco: con el veredicto y la conclusión más largos
    sigue sin pasar del alto de la de los datos. */
 @media (min-width: 1024px) and (max-width: 1199px) {
@@ -296,7 +321,7 @@
   .cp-datos { gap: 1.2rem; padding: 1.3rem 1.15rem 1.4rem; }
   .cp-campos { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .cp-input { height: 56px; }
-  /* La primera columna, más ancha: «55.5B (XRP)» es la tecla más larga. */
+  /* La primera columna, más ancha: «63.7B (XRP)» es la tecla más larga. */
   .cp-teclas:not(.cp-teclas--dos) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
   .pb-main .cp-teclas .tecla { padding-inline: 4px; }
   .cp-detalle { padding: 1.3rem 1.15rem 1.4rem; }
@@ -331,13 +356,16 @@
   .cp-suma dd { font-size: 1.6rem; }
   .cp-suma-total dd { font-size: 2.2rem; }
   .cp-ejemplo > p { text-align: left; }
-  .cp-pasos { grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; }
+  .cp-pasos { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; margin-top: 1.5rem; }
   .cp-lee-cab { flex-direction: column; align-items: stretch; }
   /* Cada veredicto, apilado: el sello, su umbral y lo que quiere decir. Con el
      umbral a la derecha, los dos más largos se partían en dos líneas. */
-  .cp-niveles li { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; padding: 1rem 0; }
-  .cp-nivel-umbral { order: 0; text-align: left; }
-  .cp-nivel-desc { order: 0; }
+  .cp-nivel { grid-template-columns: 2rem minmax(0, 1fr); row-gap: 0.4rem; column-gap: 0.8rem; align-items: start; padding: 1.05rem 1.1rem 1.15rem; }
+  .cp-nivel-n { grid-row: 1 / span 3; margin-top: 0.1rem; }
+  .cp-nivel :is(.cp-nivel-nombre, .cp-nivel-umbral, .cp-nivel-desc) { grid-column: 2; order: 0; }
+  .cp-nivel-umbral { align-self: start; }
+  .cp-paso-n { font-size: 8.5rem; }
+  .cp-paso-titulo { font-size: 1.45rem; }
   .cp-lee-cab .tecla { display: flex; }
   /* El dibujo llena la portada: la etiqueta baja, encima del título. */
   .cp-curso-portada { aspect-ratio: 1600 / 600; }
@@ -364,4 +392,46 @@
 @media (prefers-reduced-motion: reduce) {
   .cp-medidor-marca, .cp-terminos a, .cp-guia-texto strong { transition: none; }
   .cp-gira { animation: none; }
+}
+
+/* En una columna no hay nada que cuadrar: el hueco de los ejemplos, fuera. */
+@media (max-width: 899px) { .cp-ejemplos-espera { display: none; } }
+
+/* Los pasos, en la tableta: tres columnas dejan el texto en renglones de
+   cuatro palabras y el ejemplo del tercero no cabe. Uno debajo de otro, con
+   el ejemplo a la derecha del texto. */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .cp-pasos { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+  .cp-paso { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 2rem; }
+  .cp-paso-titulo { max-width: none; }
+  .cp-paso p { grid-column: 1; margin-bottom: 0; }
+  .cp-paso-muestra { grid-row: 1 / span 2; grid-column: 2; margin: 0 5rem 0 0; }
+}
+.cp-paso-muestra { max-width: 100%; flex-wrap: wrap; row-gap: 0.3rem; }
+
+/* ── El móvil, antes del primer cálculo (27-12-2026) ── La caja del resultado
+   se queda en una franja: el rótulo y los dos ejemplos, a medias. Las tres
+   frases que llevaba ocupaban media pantalla de letra y empujaban los campos
+   fuera de la vista; en el ordenador siguen, que ahí hay sitio. */
+@media (max-width: 719px) {
+  .cp-lectura.is-vacia { padding: 1.05rem 1.15rem 1.15rem; }
+  .cp-lectura.is-vacia :is(.cp-lectura-frase, .cp-cifra-letra, .cp-veredicto) { display: none; }
+  .cp-lectura.is-vacia .cp-cifra.is-vacia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; min-height: 0; margin: 0; }
+  .cp-vacia-rotulo { display: block; grid-column: 1 / -1; color: #1d1b33; font-family: var(--letra-titular); font-size: 1.3rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.035em; }
+  .cp-lectura.is-vacia .cp-cifra.is-vacia .tecla { width: 100%; padding-block: 14px; }
+}
+
+/* ── «Por qué una moneda…», en el móvil (27-12-2026) ── Los renglones, llenos
+   hasta el margen (equilibrados, cada uno acababa a una altura distinta y el
+   párrafo parecía mal alineado); y los cuatro términos, más pequeños, en una
+   sola fila. */
+@media (max-width: 719px) {
+  .cp-porque p { text-wrap: wrap; }
+  .cp-terminos { flex-wrap: nowrap; justify-content: center; gap: 0.35rem; margin-top: 1.3rem; }
+  .cp-terminos li { flex: 0 1 auto; min-width: 0; }
+  .cp-terminos a { padding: 0.42rem 0.55rem; font-size: 0.82rem; white-space: nowrap; }
+}
+@media (max-width: 374px) {
+  .cp-terminos { gap: 0.28rem; }
+  .cp-terminos a { padding-inline: 0.42rem; font-size: 0.76rem; }
 }

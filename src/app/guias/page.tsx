@@ -121,7 +121,6 @@ export default async function GuiasPage() {
     nivel: NIVELES.find((n) => n.nivel === g.difficulty)?.id ?? "basico",
     tiempo: g.readTime,
     secciones: g.sections,
-    logro: g.badge,
     portada: g.portada,
     encuadre: g.encuadre,
   }));
