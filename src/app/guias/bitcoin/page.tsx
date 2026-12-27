@@ -243,7 +243,7 @@ export default async function BitcoinPage() {
           <h3 className="gbc-sub">Cuánto cobran y quiénes son</h3>
           <p>
             Por cada bloque se llevan 3,125 bitcoin nuevos más las comisiones: unos 144.000 euros. Casi nadie mina solo:
-            se juntan en grupos para repartirse los premios. En la semana que acabó el 27 de diciembre de 2026, los tres
+            se juntan en <Termino slug="pool-de-mineria">grupos</Termino> para repartirse los premios. En la semana que acabó el 27 de diciembre de 2026, los tres
             mayores sumaban el 62 % de los bloques.
           </p>
         </div>
@@ -311,7 +311,7 @@ export default async function BitcoinPage() {
           <p>
             <strong>¿Podría alguien subir el tope?</strong> Cambiar el programa es fácil; que los demás lo acepten, no.
             Cada nodo comprueba las reglas por su cuenta y rechaza los bloques que no las cumplen. Quien quisiera más de
-            21 millones acabaría con una moneda distinta, como ya pasó en 2017 con{" "}
+            21 millones acabaría con una <Termino slug="hard-fork">moneda distinta</Termino>, como ya pasó en 2017 con{" "}
             <Link href="/guias/bitcoin-cash">Bitcoin Cash</Link> por otro desacuerdo.
           </p>
         </div>
@@ -514,7 +514,7 @@ export default async function BitcoinPage() {
           <p>
             Un ejemplo. Compras por 1.000 euros y vendes por 1.600. Tributas por los 600 que has ganado, no por los
             1.600. Con ganancias de hasta 6.000 euros al año se paga un 19 %: aquí, 114 euros. Si vendes perdiendo, la
-            pérdida resta de otras ganancias.
+            pérdida <Termino slug="compensacion-de-perdidas">resta de otras ganancias</Termino>.
           </p>
           <p>
             Si a 31 de diciembre tienes más de 50.000 euros en plataformas de fuera de España, puede tocarte además el{" "}
@@ -522,7 +522,7 @@ export default async function BitcoinPage() {
             <Link href="/guias/fiscalidad-cripto-espana">fiscalidad de las criptomonedas en España</Link>.
           </p>
         </div>
-        <p className="gbc-fuente">Ejemplo sin comisiones, con el primer tramo de la base del ahorro. Reglas de la renta de 2026.</p>
+        <p className="gbc-fuente">Ejemplo sin comisiones, con el primer tramo de la <Termino slug="base-del-ahorro">base del ahorro</Termino>. Reglas de la renta de 2026.</p>
       </GuiaSeccion>
 
       {/* ── 9 ── */}
@@ -538,11 +538,11 @@ export default async function BitcoinPage() {
           <ul>
             <li><strong>El precio.</strong> Ha caído más de un 75 % cuatro veces, y ahora vale un 57 % menos que en octubre de 2025. Nada garantiza que se recupere. Esa <Termino slug="volatilidad">volatilidad</Termino> no es un fallo: es lo normal.</li>
             <li><strong>Perder las claves.</strong> Sin la frase semilla no hay forma de recuperar los fondos. No hay contraseña que restablecer.</li>
-            <li><strong>Que quiebre quien te lo guarda.</strong> Un exchange no es un banco: el fondo de garantía de depósitos no cubre criptomonedas.</li>
+            <li><strong>Que <Termino slug="riesgo-de-contraparte">quiebre quien te lo guarda</Termino>.</strong> Un exchange no es un banco: el fondo de garantía de depósitos no cubre criptomonedas.</li>
             <li><strong>Las estafas.</strong> Como los pagos no se deshacen, es el dinero preferido de quien engaña.</li>
             <li><strong>La minería, en pocas manos.</strong> Los tres mayores grupos hacen el 62 % de los bloques. Si se pusieran de acuerdo podrían retrasar o deshacer pagos recientes, un <Termino slug="ataque-del-51">ataque del 51 %</Termino>. No podrían gastar tus monedas ni crear más.</li>
             <li><strong>Quién pagará la seguridad.</strong> Las comisiones son hoy el 0,6 % de lo que cobran los mineros; el resto son bitcoin nuevos, que se acaban. Nadie sabe si bastarán para pagar ese <Termino slug="presupuesto-de-seguridad">presupuesto de seguridad</Termino>.</li>
-            <li><strong>La computación cuántica.</strong> Hoy no puede romperlo. Es un riesgo a años vista que obligará a cambiar las firmas.</li>
+            <li><strong>La <Termino slug="computacion-cuantica">computación cuántica</Termino>.</strong> Hoy no puede romperlo. Es un riesgo a años vista que obligará a cambiar las firmas.</li>
           </ul>
         </div>
         <GuiaCaptura archivo="/capturas/bitcoin/aviso-esma.webp">

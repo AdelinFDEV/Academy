@@ -382,7 +382,7 @@ export default async function PearlPage() {
       >
         <div className="gbc-body">
           <p>
-            Casi nadie mina solo. Los mineros se juntan en cooperativas, suman su potencia (el{" "}
+            Casi nadie mina solo. Los mineros se juntan en <Termino slug="pool-de-mineria">cooperativas</Termino>, suman su potencia (el{" "}
             <Termino slug="hash-rate">hash rate</Termino>) y se reparten los premios. Esta es la cuenta de un día entero,
             con la luz a 0,25 euros por kilovatio hora:
           </p>

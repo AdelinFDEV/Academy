@@ -52,8 +52,6 @@ Se guardan por si el admin quiere seguir después.
 | Puesto | Proyecto | Símbolo | Qué es, en una línea | Nota |
 |---|---|---|---|---|
 | 54 | World Liberty Financial | WLFI | Token de gobierno del proyecto DeFi de la familia Trump, emisor de la estable USD1 | Tema político: datos y fuentes con cuidado; sin opinión |
-| 92 | LayerZero | ZRO | Protocolo de mensajería entre cadenas | Fichas `bridge`, `interoperabilidad` |
-| 97 | Filecoin | FIL | Almacenamiento descentralizado pagado en FIL | |
 
 **Fuera de este tramo, y por qué** (el mismo criterio de abajo):
 
@@ -65,12 +63,12 @@ Se guardan por si el admin quiere seguir después.
 - **Descartada tras comprobarla (27-12-2026):** Pieverse. Tiene producto (asistentes de IA en aplicaciones de chat), pero su token no hace falta para usarlo, no publica usuarios ni ingresos y ha cambiado de rumbo varias veces.
 - **Activos tradicionales tokenizados:** Invesco USTB y Janus Henderson JAAA (fondos de deuda). Irían en la guía única sobre tokenización.
 
-Asomaban justo detrás del 100, por si el ranking se mueve: Stacks, Ether.fi, Dash, Pyth Network, Flare y Aptos.
+Asomaban justo detrás del 100, por si el ranking se mueve: Ether.fi y Flare.
 
 **Fuera de la lista, y por qué:**
 
 - **Ya explicadas en la web**: XRP y Hyperliquid (tienen guía) y Bitcoin (guía en `BORRADORES` desde el 27-12-2026 y curso *Bitcoin y DCA*).
-- **Hechas el 27-12-2026, en `BORRADORES`**: Ondo, Polkadot, Arbitrum, Polygon, Kaspa y Pi Network; y después Dogecoin, Shiba Inu, Pepe, Venice, JUST, Morpho, Pump.fun, Sky, Aster, Algorand, Internet Computer y Ethereum Classic; y, del puesto 61 al 100, Jupiter, PancakeSwap, Cosmos, Starknet, Midnight, Mantle, Lighter, Pearl, Injective, XDC Network y Beldex.
+- **Hechas el 27-12-2026, en `BORRADORES`**: Ondo, Polkadot, Arbitrum, Polygon, Kaspa y Pi Network; y después Dogecoin, Shiba Inu, Pepe, Venice, JUST, Morpho, Pump.fun, Sky, Aster, Algorand, Internet Computer y Ethereum Classic; y, del puesto 61 al 100, Jupiter, PancakeSwap, Cosmos, Starknet, Midnight, Mantle, Lighter, Pearl, Injective, XDC Network y Beldex; y, por último, LayerZero, Dash, Filecoin, VeChain, Stacks, Pyth Network y Aptos.
 - **Estables**: USDT, USDC, USDS, USDe, DAI, USD1, RLUSD, PYUSD, USDG y USDF. Se explican en el curso *DeFi y stablecoins*, no una a una.
 - **Tokens de exchange** (decidido por el admin el 13-11-2026): LEO Token, WhiteBIT Coin, Cronos y OKB. BNB es la única excepción y está en la lista. Son la moneda de la casa de un exchange; se explican, si hace falta, dentro de lo que cuenta de cada exchange, no como guía propia.
 - **Memes**: MemeCore (una red hecha para memes, que CoinGecko clasifica como meme). Dogecoin, Shiba Inu y Pepe sí tienen guía, en su categoría «Meme coins».

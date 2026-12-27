@@ -380,7 +380,7 @@ export default async function LitecoinPage() {
             dejarían de salirles las cuentas, y con ellos se iría la protección de Litecoin.
           </p>
           <p>
-            La minería está, además, en pocas manos. Los mineros se juntan en grupos, los pools, y tres de ellos
+            La minería está, además, en pocas manos. Los mineros se juntan en grupos, los <Termino slug="pool-de-mineria">pools</Termino>, y tres de ellos
             pusieron más de siete de cada diez bloques del último mes:
           </p>
         </div>

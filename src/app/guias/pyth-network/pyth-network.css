@@ -1,0 +1,72 @@
+/* Guía «Qué es Pyth Network (PYTH)». Prefijo: pyt-. Lo común está en ../guias.css. */
+
+/* ── El precio y su margen ── */
+.pyt-lecturas { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.pyt-lecturas > li { display: grid; gap: 4px; align-content: start; padding: 18px; border-radius: 18px; background: var(--c-s); min-width: 0; }
+.pyt-lecturas h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 800; color: var(--tinta); }
+.pyt-lecturas strong { font-family: var(--letra-titular); font-size: 1.55rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--tinta); }
+.pyt-lecturas span { font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--c-o); }
+.pyt-lecturas small { font-size: 15px; font-weight: 600; color: var(--tinta); }
+
+/* ── Fichas de texto: los dos tipos de staking ── */
+.pyt-fichas { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.pyt-fichas > li { display: grid; gap: 8px; align-content: start; padding: 18px; border-radius: 18px; background: var(--c-s); min-width: 0; }
+.pyt-fichas small { font-size: 15px; font-weight: 800; color: var(--tinta-2); }
+.pyt-fichas h3 { margin: 0; font-family: var(--letra-titular); font-size: 1.35rem; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+.pyt-fichas p { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.6; color: var(--tinta); }
+
+/* ── Barras: oráculos, compras y reparto ── */
+.pyt-barras { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pyt-barras li { display: grid; grid-template-columns: 210px minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 12px 14px; border-radius: 14px; background: var(--c-s); }
+.pyt-barra-nombre { font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.pyt-barra-nombre small { display: block; font-size: 15px; font-weight: 600; color: var(--tinta-2); }
+.pyt-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
+.pyt-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
+.pyt-barras strong { min-width: 5em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* La dirección de Solana es una sola palabra de 44 letras: se parte en el móvil. */
+.pyt-direccion { overflow-wrap: anywhere; }
+
+/* ── Preguntas frecuentes ── */
+.pyt-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.pyt-preguntas h3:first-child { margin-top: 0; }
+
+/* ── El peso del desbloqueo ── */
+/* El marco lo pone <Practica>. */
+.pyt-calc { display: grid; color: var(--tinta); color-scheme: light; }
+.pyt-calc-ayuda { margin: 0 0 16px; font-family: var(--letra-texto); font-size: 17px; font-weight: 600; line-height: 1.5; color: #fff; }
+.pyt-calc-campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pyt-campo { display: grid; gap: 12px; align-content: start; min-width: 0; padding: 16px 18px; border-radius: 18px; background: var(--papel); }
+.pyt-campo > span { font-size: 15px; font-weight: 800; color: var(--tinta); }
+.pyt-opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.pyt-campo input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--gris);
+  border-radius: 14px;
+  background: var(--papel);
+  font: 700 17px var(--letra-texto);
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.pyt-campo input:focus { border-color: var(--azul); box-shadow: 0 0 0 5px var(--azul-s); }
+.pyt-calc-resultados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.pyt-calc-resultados > div { display: grid; gap: 6px; align-content: start; min-width: 0; padding: 18px; border-radius: 18px; background: var(--lila-s); }
+.pyt-calc-resultados > .es-venta { background: var(--coral-s); }
+.pyt-calc-resultados > .es-reserva { background: var(--cielo-s); }
+.pyt-calc-resultados span { font-size: 15px; font-weight: 800; color: var(--tinta); }
+.pyt-calc-resultados strong { font-family: var(--letra-titular); font-size: 1.5rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--tinta); }
+.pyt-calc-resultados small { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--tinta); }
+.pyt-calc-nota { margin: 18px 0 0; font-size: 15px; font-weight: 500; line-height: 1.6; color: #fff; }
+
+@media (max-width: 820px) {
+  .pyt-lecturas, .pyt-fichas, .pyt-calc-campos, .pyt-calc-resultados { grid-template-columns: minmax(0, 1fr); }
+  .pyt-barras li { grid-template-columns: minmax(0, 1fr) auto; }
+  .pyt-barras .pyt-barra { grid-column: 1 / -1; grid-row: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pyt-campo input { transition: none; }
+}

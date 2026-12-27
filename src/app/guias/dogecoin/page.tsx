@@ -209,7 +209,7 @@ export default async function DogecoinPage() {
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
             Es una dependencia mutua. Dogecoin usa máquinas que por sí sola no tendría aseguradas, y Litecoin conserva
-            mineros gracias a los DOGE. El punto débil es otro: tres cooperativas, F2Pool, AntPool y ViaBTC, firmaron el
+            mineros gracias a los DOGE. El punto débil es otro: tres <Termino slug="pool-de-mineria">cooperativas</Termino>, F2Pool, AntPool y ViaBTC, firmaron el
             76,3 % de los bloques de la última semana.
           </p>
           <h3 className="gbc-sub">En qué se parece a Bitcoin y a Shiba Inu</h3>
@@ -219,7 +219,7 @@ export default async function DogecoinPage() {
             <thead><tr><th></th><th>Dogecoin</th><th>Bitcoin</th><th>Shiba Inu</th></tr></thead>
             <tbody>
               <tr><td><strong>Red</strong></td><td>Propia</td><td>Propia</td><td>Ninguna: es un <Termino slug="erc-20">token de Ethereum</Termino></td></tr>
-              <tr><td><strong>Quién la protege</strong></td><td>Mineros, junto a Litecoin</td><td>Mineros propios</td><td>Los validadores de Ethereum</td></tr>
+              <tr><td><strong>Quién la protege</strong></td><td>Mineros, junto a Litecoin</td><td>Mineros propios</td><td>Los <Termino slug="validador">validadores</Termino> de Ethereum</td></tr>
               <tr><td><strong>Un bloque</strong></td><td>Cada minuto</td><td>Cada 10 minutos</td><td>El de Ethereum</td></tr>
               <tr><td><strong>Máximo de monedas</strong></td><td>No tiene</td><td>21 millones</td><td>No crea nuevas</td></tr>
               <tr><td><strong>Monedas nuevas al año</strong></td><td>Un 3,16 %</td><td>Un 0,8 %, y baja a la mitad cada cuatro años</td><td>0 %</td></tr>
@@ -274,13 +274,13 @@ export default async function DogecoinPage() {
           <p>
             Fuera de los envíos hay poco. Dogecoin no ejecuta{" "}
             <Termino slug="smart-contract">contratos inteligentes</Termino>, así que no tiene préstamos ni aplicaciones
-            propias como Ethereum. Tampoco tiene staking: si te ofrecen un interés por tus DOGE, lo paga una empresa,
+            propias como Ethereum. Tampoco tiene <Termino slug="staking">staking</Termino>: si te ofrecen un interés por tus DOGE, lo paga una empresa,
             no la red.
           </p>
           <h3 className="gbc-sub">Lo que se está construyendo en 2026</h3>
           <ul>
             <li><strong>DogeOS</strong>, una <Termino slug="capa-2">segunda capa</Termino> con aplicaciones al estilo de Ethereum. Está en pruebas desde el 30 de septiembre de 2026, sin fecha para la red definitiva.</li>
-            <li><strong>Firmas a prueba de ordenadores cuánticos.</strong> Hay ensayos en la red desde abril de 2026 y una propuesta en debate. Aún no protegen tus monedas.</li>
+            <li><strong><Termino slug="criptografia-poscuantica">Firmas a prueba de ordenadores cuánticos</Termino>.</strong> Hay ensayos en la red desde abril de 2026 y una propuesta en debate. Aún no protegen tus monedas.</li>
           </ul>
         </div>
       </GuiaSeccion>
@@ -385,7 +385,7 @@ export default async function DogecoinPage() {
           <p>
             <strong>Una dirección no es una persona.</strong> La primera tiene el 17,27 % y los analistas se la atribuyen
             a la plataforma Robinhood, que guardaría ahí monedas de sus clientes. No está confirmado. La octava es un
-            pozo sin salida: 1.855 millones de DOGE destruidos en 2014 para crear otra moneda.
+            pozo sin salida: 1.855 millones de DOGE <Termino slug="quema-de-tokens">destruidos</Termino> en 2014 para crear otra moneda.
           </p>
           <p>
             Así que el dato no prueba que diez <Termino slug="whale">ballenas</Termino> manden en el precio. Lo que sí
@@ -398,7 +398,7 @@ export default async function DogecoinPage() {
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <h3 className="gbc-sub">Los ETF de Dogecoin: casi vacíos</h3>
           <p>
-            Estados Unidos tiene fondos cotizados en bolsa que guardan DOGE, y han atraído muy poco dinero. El de
+            Estados Unidos tiene <Termino slug="etp">fondos cotizados</Termino> en bolsa que guardan DOGE, y han atraído muy poco dinero. El de
             Grayscale, lanzado en noviembre de 2025, tenía 144,9 millones de DOGE el 30 de septiembre de 2026, el 0,09 % de los que existen. El
             de 21Shares tenía 1,2 millones de dólares en Nochebuena. Bitwise anunció en septiembre el cierre del suyo.
           </p>
@@ -497,7 +497,7 @@ export default async function DogecoinPage() {
         <div className="gbc-body" style={{ marginTop: 24 }}>
           <p>
             Ejemplo: compraste 5.000 DOGE a 0,10 euros y los vendes a 0,045. Pagaste 500 y recibes 225. Declaras una
-            pérdida de 275 euros, que se resta de tus ganancias con otras inversiones.
+            pérdida de 275 euros, que <Termino slug="compensacion-de-perdidas">se resta de tus ganancias</Termino> con otras inversiones.
           </p>
         </div>
         <p className="gbc-fuente">

@@ -65,6 +65,52 @@
     "selector": "#hs_cos_wrapper_post_body",
     "alt": "Comunicado de Algorand del 6 de noviembre de 2026: mantiene las recompensas por validar hasta enero de 2028 y descarta por ahora quitar el tope de ALGO"
   },
+  "/capturas/aptos/actividad.webp": {
+    "guia": "aptos",
+    "fuente": "https://explorer.aptoslabs.com/analytics?network=mainnet",
+    "titulo": "Analítica de la red | Aptos Explorer",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Explorador de Aptos: gráficos de actividad de la red durante los últimos 30 días"
+  },
+  "/capturas/aptos/propuesta-tope.webp": {
+    "guia": "aptos",
+    "fuente": "https://raw.githubusercontent.com/aptos-foundation/mainnet-proposals/refs/heads/main/metadata/2026-02-25-supply-cap/supply_cap.json",
+    "titulo": "",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 244,
+    "selector": "pre",
+    "alt": "Texto de la propuesta 183 de Aptos: fija un máximo de 2.100 millones de APT y dice que el código se escribirá después de aprobarse"
+  },
+  "/capturas/aptos/rwa-aptos.webp": {
+    "guia": "aptos",
+    "fuente": "https://app.rwa.xyz/networks/aptos",
+    "titulo": "Aptos RWA: Tokenized Assets on Aptos | RWA.xyz",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "rwa.xyz: activos tradicionales representados en la red Aptos el 27 de diciembre de 2026"
+  },
+  "/capturas/aptos/shelby-beta.webp": {
+    "guia": "aptos",
+    "fuente": "https://shelby.xyz/news/from-testnet-to-private-beta",
+    "titulo": "From Testnet to Private Beta | Shelby",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Shelby anuncia el 1 de octubre de 2026 el paso de la red de pruebas a una beta privada para clientes elegidos"
+  },
+  "/capturas/aptos/validadores.webp": {
+    "guia": "aptos",
+    "fuente": "https://explorer.aptoslabs.com/validators?network=mainnet",
+    "titulo": "Todos los nodos | Validadores | Aptos Explorer",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Explorador de Aptos: lista de validadores de la red con los APT que tiene cada uno en staking"
+  },
   "/capturas/arbitrum/accion-emergencia-binance.webp": {
     "guia": "arbitrum",
     "fuente": "https://forum.arbitrum.foundation/t/security-council-emergency-action-30-10-2026/31625",
@@ -532,6 +578,51 @@
     "alto": 1067,
     "alt": "Lista de validadores de Cosmos Hub en Mintscan, ordenada por ATOM delegados"
   },
+  "/capturas/dash/anuncio-pagos-blindados.webp": {
+    "guia": "dash",
+    "fuente": "https://www.dash.org/news/shielded-transactions-are-live-on-the-dash-evolution-mainnet/",
+    "titulo": "Shielded transactions are live on the Dash Evolution mainnet - Dash",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Anuncio de dash.org: las operaciones blindadas funcionan en la red Evolution"
+  },
+  "/capturas/dash/bloque-reparto.webp": {
+    "guia": "dash",
+    "fuente": "https://insight.dash.org/insight/block/000000000000000128df448827ae6c8ec301ea2383f7a5c08d1b7c695a8a0aff",
+    "titulo": "Dash Block 2595823 | Insight",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Bloque 2.595.823 de Dash en el explorador oficial"
+  },
+  "/capturas/dash/fondo-comun.webp": {
+    "guia": "dash",
+    "fuente": "https://www.dashcentral.org/budget",
+    "titulo": "Masternode monitoring and budget voting - DashCentral.org",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Propuestas al fondo común de Dash en DashCentral"
+  },
+  "/capturas/dash/instamine-aclaracion.webp": {
+    "guia": "dash",
+    "fuente": "https://dashpay.atlassian.net/wiki/spaces/OC/pages/19759164",
+    "titulo": "Dash Instamine Issue Clarification - Official Communication - Confluence",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Página de Dash Core Group que explica el minado de los primeros días de Dash"
+  },
+  "/capturas/dash/plataforma-uso.webp": {
+    "guia": "dash",
+    "fuente": "https://platform-explorer.com/",
+    "titulo": "Dashboard — Dash Platform Explorer",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Explorador de Dash Platform"
+  },
   "/capturas/dogecoin/emision-dogecoin-dogechain.webp": {
     "guia": "dogecoin",
     "fuente": "https://dogechain.com/supply",
@@ -631,6 +722,43 @@
     "ancho": 1600,
     "alto": 827,
     "alt": "Petición pública contra la tesorería Olympia de Ethereum Classic, con 35 firmas"
+  },
+  "/capturas/filecoin/fil-one.webp": {
+    "guia": "filecoin",
+    "fuente": "https://www.fil.one/pricing",
+    "titulo": "Pricing · Fil One",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Página de precios de Fil One"
+  },
+  "/capturas/filecoin/portal.webp": {
+    "guia": "filecoin",
+    "fuente": "https://numbers.filecoindataportal.xyz/",
+    "titulo": "Filecoin in numbers · Filecoin Data Portal",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1333,
+    "alt": "Portada del panel público de datos de Filecoin, con pagadores, ingresos y capacidad de la red"
+  },
+  "/capturas/filecoin/publico.webp": {
+    "guia": "filecoin",
+    "fuente": "https://docs.filecoin.io/store-data/security-privacy-and-data-location",
+    "titulo": "Security, privacy and data location | Filecoin Docs",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Documentación de Filecoin: lo que guardas es público por defecto y conviene cifrarlo antes de subirlo"
+  },
+  "/capturas/filecoin/reparto.webp": {
+    "guia": "filecoin",
+    "fuente": "https://docs.filecoin.io/protocol/block-rewards",
+    "titulo": "Block rewards | Filecoin Docs",
+    "capturada": "2026-12-27",
+    "ancho": 1536,
+    "alto": 478,
+    "selector": "[role=table]",
+    "alt": "Tabla de la documentación de Filecoin: la parte de cada recompensa que va a los proveedores baja del 95 % al 50 %, y lo que no se reparte se quema"
   },
   "/capturas/hedera/documentacion-tarifas-hedera.webp": {
     "guia": "hedera",
@@ -848,6 +976,51 @@
     "ancho": 1600,
     "alto": 1067,
     "alt": "Wiki oficial de Kaspa: DAGLabs recibió 8 millones de dólares de Polychain y otros, minó tras el lanzamiento y reunió menos del 3 % de la oferta máxima"
+  },
+  "/capturas/layerzero/disculpa-layerzero.webp": {
+    "guia": "layerzero",
+    "fuente": "https://layerzero.network/blog/an-overdue-apology",
+    "titulo": "LayerZero Update | LayerZero",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1376,
+    "alt": "Comunicado de LayerZero del 8 de mayo de 2026: pide disculpas y admite que fue un error dejar que su verificador actuara solo en operaciones de mucho valor"
+  },
+  "/capturas/layerzero/informe-ataque-kelpdao.webp": {
+    "guia": "layerzero",
+    "fuente": "https://layerzero.network/blog/layerzero-labs-kelpdao-incident-report",
+    "titulo": "LayerZero Labs KelpDAO Incident Report | LayerZero",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1376,
+    "alt": "Informe de LayerZero Labs del 20 de mayo de 2026 sobre el ataque al puente de KelpDAO: 116.500 rsETH robados, unos 292 millones de dólares"
+  },
+  "/capturas/layerzero/recompras-zro.webp": {
+    "guia": "layerzero",
+    "fuente": "https://layerzero.foundation/zro-buybacks",
+    "titulo": "ZRO Buybacks | Foundation | LayerZero",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Panel oficial de recompras de ZRO: 2.875.563 ZRO comprados con ingresos de Stargate, el 0,29 % del total, y la comisión del protocolo inactiva"
+  },
+  "/capturas/layerzero/staking-base-de-datos.webp": {
+    "guia": "layerzero",
+    "fuente": "https://docs.layerzero.network/chain/evm-zone#zro-staking",
+    "titulo": "Zero [EVM Zone] - LayerZero",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1120,
+    "alt": "Documentación de Zero: la zona de staking y votaciones aún no funciona y una base de datos externa apunta cada bloqueo"
+  },
+  "/capturas/layerzero/votaciones-comision-zro.webp": {
+    "guia": "layerzero",
+    "fuente": "https://layerzero.foundation/fee-switch",
+    "titulo": "Fee Switch | Foundation | LayerZero",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Página oficial de la Fundación LayerZero con las cuatro votaciones sobre la comisión del protocolo, todas con resultado «Off»"
   },
   "/capturas/lighter/documentacion-comisiones.webp": {
     "guia": "lighter",
@@ -1387,6 +1560,71 @@
     "alto": 1200,
     "alt": "Investigación de Bitquery sobre once meses de tokens lanzados en Solana"
   },
+  "/capturas/pyth-network/calendario-desbloqueos.webp": {
+    "guia": "pyth-network",
+    "fuente": "https://docs.pyth.network/pyth-token/pyth-distribution",
+    "titulo": "PYTH Token Distribution | Pyth Developer Hub",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Calendario oficial de Pyth: gráfico en escalones de PYTH desbloqueados, de 1.500 millones en 2023 a 10.000 millones en el último tramo"
+  },
+  "/capturas/pyth-network/fallo-bitcoin-2021.webp": {
+    "guia": "pyth-network",
+    "fuente": "https://www.pyth.network/blog/pyth-root-cause-analysis",
+    "titulo": "Root Cause Analysis Report | Sep 2021 | Pyth Network",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1604,
+    "selector": ".framer-1umgpol",
+    "alt": "Informe de Pyth sobre el precio erróneo de Bitcoin del 20 de septiembre de 2021, con la gráfica de los picos de incertidumbre"
+  },
+  "/capturas/pyth-network/informe-reserva-diciembre.webp": {
+    "guia": "pyth-network",
+    "fuente": "https://forum.pyth.network/t/pyth-strategic-reserve-december-2026-report/2799",
+    "titulo": "Pyth Strategic Reserve — December 2026 Report - PYTH Reserves - Pyth DAO",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Informe de la reserva de Pyth de diciembre de 2026: 19.184.965 PYTH comprados con 754.556 USDC y 8.610 INJ"
+  },
+  "/capturas/pyth-network/ingresos-noviembre.webp": {
+    "guia": "pyth-network",
+    "fuente": "https://forum.pyth.network/t/pyth-pro-douro-labs-report-november-2026/2779",
+    "titulo": "Pyth Pro: Douro Labs Report – November 2026 - Pyth Pro - Pyth DAO",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Informe de Douro Labs de noviembre de 2026: 1.214.866 dólares ingresados, de los que 734.980 van a la DAO y 479.886 a Douro Labs"
+  },
+  "/capturas/pyth-network/intervalo-de-confianza.webp": {
+    "guia": "pyth-network",
+    "fuente": "https://docs.pyth.network/pro/best-practices",
+    "titulo": "Best Practices | Pyth Developer Hub",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1158,
+    "selector": ".docs-prose",
+    "alt": "Documentación de Pyth: ejemplo de un precio de Bitcoin de 50.000 dólares más o menos 10, y por qué no existe un precio único"
+  },
+  "/capturas/pyth-network/redes-sin-soporte.webp": {
+    "guia": "pyth-network",
+    "fuente": "https://docs.pyth.network/pro/no-longer-supported",
+    "titulo": "Chains No Longer Supported | Pyth Developer Hub",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación de Pyth: lista de redes que ya no tienen soporte desde el 26 de agosto de 2026"
+  },
+  "/capturas/pyth-network/staking-total.webp": {
+    "guia": "pyth-network",
+    "fuente": "https://staking.pyth.network/",
+    "titulo": "Pyth Network Staking & Delegation",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 747,
+    "alt": "Página de staking de Pyth: 667 millones de PYTH apostados, recompensas en pausa desde el 22 de abril de 2026 y 932 millones para gobierno"
+  },
   "/capturas/quant/clearing-house-elige-quant.webp": {
     "guia": "quant",
     "fuente": "https://www.pymnts.com/blockchain/2026/the-clearing-house-taps-quant-to-power-tokenized-deposits-network/",
@@ -1513,6 +1751,51 @@
     "ancho": 1600,
     "alto": 1147,
     "alt": "Votación de Sky del 3 de diciembre de 2026: la subida de la penalización de MKR aparece en el título y entre sus medidas"
+  },
+  "/capturas/stacks/elegir-gestor.webp": {
+    "guia": "stacks",
+    "fuente": "https://docs.stacks.co/operate/staking-stx/stack-with-a-pool#choosing-between-signer-managers",
+    "titulo": "Stake to an Existing Signer-Manager | Operate | Stacks Documentation",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación de Stacks: qué mirar antes de elegir gestor, incluido el techo de comisión de hasta el 99,99 por ciento"
+  },
+  "/capturas/stacks/es-capa-2.webp": {
+    "guia": "stacks",
+    "fuente": "https://github.com/stacks-network/stacks/blob/master/stacks-l2.md",
+    "titulo": "stacks/stacks-l2.md at master · stacks-network/stacks · GitHub",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1536,
+    "alt": "Documento del repositorio de Stacks que admite que, con la definición de Ethereum, Stacks no es claramente una capa 2"
+  },
+  "/capturas/stacks/firmantes-sbtc.webp": {
+    "guia": "stacks",
+    "fuente": "https://www.stacks.co/blog/five-institutions-join-the-sbtc-signer-set",
+    "titulo": "Five new institutions join the sBTC signer set | Stacks",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Entrada del blog de Stacks sobre los cinco nuevos firmantes de sBTC"
+  },
+  "/capturas/stacks/parada-mayo.webp": {
+    "guia": "stacks",
+    "fuente": "https://forum.stacks.org/t/may-23-2025-stall-post-mortem/18101",
+    "titulo": "May 23, 2025 Stall Post-Mortem - Protocol - Stacks Forum",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Informe del foro oficial de Stacks sobre la parada de la red del 23 de mayo de 2025"
+  },
+  "/capturas/stacks/respaldo-sbtc.webp": {
+    "guia": "stacks",
+    "fuente": "https://mempool.space/address/bc1prteug0t2rlvm8ynl8gdrtzp6gz2wc5ptw6h4fgc55rczg7e9fp3qjxy0sm",
+    "titulo": "Dirección: bc1prteug0t2rlvm8ynl8gdrtzp6gz2wc5ptw6h4fgc55rczg7e9fp3qjxy0sm - mempool - Bitcoin Explorer",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 480,
+    "alt": "Dirección de Bitcoin que respalda sBTC en el explorador mempool.space, con un saldo de 1.129,67 bitcoins"
   },
   "/capturas/starknet/aviso-token-strk.webp": {
     "guia": "starknet",
@@ -1720,6 +2003,42 @@
     "ancho": 1600,
     "alto": 1067,
     "alt": "Propuesta UNIfication en la web de gobernanza de Uniswap, aprobada en diciembre de 2025"
+  },
+  "/capturas/vechain/documentacion-vtho.webp": {
+    "guia": "vechain",
+    "fuente": "https://docs.vechain.org/introduction-to-vechain/dual-token-economic-model/vethor-vtho#earning-vtho",
+    "titulo": "VeThor (VTHO) | VeChain Docs",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1280,
+    "alt": "Documentación oficial de VeChain: antes de Hayabusa generaba VTHO cualquiera que tuviera VET; ahora solo el VET en staking"
+  },
+  "/capturas/vechain/niveles-stargate.webp": {
+    "guia": "vechain",
+    "fuente": "https://docs.stargate.vechain.org/overview/nft-tiers",
+    "titulo": "NFT Tiers | StarGate Docs",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1520,
+    "alt": "Tabla oficial de StarGate con los diez niveles, el VET que pide cada uno, sus plazas y sus días de espera"
+  },
+  "/capturas/vechain/ranking-ufc.webp": {
+    "guia": "vechain",
+    "fuente": "https://www.ufc.com/rankings",
+    "titulo": "Rankings | UFC",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Página oficial de clasificaciones de la UFC en diciembre de 2026, con el título «Meta UFC Rankings»"
+  },
+  "/capturas/vechain/votacion-vebetter.webp": {
+    "guia": "vechain",
+    "fuente": "https://vechain.discourse.group/t/930",
+    "titulo": "All-Stakeholder Voting Proposal: Concluding VeChain Foundation Support for VeBetterDAO - General - Vechain",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1280,
+    "alt": "Mensaje de la Fundación VeChain en su foro: del 8 al 15 de enero de 2027 se vota si deja de sostener VeBetterDAO"
   },
   "/capturas/venice/privacidad-cuatro-modos.webp": {
     "guia": "venice",

@@ -356,7 +356,7 @@ export default async function EthereumClassicPage() {
             muchas máquinas se mudaron aquí. Aun así, es un 30 % menos que hace un año.
           </p>
           <p>
-            Los <Termino slug="minero">mineros</Termino> se juntan en cooperativas para cobrar de forma regular. En la última
+            Los <Termino slug="minero">mineros</Termino> se juntan en <Termino slug="pool-de-mineria">cooperativas</Termino> para cobrar de forma regular. En la última
             semana, los bloques se repartieron así:
           </p>
         </div>

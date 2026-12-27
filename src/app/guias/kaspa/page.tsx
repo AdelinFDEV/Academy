@@ -431,7 +431,7 @@ export default async function KaspaPage() {
           </p>
           <h3 className="gbc-sub">En cuántas manos está</h3>
           <p>
-            Los mineros se juntan en grupos, los <em>pools</em>, para cobrar poco y a menudo. Miramos quién cobraba 789
+            Los mineros se juntan en grupos, los <Termino slug="pool-de-mineria">pools</Termino>, para cobrar poco y a menudo. Miramos quién cobraba 789
             bloques repartidos por 24 horas:
           </p>
         </div>

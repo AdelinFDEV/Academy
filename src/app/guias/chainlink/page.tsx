@@ -636,7 +636,7 @@ export default async function ChainlinkPage() {
           <p>
             Los dos llevan precios a las blockchains. Pyth recoge los datos directamente de quienes negocian,
             como exchanges y empresas de trading, y los actualiza muy deprisa. Chainlink lleva más años, cubre
-            más servicios y protege más dinero: según DefiLlama, unas diez veces más que Pyth.
+            más servicios y protege más dinero: según DefiLlama, más de diez veces lo que Pyth.
           </p>
           <h3>¿Se puede perder LINK haciendo staking?</h3>
           <p>

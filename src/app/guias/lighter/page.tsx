@@ -126,7 +126,7 @@ export default async function LighterPage() {
       >
         <div className="gbc-body">
           <p>
-            Lighter es un <Termino slug="dex">DEX</Termino>: operas conectando tu cartera, sin dejar tu dinero en la cuenta
+            Lighter es un <Termino slug="dex">DEX</Termino>: operas conectando tu <Termino slug="wallet">cartera</Termino>, sin dejar tu dinero en la cuenta
             de una empresa. Su producto principal son los <Termino slug="contrato-perpetuo">contratos perpetuos</Termino>. Con
             ellos no compras Bitcoin: apuestas a que su precio subirá o bajará, sin fecha de fin. También hay perpetuos sobre
             acciones, divisas y materias primas.
@@ -181,7 +181,7 @@ export default async function LighterPage() {
       >
         <div className="gbc-body">
           <p>
-            Depositas dólares digitales, normalmente USDC, en un contrato de <Link href="/guias/ethereum">Ethereum</Link>. Esa
+            Depositas <Termino slug="stablecoin">dólares digitales</Termino>, normalmente USDC, en un <Termino slug="smart-contract">contrato</Termino> de <Link href="/guias/ethereum">Ethereum</Link>. Esa
             es tu <Termino slug="colateral">garantía</Termino>. Luego pones órdenes en un{" "}
             <Termino slug="libro-de-ordenes">libro de órdenes</Termino>, la lista de quién quiere comprar o vender y a qué
             precio. Al otro lado hay otros usuarios.
@@ -279,7 +279,7 @@ export default async function LighterPage() {
           <h3 className="gbc-sub">Entonces, ¿de qué vive Lighter?</h3>
           <p>
             De los profesionales. Quien quiere menos espera paga una cuenta Advanced: 0,028 % por ejecutar al momento y
-            0,004 % por dejar la orden puesta. En 30 días, Lighter ingresó por comisiones 3,66 millones de dólares sobre 62.000
+            0,004 % por <Termino slug="orden-limitada">dejar la orden puesta</Termino>. En 30 días, Lighter ingresó por comisiones 3,66 millones de dólares sobre 62.000
             millones movidos. Son <strong>unos 59 céntimos por cada 10.000 dólares</strong>.
           </p>
           <p>
@@ -441,8 +441,8 @@ export default async function LighterPage() {
         <div className="gbc-body">
           <h3 className="gbc-sub">El desbloqueo que empieza ahora</h3>
           <p>
-            El token salió el 30 de diciembre de 2025, así que el año se cumple estos días. Son 500 millones de LIT en
-            36 meses: <strong>unos 13,9 millones al mes, un 5,6 % de lo que circula hoy</strong>. A 2,46 euros, 34 millones de
+            El token salió el 30 de diciembre de 2025, así que el año se cumple estos días. Son{" "}
+            <Termino slug="liberacion-de-tokens">500 millones de LIT en 36 meses</Termino>: <strong>unos 13,9 millones al mes, un 5,6 % de lo que circula hoy</strong>. A 2,46 euros, 34 millones de
             euros mensuales.
           </p>
           <p>

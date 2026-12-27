@@ -146,7 +146,7 @@ Y lo que obliga a lo anterior: **este archivo se mantiene al día siempre**. Si 
 
 Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuentes: `informes/guia-<slug>-hoja-de-datos.md`. Con ellas entran cinco fichas del diccionario (`memecoin`, `entorno-de-ejecucion-de-confianza`, `boveda`, `curva-de-emision` y `funcion-aleatoria-verificable`) y el filtro «Meme coins» de `/guias`, que aparece solo cuando hay publicada una guía con la etiqueta `TAG_MEME`.
 
-- [ ] **Portada de las doce** (`-cuaderno.webp`): los prompts están en `disenos/portadas-doce-guias.md` y el logo de cada una en `disenos/logos/`. Al colocarla, campo `portada` en `src/lib/guides.ts`.
+- [ ] **Portada de las once que faltan** (todas menos Dogecoin, ya colocada; `-cuaderno.webp`): los prompts están en `disenos/portadas-doce-guias.md` y el logo de cada una en `disenos/logos/`. Al colocarla, campo `portada` en `src/lib/guides.ts`.
 - [ ] **Fechas que caducan**, para revisar antes de publicar:
   - Morpho: la DAO va a debatir si activa la comisión del protocolo (apartados 6 y 10, quiz 3).
   - JUST: ronda de quema de enero de 2027 (apartado 6 y preguntas).
@@ -173,11 +173,33 @@ Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuen
   - Pepe: fichas `memecoin` (tras «Desde entonces se han creado millones de copias de esa idea.»), `market-cap` (tras «hunde el precio mucho antes de llegar a esa cifra») y `quema-de-tokens` (tras «Reduce las monedas que existen; no crea compradores.»); guía de Uniswap, en la misma frase que Shiba Inu.
 - [ ] **Shiba Inu, en marzo de 2027**: volver a leer la quema, el uso de Shibarium y si se ha pagado algo de SOU.
 
+### 00z. Siete guías en borrador: LayerZero, Dash, Filecoin, VeChain, Stacks, Pyth Network y Aptos (27-12-2026)
+
+Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuentes: `informes/guia-<slug>-hoja-de-datos.md`. Con ellas entra la ficha `ipfs`.
+
+- [ ] **Portadas** (`-cuaderno.webp`): los prompts están en `disenos/portadas-puesto-101-en-adelante.md` y los logos en `disenos/logos/`. Al colocarla, campo `portada` en `src/lib/guides.ts`.
+- [ ] **Fechas que caducan**, para revisar antes de publicar:
+  - VeChain: del 8 al 15-1-2027 se vota si la fundación deja de sostener VeBetterDAO (apartado 5 y riesgos). Publicarla antes o releer esa parte.
+  - LayerZero: cada día 20 hay un desbloqueo menos (texto, riesgos, ejemplo y `MESES`, `PRECIO` y `CIRCULANTE` de `GuideLayerzeroDesbloqueos.tsx`); el 31-3-2027 cambian el staking y las votaciones.
+  - Pyth Network: último desbloqueo, hacia el 20-5-2027 (apartados 6 y 9, calculadora y quiz 5); informes mensuales de ingresos y compras.
+  - Dash: firmas nuevas, a mediados de marzo de 2027; norma europea, el 10-7-2027; bajada de la recompensa, hacia septiembre de 2027.
+  - Filecoin: el panel de datos (pagos, capacidad, salto de datos de diciembre) y los precios.
+  - Stacks: pago de cada ciclo de dos semanas y sBTC en circulación (apartados 4 y 7 y calculadora); revisión de la emisión prevista para 2027.
+  - Aptos: si se programa el tope de 2.100 millones (apartado 5, preguntas y quiz 3); tasa del staking; Shelby.
+- [ ] **Al publicar cada guía, enlazarla** (Fase 10). Se busca la frase; los números de línea se mueven:
+  - LayerZero: fichas `recompra-de-tokens` («El de LayerZero fue una sola operación»: enlazar y dejar «fue, casi todo, una sola operación») e `interoperabilidad` (tras «ese es el tamaño real de tu riesgo.»: «En abril de 2026 bastó una para robar 292 millones de dólares a una aplicación que usaba LayerZero.»); guía de Chainlink (fila «Mensajes entre redes (CCIP)»: «. Compite con LayerZero»).
+  - Dash: fichas `masternode` («La idea la popularizó Dash» y, tras «aunque entonces la máquina deja de cobrar.»: «En la guía de Dash tienes las cuentas de un año, con calculadora.») y `moneda-de-privacidad` («Dash», en la tabla); guías de Monero («es el caso de Zcash, que explica la guía de Zcash»: «, y de Dash») y Litecoin (al final del párrafo «La ventaja de los 2,5 minutos casi desaparece.»: «Dash, que nació de su código, lo resolvió con ordenadores que firman cada pago en segundos.»).
+  - Filecoin: fichas `ipfs` («Filecoin», en el primer párrafo) y `token-de-utilidad` (tras «sea cual sea su cotización»: «En Filecoin ni eso: el servicio nuevo se paga con una stablecoin.»); guías de Render (tras «las cuatro tensiones que más se le señalan.»: «A Filecoin, la red DePIN de almacenamiento, le pasa algo parecido: reparte mucha más moneda de la que cobra a sus clientes.»), Bittensor («inferencia, almacenamiento, predicciones») y NEAR (tras «y liberar sitio tiene premio.»: «No sirve para guardar archivos grandes: para eso hay redes como Filecoin.»).
+  - VeChain: guías de blockchain (`ex: "VeChain, IBM Food Trust"`) y Hedera (tras «no es una promesa de uso.»: «En VeChain pasó con Walmart o BMW.»); fichas `delegacion` («En VeChain, por ejemplo, delegas con un NFT y sales al acabar el turno del validador.») y `dao` (tras «Casi todas dependen de una fundación»: «VeBetterDAO, en VeChain, es un caso claro: la fundación paga sus servidores.»; revisar tras la votación de enero).
+  - Stacks: fichas `capa-2` (tras «sin operador que agrupe nada.»: «Stacks también se presenta como capa 2 de Bitcoin, aunque para sacar tus bitcoins dependes de un grupo de firmantes.»), `token-envuelto` (tras «bitcoin dentro de Ethereum.»: «Otro es sBTC, bitcoin dentro de Stacks.») y `multifirma` (tras «la propia red comprueba que hay firmas suficientes.»: «Así se guardan los bitcoins de sBTC, en Stacks: 15 firmantes y 11 firmas para moverlos.»).
+  - Pyth Network: guías de Chainlink («Pyth, RedStone o Chronicle» y «Pyth recoge los datos directamente») y Aave (tras «puede disparar liquidaciones.»: «Ya pasó en 2021 con un precio erróneo de Pyth, en aplicaciones de Solana.»); ficha `oraculo` («Depende de un tercero y puede publicar con retraso»: «, como se ve en Pyth»).
+  - Aptos: guías de Sui («Aptos, otra red fundada por exempleados de Meta»), Solana (tras «no tienen por qué esperar el uno al otro.»: «Aptos también trabaja en paralelo, pero comprueba los choques después.») y criptomonedas poscuánticas (tras «cada usuario tiene que activarla en su cuenta.»: «Aptos sumó esa opción el 21 de diciembre de 2026.»; antes, ver si cambia el recuento de «las nueve»); ficha `lenguaje-move` («hoy lo usan Sui y Aptos»).
+
 ### 00y. Guías del puesto 61 al 100 en borrador: Jupiter, PancakeSwap, Cosmos, Starknet, Midnight, Mantle, Lighter, Pearl, Injective, XDC Network y Beldex (27-12-2026)
 
 Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuentes: `informes/guia-<slug>-hoja-de-datos.md`. Con ellas entran las fichas `agregador-de-dex` y `masternode`.
 
-- [ ] **Portadas** (`-cuaderno.webp`): los prompts están en `disenos/portadas-puesto-61-100.md` y los logos en `disenos/logos/`. Al colocarla, campo `portada` en `src/lib/guides.ts`.
+- [ ] **Portadas** (todas menos la de Lighter, ya colocada; `-cuaderno.webp`): los prompts están en `disenos/portadas-puesto-61-100.md` y los logos en `disenos/logos/`. Al colocarla, campo `portada` en `src/lib/guides.ts`.
 - [ ] **Fechas que caducan**, para revisar antes de publicar:
   - Cosmos: el 12-1-2027 Circle pausa el USDC de Noble; la conexión IBC con Ethereum está parada desde el 10-12-2026; votaciones del rediseño de ATOM, de finales de enero a finales de febrero de 2027.
   - Starknet: liberaciones del 15 de enero, febrero y marzo de 2027 (apartados 5, 6 y 9, calculadora y quiz 3) y cualquier votación o red de pruebas de la capa 1 (respuesta de arriba, apartado 7 y quiz 4).
@@ -207,11 +229,11 @@ Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuen
 
 Escritas, auditadas y en `BORRADORES`, con su hoja de datos en `informes/` y cinco fichas nuevas (`parachain`, `cadena-lateral`, `accion-tokenizada`, `mainnet`, `presupuesto-de-seguridad`). Lo que falta:
 
-- [ ] **Sus portadas**: el admin tiene los siete prompts y los logos (`disenos/logos/`). Al llegar, a `public/guias/<slug>-cuaderno.webp` y a su campo `portada`.
+- [ ] **Sus portadas** (todas menos la de Bitcoin, ya colocada): el admin tiene los prompts y los logos (`disenos/logos/`). Al llegar, a `public/guias/<slug>-cuaderno.webp` y a su campo `portada`.
 - [ ] **Al publicar cada guía, enlazarla desde las fichas nuevas**, donde ya se nombra en texto (los enlaces se quitaron el 27-12-2026 para no llevar a un 404): `bitcoin` en mainnet («Bitcoin»), presupuesto-de-seguridad («Bitcoin»); `polkadot` en parachain («Polkadot»), presupuesto-de-seguridad («Polkadot»); `polygon` en cadena-lateral («Polygon»); `ondo` en accion-tokenizada («Ondo»); `kaspa` en presupuesto-de-seguridad («Kaspa»); `pi-network` en mainnet («Pi Network»).
 - [ ] **Fechas que caducan**: Kaspa baja la recompensa el **4-1-2027** (apartados 4 y 6 y simulador); Ondo libera tokens el **18-1-2027** y tiene juicio a finales de enero (apartados 7 y 9, simulador y quiz); Polygon rebaja el staking el **1-2-2027**; Acala (Polkadot) cierra el 10-2-2027. Si se publican después, se rehace esa parte antes.
 - [ ] **Al publicar, enlaces entrantes** desde lo que ya nombra cada proyecto:
-  - Bitcoin: fichas `bitcoin` y `halving`; guías de Bitcoin Cash, Litecoin, blockchain y computación cuántica.
+  - Bitcoin: fichas `bitcoin`, `halving` y `pool-de-mineria` («los tres mayores grupos de Bitcoin»); guías de Bitcoin Cash, Litecoin, blockchain y computación cuántica.
   - Polkadot: fichas `subred`, `slashing` y `staking`; guía de Bittensor («construida con la tecnología de Polkadot»).
   - Arbitrum: guías de Ethereum, Uniswap, Rain y Aave; ficha `capa-2`.
   - Polygon: fichas `permuta` («sustituye su token antiguo por uno nuevo»), `capa-2` y `evm`.

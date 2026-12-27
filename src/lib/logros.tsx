@@ -5,7 +5,7 @@ import {
   CalendarRange, Anchor, Crosshair, Footprints, Scale, Wind, Sun, Sigma, Mountain, CalendarDays,
   Calculator, Globe, Timer, Link as LinkIcon, Fuel, TicketCheck, Mail, Handshake, EyeOff, AtSign, GitFork, Coins,
   Dices, ArrowLeftRight, ScanEye, Package, Repeat2, MessagesSquare, Umbrella, BrainCircuit, Triangle, HeartPulse, FileCheck, Atom,
-  Blocks, Boxes, ShieldHalf, CalendarClock, IdCard, ScrollText, Users, Dog, MessageSquareLock, Landmark, Ruler, ChartSpline, Ticket, ArrowRightLeft, Server, EyeClosed, Gavel, Bone, ScanText, Orbit, MoonStar, CakeSlice, Route, BadgeCheck, Vault, BadgePercent, Pickaxe, ListOrdered, MessageSquareDashed, Container,
+  Blocks, Boxes, ShieldHalf, CalendarClock, IdCard, ScrollText, Users, Dog, MessageSquareLock, Landmark, Ruler, ChartSpline, Ticket, ArrowRightLeft, Server, EyeClosed, Gavel, Bone, ScanText, Orbit, MoonStar, CakeSlice, Route, BadgeCheck, Vault, BadgePercent, Pickaxe, ListOrdered, MessageSquareDashed, Container, HardDrive, SmartphoneNfc, ScanBarcode, MailCheck, Radio, Layers2, ChartGantt,
 } from "lucide-react";
 import { GUIDES, TODAS_LAS_GUIAS, type GuideMeta } from "@/lib/guides";
 import { MILESTONES, milestoneBadgeId } from "@/components/trading/tjStats";
@@ -241,6 +241,13 @@ const GUIDE_BADGE_ICON_BY_SLUG: Record<string, (size: number) => React.ReactNode
   "just": (size) => <Landmark size={size} aria-hidden="true" />,  // Pilar de TRON
   "morpho": (size) => <Ruler size={size} aria-hidden="true" />,  // Mercado a Medida
   "pump-fun": (size) => <ChartSpline size={size} aria-hidden="true" />,  // Curva Completa
+  "aptos": (size) => <ChartGantt size={size} aria-hidden="true" />,  // Bloque Paralelo
+  "stacks": (size) => <Layers2 size={size} aria-hidden="true" />,  // Capa de Bitcoin
+  "pyth-network": (size) => <Radio size={size} aria-hidden="true" />,  // Precio en Directo
+  "layerzero": (size) => <MailCheck size={size} aria-hidden="true" />,  // Mensaje Entregado
+  "vechain": (size) => <ScanBarcode size={size} aria-hidden="true" />,  // Rastro Verificado
+  "dash": (size) => <SmartphoneNfc size={size} aria-hidden="true" />,  // Pago al Instante
+  "filecoin": (size) => <HardDrive size={size} aria-hidden="true" />,  // Disco Compartido
   "xdc": (size) => <Container size={size} aria-hidden="true" />,  // Comercio Mundial
   "beldex": (size) => <MessageSquareDashed size={size} aria-hidden="true" />,  // Mensaje Oculto
   "injective": (size) => <ListOrdered size={size} aria-hidden="true" />,  // Libro de Órdenes
