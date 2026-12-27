@@ -1,5 +1,4 @@
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import { createClient } from "@/lib/supabase/server";
@@ -10,6 +9,7 @@ import GuideAnimatedStat from "@/components/GuideAnimatedStat";
 import GuideSpotlightCards from "@/components/GuideSpotlightCards";
 import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -18,7 +18,7 @@ import GuideXrpConsensus from "./GuideXrpConsensus";
 import GuideXrpQuiz from "./GuideXrpQuiz";
 import "./xrp.css";
 
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("xrp", {
   alternates: { canonical: "/guias/xrp" },
   title: "¿Qué es XRP y Ripple? El Activo Puente de Pagos",
   description:
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
       "Ripple vs XRP vs XRPL, consenso RPCA/UNL, moneda puente y ODL, el caso SEC y el escrow. Con simulador de consenso, quiz y badge.",
     type: "article",
   },
-};
+});
 
 const SECTIONS = [
   { id: "problema", label: "El problema" },

@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -42,7 +42,7 @@ import "./sui.css";
  * sui-circulation.suiexplorer.com/api. Precio: CoinGecko y Kraken, misma
  * fecha. Todo, con sus fuentes, en informes/guia-sui-hoja-de-datos.md.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("sui", {
   alternates: { canonical: "/guias/sui" },
   title: "Qué es Sui (SUI): cómo funciona y sus riesgos",
   description:
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
       "Cómo funciona Sui, cuánto cuesta usarla y cuánto te devuelve, entrar con Google, la congelación de Cetus, el calendario de desbloqueos y Hacienda. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "sui";
 

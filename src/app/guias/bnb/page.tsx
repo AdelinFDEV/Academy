@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -45,7 +45,7 @@ import "./bnb.css";
  * quiz. Fechas que obligan a volver: la 38.ª quema (mediados de enero de 2027)
  * y el 31-12-2026, cierre de las cuentas de Binance en España.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("bnb", {
   alternates: { canonical: "/guias/bnb" },
   title: "Qué es BNB y para qué sirve sin Binance",
   description:
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
       "Las dos vidas de BNB, la fórmula de su quema con calculadora, de dónde sale el 1,6 % del staking y lo que cuesta dejar saldo en Binance hasta el 31 de diciembre. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "bnb";
 

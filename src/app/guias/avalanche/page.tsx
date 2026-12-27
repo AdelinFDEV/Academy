@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -43,7 +43,7 @@ import "./avalanche.css";
  * Al revisarla se cambian también OFERTA_ACTUAL y el precio de
  * GuideAvalancheStaking y el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("avalanche", {
   alternates: { canonical: "/guias/avalanche" },
   title: "Qué es Avalanche (AVAX): cadenas, L1 y staking",
   description:
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
       "Para qué sirven la X, la P y la C, cómo decide la red preguntando a 20 validadores al azar, quién usa sus L1 y cuánto rinde bloquear AVAX tras Helicon. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "avalanche";
 

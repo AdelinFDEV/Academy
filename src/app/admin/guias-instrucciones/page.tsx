@@ -403,11 +403,12 @@ export default function GuiasInstruccionesPage() {
         </div>
         <div className="agi-card agi-card--mono">
           <pre style={{ whiteSpace: "pre-wrap", margin: 0 }}>
-{`export const metadata: Metadata = {
+{`export const metadata = metadatosGuia("tu-slug", {  // src/lib/redes.ts: pone la portada al compartir
   alternates: { canonical: "/guias/tu-slug" },   // 1 · relativa, y nunca en un layout
   title: "…",                                     // 4 · la consulta delante, 48 caracteres
   description: "…",                               //     160 caracteres
-};
+  openGraph: { title: "…", description: "…", type: "article" },
+});
 
 <GuideBreadcrumbJsonLd slug={SLUG} />             // 2 · Article + migas, dentro del return`}
           </pre>

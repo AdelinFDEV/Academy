@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -46,7 +46,7 @@ import "./zcash.css";
  * obligan a volver: la votación del fondo que abre el 17-12-2026, NU7.1 (sin
  * fecha), la transposición de DAC8 en España y el 10-07-2027.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("zcash", {
   alternates: { canonical: "/guias/zcash" },
   title: "Qué es Zcash (ZEC): cómo funciona y si es legal",
   description:
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
       "Un comparador de los cuatro tipos de pago, cuánto ZEC está blindado de verdad, el fallo de Orchard y la salida por Ironwood, y Zcash desde España: dónde cotiza, si es legal y Hacienda. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "zcash";
 

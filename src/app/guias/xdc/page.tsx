@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -42,7 +42,7 @@ import "./xdc.css";
  *    calculadora y las preguntas 3 y 4 del quiz.
  *  · Próxima salida anual de monedas: hacia febrero de 2027.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("xdc", {
   alternates: { canonical: "/guias/xdc" },
   title: "XDC Network: qué es, uso real y moneda XDC",
   description:
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
       "Lo que se anuncia y lo que se ve en la red, el bulo de ISO 20022, quién tiene las monedas y las cuentas reales de un masternode. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "xdc";
 

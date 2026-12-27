@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -43,7 +43,7 @@ import "./layerzero.css";
  *    20-06-2027 terminan los desbloqueos.
  *  · Demanda de Kelp: The Block, 25-09-2026. Sin sentencia.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("layerzero", {
   alternates: { canonical: "/guias/layerzero" },
   title: "Qué es LayerZero (ZRO): mensajes entre redes",
   description:
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
       "Cómo viaja un mensaje entre dos redes, qué falló en el robo de 292 millones a KelpDAO, para qué sirve ZRO y cuánto pesan los desbloqueos que quedan. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "layerzero";
 

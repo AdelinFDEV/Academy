@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -41,7 +41,7 @@ import "./injective.css";
  * No caduca: el origen, el reparto inicial, los votos y las fechas de las paradas.
  * Al revisarla se cambian también las constantes de GuideInjectiveQuema y el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("injective", {
   alternates: { canonical: "/guias/injective" },
   title: "Qué es Injective (INJ): quema, staking y riesgos",
   description:
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
       "Se queman INJ cada mes, pero se crean muchos más. La cuenta, las acciones que no son acciones, el staking y dos paradas en un año. Con simulador y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "injective";
 

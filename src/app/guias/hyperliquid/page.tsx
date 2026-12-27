@@ -1,5 +1,4 @@
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
-import type { Metadata } from "next";
 import Link from "next/link";
 import GuiaIndice from "@/components/GuiaIndice";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
@@ -11,6 +10,7 @@ import GuideAnimatedStat from "@/components/GuideAnimatedStat";
 import GuideSpotlightCards from "@/components/GuideSpotlightCards";
 import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -19,7 +19,7 @@ import GuideHyperliquidOrderBook from "./GuideHyperliquidOrderBook";
 import GuideHyperliquidQuiz from "./GuideHyperliquidQuiz";
 import "./hyperliquid.css";
 
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("hyperliquid", {
   alternates: { canonical: "/guias/hyperliquid" },
   title: "¿Qué es Hyperliquid? El Exchange de Perpetuos",
   description:
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
       "Libro de órdenes on-chain, HyperBFT, HyperEVM, el vault HLP y el token HYPE. Con simulador de order book, quiz y badge.",
     type: "article",
   },
-};
+});
 
 const SECTIONS = [
   { id: "problema", label: "El problema" },

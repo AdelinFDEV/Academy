@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -40,7 +40,7 @@ import "./beldex.css";
  * No caduca: el origen, el bloque 742.425 y lo de junio de 2026.
  * Al revisarla se cambian también las órdenes de GuideBeldexVenta y el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("beldex", {
   alternates: { canonical: "/guias/beldex" },
   title: "Qué es Beldex (BDX): cómo funciona y riesgos",
   description:
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
       "Los 8.500 millones creados en un bloque, los dos fallos de junio de 2026, quién sostiene la red y un simulador de venta con órdenes reales. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "beldex";
 

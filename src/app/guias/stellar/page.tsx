@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -44,7 +44,7 @@ import "./stellar.css";
  * GuideStellarReserva y el quiz. Fecha que obliga a volver: la etapa 2 del plan
  * poscuántico (primer trimestre de 2027).
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("stellar", {
   alternates: { canonical: "/guias/stellar" },
   title: "Qué es Stellar (XLM) y en qué difiere de XRP",
   description:
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
       "Las tres cosas que sorprenden al abrir una cartera de Stellar, la reserva calculada, el reparto de sus 50.000 millones de XLM, sus 5.000 millones en fondos tokenizados y la comparación con XRP. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "stellar";
 

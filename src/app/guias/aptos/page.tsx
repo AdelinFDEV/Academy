@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -43,7 +43,7 @@ import "./aptos.css";
  *    promesa y en beta?
  * Al revisarla se cambian también las constantes de GuideAptosStaking.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("aptos", {
   alternates: { canonical: "/guias/aptos" },
   title: "Qué es Aptos (APT): uso real, staking y riesgos",
   description:
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
       "La velocidad anunciada frente a la real, qué cambios de 2026 funcionan ya y cuánto deja el staking después de todo lo que lo recorta. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "aptos";
 

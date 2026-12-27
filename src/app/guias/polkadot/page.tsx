@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -44,7 +44,7 @@ import "./polkadot.css";
  *    El premio de quien delega no cambiaría.
  * Al revisarla se cambian también las constantes de GuidePolkadotStaking y el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("polkadot", {
   alternates: { canonical: "/guias/polkadot" },
   title: "Qué es Polkadot (DOT): staking, tope y uso real",
   description:
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
       "La red que presta su seguridad a otras cadenas, con las reglas de 2026 leídas en la propia red: tope de emisión, retirada en 2 días y uso real. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "polkadot";
 

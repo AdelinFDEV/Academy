@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -41,7 +41,7 @@ import "./ondo.css";
  *  · Precio, puesto, máximo y volumen: CoinGecko. Tamaños: ondo.finance y
  *    RWA.xyz. Concentración y votaciones: la red de Ethereum.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("ondo", {
   alternates: { canonical: "/guias/ondo" },
   title: "Qué es Ondo (ONDO) y qué compras en realidad",
   description:
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
       "Qué derechos da cada producto de Ondo Finance, quién puede comprarlo desde España, quién controla los votos y cuánto diluye la liberación de enero de 2027. Con simulador y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "ondo";
 

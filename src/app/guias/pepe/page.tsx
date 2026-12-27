@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -41,7 +41,7 @@ import "./pepe.css";
  * No caduca: el lanzamiento, el contrato y lo de agosto de 2023.
  * Al revisarla se cambian también las constantes de GuidePepeVenta y el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("pepe", {
   alternates: { canonical: "/guias/pepe" },
   title: "Qué es Pepe coin (PEPE) y qué dice su contrato",
   description:
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
       "El lanzamiento hora a hora, la cartera bloqueada para siempre, quién tiene los PEPE y un simulador de venta con su liquidez real. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "pepe";
 

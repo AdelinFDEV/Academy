@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -43,7 +43,7 @@ import "./dogecoin.css";
  * Al revisarla se cambian también las constantes de GuideDogecoinCuenta y el
  * quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("dogecoin", {
   alternates: { canonical: "/guias/dogecoin" },
   title: "Qué es Dogecoin (DOGE) y cuánto se crea al año",
   description:
@@ -53,16 +53,8 @@ export const metadata: Metadata = {
     description:
       "Su inflación real, por qué se mina junto a Litecoin, quién guarda los DOGE, qué hizo Elon Musk con el precio y la cuenta del euro. Con quiz.",
     type: "article",
-    images: [{ url: "/guias/dogecoin-cuaderno.webp", width: 1600, height: 845, alt: "Portada de la guía: ¿Qué es Dogecoin?" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Qué es Dogecoin (DOGE): la broma de 2013, medida por dentro",
-    description:
-      "Su inflación real, por qué se mina junto a Litecoin, quién guarda los DOGE, qué hizo Elon Musk con el precio y la cuenta del euro. Con quiz.",
-    images: ["/guias/dogecoin-cuaderno.webp"],
-  },
-};
+});
 
 const SLUG = "dogecoin";
 

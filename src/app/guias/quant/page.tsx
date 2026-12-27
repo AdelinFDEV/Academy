@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -35,7 +35,7 @@ import "./quant.css";
  * para el primer semestre de 2027), del piloto GBTD y de Fusion. Datos y
  * fuentes: informes/guia-quant-hoja-de-datos.md.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("quant", {
   alternates: { canonical: "/guias/quant" },
   title: "Qué es Quant (QNT) y para qué sirve su token",
   description:
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
       "Overledger explicado, cada acuerdo con bancos con su fecha y su estado real, cuánto QNT retiran las licencias y quién tiene la oferta. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "quant";
 

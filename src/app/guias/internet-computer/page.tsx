@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -43,7 +43,7 @@ import "./internet-computer.css";
  *    hay que volver a contar el apartado 3.
  * Al revisarla se cambian también las constantes de GuideInternetComputerNeurona.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("internet-computer", {
   alternates: { canonical: "/guias/internet-computer" },
   title: "Qué es Internet Computer (ICP) y cómo funciona",
   description:
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
       "Canisters y ciclos sin jerga, cuánta gente la usa, qué rinde bloquear ICP después de los cambios de 2026 y qué pasó en 2021. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "internet-computer";
 

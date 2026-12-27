@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -40,7 +40,7 @@ import "./algorand.css";
  *    de 2027 son planes: hay que comprobar si se cumplen.
  *  · Reservas y ventas de la fundación: informes de transparencia y Blockworks.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("algorand", {
   alternates: { canonical: "/guias/algorand" },
   title: "Qué es Algorand (ALGO): staking, red y riesgos",
   description:
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
       "El sorteo secreto de Algorand explicado fácil, lo que paga cada bloque y quién pone ese dinero, nodo propio o pool, uso real, Hacienda y riesgos con cifras. Con quiz y logro.",
     type: "article",
   },
-};
+});
 
 const SLUG = "algorand";
 

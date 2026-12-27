@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -42,7 +42,7 @@ import "./just.css";
  * Hay quema nueva en torno a cada enero, abril, julio y octubre: al revisarla se
  * cambian también TOTAL y GASTO de GuideJustQuema y el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("just", {
   alternates: { canonical: "/guias/just" },
   title: "Qué es JUST (JST) y quién paga su quema",
   description:
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
       "Qué piezas de JUST siguen funcionando, de dónde sale el dinero que quema JST, dos carteras que deciden cada votación y cómo te liquidan en JustLend. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "just";
 

@@ -1,5 +1,4 @@
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
@@ -16,13 +15,14 @@ import GuideAnimatedStat from "@/components/GuideAnimatedStat";
 import GuideSpotlightCards from "@/components/GuideSpotlightCards";
 import GuideInteractions from "@/components/GuideInteractions";
 import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaNota from "@/components/guias/GuiaNota";
 import "./que-es-la-blockchain.css";
 
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("que-es-la-blockchain", {
   alternates: { canonical: "/guias/que-es-la-blockchain" },
   title: "¿Qué es la Blockchain? Guía Completa 2026",
   description:
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     description: "Historia, funcionamiento, estado actual ($2.17T market cap) y amenaza cuántica. Con quiz, flashcards y badge.",
     type: "article",
   },
-};
+});
 
 const GLOSARIO_CARDS: TarjetaGiro[] = [
   {

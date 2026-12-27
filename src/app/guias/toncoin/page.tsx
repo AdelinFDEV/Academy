@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -36,7 +36,7 @@ import "./toncoin.css";
  * Francia y lo que haya pasado con las monedas descongeladas. Datos y
  * fuentes: informes/guia-toncoin-hoja-de-datos.md.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("toncoin", {
   alternates: { canonical: "/guias/toncoin" },
   title: "Qué es Toncoin (ahora Gram), la red de Telegram",
   description:
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
       "El cambio de nombre sin letra pequeña, la historia desde 2018, la cartera de Telegram, una calculadora de staking frente a dilución y Hacienda. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "toncoin";
 

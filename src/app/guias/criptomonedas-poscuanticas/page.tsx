@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -40,7 +40,7 @@ import "./criptomonedas-poscuanticas.css";
  * Al revisarla se cambian también CINCO y GRUPOS aquí, VOLUMENES y EUR_USD en
  * la llamada a GuidePoscuanticasLiquidez, y las preguntas 3 y 4 del quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("criptomonedas-poscuanticas", {
   alternates: { canonical: "/guias/criptomonedas-poscuanticas" },
   title: "Criptomonedas poscuánticas: las 5 de verdad",
   description:
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
       "Quantus, QRL, Abelian, Mochimo y Cellframe: qué hace cada una, si alguien las usa y por qué QANX no pasa el corte. Con calculadora de liquidez y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "criptomonedas-poscuanticas";
 

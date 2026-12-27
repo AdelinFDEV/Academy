@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -46,7 +46,7 @@ import "./litecoin.css";
  * quiz. Fechas que obligan a volver: el 10-07-2027 (norma europea) y el
  * halving (finales de julio o primeros de agosto de 2027).
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("litecoin", {
   alternates: { canonical: "/guias/litecoin" },
   title: "Qué es Litecoin (LTC) y cuánto tarda un pago",
   description:
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
       "La plata de Bitcoin, medida: cuánto se espera en Coinbase, Bitvavo y Kraken, quién paga a sus mineros, cuándo es el próximo halving y qué pasó con MWEB. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "litecoin";
 

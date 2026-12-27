@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -42,7 +42,7 @@ import "./bitcoin-cash.css";
  * Al revisarla se cambian también los precios de GuideBitcoinCashReparto y el
  * quiz. Fecha que obliga a volver: la mejora anual del 15 de mayo.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("bitcoin-cash", {
   alternates: { canonical: "/guias/bitcoin-cash" },
   title: "Qué es Bitcoin Cash (BCH) y por qué se separó",
   description:
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
       "La guerra del tamaño de bloque, las tres divisiones con calculadora, cuánto se usan de verdad sus bloques y qué dice Hacienda de las monedas recibidas. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "bitcoin-cash";
 

@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -46,7 +46,7 @@ import "./kaspa.css";
  * Al revisarla se cambian también MES_HOY, PROXIMA, PRECIO_HOY y USOS de
  * GuideKaspaMineros, y el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("kaspa", {
   alternates: { canonical: "/guias/kaspa" },
   title: "Qué es Kaspa (KAS) y quién paga a sus mineros",
   description:
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
       "Cómo ordena bloques simultáneos sin tirar ninguno, qué está activo y qué es solo un plan, y cuánto cobrarán sus mineros cada año. Con simulador y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "kaspa";
 

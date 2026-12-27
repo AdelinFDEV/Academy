@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -42,7 +42,7 @@ import "./near.css";
  * de HSP-029 (no antes de mediados de febrero de 2027), que cambia las cuentas
  * del staking.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("near", {
   alternates: { canonical: "/guias/near" },
   title: "Qué es NEAR Protocol: cómo funciona y qué rinde",
   description:
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
       "Cómo funciona NEAR, cuánto NEAR bloquea guardar datos, qué rinde el staking descontando la inflación, la rebaja al 1,6 %, NEAR Intents y lo que pide Hacienda. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "near";
 

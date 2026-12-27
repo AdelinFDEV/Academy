@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -37,7 +37,7 @@ import "./ethena.css";
  * en la API pública del panel (app.ethena.fi/api/positions/current/collateral).
  * Datos y fuentes: informes/guia-ethena-hoja-de-datos.md.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("ethena", {
   alternates: { canonical: "/guias/ethena" },
   title: "Qué es Ethena (ENA) y cómo funciona USDe",
   description:
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
       "Un simulador de la cobertura, el respaldo real de USDe a diciembre de 2026, el fondo de reserva, el episodio de Binance y lo que dicen BaFin y ESMA. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "ethena";
 

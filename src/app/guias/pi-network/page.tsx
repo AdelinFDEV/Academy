@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -46,7 +46,7 @@ import "./pi-network.css";
  *  · Plazos y saldo móvil: condiciones de uso de Pi (socialchain.app/tos).
  * Al revisarla se cambian también los precios de GuidePiValor y el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("pi-network", {
   alternates: { canonical: "/guias/pi-network" },
   title: "Qué es Pi Network y cuánto valen tus Pi en euros",
   description:
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
       "El saldo de la app son puntos; lo migrado puede estar bloqueado. Los pasos para vender, quién controla la red y los hechos a favor y en contra. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "pi-network";
 

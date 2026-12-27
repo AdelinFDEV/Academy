@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -49,7 +49,7 @@ import "./aster.css";
  *  · Disponibilidad en España: API de cada plataforma. Normas: BOE y ESMA.
  * Al revisarla se cambian también las constantes de GuideAsterLiquidacion.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("aster", {
   alternates: { canonical: "/guias/aster" },
   title: "Qué es Aster (ASTER): perpetuos, CZ y riesgos",
   description:
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
       "Quién está detrás, qué pasó con su volumen, cómo se reparte el token ASTER y cuánto tiene que moverse el precio para que te liquiden. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "aster";
 

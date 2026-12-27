@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -38,7 +38,7 @@ import "./cardano.css";
  * Al revisarla se cambian también RENDIMIENTO y PRECIO en GuideCardanoStaking
  * y la pregunta 3 del quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("cardano", {
   alternates: { canonical: "/guias/cardano" },
   title: "Qué es Cardano (ADA) y cuánto rinde su staking",
   description:
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
       "El método de Cardano, su staking sin bloqueo con calculadora, cómo delegar y elegir pool, quién decide en la red, Hacienda y las críticas con cifras. Con quiz y logro.",
     type: "article",
   },
-};
+});
 
 const SLUG = "cardano";
 

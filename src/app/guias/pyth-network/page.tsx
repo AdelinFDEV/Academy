@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -35,7 +35,7 @@ import "./pyth-network.css";
  */
 const SLUG = "pyth-network";
 
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("pyth-network", {
   title: "Qué es Pyth Network (PYTH) y cómo funciona",
   description:
     "Qué es Pyth Network: el oráculo que lleva precios a las blockchains. De dónde salen, cuánto ingresa, para qué sirve PYTH y qué pasa en mayo de 2027.",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     url: "/guias/pyth-network",
     type: "article",
   },
-};
+});
 
 const SECCIONES = [
   { id: "que-es", label: "Qué es" },

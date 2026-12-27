@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -42,7 +42,7 @@ import "./tron.css";
  *  · Plataformas: sus API. SEC: comunicado LR-26496. T3: tether.io y prensa.
  * Al revisarla se cambian también las constantes de GuideTronEnvio y el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("tron", {
   alternates: { canonical: "/guias/tron" },
   title: "Qué es TRON (TRX) y por qué mueve el USDT",
   description:
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
       "TRON contado desde un envío de 500 USDT: el recibo medido en envíos reales, por qué TRX ya no se quema más de lo que se crea, quién manda en la red y por qué el USDT se puede congelar. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "tron";
 

@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -45,7 +45,7 @@ import "./shiba-inu.css";
  * Al revisarla se cambian también las constantes de GuideShibaInuCuenta y el
  * quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("shiba-inu", {
   alternates: { canonical: "/guias/shiba-inu" },
   title: "Qué es Shiba Inu Coin (SHIB) y cuánto se quema",
   description:
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
       "Lo que se quema al año en euros, el regalo a Vitalik Buterin, el ataque a Shibarium y la cuenta de 1 céntimo. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "shiba-inu";
 

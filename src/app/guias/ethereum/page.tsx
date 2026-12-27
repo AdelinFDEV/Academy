@@ -1,10 +1,10 @@
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -27,7 +27,7 @@ import "./ethereum.css";
  * Cada fecha y cada cifra lleva su fuente en el texto. Al revisar la guía,
  * empezar por la tabla de actualizaciones: es lo que antes caduca.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("ethereum", {
   alternates: { canonical: "/guias/ethereum" },
   title: "Qué es Ethereum: cómo funciona y qué cuesta",
   description:
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
       "Contratos inteligentes, gas con calculadora, staking, capas 2, diferencias con Bitcoin y los tres errores que más dinero cuestan. Con quiz y logro.",
     type: "article",
   },
-};
+});
 
 const SLUG = "ethereum";
 

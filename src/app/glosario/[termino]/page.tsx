@@ -15,6 +15,7 @@ import JsonLd from "@/components/JsonLd";
 import { createClient } from "@/lib/supabase/server";
 import { breadcrumbSchema, definedTermSchema } from "@/lib/schema";
 import { NIVEL } from "@/lib/buscarGuias";
+import { conRedes, IMAGEN_SITIO } from "@/lib/redes";
 import { cursosPublicados } from "@/lib/cursos";
 import { guiasVisibles } from "@/lib/guiasVisibles";
 import { herramienta } from "@/lib/herramientas";
@@ -88,7 +89,7 @@ export async function generateMetadata(
 
   // El título propio tiene un techo de 48 caracteres (ver AGENTS.md): el layout
   // raíz añade " | AdelinBTC". "Qué es X" cabe de sobra en todos los términos.
-  return {
+  return conRedes({
     // `seoTitle` gana cuando existe: hay términos que la gente busca con
     // artículo («que es un exchange») y otros que no, así que la plantilla se
     // deja como valor por defecto y se sobrescribe solo donde los datos de
@@ -101,7 +102,7 @@ export async function generateMetadata(
       title: `Qué es ${t.term} en criptomonedas`,
       description: t.definition,
     },
-  };
+  }, IMAGEN_SITIO);
 }
 
 /**

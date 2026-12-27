@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -45,7 +45,7 @@ import "./chainlink.css";
  * preguntas 2 y 5 del quiz. Las recompensas del staking están pagadas hasta el
  * 17-03-2027: después de esa fecha, revisar si se renovaron.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("chainlink", {
   alternates: { canonical: "/guias/chainlink" },
   title: "Qué es Chainlink (LINK) y para qué sirve",
   description:
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
       "Cómo llega un precio a una blockchain, con los datos reales de la red y un simulador para intentar engañarla. El token LINK, su staking, Hacienda y un fallo real. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "chainlink";
 

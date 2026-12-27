@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -40,7 +40,7 @@ import "./jupiter.css";
  *  · Oferta, carteras, votaciones y autoridades: la cadena de Solana (RPC).
  *  · Staking de 2027: propuesta del foro oficial, aprobada ese mismo día.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("jupiter", {
   alternates: { canonical: "/guias/jupiter" },
   title: "Qué es Jupiter en Solana (JUP) y cómo funciona",
   description:
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
       "Una orden real repartida entre cuatro fondos, lo que cobra Jupiter, los perpetuos hasta 250x, el token JUP y quién puede cambiar las reglas. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "jupiter";
 

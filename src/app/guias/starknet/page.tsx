@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -42,7 +42,7 @@ import "./starknet.css";
  *    cambian la respuesta de arriba, el apartado 7 y la pregunta 4 del quiz.
  *  · Espera para salir y coste por operación: mediciones propias.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("starknet", {
   alternates: { canonical: "/guias/starknet" },
   title: "Qué es Starknet (STRK) y cómo funciona",
   description:
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
       "Cómo funciona, cuánto se tarda en salir a Ethereum, por qué se fue el 85 % del dinero y qué deja el staking. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "starknet";
 

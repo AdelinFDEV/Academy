@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/site";
 import { cursoPorSlug, cursosPublicados, datosAlumno, sesionActual } from "@/lib/cursos";
 import { estadoCurso, minutosTotales } from "@/lib/cursos-progreso";
 import { PREMIUM_PRICE_EUR } from "@/lib/stripe";
+import { conRedes, IMAGEN_SITIO } from "@/lib/redes";
 import { CURSO_SEO } from "@/lib/cursos-seo";
 import FichaCurso from "./FichaCurso";
 import "@/components/pub/pub.css";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const nombre = seo?.title ?? c.curso.titulo;
   const titulo = nombre.length > 48 ? `${nombre.slice(0, 47)}…` : nombre;
   const descripcion = (seo?.description ?? c.curso.subtitulo ?? c.curso.descripcion ?? "").slice(0, 160);
-  return {
+  return conRedes({
     title: titulo,
     description: descripcion,
     ...(c.curso.published
@@ -46,9 +47,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "es_ES",
       siteName: "AdelinBTC Academy",
       url: `/cursos/${slug}`,
-      ...(c.curso.portada && { images: [c.curso.portada] }),
     },
-  };
+  }, c.curso.portada ? { url: c.curso.portada, alt: nombre } : IMAGEN_SITIO);
 }
 
 export default async function FichaCursoPage({ params }: Props) {

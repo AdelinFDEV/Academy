@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -36,7 +36,7 @@ import "./aave.css";
  * nueva de la DGT sobre préstamos con colateral. Datos y fuentes:
  * informes/guia-aave-hoja-de-datos.md.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("aave", {
   alternates: { canonical: "/guias/aave" },
   title: "Qué es Aave (AAVE) y cómo funciona un préstamo",
   description:
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
       "Cómo pides prestado en Aave sin intermediario, qué es el factor de salud, a qué precio te liquidan, para qué sirve AAVE y cómo se declara en España. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "aave";
 

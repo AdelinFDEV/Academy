@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -45,7 +45,7 @@ import "./mantle.css";
  *  · Kraken, Bitvavo, Bit2Me y Bybit EU: API pública y ayuda de cada una.
  * Al revisarla se cambian también las cuatro constantes de GuideMantleTesoreria.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("mantle", {
   alternates: { canonical: "/guias/mantle" },
   title: "Qué es Mantle (MNT): red, tesorería y riesgos",
   description:
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
       "Mil millones en la caja, y más de la mitad en su propia moneda. Qué respalda a MNT, quién decide y qué se sabe de su caída. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "mantle";
 

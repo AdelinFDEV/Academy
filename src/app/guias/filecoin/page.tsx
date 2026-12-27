@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -40,7 +40,7 @@ import "./filecoin.css";
  *  · GLIF: DefiLlama y su documentación.
  *  · Kraken, Bitvavo y Bit2Me: API de cada plataforma.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("filecoin", {
   alternates: { canonical: "/guias/filecoin" },
   title: "Qué es Filecoin (FIL): uso, moneda y riesgos",
   description:
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
       "Cómo funciona, quién lo usa de verdad, si te compensa para guardar tus fotos y qué hay detrás del precio de FIL. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "filecoin";
 

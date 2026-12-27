@@ -1,5 +1,4 @@
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import Link from "next/link";
@@ -11,6 +10,7 @@ import GuideAnimatedStat from "@/components/GuideAnimatedStat";
 import GuideSpotlightCards from "@/components/GuideSpotlightCards";
 import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -20,7 +20,7 @@ import GuideFiscalCalc from "./GuideFiscalCalc";
 import GuideFiscalQuiz from "./GuideFiscalQuiz";
 import "./fiscalidad-cripto-espana.css";
 
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("fiscalidad-cripto-espana", {
   alternates: { canonical: "/guias/fiscalidad-cripto-espana" },
   title: "Fiscalidad Cripto en España: FIFO y Modelo 721",
   description:
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
       "Todo lo que Hacienda espera de ti si tienes criptomonedas en España: hechos imponibles, FIFO obligatorio, tramos del ahorro, staking, modelo 721, Patrimonio y compensación de pérdidas. Ocho secciones abiertas.",
     type: "article",
   },
-};
+});
 
 const SECTIONS = [
   { id: "hacienda-lo-sabe", label: "Hacienda ya lo sabe" },

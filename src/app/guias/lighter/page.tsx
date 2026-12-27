@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -46,7 +46,7 @@ import "./lighter.css";
  *  · Disponibilidad en España: API de Kraken y Bitvavo. Normas: BOE y ESMA.
  * Al revisarla se cambian también las constantes de GuideLighterCoste.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("lighter", {
   alternates: { canonical: "/guias/lighter" },
   title: "Qué es Lighter (LIT): perpetuos sin comisión",
   description:
@@ -56,16 +56,8 @@ export const metadata: Metadata = {
     description:
       "Cuánto pagas aunque la comisión sea cero, qué demuestran sus pruebas, quién puede cambiar el contrato y cuántos LIT van a salir. Con calculadora y quiz.",
     type: "article",
-    images: [{ url: "/guias/lighter-cuaderno.webp", width: 1600, height: 845, alt: "Portada de la guía: ¿Qué es Lighter?" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Qué es Lighter (LIT): la plataforma de perpetuos sin comisión",
-    description:
-      "Cuánto pagas aunque la comisión sea cero, qué demuestran sus pruebas, quién puede cambiar el contrato y cuántos LIT van a salir. Con calculadora y quiz.",
-    images: ["/guias/lighter-cuaderno.webp"],
-  },
-};
+});
 
 const SLUG = "lighter";
 

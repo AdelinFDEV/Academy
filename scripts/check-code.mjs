@@ -554,6 +554,35 @@ function checkLetras() {
   }
 }
 
+// ── La imagen al compartir ────────────────────────────────────────────────
+// Una página con `openGraph` propio pierde la imagen del sitio: guías, fichas y
+// cursos salían sin ella en redes (27-12-2026). Todas pasan por src/lib/redes.ts.
+function checkRedes() {
+  const fallos = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir)) {
+      const p = join(dir, entry);
+      if (p === join("src", "app", "admin")) continue; // privado: solo lleva el ejemplo
+      if (statSync(p).isDirectory()) { walk(p); continue; }
+      if (!/\.tsx?$/.test(entry) || p === join("src", "app", "layout.tsx") || p === join("src", "lib", "redes.ts")) continue;
+      const s = readFileSync(p, "utf8");
+      if (!/^\s*openGraph\s*:/m.test(s)) continue;
+      const guia = p.match(/guias[\\/]([^\\/]+)[\\/]page\.tsx$/);
+      const bien = guia ? s.includes(`metadatosGuia("${guia[1]}"`) : s.includes("conRedes(");
+      if (!bien) fallos.push(p);
+    }
+  };
+  walk("src");
+
+  if (fallos.length === 0) {
+    console.log(`${GREEN}✓${OFF} toda página con openGraph propio lleva imagen al compartir ${DIM}— 0 casos${OFF}`);
+  } else {
+    console.log(`${RED}✗${OFF} páginas sin imagen al compartir ${RED}— ${fallos.length} caso(s)${OFF}`);
+    fallos.forEach((f) => console.log(`    ${f}`));
+    problems.push(["Redes", 'Envuelve los metadatos: metadatosGuia("<slug>", { … }) en una guía, conRedes({ … }, imagen) en lo demás. Ver src/lib/redes.ts.']);
+  }
+}
+
 // ── Ejecución ─────────────────────────────────────────────────────────────
 console.log("\nComprobaciones de código\n");
 checkEslint();
@@ -566,6 +595,7 @@ checkForo();
 checkSqlForo();
 checkOpcionesVisibles();
 checkLetras();
+checkRedes();
 
 if (problems.length) {
   console.log(`\n${RED}Falla la comprobación.${OFF} Qué hacer:\n`);

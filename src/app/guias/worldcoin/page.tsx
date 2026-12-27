@@ -1,5 +1,4 @@
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
@@ -11,6 +10,7 @@ import GuideAnimatedStat from "@/components/GuideAnimatedStat";
 import GuideSpotlightCards from "@/components/GuideSpotlightCards";
 import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -21,7 +21,7 @@ import GuideWorldTokenomics from "./GuideWorldTokenomics";
 import GuideWorldQuiz from "./GuideWorldQuiz";
 import "./worldcoin.css";
 
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("worldcoin", {
   alternates: { canonical: "/guias/worldcoin" },
   title: "¿Qué es Worldcoin? La Cripto que Escanea tu Iris",
   description:
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     description: "Cómo funciona el Orb, qué es la prueba de personalidad (Proof of Personhood), tokenomics de WLD y las controversias regulatorias. Con simulador, quiz y badge.",
     type: "article",
   },
-};
+});
 
 const SECTIONS = [
   { id: "origen", label: "Origen" },

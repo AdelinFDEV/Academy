@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -46,7 +46,7 @@ import "./rain.css";
  * diciembre de 2026 recalculó la serie de Rain (de 6,59 M$ a ~9.000 $ para la
  * misma fecha). Datos y fuentes: informes/guia-rain-hoja-de-datos.md.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("rain", {
   alternates: { canonical: "/guias/rain" },
   title: "Qué es Rain crypto (RAIN) y qué riesgos tiene",
   description:
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
       "Cómo funciona Rain, para qué sirve el token RAIN, por qué vale mucho más que lo depositado en el protocolo y qué dicen la DGOJ y Hacienda. Con medidor y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "rain";
 

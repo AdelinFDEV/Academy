@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -41,7 +41,7 @@ import "./arbitrum.css";
  * Al revisarla se cambian también las constantes de GuideArbitrumCaminos y el
  * quiz. Los desbloqueos de ARB terminan en marzo de 2027: ese apartado caduca.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("arbitrum", {
   alternates: { canonical: "/guias/arbitrum" },
   title: "Qué es Arbitrum (ARB) y cómo usar su red",
   description:
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
       "Lo que ARB da y lo que no, quién manda en la red, qué fondos ha congelado en 2026 y cuánto cuesta cada camino de ida y vuelta. Con comparador y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "arbitrum";
 

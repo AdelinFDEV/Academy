@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -45,7 +45,7 @@ import "./morpho.css";
  *  · Disponibilidad en España: ayuda de Kraken, web de Deblock y lista de la CNMV.
  * Al revisarla se cambian también los valores de salida de GuideMorphoBoveda.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("morpho", {
   alternates: { canonical: "/guias/morpho" },
   title: "Qué es Morpho (MORPHO): préstamos y riesgos",
   description:
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
       "En qué se diferencia de Aave, quién elige dónde va tu dinero, qué da el token MORPHO y cómo mirar una bóveda antes de entrar. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "morpho";
 

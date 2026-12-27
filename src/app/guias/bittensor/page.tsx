@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -35,7 +35,7 @@ import "./bittensor.css";
  * cadena (SubtensorModule.TotalIssuance): CoinGecko se queda atrás. Datos y
  * fuentes: informes/guia-bittensor-hoja-de-datos.md.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("bittensor", {
   alternates: { canonical: "/guias/bittensor" },
   title: "Qué es Bittensor (TAO) y quién cobra la emisión",
   description:
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
       "Cómo funciona la red que paga por inteligencia artificial, cuánto se emite y quién se lo lleva, qué ingresa de verdad, el robo de 2024 y cómo tributan el staking y los tokens alfa en España. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "bittensor";
 

@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -43,7 +43,7 @@ import "./dash.css";
  *  · Dash Core 25: previsto para el primer trimestre de 2027.
  * Al revisarla se cambian también las constantes de GuideDashMasternode y el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("dash", {
   alternates: { canonical: "/guias/dash" },
   title: "Qué es Dash, la criptomoneda de pago al instante",
   description:
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
       "Cómo funcionan los masternodes, qué se mina, en qué se gasta el fondo común y qué dice la norma europea. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "dash";
 

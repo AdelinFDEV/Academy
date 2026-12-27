@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -43,7 +43,7 @@ import "./pearl.css";
  * No caduca: el lanzamiento, los cambios de reglas de 2026 y el estudio de junio.
  * Al revisarla se cambian también las constantes de GuidePearlDilucion y el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("pearl", {
   alternates: { canonical: "/guias/pearl" },
   title: "Qué es Pearl crypto (PEARL) y quién la usa",
   description:
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
       "Quién aprovecha los cálculos, cuánto guarda el equipo, qué deja una tarjeta gráfica con la luz española y una calculadora de dilución. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "pearl";
 

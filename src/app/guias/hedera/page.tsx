@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -46,7 +46,7 @@ import "./hedera.css";
  * subida de HCS: blog de Hedera de julio de 2025 (v0.69, enero de 2026).
  * Staking: HIP-406. Al revisar la guía se vuelve a leer todo eso.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("hedera", {
   alternates: { canonical: "/guias/hedera" },
   title: "Qué es Hedera (HBAR) y cómo funciona hashgraph",
   description:
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
       "El hashgraph con un ejemplo, los 31 nodos que deciden, comisiones fijas en dólares, la tesorería que aún se libera, el staking sin bloqueo y Hacienda. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "hedera";
 

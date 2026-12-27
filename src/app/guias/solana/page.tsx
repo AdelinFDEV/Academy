@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -28,7 +28,7 @@ import "./solana.css";
  *
  * Al revisarla, empezar por «Alpenglow» y por la inflación: es lo que cambia.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("solana", {
   alternates: { canonical: "/guias/solana" },
   title: "Qué es Solana: velocidad, caídas y riesgos",
   description:
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
       "El reloj de Solana, comisiones con calculadora, las caídas de la red una a una, Alpenglow, el staking de SOL y los errores típicos. Con quiz y logro.",
     type: "article",
   },
-};
+});
 
 const SLUG = "solana";
 

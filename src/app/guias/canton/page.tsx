@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -36,7 +36,7 @@ import "./canton.css";
  * tres capturas (src/lib/capturas.json). Datos y fuentes:
  * informes/guia-canton-hoja-de-datos.md.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("canton", {
   alternates: { canonical: "/guias/canton" },
   title: "Qué es Canton Network (CC) y cómo funciona",
   description:
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
       "Privacidad entre partes, Daml, el Global Synchronizer, quién la usa, cómo se emite Canton Coin y sus riesgos. Con simulador de emisión y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "canton";
 

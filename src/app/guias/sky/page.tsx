@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -44,7 +44,7 @@ import "./sky.css";
  * Al revisarla se cambian también ESCALONES y el precio de GuideSkyConversor y
  * el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("sky", {
   alternates: { canonical: "/guias/sky" },
   title: "Qué es Sky (SKY), antes Maker: MKR, DAI y USDS",
   description:
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
       "La penalización de hoy por cambiar MKR a SKY, con conversor; qué hay detrás de USDS y DAI, quién manda en las votaciones y lo que pasó en noviembre de 2026. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "sky";
 

@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -41,7 +41,7 @@ import "./venice.css";
  * Al revisarla se cambian también las constantes de GuideVeniceCalculadora y el
  * quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("venice", {
   alternates: { canonical: "/guias/venice" },
   title: "Qué es Venice AI (VVV): privacidad y precios",
   description:
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
       "Los cuatro modos de privacidad, la prueba de noviembre de 2026, los precios y las cuentas del token VVV leídas en la cadena. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "venice";
 

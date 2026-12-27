@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -42,7 +42,7 @@ import "./pancakeswap.css";
  *  · CAKE con euros y retirada: API de Kraken, Bitvavo y Bit2Me.
  * Al revisarla se cambian también los casos de GuidePancakeswapLiquidez.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("pancakeswap", {
   alternates: { canonical: "/guias/pancakeswap" },
   title: "Qué es PancakeSwap (CAKE) y cómo funciona",
   description:
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
       "El exchange descentralizado de BNB Chain, con cifras: qué cuesta un cambio, cuánto CAKE se quema y qué pasó de verdad en un fondo durante un año. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "pancakeswap";
 

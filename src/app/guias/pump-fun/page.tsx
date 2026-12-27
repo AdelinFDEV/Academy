@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -47,7 +47,7 @@ import "./pump-fun.css";
  *  · Mercados en euros y retirada: API de Kraken y Bitvavo; web de Bit2Me.
  * Si cambia el precio de SOL, se rehacen SOL_EUR, los ejemplos y el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("pump-fun", {
   alternates: { canonical: "/guias/pump-fun" },
   title: "Qué es Pump.fun y dónde se pierde el dinero",
   description:
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
       "Cómo se fija el precio, qué pasa cuando vende el creador, cuántas monedas pasan del primer día y qué derechos da PUMP. Con simulador y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "pump-fun";
 

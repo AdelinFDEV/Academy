@@ -1,5 +1,4 @@
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
@@ -11,6 +10,7 @@ import GuideAnimatedStat from "@/components/GuideAnimatedStat";
 import GuideSpotlightCards from "@/components/GuideSpotlightCards";
 import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -21,7 +21,7 @@ import GuideRenderTokenomics from "./GuideRenderTokenomics";
 import GuideRenderQuiz from "./GuideRenderQuiz";
 import "./render.css";
 
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("render", {
   alternates: { canonical: "/guias/render" },
   title: "¿Qué es Render (RENDER)? La Red que Alquila GPUs",
   description:
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     description: "Renderizado descentralizado con GPUs ociosas, Proof of Render, Burn-and-Mint Equilibrium, migración a Solana y la narrativa DePIN + IA. Con simuladores, quiz y badge.",
     type: "article",
   },
-};
+});
 
 const SECTIONS = [
   { id: "origen", label: "Origen" },

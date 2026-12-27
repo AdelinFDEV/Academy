@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -48,7 +48,7 @@ import "./polygon.css";
  *  · Retiradas: API de Bitvavo y página de comisiones de Kraken.
  * Al revisarla se cambian también las constantes de GuidePolygonMatic y el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("polygon", {
   alternates: { canonical: "/guias/polygon" },
   title: "Qué es Polygon (POL) y qué hacer con tus MATIC",
   description:
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
       "Cómo funciona la red, quién la usa de verdad, cómo pasar de MATIC a POL sin caer en una estafa, cuánto rinde el staking y qué ve Hacienda. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "polygon";
 

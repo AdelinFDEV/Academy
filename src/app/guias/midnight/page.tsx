@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -45,7 +45,7 @@ import "./midnight.css";
  * Al revisarla se cambian también COMISIONES y PRECIO de GuideMidnightDust y el
  * quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("midnight", {
   alternates: { canonical: "/guias/midnight" },
   title: "Qué es Midnight (NIGHT), red hermana de Cardano",
   description:
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
       "Cuánto DUST generan tus NIGHT, con calculadora; quién produce los bloques, de quién son las monedas que circulan y qué pasó con el puente de julio de 2026. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "midnight";
 

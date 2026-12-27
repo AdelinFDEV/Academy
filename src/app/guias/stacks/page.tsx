@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -45,7 +45,7 @@ import "./stacks.css";
  *  · Emisión: SIP-031 y SIP-045. Cambia con PoX-6, previsto para 2027.
  *  · Mercados y retirada: API de Kraken y Bitvavo, web de Bit2Me.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("stacks", {
   alternates: { canonical: "/guias/stacks" },
   title: "Qué es Stacks (STX): la capa de Bitcoin",
   description:
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
       "Cómo funciona, por qué paga en bitcoin, quién guarda los fondos de sBTC y cuánto tiene que caer STX para que pierdas. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "stacks";
 

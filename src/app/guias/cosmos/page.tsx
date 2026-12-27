@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -45,7 +45,7 @@ import "./cosmos.css";
  *  · IBC con Ethereum, en pausa desde el 10-12-2026: comprobar si ha vuelto.
  * Al revisarla se cambian también las constantes de GuideCosmosStaking y el quiz.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("cosmos", {
   alternates: { canonical: "/guias/cosmos" },
   title: "Qué es Cosmos (ATOM): staking, IBC y riesgos",
   description:
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
       "Qué hace ATOM y qué no, cuánto deja el staking de verdad, con calculadora, las votaciones que vienen y los sustos de 2026. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "cosmos";
 

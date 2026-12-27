@@ -1,5 +1,4 @@
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
@@ -8,6 +7,7 @@ import SiteNav from "@/components/SiteNav";
 import GuideHeroStats from "@/components/GuideHeroStats";
 import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -38,7 +38,7 @@ import "./como-hacer-un-diario-de-trading.css";
 
 const SLUG = "como-hacer-un-diario-de-trading";
 
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("como-hacer-un-diario-de-trading", {
   alternates: { canonical: "/guias/como-hacer-un-diario-de-trading" },
   title: "Cómo hacer un diario de trading, paso a paso",
   description:
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
       "Los campos de cada operación, el win rate, los múltiplos de R y la esperanza, la rutina de revisión y los errores típicos. Con calculadora, quiz y badge.",
     type: "article",
   },
-};
+});
 
 const SECTIONS = [
   { id: "pasos", label: "En 5 pasos" },

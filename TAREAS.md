@@ -175,7 +175,6 @@ Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuen
 
 Ascendidas a `GUIDES` y con sus enlaces entrantes puestos (fichas y guías). Llevan su portada como imagen al compartir (`openGraph.images` y `twitter`).
 
-- [ ] **Imagen al compartir en el resto de la web**: las demás guías y las fichas definen `openGraph` sin `images`, así que en redes salen sin imagen, y en X con el título general. Poner a cada guía su portada y a cada ficha la imagen del sitio.
 - [ ] **Fechas que obligan a volver**: Dogecoin, el 31-12-2026 (House of Doge deja el nombre); Lighter, el desbloqueo de equipo e inversores, hasta el 28-1-2027 (apartados 6 y 9 y quiz 4).
 - [ ] **Search Console a las 4-6 semanas**: «qué es bitcoin», «lighter lit» y «qué es dogecoin».
 

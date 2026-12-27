@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -48,7 +48,7 @@ import "./monero.css";
  * activación de FCMP++ (sin fecha; la estimación es junio de 2027) y el
  * 10-07-2027.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("monero", {
   alternates: { canonical: "/guias/monero" },
   title: "Qué es Monero (XMR): si es legal y rastreable",
   description:
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
       "Qué ve un observador en Bitcoin y qué ve en Monero, los casos reales de rastreo, por qué ya no se vende en plataformas europeas, cómo se consigue hoy y qué pide Hacienda. Con quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "monero";
 

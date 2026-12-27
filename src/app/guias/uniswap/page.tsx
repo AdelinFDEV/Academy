@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -34,7 +34,7 @@ import "./uniswap.css";
  * despliegue del fee switch por redes y versiones, el UNI en circulación y
  * cualquier consulta nueva de la DGT sobre DeFi.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("uniswap", {
   alternates: { canonical: "/guias/uniswap" },
   title: "Qué es Uniswap (UNI) y cómo funciona por dentro",
   description:
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
       "Cómo cambia Uniswap un token por otro sin libro de órdenes, cuánto cuesta aportar liquidez, qué hace el fee switch con UNI y cómo se declara en España. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "uniswap";
 

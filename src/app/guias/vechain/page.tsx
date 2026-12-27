@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -40,7 +40,7 @@ import "./vechain.css";
  *  · Retiradas: tabla de Kraken y API de Bitvavo.
  * Al revisarla se cambian también las constantes de GuideVechainStaking.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("vechain", {
   alternates: { canonical: "/guias/vechain" },
   title: "Qué es VeChain (VET): usos, staking y riesgos",
   description:
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
       "Para qué se usa hoy la red, socio por socio, por qué tener VET parado ya no da VTHO y cuánto rinde el staking en euros. Con calculadora y quiz.",
     type: "article",
   },
-};
+});
 
 const SLUG = "vechain";
 

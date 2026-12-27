@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -44,7 +44,7 @@ import "./computacion-cuantica-bitcoin.css";
  * Al revisarla se cambian también la pregunta 3 del quiz y, si cambia qué
  * direcciones están expuestas, CASOS en GuideCuanticaDireccion.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("computacion-cuantica-bitcoin", {
   alternates: { canonical: "/guias/computacion-cuantica-bitcoin" },
   title: "Computación cuántica y Bitcoin: ¿peligro real?",
   description:
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
       "El aviso de la NSA de diciembre de 2026 separando hecho de rumor, cómo se robaría un bitcoin, qué direcciones están expuestas y qué prepara cada red. Con quiz y logro.",
     type: "article",
   },
-};
+});
 
 const SLUG = "computacion-cuantica-bitcoin";
 

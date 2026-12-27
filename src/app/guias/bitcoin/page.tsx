@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
 import GuideInteractions from "@/components/GuideInteractions";
+import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
@@ -43,7 +43,7 @@ import "./bitcoin.css";
  * Al revisarla se cambian también PRECIO y la última caída en
  * GuideBitcoinCaidas.
  */
-export const metadata: Metadata = {
+export const metadata = metadatosGuia("bitcoin", {
   alternates: { canonical: "/guias/bitcoin" },
   title: "Qué es Bitcoin y cómo funciona, sin tecnicismos",
   description:
@@ -53,16 +53,8 @@ export const metadata: Metadata = {
     description:
       "Un pago paso a paso, quién vigila la red, los 21 millones, las cinco grandes caídas con un simulador y lo que tributa en España. Con quiz.",
     type: "article",
-    images: [{ url: "/guias/bitcoin-cuaderno.webp", width: 1600, height: 845, alt: "Portada de la guía: ¿Qué es Bitcoin?" }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Qué es Bitcoin y cómo funciona, explicado desde cero",
-    description:
-      "Un pago paso a paso, quién vigila la red, los 21 millones, las cinco grandes caídas con un simulador y lo que tributa en España. Con quiz.",
-    images: ["/guias/bitcoin-cuaderno.webp"],
-  },
-};
+});
 
 const SLUG = "bitcoin";
 
