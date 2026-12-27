@@ -10,9 +10,11 @@ import BotonCompletar from "@/components/aula/BotonCompletar";
 import RecordarLectura from "@/components/aula/RecordarLectura";
 import Bloque from "@/components/aula/Bloque";
 import GlosarioPopup, { type TerminoCorto } from "@/components/aula/GlosarioPopup";
+import { LeccionProvider, type DatosLeccion } from "@/components/aula/LeccionContexto";
 import { buscarTermino } from "@/lib/glosario";
 import { exigirAula } from "../../contexto";
 import { contenidoLeccion, cursoPorSlug } from "@/lib/cursos";
+import { apuntesDelAlumno } from "@/lib/cursos-cuaderno";
 import { PEGATINA_CURSO } from "@/lib/cursosPegatinas";
 import { examenEnCurso, fechaLarga, leccionAbierta, leccionesPendientes } from "@/lib/cursos-progreso";
 import { trocear } from "@/lib/aula-bloques";
@@ -32,7 +34,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * en curso, al navegador no llega ni una línea, aunque se escriba la URL a mano.
  *
  * Arriba, el título y las paradas de su módulo; después el texto, a un ancho
- * de línea cómodo, con sus bloques; y al final, completar y seguir. Lo que se
+ * de línea cómodo, con sus bloques (que reciben por `LeccionProvider` lo que
+ * necesitan de fuera: los títulos de las lecciones y lo escrito en los
+ * cuadernos); y al final, completar y seguir. Lo que se
  * ofrece al final sale de lo que al alumno LE FALTA, no del sitio que ocupa
  * la lección: quien se saltó una va a esa, no a un examen cerrado.
  */
@@ -120,6 +124,20 @@ export default async function LeccionPage({ params }: Props) {
     const t = buscarTermino(slugTermino);
     if (t?.extended) terminos[slugTermino] = { term: t.term, definition: t.definition };
   }
+  // Lo que los bloques necesitan saber de fuera de su JSON: cómo se llaman las
+  // demás lecciones (para nombrar la que repasa cada uno), si esta es la
+  // primera o la última del curso (el diagnóstico) y lo que el alumno ya tiene
+  // escrito en sus cuadernos, que solo se lee si la lección lleva alguno.
+  const todas = [...curso.modulos].sort((a, b) => a.orden - b.orden).flatMap((m) => m.lecciones);
+  const conCuaderno = trozos.some((t) => t.tipo === "bloque" && t.bloque === "cuaderno");
+  const datosLeccion: DatosLeccion = {
+    curso: slug,
+    leccion: leccion.slug,
+    lugar: todas[0]?.id === leccion.id ? "primera" : todas.at(-1)?.id === leccion.id ? "ultima" : "medio",
+    titulos: Object.fromEntries(todas.map((l) => [l.slug, l.titulo])),
+    apuntes: conCuaderno ? await apuntesDelAlumno(sesion.userId, curso.curso.id) : {},
+  };
+
   const hecha = datos.completadas.has(leccion.id);
   const estadoModulo = estado.modulos.find((e) => e.modulo.id === modulo.id);
 
@@ -185,6 +203,7 @@ export default async function LeccionPage({ params }: Props) {
         <div className="pb-franja">
           <div className="pb-in">
             <GlosarioPopup terminos={terminos}>
+              <LeccionProvider datos={datosLeccion}>
               <div className="au-cuerpo">
                 {trozos.map((t, i) =>
                   t.tipo === "html" ? (
@@ -197,6 +216,7 @@ export default async function LeccionPage({ params }: Props) {
                   <p className="au-roto">Esta lección todavía no tiene contenido. (Solo lo ves tú, como admin.)</p>
                 )}
               </div>
+              </LeccionProvider>
             </GlosarioPopup>
           </div>
         </div>

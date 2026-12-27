@@ -82,6 +82,17 @@ Asomaban justo detrás del 100, por si el ranking se mueve: Ether.fi y Flare.
 
 Salen de repasar los cursos (13-11-2026): temas que encajan mejor como guía que como curso. Sin búsqueda objetivo todavía; se fija con la Fase 0 de la auditoría SEO al empezar.
 
+### Staking: de dónde sale lo que te pagan
+
+| | |
+|---|---|
+| **Búsqueda objetivo** | por decidir (algo como «qué es el staking») |
+| **Para quién** | Quien ve un porcentaje anual en su exchange o en su cartera y se pregunta si es verdad |
+| **Qué le resuelve** | De dónde sale el dinero, cuánto queda al descontar la emisión y la comisión, qué puede salir mal y cómo tributa en España |
+| **Enlaza con** | curso *DeFi y stablecoins* (lección 4.3, «De dónde sale el rendimiento»), curso *Fiscalidad* (lección 3.1), la ficha `staking` y las guías de las redes que lo tienen |
+
+Notas: las guías de cada red ya cuentan su propio staking con cifras. Esta explica el mecanismo y compara redes; antes de escribirla, mirar que no compita en Google con ellas ni con la ficha.
+
 ### Qué pasa con tus criptomonedas si te pasa algo
 
 | | |

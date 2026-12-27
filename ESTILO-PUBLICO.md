@@ -197,7 +197,7 @@ campos, avisos y ventanas. **Se usan esas piezas; no se inventan otras parecidas
   sube y lo que baja. Eso no quiere decir «todo blanco»: desde el 26-12-2026 las tarjetas del panel
   llevan cabecera de color con icono, y cada una el suyo.
 - **El aula es la excepción con más color** (27-12-2026): ahí manda el color de cada curso, que tiñe
-  franjas, tarjetas, tablas y cajas. Sus reglas, en [`CURSOS.md`](./CURSOS.md) § 14.
+  franjas, tarjetas, tablas y cajas. Sus reglas, en [`AULA.md`](./AULA.md) § 7.
 - **Los datos mandan:** una cifra grande por bloque, su rótulo encima en letra normal (sin
   mayúsculas pequeñas) y los números alineados (`tabular-nums`).
 - **Todo lo que se podía hacer se sigue pudiendo hacer**: rediseñar no quita funciones, estados

@@ -13,7 +13,7 @@ import { useEffect } from "react";
  * ya está completada (entonces se relee desde arriba) ni si apenas se había
  * empezado, y lo olvida al llegar al final.
  *
- * No pinta nada: nada se queda anclado ni flotando (CURSOS.md § 14).
+ * No pinta nada: nada se queda anclado ni flotando (AULA.md § 7).
  */
 export default function RecordarLectura({ clave, hecha }: { clave: string; hecha: boolean }) {
   useEffect(() => {

@@ -6,6 +6,7 @@ import { certificadosDelAlumno } from "@/lib/cursos";
 import Certificado from "@/components/aula/Certificado";
 import Tecla from "@/components/cuaderno/Tecla";
 import BotonImprimir from "@/components/aula/BotonImprimir";
+import BotonLinkedIn from "@/components/aula/BotonLinkedIn";
 import "@/components/vitrina-certificados.css";
 
 type Props = { params: Promise<{ codigo: string }> };
@@ -49,6 +50,7 @@ export default async function CertificadoVitrinaPage({ params }: Props) {
             <div className="dn-acciones">
               <BotonImprimir />
               <Tecla href={`/cursos/verificar/${cert.codigo}`} color="blanca">Página de verificación</Tecla>
+              <BotonLinkedIn curso={cert.curso.titulo} codigo={cert.codigo} fecha={cert.created_at} />
             </div>
           </header>
         </div>

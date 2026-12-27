@@ -8,7 +8,7 @@ import PortadaCurso from "./PortadaCurso";
 /**
  * La tarjeta de un curso en el catálogo (/cursos), en el diseño de las páginas
  * públicas (24-12-2026, ESTILO-PUBLICO.md). El mismo formato para todos los
- * cursos (CURSOS.md §4), de arriba abajo:
+ * cursos (AULA.md §5), de arriba abajo:
  *
  *  1. Su portada (lo único que se conserva del estilo anterior), con el nivel
  *     encima: el dibujo va siempre a la derecha y la izquierda queda libre.
@@ -105,7 +105,7 @@ export default function TarjetaCurso({
               <i style={{ width: `${porcentaje}%` }} />
             </span>
             {avance.tipo === "aprobado" ? (
-              /* Lo ganado se ve siempre, también si se dejó Premium (CURSOS.md §9). */
+              /* Lo ganado se ve siempre, también si se dejó Premium (AULA.md §2). */
               <p className="cat-avance-pie">
                 <Link href="/dashboard/certificados" className="cat-avance-enlace">Ver tu certificado</Link>
               </p>

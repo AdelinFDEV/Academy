@@ -18,7 +18,9 @@
  *   1. COMPRUEBA todo antes de tocar nada: JSON válido, cada lección con su
  *      archivo, cada bloque interactivo con un nombre que existe y JSON que se
  *      lee, cada pregunta con su solución dentro de rango y su lección, y que
- *      cada banco tenga al menos tantas preguntas como salen en el examen. Si
+ *      cada banco tenga al menos tantas preguntas como salen en el examen. Y
+ *      pasa `revisar-curso.mjs`: un curso terminado que incumple el listón
+ *      de CURSOS.md tampoco se sube. Si
  *      algo falla, sale con código 1 y NO sube nada.
  *   2. Sube: curso por `slug`, módulos por (curso, orden), lecciones por
  *      `slug` y preguntas por (curso, clave). Actualiza lo que ya existe en vez
@@ -34,6 +36,7 @@
  */
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { spawnSync } from "node:child_process";
 import { createClient } from "@supabase/supabase-js";
 
 const slug = process.argv[2];
@@ -51,7 +54,7 @@ if (!existsSync(dir)) {
 
 // Los nombres válidos de `data-bloque`. Tiene que coincidir con el switch de
 // src/components/aula/Bloque.tsx: si añades un bloque allí, añádelo aquí.
-const BLOQUES = new Set(["grafico", "pregunta", "verdadero-falso", "clasificar", "ordenar", "tramos", "fifo", "prospectiva", "rachas", "calculadora-r"]);
+const BLOQUES = new Set(["grafico", "pregunta", "verdadero-falso", "clasificar", "ordenar", "tramos", "fifo", "prospectiva", "rachas", "calculadora-r", "cuaderno"]);
 const PATRON_BLOQUE =
   /<div\s+data-bloque="([a-z0-9-]+)"\s*>\s*(?:<script\s+type="application\/json"\s*>([\s\S]*?)<\/script>)?\s*<\/div>/g;
 
@@ -82,11 +85,27 @@ if (curso.preguntas_final !== undefined && !(Number.isInteger(curso.preguntas_fi
 if (["verificar"].includes(slug)) errores.push(`"${slug}" no vale como slug: es una ruta reservada de /cursos`);
 
 const lecciones = new Map(); // slug → { modulo, html }
-const RESERVADOS = new Set(["examen", "certificado"]);
+// Carpetas de /aula/<curso>/: una lección con ese slug no se podría abrir.
+const RESERVADOS = new Set(["examen", "certificado", "plan"]);
+// La clave de cada cuaderno: única en el curso, porque con ella se guarda lo
+// que escribe el alumno.
+const cuadernos = new Map(); // clave → lección
+// El slug de una lección es único en TODA la tabla, y se sube con
+// `onConflict: "slug"`: uno repetido en otro curso no falla, se lleva la
+// lección de aquel a este, con el progreso de sus alumnos. Se mira aquí.
+const deOtros = new Map(); // slug de lección → el otro curso que ya lo tiene
+for (const otro of readdirSync(join("scripts", "cursos"))) {
+  const ruta = join("scripts", "cursos", otro, "curso.json");
+  if (otro === slug || !existsSync(ruta)) continue;
+  try {
+    for (const m of JSON.parse(readFileSync(ruta, "utf8")).modulos ?? []) for (const l of m.lecciones ?? []) deOtros.set(l.slug, otro);
+  } catch { /* un curso.json roto lo dirá su propia subida */ }
+}
 for (const m of curso.modulos ?? []) {
   for (const l of m.lecciones ?? []) {
     if (RESERVADOS.has(l.slug)) errores.push(`Lección "${l.slug}": ese slug está reservado en /aula`);
     if (lecciones.has(l.slug)) errores.push(`Lección "${l.slug}" repetida`);
+    if (deOtros.has(l.slug)) errores.push(`Lección "${l.slug}": ese slug ya es de una lección del curso "${deOtros.get(l.slug)}". Subirla se la quitaría a aquel`);
     if (!(l.minutos > 0)) errores.push(`Lección "${l.slug}": "minutos" tiene que ser mayor que 0`);
     const ruta = join(dir, "lecciones", l.archivo ?? `${l.slug}.html`);
     if (!existsSync(ruta)) {
@@ -100,7 +119,17 @@ for (const m of curso.modulos ?? []) {
       if (!BLOQUES.has(b[1])) errores.push(`${ruta}: no existe el bloque "${b[1]}"`);
       if (b[2]?.trim()) {
         try {
-          JSON.parse(b[2]);
+          const datos = JSON.parse(b[2]);
+          if (b[1] === "cuaderno") {
+            if (typeof datos.clave !== "string" || datos.clave.length > 60 || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(datos.clave)) {
+              errores.push(`${ruta}: la clave de un cuaderno tiene que ir en minúsculas, cifras y guiones (60 como mucho)`);
+            } else if (cuadernos.has(datos.clave)) {
+              errores.push(`${ruta}: la clave de cuaderno "${datos.clave}" ya se usa en la lección "${cuadernos.get(datos.clave)}"`);
+            } else cuadernos.set(datos.clave, l.slug);
+            if (typeof datos.titulo !== "string" || !datos.titulo.trim()) errores.push(`${ruta}: el cuaderno "${datos.clave}" no tiene "titulo"`);
+            // Una caja solo tiene sentido si lo escrito se vuelve a usar, y se lo dice al alumno.
+            if (typeof datos.uso !== "string" || !datos.uso.trim()) errores.push(`${ruta}: el cuaderno "${datos.clave}" no dice dónde se vuelve a leer lo escrito ("uso")`);
+          }
         } catch (e) {
           errores.push(`${ruta}: el JSON del bloque "${b[1]}" no es válido — ${e.message}`);
         }
@@ -156,6 +185,11 @@ const final = bancos.get("final") ?? [];
 if (final.length < (curso.preguntas_final ?? 20)) {
   incompleto(`Examen final: el banco tiene ${final.length} preguntas y el examen pide ${curso.preguntas_final ?? 20}`);
 }
+
+// El listón de CURSOS.md (`npm run check:curso`). Con el curso dado por
+// terminado, lo que incumple es un error y no se sube; a medio escribir, un aviso.
+const liston = spawnSync(process.execPath, [join("scripts", "revisar-curso.mjs"), slug], { encoding: "utf8" });
+if (liston.status !== 0) incompleto(`No cumple el listón de CURSOS.md. El detalle: npm run check:curso -- ${slug}`);
 
 function finalizar() {
   for (const a of avisos) console.log(`\x1b[33m!\x1b[0m ${a}`);

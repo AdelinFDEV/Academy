@@ -16,7 +16,7 @@ import { examenEnCurso, fechaLarga, formatoNota, type EstadoExamen, type EstadoM
  * el temario está cerrado hasta entregarlo, y solo se puede volver al examen.
  */
 
-export type Activo = { leccion: string } | { examen: number | "final" } | { certificado: true } | { inicio: true };
+export type Activo = { leccion: string } | { examen: number | "final" } | { certificado: true } | { inicio: true } | { plan: true };
 
 type EstadoFila = "hecha" | "ahora" | "abierta" | "cerrada";
 

@@ -43,6 +43,35 @@ Y lo que obliga a lo anterior: **este archivo se mantiene al día siempre**. Si 
 
 ## Funcionalidades pedidas
 
+### 00zb. Los cursos, al patrón definitivo (27-12-2026)
+
+La guía quedó cerrada ese día ([`CURSOS.md`](./CURSOS.md), **patrón 2**): cómo es todo curso por dentro (punto 2), seis fases para uno nuevo y el método para mejorar uno que ya existe (punto 10). Cómo está cada curso, y qué le falta para el patrón:
+
+```bash
+npm run check:curso                 # todos
+npm run check:curso -- <slug>       # uno, lección a lección
+```
+
+**Aprobado entero por el admin el 27-12-2026**, que pidió aplicarlo paso a paso y sin que se olvide nada. **En este orden**, para tocar cada curso una sola vez:
+
+- [ ] **1 · Las cinco piezas del aula: construidas el 27-12-2026, a falta de tres cosas del admin.** La caja para escribir y «Tu plan», la tarjeta del ejercicio, la etiqueta «Repaso», el sorteo repartido del examen y la verificación con lo que el alumno sabe hacer (más «Añadir a LinkedIn») están hechas y probadas en la copia de pruebas ([`AULA.md`](./AULA.md) § 10). El admin les dio el visto bueno el 27-12-2026 y se subieron ese día. Falta: **(b)** ejecutar en Supabase el SQL de la tabla `curso_apuntes` (al final de `scripts/create-cursos.sql`): sin él, las cajas se ven pero no guardan; **(c)** añadir a la política de privacidad, en «Contenido que tú creas», que también se guarda «lo que escribes en los ejercicios de los cursos», y decidir si cambia la fecha de `ultimaActualizacion` (`src/lib/legal.ts`). Hasta que un curso lleve cuadernos, nada de esto se nota en la web.
+- [ ] **2 · Seguridad cripto.** El más flojo: lecciones de menos de la mitad de largo que las demás, duraciones anunciadas que no se corresponden y pocas con ejercicio.
+- [ ] **3 · Psicología del trading.** Lecciones cortas y duración anunciada por encima de la real.
+- [ ] **4 · Fiscalidad.** Buen nivel; le falta el ejercicio en la mayoría de las lecciones y **no deja ninguna pieza hecha** al alumno. Antes de la campaña, además, lo de 0b.
+- [ ] **5 · Bitcoin y DCA, CoinMarketCap y CoinGecko, DeFi, Futuros y Análisis técnico.** Al nivel en la redacción; les falta lo del patrón (repaso, tipos, cierre de módulo, bancos más largos) y su ficha (`CURSO_SEO`).
+
+Cada curso se revisa con su informe (`plantillas/cursos/revision.md`) y su revisor, **no se vuelve a subir sin el sí del admin**, y al cumplirlo todo se le pone `"patron": 2`. Los exámenes publicados no se rehacen por lo de la opción más larga (decidido por el admin): solo se les añaden preguntas, con clave nueva.
+
+**Cuando haya alumnos:** mirar qué preguntas se fallan más y en qué lección se deja cada curso (`CURSOS.md` § 10, paso 4). Hoy no hay datos.
+
+### 00zc. Tres guías decididas en vez de cursos (27-12-2026)
+
+Desarrolladas en [`GUIAS-PENDIENTES.md`](./GUIAS-PENDIENTES.md), «Otras ideas». Como toda guía, con su auditoría y sus capturas:
+
+- [ ] **Staking**: de dónde sale lo que te pagan.
+- [ ] **Herencia**: qué pasa con tus criptomonedas si te pasa algo.
+- [ ] **MiCA**: qué protege al inversor y qué no.
+
 ### 00w. Registro con Outlook e iCloud: probar con cuentas reales
 
 - [ ] El SQL (`scripts/enforce-email-domain.sql`) está ejecutado (comprobado el 25-12-2026: `normalizar_email` ya trata `@me.com` como iCloud). Falta **probar un registro real** con un `@outlook.com` y otro con un `@icloud.com`.

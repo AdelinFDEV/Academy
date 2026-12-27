@@ -11,7 +11,8 @@ import SimuladorFifo, { validarFifo } from "./bloques/SimuladorFifo";
 import Prospectiva, { validarProspectiva } from "./bloques/Prospectiva";
 import Rachas, { validarRachas } from "./bloques/Rachas";
 import CalculadoraR, { validarCalculadoraR } from "./bloques/CalculadoraR";
-import { BloqueRoto } from "./bloques/comun";
+import Cuaderno, { validarCuaderno } from "./bloques/Cuaderno";
+import { BloqueRoto, MarcaBloque, marcaDe } from "./bloques/comun";
 
 interface Props {
   bloque: string;
@@ -29,11 +30,17 @@ interface Props {
  * con el motivo, para arreglarlo antes de publicar.
  *
  * Para añadir uno nuevo: su componente en `bloques/`, su validador, su línea
- * aquí y su ficha en CURSOS.md.
+ * aquí, su nombre en `BLOQUES` de `scripts/subir-curso.mjs` y su fila en
+ * CURSOS.md § 5.
  */
 export default function Bloque(props: Props) {
-  // Lo que se anima en un bloque respeta «reducir movimiento».
-  return <MotionConfig reducedMotion="user">{elegir(props)}</MotionConfig>;
+  // Lo que se anima en un bloque respeta «reducir movimiento». La marca
+  // («repasa», «diagnostico») se le pasa a su marco, que es quien la pinta.
+  return (
+    <MotionConfig reducedMotion="user">
+      <MarcaBloque.Provider value={marcaDe(props.datos)}>{elegir(props)}</MarcaBloque.Provider>
+    </MotionConfig>
+  );
 }
 
 function elegir({
@@ -67,6 +74,8 @@ function elegir({
       return validarRachas(datos) ? <Rachas datos={datos} /> : invalido();
     case "calculadora-r":
       return validarCalculadoraR(datos) ? <CalculadoraR datos={datos} /> : invalido();
+    case "cuaderno":
+      return validarCuaderno(datos) ? <Cuaderno datos={datos} /> : invalido();
     default:
       return <BloqueRoto bloque={bloque} motivo="No existe ningún bloque con ese nombre." esAdmin={esAdmin} />;
   }

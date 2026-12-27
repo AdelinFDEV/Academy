@@ -257,7 +257,7 @@ inglés, completos y desde cero**, con estas plantillas (solo cambian la escena 
 | Portada grande | `/cursos` (recortada a 20:8, con etiquetas arriba a la izquierda) y la ficha del curso | Apaisada 5:2, fondo de cuaderno en el color del curso, dibujo en la mitad derecha | `public/cursos/<slug>/portada-cuaderno.webp` (1600 px) |
 | Pegatina | El cuadrado de su ficha en la portada de la web (`CursosInicio.tsx`) | Cuadrada 1:1, **fondo verde croma liso** (se recorta al subirla), borde blanco troquelado | `public/cursos/<slug>/pegatina.webp` (330 px) |
 
-Cómo se convierten y se dan de alta: [`CURSOS.md`](./CURSOS.md) § «Lo único que se hace a mano».
+Cómo se convierten y se dan de alta: [`CURSOS.md`](./CURSOS.md) § 4, «Los dos dibujos».
 
 **Plantilla de la portada grande** (rellena ESCENA, el fondo y el color del curso):
 

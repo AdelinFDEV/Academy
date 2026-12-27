@@ -7,13 +7,16 @@
  *   node scripts/barajar-preguntas.mjs <slug> --probar   # solo enseña el reparto
  *
  * Por qué existe: al escribir un banco, la respuesta buena tiende a acabar
- * siempre en el mismo sitio (CURSOS.md, punto 8). Lo cómodo es escribir cada
+ * siempre en el mismo sitio (CURSOS.md, punto 6). Lo cómodo es escribir cada
  * pregunta con la correcta la primera y pasar esto al final.
  *
  * Es estable: el orden de cada pregunta sale solo de su `clave` y de su
  * posición en el banco, no del orden en que estuvieran las opciones. Ejecutarlo
  * dos veces deja el banco igual. Dentro de cada banco, la posición de la
  * correcta va rotando, así que las cuatro quedan igualadas.
+ *
+ * No baraja un curso dado por terminado (`"published": true`): con alumnos, las
+ * respuestas guardadas apuntan a una posición.
  *
  * Una pregunta con `"fijo": true` no se toca: es para las que tienen las
  * opciones en un orden que significa algo (números de menor a mayor).
@@ -28,6 +31,14 @@ if (!slug) {
   process.exit(1);
 }
 const dir = join("scripts", "cursos", slug, "preguntas");
+// Los exámenes guardan la POSICIÓN elegida: barajar un curso que ya tiene
+// alumnos estropea los intentos a medias y las correcciones guardadas
+// (CURSOS.md § 10). Por eso solo se baraja mientras se escribe.
+const fichaCurso = join("scripts", "cursos", slug, "curso.json");
+if (!soloProbar && existsSync(fichaCurso) && JSON.parse(readFileSync(fichaCurso, "utf8")).published === true) {
+  console.error(`"${slug}" está dado por terminado ("published": true): sus bancos ya no se barajan. Con --probar se ve el reparto sin tocar nada.`);
+  process.exit(1);
+}
 if (!existsSync(dir)) {
   console.error(`No existe ${dir}`);
   process.exit(1);

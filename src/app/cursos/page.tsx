@@ -25,7 +25,7 @@ import "./catalogo.css";
  *  1. Hero corto, en tinta: qué son, la llamada (Premium; para quien no ha
  *     entrado, la cuenta gratis de segunda opción) y los totales del catálogo.
  *     Quien es Premium y tiene un curso a medias ve ahí «sigue donde lo dejaste».
- *  2. EL CATÁLOGO, lo primero bajo el hero (CURSOS.md §4, pedido por el admin
+ *  2. EL CATÁLOGO, lo primero bajo el hero (AULA.md §5, pedido por el admin
  *     el 08-11-2026): una tarjeta por curso, todas con el mismo formato, y la
  *     de Premium ocupando el hueco que deje la última fila. A quien ya es
  *     Premium, ese hueco (si lo hay) le lleva a su vitrina de certificados.

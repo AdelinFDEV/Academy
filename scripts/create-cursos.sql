@@ -364,3 +364,37 @@ alter table public.cursos add constraint cursos_aviso_check
 alter table public.cursos drop constraint if exists cursos_aviso_check;
 alter table public.cursos add constraint cursos_aviso_check
   check (aviso in ('general', 'fiscal', 'portfolio', 'diario', 'formacion'));
+
+-- ════════════════════════════════════════════════════════════════════════
+-- 27-12-2026: LOS CUADERNOS (bloque `cuaderno` y página «Tu plan»)
+-- ════════════════════════════════════════════════════════════════════════
+-- Lo que el alumno escribe en los ejercicios de un curso: una fila por alumno,
+-- curso y `clave` del cuaderno. Se junta en /aula/<curso>/plan.
+--
+-- Como el resto de lo del alumno: cada uno LEE lo suyo y NADIE escribe desde el
+-- navegador. Escribe el servidor con la clave de servicio, desde
+-- /api/cursos/cuaderno, que antes comprueba la sesión Premium, que la lección
+-- está abierta y que esa lección lleva de verdad un cuaderno con esa clave.
+-- Sin policies de insert, update ni delete, a propósito.
+--
+-- Se puede ejecutar entero más de una vez.
+create table if not exists public.curso_apuntes (
+  id          uuid primary key default gen_random_uuid(),
+  user_id     uuid not null references auth.users (id) on delete cascade,
+  curso_id    uuid not null references public.cursos (id) on delete cascade,
+  -- La lección donde se escribió. Si la lección se borra, el texto se queda.
+  leccion_id  uuid references public.curso_lecciones (id) on delete set null,
+  -- La del bloque en el HTML de la lección. Única en el curso y para siempre.
+  clave       text not null check (char_length(clave) <= 60 and clave ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+  -- El mismo tope que la caja y la API (LARGO_APUNTE, src/lib/aula-cuaderno.ts).
+  texto       text not null check (char_length(texto) between 1 and 4000),
+  updated_at  timestamptz not null default now(),
+  unique (user_id, curso_id, clave)
+);
+
+alter table public.curso_apuntes enable row level security;
+
+drop policy if exists "Cada alumno lee sus apuntes" on public.curso_apuntes;
+create policy "Cada alumno lee sus apuntes"
+  on public.curso_apuntes for select
+  using (user_id = auth.uid());

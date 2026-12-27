@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { NOTA_MINIMA_FINAL, notaCertificado, puntuar, type EstadoCurso } from "@/lib/cursos-progreso";
 import type { CursoCompleto, Sesion } from "@/lib/cursos";
+import { sortear } from "@/lib/cursos-sorteo";
 
 /**
  * Los exámenes, en el servidor. **Aquí y solo aquí se leen las respuestas
@@ -138,7 +139,8 @@ export async function guardarBorrador(userId: string, intentoId: string, respues
 }
 
 /**
- * Abre un intento nuevo, con sus preguntas sorteadas, o devuelve el que ya
+ * Abre un intento nuevo, con sus preguntas sorteadas y repartidas
+ * (`sortear`, en cursos-sorteo.ts), o devuelve el que ya
  * estaba abierto. Quien llama ya ha comprobado que el examen está
  * `disponible` o `abierto`.
  */
@@ -169,7 +171,28 @@ export async function abrirIntento(
   const cuantas = modulo ? modulo.preguntas_examen : curso.curso.preguntas_final;
   if (banco.length === 0) return { error: "Este examen todavía no tiene preguntas." };
 
-  const elegidas = barajar(banco).slice(0, Math.min(cuantas, banco.length));
+  // Lo que le salió en su último intento entregado de este examen: al repetir,
+  // primero lo que no vio.
+  let previo = db
+    .from("curso_intentos")
+    .select("preguntas")
+    .eq("user_id", sesion.userId)
+    .eq("curso_id", curso.curso.id)
+    .eq("estado", "entregado");
+  previo = moduloId ? previo.eq("modulo_id", moduloId) : previo.is("modulo_id", null);
+  const { data: anterior } = await previo.order("entregado_at", { ascending: false }).limit(1).maybeSingle();
+  const vistas = new Set(Array.isArray(anterior?.preguntas) ? (anterior.preguntas as string[]) : []);
+
+  // El reparto (cursos-sorteo.ts): en un módulo, algo de cada lección; en el
+  // final, cada módulo según las lecciones que tiene.
+  const moduloDe = new Map(curso.modulos.flatMap((m) => m.lecciones.map((l) => [l.id, m.id] as const)));
+  const leccionesDe = new Map(curso.modulos.map((m) => [m.id, m.lecciones.length] as const));
+  const elegidas = sortear(banco, cuantas, {
+    grupoDe: (p) => (modulo ? p.leccion_id : moduloDe.get(p.leccion_id ?? "")) ?? "sin lección",
+    peso: (grupo) => (modulo ? 1 : leccionesDe.get(grupo) ?? 1),
+    vistas,
+    barajar,
+  });
   const { data: nuevo, error } = await db
     .from("curso_intentos")
     .insert({

@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import Tecla from "@/components/cuaderno/Tecla";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sesionActual } from "@/lib/cursos";
-import { PESO_FINAL, PESO_MODULOS } from "@/lib/cursos-progreso";
+import { MINUTOS_EXAMEN_FINAL, MINUTOS_EXAMEN_MODULO, PESO_FINAL, PESO_MODULOS, duracion } from "@/lib/cursos-progreso";
 import { SITE_URL } from "@/lib/site";
 import DatosCertificado from "../../[slug]/DatosCertificado";
 import "@/components/pub/pub.css";
@@ -23,8 +23,9 @@ type Props = { params: Promise<{ codigo: string }> };
  * (ESTILO-PUBLICO.md): sobria, sin dibujos. Arriba, en tinta, el veredicto
  * («Certificado auténtico») y, al lado, los datos en filas con línea
  * (DatosCertificado, los mismos campos que la muestra de la ficha y de
- * /cursos). Debajo, qué acredita y qué no, con las reglas de verdad
- * (cursos-progreso.ts). La llamada al curso es discreta: quien llega aquí
+ * /cursos). Debajo, lo que sabe hacer quien lo aprueba (los objetivos del
+ * curso y su tamaño, que es lo que le interesa a quien lo comprueba) y qué
+ * acredita y qué no, con las reglas de verdad (cursos-progreso.ts). La llamada al curso es discreta: quien llega aquí
  * viene a comprobar un dato, no a comprar.
  *
  * El diploma dibujado (su hoja, su sello) no sale aquí: es del aula y de la
@@ -50,14 +51,25 @@ export default async function VerificarPage({ params }: Props) {
   const db = createAdminClient();
   const { data: cert } = await db
     .from("curso_certificados")
-    .select("nombre, nota_final, nota_modulos, nota_examen, codigo, created_at, cursos(titulo, logro, color, slug, published)")
+    .select("nombre, nota_final, nota_modulos, nota_examen, codigo, created_at, cursos(titulo, logro, color, slug, published, objetivos, curso_modulos(curso_lecciones(minutos)))")
     .eq("codigo", codigo)
     .maybeSingle();
   if (!cert) notFound();
   const curso = (Array.isArray(cert.cursos) ? cert.cursos[0] : cert.cursos) as
-    | { titulo: string; logro: string; color: string; slug: string; published: boolean }
+    | {
+        titulo: string; logro: string; color: string; slug: string; published: boolean;
+        objetivos: string[] | null;
+        curso_modulos: { curso_lecciones: { minutos: number }[] | null }[] | null;
+      }
     | null;
   if (!curso) notFound();
+
+  // Lo que el curso enseña y lo que mide, tal como está hoy: los mismos
+  // objetivos y la misma cuenta de horas que su ficha (lecciones y exámenes).
+  const objetivos = curso.objetivos ?? [];
+  const modulos = curso.curso_modulos ?? [];
+  const lecciones = modulos.flatMap((m) => m.curso_lecciones ?? []);
+  const minutos = lecciones.reduce((t, l) => t + l.minutos, 0) + modulos.length * MINUTOS_EXAMEN_MODULO + MINUTOS_EXAMEN_FINAL;
 
   // Un certificado sigue valiendo aunque el curso se retire después: su ficha
   // solo se enlaza si sigue publicada (si no, daría 404).
@@ -115,6 +127,33 @@ export default async function VerificarPage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        {/* ── Lo que sabe hacer quien lo aprueba: los objetivos del curso ── */}
+        {objetivos.length > 0 && (
+          <section className="pb-franja" aria-labelledby="vc-sabe">
+            <div className="pb-in">
+              <div className="vc-sabe">
+                <div>
+                  <h2 id="vc-sabe" className="pb-h2">
+                    Lo que sabe hacer <span className="pb-color">quien lo aprueba</span>
+                  </h2>
+                  <p className="pb-lead">
+                    Son los objetivos del curso. Para conseguir el certificado hay que aprobar el examen de cada módulo
+                    y, después, el examen final.
+                  </p>
+                  {lecciones.length > 0 && (
+                    <p className="vc-tamano">
+                      {modulos.length}{NBSP}módulos · {lecciones.length}{NBSP}lecciones · {duracion(minutos).replace(/ /g, NBSP)} de curso
+                    </p>
+                  )}
+                </div>
+                <ol className="vc-objetivos">
+                  {objetivos.map((o) => <li key={o}><span>{o}</span></li>)}
+                </ol>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* ── Qué acredita, y qué no ── */}
         <section className="pb-franja pb-franja--lila" aria-labelledby="vc-acredita">

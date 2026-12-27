@@ -19,7 +19,7 @@ ls scripts/cursos/
 grep -h '"titulo"\|"published"' scripts/cursos/*/curso.json
 ```
 
-A 13-11-2026: siete publicados (Bitcoin y DCA, Seguridad cripto, Cómo leer CoinMarketCap y CoinGecko, DeFi y stablecoins, Análisis técnico sin humo, Futuros y apalancamiento, Psicología del trading) y uno escrito en borrador (Fiscalidad cripto en España).
+Con `npm run check:curso` salen todos, medidos.
 
 **El hueco que dejan:** el alumno aprende qué es bitcoin, cómo protegerlo, cómo leer las cifras, cómo funciona DeFi y cómo se opera. Pero no hay nada que le acompañe en **lo que hace con las manos la primera vez** (comprar, enviar, usar una cartera), ni en **cómo decidir qué comprar y cuánto** cuando sale de bitcoin. Las ideas de abajo van a esos dos huecos.
 
@@ -122,9 +122,8 @@ Módulos propuestos:
 Sin desarrollar todavía. Se apuntan para no perderlas; puede que alguna encaje mejor como guía que como curso.
 
 - **Ciclos del mercado y macro**: halvings, liquidez, tipos de interés, ETF. Con mucho cuidado de no venderlo como forma de predecir el precio.
-- **Staking**: de dónde sale el rendimiento, los riesgos y cómo tributa. Una parte ya está en *DeFi y stablecoins*.
-- **Herencia y plan de contingencia**: qué pasa con tus criptomonedas si te pasa algo, y cómo dejarlo resuelto sin entregar tus claves. *Seguridad cripto* lo toca en una lección (3.3, «Passphrase y herencia»); daría para una guía que lo desarrolle entero.
-- **La regulación europea para el inversor (MiCA)**: qué protege y qué no. Probablemente mejor como guía.
+
+Staking, herencia y la regulación europea (MiCA) **se harán como guías, no como cursos** (admin, 27-12-2026): están en [`GUIAS-PENDIENTES.md`](./GUIAS-PENDIENTES.md).
 
 ## Descartadas por solape
 

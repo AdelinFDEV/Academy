@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from "react";
-import { Calculator, ChartNoAxesColumn, Check, CircleQuestionMark, Puzzle, X } from "lucide-react";
+import { createContext, useContext, useEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from "react";
+import Link from "next/link";
+import { Calculator, ChartNoAxesColumn, Check, CircleQuestionMark, Compass, PenLine, Puzzle, RotateCcw, X } from "lucide-react";
 import { sonar } from "@/lib/sonidos";
+import { useLeccion } from "../LeccionContexto";
 
 /**
  * Piezas compartidas por todos los bloques del aula: el marco, las respuestas
@@ -11,17 +13,18 @@ import { sonar } from "@/lib/sonidos";
  *
  * Lo que se toca va en una caja teñida con el color del curso, para
  * distinguirlo del texto, y cada familia lleva su etiqueta con su icono y su
- * color (comprobar, practicar, calcular); un gráfico, que solo se mira, va en
- * una tarjeta blanca con su rótulo.
+ * color (comprobar, practicar, calcular, escribir); un gráfico, que solo se
+ * mira, va en una tarjeta blanca con su rótulo.
  */
 
-export type Clase = "grafico" | "juego" | "pregunta" | "calculadora";
+export type Clase = "grafico" | "juego" | "pregunta" | "calculadora" | "cuaderno";
 
 const ETIQUETA: Record<Clase, string> = {
   grafico: "Gráfico",
   juego: "Practica",
   pregunta: "Comprueba",
   calculadora: "Calcula",
+  cuaderno: "Escribe",
 };
 
 const ICONO: Record<Clase, typeof Check> = {
@@ -29,7 +32,37 @@ const ICONO: Record<Clase, typeof Check> = {
   juego: Puzzle,
   pregunta: CircleQuestionMark,
   calculadora: Calculator,
+  cuaderno: PenLine,
 };
+
+/**
+ * Lo que un bloque dice de sí mismo en su JSON, además de sus datos (CURSOS.md
+ * § 5): `"repasa": "<slug>"` en el que abre la lección preguntando por una
+ * anterior, y `"diagnostico": true` en las afirmaciones del primer día, que la
+ * última lección repite. Lo lee `Bloque` y lo pinta `Marco`, así ningún bloque
+ * tiene que saber nada de esto.
+ */
+export type Marca = { tipo: "repaso"; leccion: string } | { tipo: "diagnostico" };
+
+export function marcaDe(datos: unknown): Marca | null {
+  const d = datos as { repasa?: unknown; diagnostico?: unknown } | null;
+  if (d && typeof d.repasa === "string" && d.repasa) return { tipo: "repaso", leccion: d.repasa };
+  if (d?.diagnostico === true) return { tipo: "diagnostico" };
+  return null;
+}
+
+export const MarcaBloque = createContext<Marca | null>(null);
+
+/**
+ * El «Repaso:» que las lecciones escriben al principio del enunciado desde
+ * antes de que existiera la etiqueta. Con la etiqueta puesta sobra, y se quita
+ * al pintar para no tener que tocar ninguna lección.
+ */
+function sinPrefijo(titulo: string): string {
+  const resto = titulo.replace(/^\s*Repaso\s*:\s*/i, "");
+  // La mayúscula va en la primera letra, que puede venir detrás de «¿» o «¡».
+  return resto === titulo ? titulo : resto.replace(/\p{L}/u, (letra) => letra.toUpperCase());
+}
 
 export function Marco({ clase, titulo, subtitulo, children }: {
   clase: Clase;
@@ -37,12 +70,30 @@ export function Marco({ clase, titulo, subtitulo, children }: {
   subtitulo?: string;
   children: ReactNode;
 }) {
-  const Icono = ICONO[clase];
+  const marca = useContext(MarcaBloque);
+  const leccion = useLeccion();
+  const repasada = marca?.tipo === "repaso" ? leccion?.titulos[marca.leccion] : undefined;
+
+  let Icono = ICONO[clase];
+  let etiqueta = ETIQUETA[clase];
+  if (marca?.tipo === "repaso") {
+    Icono = RotateCcw;
+    etiqueta = "Repaso";
+  } else if (marca?.tipo === "diagnostico") {
+    Icono = Compass;
+    etiqueta = leccion?.lugar === "ultima" ? "Lo que creías al empezar" : "Antes de empezar";
+  }
+
   return (
-    <section className={`au-bloque au-bloque--${clase}`}>
+    <section className={`au-bloque au-bloque--${clase}${marca ? ` is-${marca.tipo}` : ""}`}>
       <header className="au-bloque-cab">
-        <p className="au-bloque-tipo"><Icono size={16} strokeWidth={2.6} aria-hidden="true" /> {ETIQUETA[clase]}</p>
-        {titulo && <h3 className="au-bloque-titulo">{titulo}</h3>}
+        <p className="au-bloque-tipo"><Icono size={16} strokeWidth={2.6} aria-hidden="true" /> {etiqueta}</p>
+        {marca?.tipo === "repaso" && repasada && leccion && (
+          <p className="au-bloque-de">
+            de <Link href={`/aula/${leccion.curso}/${marca.leccion}`}>{repasada}</Link>
+          </p>
+        )}
+        {titulo && <h3 className="au-bloque-titulo">{marca?.tipo === "repaso" ? sinPrefijo(titulo) : titulo}</h3>}
         {subtitulo && <p className="au-bloque-sub">{subtitulo}</p>}
       </header>
       {children}

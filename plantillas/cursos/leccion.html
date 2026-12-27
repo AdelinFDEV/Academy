@@ -1,0 +1,198 @@
+<!--
+  PLANTILLA DE LECCIÓN (patrón 2). Cópiala a scripts/cursos/<slug>/lecciones/MM-LL-<slug-leccion>.html,
+  quédate con lo que la lección pida y BORRA todos los comentarios.
+
+  El orden de las nueve partes es fijo (CURSOS.md § 2). Lo que cambia es el CENTRO (parte 4), según el tipo
+  que la lección tiene en curso.json:
+    idea   → la idea con palabras corrientes · un ejemplo con números · lo que se confunde con ella (prose-vs o tabla)
+    cuenta → la cuenta resuelta (prose-pasos) · la misma con un dato cambiado · cuándo deja de valer
+    caso   → qué pasó (prose-hitos) · por qué · las señales que había · qué se podía haber comprobado
+    taller → un ejemplo ya relleno · su versión paso a paso · la lista para comprobarla
+-->
+
+<!-- 1 · EN ESTA LECCIÓN. La respuesta, no el anuncio. De 40 a 90 palabras.
+     No repite el «resumen» de curso.json, que sale justo encima y es la pregunta. -->
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>La idea central, dicha entera. Qué sabrá hacer al acabar.</p>
+</div>
+
+<!-- 2 · REPASO. Va antes del primer apartado. "repasa" es el slug de la lección anterior;
+     en la primera lección de un módulo, el de una lección del módulo anterior.
+     El aula le pone sola la etiqueta «Repaso» y el nombre de esa lección: no se escribe en el enunciado.
+     En la lección 1.1 no hay repaso: aquí va el diagnóstico (más abajo). -->
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "slug-de-la-leccion-anterior",
+  "enunciado": "Un caso corto que obligue a recordar lo de la lección anterior.",
+  "opciones": ["Una respuesta plausible", "Otra", "La buena, que no va siempre la primera", "Otra"],
+  "correcta": 2,
+  "explicacion": "Por qué, y en qué lección se vio."
+}
+</script></div>
+
+<!-- Solo en la lección 1.1: el diagnóstico, en vez del repaso. Cuatro o cinco afirmaciones del informe:
+     creencias equivocadas y, mezclada, al menos una verdad que sorprende.
+     En la ÚLTIMA lección del curso se repite con las MISMAS afirmaciones, en su propio apartado
+     («Lo que creías al empezar»), antes de «Quédate con esto». El aula rotula cada uno.
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "diagnostico": true,
+  "titulo": "¿Verdadero o falso? Contesta lo que crees hoy",
+  "afirmaciones": [
+    { "texto": "Una creencia muy extendida.", "verdadero": false, "explicacion": "Lo que dicen los datos, y en qué módulo se ve." }
+  ]
+}
+</script></div>
+-->
+
+<!-- 3 · EL PROBLEMA. Una situación en la que el alumno se reconoce, antes que la definición. -->
+<h2>El problema, en una frase concreta</h2>
+
+<p>Ana tiene 1.000 euros y… Aquí aparece la duda que resuelve la lección.</p>
+
+<!-- 4 · EL CENTRO, según el tipo. Palabras corrientes primero; el término técnico llega después, enlazado. -->
+<h2>La idea, dicha en claro</h2>
+
+<p>Primero lo que ocurre. Después su nombre: se llama <a href="/glosario/liquidez">liquidez</a>. <strong>La frase que no puede perderse va en negrita.</strong></p>
+
+<!-- El ejemplo resuelto: el alumno ve la cuenta hecha antes de hacer la suya. -->
+<h2>La cuenta, paso a paso</h2>
+
+<ol class="prose-pasos">
+  <li><strong>El dato de partida.</strong> De dónde sale.</li>
+  <li><strong>La operación.</strong> Con sus números: 1.000 × 0,02 = 20 euros.</li>
+  <li><strong>Lo que significa.</strong> Qué decide el alumno con ese 20.</li>
+</ol>
+
+<!-- LAS PIEZAS. Dos distintas como mínimo, y nunca más de 220 palabras seguidas sin una. -->
+
+<!-- Una cifra que hay que recordar -->
+<div class="prose-dato">
+  <span class="prose-dato-cifra">74-89 %</span>
+  <span class="prose-dato-texto">Qué mide, de quién, dónde y cuándo. Quién lo publicó.</span>
+</div>
+
+<!-- Dos opciones frente a frente. data-tono: "favor" o "contra" -->
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Opción A</p>
+    <p class="prose-vs-sub">En cuatro palabras</p>
+    <ul>
+      <li data-tono="favor">Lo que gana</li>
+      <li data-tono="contra">Lo que pierde</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Opción B</p>
+    <p class="prose-vs-sub">En cuatro palabras</p>
+    <ul>
+      <li data-tono="favor">Lo que gana</li>
+      <li data-tono="contra">Lo que pierde</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Varias cosas con los mismos datos. Cuatro columnas como mucho -->
+<table class="prose-table">
+  <thead>
+    <tr><th>Qué</th><th>Cuánto</th><th>Qué significa para ti</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>…</td><td>…</td><td>…</td></tr>
+  </tbody>
+</table>
+
+<!-- Una historia con fechas (obligada en una lección de tipo «caso») -->
+<div class="prose-hitos">
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Marzo de 2023</span>
+    <p>Qué pasó y qué enseñó.</p>
+  </div>
+</div>
+
+<!-- Una comparación rápida de tamaños. Ancho = valor / valor más alto × 100 -->
+<div class="prose-chart">
+  <div class="prose-chart-title">Qué se compara, con su unidad</div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">Primero</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:100%"></div></div>
+    <span class="prose-chart-value">200 €</span>
+  </div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">Segundo</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:50%"></div></div>
+    <span class="prose-chart-value">100 €</span>
+  </div>
+</div>
+
+<!-- La fórmula o la regla que se queda -->
+<blockquote><strong>Precio × cantidad = lo que pagas</strong></blockquote>
+
+<!-- 5 · EL ERROR TÍPICO. Dónde se equivoca casi todo el mundo y cuánto cuesta. -->
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> qué se suele hacer, y qué pasa.</div>
+</div>
+
+<!-- 6 · COMPROBACIÓN. Lo recién explicado, en un caso nuevo. -->
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Un caso corto, con números, que obligue a usar lo explicado.",
+  "opciones": ["Una respuesta plausible", "La buena", "Otra", "Otra"],
+  "correcta": 1,
+  "explicacion": "Por qué, y qué falla en la opción que más engaña."
+}
+</script></div>
+
+<!-- 7 · EL EJERCICIO. En su pieza, y sin ningún bloque dentro.
+     En la última lección de un módulo es una parte de la pieza final y lo dice: «Tu plan, parte 2 de 5».
+     En un taller, el ejercicio sube al centro (parte 4), detrás del ejemplo ya relleno, y aquí no hay otro. -->
+<div class="prose-ejercicio">
+<h2>Ejercicio: el verbo de lo que va a hacer</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> tus datos, o los del ejemplo.</p>
+<ol class="prose-pasos">
+  <li><strong>Primer paso.</strong> Qué hace y dónde.</li>
+  <li><strong>Segundo paso.</strong> Qué apunta.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> lo que tiene en la mano al acabar, y para qué le sirve.</p>
+</div>
+
+<!-- Justo después del ejercicio, lo que lo recoge o lo corrige (nunca dentro):
+     · Si hay que ESCRIBIR algo que el curso VUELVE A USAR, un cuaderno por cada cosa. Se guarda solo y sale
+       en «Tu plan». Si la respuesta no se vuelve a usar, no lleva caja.
+       La clave es única en el curso y no se cambia nunca; el título se tiene que entender fuera de la lección;
+       "uso" le dice al alumno dónde va a releer lo que escribe, y esa lección se lo tiene que pedir de verdad.
+     · Si es una CUENTA, un bloque «pregunta»: la misma cuenta con otros datos, y el alumno elige el resultado. -->
+<div data-bloque="cuaderno"><script type="application/json">
+{
+  "clave": "mi-regla-de-compra",
+  "titulo": "La pregunta que el alumno contesta, entera.",
+  "uso": "Dónde lo va a releer: «Es la parte 2 de tu plan: la releerás en el módulo 5, antes de firmarlo».",
+  "ayuda": "Una pista corta: cuánto escribir, o con qué.",
+  "ejemplo": "Una respuesta de muestra, que se despliega. Opcional."
+}
+</script></div>
+
+<!-- 8 · ANTES DEL EXAMEN. Solo en la última lección de cada módulo.
+     En la última del CURSO siguen dos apartados: «Lo que creías al empezar» (el diagnóstico otra vez)
+     e «Y ahora qué» (cómo es el examen final y el curso que se recomienda después). -->
+<h2>Antes del examen</h2>
+
+<ol class="prose-pasos">
+  <li><strong>La idea de la lección 1</strong>, en una frase.</li>
+  <li><strong>La de la lección 2</strong>, en una frase.</li>
+</ol>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "titulo": "Repaso del módulo",
+  "afirmaciones": [
+    { "texto": "Una afirmación por cada lección del módulo.", "verdadero": true, "explicacion": "Por qué, y en qué lección se vio." }
+  ]
+}
+</script></div>
+
+<!-- 9 · QUÉDATE CON ESTO. Dos o tres frases: la idea, el dato y lo que hace mañana con ello. -->
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> …</div>
+</div>

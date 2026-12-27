@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import AulaShell from "@/components/aula/AulaShell";
 import Certificado from "@/components/aula/Certificado";
 import BotonImprimir from "@/components/aula/BotonImprimir";
+import BotonLinkedIn from "@/components/aula/BotonLinkedIn";
 import Tecla from "@/components/cuaderno/Tecla";
 import { exigirAula } from "../../contexto";
 import "@/components/vitrina-certificados.css";
@@ -39,6 +40,7 @@ export default async function CertificadoPage({ params }: Props) {
             <div className="dn-acciones">
               <BotonImprimir />
               <Tecla href={`/cursos/verificar/${cert.codigo}`} color="blanca">Página de verificación</Tecla>
+              <BotonLinkedIn curso={ctx.curso.curso.titulo} codigo={cert.codigo} fecha={cert.created_at} />
             </div>
           </header>
         </div>

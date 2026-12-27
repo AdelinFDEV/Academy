@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight, Award, CalendarCheck, Check, ChevronDown, Clock, Gauge, Lock, TrendingDown, TrendingUp } from "lucide-react";
+import { ArrowRight, Award, CalendarCheck, Check, ChevronDown, Clock, FileText, Gauge, Lock, TrendingDown, TrendingUp } from "lucide-react";
 import AulaShell from "@/components/aula/AulaShell";
 import BotonRehacer from "@/components/aula/BotonRehacer";
 import { FilasCierre, FilasModulo } from "@/components/aula/FilasModulo";
@@ -9,6 +9,7 @@ import Tecla from "@/components/cuaderno/Tecla";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
 import { exigirAula } from "../contexto";
 import { cursoPorSlug } from "@/lib/cursos";
+import { tienePlan } from "@/lib/cursos-cuaderno";
 import { PEGATINA_CURSO } from "@/lib/cursosPegatinas";
 import { cronograma, duracion, examenEnCurso, fechaLarga, fechaYHora, formatoNota, minutosTotales } from "@/lib/cursos-progreso";
 
@@ -26,7 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * si va por delante o por detrás y cuándo terminará a este paso), y debajo el
  * temario: una tarjeta por módulo, con su color según el estado (el que toca,
  * en el color del curso y abierto; los aprobados, en verde; los cerrados, en
- * gris), que se despliega para ver sus lecciones.
+ * gris), que se despliega para ver sus lecciones. En los cursos con cuadernos,
+ * encima del temario, la entrada a «Tu plan».
  *
  * El botón principal nunca lleva a un callejón: con un examen en curso, vuelve
  * a él; con uno suspendido y en espera, dice cuándo se puede repetir y lleva a
@@ -109,6 +111,11 @@ export default async function AulaCursoPage({ params }: Props) {
               boton: enEspera ? "Ver qué repasar" : "Continuar",
             }
           : null;
+
+  // «Tu plan»: solo en los cursos que llevan cuadernos. Se llama como la
+  // última lección, que es la que termina la pieza (CURSOS.md § 2).
+  const conPlan = await tienePlan(curso);
+  const pieza = [...curso.modulos].sort((a, b) => a.orden - b.orden).at(-1)?.lecciones.at(-1)?.titulo ?? "Tu plan";
 
   const examenesTotales = estado.modulos.length + 1;
   const examenesAprobados =
@@ -204,6 +211,18 @@ export default async function AulaCursoPage({ params }: Props) {
               ? "Cerrado mientras haces el examen: se vuelve a abrir en cuanto lo entregues."
               : <>Empezaste el {fechaLarga(new Date(datos.inscripcion.created_at))}. A tu ritmo, el plan termina el {fechaLarga(plan.finPlaneado)}.</>}
           </p>
+          {conPlan && enExamen === null && (
+            <div className="au-lec-fin au-plan-entrada">
+              <span className="au-lec-fin-icono" aria-hidden="true"><FileText size={26} strokeWidth={2.3} /></span>
+              <div className="au-lec-fin-texto">
+                <p className="au-sobre">Lo que te llevas hecho</p>
+                <p className="dn-h2">{pieza}</p>
+              </div>
+              <Tecla href={`/aula/${slug}/plan`} color="blanca">
+                Ver tu plan <ArrowRight size={18} strokeWidth={2.6} aria-hidden="true" />
+              </Tecla>
+            </div>
+          )}
           <div className="au-modulos">
             {estado.modulos.map((e) => {
               const { modulo, desbloqueado, hechas, examen } = e;

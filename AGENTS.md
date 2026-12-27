@@ -16,7 +16,8 @@ Todo lo demás vive en archivos que **se leen cuando tocan**. Es deliberado: un 
 | Una **guía** interactiva | `/admin/guias-instrucciones` |
 | **Revisar a fondo** una guía o un borrador antes de publicarlo | `/admin/guias-instrucciones` § «Revisar una guía a fondo»: el método de diez pasos, con Cardano de modelo |
 | **SEO** de cualquier página (guía, término, curso, ficha, hilo): cómo clasifica Google y el método | `/admin/seo-instrucciones` |
-| Un **curso de pago** nuevo, o tocar uno: temario, lecciones, exámenes, certificado, logro | [`CURSOS.md`](./CURSOS.md) — **entero, antes de empezar** |
+| Un **curso de pago** nuevo, o **mejorar uno que ya existe**: temario, lecciones, exámenes, portada, logro | [`CURSOS.md`](./CURSOS.md) — **entero, antes de empezar**. Su punto 2 es **el patrón** que siguen todos los cursos; después, seis fases con su puerta. Las plantillas, en `plantillas/cursos/`. Para uno que ya existe, su punto 10 |
+| Tocar el **código del aula**, de `/cursos`, de los exámenes o del certificado | [`AULA.md`](./AULA.md) · su § 10, el cuaderno donde escribe el alumno, «Tu plan» y las marcas de los bloques |
 | Un **término del diccionario**, corto o ampliado | [`PLANTILLA-DICCIONARIO.md`](./PLANTILLA-DICCIONARIO.md) |
 | La **auditoría SEO** de lo que acabas de montar | [`AUDITORIA-SEO.md`](./AUDITORIA-SEO.md) · ver el punto 2 |
 | Tocar el **limitador por IP**, el **bloqueo por país**, el middleware (`src/proxy.ts`) o **añadir un webhook** | [`SEGURIDAD-RATE-LIMIT.md`](./SEGURIDAD-RATE-LIMIT.md) |
@@ -78,7 +79,7 @@ Ninguno lo caza el compilador y todos se han roto, o han estado a punto, al meno
 
 | Regla | Detalle |
 |---|---|
-| **Publicar es un gesto del admin, desde `/admin/acciones`.** Una guía nueva se da de alta en `BORRADORES` (`src/lib/guides.ts`), **nunca directamente en `GUIDES`**: en `GUIDES`, desplegar la publica y no hay vuelta atrás. Un curso se sube con `"published": false`. Tú lo dejas construido y auditado; el botón lo pulsa él | `/admin/guias-instrucciones` |
+| **Publicar es un gesto del admin, desde `/admin/acciones`.** Una guía nueva se da de alta en `BORRADORES` (`src/lib/guides.ts`), **nunca directamente en `GUIDES`**: en `GUIDES`, desplegar la publica y no hay vuelta atrás. Un curso se sube como borrador: `subir-curso.mjs` nunca publica, y `"published": true` en su `curso.json` solo significa «está terminado». Tú lo dejas construido y auditado; el botón lo pulsa él | `/admin/guias-instrucciones` |
 | **SIEMPRE: toda palabra técnica, o que merezca explicarse, se define en el diccionario y se enlaza en su primera aparición**, en toda guía, curso o texto. Si no existe, **se crea en el momento y ya como ficha detallada** (Parte B de la plantilla: 1.200-1.600 palabras, sus cinco `<h2>`, FAQ, `seoTitle` y `seoDescription`; nunca la versión corta de 150-250, pedido por el admin el 10-11-2026), **sin esperar a que nadie lo pida**, y antes de publicar. Ante la duda, se crea. Es la que más se olvida, porque el texto «se entiende igual». El admin lo pidió expresamente el 08-11-2026 | [`PLANTILLA-DICCIONARIO.md`](./PLANTILLA-DICCIONARIO.md) |
 | **🔴 SIEMPRE: toda guía lleva capturas reales de sus fuentes clave** (el aviso oficial, el comunicado, el explorador, DefiLlama), sacadas con la skill [`capturas-guia`](./.claude/skills/capturas-guia/SKILL.md) y puestas con `<GuiaCaptura>`: **tres como mínimo**. Es una de las piezas principales de una guía, no un adorno. **Sin ellas, la guía no está terminada**, igual que sin portada del cuaderno. Se olvidó en cinco guías seguidas y el admin lo llamó «un fallo muy grave» (19-12-2026). `npm run check` lo vigila en toda guía auditada o publicada desde esa fecha | `/admin/guias-instrucciones` · skill `capturas-guia` |
 | **`term` no se cambia jamás**: es la clave de `saved_terms`, y tocarlo deja huérfanos los favoritos de todos los usuarios | [`PLANTILLA-DICCIONARIO.md`](./PLANTILLA-DICCIONARIO.md) |
@@ -124,15 +125,16 @@ Ninguno lo caza el compilador y todos se han roto, o han estado a punto, al meno
 
 ---
 
-## 4 · LOS TRES GUARDARRAÍLES
+## 4 · LOS CUATRO GUARDARRAÍLES
 
 ```bash
 npm run check && npx tsc --noEmit        # el código. Lo corre solo el hook de pre-push
 npm run check:seo -- guias/<slug> "<kw>" # la página servida. Fase 16 de la auditoría
 npm run check:glosario                   # el texto de las fichas ampliadas
+npm run check:curso -- <slug>            # un curso contra el patrón y las medidas de CURSOS.md. Sin slug, los mide todos
 ```
 
-Los tres salen con código 1 si algo falla, y dicen qué y dónde. **Solo el primero está en el hook**: los otros necesitan credenciales o el servidor levantado, y en CI no hay secretos.
+Los cuatro salen con código 1 si algo falla, y dicen qué y dónde. **Solo el primero está en el hook**: los otros necesitan credenciales o el servidor levantado, y en CI no hay secretos. La excepción es `check:curso`, que el primero pasa también a los cursos terminados (`"published": true`): un curso que incumple el listón no sale de la máquina.
 
 Dos advertencias que valen por todo lo demás:
 

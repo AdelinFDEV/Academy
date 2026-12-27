@@ -28,7 +28,7 @@
    amarillos que quedan son de ESTADO (hecho, fallado, examen) y valen igual
    en todos los cursos.
 
-   ── Reglas que no se rompen (CURSOS.md § 14) ──────────────────────────────
+   ── Reglas que no se rompen (AULA.md § 7) ────────────────────────────────
    Nada se queda anclado al bajar. Se anima solo con transform/opacity
    (translate, rotate, scale) y todo movimiento está en la lista de «reducir
    movimiento» del final. Un estado nunca se dice solo con color: lleva icono
@@ -381,9 +381,23 @@ a.au-fila:hover .au-fila-titulo { text-decoration: underline; text-decoration-th
 .au-texto .prose-pasos li { position: relative; margin: 0; padding: 0.95rem 1.2rem 0.95rem 3.9rem; border-radius: 18px; background: var(--au-tinte); color: #1d1b33; font-size: 1.1rem; line-height: 1.55; counter-increment: au-paso; }
 .au-texto .prose-pasos li::before { content: counter(au-paso); position: absolute; top: 0.85rem; left: 1rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--au-curso); color: #1d1b33; font: 800 1.05rem/1 var(--letra-titular); }
 
+/* El ejercicio: una ficha de trabajo. Cabecera del color del curso con su
+   lápiz, cuerpo blanco y, al pie, sobre el tinte, lo que el alumno se lleva.
+   Es la única pieza con el marco entero del color del curso: se ve de lejos
+   dónde hay que ponerse a hacer algo. Dentro solo hay texto, listas y pasos
+   (CURSOS.md § 2); el bloque que la corrige o la recoge va justo después. */
+.au-texto .prose-ejercicio { --ej: clamp(1.1rem, 3vw, 1.6rem); margin: 2.6rem 0; overflow: hidden; border: 3px solid var(--au-curso); border-radius: 26px; background: #fff; }
+.au-texto .prose-ejercicio > * { margin-inline: var(--ej); }
+.au-texto .prose-ejercicio > h2 { margin: 0 0 1.25rem; padding: 1.1rem var(--ej) 1.15rem calc(var(--ej) + 3.3rem); background: var(--au-curso); font-size: 1.5rem; line-height: 1.16; }
+.au-texto .prose-ejercicio > h2::before { top: 50%; left: var(--ej); width: 2.5rem; height: 2.5rem; translate: 0 -50%; border-radius: 12px; background: #1d1b33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E") center / 56% no-repeat; }
+.au-texto .prose-ejercicio > h2 + p { color: #4b4766; font-size: 1.04rem; }
+.au-texto .prose-ejercicio .prose-pasos { margin-block: 1.2rem; }
+.au-texto .prose-ejercicio > :last-child { margin: 1.4rem 0 0; padding: 1.05rem var(--ej) 1.15rem; background: var(--au-tinte); color: #1d1b33; }
+
 /* ══ LOS BLOQUES ══ Lo que se toca, en una caja del tinte del curso, con la
    pastilla de su familia: comprobar (tinta), practicar (amarillo), calcular (el
-   color del curso). El gráfico, que solo se mira, en una tarjeta blanca. */
+   color del curso), escribir (blanca). El gráfico, que solo se mira, en una
+   tarjeta blanca. */
 .au-bloque { container-type: inline-size; margin: 2.4rem 0; padding: clamp(1.2rem, 3vw, 1.8rem); border: 2px solid var(--au-tinte-2); border-radius: 26px; background: var(--au-tinte); color: #1d1b33; font-size: 1.05rem; line-height: 1.5; }
 .au-bloque--grafico { background: #fff; }
 .au-bloque-cab { margin-bottom: 1.2rem; }
@@ -391,6 +405,14 @@ a.au-fila:hover .au-fila-titulo { text-decoration: underline; text-decoration-th
 .au-bloque--juego .au-bloque-tipo { background: var(--amarillo); color: #1d1b33; }
 .au-bloque--calculadora .au-bloque-tipo { background: var(--au-curso); color: #1d1b33; }
 .au-bloque--grafico .au-bloque-tipo { background: var(--au-tinte); color: #1d1b33; }
+.au-bloque--cuaderno .au-bloque-tipo { background: #fff; color: #1d1b33; }
+/* El bloque que abre la lección preguntando por una anterior, y el de las
+   creencias del primer día: su pastilla, en el tono oscuro del curso, y al lado
+   la lección de la que sale la pregunta. */
+.au-bloque:is(.is-repaso, .is-diagnostico) .au-bloque-tipo { background: var(--au-c); color: #fff; }
+.au-bloque-de { display: inline-block; margin: 0 0 0.75rem 0.55rem; color: #4b4766; font-size: 0.98rem; line-height: 1.3; vertical-align: top; padding-top: 0.28rem; }
+.au-bloque-de a { color: #1d1b33; font-weight: 800; text-decoration: underline; text-decoration-color: var(--au-c); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.au-bloque-de a:hover { color: var(--au-c); }
 .au-bloque-titulo { margin: 0; font-family: var(--letra-titular); font-size: 1.4rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; text-wrap: balance; }
 .au-bloque--grafico .au-bloque-titulo { font-size: 1.25rem; }
 .au-bloque-sub { margin: 0.4rem 0 0; color: #4b4766; text-wrap: pretty; }
@@ -425,6 +447,26 @@ a.au-fila:hover .au-fila-titulo { text-decoration: underline; text-decoration-th
 .au-correccion-titulo { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; }
 .au-correccion.is-buena .au-correccion-titulo { color: var(--au-verde); }
 .au-correccion.is-mala .au-correccion-titulo { color: var(--au-coral); }
+
+/* El cuaderno: la caja donde se escribe la respuesta de un ejercicio. Blanca
+   sobre el tinte, como una hoja; crece con el texto donde el navegador lo sabe
+   hacer (`field-sizing`) y, donde no, se estira a mano. */
+.au-cuaderno-caja { display: block; width: 100%; min-height: 9rem; padding: 1rem 1.15rem; border: 2px solid var(--au-tinte-2); border-radius: 16px; background: #fff; color: #1d1b33; font: inherit; font-size: 1.08rem; line-height: 1.6; resize: vertical; field-sizing: content; }
+/* Para qué se escribe: lo primero que se lee, antes de la caja. */
+.au-cuaderno-uso { display: flex; align-items: flex-start; gap: 0.6rem; margin: 0 0 1rem; padding: 0.75rem 1rem; border-radius: 14px; background: var(--au-tinte-2); color: #1d1b33; font-size: 1.02rem; line-height: 1.45; text-wrap: pretty; }
+.au-cuaderno-uso svg { flex: none; margin-top: 0.18rem; }
+.au-cuaderno-caja::placeholder { color: #6b6785; }
+.au-cuaderno-caja:focus-visible { border-color: var(--au-c); outline: 3px solid var(--au-c); outline-offset: 2px; }
+.au-cuaderno-caja:disabled { background: #f3f1fa; }
+.au-cuaderno-pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1.2rem; margin-top: 0.65rem; color: #4b4766; font-size: 0.98rem; }
+.au-cuaderno-pie p { margin: 0; }
+.au-cuaderno-estado { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; }
+.au-cuaderno-estado.is-guardado { color: var(--au-verde); }
+.au-cuaderno-estado.is-error { color: var(--au-coral); }
+.au-cuaderno-ejemplo { margin-top: 1rem; border-radius: 16px; background: #fff; }
+.au-cuaderno-ejemplo summary { display: flex; align-items: center; min-height: 48px; padding: 0.6rem 1.15rem; font-weight: 800; cursor: pointer; }
+.au-cuaderno-ejemplo summary:focus-visible { outline: 3px solid var(--au-c); outline-offset: 2px; border-radius: 16px; }
+.au-cuaderno-ejemplo p { margin: 0; padding: 0 1.15rem 1.05rem; color: #38345c; white-space: pre-line; }
 
 /* ── Verdadero o falso ── */
 .au-vf-num { margin: 0 0 0.3rem; color: #4b4766; }
@@ -587,6 +629,37 @@ a.au-fila:hover .au-fila-titulo { text-decoration: underline; text-decoration-th
 }
 
 /* ══ EL MÓVIL ══ */
+/* ══ «TU PLAN» (/aula/<curso>/plan) ══ Lo que el alumno ha escrito en los
+   cuadernos del curso, junto y en el orden del temario: la pieza que se lleva
+   hecha. Una hoja blanca sobre la franja del curso, que es también lo que se
+   imprime. En la portada del aula, su entrada: `.au-plan-entrada`. */
+.au-plan-entrada { margin: 0 0 1.6rem; }
+.au-plan-hoja { max-width: 50rem; margin: 0 auto; padding: clamp(1.3rem, 4vw, 2.7rem); border-radius: 28px; background: #fff; color: #1d1b33; }
+/* La cabecera de la hoja es para el papel: en pantalla ya lo dice la franja de arriba. */
+.au-plan-cab { display: none; margin-bottom: 1.9rem; padding-bottom: 1.5rem; border-bottom: 6px solid var(--au-curso); }
+.au-plan-hoja > section:first-of-type .au-plan-modulo { margin-top: 0; }
+.au-plan-titulo { margin: 0; font-family: var(--letra-titular); font-size: clamp(1.9rem, 5vw, 2.7rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.045em; text-wrap: balance; }
+.au-plan-de { margin: 0.6rem 0 0; color: #4b4766; font-size: 1.05rem; }
+.au-plan-modulo { margin: 2.2rem 0 1rem; font-family: var(--letra-titular); font-size: 1.3rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
+.au-plan-modulo span { display: inline-block; margin-right: 0.6rem; padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--au-curso); font-family: var(--letra-texto, inherit); font-size: 0.92rem; letter-spacing: 0; vertical-align: 0.12em; }
+.au-plan-parte { margin-bottom: 1.6rem; break-inside: avoid; }
+.au-plan-pregunta { margin: 0 0 0.6rem; font-size: 1.14rem; font-weight: 800; line-height: 1.35; text-wrap: pretty; }
+.au-plan-texto { margin: 0; padding: 1rem 1.2rem 1.05rem; border-radius: 16px; background: var(--au-tinte); font-size: 1.08rem; line-height: 1.6; white-space: pre-line; overflow-wrap: break-word; }
+.au-plan-vacia { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem 1.2rem; margin: 0; padding: 0.9rem 1.2rem; border-radius: 16px; background: #f3f1fa; color: #4b4766; }
+.au-plan-donde { margin: 0.5rem 0 0; color: #4b4766; font-size: 0.98rem; }
+.au-plan-donde a { color: #1d1b33; font-weight: 800; text-decoration: underline; text-decoration-color: var(--au-c); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.au-plan-queda { margin: 2rem 0 0; padding: 1rem 1.2rem; border-radius: 16px; background: var(--au-tinte); font-weight: 700; }
+
+@media print {
+  body:has(.au-plan-hoja) :not(.au-plan-hoja, .au-plan-hoja *, :has(.au-plan-hoja)) { display: none !important; }
+  :is(html, body):has(.au-plan-hoja), body :has(.au-plan-hoja) { display: block !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; transform: none !important; zoom: 1 !important; }
+  body .au-plan-hoja { max-width: none; padding: 0; border-radius: 0; }
+  body .au-plan-cab { display: block !important; }
+  .au-plan-hoja :is(.au-plan-cab, .au-plan-modulo span, .au-plan-texto, .au-plan-queda) { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  /* En papel no hay a dónde ir: ni enlaces a las lecciones ni lo que falta por escribir. */
+  .au-plan-hoja :is(.au-plan-donde, .au-plan-vacia .tecla) { display: none !important; }
+}
+
 @media (max-width: 719px) {
   .au-barra { gap: 0.3rem; padding-inline: 0.6rem; }
   .au-solo-ancho, .au-barra-avance, .au-barra-admin, .au-barra-examen { display: none; }
@@ -649,6 +722,12 @@ a.au-fila:hover .au-fila-titulo { text-decoration: underline; text-decoration-th
   .au-texto .prose-chart-label { grid-area: etiqueta; }
   .au-texto .prose-chart-value { grid-area: cifra; }
   .au-texto .prose-chart-track { grid-area: barra; }
+
+  .au-texto .prose-ejercicio { margin-inline: -8px; border-radius: 20px; }
+  .au-texto .prose-ejercicio > h2 { margin-top: 0; padding-left: calc(var(--ej) + 2.9rem); font-size: 1.3rem; }
+  .au-texto .prose-ejercicio > h2::before { width: 2.2rem; height: 2.2rem; border-radius: 10px; }
+  .au-bloque-de { display: block; margin-left: 0; padding-top: 0; }
+  .au-plan-hoja { border-radius: 22px; }
 
   /* La caja de un bloque se acerca a los bordes: dentro hace falta el sitio. */
   .au-bloque { margin-inline: -8px; padding: 1.15rem 1rem; border-radius: 20px; }
