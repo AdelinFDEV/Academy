@@ -236,6 +236,8 @@ export default async function AnaliticaPage({ searchParams }: { searchParams: Pr
       <Bloque lila titulo="Tráfico" ayuda="Cuánta gente llega, y si va a más.">
         <div className="dn-hoja">
           <dl className="dn-cifras">
+          <Kpi titulo="Usuarios registrados" valor={num(a.totalUsuarios)} nota={`+${num(a.registros.ahora)} en el periodo`} />
+          <Kpi titulo="Usuarios Premium" valor={num(a.premium.activos)} nota={`+${num(a.altas.ahora)} en el periodo`} />
           <Kpi titulo="Visitantes al día" valor={dec(mediaDia.ahora)} c={mediaDia} nota="de media" />
           <Kpi titulo="Visitas" valor={num(a.visitas.ahora)} c={a.visitas} nota="personas por día" />
           <Kpi titulo="Páginas vistas" valor={num(a.vistas.ahora)} c={a.vistas} />
