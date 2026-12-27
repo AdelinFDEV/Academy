@@ -1,5 +1,6 @@
 import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import type { Metadata } from "next";
+import Link from "next/link";
 import GuiaIndice from "@/components/GuiaIndice";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import { createClient } from "@/lib/supabase/server";
@@ -294,7 +295,8 @@ export default async function HyperliquidPage() {
               Desde entonces se ha consolidado como el <strong>mayor DEX de perpetuos por volumen</strong>,
               capturando una porción enorme del trading descentralizado de derivados. En 2025 amplió su
               alcance con el lanzamiento de <strong>HyperEVM</strong>, abriendo la puerta a un ecosistema de
-              aplicaciones DeFi construidas sobre su liquidez.
+              aplicaciones DeFi construidas sobre su liquidez. Entre sus rivales está{" "}
+              <Link href="/guias/lighter">Lighter</Link>, que no cobra comisión al particular.
             </p>
           </div>
 

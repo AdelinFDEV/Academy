@@ -223,7 +223,7 @@ export default async function QueEsLaBlockchainPage() {
               El dinero siempre ha dependido de un intermediario de confianza: el orfebre que guardaba el oro, el banco que anotaba el depósito, el banco central que garantizaba el billete. <strong>El problema no era técnico — era la confianza.</strong> ¿Quién certifica que el registro es verdadero?
             </p>
             <p>
-              En 2008, en pleno colapso financiero global, un mensaje apareció en una lista de correo de criptografía. Lo firmaba alguien llamado Satoshi Nakamoto. La propuesta era radical: un sistema de efectivo electrónico entre pares que funcionara sin ninguna institución de confianza. El mecanismo que lo hacía posible se llamaba blockchain.
+              En 2008, en pleno colapso financiero global, un mensaje apareció en una lista de correo de criptografía. Lo firmaba alguien llamado Satoshi Nakamoto. La propuesta era radical: un sistema de efectivo electrónico entre pares que funcionara sin ninguna institución de confianza. Aquel sistema era <Link href="/guias/bitcoin">Bitcoin</Link>, y el mecanismo que lo hacía posible se llamaba blockchain.
             </p>
           </div>
 

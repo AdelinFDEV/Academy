@@ -53,6 +53,14 @@ export const metadata: Metadata = {
     description:
       "Su inflación real, por qué se mina junto a Litecoin, quién guarda los DOGE, qué hizo Elon Musk con el precio y la cuenta del euro. Con quiz.",
     type: "article",
+    images: [{ url: "/guias/dogecoin-cuaderno.webp", width: 1600, height: 845, alt: "Portada de la guía: ¿Qué es Dogecoin?" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Qué es Dogecoin (DOGE): la broma de 2013, medida por dentro",
+    description:
+      "Su inflación real, por qué se mina junto a Litecoin, quién guarda los DOGE, qué hizo Elon Musk con el precio y la cuenta del euro. Con quiz.",
+    images: ["/guias/dogecoin-cuaderno.webp"],
   },
 };
 
@@ -186,7 +194,7 @@ export default async function DogecoinPage() {
       >
         <div className="gbc-body">
           <p>
-            Dogecoin funciona como Bitcoin: hay <Termino slug="minero">mineros</Termino> que compiten por escribir cada
+            Dogecoin funciona como <Link href="/guias/bitcoin">Bitcoin</Link>: hay <Termino slug="minero">mineros</Termino> que compiten por escribir cada
             bloque, un sistema llamado <Termino slug="prueba-de-trabajo">prueba de trabajo</Termino>. Cambian tres
             cosas: el ritmo, la recompensa y el <Termino slug="algoritmo-de-minado">algoritmo</Termino>, que es Scrypt,
             el mismo de <Link href="/guias/litecoin">Litecoin</Link>.
@@ -409,7 +417,7 @@ export default async function DogecoinPage() {
             diciembre un acreedor le reclamó 5,8 millones de dólares por impago.
           </p>
           <p>
-            Otra empresa, CleanCore, se presentaba como la tesorería oficial de Dogecoin. En julio de 2026 vendió casi
+            Otra empresa, CleanCore, se presentaba como la <Termino slug="tesoreria">tesorería</Termino> oficial de Dogecoin. En julio de 2026 vendió casi
             todos sus DOGE. <strong>A la red no le pasó nada:</strong> siguió sacando un bloque por minuto. Dogecoin
             no pertenece a ninguna de ellas, y por eso la palabra «oficial» no garantiza nada.
           </p>

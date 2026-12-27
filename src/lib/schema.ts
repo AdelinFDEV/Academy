@@ -85,6 +85,8 @@ export function guideSchema(guia: {
   description: string;
   /** La guía tiene su propio `opengraph-image.tsx`; si no, la genérica del sitio. */
   imagenPropia?: boolean;
+  /** Su portada, en `public/`: es la imagen que la representa. */
+  portada?: string;
 }): JsonLdNode {
   const url = `${SITE_URL}/guias/${guia.slug}`;
   return {
@@ -92,7 +94,9 @@ export function guideSchema(guia: {
     "@id": `${url}#article`,
     headline: guia.title,
     description: guia.description,
-    image: guia.imagenPropia ? `${url}/opengraph-image` : `${SITE_URL}/opengraph-image`,
+    image: guia.portada
+      ? `${SITE_URL}${guia.portada}`
+      : guia.imagenPropia ? `${url}/opengraph-image` : `${SITE_URL}/opengraph-image`,
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     isPartOf: { "@id": WEBSITE_ID },

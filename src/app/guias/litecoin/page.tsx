@@ -158,7 +158,7 @@ export default async function LitecoinPage() {
             enviar dinero a cualquiera sin pasar por un banco.
           </p>
           <p>
-            La creó Charlie Lee, entonces ingeniero de Google, en octubre de 2011. Tomó el programa de Bitcoin,
+            La creó Charlie Lee, entonces ingeniero de Google, en octubre de 2011. Tomó el programa de <Link href="/guias/bitcoin">Bitcoin</Link>,
             que es de <Termino slug="codigo-abierto">código abierto</Termino>, y lo modificó. Lo resumió con una
             imagen que aún se repite: <strong>si Bitcoin es el oro digital, Litecoin quiere ser la plata.</strong> Más
             abundante, más rápida de mover y pensada para el gasto diario.
@@ -345,7 +345,7 @@ export default async function LitecoinPage() {
             por segundo. Casi todo sale de granjas profesionales.
           </p>
           <p>
-            Desde septiembre de 2014, Dogecoin admite la <Termino slug="mineria-fusionada">minería
+            Desde septiembre de 2014, <Link href="/guias/dogecoin">Dogecoin</Link> admite la <Termino slug="mineria-fusionada">minería
             fusionada</Termino> con Litecoin. Las dos usan Scrypt, así que{" "}
             un minero protege ambas redes con el mismo trabajo y cobra los dos premios. Lo
             que casi nadie cuenta es cómo se reparten:

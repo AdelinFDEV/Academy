@@ -56,6 +56,14 @@ export const metadata: Metadata = {
     description:
       "Cuánto pagas aunque la comisión sea cero, qué demuestran sus pruebas, quién puede cambiar el contrato y cuántos LIT van a salir. Con calculadora y quiz.",
     type: "article",
+    images: [{ url: "/guias/lighter-cuaderno.webp", width: 1600, height: 845, alt: "Portada de la guía: ¿Qué es Lighter?" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Qué es Lighter (LIT): la plataforma de perpetuos sin comisión",
+    description:
+      "Cuánto pagas aunque la comisión sea cero, qué demuestran sus pruebas, quién puede cambiar el contrato y cuántos LIT van a salir. Con calculadora y quiz.",
+    images: ["/guias/lighter-cuaderno.webp"],
   },
 };
 
@@ -78,8 +86,8 @@ const SECCIONES = [
 const PRUEBAS = [
   { marca: "Sí", titulo: "El orden de las órdenes", texto: "Se casan por precio y, a igual precio, por orden de llegada. La prueba demuestra que se cumplió." },
   { marca: "Sí", titulo: "Las liquidaciones", texto: "Solo se puede cerrar a la fuerza una posición que incumple las reglas. También queda demostrado." },
-  { marca: "No", titulo: "El precio de referencia", texto: "Llega de fuera y el contrato no comprueba sus firmas. Hay que fiarse de quien lo introduce." },
-  { marca: "No", titulo: "El turno de llegada", texto: "Un único operador recibe las órdenes. Según ETHBEAT, podría adelantarse a las tuyas." },
+  { marca: "No", titulo: "El precio de referencia", texto: <><Termino slug="oraculo">Llega de fuera</Termino> y el contrato no comprueba sus firmas. Hay que fiarse de quien lo introduce.</> },
+  { marca: "No", titulo: "El turno de llegada", texto: <><Termino slug="secuenciador">Un único operador</Termino> recibe las órdenes. Según ETHBEAT, podría adelantarse a las tuyas.</> },
 ];
 
 /** Millones de dólares al día, de media. `ancho`: cifra / 9.763 × 100. */
@@ -128,7 +136,7 @@ export default async function LighterPage() {
           <p>
             Lighter es un <Termino slug="dex">DEX</Termino>: operas conectando tu <Termino slug="wallet">cartera</Termino>, sin dejar tu dinero en la cuenta
             de una empresa. Su producto principal son los <Termino slug="contrato-perpetuo">contratos perpetuos</Termino>. Con
-            ellos no compras Bitcoin: apuestas a que su precio subirá o bajará, sin fecha de fin. También hay perpetuos sobre
+            ellos no compras <Link href="/guias/bitcoin">Bitcoin</Link>: apuestas a que su precio subirá o bajará, sin fecha de fin. También hay perpetuos sobre
             acciones, divisas y materias primas.
           </p>
           <p>
@@ -591,7 +599,7 @@ export default async function LighterPage() {
           <h3 className="gbc-sub">Lo que se le ha acusado</h3>
           <p>
             A principios de enero de 2026, un analista señaló que cinco carteras relacionadas habían recibido unos 10 millones
-            de LIT del airdrop, y parte se vendió. Novakovski respondió que eran de un proveedor de liquidez externo, con un
+            de LIT del airdrop, y parte se vendió. Novakovski respondió que eran de un proveedor de <Termino slug="liquidez">liquidez</Termino> externo, con un
             acuerdo de 2024 y sin relación con el equipo. <strong>No hemos encontrado una comprobación independiente</strong>,
             ni a favor ni en contra.
           </p>

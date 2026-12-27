@@ -279,7 +279,7 @@ export default async function ComputacionCuanticaBitcoinPage() {
       >
         <div className="gbc-body">
           <p>
-            Bitcoin no usa RSA. Se apoya en dos piezas distintas, y{" "}
+            <Link href="/guias/bitcoin">Bitcoin</Link> no usa RSA. Se apoya en dos piezas distintas, y{" "}
             <strong>la computación cuántica solo amenaza de verdad a una de ellas</strong>.
             Por eso un titular de «han roto RSA» no es un titular sobre Bitcoin.
           </p>

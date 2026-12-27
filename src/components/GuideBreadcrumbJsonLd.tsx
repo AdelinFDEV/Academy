@@ -51,6 +51,7 @@ export default async function GuideBreadcrumbJsonLd({ slug }: { slug: string }) 
           title: guia.title,
           description: guia.description,
           imagenPropia: guia.imagenPropia,
+          portada: guia.portada,
         }),
         breadcrumbSchema([
           { name: "Inicio", path: "/" },

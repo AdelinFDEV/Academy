@@ -124,7 +124,7 @@ export default async function BitcoinCashPage() {
             separación se le llama <Termino slug="hard-fork">hard fork</Termino>, o división.
           </p>
           <p>
-            <strong>Su diferencia de fondo es el tamaño del bloque.</strong> Bitcoin mantuvo un límite pequeño y
+            <strong>Su diferencia de fondo es el tamaño del bloque.</strong> <Link href="/guias/bitcoin">Bitcoin</Link> mantuvo un límite pequeño y
             confió en otras capas para crecer. Bitcoin Cash eligió bloques mucho mayores: hoy, como mínimo, de 32 MB,
             y con un límite que se ajusta solo si la demanda sube.
           </p>

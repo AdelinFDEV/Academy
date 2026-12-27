@@ -107,7 +107,7 @@ export default async function EthereumPage() {
               diferencia está en lo que se puede apuntar en él.
             </p>
             <p>
-              En Bitcoin se apuntan pagos: «Ana envía 0,1 a Luis». En Ethereum se apuntan también{" "}
+              En <Link href="/guias/bitcoin">Bitcoin</Link> se apuntan pagos: «Ana envía 0,1 a Luis». En Ethereum se apuntan también{" "}
               <strong> programas</strong>, y la red los ejecuta. Por eso se le suele llamar «el ordenador mundial»:
               un ordenador lento y caro comparado con el tuyo, pero que nadie puede apagar ni trampear.
             </p>

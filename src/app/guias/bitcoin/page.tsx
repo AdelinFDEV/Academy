@@ -53,6 +53,14 @@ export const metadata: Metadata = {
     description:
       "Un pago paso a paso, quién vigila la red, los 21 millones, las cinco grandes caídas con un simulador y lo que tributa en España. Con quiz.",
     type: "article",
+    images: [{ url: "/guias/bitcoin-cuaderno.webp", width: 1600, height: 845, alt: "Portada de la guía: ¿Qué es Bitcoin?" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Qué es Bitcoin y cómo funciona, explicado desde cero",
+    description:
+      "Un pago paso a paso, quién vigila la red, los 21 millones, las cinco grandes caídas con un simulador y lo que tributa en España. Con quiz.",
+    images: ["/guias/bitcoin-cuaderno.webp"],
   },
 };
 
@@ -147,7 +155,7 @@ export default async function BitcoinPage() {
             <thead><tr><th>Bitcoin en cifras</th><th>27 de diciembre de 2026</th></tr></thead>
             <tbody>
               <tr><td><strong>Precio de 1 bitcoin</strong></td><td>45.870 euros (49.185 dólares)</td></tr>
-              <tr><td><strong><Termino slug="market-cap">Valor de todos juntos</Termino></strong></td><td>Unos 923.700 millones de euros: la primera criptomoneda, con más de la mitad del mercado</td></tr>
+              <tr><td><strong><Termino slug="market-cap">Valor de todos juntos</Termino></strong></td><td>Unos 923.700 millones de euros: la primera criptomoneda, con <Termino slug="dominancia-de-bitcoin">más de la mitad del mercado</Termino></td></tr>
               <tr><td><strong><Termino slug="ath">Máximo histórico</Termino></strong></td><td>107.662 euros, el 6 de octubre de 2025: hoy está <strong>un 57 %</strong> por debajo</td></tr>
               <tr><td><strong>Bitcoin que ya existen</strong></td><td>20,13 millones de 21: el 95,9 %</td></tr>
             </tbody>
