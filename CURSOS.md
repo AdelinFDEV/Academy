@@ -96,7 +96,7 @@ No hay que tocar CSS para cambiar de paleta: basta con el `color`.
 - Que **no se parezca** a la de ningún curso del registro de abajo. Busca otra familia (si ya hay un turquesa, no otro verde azulado).
 - Que **case con el tema** (verde azulado de calma para psicología, dorado para fiscalidad…).
 - Que se lea bien sobre el azul noche de la web: tonos medios y luminosos (luminosidad media-alta), nunca colores muy oscuros.
-- **El texto que va ENCIMA del color del curso (botones rellenos, etiquetas) es siempre oscuro (`#0a1628`), nunca blanco**: sobre un tono claro como el turquesa, el blanco no se lee. Revisa cada botón nuevo con este criterio (pasó con el popup del diccionario el 08-11-2026).
+- **El texto que va ENCIMA del color del curso (botones rellenos, etiquetas) es siempre tinta oscura (`#1d1b33`), nunca blanco**: sobre un tono claro como el turquesa, el blanco no se lee. Revisa cada botón nuevo con este criterio (pasó con el popup del diccionario el 08-11-2026).
 - **No uses el dorado `#e6b455`** para un curso nuevo: es el acento de la casa y ya lo tiene el de fiscalidad.
 - Propónla en el informe y que el admin la apruebe.
 
@@ -275,6 +275,8 @@ El catálogo vive en `src/components/aula/Bloque.tsx` (una sola lista) y en `BLO
 - El examen de un módulo se abre al completar **todas** sus lecciones.
 - El módulo siguiente se abre al **aprobar** ese examen con `nota_minima` (5).
 - Suspender obliga a esperar **24 horas** antes de repetir.
+- **Con un examen empezado, el temario se cierra** (27-12-2026, pedido por el admin): hasta entregarlo no se abre ninguna lección, ni por la URL (`examenEnCurso`). No hay límite de tiempo. Vale también para el admin, para que vea lo mismo que el alumno.
+- **Lo contestado y la corrección no se pierden** (27-12-2026). Mientras el examen está abierto, las respuestas se guardan en el navegador y en el servidor (`/api/cursos/examen/borrador`, en `curso_intentos.respuestas`), así que se puede seguir desde otro dispositivo. Una vez entregado, su página enseña siempre la corrección guardada (`correccionGuardada`): con un suspenso, qué lecciones repasar; con un aprobado, las explicaciones.
 - El examen final se abre con todos los módulos aprobados, y se aprueba con **5** (`NOTA_MINIMA_FINAL`).
 - Nota de 0 a 10: cada acierto suma 1 y **cada fallo resta 1/(opciones − 1)**. Contestar al azar da de media 0.
 - **Certificado = 40 % media de los módulos + 60 % examen final.**
@@ -389,7 +391,10 @@ node --env-file=.env.local scripts/subir-curso.mjs <slug>            # comprueba
 
 - [ ] Una cuenta gratuita ve la ficha y el temario, pero el aula la manda a la ficha.
 - [ ] El desbloqueo: el módulo siguiente no se abre hasta aprobar; probar la URL directa a una lección bloqueada.
-- [ ] Un examen suspendido obliga a esperar 24 h; uno aprobado guarda la nota que se enseña.
+- [ ] Un examen suspendido obliga a esperar 24 h; uno aprobado guarda la nota que se enseña. En los dos casos, al recargar sigue ahí la corrección.
+- [ ] Con un examen empezado, el botón «Temario» lleva candado y ninguna lección se abre, tampoco por su URL; al entregar, vuelve a abrirse.
+- [ ] Un examen a medias se retoma en la misma pregunta y con las mismas respuestas, también desde otro navegador.
+- [ ] Nada lleva a un callejón: saltarse una lección, abrir un examen bloqueado o una lección de un módulo cerrado ofrecen siempre lo que falta, con su enlace.
 - [ ] Todos los bloques se ven bien en móvil y escritorio.
 - [ ] El certificado se emite al aprobar el final, con la nota correcta, la paleta del curso y su página de verificación.
 - [ ] El certificado aparece en la vitrina y se descarga en PDF; el logro sale en «Cursos».
@@ -425,28 +430,34 @@ Todo sale solo de Supabase al publicarlo; no hay que tocar estas páginas:
 
 ## 14 · La plantilla visual del aula
 
-**Todos los cursos se ven igual por dentro, y un curso nuevo no trae ni una línea de CSS.** El aula es una plantilla (rehecha el 12-11-2026, a petición del admin, que pidió que los cursos futuros la usen): el curso pone el contenido y su `color`, y la plantilla pone todo lo demás. Vive en `src/app/aula/aula.css` y en `src/components/aula/`.
+**Todos los cursos usan la misma plantilla, y un curso nuevo no trae ni una línea de CSS ni de código.** El curso pone el contenido, su `color` y su pegatina; la plantilla pone todo lo demás. Vive en tres sitios y en ninguno más: las cuatro páginas de `src/app/aula/`, las piezas de `src/components/aula/` y la hoja `src/app/aula/aula.css`. **Lo que se cambie ahí cambia en todos los cursos a la vez.**
 
-**Lo que el alumno ve, de arriba abajo:**
+Rehecha el 27-12-2026: el admin vio el aula anterior «blanca y sosa», con los ocho cursos idénticos. Desde entonces **el color del curso lleva la pantalla**, y cada curso se distingue de los demás sin hacer nada.
+
+**Lo que el alumno ve:**
 
 | Pieza | Qué hace | Dónde |
 |---|---|---|
-| Barra superior | «Salir», el curso (lleva a su portada), una barra con el porcentaje, el botón «Temario» y los sonidos | `AulaShell.tsx` |
-| Temario | Módulos con sus lecciones y su examen en filas: hecha, actual, disponible o con candado. En la portada va entero; en las lecciones, en un panel que se abre desde la barra o con la tecla T y se cierra con Escape | `FilasModulo.tsx`, `TemarioAula.tsx` |
-| Portada del aula | **El siguiente paso como botón principal**, el porcentaje completado, cuatro cifras y el temario con las fechas previstas | `aula/[curso]/page.tsx` |
-| Lección | Módulo y título, minutos y revisión, **las lecciones del módulo** (y el examen al final) y, al acabar, qué viene después | `aula/[curso]/[leccion]/page.tsx` |
-| Bloques | Una tarjeta común (`Marco`) con su etiqueta y un color por familia: comprobar, minijuego, calculadora, gráfico | `bloques/comun.tsx` |
-| Examen | Tres cifras antes de empezar (preguntas, nota de corte, espera), barra de contestadas, una pregunta por pantalla en su tarjeta, y el resultado con la corrección | `Examen.tsx` |
+| Barra superior | «Salir», el curso (lleva a su portada), el porcentaje, «Seguir donde lo dejé», el botón «Temario» y los sonidos. Con un examen en curso: la pastilla «Examen en curso» y el temario con candado | `AulaShell.tsx`, `TemarioCerrado.tsx` |
+| Elegir ritmo | La bienvenida, con la pegatina del curso, y cuatro tarjetas de colores, cada una con su icono | `aula/[curso]/page.tsx`, `RitmoSelector.tsx` |
+| Portada del aula | **El siguiente paso como botón principal**, la tarjeta del avance en el color del curso con su pegatina, cuatro fichas del plan y el temario: **una tarjeta por módulo**, plegable, con el color de su estado | `aula/[curso]/page.tsx` |
+| Temario | Las filas de cada módulo: hecha, la que toca, disponible o con candado. En las lecciones, en un panel que se abre desde la barra o con la tecla T | `FilasModulo.tsx`, `TemarioAula.tsx` |
+| Lección | Módulo y título, sus datos en pastillas, **las lecciones del módulo** y, al acabar, la tarjeta de lo que viene y las paradas del módulo. Vuelve al punto donde se dejó de leer | `aula/[curso]/[leccion]/page.tsx`, `RecordarLectura.tsx` |
+| Bloques | Una caja común (`Marco`) del tinte del curso, con la pastilla y el icono de su familia: comprobar, practicar, calcular, gráfico | `bloques/comun.tsx` |
+| Avisos | Lección o examen cerrados, y el temario cerrado por un examen en curso: una medalla con su icono, qué falta **con su enlace** y la pegatina del curso | `PantallaEstado.tsx` |
+| Examen | Cuatro fichas y las normas antes de empezar, una pregunta por pantalla en su tarjeta, y el resultado con lo que conviene repasar y la corrección | `Examen.tsx` |
 
 **Las reglas de la plantilla** (valen para cualquier pieza nueva del aula):
 
-- **El color del curso entra solo por variables** (`--au-c` y derivadas, en `aula.css`). Nada de hexadecimales de un curso concreto en el CSS.
-- **Sobre el color del curso, el texto es `--aula-sobre-acento` (`#0a1628`), nunca blanco.**
-- **Las superficies son tres**: `--aula-panel` (tarjetas), `--aula-panel-alto` (encima de una tarjeta) y `--aula-hundido` (dentro de una tarjeta: opciones, cartas, cifras). No inventes una cuarta.
-- **Un estado nunca se dice solo con transparencia.** Al contestar una pregunta se marcan la buena (`is-buena`) y, si falló, la elegida (`is-mala`); **las demás se quedan legibles** (`is-neutra`). Hasta el 12-11-2026 bajaban al 45 % de opacidad y, sobre el fondo oscuro, parecía que las opciones desaparecían: lo notó el admin.
-- **Las opciones de una pregunta son siempre `.aula-opciones` / `.aula-opcion`**, las mismas en el bloque `pregunta` y en el examen. Un bloque nuevo con respuestas las reutiliza.
-- **Nada se queda anclado al hacer scroll** (ni barras arriba ni abajo): solo el temario lateral de escritorio, que va en su columna y no tapa nada. **En móvil, nada flota sobre los botones de abajo.** El botón del temario va en la barra superior.
-- **Se anima con `transform` y `opacity`**, y todo está en la lista de `prefers-reduced-motion` del final de `aula.css`. Si añades una transición, añádela ahí.
+- **El color del curso entra solo por `--au-curso`**, y de él salen todos los tonos, definidos una vez al principio de `aula.css` (`--au-c`, `--au-tinte`, `--au-tinte-2`, `--au-fondo`, `--au-claro`). Nada de hexadecimales de un curso concreto en el CSS.
+- **Sobre el color del curso, el texto es tinta (`#1d1b33`), nunca blanco**: los colores de los cursos son claros.
+- **Las zonas oscuras no se tiñen**: son la tinta de la marca. Teñidas con el color del curso salía un gris sucio distinto en cada uno.
+- **Los colores de estado son los mismos en todos los cursos**: verde, hecho o acertado; coral, fallado; amarillo, lo que toca y el examen; gris, cerrado. Y **un estado nunca se dice solo con color ni con transparencia**: lleva icono o texto. Al contestar una pregunta se marcan la buena (`is-buena`) y, si falló, la elegida (`is-mala`); las demás se quedan legibles (`is-neutra`).
+- **Las opciones de una pregunta son siempre `.au-opciones` / `.au-opcion`**, las mismas en el bloque `pregunta` y en el examen. Un bloque nuevo con respuestas las reutiliza.
+- **Ninguna pantalla deja al alumno sin salida.** Un aviso de «cerrado» dice qué falta y enlaza a ello; lo que se ofrece al acabar una lección sale de lo que al alumno le falta, no del sitio que ocupa la lección.
+- **Nada se queda anclado al hacer scroll** (ni barras arriba ni abajo). **En móvil, nada flota sobre los botones de abajo.** El botón del temario va en la barra superior.
+- **Se anima con `transform` y `opacity`** (`translate`, `rotate`, `scale`), y todo está en la lista de `prefers-reduced-motion` del final de `aula.css`. Si añades un movimiento, añádelo ahí.
 - **El texto de la lección no se toca desde el aula**: usa el vocabulario `.prose-*`, que `aula.css` viste bajo `.au-texto` (el diccionario lo viste a su manera en `ficha.css`).
+- **No se vuelve al blanco con líneas finas.** Si una pieza nueva queda blanca y sin color, no está terminada.
 
 **Para un curso nuevo no hay que hacer nada de esto**: basta con seguir los puntos 5 a 8. Esta sección es para quien toque el aula.

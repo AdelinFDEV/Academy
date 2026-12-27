@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Award, Check, ClipboardCheck, Hourglass, Lock } from "lucide-react";
 import type { ContextoAula } from "@/lib/cursos";
-import { fechaLarga, formatoNota, type EstadoExamen, type EstadoModulo } from "@/lib/cursos-progreso";
+import { examenEnCurso, fechaLarga, formatoNota, type EstadoExamen, type EstadoModulo } from "@/lib/cursos-progreso";
 
 /**
  * Las filas del temario: cada lección, el examen de cada módulo, el final y el
@@ -11,6 +11,9 @@ import { fechaLarga, formatoNota, type EstadoExamen, type EstadoModulo } from "@
  *
  * Todo sale de `estadoCurso()`, el mismo cálculo que decide si se puede entrar:
  * lo que lleva candado es lo que el servidor no deja abrir.
+ *
+ * Con un examen en curso (`examenEnCurso`) las lecciones dejan de ser enlaces:
+ * el temario está cerrado hasta entregarlo, y solo se puede volver al examen.
  */
 
 export type Activo = { leccion: string } | { examen: number | "final" } | { certificado: true } | { inicio: true };
@@ -67,6 +70,7 @@ export function FilasModulo({ ctx, e, activo }: { ctx: ContextoAula; e: EstadoMo
   const slug = ctx.curso.curso.slug;
   const s = ctx.estado.siguiente;
   const { modulo, desbloqueado, examen } = e;
+  const temarioCerrado = examenEnCurso(ctx.estado) !== null;
   return (
     <ol className="au-filas">
       {modulo.lecciones.map((l, i) => (
@@ -76,7 +80,7 @@ export function FilasModulo({ ctx, e, activo }: { ctx: ContextoAula; e: EstadoMo
           marca={i + 1}
           titulo={l.titulo}
           detalle={`${l.minutos} min`}
-          href={desbloqueado ? `/aula/${slug}/${l.slug}` : undefined}
+          href={desbloqueado && !temarioCerrado ? `/aula/${slug}/${l.slug}` : undefined}
           activa={"leccion" in activo && activo.leccion === l.slug}
         />
       ))}

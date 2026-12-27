@@ -16,6 +16,12 @@
  *  · El examen final se abre con todos los módulos aprobados.
  *  · Nota del certificado: 40 % media de los módulos + 60 % examen final.
  *  · El admin lo ve todo abierto y sin esperas, para revisar el curso.
+ *
+ * Y una más, pedida por el admin el 27-12-2026:
+ *  · Con un examen empezado y sin entregar, el temario se cierra: no se abre
+ *    ninguna lección hasta entregarlo (`examenEnCurso`). No hay límite de
+ *    tiempo; el alumno puede pensar lo que quiera, pero no consultar. Vale
+ *    también para el admin, para que vea lo mismo que el alumno.
  */
 
 export const ESPERA_TRAS_SUSPENSO_MS = 24 * 60 * 60 * 1000;
@@ -64,12 +70,12 @@ export interface IntentoBase {
 export type EstadoExamen =
   /** Faltan lecciones (o, en el final, módulos). */
   | { tipo: "bloqueado" }
-  /** Se puede empezar ya. */
-  | { tipo: "disponible"; intentosPrevios: number }
+  /** Se puede empezar ya. Si ya lo intentó, el último intento, para enseñar qué repasar. */
+  | { tipo: "disponible"; intentosPrevios: number; ultimoIntentoId?: string }
   /** Empezado y sin entregar: se retoma con las mismas preguntas. */
   | { tipo: "abierto"; intentoId: string }
   /** Suspendió hace menos de 24 h. */
-  | { tipo: "espera"; disponibleEn: Date; ultimaNota: number }
+  | { tipo: "espera"; disponibleEn: Date; ultimaNota: number; intentoId: string }
   /** Aprobado. La nota es la del intento que aprobó. */
   | { tipo: "aprobado"; nota: number; intentoId: string };
 
@@ -118,10 +124,10 @@ function estadoExamen(
   if (ultimo && !sinEsperas) {
     const disponible = Date.parse(ultimo.entregado_at!) + ESPERA_TRAS_SUSPENSO_MS;
     if (disponible > ahora) {
-      return { tipo: "espera", disponibleEn: new Date(disponible), ultimaNota: Number(ultimo.nota ?? 0) };
+      return { tipo: "espera", disponibleEn: new Date(disponible), ultimaNota: Number(ultimo.nota ?? 0), intentoId: ultimo.id };
     }
   }
-  return { tipo: "disponible", intentosPrevios: entregados.length };
+  return { tipo: "disponible", intentosPrevios: entregados.length, ultimoIntentoId: ultimo?.id };
 }
 
 export function estadoCurso(
@@ -175,6 +181,22 @@ function siguientePaso(estados: EstadoModulo[], final: EstadoExamen, completadas
   }
   if (final.tipo !== "aprobado" && final.tipo !== "bloqueado") return { tipo: "final" };
   return null;
+}
+
+/**
+ * El examen que el alumno tiene empezado y sin entregar: el orden de su módulo
+ * o `"final"`. Mientras exista, el temario está cerrado (las lecciones no se
+ * abren) y el aula solo le ofrece volver a él. `null` si no hay ninguno.
+ */
+export function examenEnCurso(estado: EstadoCurso): number | "final" | null {
+  const modulo = estado.modulos.find((e) => e.examen.tipo === "abierto");
+  if (modulo) return modulo.modulo.orden;
+  return estado.final.tipo === "abierto" ? "final" : null;
+}
+
+/** Las lecciones de un módulo que el alumno aún no ha completado, en su orden. */
+export function leccionesPendientes(modulo: ModuloBase, completadas: Set<string>): LeccionBase[] {
+  return [...modulo.lecciones].sort((a, b) => a.orden - b.orden).filter((l) => !completadas.has(l.id));
 }
 
 /** ¿Puede el alumno abrir esta lección? La misma regla para la página y la API. */
@@ -300,6 +322,12 @@ export function duracion(minutos: number): string {
   const m = redondo % 60;
   if (h === 0) return `${m} min`;
   return m === 0 ? `${h} h` : `${h} h ${m} min`;
+}
+
+/** «28 de diciembre de 2026 a las 05:35». La hora es la peninsular española: quien lo enseña lo dice. */
+export function fechaYHora(d: Date): string {
+  const hora = new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" }).format(d);
+  return `${fechaLarga(d)} a las ${hora}`;
 }
 
 /** «12 de noviembre de 2026». Formatea desde la fecha, sin releer texto. */

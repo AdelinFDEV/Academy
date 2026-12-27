@@ -124,6 +124,15 @@ la letra va en tinta.
 mucho, con una forma grande y lisa detrás, en un tono casi igual al fondo) · datos reales a la vista ·
 que cada cosa lleve a algún sitio · bloques bien centrados.
 
+**Corregido en el repaso del 26 y 27-12-2026, ya con la web publicada: «limpio» no es «blanco y
+vacío».** Rechazó varias pantallas por sosas («vacía y sin personalidad», «tres cuadrados blancos»,
+«que no sea todo tan monócromo», y del aula, «demasiado blanca y sin color»). Y aprobó, en cambio:
+**tarjetas con la cabecera de un color liso y su icono**, **tarjetas de colores distintos en una
+misma fila**, **botones con flecha** y **la pegatina de un curso dentro de su tarjeta**. Donde esto
+choque con la lista de abajo, manda esto: esa lista describe lo que quitó del hero público, no una
+prohibición del color. Ante la duda entre quitar color o dejarlo, se deja; y lo ya aprobado no se
+despinta sin preguntar.
+
 **No lo quiere (lo ha pedido quitar):** pegatinas, dibujos, mascotas y todo lo que dé aspecto
 infantil · texto inclinado o a mano · rotulador fluorescente o bloques
 detrás de las letras · puntos de luz, brillos y degradados de adorno · fondos pálidos sin intención ·
@@ -183,9 +192,12 @@ campos, avisos y ventanas. **Se usan esas piezas; no se inventan otras parecidas
   importante de esa pantalla en grande y su acción principal. Más baja que un hero: aquí se viene a
   trabajar, no a que te convenzan.
 - **Debajo, franjas blancas y lila.** Las secciones van en hojas (`.dn-hoja`) y, dentro, **filas y
-  líneas**: nunca cajas dentro de cajas ni una rejilla de tarjetas de colores.
-- **Un solo color por pantalla**, el de su pieza (`--dn-c`). El verde y el coral se guardan para lo
-  que sube y lo que baja.
+  líneas**: nunca cajas dentro de cajas.
+- **Un color de pieza por pantalla** (`--dn-c`), que la identifica, y el verde y el coral para lo que
+  sube y lo que baja. Eso no quiere decir «todo blanco»: desde el 26-12-2026 las tarjetas del panel
+  llevan cabecera de color con icono, y cada una el suyo.
+- **El aula es la excepción con más color** (27-12-2026): ahí manda el color de cada curso, que tiñe
+  franjas, tarjetas, tablas y cajas. Sus reglas, en [`CURSOS.md`](./CURSOS.md) § 14.
 - **Los datos mandan:** una cifra grande por bloque, su rótulo encima en letra normal (sin
   mayúsculas pequeñas) y los números alineados (`tabular-nums`).
 - **Todo lo que se podía hacer se sigue pudiendo hacer**: rediseñar no quita funciones, estados

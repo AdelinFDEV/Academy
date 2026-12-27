@@ -2,21 +2,23 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check, Coffee, Flame, Footprints, Zap } from "lucide-react";
 import Tecla from "@/components/cuaderno/Tecla";
 import { sonar } from "@/lib/sonidos";
 
 /**
  * Elegir el ritmo: cuántas horas a la semana. De aquí sale el cronograma.
  * Cada opción enseña la fecha en que terminaría, para que el alumno elija
- * sabiendo qué compromete y no un número abstracto.
+ * sabiendo qué compromete y no un número abstracto. Cada una lleva su color y
+ * su icono (del más pausado al más intenso); la elegida, en tinta y con su
+ * marca.
  */
 
 const OPCIONES = [
-  { minutos: 60, nombre: "Tranquilo", detalle: "1 h a la semana" },
-  { minutos: 120, nombre: "Constante", detalle: "2 h a la semana" },
-  { minutos: 180, nombre: "Decidido", detalle: "3 h a la semana" },
-  { minutos: 300, nombre: "Intensivo", detalle: "5 h a la semana" },
+  { minutos: 60, nombre: "Tranquilo", detalle: "1 h a la semana", tono: "menta", Icono: Coffee },
+  { minutos: 120, nombre: "Constante", detalle: "2 h a la semana", tono: "cielo", Icono: Footprints },
+  { minutos: 180, nombre: "Decidido", detalle: "3 h a la semana", tono: "amarillo", Icono: Flame },
+  { minutos: 300, nombre: "Intensivo", detalle: "5 h a la semana", tono: "coral", Icono: Zap },
 ];
 
 const DIA_MS = 24 * 60 * 60 * 1000;
@@ -72,9 +74,11 @@ export default function RitmoSelector({
             type="button"
             role="radio"
             aria-checked={elegido === o.minutos}
-            className="au-ritmo-opcion"
+            className={`au-ritmo-opcion au-ritmo-opcion--${o.tono}`}
             onClick={() => setElegido(o.minutos)}
           >
+            <span className="au-ritmo-icono" aria-hidden="true"><o.Icono size={22} strokeWidth={2.4} /></span>
+            <span className="au-ritmo-marca" aria-hidden="true"><Check size={15} strokeWidth={3.4} /></span>
             <span className="au-ritmo-nombre">{o.nombre}</span>
             <strong className="au-ritmo-horas">{o.detalle}</strong>
             <span className="au-ritmo-fin">Terminarías el {fin(o.minutos)}</span>

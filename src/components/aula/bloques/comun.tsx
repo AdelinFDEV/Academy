@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode, type RefObject } from "react";
-import { Check, X } from "lucide-react";
+import { Calculator, ChartNoAxesColumn, Check, CircleQuestionMark, Puzzle, X } from "lucide-react";
 import { sonar } from "@/lib/sonidos";
 
 /**
@@ -9,8 +9,10 @@ import { sonar } from "@/lib/sonidos";
  * con su letra, la corrección, las letras del teclado físico, el «¿está a la
  * vista?» de los gráficos y los formatos de número.
  *
- * Lo que se toca va en una caja lila suave, para distinguirlo del texto; un
- * gráfico, que solo se mira, va entre dos líneas.
+ * Lo que se toca va en una caja teñida con el color del curso, para
+ * distinguirlo del texto, y cada familia lleva su etiqueta con su icono y su
+ * color (comprobar, practicar, calcular); un gráfico, que solo se mira, va en
+ * una tarjeta blanca con su rótulo.
  */
 
 export type Clase = "grafico" | "juego" | "pregunta" | "calculadora";
@@ -22,16 +24,24 @@ const ETIQUETA: Record<Clase, string> = {
   calculadora: "Calcula",
 };
 
+const ICONO: Record<Clase, typeof Check> = {
+  grafico: ChartNoAxesColumn,
+  juego: Puzzle,
+  pregunta: CircleQuestionMark,
+  calculadora: Calculator,
+};
+
 export function Marco({ clase, titulo, subtitulo, children }: {
   clase: Clase;
   titulo?: string;
   subtitulo?: string;
   children: ReactNode;
 }) {
+  const Icono = ICONO[clase];
   return (
-    <section className={`au-bloque${clase === "grafico" ? " au-bloque--grafico" : ""}`}>
+    <section className={`au-bloque au-bloque--${clase}`}>
       <header className="au-bloque-cab">
-        {clase !== "grafico" && <p className="au-bloque-tipo">{ETIQUETA[clase]}</p>}
+        <p className="au-bloque-tipo"><Icono size={16} strokeWidth={2.6} aria-hidden="true" /> {ETIQUETA[clase]}</p>
         {titulo && <h3 className="au-bloque-titulo">{titulo}</h3>}
         {subtitulo && <p className="au-bloque-sub">{subtitulo}</p>}
       </header>

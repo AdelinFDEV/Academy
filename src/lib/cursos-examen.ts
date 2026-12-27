@@ -68,12 +68,38 @@ async function bancoDe(cursoId: string, moduloId: string | null): Promise<FilaPr
   return (data ?? []) as FilaPregunta[];
 }
 
-/** Las preguntas de un intento, en su orden y SIN la solución. */
-export async function preguntasDeIntento(intentoId: string, userId: string): Promise<PreguntaVisible[] | null> {
+/**
+ * Lo que el alumno lleva contestado de un examen ABIERTO. Mientras el intento
+ * no se entrega, `curso_intentos.respuestas` guarda este borrador (al entregar
+ * se sobrescribe con las respuestas definitivas): así lo contestado viaja con
+ * la cuenta y no se queda en el navegador de un solo dispositivo.
+ */
+export interface Borrador {
+  /** Cuándo se guardó, en milisegundos. Gana el más reciente frente al del navegador. */
+  t: number;
+  r: Record<string, number>;
+}
+
+function leerBorrador(valor: unknown): Borrador | null {
+  if (!valor || typeof valor !== "object" || Array.isArray(valor)) return null;
+  const { t, r } = valor as { t?: unknown; r?: unknown };
+  if (typeof t !== "number" || !r || typeof r !== "object" || Array.isArray(r)) return null;
+  const limpio: Record<string, number> = {};
+  for (const [id, n] of Object.entries(r as Record<string, unknown>)) {
+    if (typeof n === "number" && Number.isInteger(n) && n >= 0) limpio[id] = n;
+  }
+  return { t, r: limpio };
+}
+
+/** Un intento abierto: sus preguntas, en su orden y SIN la solución, y lo que lleva contestado. */
+export async function intentoAbierto(
+  intentoId: string,
+  userId: string,
+): Promise<{ intentoId: string; preguntas: PreguntaVisible[]; borrador: Borrador | null } | null> {
   const db = createAdminClient();
   const { data: intento } = await db
     .from("curso_intentos")
-    .select("preguntas, user_id")
+    .select("preguntas, user_id, estado, respuestas")
     .eq("id", intentoId)
     .single();
   if (!intento || intento.user_id !== userId) return null;
@@ -81,10 +107,34 @@ export async function preguntasDeIntento(intentoId: string, userId: string): Pro
   const ids = intento.preguntas as string[];
   const { data } = await db.from("curso_preguntas").select("id, enunciado, opciones").in("id", ids);
   const porId = new Map((data ?? []).map((p) => [p.id as string, p]));
-  return ids
+  const preguntas = ids
     .map((id) => porId.get(id))
     .filter((p): p is NonNullable<typeof p> => !!p)
     .map((p) => ({ id: p.id as string, enunciado: p.enunciado as string, opciones: p.opciones as string[] }));
+  return { intentoId, preguntas, borrador: intento.estado === "abierto" ? leerBorrador(intento.respuestas) : null };
+}
+
+/** Las preguntas de un intento, en su orden y SIN la solución. */
+export async function preguntasDeIntento(intentoId: string, userId: string): Promise<PreguntaVisible[] | null> {
+  return (await intentoAbierto(intentoId, userId))?.preguntas ?? null;
+}
+
+/**
+ * Guarda lo contestado de un intento ABIERTO del propio alumno. No corrige ni
+ * valida contra el banco: eso lo hace `entregarIntento`, que solo acepta las
+ * preguntas sorteadas. Aquí basta con que el intento sea suyo y siga abierto.
+ */
+export async function guardarBorrador(userId: string, intentoId: string, respuestas: Record<string, number>): Promise<boolean> {
+  const borrador: Borrador = { t: Date.now(), r: respuestas };
+  const { data } = await createAdminClient()
+    .from("curso_intentos")
+    .update({ respuestas: borrador })
+    .eq("id", intentoId)
+    .eq("user_id", userId)
+    .eq("estado", "abierto")
+    .select("id")
+    .maybeSingle();
+  return !!data;
 }
 
 /**
@@ -96,7 +146,7 @@ export async function abrirIntento(
   sesion: Sesion,
   curso: CursoCompleto,
   clave: ClaveExamen,
-): Promise<{ intentoId: string; preguntas: PreguntaVisible[] } | { error: string }> {
+): Promise<{ intentoId: string; preguntas: PreguntaVisible[]; borrador: Borrador | null } | { error: string }> {
   const modulo = moduloDeExamen(curso, clave);
   if (modulo === undefined) return { error: "Ese examen no existe." };
   const moduloId = modulo?.id ?? null;
@@ -112,8 +162,7 @@ export async function abrirIntento(
   const { data: yaAbierto } = await abierto.maybeSingle();
 
   if (yaAbierto) {
-    const preguntas = await preguntasDeIntento(yaAbierto.id, sesion.userId);
-    return preguntas ? { intentoId: yaAbierto.id, preguntas } : { error: "No se pudo recuperar el examen." };
+    return (await intentoAbierto(yaAbierto.id, sesion.userId)) ?? { error: "No se pudo recuperar el examen." };
   }
 
   const banco = await bancoDe(curso.curso.id, moduloId);
@@ -137,13 +186,13 @@ export async function abrirIntento(
   if (error || !nuevo) {
     const { data: ganador } = await abierto.maybeSingle();
     if (!ganador) return { error: "No se pudo abrir el examen." };
-    const preguntas = await preguntasDeIntento(ganador.id, sesion.userId);
-    return preguntas ? { intentoId: ganador.id, preguntas } : { error: "No se pudo recuperar el examen." };
+    return (await intentoAbierto(ganador.id, sesion.userId)) ?? { error: "No se pudo recuperar el examen." };
   }
 
   return {
     intentoId: nuevo.id,
     preguntas: elegidas.map((p) => ({ id: p.id, enunciado: p.enunciado, opciones: p.opciones })),
+    borrador: null,
   };
 }
 
@@ -243,8 +292,28 @@ export async function entregarIntento(
     .maybeSingle();
   if (!cerrado) return { error: "Este examen ya se entregó.", status: 409 };
 
+  const correccion: Correccion = { nota, aciertos, fallos, aprobado, notaMinima, detalle: detalleDe(curso, preguntas, respuestas, aprobado) };
+
+  if (aprobado && intento.modulo_id === null) {
+    const certificado = await emitirCertificado(sesion, curso, nota);
+    if (certificado) correccion.certificado = certificado;
+  }
+  return correccion;
+}
+
+/**
+ * El detalle de una corrección, pregunta a pregunta. **La solución y su
+ * explicación solo salen si aprobó**: es la única función que decide qué se
+ * enseña, tanto al entregar como al volver a mirar un examen ya entregado.
+ */
+function detalleDe(
+  curso: CursoCompleto,
+  preguntas: Pick<FilaPregunta, "id" | "correcta" | "explicacion" | "leccion_id">[],
+  respuestas: Record<string, number>,
+  aprobado: boolean,
+): Correccion["detalle"] {
   const lecciones = new Map(curso.modulos.flatMap((m) => m.lecciones).map((l) => [l.id, l]));
-  const detalle = preguntas.map((p) => {
+  return preguntas.map((p) => {
     const acertada = respuestas[p.id] === p.correcta;
     const leccion = p.leccion_id ? lecciones.get(p.leccion_id) : undefined;
     return {
@@ -255,14 +324,55 @@ export async function entregarIntento(
       repasar: !acertada && leccion ? { slug: leccion.slug, titulo: leccion.titulo } : null,
     };
   });
+}
 
-  const correccion: Correccion = { nota, aciertos, fallos, aprobado, notaMinima, detalle };
+/**
+ * La corrección de un examen YA ENTREGADO, reconstruida de lo que guardó el
+ * servidor al corregir (27-12-2026). Hasta entonces solo se veía en el momento
+ * de entregar: al recargar se perdía, y con ella las lecciones que convenía
+ * repasar. Las reglas son las mismas que al entregar (`detalleDe`): con un
+ * suspenso no se enseña la respuesta buena.
+ *
+ * `null` si el intento no es del alumno, no es de este curso o sigue abierto.
+ * Una pregunta que ya no está en el banco se omite.
+ */
+export async function correccionGuardada(
+  userId: string,
+  curso: CursoCompleto,
+  intentoId: string,
+): Promise<{ preguntas: PreguntaVisible[]; correccion: Correccion } | null> {
+  const db = createAdminClient();
+  const { data: intento } = await db
+    .from("curso_intentos")
+    .select("user_id, curso_id, modulo_id, preguntas, estado, nota, aciertos, fallos, aprobado, respuestas")
+    .eq("id", intentoId)
+    .single();
+  if (!intento || intento.user_id !== userId || intento.curso_id !== curso.curso.id || intento.estado !== "entregado") return null;
 
-  if (aprobado && intento.modulo_id === null) {
-    const certificado = await emitirCertificado(sesion, curso, nota);
-    if (certificado) correccion.certificado = certificado;
-  }
-  return correccion;
+  const ids = intento.preguntas as string[];
+  const { data: filas } = await db
+    .from("curso_preguntas")
+    .select("id, enunciado, opciones, correcta, explicacion, leccion_id")
+    .in("id", ids);
+  const porId = new Map(((filas ?? []) as FilaPregunta[]).map((p) => [p.id, p]));
+  const respuestas = (intento.respuestas ?? {}) as Record<string, number>;
+  const preguntas = ids
+    .map((id) => porId.get(id))
+    .filter((p): p is FilaPregunta => !!p && Number.isInteger(respuestas[p.id]));
+
+  const aprobado = intento.aprobado === true;
+  const modulo = curso.modulos.find((m) => m.id === intento.modulo_id) ?? null;
+  return {
+    preguntas: preguntas.map((p) => ({ id: p.id, enunciado: p.enunciado, opciones: p.opciones })),
+    correccion: {
+      nota: Number(intento.nota ?? 0),
+      aciertos: Number(intento.aciertos ?? 0),
+      fallos: Number(intento.fallos ?? 0),
+      aprobado,
+      notaMinima: modulo ? modulo.nota_minima : NOTA_MINIMA_FINAL,
+      detalle: detalleDe(curso, preguntas, respuestas, aprobado),
+    },
+  };
 }
 
 /** Código público del certificado: 10 caracteres sin los que se confunden (0/O, 1/I/L). */
