@@ -1,5 +1,7 @@
 # Pegatinas pendientes de las guías
 
+> **Desde el 27-12-2026 las pegatinas ya no son obligatorias** ni se añaden prompts nuevos aquí: solo si el admin las pide. De una guía nueva se le da únicamente el prompt de la portada. Lo de abajo queda por si lo quiere usar.
+
 Los prompts de las pegatinas que faltan para cumplir la regla del 03-12-2026: **toda guía lleva entre 2 y 4 pegatinas**, mejor nuevas o en otra postura que repetidas (detalle en `/admin/guias-instrucciones`).
 
 **Cómo se usa**

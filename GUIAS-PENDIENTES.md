@@ -47,29 +47,23 @@ curl -s "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=ma
 
 Mismo criterio que la primera: fuera estables, tokens de exchange, memes y activos tradicionales tokenizados. Para ver el tramo, el comando de arriba con `per_page=100`. **El puesto es el de ese día** y cambia: antes de empezar una, se vuelve a mirar, y si la moneda ha caído mucho o el proyecto ha cambiado, se decide con el admin si sigue mereciendo guía.
 
-Quedan **30 por explicar**, en el orden del ranking (dos de ellas, por verificar):
+Quedan **24 por explicar**, en el orden del ranking (dos de ellas, por verificar):
 
 | Puesto | Proyecto | Símbolo | Qué es, en una línea | Nota |
 |---|---|---|---|---|
 | 54 | World Liberty Financial | WLFI | Token de gobierno del proyecto DeFi de la familia Trump, emisor de la estable USD1 | Tema político: datos y fuentes con cuidado; sin opinión |
-| 55 | Ondo | ONDO | Protocolo que lleva bonos del Tesoro y acciones a la cadena; ONDO es su token de gobierno | Enlaza con la idea de guía sobre tokenización |
 | 57 | Pump.fun | PUMP | Plataforma para lanzar memecoins; PUMP es el token de la plataforma, no un meme | Entra por decisión del admin (15-11-2026): se explica la plataforma y su riesgo, no se anuncia ningún meme |
 | 59 | Aster | ASTER | Exchange descentralizado de futuros perpetuos en BNB Chain | Rival de Hyperliquid: enlazar su guía |
 | 60 | Morpho | MORPHO | Protocolo de préstamos que optimiza y crea mercados de crédito sobre otros | Enlaza con Aave |
 | 61 | Mantle | MNT | Capa 2 de Ethereum, muy ligada a Bybit | No es token de exchange, pero contar el vínculo |
 | 62 | Sky (antes Maker) | SKY | Gobierno del emisor de DAI y USDS; sustituyó a MKR | La migración MKR → SKY es la pregunta típica |
-| 63 | Polkadot | DOT | Red de cadenas conectadas (parachains) con seguridad compartida | |
 | 64 | Internet Computer | ICP | Cadena que aloja webs y aplicaciones enteras en la red | |
 | 65 | JUST | JST | Plataforma DeFi del ecosistema TRON (préstamos y estables) | Enlaza con TRON |
 | 68 | Bitway | BTW | Token de gobierno de una plataforma de rendimiento, pagos y financiación sobre bitcoin | **Por verificar**: proyecto reciente y con poca información pública |
 | 71 | Ethereum Classic | ETC | La cadena original de Ethereum que no aceptó el hard fork de 2016 | Ficha `hard-fork` |
-| 72 | Arbitrum | ARB | La capa 2 de Ethereum más usada (rollup optimista) | Fichas `rollup`, `capa-2` |
 | 74 | Venice | VVV | IA generativa privada: modelos abiertos sin guardar conversaciones; VVV da acceso a la API | |
-| 75 | Polygon | POL | Red de Ethereum (antes MATIC) que se reconvirtió en ecosistema de cadenas | La migración MATIC → POL |
 | 77 | Jupiter | JUP | Agregador de intercambios y perpetuos de Solana | Enlaza con Solana |
 | 78 | Midnight | NIGHT | Cadena de privacidad del ecosistema Cardano, con pruebas de conocimiento cero | Enlaza con Cardano, Zcash y Monero |
-| 80 | Kaspa | KAS | Prueba de trabajo con bloques en paralelo (GHOSTDAG) | |
-| 81 | Pi Network | PI | La «minería desde el móvil»; red abierta en 2025 | Muy buscada en España; explicar las dudas sin sensacionalismo |
 | 82 | Lighter | LIT | Exchange descentralizado de perpetuos con pruebas de conocimiento cero | Rival de Hyperliquid y Aster |
 | 84 | Algorand | ALGO | Prueba de participación pura, con finalidad inmediata | |
 | 86 | Cosmos Hub | ATOM | El «internet de cadenas»: el protocolo IBC y su centro | |
@@ -95,7 +89,8 @@ Asomaban justo detrás del 100, por si el ranking se mueve: Stacks, Ether.fi, Da
 
 **Fuera de la lista, y por qué:**
 
-- **Ya explicadas en la web**: Bitcoin (curso *Bitcoin y DCA*), XRP y Hyperliquid (tienen guía).
+- **Ya explicadas en la web**: XRP y Hyperliquid (tienen guía) y Bitcoin (guía en `BORRADORES` desde el 27-12-2026 y curso *Bitcoin y DCA*).
+- **Hechas el 27-12-2026, en `BORRADORES`**: Ondo, Polkadot, Arbitrum, Polygon, Kaspa y Pi Network.
 - **Estables**: USDT, USDC, USDS, USDe, DAI, USD1, RLUSD, PYUSD, USDG y USDF. Se explican en el curso *DeFi y stablecoins*, no una a una.
 - **Tokens de exchange** (decidido por el admin el 13-11-2026): LEO Token, WhiteBIT Coin, Cronos y OKB. BNB es la única excepción y está en la lista. Son la moneda de la casa de un exchange; se explican, si hace falta, dentro de lo que cuenta de cada exchange, no como guía propia.
 - **Memes**: Dogecoin, Shiba Inu, Pepe y MemeCore (una red hecha para memes, que CoinGecko clasifica como meme).

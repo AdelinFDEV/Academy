@@ -5,6 +5,7 @@ import {
   CalendarRange, Anchor, Crosshair, Footprints, Scale, Wind, Sun, Sigma, Mountain, CalendarDays,
   Calculator, Globe, Timer, Link as LinkIcon, Fuel, TicketCheck, Mail, Handshake, EyeOff, AtSign, GitFork, Coins,
   Dices, ArrowLeftRight, ScanEye, Package, Repeat2, MessagesSquare, Umbrella, BrainCircuit, Triangle, HeartPulse, FileCheck, Atom,
+  Blocks, Boxes, ShieldHalf, CalendarClock, IdCard, ScrollText, Users,
 } from "lucide-react";
 import { GUIDES, TODAS_LAS_GUIAS, type GuideMeta } from "@/lib/guides";
 import { MILESTONES, milestoneBadgeId } from "@/components/trading/tjStats";
@@ -228,6 +229,13 @@ const GUIDE_BADGE_ICON_BY_SLUG: Record<string, (size: number) => React.ReactNode
   "ethena": (size) => <Triangle size={size} aria-hidden="true" />,                   // Delta Cero
   "aave": (size) => <HeartPulse size={size} aria-hidden="true" />,                   // Lejos del Uno (el factor de salud)
   "quant": (size) => <FileCheck size={size} aria-hidden="true" />,                   // Licencia en Regla
+  "bitcoin": (size) => <Blocks size={size} aria-hidden="true" />,                    // Bloque Génesis
+  "polkadot": (size) => <ShieldHalf size={size} aria-hidden="true" />,               // Seguridad Compartida
+  "arbitrum": (size) => <CalendarClock size={size} aria-hidden="true" />,            // Siete Días
+  "polygon": (size) => <IdCard size={size} aria-hidden="true" />,                    // Cambio de Nombre
+  "ondo": (size) => <ScrollText size={size} aria-hidden="true" />,                   // Letra del Tesoro
+  "kaspa": (size) => <Boxes size={size} aria-hidden="true" />,                       // Diez por Segundo
+  "pi-network": (size) => <Users size={size} aria-hidden="true" />,                  // Círculo de Confianza
 };
 
 function DiarioGuiaBadgeIcon({ size = 24 }: { size?: number }) {

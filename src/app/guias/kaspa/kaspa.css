@@ -1,0 +1,79 @@
+/* Guía «Qué es Kaspa». Prefijo: kas-. Lo común está en ../guias.css.*/
+
+/* ── Una fila frente a bloques en paralelo ── */
+.kas-modelos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; }
+.kas-modelos > li { display: grid; gap: 10px; align-content: start; padding: 20px; border-radius: 18px; background: var(--c-s); min-width: 0; }
+.kas-modelos h3 { margin: 0; font-family: var(--letra-titular); font-size: 20px; font-weight: 800; color: var(--tinta); }
+.kas-modelos p { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.55; color: var(--tinta); }
+.kas-dibujo { display: block; width: 100%; height: auto; }
+.kas-dibujo path { fill: none; stroke: var(--c-o); stroke-width: 2.5; stroke-linecap: round; }
+.kas-dibujo rect { fill: var(--c); stroke: var(--c-o); stroke-width: 2.5; }
+.kas-dibujo .es-fuera { fill: none; stroke-dasharray: 5 5; }
+.kas-dibujo path.es-fuera { stroke-dasharray: 5 5; }
+
+/* ── Pasos y tarjetas de texto ── */
+.kas-pasos { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.kas-pasos > li { display: grid; gap: 8px; align-content: start; padding: 18px; border-radius: 18px; background: var(--c-s); min-width: 0; }
+.kas-pasos b { font-family: var(--letra-titular); font-size: 18px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.kas-pasos .kas-paso-n { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--c); font-family: var(--letra-titular); font-size: 19px; font-weight: 800; color: var(--tinta); }
+.kas-pasos p { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.55; color: var(--tinta); }
+
+/* ── Barras dentro de un PanelDatos: emisión y pools ── */
+.kas-barras { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.kas-barras li { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 12px 14px; border-radius: 14px; background: var(--c-s); }
+.kas-barra-nombre { font-size: 16px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.kas-barra-nombre small { display: block; font-size: 15px; font-weight: 700; color: var(--tinta-2); }
+.kas-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
+.kas-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
+.kas-barras strong { min-width: 7.4em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* ── Estado de cada mejora, dentro de la tabla ── */
+.kas-estado { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 15px; font-weight: 800; white-space: nowrap; background: var(--menta-s); color: var(--menta-o); }
+.kas-estado--plan { background: var(--amarillo-s); color: var(--amarillo-o); }
+
+/* ── Preguntas frecuentes ── */
+.kas-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.kas-preguntas h3:first-child { margin-top: 0; }
+
+/* ── Simulador de los mineros. El marco lo pone <Practica>. ── */
+.kas-calc { display: grid; color: var(--tinta); color-scheme: light; }
+.kas-calc-ayuda { margin: 0 0 16px; font-family: var(--letra-texto); font-size: 17px; font-weight: 600; line-height: 1.5; color: #fff; }
+.kas-calc-ayuda--usos { margin: 22px 0 12px; }
+.kas-calc-modos { display: flex; flex-wrap: wrap; gap: 12px; }
+.kas-calc-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.kas-campo { display: grid; gap: 10px; align-content: start; padding: 16px 18px; border-radius: 18px; background: var(--papel); }
+.kas-campo > span { font-size: 16px; font-weight: 800; color: var(--tinta); }
+.kas-campo small { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+.kas-campo input:not([type="range"]) {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--gris);
+  border-radius: 14px;
+  background: var(--papel);
+  font: 700 17px var(--letra-texto);
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.kas-campo input:not([type="range"]):focus { border-color: var(--azul); box-shadow: 0 0 0 5px var(--azul-s); }
+
+.kas-calc-resultados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.kas-calc-resultados > div { display: grid; gap: 6px; align-content: start; padding: 18px 20px; border-radius: 18px; }
+.kas-calc-resultados .es-principal { background: var(--cielo-s); color: var(--cielo-o); }
+.kas-calc-resultados .es-nuevos { background: var(--menta-s); color: var(--menta-o); }
+.kas-calc-resultados .es-comisiones { background: var(--amarillo-s); color: var(--amarillo-o); }
+.kas-calc-resultados span { font-size: 15px; font-weight: 800; }
+.kas-calc-resultados strong { font-family: var(--letra-titular); font-size: 28px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kas-calc-resultados small { font-size: 15px; font-weight: 600; line-height: 1.45; }
+.kas-calc-nota { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--lila-s); font-size: 16px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
+
+@media (max-width: 820px) {
+  .kas-modelos, .kas-pasos, .kas-calc-campos, .kas-calc-resultados { grid-template-columns: 1fr; }
+  .kas-calc-modos .gbc-boton { flex: 1 1 140px; white-space: normal; text-align: center; }
+  .kas-barras li { grid-template-columns: minmax(0, 1fr) auto; }
+  .kas-barra { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kas-campo input { transition: none; }
+}

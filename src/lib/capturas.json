@@ -26,6 +26,60 @@
     "alto": 1067,
     "alt": "Propuesta del foro de gobernanza de Aave del 17 de diciembre de 2026 para cerrar el déficit de WETH en Aave v3 Ethereum Core"
   },
+  "/capturas/arbitrum/accion-emergencia-binance.webp": {
+    "guia": "arbitrum",
+    "fuente": "https://forum.arbitrum.foundation/t/security-council-emergency-action-30-10-2026/31625",
+    "titulo": "Security Council Emergency Action – 30/10/2026 - Security Council - Arbitrum",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Publicación oficial de Arbitrum en su foro: el Consejo de Seguridad congela 8.425 ETH y 74,5 millones de ARB del ataque a Binance el 30 de octubre de 2026"
+  },
+  "/capturas/arbitrum/devolucion-fondos-kelp.webp": {
+    "guia": "arbitrum",
+    "fuente": "https://forum.arbitrum.foundation/t/constitutional-aip-approve-release-of-frozen-eth/30825/56",
+    "titulo": "[Constitutional] AIP: Approve Release of Frozen ETH - Proposals / Finalized AIPs - Arbitrum",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 440,
+    "alt": "Mensaje oficial de Arbitrum del 15 de junio de 2026: ejecutada la votación, los 30.765 ETH congelados tras el robo a Kelp DAO se envían a Aave"
+  },
+  "/capturas/arbitrum/documentacion-espera-siete-dias.webp": {
+    "guia": "arbitrum",
+    "fuente": "https://docs.arbitrum.io/arbitrum-bridge/quickstart#withdraw-eth-or-erc-20-tokens-from-child-chain-to-parent-chain",
+    "titulo": "Quickstart: Arbitrum bridge",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación oficial del puente de Arbitrum: al retirar hacia Ethereum hay que esperar al menos siete días"
+  },
+  "/capturas/arbitrum/documentacion-usdc.webp": {
+    "guia": "arbitrum",
+    "fuente": "https://docs.arbitrum.io/arbitrum-bridge/usdc-arbitrum-one",
+    "titulo": "USDC on Arbitrum One",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación oficial de Arbitrum: USDC nativo y USDC.e, con sus dos direcciones de contrato distintas"
+  },
+  "/capturas/arbitrum/ethbeat-arbitrum-one.webp": {
+    "guia": "arbitrum",
+    "fuente": "https://ethbeat.org/layer2s/projects/arbitrum",
+    "titulo": "Arbitrum One - ETHBEAT",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 779,
+    "alt": "Ficha de Arbitrum One en ETHBEAT (antes L2BEAT): 7.180 millones de dólares asegurados, etapa 1 y la salida ante cambios de emergencia marcada en rojo"
+  },
+  "/capturas/arbitrum/stylus-en-pausa.webp": {
+    "guia": "arbitrum",
+    "fuente": "https://docs.arbitrum.io/notices/stylus-activation-pause-notice",
+    "titulo": "Temporary pause on new Stylus activations",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Aviso oficial de Arbitrum: el Consejo de Seguridad ha pausado la activación de contratos nuevos de Stylus"
+  },
   "/capturas/avalanche/documentacion-helicon.webp": {
     "guia": "avalanche",
     "fuente": "https://build.avax.network/docs/primary-network/helicon-upgrade",
@@ -81,6 +135,52 @@
     "ancho": 1600,
     "alto": 1067,
     "alt": "Página oficial de la sentencia del Tribunal Superior de Inglaterra en el caso COPA contra Craig Wright"
+  },
+  "/capturas/bitcoin/aviso-esma.webp": {
+    "guia": "bitcoin",
+    "fuente": "https://www.esma.europa.eu/press-news/esma-news/eu-financial-regulators-warn-consumers-risks-crypto-assets",
+    "titulo": "EU financial regulators warn consumers on the risks of crypto-assets",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Aviso conjunto de los supervisores europeos sobre los riesgos de los criptoactivos"
+  },
+  "/capturas/bitcoin/bloque-genesis.webp": {
+    "guia": "bitcoin",
+    "fuente": "https://mempool.space/es/tx/4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b?showDetails=true",
+    "titulo": "Transacción: 4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b - mempool - Bitcoin Explorer",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 652,
+    "selector": "app-transactions-list",
+    "alt": "Primera transacción de Bitcoin en un explorador: los 50 bitcoin del bloque génesis y el titular del Times grabado dentro"
+  },
+  "/capturas/bitcoin/cambridge-energia.webp": {
+    "guia": "bitcoin",
+    "fuente": "https://www.jbs.cam.ac.uk/2025/cambridge-study-sustainable-energy-rising-in-bitcoin-mining/",
+    "titulo": "Cambridge study: sustainable energy rising in Bitcoin mining - News & insight - Cambridge Judge Business School",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Estudio de Cambridge de abril de 2025 sobre la energía que usa la minería de bitcoin"
+  },
+  "/capturas/bitcoin/documento-satoshi.webp": {
+    "guia": "bitcoin",
+    "fuente": "https://nakamotoinstitute.org/library/bitcoin/",
+    "titulo": "Bitcoin: A Peer-to-Peer Electronic Cash System | Satoshi Nakamoto Institute",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documento de Satoshi Nakamoto de 2008 que presenta Bitcoin como dinero electrónico entre personas"
+  },
+  "/capturas/bitcoin/reparto-mineria.webp": {
+    "guia": "bitcoin",
+    "fuente": "https://mempool.space/es/graphs/mining/pools#1w",
+    "titulo": "Grupos de Minado - mempool - Bitcoin Explorer",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Reparto de los bloques de Bitcoin entre los grupos de mineros en la última semana de diciembre de 2026"
   },
   "/capturas/bittensor/documentacion-oficial-bittensor.webp": {
     "guia": "bittensor",
@@ -295,6 +395,60 @@
     "alto": 1067,
     "alt": "Página de tesorería del Consejo de Hedera, con el reparto de los 50.000 millones de HBAR y su calendario de liberación"
   },
+  "/capturas/kaspa/aviso-ledger-kaspa.webp": {
+    "guia": "kaspa",
+    "fuente": "https://support.ledger.com/article/Kaspa-Qtum-and-other-affected-apps-what-to-do",
+    "titulo": "Kaspa, Qtum and other affected apps: what to do",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Aviso oficial de Ledger, actualizado el 23 de diciembre de 2026: quien envió KAS antes de actualizar la aplicación de Kaspa a la versión 1.2.2 debe mover sus fondos"
+  },
+  "/capturas/kaspa/comisiones-kaspa.webp": {
+    "guia": "kaspa",
+    "fuente": "https://kaspalytics.com/app/transactions/accepted/fees/total",
+    "titulo": "Total Fees Paid (in KAS) | Kaspalytics",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 960,
+    "alt": "Gráfica de las comisiones totales pagadas cada día en la red Kaspa, en KAS, según Kaspalytics"
+  },
+  "/capturas/kaspa/explorador-kaspa.webp": {
+    "guia": "kaspa",
+    "fuente": "https://kaspalytics.com/",
+    "titulo": "Kaspalytics — Kaspa On-Chain Analytics & Network Data",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 680,
+    "alt": "Panel de Kaspalytics el 27 de diciembre de 2026: los bloques de Kaspa dibujados en paralelo, 97,14 % de los KAS emitidos y una potencia de minado que cae más de un 19 % en 90 días"
+  },
+  "/capturas/kaspa/hashrate-kaspa.webp": {
+    "guia": "kaspa",
+    "fuente": "https://kaspalytics.com/app/hash-rate",
+    "titulo": "Hash Rate | Kaspalytics",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 960,
+    "alt": "Gráfica histórica de la potencia de minado de Kaspa: pico en enero de 2025 y caída continua hasta diciembre de 2026"
+  },
+  "/capturas/kaspa/hoja-de-ruta-kaspa.webp": {
+    "guia": "kaspa",
+    "fuente": "https://kaspa.org/es/next",
+    "titulo": "Hoja de ruta de Kaspa: PQAI, DAGKnight y vProgs",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 880,
+    "alt": "Página oficial de Kaspa con lo que está por venir: PQAI como propuesta de bifurcación dura, DAGKnight en desarrollo y vProgs como línea de trabajo futura"
+  },
+  "/capturas/kaspa/wiki-daglabs.webp": {
+    "guia": "kaspa",
+    "fuente": "https://wiki.kaspa.org/en/prehistory",
+    "titulo": "Prehistory | Kaspa WIKI",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Wiki oficial de Kaspa: DAGLabs recibió 8 millones de dólares de Polychain y otros, minó tras el lanzamiento y reunió menos del 3 % de la oferta máxima"
+  },
   "/capturas/near/blog-near-inflacion-1-6.webp": {
     "guia": "near",
     "fuente": "https://near.org/blog/near-inflation-rate-reducing-to-1-6-percent",
@@ -321,6 +475,198 @@
     "ancho": 1600,
     "alto": 1067,
     "alt": "Notas de la versión 2.14.0 de nearcore en GitHub, que deja a cero la parte de la comisión para los contratos"
+  },
+  "/capturas/ondo/calendario-liberacion-ondo.webp": {
+    "guia": "ondo",
+    "fuente": "https://forum.fluxfinance.com/t/fip-08-release-of-the-ondo-token-lock-up/563",
+    "titulo": "[FIP-08] - Release of the ONDO token lock-up - Governance Proposals - Flux Finance Governance Forum",
+    "capturada": "2026-12-27",
+    "ancho": 1248,
+    "alto": 610,
+    "selector": "#post_1 .lightbox-wrapper img",
+    "alt": "Gráfico oficial de la propuesta FIP-08: la oferta desbloqueada de ONDO sube a escalones cada 12 meses hasta 10.000 millones"
+  },
+  "/capturas/ondo/derechos-acciones-tokenizadas.webp": {
+    "guia": "ondo",
+    "fuente": "https://docs.ondo.finance/ondo-stocks/legal-and-regulatory",
+    "titulo": "Legal & Regulatory - Ondo Finance",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Documentación de Ondo: sus acciones tokenizadas son una nota estructurada, un instrumento de deuda emitido por una sociedad de las Islas Vírgenes Británicas, sin derechos de accionista"
+  },
+  "/capturas/ondo/documentacion-token-ondo.webp": {
+    "guia": "ondo",
+    "fuente": "https://docs.ondo.foundation/ondo-token",
+    "titulo": "The ONDO Token | Ondo Foundation Docs",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación de la Ondo Foundation: ONDO es el token de gobernanza de la Ondo DAO y de Flux Finance, con 10.000 millones de unidades y sin inflación prevista"
+  },
+  "/capturas/ondo/monedero-fundacion.webp": {
+    "guia": "ondo",
+    "fuente": "https://blog.ondo.foundation/ondo-foundation-group-wallet-address-disclosure/",
+    "titulo": "Ondo Foundation Group Wallet Address Disclosure",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Aviso de la Ondo Foundation con la dirección que guarda 4.422.519.707 ONDO bloqueados bajo su control"
+  },
+  "/capturas/ondo/productos-ondo-rwa-xyz.webp": {
+    "guia": "ondo",
+    "fuente": "https://app.rwa.xyz/platforms/ondo",
+    "titulo": "Ondo Tokenized Assets & RWA Data | RWA.xyz",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Ficha de Ondo en RWA.xyz: 4.190 millones de dólares en activos tokenizados, 492 productos y 634.025 tenedores"
+  },
+  "/capturas/ondo/respaldo-usdy-shvon.webp": {
+    "guia": "ondo",
+    "fuente": "https://app.rwa.xyz/assets/SHVon",
+    "titulo": "iShares 0–1 Year Treasury Bond ETF (Ondo Tokenized) (SHVon) | RWA.xyz",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Ficha de SHVon en RWA.xyz: 418,40 millones de dólares y un solo tenedor"
+  },
+  "/capturas/ondo/sentencia-delaware-ondo.webp": {
+    "guia": "ondo",
+    "fuente": "https://www.blockhead.co/2026/12/21/delaware-court-backs-allman-family-in-ondo-control-fight/",
+    "titulo": "Delaware Court Backs Allman Family in Ondo Control Fight",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 747,
+    "alt": "Titular del 21 de diciembre de 2026: el tribunal de Delaware da la razón a la familia Allman en la lucha por el control de Ondo"
+  },
+  "/capturas/pi-network/calendario-desbloqueos.webp": {
+    "guia": "pi-network",
+    "fuente": "https://peekzero.com/es/mainnet/unlocks",
+    "titulo": "Desbloqueos · PEEKZERO",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1216,
+    "alt": "Calendario de desbloqueos de Pi en el explorador Peekzero: 152 millones de PI en los próximos 30 días y el detalle diario de diciembre de 2026"
+  },
+  "/capturas/pi-network/condiciones-saldo-movil.webp": {
+    "guia": "pi-network",
+    "fuente": "https://socialchain.app/tos",
+    "titulo": "SocialChain",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 670,
+    "selector": "#legal__container h1:nth-of-type(19) + p",
+    "alt": "Condiciones de uso de Pi, apartado 18: el saldo móvil es un indicador de puntos, no tiene valor en dinero y no es propiedad del usuario"
+  },
+  "/capturas/pi-network/empresas-verificadas-kyb.webp": {
+    "guia": "pi-network",
+    "fuente": "https://minepi.com/kyb-list/",
+    "titulo": "KYB Entity page | Pi Network",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 804,
+    "selector": ".wpb_column:has(> .vc_column-inner section.kyb-list-section)",
+    "alt": "Lista oficial de empresas verificadas por Pi, con Kraken y OKX entre los doce nombres"
+  },
+  "/capturas/pi-network/explorador-bloqueados.webp": {
+    "guia": "pi-network",
+    "fuente": "https://blockexplorer.minepi.com/mainnet",
+    "titulo": "Pi Blockexplorer",
+    "capturada": "2026-12-27",
+    "ancho": 1520,
+    "alto": 1080,
+    "alt": "Explorador oficial de Pi: 11.543 millones de PI migrados, 5.983 millones todavía bloqueados y 5.560 millones desbloqueados"
+  },
+  "/capturas/polkadot/carta-gavin-wood-parity.webp": {
+    "guia": "polkadot",
+    "fuente": "https://www.parity.io/blog/the-shape-of-what-comes-next",
+    "titulo": "The Shape of What Comes Next | Parity Technologies",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Nota de Gavin Wood del 29 de octubre de 2026 anunciando que Parity reduce costes y puestos de trabajo"
+  },
+  "/capturas/polkadot/etf-tdot-21shares.webp": {
+    "guia": "polkadot",
+    "fuente": "https://www.21shares.com/en-us/product/tdot",
+    "titulo": "TDOT | Polkadot ETF | 21shares",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 985,
+    "alt": "Ficha del ETF TDOT de 21Shares al 24 de diciembre de 2026: 5,46 millones de dólares, comisión del 0,30 % y recompensas del 2,80 %"
+  },
+  "/capturas/polkadot/foro-desvinculacion-dos-dias.webp": {
+    "guia": "polkadot",
+    "fuente": "https://forum.polkadot.network/t/staking-updates-nominators-no-longer-slashable-2-day-unbonding/18063",
+    "titulo": "Staking Updates! Nominators no longer slashable & 2 day unbonding - Ecosystem - Polkadot Forum",
+    "capturada": "2026-12-27",
+    "ancho": 1520,
+    "alto": 1280,
+    "alt": "Aviso en el foro oficial de Polkadot del 6 de julio de 2026: los nominadores ya no sufren recortes y la retirada baja de 28 días a unos 2"
+  },
+  "/capturas/polkadot/referendum-tope-dot.webp": {
+    "guia": "polkadot",
+    "fuente": "https://polkadot.subsquare.io/referenda/1710",
+    "titulo": "Hard Pressure Capped & Stepped Supply Schedule",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Referéndum 1710 de Polkadot, el que fijó el tope de 2.100 millones de DOT, en Subsquare"
+  },
+  "/capturas/polygon/cierre-zkevm.webp": {
+    "guia": "polygon",
+    "fuente": "https://polygon.technology/polygon-zkevm",
+    "titulo": "Polygon zkEVM | Mainnet Beta Sunset & Fund Claims",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Aviso oficial de Polygon: la red zkEVM se apagó el 3 de julio de 2026 y los fondos se reclaman en una web aparte"
+  },
+  "/capturas/polygon/documentacion-migrar-a-pol.webp": {
+    "guia": "polygon",
+    "fuente": "https://docs.polygon.technology/pos/concepts/tokens/matic-to-pol",
+    "titulo": "Migrate to POL - Polygon Developer Docs",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1013,
+    "alt": "Documentación oficial de Polygon, «Migrate to POL»: el cambio es de 1 MATIC por 1 POL y en Ethereum se hace a mano desde Polygon Portal"
+  },
+  "/capturas/polygon/l2beat-polygon-pos.webp": {
+    "guia": "polygon",
+    "fuente": "https://l2beat.com/scaling/projects/polygon-pos",
+    "titulo": "Polygon PoS - ETHBEAT",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Ficha de Polygon PoS en L2BEAT: la describe como una cadena lateral de prueba de participación con el puente validado por sus propios validadores"
+  },
+  "/capturas/polygon/panel-staking-pol.webp": {
+    "guia": "polygon",
+    "fuente": "https://staking.polygon.technology/",
+    "titulo": "Polygon Staking",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Panel oficial de staking de Polygon con el total de POL en staking y la lista de validadores"
+  },
+  "/capturas/polygon/pip-95-recuperacion.webp": {
+    "guia": "polygon",
+    "fuente": "https://github.com/0xPolygon/Polygon-Improvement-Proposals/blob/main/PIPs/pip-draft_blocked_address_recovery.md",
+    "titulo": "Polygon-Improvement-Proposals/PIPs/pip-draft_blocked_address_recovery.md at main · 0xPolygon/Polygon-Improvement-Proposals · GitHub",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Propuesta oficial de Polygon para recuperar 70,49 millones de POL robados en cinco direcciones bloqueadas, tras los incidentes de Polymarket y Binance"
+  },
+  "/capturas/polygon/pol-creado-y-quemado.webp": {
+    "guia": "polygon",
+    "fuente": "https://polygon.technology/blog/how-pol-burns-work",
+    "titulo": "How POL Burns Work: A Simple Guide to Polygon’s Token Burn",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Artículo oficial de Polygon sobre la quema de POL, del 23 de diciembre de 2026"
   },
   "/capturas/quant/clearing-house-elige-quant.webp": {
     "guia": "quant",

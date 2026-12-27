@@ -1,0 +1,61 @@
+/* Guía «Qué es Bitcoin». Prefijo: btc-. Lo común está en ../guias.css. */
+
+/* ── Tarjetas dentro de un PanelDatos: el pago, los usos y dónde guardarlo ── */
+.btc-pasos, .btc-usos, .btc-guardar { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
+.btc-pasos { grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: btc-paso; }
+.btc-usos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.btc-guardar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:is(.btc-pasos, .btc-usos, .btc-guardar) > li { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 18px; border-radius: 18px; background: var(--c-s); }
+.btc-pasos > li { counter-increment: btc-paso; }
+.btc-pasos > li::before { content: counter(btc-paso); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--c); font-family: var(--letra-titular); font-size: 22px; font-weight: 800; color: var(--tinta); }
+:is(.btc-pasos, .btc-usos, .btc-guardar) h3 { margin: 0; font-family: var(--letra-titular); font-size: 19px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+:is(.btc-pasos, .btc-usos, .btc-guardar) p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
+.btc-guardar small { font-size: 15px; font-weight: 800; line-height: 1.45; color: var(--c-o); }
+
+/* ── Barras: el premio por bloque ── */
+.btc-barras { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.btc-barras li { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 12px 14px; border-radius: 14px; background: var(--c-s); }
+.btc-barra-nombre { font-size: 15px; font-weight: 800; color: var(--tinta); }
+.btc-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
+.btc-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
+.btc-barras strong { min-width: 5.4em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* ── Preguntas frecuentes ── */
+.btc-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.btc-preguntas h3:first-child { margin-top: 0; }
+
+/* ── El simulador de caídas ── El marco lo pone <Practica>. */
+.btc-calc { display: grid; color: var(--tinta); color-scheme: light; }
+.btc-calc-ayuda { margin: 0 0 16px; font-size: 17px; font-weight: 600; line-height: 1.5; color: #fff; }
+.btc-calc-modos { display: flex; flex-wrap: wrap; gap: 12px; }
+.btc-calc-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.btc-campo { display: grid; gap: 10px; align-content: start; padding: 16px 18px; border-radius: 18px; background: var(--papel); }
+.btc-campo > span { font-size: 15px; font-weight: 800; color: var(--tinta); }
+.btc-campo small { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+.btc-campo input:not([type="range"]) { width: 100%; padding: 12px 14px; border: 2px solid var(--gris); border-radius: 14px; background: var(--papel); font: 700 17px var(--letra-texto); color: var(--tinta); font-variant-numeric: tabular-nums; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+.btc-campo input:not([type="range"]):focus { border-color: var(--azul); box-shadow: 0 0 0 5px var(--azul-s); }
+.btc-calc-resultados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.btc-calc-resultados > div { display: grid; gap: 6px; align-content: start; padding: 18px 20px; border-radius: 18px; }
+.btc-calc-resultados .es-caida { background: var(--coral-s); color: var(--coral-o); }
+.btc-calc-resultados .es-subida { background: var(--menta-s); color: var(--menta-o); }
+.btc-calc-resultados .es-espera { background: var(--amarillo-s); color: var(--amarillo-o); }
+.btc-calc-resultados span { font-size: 15px; font-weight: 800; }
+.btc-calc-resultados strong { font-family: var(--letra-titular); font-size: 28px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.btc-calc-resultados small { font-size: 15px; font-weight: 600; line-height: 1.45; }
+.btc-calc-nota { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--papel); font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+
+@media (max-width: 1000px) {
+  .btc-pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .btc-usos, .btc-guardar, .btc-calc-campos, .btc-calc-resultados { grid-template-columns: 1fr; }
+  .btc-calc-modos .gbc-boton { flex: 1 1 130px; }
+  .btc-barras li { grid-template-columns: minmax(0, 1fr) auto; }
+  .btc-barra { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 520px) {
+  .btc-pasos { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btc-campo input { transition: none; }
+}

@@ -1,0 +1,100 @@
+/* Guía «Qué es Ondo». Prefijo: ondo-. Lo común está en ../guias.css.*/
+
+/* ── Las cuatro cosas que se llaman Ondo, dentro de un PanelDatos ── */
+.ondo-tres { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.ondo-tres > li { display: grid; gap: 8px; align-content: start; padding: 20px; border-radius: 18px; background: var(--c-s); min-width: 0; }
+.ondo-tres h3 { margin: 0; font-family: var(--letra-titular); font-size: 22px; font-weight: 800; color: var(--tinta); }
+.ondo-tres small { font-size: 15px; font-weight: 800; color: var(--c-o); }
+.ondo-tres p { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.55; color: var(--tinta); }
+
+/* ── Cifras grandes dentro de un PanelDatos: la gobernanza ── */
+.ondo-votos { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.ondo-votos li { display: grid; gap: 6px; align-content: start; padding: 18px; border-radius: 18px; background: var(--c-s); }
+.ondo-votos strong { font-family: var(--letra-titular); font-size: 40px; font-weight: 800; line-height: 1; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.ondo-votos span { font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--tinta); }
+
+/* ── Barras dentro de un PanelDatos: tamaño y calendario ── */
+.ondo-barras { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ondo-barras li { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 12px 14px; border-radius: 14px; background: var(--c-s); }
+.ondo-barra-nombre { font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.ondo-barra-nombre small { display: block; font-size: 15px; font-weight: 700; color: var(--tinta-2); }
+.ondo-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
+.ondo-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
+.ondo-barras strong { min-width: 6.4em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* ── Preguntas frecuentes ── */
+.ondo-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.ondo-preguntas h3:first-child { margin-top: 0; }
+
+/* ── Simulador de la dilución ── */
+/* El marco lo pone <Practica>. */
+.ondo-calc { display: grid; color: var(--tinta); color-scheme: light; }
+.ondo-calc-ayuda { margin: 0 0 16px; font-family: var(--letra-texto); font-size: 17px; font-weight: 600; line-height: 1.5; color: #fff; }
+/* El conmutador: dos botones, el elegido en violeta */
+.ondo-calc-modos { display: flex; flex-wrap: wrap; gap: 12px; }
+.ondo-calc-campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.ondo-campo {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--papel);
+}
+.ondo-campo > span { font-size: 15px; font-weight: 800; color: var(--tinta); }
+.ondo-campo small { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+.ondo-campo input, .ondo-campo select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--gris);
+  border-radius: 14px;
+  background: var(--papel);
+  font: 700 17px var(--letra-texto);
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.ondo-campo select { cursor: var(--puntero-mano, pointer); }
+.ondo-campo input:focus, .ondo-campo select:focus { border-color: var(--azul); box-shadow: 0 0 0 5px var(--azul-s); }
+
+.ondo-calc-resultados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.ondo-calc-resultados > div {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--papel);
+}
+.ondo-calc-resultados .es-principal { background: var(--cielo-s); box-shadow: inset 0 0 0 2px var(--cielo); }
+.ondo-calc-resultados .es-baja { background: var(--coral-s); box-shadow: inset 0 0 0 2px var(--coral); }
+.ondo-calc-resultados span { font-size: 15px; font-weight: 800; color: var(--tinta-2); }
+.ondo-calc-resultados strong {
+  font-family: var(--letra-titular);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ondo-calc-resultados small { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+.ondo-calc-resultados .es-principal span,
+.ondo-calc-resultados .es-principal strong,
+.ondo-calc-resultados .es-principal small { color: var(--cielo-o); }
+.ondo-calc-resultados .es-baja span,
+.ondo-calc-resultados .es-baja strong,
+.ondo-calc-resultados .es-baja small { color: var(--coral-o); }
+.ondo-calc-nota { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--papel); font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+
+@media (max-width: 820px) {
+  .ondo-tres, .ondo-votos, .ondo-calc-campos, .ondo-calc-resultados { grid-template-columns: 1fr; }
+  .ondo-calc-modos .gbc-boton { flex: 1 1 180px; white-space: normal; text-align: center; }
+  .ondo-votos strong { font-size: 34px; }
+  .ondo-barras li { grid-template-columns: minmax(0, 1fr) auto; }
+  .ondo-barra { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ondo-campo input, .ondo-campo select { transition: none; }
+}

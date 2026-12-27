@@ -1,0 +1,87 @@
+/* Guía «Qué es Pi Network». Prefijo: pi-. Lo común está en ../guias.css. */
+
+/* ── Cifras grandes dentro de un PanelDatos: el botón y los validadores ── */
+.pi-cifras { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.pi-cifras li { display: grid; gap: 8px; align-content: start; padding: 18px; border-radius: 18px; background: var(--c-s); min-width: 0; }
+.pi-cifras strong { font-family: var(--letra-titular); font-size: 36px; font-weight: 800; line-height: 1; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.pi-cifras span { font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--tinta); }
+
+/* ── Barras: los desbloqueos ── */
+.pi-barras { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pi-barras li { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 12px 14px; border-radius: 14px; background: var(--c-s); }
+.pi-barra-nombre { font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.pi-barra-nombre small { display: block; font-size: 15px; font-weight: 700; color: var(--tinta-2); }
+.pi-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
+.pi-barra i { display: block; height: 100%; border-radius: inherit; background: var(--c-o); }
+.pi-barras strong { min-width: 6.4em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* ── Los cuatro cajones del saldo ── */
+.pi-saldos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.pi-saldos li { display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; padding: 18px; border-radius: 18px; background: var(--c-s); min-width: 0; }
+.pi-saldos h3 { margin: 0; font-family: var(--letra-titular); font-size: 20px; font-weight: 800; color: var(--tinta); }
+.pi-saldos small { font-size: 15px; font-weight: 700; color: var(--tinta-2); }
+.pi-saldos p { margin: 4px 0 8px; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
+.pi-saldos b { justify-self: start; padding: 6px 12px; border-radius: 8px; background: var(--c-o); font-size: 15px; font-weight: 800; color: #fff; }
+
+/* ── Los ocho pasos ── */
+.pi-pasos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.pi-pasos li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; align-content: start; padding: 18px; border-radius: 18px; background: var(--c-s); min-width: 0; }
+.pi-paso-n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--c-o); font-family: var(--letra-titular); font-size: 18px; font-weight: 800; color: #fff; }
+.pi-pasos h3 { align-self: center; margin: 0; font-family: var(--letra-titular); font-size: 19px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+.pi-pasos p { grid-column: 1 / -1; margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
+
+/* ── A favor y en contra ── */
+.pi-balanza { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 34px 0; }
+.pi-balanza > .gbc-panel { margin: 0; align-content: start; }
+.pi-hechos { list-style: none; display: grid; gap: 14px; margin: 0; padding: 0; }
+.pi-hechos li { font-size: 16px; font-weight: 500; line-height: 1.6; color: var(--tinta); }
+
+/* ── Preguntas frecuentes ── */
+.pi-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.pi-preguntas h3:first-child { margin-top: 0; }
+
+/* ── Calculadora. El marco lo pone <Practica>. ── */
+.pi-calc { display: grid; color: var(--tinta); color-scheme: light; }
+.pi-calc-ayuda { margin: 0 0 16px; font-size: 17px; font-weight: 600; line-height: 1.5; color: #fff; }
+.pi-calc-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pi-campo { display: grid; gap: 10px; align-content: start; padding: 16px 18px; border-radius: 18px; background: var(--papel); min-width: 0; }
+.pi-campo--ancho { grid-column: 1 / -1; }
+.pi-campo > span, .pi-campo > label { font-size: 15px; font-weight: 800; color: var(--tinta); }
+.pi-campo small { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+.pi-campo input:not([type="range"]) {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--gris);
+  border-radius: 14px;
+  background: var(--papel);
+  font: 700 17px var(--letra-texto);
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.pi-campo input:not([type="range"]):focus { border-color: var(--azul); box-shadow: 0 0 0 5px var(--azul-s); }
+.pi-precio { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.pi-precio-botones { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.pi-calc-resultados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.pi-calc-resultados > div { display: grid; gap: 6px; align-content: start; padding: 18px 20px; border-radius: 18px; min-width: 0; }
+.pi-calc-resultados span { font-size: 15px; font-weight: 800; }
+.pi-calc-resultados strong { font-family: var(--letra-titular); font-size: 28px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pi-calc-resultados small { font-size: 15px; font-weight: 600; line-height: 1.45; }
+.pi-calc-resultados .es-hoy { background: var(--menta-s); color: var(--menta-o); }
+.pi-calc-resultados .es-luego { background: var(--amarillo-s); color: var(--amarillo-o); }
+.pi-calc-resultados .es-puntos { background: var(--coral-s); color: var(--coral-o); }
+.pi-calc-aviso { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--coral-s); font-size: 15px; font-weight: 700; line-height: 1.5; color: var(--coral-o); }
+.pi-calc-nota { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--papel); font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+
+@media (max-width: 820px) {
+  .pi-cifras, .pi-saldos, .pi-pasos, .pi-balanza, .pi-calc-campos, .pi-calc-resultados, .pi-precio { grid-template-columns: minmax(0, 1fr); }
+  .pi-cifras strong { font-size: 32px; }
+  .pi-precio-botones .gbc-boton { flex: 1 1 120px; }
+  .pi-barras li { grid-template-columns: minmax(0, 1fr) auto; }
+  .pi-barra { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pi-campo input { transition: none; }
+}

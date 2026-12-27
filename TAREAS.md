@@ -142,6 +142,22 @@ Y lo que obliga a lo anterior: **este archivo se mantiene al día siempre**. Si 
 - [ ] **Stellar: 3 pegatinas**: sus prompts, en `PEGATINAS-PENDIENTES.md`. La portada del cuaderno ya está colocada.
 - [ ] **Stellar, fechas que obligan a volver**: la etapa 2 del plan poscuántico (primer trimestre de 2027). Al revisarla, el reparto de la fundación y los fondos tokenizados.
 
+### 00r. Siete guías en borrador: Bitcoin, Polkadot, Arbitrum, Polygon, Ondo, Kaspa y Pi Network (27-12-2026)
+
+Escritas, auditadas y en `BORRADORES`, con su hoja de datos en `informes/` y cinco fichas nuevas (`parachain`, `cadena-lateral`, `accion-tokenizada`, `mainnet`, `presupuesto-de-seguridad`). Lo que falta:
+
+- [ ] **Sus portadas**: el admin tiene los siete prompts y los logos (`disenos/logos/`). Al llegar, a `public/guias/<slug>-cuaderno.webp` y a su campo `portada`.
+- [ ] **Al publicar cada guía, enlazarla desde las fichas nuevas**, donde ya se nombra en texto (los enlaces se quitaron el 27-12-2026 para no llevar a un 404): `bitcoin` en mainnet («Bitcoin»), presupuesto-de-seguridad («Bitcoin»); `polkadot` en parachain («Polkadot»), presupuesto-de-seguridad («Polkadot»); `polygon` en cadena-lateral («Polygon»); `ondo` en accion-tokenizada («Ondo»); `kaspa` en presupuesto-de-seguridad («Kaspa»); `pi-network` en mainnet («Pi Network»).
+- [ ] **Fechas que caducan**: Kaspa baja la recompensa el **4-1-2027** (apartados 4 y 6 y simulador); Ondo libera tokens el **18-1-2027** y tiene juicio a finales de enero (apartados 7 y 9, simulador y quiz); Polygon rebaja el staking el **1-2-2027**; Acala (Polkadot) cierra el 10-2-2027. Si se publican después, se rehace esa parte antes.
+- [ ] **Al publicar, enlaces entrantes** desde lo que ya nombra cada proyecto:
+  - Bitcoin: fichas `bitcoin` y `halving`; guías de Bitcoin Cash, Litecoin, blockchain y computación cuántica.
+  - Polkadot: fichas `subred`, `slashing` y `staking`; guía de Bittensor («construida con la tecnología de Polkadot»).
+  - Arbitrum: guías de Ethereum, Uniswap, Rain y Aave; ficha `capa-2`.
+  - Polygon: fichas `permuta` («sustituye su token antiguo por uno nuevo»), `capa-2` y `evm`.
+  - Ondo: guías de blockchain (`ex: "Ondo Finance…"`) y Canton; fichas `tokenizacion` y `token-de-gobernanza`.
+  - Kaspa: fichas `grafo-aciclico-dirigido`, `prueba-de-trabajo`, `confirmacion` y `asic`; guía de Hedera.
+  - Pi Network: fichas `actividad-economica`, `oferta-circulante` y `airdrop`; guía de Stellar.
+
 ### 00q. Capturas reales en las guías ya publicadas (19-12-2026)
 
 Desde el 19-12-2026 toda guía lleva al menos tres capturas reales de sus fuentes clave (skill `capturas-guia`, `<GuiaCaptura>`), y `npm run check` lo exige a las auditadas o publicadas desde esa fecha. Las cinco últimas se cerraron sin ellas.
