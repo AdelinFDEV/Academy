@@ -1,0 +1,98 @@
+/* Guía «Qué es Cosmos (ATOM)». Prefijo: cos-. Lo común está en ../guias.css. */
+
+/* ── Tarjetas de texto dentro de un PanelDatos: los tres nombres y lo que hay que saber del staking ── */
+.cos-fichas { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.cos-fichas.es-pares { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cos-fichas > li { display: grid; gap: 8px; align-content: start; padding: 18px; border-radius: 18px; background: var(--c-s); min-width: 0; }
+.cos-fichas small { font-size: 15px; font-weight: 800; color: var(--tinta-2); }
+.cos-fichas h3 { margin: 0; font-family: var(--letra-titular); font-size: 1.35rem; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+.cos-fichas p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
+
+/* ── Los pasos para vender ── */
+.cos-pasos { list-style: none; counter-reset: paso; display: grid; gap: 10px; margin: 0; padding: 0; }
+.cos-pasos > li { counter-increment: paso; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 14px; padding: 16px 18px; border-radius: 18px; background: var(--c-s); }
+.cos-pasos > li::before { content: counter(paso); grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--c); font-family: var(--letra-titular); font-size: 21px; font-weight: 800; color: var(--tinta); }
+.cos-pasos h3 { margin: 0; font-family: var(--letra-titular); font-size: 1.1rem; font-weight: 800; line-height: 1.3; color: var(--tinta); }
+.cos-pasos p { margin: 0; grid-column: 2; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
+
+/* ── Barras dentro de un PanelDatos: IBC y validadores ── */
+.cos-barras { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cos-barras li { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 12px 14px; border-radius: 14px; background: var(--c-s); }
+.cos-barra-nombre { font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.cos-barra-nombre small { display: block; font-size: 15px; font-weight: 700; color: var(--tinta-2); }
+.cos-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
+.cos-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
+.cos-barras strong { min-width: 6.4em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* ── Preguntas frecuentes ── */
+.cos-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.cos-preguntas h3:first-child { margin-top: 0; }
+
+/* ── Calculadora de staking ── */
+/* El marco lo pone <Practica>. */
+.cos-calc { display: grid; color: var(--tinta); color-scheme: light; }
+.cos-calc-ayuda { margin: 0 0 16px; font-family: var(--letra-texto); font-size: 17px; font-weight: 600; line-height: 1.5; color: #fff; }
+.cos-calc-campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cos-campo {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--papel);
+}
+.cos-campo > span { font-size: 15px; font-weight: 800; color: var(--tinta); }
+.cos-campo small { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+.cos-campo input:not([type="range"]), .cos-campo select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--gris);
+  border-radius: 14px;
+  background: var(--papel);
+  font: 700 17px var(--letra-texto);
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.cos-campo select { cursor: var(--puntero-mano, pointer); }
+.cos-campo input:not([type="range"]):focus, .cos-campo select:focus { border-color: var(--azul); box-shadow: 0 0 0 5px var(--azul-s); }
+
+.cos-calc-resultados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.cos-calc-resultados > div {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--papel);
+}
+.cos-calc-resultados .es-principal { background: var(--cielo-s); box-shadow: inset 0 0 0 2px var(--cielo); }
+.cos-calc-resultados .es-cero { background: var(--coral-s); box-shadow: inset 0 0 0 2px var(--coral); }
+.cos-calc-resultados span { font-size: 15px; font-weight: 800; color: var(--tinta-2); }
+.cos-calc-resultados strong {
+  font-family: var(--letra-titular);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cos-calc-resultados small { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+.cos-calc-resultados .es-principal span,
+.cos-calc-resultados .es-principal strong,
+.cos-calc-resultados .es-principal small { color: var(--cielo-o); }
+.cos-calc-resultados .es-cero span,
+.cos-calc-resultados .es-cero strong,
+.cos-calc-resultados .es-cero small { color: var(--coral-o); }
+.cos-calc-nota { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--papel); font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
+
+@media (max-width: 820px) {
+  .cos-fichas, .cos-fichas.es-pares, .cos-calc-campos, .cos-calc-resultados { grid-template-columns: 1fr; }
+  .cos-barras li { grid-template-columns: minmax(0, 1fr) auto; }
+  .cos-barra { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cos-campo input, .cos-campo select { transition: none; }
+}

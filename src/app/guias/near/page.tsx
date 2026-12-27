@@ -517,8 +517,9 @@ export default async function NearPage() {
           <h3 className="gbc-sub">El giro hacia la IA</h3>
           <p>
             El proyecto habla de «IA propiedad del usuario». En diciembre de 2025 lanzó NEAR AI Cloud y un chat
-            privado. Ejecutan modelos abiertos en chips capaces de cifrar los datos incluso mientras los procesan, para
-            que ni quien opera la máquina vea lo que le preguntas.
+            privado. Ejecutan modelos abiertos en{" "}
+            <Termino slug="entorno-de-ejecucion-de-confianza">chips con una zona aislada</Termino>, capaces de cifrar los
+            datos incluso mientras los procesan, para que ni quien opera la máquina vea lo que le preguntas.
           </p>
           <p>
             Una advertencia sobre todo esto.{" "}

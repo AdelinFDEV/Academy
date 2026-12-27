@@ -26,6 +26,45 @@
     "alto": 1067,
     "alt": "Propuesta del foro de gobernanza de Aave del 17 de diciembre de 2026 para cerrar el déficit de WETH en Aave v3 Ethereum Core"
   },
+  "/capturas/algorand/bloque-recompensa.webp": {
+    "guia": "algorand",
+    "fuente": "https://lora.algokit.io/mainnet/block/68277257",
+    "titulo": "Lora Block:68277257 mainnet",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 853,
+    "alt": "Bloque 68.277.257 de Algorand en el explorador Lora: 49 operaciones, la cuenta que lo propuso y comisiones de 0,001 ALGO"
+  },
+  "/capturas/algorand/bono-insostenible.webp": {
+    "guia": "algorand",
+    "fuente": "https://specs.algorand.co/ledger/non-normative/ledger-nn-staking-rewards",
+    "titulo": "Staking Rewards - Algorand Specifications",
+    "capturada": "2026-12-27",
+    "ancho": 1500,
+    "alto": 560,
+    "selector": "main",
+    "alt": "Especificación oficial de Algorand: el bono por bloque es, a propósito, insostenible con las comisiones de la red"
+  },
+  "/capturas/algorand/hoja-ruta-poscuantica.webp": {
+    "guia": "algorand",
+    "fuente": "https://algorand.co/blog/pq-matters-december-2026",
+    "titulo": "PQ Matters: December 2026",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 409,
+    "selector": "#hs_cos_wrapper_post_body ul:has(li:nth-child(3)):not(:has(a)):not(:has(li:nth-child(4)))",
+    "alt": "Hoja de ruta poscuántica de Algorand en diciembre de 2026: cuentas Falcon ya disponibles y la votación de la red, prevista para 2027"
+  },
+  "/capturas/algorand/recompensas-hasta-2028.webp": {
+    "guia": "algorand",
+    "fuente": "https://algorand.co/blog/algorand-community-update",
+    "titulo": "Algorand Community Update",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1005,
+    "selector": "#hs_cos_wrapper_post_body",
+    "alt": "Comunicado de Algorand del 6 de noviembre de 2026: mantiene las recompensas por validar hasta enero de 2028 y descarta por ahora quitar el tope de ALGO"
+  },
   "/capturas/arbitrum/accion-emergencia-binance.webp": {
     "guia": "arbitrum",
     "fuente": "https://forum.arbitrum.foundation/t/security-council-emergency-action-30-10-2026/31625",
@@ -80,6 +119,60 @@
     "alto": 1067,
     "alt": "Aviso oficial de Arbitrum: el Consejo de Seguridad ha pausado la activación de contratos nuevos de Stylus"
   },
+  "/capturas/aster/documentacion-aster-chain.webp": {
+    "guia": "aster",
+    "fuente": "https://docs.asterdexcorp.com/aster-chain/overview#smart-contracts-and-open-source-policy",
+    "titulo": "Overview | Asterdex",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación de Aster Chain: el código central de la cadena no es abierto y la fase 1 no admite validadores externos"
+  },
+  "/capturas/aster/documentacion-modo-1001x.webp": {
+    "guia": "aster",
+    "fuente": "https://docs.asterdexcorp.com/trading/1001x/degen-mode",
+    "titulo": "Degen Mode | Asterdex",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación oficial de Aster sobre el modo de apalancamiento de 500x, 750x y 1001x"
+  },
+  "/capturas/aster/documentacion-tokenomics.webp": {
+    "guia": "aster",
+    "fuente": "https://docs.asterdexcorp.com/usdaster-token/tokenomics",
+    "titulo": "Tokenomics | Asterdex",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación oficial del token ASTER: recompras con el 99 % de las comisiones y quema hasta 3.000 millones"
+  },
+  "/capturas/aster/esma-perpetuos-cfd.webp": {
+    "guia": "aster",
+    "fuente": "https://www.esma.europa.eu/node/228326",
+    "titulo": "ESMA reminds firms of their obligations under CFD product intervention measures amid rising offerings of perpetual futures",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Comunicado de la ESMA del 24 de febrero de 2026 sobre los perpetuos y las normas europeas de los CFD"
+  },
+  "/capturas/aster/tuit-cz-compra-aster.webp": {
+    "guia": "aster",
+    "fuente": "https://x.com/cz_binance/status/1984992347395141987",
+    "titulo": "Publicación en X",
+    "capturada": "2026-12-27",
+    "ancho": 1096,
+    "alto": 1463,
+    "alt": "Publicación de CZ del 2 de noviembre de 2025 en la que cuenta que ha comprado Aster con su dinero en Binance"
+  },
+  "/capturas/aster/tuit-defillama-retira-aster.webp": {
+    "guia": "aster",
+    "fuente": "https://x.com/0xngmi/status/1974801402456051868",
+    "titulo": "Publicación en X",
+    "capturada": "2026-12-27",
+    "ancho": 1096,
+    "alto": 1436,
+    "alt": "Publicación de 0xngmi, de DefiLlama, del 5 de octubre de 2025 sobre el volumen de perpetuos de Aster"
+  },
   "/capturas/avalanche/documentacion-helicon.webp": {
     "guia": "avalanche",
     "fuente": "https://build.avax.network/docs/primary-network/helicon-upgrade",
@@ -108,6 +201,69 @@
     "ancho": 1600,
     "alto": 1067,
     "alt": "Explorador oficial de la red principal de Avalanche"
+  },
+  "/capturas/beldex/aviso-github-188.webp": {
+    "guia": "beldex",
+    "fuente": "https://github.com/Beldex-Coin/beldex/issues/188",
+    "titulo": "Critical: Coinbase overspend check is dead code unlimited BDX minting possible via PoW fallback block · Issue #188 · Beldex-Coin/beldex",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 740,
+    "alt": "Aviso en GitHub del 10 de abril de 2026: la comprobación de la recompensa no se ejecuta y se podrían crear BDX sin límite"
+  },
+  "/capturas/beldex/bloque-8500-millones.webp": {
+    "guia": "beldex",
+    "fuente": "https://explorer.beldex.io/block/742425",
+    "titulo": "Beldex Blockchain Explorer",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1013,
+    "alt": "Explorador de Beldex: el bloque 742.425, del 11 de diciembre de 2021, crea 8.500 millones de BDX de una vez"
+  },
+  "/capturas/beldex/explorador-beldex.webp": {
+    "guia": "beldex",
+    "fuente": "https://explorer.beldex.io/",
+    "titulo": "Beldex Blockchain Explorer",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 833,
+    "alt": "Explorador oficial de Beldex: 3.822 masternodes activos, 10.000 BDX por nodo y 12,8 millones de BDX destruidos"
+  },
+  "/capturas/beldex/fallo-900-millones.webp": {
+    "guia": "beldex",
+    "fuente": "https://beldex.io/blog/beldex-network-update-hardfork-21.html",
+    "titulo": "Beldex Building private Dapp ecosystem",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1316,
+    "alt": "Comunicado de Beldex del 27 de junio de 2026: un validador recibió 900.018.906 BDX en vez de 6,25 y la red retrocedió 1.327 bloques"
+  },
+  "/capturas/beldex/kraken-retira-beldex.webp": {
+    "guia": "beldex",
+    "fuente": "https://support.kraken.com/es/articles/notice-bdx-migration",
+    "titulo": "Eliminación de Beldex (BDX) del listado y airdrop de BELDEX | Atención al cliente de Kraken",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1173,
+    "alt": "Aviso de Kraken sobre la retirada de Beldex (BDX) y el reparto del token nuevo"
+  },
+  "/capturas/beldex/puente-38-millones.webp": {
+    "guia": "beldex",
+    "fuente": "https://beldex.io/blog/bdx-bsc-bridge-and-new-contract-update.html",
+    "titulo": "Beldex Building private Dapp ecosystem",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1280,
+    "alt": "Comunicado de Beldex del 16 de junio de 2026: 38,2 millones de BDX-BSC creados sin respaldo"
+  },
+  "/capturas/beldex/reserva-dos-anos.webp": {
+    "guia": "beldex",
+    "fuente": "https://beldex.io/blog/beldex-announces-2-year-strategic-lock-bdx.html",
+    "titulo": "Beldex Building private Dapp ecosystem",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1227,
+    "alt": "Anuncio de Beldex del 16 de octubre de 2026: la suspensión de dos años es un compromiso, no un bloqueo fijado por la red"
   },
   "/capturas/bitcoin-cash/especificacion-mejora-2026.webp": {
     "guia": "bitcoin-cash",
@@ -340,6 +496,78 @@
     "alto": 1566,
     "alt": "Publicación de Solana en X del 3 de diciembre de 2026 anunciando la seguridad poscuántica de los activos antes del 31 de marzo de 2027"
   },
+  "/capturas/cosmos/hoja-de-ruta.webp": {
+    "guia": "cosmos",
+    "fuente": "https://forum.cosmos.network/t/17617",
+    "titulo": "The Hub's Governance Roadmap: Tokenomics and Product Direction - Tokenomics / Research Workstream - Cosmos Hub Forum",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Hoja de ruta del rediseño de ATOM publicada por Cosmos Labs en el foro oficial"
+  },
+  "/capturas/cosmos/propuesta-inflacion.webp": {
+    "guia": "cosmos",
+    "fuente": "https://www.mintscan.io/cosmos/proposals/1063",
+    "titulo": "COSMOS HUB Proposal 1063 - Mintscan",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Página de la propuesta 1063 de Cosmos Hub en el explorador Mintscan, aprobada en diciembre de 2026"
+  },
+  "/capturas/cosmos/sin-cadenas.webp": {
+    "guia": "cosmos",
+    "fuente": "https://docs.cosmos.network/hub/latest/getting-started/what-is-gaia#features-that-were-removed",
+    "titulo": "What is gaia - Cosmos Docs",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 853,
+    "alt": "Documentación oficial de Cosmos Hub con las funciones retiradas: ya no protege a otras cadenas"
+  },
+  "/capturas/cosmos/validadores.webp": {
+    "guia": "cosmos",
+    "fuente": "https://www.mintscan.io/cosmos/validators",
+    "titulo": "COSMOS HUB Validator - Mintscan",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Lista de validadores de Cosmos Hub en Mintscan, ordenada por ATOM delegados"
+  },
+  "/capturas/dogecoin/emision-dogecoin-dogechain.webp": {
+    "guia": "dogecoin",
+    "fuente": "https://dogechain.com/supply",
+    "titulo": "How Many Dogecoins Exist? 157.3B Live Supply · Dogechain",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Explorador Dogechain el 27 de diciembre de 2026: 157.332 millones de DOGE en circulación, 13,6 millones nuevos al día y una inflación del 3,16 % para los próximos doce meses"
+  },
+  "/capturas/dogecoin/propuesta-recorte-github.webp": {
+    "guia": "dogecoin",
+    "fuente": "https://github.com/dogecoin/dogecoin/issues/3776",
+    "titulo": "Proposal: Reduce Dogecoin Block Reward to 1,000 DOGE per Block (500 Million Annually) · Issue #3776 · dogecoin/dogecoin",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Propuesta 3776 en el GitHub de Dogecoin para bajar la recompensa a 1.000 DOGE por bloque: abierta el 26 de enero de 2025, aparece cerrada y pasada a debate"
+  },
+  "/capturas/dogecoin/reparto-dogecoin-dogechain.webp": {
+    "guia": "dogecoin",
+    "fuente": "https://dogechain.com/top",
+    "titulo": "Dogecoin Rich List: Top 1,000 Addresses (Live) · Dogechain",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Reparto de Dogecoin por direcciones en Dogechain: las diez mayores guardan el 44,31 %, las 90 siguientes el 21,70 % y las 900 siguientes el 16,99 %"
+  },
+  "/capturas/dogecoin/tuit-elon-musk-dogecoin.webp": {
+    "guia": "dogecoin",
+    "fuente": "https://x.com/elonmusk/status/1357241340313141249",
+    "titulo": "Publicación en X",
+    "capturada": "2026-12-27",
+    "ancho": 1096,
+    "alto": 446,
+    "alt": "Publicación de Elon Musk en X del 4 de febrero de 2021 sobre Dogecoin: «Dogecoin is the people's crypto»"
+  },
   "/capturas/ethena/esma-stablecoins-no-autorizadas.webp": {
     "guia": "ethena",
     "fuente": "https://esma.europa.eu/press-news/esma-news/esma-sets-out-supervisory-expectations-services-related-unauthorised",
@@ -368,6 +596,42 @@
     "selector": "h1",
     "alt": "Titular del 8 de diciembre de 2026: Tether anuncia una inversión estratégica en Ethena"
   },
+  "/capturas/ethereum-classic/anuncio-cierre-etc-cooperative.webp": {
+    "guia": "ethereum-classic",
+    "fuente": "https://etccooperative.org/posts/2026-11-11-etc-cooperative-to-wind-down-operations-en",
+    "titulo": "ETC Cooperative to Wind Down Operations",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1013,
+    "alt": "Anuncio oficial de noviembre de 2026: ETC Cooperative, la entidad que financiaba el desarrollo de Ethereum Classic, cierra sus operaciones"
+  },
+  "/capturas/ethereum-classic/coste-ataque-crypto51.webp": {
+    "guia": "ethereum-classic",
+    "fuente": "https://www.crypto51.app/",
+    "titulo": "Cost of a 51% Attack for Different Cryptocurrencies | Crypto51",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 933,
+    "alt": "Tabla de crypto51 con el coste teórico por hora de un ataque del 51 %: Ethereum Classic aparece con 158 TH/s y menos de 2.000 dólares"
+  },
+  "/capturas/ethereum-classic/ethereum-org-bifurcacion-dao.webp": {
+    "guia": "ethereum-classic",
+    "fuente": "https://ethereum.org/es/history/#dao-fork",
+    "titulo": "Cronología de todas las bifurcaciones de Ethereum (2014 hasta el presente) | ethereum.org",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "La cronología de ethereum.org cuenta la bifurcación de The DAO del 20 de julio de 2016 y el nacimiento de Ethereum Classic"
+  },
+  "/capturas/ethereum-classic/peticion-nolympia.webp": {
+    "guia": "ethereum-classic",
+    "fuente": "https://nolympia.dev",
+    "titulo": "Nolympia — Petition against the Olympia Treasury proposal for Ethereum Classic",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 827,
+    "alt": "Petición pública contra la tesorería Olympia de Ethereum Classic, con 35 firmas"
+  },
   "/capturas/hedera/documentacion-tarifas-hedera.webp": {
     "guia": "hedera",
     "fuente": "https://docs.hedera.com/hedera/networks/mainnet/fees",
@@ -394,6 +658,142 @@
     "ancho": 1600,
     "alto": 1067,
     "alt": "Página de tesorería del Consejo de Hedera, con el reparto de los 50.000 millones de HBAR y su calendario de liberación"
+  },
+  "/capturas/injective/codigo-privado.webp": {
+    "guia": "injective",
+    "fuente": "https://github.com/InjectiveFoundation/injective-core",
+    "titulo": "GitHub - InjectiveFoundation/injective-core · GitHub",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 693,
+    "alt": "Página de GitHub del repositorio injective-core: solo contiene un archivo, llamado SOURCE_CODE_IS_PRIVATE"
+  },
+  "/capturas/injective/explorador.webp": {
+    "guia": "injective",
+    "fuente": "https://injscan.com/",
+    "titulo": "Injective Explorer",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1040,
+    "alt": "Portada del explorador de Injective: unos 100.000.000 INJ en circulación, 640 millones de dólares de capitalización, 55,7 millones de INJ en staking y 7.325.264 INJ quemados"
+  },
+  "/capturas/injective/iassets.webp": {
+    "guia": "injective",
+    "fuente": "https://docs.injective.network/defi/trading/derivatives-iassets",
+    "titulo": "iAssets - Injective Docs",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1040,
+    "alt": "Página de iAssets en la documentación de Injective: dice que existen solo como derivados sintéticos"
+  },
+  "/capturas/injective/propuesta-617.webp": {
+    "guia": "injective",
+    "fuente": "https://injective.valopers.com/proposals/617",
+    "titulo": "Injective Proposal #617: The INJ Supply Squeeze | Valopers",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1013,
+    "alt": "Propuesta 617 de Injective, The INJ Supply Squeeze: aprobada en enero de 2026 con un 54,35 % de votos a favor y un 45,59 % de abstención"
+  },
+  "/capturas/internet-computer/ciclos.webp": {
+    "guia": "internet-computer",
+    "fuente": "https://docs.internetcomputer.org/references/cycle-costs/",
+    "titulo": "Cycle costs | ICP Developer Docs",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1125,
+    "alt": "Tabla oficial de costes en ciclos de Internet Computer"
+  },
+  "/capturas/internet-computer/gobernanza.webp": {
+    "guia": "internet-computer",
+    "fuente": "https://dashboard.internetcomputer.org/governance",
+    "titulo": "NNS governance · ICP Dashboard",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1125,
+    "alt": "Panel de gobernanza de Internet Computer con los ICP guardados en neuronas y el rendimiento por plazo"
+  },
+  "/capturas/internet-computer/panel-red.webp": {
+    "guia": "internet-computer",
+    "fuente": "https://dashboard.internetcomputer.org/network",
+    "titulo": "Network overview · ICP Dashboard",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1288,
+    "alt": "Mapa del panel oficial de Internet Computer con los centros de datos y el número de subredes, países, nodos y proveedores"
+  },
+  "/capturas/internet-computer/propuesta-140888.webp": {
+    "guia": "internet-computer",
+    "fuente": "https://dashboard.internetcomputer.org/proposal/140888",
+    "titulo": "Proposal 140888 · ICP Dashboard",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1125,
+    "alt": "Página de la propuesta 140888 en el panel oficial de Internet Computer, con el resultado de la votación"
+  },
+  "/capturas/jupiter/comisiones-ultra.webp": {
+    "guia": "jupiter",
+    "fuente": "https://docs.jup.ag/user-docs/trade/spot/fees",
+    "titulo": "Jupiter Swap Fees - Jupiter Documentation",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 895,
+    "selector": "table",
+    "alt": "Tabla oficial de comisiones de los cambios al contado en Jupiter"
+  },
+  "/capturas/jupiter/perpetuos-liquidacion.webp": {
+    "guia": "jupiter",
+    "fuente": "https://docs.jup.ag/user-docs/trade/perps/liquidation",
+    "titulo": "Liquidation - Jupiter Documentation",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1347,
+    "alt": "Documentación oficial de Jupiter Perps: en una liquidación se pierde toda la garantía restante"
+  },
+  "/capturas/jupiter/voto-emision-cero.webp": {
+    "guia": "jupiter",
+    "fuente": "https://discuss.jup.ag/t/draft-proposal-net-zero-emissions/39948",
+    "titulo": "Proposal: Net-Zero Emissions - Jupiter DAO - Jupiter Research",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Propuesta Net-Zero Emissions en el foro oficial de Jupiter"
+  },
+  "/capturas/jupiter/voto-staking-2027.webp": {
+    "guia": "jupiter",
+    "fuente": "https://discuss.jup.ag/t/proposal-extend-asr-through-2027/40242",
+    "titulo": "Proposal: Extend ASR Through 2027 - Jupiter DAO / ASR - Jupiter Research",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Propuesta oficial en el foro de Jupiter para prorrogar las recompensas del staking en 2027"
+  },
+  "/capturas/just/liquidacion-justlend.webp": {
+    "guia": "just",
+    "fuente": "https://docs.justlend.org/getting_started/concepts/liquidations/",
+    "titulo": "Liquidations on JustLend - JustLend Documentation",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación de JustLend: el valor de riesgo es la deuda dividida entre el límite de crédito, por 100, con un ejemplo que da 60,87"
+  },
+  "/capturas/just/propuesta-recompra-jst.webp": {
+    "guia": "just",
+    "fuente": "https://forum.just.network/t/774",
+    "titulo": "Proposal on JST Buyback & Burn Program - Governance / Grants - JUST DAO",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Propuesta original en el foro de JUST, del 11 de octubre de 2025, para recomprar y quemar JST con los ingresos del protocolo"
+  },
+  "/capturas/just/reglas-votacion-jst.webp": {
+    "guia": "just",
+    "fuente": "https://docs.justlend.org/governance/jips/",
+    "titulo": "JustLend Improvement Proposals (JIPs) - JustLend Documentation",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación de JustLend: una propuesta necesita 600 millones de votos a favor y, para presentarla, más de 200 millones de WJST"
   },
   "/capturas/kaspa/aviso-ledger-kaspa.webp": {
     "guia": "kaspa",
@@ -448,6 +848,169 @@
     "ancho": 1600,
     "alto": 1067,
     "alt": "Wiki oficial de Kaspa: DAGLabs recibió 8 millones de dólares de Polychain y otros, minó tras el lanzamiento y reunió menos del 3 % de la oferta máxima"
+  },
+  "/capturas/lighter/documentacion-comisiones.webp": {
+    "guia": "lighter",
+    "fuente": "https://docs.lighter.xyz/trading/trading-fees",
+    "titulo": "Trading Fees | Lighter Docs",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Página de comisiones de la documentación oficial de Lighter"
+  },
+  "/capturas/lighter/ethbeat-lighter.webp": {
+    "guia": "lighter",
+    "fuente": "https://ethbeat.org/layer2s/projects/lighter",
+    "titulo": "Lighter - ETHBEAT",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Ficha de Lighter en ETHBEAT, con su etapa, el valor que guarda y el análisis de riesgos"
+  },
+  "/capturas/lighter/tuit-incidente-noviembre.webp": {
+    "guia": "lighter",
+    "fuente": "https://x.com/Lighter_xyz/status/2122311006604984497",
+    "titulo": "Publicación en X",
+    "capturada": "2026-12-27",
+    "ancho": 1096,
+    "alto": 1150,
+    "alt": "Publicación de Lighter en X del 16 de noviembre de 2026: el incidente se debió a la clave API filtrada de un operador concreto y se activó el modo guardián"
+  },
+  "/capturas/lighter/tuit-parada-octubre.webp": {
+    "guia": "lighter",
+    "fuente": "https://x.com/Lighter_xyz/status/1977252708533911614",
+    "titulo": "Publicación en X",
+    "capturada": "2026-12-27",
+    "ancho": 1096,
+    "alto": 638,
+    "alt": "Publicación de Lighter en X del 12 de octubre de 2025 sobre su primera parada grave, de cuatro horas y media"
+  },
+  "/capturas/lighter/tuit-reparto-lit.webp": {
+    "guia": "lighter",
+    "fuente": "https://x.com/Lighter_xyz/status/2005862687331303804",
+    "titulo": "Publicación en X",
+    "capturada": "2026-12-27",
+    "ancho": 1096,
+    "alto": 954,
+    "alt": "Publicación de Lighter en X del 30 de diciembre de 2025: el equipo y los inversores tienen un año de bloqueo y tres de entrega lineal; 26 % para el equipo y 24 % para los inversores"
+  },
+  "/capturas/mantle/foro-mip23.webp": {
+    "guia": "mantle",
+    "fuente": "https://forum.mantle.xyz/t/passed-mip-23-mnt-supply-optimization-in-preparation-for-launch/7148",
+    "titulo": "[PASSED] MIP-23: $MNT Supply Optimization in Preparation for Launch - [Curated Archive] Mantle Products - Mantle Forum",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Foro de Mantle: la propuesta MIP-23, aprobada en junio de 2023, deja 3.000 millones de BIT sin convertir en MNT"
+  },
+  "/capturas/mantle/l2beat-riesgos.webp": {
+    "guia": "mantle",
+    "fuente": "https://ethbeat.org/layer2s/projects/mantle",
+    "titulo": "Mantle - ETHBEAT",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Ficha de Mantle en ETHBEAT, antes L2BEAT: 879,19 millones de dólares, nivel «Stage 0» y dos de los cinco riesgos marcados en rojo"
+  },
+  "/capturas/mantle/tesoreria-panel.webp": {
+    "guia": "mantle",
+    "fuente": "https://www.mantle.xyz/",
+    "titulo": "Mantle | Institutional Infrastructure for Real-World Assets",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1422,
+    "selector": "section[class*=\"border-[#1e2925]\"][class*=\"justify-center\"]",
+    "alt": "Panel de la tesorería en la web de Mantle: 1.032.885.198 dólares, con el 56,83 % en MNT, el 18,09 % en ETH, el 14,14 % en BTC y el 10,54 % en stablecoins"
+  },
+  "/capturas/mantle/votacion-mip36.webp": {
+    "guia": "mantle",
+    "fuente": "https://snapshot.box/#/s:bitdao.eth",
+    "titulo": "Mantle (prev. BitDAO)",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Votaciones de Mantle en Snapshot: la MIP-36 sale adelante con 78 votos y el 110 % del quórum, tras un primer intento rechazado con el 95 %"
+  },
+  "/capturas/midnight/actividad-midnight.webp": {
+    "guia": "midnight",
+    "fuente": "https://explorer.1am.xyz/",
+    "titulo": "1AM Explorer | Midnight & Cardano Explorer",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Portada del explorador 1AM con las transacciones de Midnight"
+  },
+  "/capturas/midnight/aviso-puente-wanchain.webp": {
+    "guia": "midnight",
+    "fuente": "https://x.com/midnightfdn/status/2079370237334413522",
+    "titulo": "Publicación en X",
+    "capturada": "2026-12-27",
+    "ancho": 1096,
+    "alto": 1142,
+    "alt": "Aviso de la Fundación Midnight: el robo afecta al puente de Wanchain entre Cardano y BNB Chain, no a la red Midnight"
+  },
+  "/capturas/midnight/documentacion-dust.webp": {
+    "guia": "midnight",
+    "fuente": "https://github.com/midnightntwrk/midnight-docs/blob/main/docs/concepts/dust-architecture.mdx#generation-rate-and-capacity",
+    "titulo": "midnight-docs/docs/concepts/dust-architecture.mdx at main · midnightntwrk/midnight-docs · GitHub",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación oficial de Midnight: 100 NIGHT generan 71 DUST al día y se llenan en una semana, con un tope de 500 DUST"
+  },
+  "/capturas/midnight/gobernanza-130-0.webp": {
+    "guia": "midnight",
+    "fuente": "https://explorer.1am.xyz/governance",
+    "titulo": "Governance | 1AM Explorer",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Explorador de Midnight con el reparto de turnos para producir bloques: 130 para operadores autorizados y 0 para registrados"
+  },
+  "/capturas/midnight/subscan-midnight.webp": {
+    "guia": "midnight",
+    "fuente": "https://midnight.subscan.io/",
+    "titulo": "Subscan | Aggregate Substrate ecological network high-precision Web3 explorer",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Explorador Subscan con los bloques, las transacciones y los contratos de Midnight"
+  },
+  "/capturas/morpho/blog-token-unico.webp": {
+    "guia": "morpho",
+    "fuente": "https://morpho.org/blog/aligning-around-morpho-the-only-asset-for-morpho",
+    "titulo": "Aligning Around MORPHO — The Only Asset For Morpho | Morpho",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1125,
+    "alt": "Comunicado de Morpho de junio de 2025: el token MORPHO será el único activo del proyecto"
+  },
+  "/capturas/morpho/riesgos-documentacion.webp": {
+    "guia": "morpho",
+    "fuente": "https://docs.morpho.org/learn/resources/risks/#bad-debt-risk-for-lenders",
+    "titulo": "Risk & Security Documentation | Morpho Docs",
+    "capturada": "2026-12-27",
+    "ancho": 1520,
+    "alto": 880,
+    "alt": "Documentación de Morpho: apartados sobre el riesgo de deuda incobrable y de falta de liquidez para quien presta"
+  },
+  "/capturas/morpho/ronda-175.webp": {
+    "guia": "morpho",
+    "fuente": "https://morpho.org/blog/morpho-association-raises-175m-to-build-the-open-credit-network-for-the-world",
+    "titulo": "Morpho Association Raises $175M To Build The Open Credit Network For The World | Morpho",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1000,
+    "alt": "Comunicado de Morpho sobre la financiación de 175 millones de dólares"
+  },
+  "/capturas/morpho/token-reparto.webp": {
+    "guia": "morpho",
+    "fuente": "https://docs.morpho.org/learn/governance/morpho-token/#strategic-partners",
+    "titulo": "The MORPHO token | Morpho Docs",
+    "capturada": "2026-12-27",
+    "ancho": 1520,
+    "alto": 1630,
+    "alt": "Documentación de Morpho: reparto del token MORPHO entre inversores y fundadores, con sus calendarios de liberación"
   },
   "/capturas/near/blog-near-inflacion-1-6.webp": {
     "guia": "near",
@@ -539,6 +1102,126 @@
     "ancho": 1600,
     "alto": 747,
     "alt": "Titular del 21 de diciembre de 2026: el tribunal de Delaware da la razón a la familia Allman en la lucha por el control de Ondo"
+  },
+  "/capturas/pancakeswap/cambio-de-nombre.webp": {
+    "guia": "pancakeswap",
+    "fuente": "https://blog.pancake.xyz/articles/pancake",
+    "titulo": "Introducing Pancake: More Than a Swap | Pancake",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Artículo del blog oficial del 18 de noviembre de 2026: PancakeSwap pasa a llamarse Pancake"
+  },
+  "/capturas/pancakeswap/fondo-de-staking.webp": {
+    "guia": "pancakeswap",
+    "fuente": "https://pancake.xyz/pools",
+    "titulo": "Pools | Pancake",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Único fondo de staking de CAKE abierto el 27 de diciembre de 2026: 2,27 % anual y 45 días para terminar"
+  },
+  "/capturas/pancakeswap/informe-quema-octubre.webp": {
+    "guia": "pancakeswap",
+    "fuente": "https://blog.pancake.xyz/articles/october-cake-burn-report",
+    "titulo": "October CAKE Burn Report | Pancake",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Informe oficial de octubre de 2026: 674.316 CAKE creados y 1.790.527 quemados"
+  },
+  "/capturas/pancakeswap/votacion-the-flip.webp": {
+    "guia": "pancakeswap",
+    "fuente": "https://snapshot.box/#/s:cakevote.eth/proposal/0x177e9b0ea5955a01ea832dd36cf3ad7bcbbb24c14d6e7e74656b736fc57ce251",
+    "titulo": "The Flip: Liquidity Should Get Paid More, The Kitchen proposes raising the LP fee share to 88%",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Votación The Flip en Snapshot: 3 millones de CAKE a favor y 1,2 millones en contra, con 43 votos"
+  },
+  "/capturas/pearl/cooperativas-mineria-pearl.webp": {
+    "guia": "pearl",
+    "fuente": "https://www.pearltrack.io/pools",
+    "titulo": "Pearl Mining Pools and Hashrate Audit | PearlTrack",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1333,
+    "alt": "Panel de PearlTrack con las cooperativas de minería de Pearl: la mayor, Kryptex, encuentra casi la mitad de los bloques"
+  },
+  "/capturas/pearl/estudio-trabajo-util.webp": {
+    "guia": "pearl",
+    "fuente": "https://arxiv.org/abs/2606.04819",
+    "titulo": "[2606.04819] The Usefulness Gap in Proof-of-Useful-Work: An Empirical Study of Pearl's cuPOW Protocol",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 907,
+    "selector": "#content-inner",
+    "alt": "Ficha en arXiv del estudio The Usefulness Gap in Proof-of-Useful-Work, sobre la red Pearl"
+  },
+  "/capturas/pearl/pip3-tarjetas-admitidas.webp": {
+    "guia": "pearl",
+    "fuente": "https://pearl-research-labs.github.io/pips/pip-0003",
+    "titulo": "PIP-3: FP PoUW Certificates | Pearl Improvement Proposals",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Borrador PIP-3 de Pearl, que cambia el cálculo que se mina y limita las tarjetas admitidas"
+  },
+  "/capturas/pearl/together-modelo-no-disponible.webp": {
+    "guia": "pearl",
+    "fuente": "https://www.together.ai/models/gemma-4-31b-it-pearl",
+    "titulo": "Gemma-4-31B-it-Pearl API: Pricing, Benchmarks & Docs | Together AI",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Ficha del modelo Gemma-4-31B-it-Pearl en Together AI, con el aviso de que no está disponible en su servicio por uso"
+  },
+  "/capturas/pepe/blockaid-web-pepe.webp": {
+    "guia": "pepe",
+    "fuente": "https://x.com/blockaid_/status/1996586483394777088",
+    "titulo": "Publicación en X",
+    "capturada": "2026-12-27",
+    "ancho": 1096,
+    "alto": 1132,
+    "alt": "Aviso de la empresa de seguridad Blockaid del 4 de diciembre de 2025: la web de Pepe lleva dentro código de Inferno Drainer"
+  },
+  "/capturas/pepe/comunicado-equipo-pepe.webp": {
+    "guia": "pepe",
+    "fuente": "https://x.com/pepecoineth/status/1695267128428114005",
+    "titulo": "Publicación en X",
+    "capturada": "2026-12-27",
+    "ancho": 1096,
+    "alto": 1340,
+    "alt": "Mensaje de la cuenta oficial de Pepe del 26 de agosto de 2023: unos 16 billones de tokens salieron de la cartera del equipo hacia varios exchanges"
+  },
+  "/capturas/pepe/fondo-uniswap-pepe.webp": {
+    "guia": "pepe",
+    "fuente": "https://app.uniswap.org/explore/pools/ethereum/0xA43fe16908251ee70EF74718545e4FE6C5cCEc9f",
+    "titulo": "PEPE/ETH: Compra y vende en Uniswap",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "El fondo de PEPE y ETH en Uniswap el 27 de diciembre de 2026: 3,1 billones de PEPE, 7,4 mil ETH y 23,5 millones de dólares en total"
+  },
+  "/capturas/pepe/lista-negra-pepe-blockscout.webp": {
+    "guia": "pepe",
+    "fuente": "https://eth.blockscout.com/tx/0xb162f87a3f4eb22f06573049967187fedbcd33a34a99c740dd98c261ce207e21",
+    "titulo": "Ethereum transaction 0xb162f87a3f4eb22f06573049967187fedbcd33a34a99c740dd98c261ce207e21 | Blockscout",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1355,
+    "selector": "[role='tabpanel']:not([hidden])",
+    "alt": "Operación del 14 de abril de 2023 en el explorador Blockscout: la cartera creadora de Pepe usa la función «blacklist» del contrato"
+  },
+  "/capturas/pepe/web-oficial-aviso-sin-valor.webp": {
+    "guia": "pepe",
+    "fuente": "https://www.pepe.vip/",
+    "titulo": "PEPE",
+    "capturada": "2026-12-27",
+    "ancho": 1598,
+    "alto": 200,
+    "selector": "#comp-lgm74cwf",
+    "alt": "Aviso en la web oficial de Pepe, en inglés: moneda sin valor propio ni expectativa de ganancia, sin equipo formal, «completamente inútil» y solo para entretenerse"
   },
   "/capturas/pi-network/calendario-desbloqueos.webp": {
     "guia": "pi-network",
@@ -668,6 +1351,42 @@
     "alto": 1200,
     "alt": "Artículo oficial de Polygon sobre la quema de POL, del 23 de diciembre de 2026"
   },
+  "/capturas/pump-fun/anuncio-quema.webp": {
+    "guia": "pump-fun",
+    "fuente": "https://pump.fun/docs/april-28-announcement",
+    "titulo": "April 28, 2026 Announcement | Pump",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1093,
+    "alt": "Anuncio oficial de Pump.fun del 28 de abril de 2026: PUMP no representa acciones ni derecho a ingresos, beneficios o dividendos"
+  },
+  "/capturas/pump-fun/aviso-fca.webp": {
+    "guia": "pump-fun",
+    "fuente": "https://www.fca.org.uk/news/warnings/pumpfun",
+    "titulo": "Pump.fun | FCA",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Aviso de la FCA británica sobre Pump.fun: empresa no autorizada que puede dirigirse a clientes del Reino Unido"
+  },
+  "/capturas/pump-fun/comisiones-oficiales.webp": {
+    "guia": "pump-fun",
+    "fuente": "https://pump.fun/docs/fees",
+    "titulo": "Pump.fun fees | Pump",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 853,
+    "alt": "Página oficial de comisiones de Pump.fun, del 7 de diciembre de 2026: crear una moneda no tiene comisión de plataforma y graduarla cuesta 0,015 SOL"
+  },
+  "/capturas/pump-fun/estudio-bitquery.webp": {
+    "guia": "pump-fun",
+    "fuente": "https://bitquery.io/investigations/solana-launchpad-year",
+    "titulo": "Pump.fun: 1 in 58 Coins Graduate, 79% Die After Day One - Bitquery",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1200,
+    "alt": "Investigación de Bitquery sobre once meses de tokens lanzados en Solana"
+  },
   "/capturas/quant/clearing-house-elige-quant.webp": {
     "guia": "quant",
     "fuente": "https://www.pymnts.com/blockchain/2026/the-clearing-house-taps-quant-to-power-tokenized-deposits-network/",
@@ -722,6 +1441,132 @@
     "ancho": 1600,
     "alto": 1067,
     "alt": "Aviso de Kraken: retirada del token RAIN, con el cierre del trading el 17 de junio de 2026"
+  },
+  "/capturas/shiba-inu/cierre-k9-finance-shibarium.webp": {
+    "guia": "shiba-inu",
+    "fuente": "https://k9-finance-dao.github.io/k9-docs",
+    "titulo": "K9 Finance DAO Product Documentation",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Aviso de K9 Finance: sus productos cerraron el 25 de febrero de 2026 por el ataque a Shibarium"
+  },
+  "/capturas/shiba-inu/contador-quema-shibburn.webp": {
+    "guia": "shiba-inu",
+    "fuente": "https://shibburn.com",
+    "titulo": "Shibburn",
+    "capturada": "2026-12-27",
+    "ancho": 1520,
+    "alto": 1440,
+    "alt": "Shibburn: contador con el total de SHIB quemados, 410,8 billones, y el 41,08 % de la cantidad inicial"
+  },
+  "/capturas/shiba-inu/deuda-sou-shib.webp": {
+    "guia": "shiba-inu",
+    "fuente": "https://docs.shib.io/sou/introduction",
+    "titulo": "Introduction - Shiba Inu Documentation",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación oficial de Shiba Inu: qué es SOU, el sistema que apunta lo que se debe a los afectados por el ataque, con capital original y capital pendiente"
+  },
+  "/capturas/shiba-inu/tuit-ataque-puente-shibarium.webp": {
+    "guia": "shiba-inu",
+    "fuente": "https://x.com/Shibtoken/status/1968419499528581286",
+    "titulo": "Publicación en X",
+    "capturada": "2026-12-27",
+    "ancho": 1096,
+    "alto": 1518,
+    "alt": "Mensaje de la cuenta oficial de Shib del 17 de septiembre de 2025 que explica el ataque: 4,6 millones de BONE prestados al instante y delegados a un validador para superar los dos tercios de los votos"
+  },
+  "/capturas/sky/galaxy.webp": {
+    "guia": "sky",
+    "fuente": "https://insights.skyeco.com/insights/sky-frontier-foundation-announces-sky-token-sale-to-galaxy-digital",
+    "titulo": "Sky Frontier Foundation Announces Galaxy Digital-Led Investor Group Has Signed Agreement to Acquire ~3.2 Billion SKY Tokens to Enable Repayment of Largest stUSDS Borrowing Position | Sky Ecosystem Insights",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 933,
+    "alt": "Comunicado de noviembre de 2026: un grupo liderado por Galaxy Digital compra unos 3.200 millones de SKY"
+  },
+  "/capturas/sky/panel.webp": {
+    "guia": "sky",
+    "fuente": "https://financial.skyeco.com/",
+    "titulo": "Sky Ecosystem Financial Insights",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Panel financiero del ecosistema Sky con las monedas en circulación y las reservas"
+  },
+  "/capturas/sky/penalizacion.webp": {
+    "guia": "sky",
+    "fuente": "https://upgrademkrtosky.sky.money",
+    "titulo": "MKR to SKY Upgrade – Avoid Penalty, Upgrade Today",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Página oficial de Sky sobre el cambio de MKR a SKY y su penalización"
+  },
+  "/capturas/sky/votacion.webp": {
+    "guia": "sky",
+    "fuente": "https://vote.sky.money/executive/0x0EC60CeA8aEf962C25a57ee5E3eF38100212Bf68",
+    "titulo": "Sky Governance - Proposal DC-IAM Parameter Updates, Delayed Upgrade Penalty Increase, WBTC Liquidation Incentive Decrease, Grove Funding Transfer, Facet Whitelisting, Spark Liquidity Layer DPAU Facet Whitelist and cBEAM Activation, cBEAM Activation for Test Halo DPAU, DAO Resolutions, Update Safe Harbor Agreement, Test Halo and Prime Agent Proxy Spells - December 3, 2026",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1147,
+    "alt": "Votación de Sky del 3 de diciembre de 2026: la subida de la penalización de MKR aparece en el título y entre sus medidas"
+  },
+  "/capturas/starknet/aviso-token-strk.webp": {
+    "guia": "starknet",
+    "fuente": "https://docs.starknet.io/learn/protocol/strk",
+    "titulo": "STRK - Starknet Documentation",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Documentación oficial de STRK, con el aviso de que el token no está pensado como inversión"
+  },
+  "/capturas/starknet/ethbeat.webp": {
+    "guia": "starknet",
+    "fuente": "https://ethbeat.org/layer2s/projects/starknet",
+    "titulo": "Starknet - ETHBEAT",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Ficha de Starknet en ETHBEAT, con su etapa de descentralización, el valor asegurado y las operaciones por segundo"
+  },
+  "/capturas/starknet/extended-arc.webp": {
+    "guia": "starknet",
+    "fuente": "https://docs.extended.exchange/about-extended/migration-from-starknet-to-arc",
+    "titulo": "Migration from Starknet to Arc | Extended Documentation",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Aviso de Extended sobre su traslado de Starknet a Arc el 22 de octubre de 2026"
+  },
+  "/capturas/starknet/incidente-enero.webp": {
+    "guia": "starknet",
+    "fuente": "https://www.starknet.io/blog/starknet-incident-report-january-5-2026/",
+    "titulo": "Starknet Incident Report - January 5, 2026 | Starknet",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Informe oficial de Starknet sobre la parada de la red del 5 de enero de 2026"
+  },
+  "/capturas/starknet/staking.webp": {
+    "guia": "starknet",
+    "fuente": "https://dashboard.endur.fi/",
+    "titulo": "Starknet Staking Dashboard: STRK & BTC Validators | Endur",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Panel de staking de Starknet con los STRK bloqueados, el rendimiento y el número de validadores"
+  },
+  "/capturas/starknet/votacion-l1.webp": {
+    "guia": "starknet",
+    "fuente": "https://community.starknet.io/t/should-starknet-become-an-independent-post-quantum-l1/116392",
+    "titulo": "Should Starknet become an independent post-quantum L1? - 🏛 Governance - Starknet Community Forum",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Sondeo del foro oficial sobre si Starknet debe ser una capa 1 independiente"
   },
   "/capturas/stellar/cryptonomist-fondos-tokenizados-stellar.webp": {
     "guia": "stellar",
@@ -875,5 +1720,89 @@
     "ancho": 1600,
     "alto": 1067,
     "alt": "Propuesta UNIfication en la web de gobernanza de Uniswap, aprobada en diciembre de 2025"
+  },
+  "/capturas/venice/privacidad-cuatro-modos.webp": {
+    "guia": "venice",
+    "fuente": "https://venice.ai/privacy",
+    "titulo": "Privacidad en Venice | Venice AI",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1782,
+    "selector": "#how-it-works",
+    "alt": "Página de privacidad de Venice con sus cuatro modos: Anónimo, Privado, TEE y E2EE, y qué hace cada uno"
+  },
+  "/capturas/venice/proveedores-venice.webp": {
+    "guia": "venice",
+    "fuente": "https://venice.ai/subprocessors",
+    "titulo": "Subencargados | Venice AI",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1128,
+    "selector": "table",
+    "alt": "Lista de proveedores de inferencia de Venice, con el modo de privacidad de cada uno: retención cero de datos o anónimo"
+  },
+  "/capturas/venice/quemas-venice.webp": {
+    "guia": "venice",
+    "fuente": "https://venice.ai/token/burns",
+    "titulo": "VVV Burn Tracker | Venice - Venice | Private AI for Unlimited Creative Freedom",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 985,
+    "alt": "Rastreador de quema de Venice: total de VVV destruidos hasta el 27 de diciembre de 2026"
+  },
+  "/capturas/venice/recorte-emision-oficial.webp": {
+    "guia": "venice",
+    "fuente": "https://venice.ai/blog/tokenomics-update-credit-burns-and-diem-supply-expansion",
+    "titulo": "Tokenomics Update: Credit Burns and a Higher DIEM Supply Target",
+    "capturada": "2026-12-27",
+    "ancho": 1260,
+    "alto": 1291,
+    "selector": "article .prose",
+    "alt": "Aviso de Venice del 5 de agosto de 2026: la emisión de VVV baja de 3 a 2 millones al año, y 5 de cada 100 dólares en créditos se destinan a quemar tokens"
+  },
+  "/capturas/venice/sonda-ktibow.webp": {
+    "guia": "venice",
+    "fuente": "https://github.com/KTibow/venetian-recursion/releases/tag/probe-44936721959",
+    "titulo": "Release Probe 2026-11-21 · KTibow/venetian-recursion · GitHub",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Resultado publicado en GitHub de la prueba del 21 de noviembre de 2026: qué empresa ejecutó cada modelo pedido a Venice"
+  },
+  "/capturas/xdc/circle-usdc.webp": {
+    "guia": "xdc",
+    "fuente": "https://www.circle.com/multi-chain-usdc/xdc",
+    "titulo": "USDC on XDC | Use USDC on XDC | Circle",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 827,
+    "alt": "Circle indica 53,12 millones de dólares en USDC emitidos sobre XDC Network a 27 de diciembre de 2026"
+  },
+  "/capturas/xdc/nota-quema-pruebas.webp": {
+    "guia": "xdc",
+    "fuente": "https://github.com/XinFinOrg/XDPoSChain/releases/tag/v3.0.0-testnet-3",
+    "titulo": "Release v3.0.0-testnet-3 · XinFinOrg/XDPoSChain · GitHub",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1616,
+    "alt": "Nota oficial del programa de XDC Network: la quema de comisiones se activa solo en la red de pruebas"
+  },
+  "/capturas/xdc/recompensas-documentacion.webp": {
+    "guia": "xdc",
+    "fuente": "https://docs.xdc.network/xdcchain/rewards/#per-node-reward-masternodes",
+    "titulo": "Rewards Mechanism",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 763,
+    "alt": "Cálculo oficial de XDC Network: cada masternode ganaría unos 60.000 XDC al mes con un depósito de 10 millones"
+  },
+  "/capturas/xdc/rwa-xdc.webp": {
+    "guia": "xdc",
+    "fuente": "https://app.rwa.xyz/networks/xdc",
+    "titulo": "XDC RWA: Tokenized Assets on XDC | RWA.xyz",
+    "capturada": "2026-12-27",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Ficha de XDC en RWA.xyz"
   }
 }

@@ -1,0 +1,53 @@
+/* Guía «Qué es Pump.fun». Prefijo: pmp-. Lo común está en ../guias.css. */
+
+/* ── Pasos y tarjetas de texto ── */
+.pmp-pasos { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.pmp-pasos--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pmp-pasos > li { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 18px; border-radius: 18px; background: var(--c-s); }
+.pmp-pasos b { font-family: var(--letra-titular); font-size: 18px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.pmp-pasos p { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.55; color: var(--tinta); }
+.pmp-paso-n { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--c); font-family: var(--letra-titular); font-size: 19px; font-weight: 800; color: var(--tinta); }
+
+/* ── Barras dentro de un PanelDatos ── */
+.pmp-barras { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pmp-barras li { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 12px 14px; border-radius: 14px; background: var(--c-s); }
+.pmp-barra-nombre { font-size: 16px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.pmp-barra-nombre small { display: block; font-size: 15px; font-weight: 700; color: var(--tinta-2); }
+.pmp-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
+.pmp-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
+.pmp-barras strong { min-width: 6.4em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* ── La tabla del ejemplo cabe entera en el móvil ── */
+.gbc-tabla.pmp-tabla-corta { min-width: 0; }
+
+/* ── Preguntas frecuentes ── */
+.pmp-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.pmp-preguntas h3:first-child { margin-top: 0; }
+
+/* ── Simulador de la curva. El marco lo pone <Practica>. ── */
+.pmp-calc { display: grid; color: var(--tinta); color-scheme: light; }
+.pmp-calc-ayuda { margin: 0 0 14px; font-family: var(--letra-texto); font-size: 17px; font-weight: 600; line-height: 1.5; color: #fff; }
+.pmp-calc-ayuda--salida { margin: 22px 0 12px; }
+.pmp-calc-campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pmp-campo { display: grid; gap: 10px; align-content: start; min-width: 0; padding: 16px 18px; border-radius: 18px; background: var(--papel); }
+.pmp-campo > span { font-size: 17px; font-weight: 800; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.pmp-campo small { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--tinta-2); }
+.pmp-calc-modos { display: flex; flex-wrap: wrap; gap: 12px; }
+.pmp-calc-resultados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.pmp-calc-resultados > div { display: grid; gap: 6px; align-content: start; padding: 18px 20px; border-radius: 18px; }
+.pmp-calc-resultados .es-pantalla { background: var(--cielo-s); color: var(--cielo-o); }
+.pmp-calc-resultados .es-gana { background: var(--menta-s); color: var(--menta-o); }
+.pmp-calc-resultados .es-pierde { background: var(--coral-s); color: var(--coral-o); }
+.pmp-calc-resultados .es-creador { background: var(--amarillo-s); color: var(--amarillo-o); }
+.pmp-calc-resultados span { font-size: 15px; font-weight: 800; }
+.pmp-calc-resultados strong { font-family: var(--letra-titular); font-size: 28px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pmp-calc-resultados small { font-size: 15px; font-weight: 600; line-height: 1.45; }
+.pmp-calc-nota { margin: 14px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--lila-s); font-size: 16px; font-weight: 600; line-height: 1.6; color: var(--tinta); }
+
+@media (max-width: 820px) {
+  .pmp-pasos, .pmp-pasos--dos, .pmp-calc-campos, .pmp-calc-resultados { grid-template-columns: 1fr; }
+  .pmp-calc-modos .gbc-boton { flex: 1 1 140px; white-space: normal; text-align: center; }
+  .pmp-barras li { grid-template-columns: minmax(0, 1fr) auto; }
+  .gbc-tabla.pmp-tabla-corta :is(th, td) { padding-inline: 12px; }
+  .pmp-barra { grid-column: 1 / -1; grid-row: 2; }
+}

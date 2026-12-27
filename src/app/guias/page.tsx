@@ -12,7 +12,7 @@ import CtaRegistro from "@/components/pub/CtaRegistro";
 import PortadaCurso from "@/app/cursos/PortadaCurso";
 import { NIVEL, paraBuscador } from "@/lib/buscarGuias";
 import { cursosPublicados } from "@/lib/cursos";
-import type { GuideMeta } from "@/lib/guides";
+import { TAG_MEME, type GuideMeta } from "@/lib/guides";
 import { guiasVisiblesRecientes } from "@/lib/guiasVisibles";
 import { herramienta } from "@/lib/herramientas";
 import { itemListSchema } from "@/lib/schema";
@@ -121,6 +121,7 @@ export default async function GuiasPage() {
     nivel: NIVELES.find((n) => n.nivel === g.difficulty)?.id ?? "basico",
     tiempo: g.readTime,
     secciones: g.sections,
+    meme: g.tags.includes(TAG_MEME),
     portada: g.portada,
     encuadre: g.encuadre,
   }));

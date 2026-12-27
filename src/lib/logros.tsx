@@ -5,7 +5,7 @@ import {
   CalendarRange, Anchor, Crosshair, Footprints, Scale, Wind, Sun, Sigma, Mountain, CalendarDays,
   Calculator, Globe, Timer, Link as LinkIcon, Fuel, TicketCheck, Mail, Handshake, EyeOff, AtSign, GitFork, Coins,
   Dices, ArrowLeftRight, ScanEye, Package, Repeat2, MessagesSquare, Umbrella, BrainCircuit, Triangle, HeartPulse, FileCheck, Atom,
-  Blocks, Boxes, ShieldHalf, CalendarClock, IdCard, ScrollText, Users,
+  Blocks, Boxes, ShieldHalf, CalendarClock, IdCard, ScrollText, Users, Dog, MessageSquareLock, Landmark, Ruler, ChartSpline, Ticket, ArrowRightLeft, Server, EyeClosed, Gavel, Bone, ScanText, Orbit, MoonStar, CakeSlice, Route, BadgeCheck, Vault, BadgePercent, Pickaxe, ListOrdered, MessageSquareDashed, Container,
 } from "lucide-react";
 import { GUIDES, TODAS_LAS_GUIAS, type GuideMeta } from "@/lib/guides";
 import { MILESTONES, milestoneBadgeId } from "@/components/trading/tjStats";
@@ -236,6 +236,29 @@ const GUIDE_BADGE_ICON_BY_SLUG: Record<string, (size: number) => React.ReactNode
   "ondo": (size) => <ScrollText size={size} aria-hidden="true" />,                   // Letra del Tesoro
   "kaspa": (size) => <Boxes size={size} aria-hidden="true" />,                       // Diez por Segundo
   "pi-network": (size) => <Users size={size} aria-hidden="true" />,                  // Círculo de Confianza
+  "dogecoin": (size) => <Dog size={size} aria-hidden="true" />,  // Perro Guardián
+  "venice": (size) => <MessageSquareLock size={size} aria-hidden="true" />,  // Sin Registro
+  "just": (size) => <Landmark size={size} aria-hidden="true" />,  // Pilar de TRON
+  "morpho": (size) => <Ruler size={size} aria-hidden="true" />,  // Mercado a Medida
+  "pump-fun": (size) => <ChartSpline size={size} aria-hidden="true" />,  // Curva Completa
+  "xdc": (size) => <Container size={size} aria-hidden="true" />,  // Comercio Mundial
+  "beldex": (size) => <MessageSquareDashed size={size} aria-hidden="true" />,  // Mensaje Oculto
+  "injective": (size) => <ListOrdered size={size} aria-hidden="true" />,  // Libro de Órdenes
+  "pearl": (size) => <Pickaxe size={size} aria-hidden="true" />,  // Trabajo Útil
+  "lighter": (size) => <BadgePercent size={size} aria-hidden="true" />,  // Comisión Cero
+  "mantle": (size) => <Vault size={size} aria-hidden="true" />,  // Tesorería Abierta
+  "starknet": (size) => <BadgeCheck size={size} aria-hidden="true" />,  // Prueba Matemática
+  "jupiter": (size) => <Route size={size} aria-hidden="true" />,  // Mejor Ruta
+  "pancakeswap": (size) => <CakeSlice size={size} aria-hidden="true" />,  // Tortitas Contadas
+  "midnight": (size) => <MoonStar size={size} aria-hidden="true" />,  // Secreto Demostrable
+  "cosmos": (size) => <Orbit size={size} aria-hidden="true" />,  // Red de Redes
+  "pepe": (size) => <ScanText size={size} aria-hidden="true" />,  // Letra Pequeña
+  "shiba-inu": (size) => <Bone size={size} aria-hidden="true" />,  // Contador de Ceros
+  "ethereum-classic": (size) => <Gavel size={size} aria-hidden="true" />,  // El Código Manda
+  "aster": (size) => <EyeClosed size={size} aria-hidden="true" />,  // Órdenes Ocultas
+  "internet-computer": (size) => <Server size={size} aria-hidden="true" />,  // Ordenador Mundial
+  "sky": (size) => <ArrowRightLeft size={size} aria-hidden="true" />,  // Cambio de Guardia
+  "algorand": (size) => <Ticket size={size} aria-hidden="true" />,  // Sorteo Secreto
 };
 
 function DiarioGuiaBadgeIcon({ size = 24 }: { size?: number }) {

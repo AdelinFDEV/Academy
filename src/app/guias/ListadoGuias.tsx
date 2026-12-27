@@ -7,12 +7,13 @@ import { useSearchParams } from "next/navigation";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 /**
- * La rejilla de /guias, con su filtro por nivel y su paginación (24-12-2026,
+ * La rejilla de /guias, con su filtro por nivel (y el de meme coins) y su paginación (24-12-2026,
  * diseño de las páginas públicas: ESTILO-PUBLICO.md). Hermana mayor de la
  * sección de guías de la portada (GuiasInicio) y construida como el índice del
  * diccionario (GlosarioClient):
  *
- *  · Qué se ve —el nivel y la página— vive en la URL (`?nivel=basico&pag=2`),
+ *  · Qué se ve —el nivel o las meme coins, y la página— vive en la URL
+ *    (`?nivel=basico&pag=2`, `?tipo=meme`),
  *    no en un estado: al volver de una guía con «atrás» se sigue donde se
  *    estaba. Next sincroniza `useSearchParams` con `history.replaceState`, así
  *    que cambiar de filtro no pide nada al servidor.
@@ -54,6 +55,8 @@ export interface GuiaListado {
   /** «15 min». */
   tiempo: string;
   secciones: number;
+  /** Es de una meme coin (etiqueta `TAG_MEME` de la guía): sale en su filtro. */
+  meme: boolean;
   portada?: string;
   /** El acercamiento de su miniatura en el móvil (GuideMeta.encuadre). */
   encuadre?: number;
@@ -90,11 +93,14 @@ const sinMovimiento = () => window.matchMedia("(prefers-reduced-motion: reduce)"
  * Cambia lo que se ve, en la URL. Todo cambio vuelve a la primera página,
  * salvo que sea la página lo que cambia.
  */
-function ver(cambios: { nivel?: NivelId | null; pag?: number }) {
+function ver(cambios: { filtro?: NivelId | "meme" | null; pag?: number }) {
   const p = new URLSearchParams(window.location.search);
-  if (cambios.nivel !== undefined) {
-    if (cambios.nivel) p.set("nivel", cambios.nivel);
-    else p.delete("nivel");
+  // El nivel y las meme coins no se suman: elegir uno quita el otro.
+  if (cambios.filtro !== undefined) {
+    p.delete("nivel");
+    p.delete("tipo");
+    if (cambios.filtro === "meme") p.set("tipo", "meme");
+    else if (cambios.filtro) p.set("nivel", cambios.filtro);
   }
   if (cambios.pag && cambios.pag > 1) p.set("pag", String(cambios.pag));
   else p.delete("pag");
@@ -120,7 +126,7 @@ export function NivelesHero({ niveles, total }: { niveles: NivelListado[]; total
             type="button"
             className="gu-nivel-fila"
             aria-label={`Ver ${n.guias === 1 ? "la guía" : `las ${n.guias} guías`} de nivel ${n.nombre.toLowerCase()}`}
-            onClick={() => { ver({ nivel: n.id }); alListado(); }}
+            onClick={() => { ver({ filtro: n.id }); alListado(); }}
           >
             <span className="gu-nivel-nombre">{n.nombre}</span>
             {/* La parte del total que es de este nivel. */}
@@ -148,9 +154,15 @@ export default function ListadoGuias({ guias, niveles, oferta }: {
   const columnas = estrecha ? COLUMNAS_ESTRECHA : COLUMNAS;
   const nombreNivel = useMemo(() => new Map(niveles.map((n) => [n.id, n.nombre])), [niveles]);
 
+  // El filtro de meme coins solo existe cuando hay alguna guía publicada.
+  const memes = useMemo(() => guias.filter((g) => g.meme), [guias]);
+  const soloMemes = params.get("tipo") === "meme" && memes.length > 0;
   const pedido = params.get("nivel");
-  const nivel = niveles.find((n) => n.id === pedido) ?? null;
-  const filtradas = useMemo(() => (nivel ? guias.filter((g) => g.nivel === nivel.id) : guias), [guias, nivel]);
+  const nivel = soloMemes ? null : niveles.find((n) => n.id === pedido) ?? null;
+  const filtradas = useMemo(
+    () => (soloMemes ? memes : nivel ? guias.filter((g) => g.nivel === nivel.id) : guias),
+    [guias, memes, nivel, soloMemes],
+  );
 
   const totalPaginas = Math.max(1, Math.ceil(filtradas.length / porPagina));
   const pedida = Number.parseInt(params.get("pag") ?? "1", 10);
@@ -191,19 +203,25 @@ export default function ListadoGuias({ guias, niveles, oferta }: {
       {/* El nivel y, al lado, cuántas hay con lo elegido. Al cambiar de página
           se vuelve aquí. */}
       <div className="gu-resumen" id={ANCLA}>
-        <div className="gu-chips" role="group" aria-label="Filtrar por nivel">
-          <button type="button" className="pb-chip" aria-pressed={!nivel} onClick={() => ver({ nivel: null })}>
+        <div className="gu-chips" role="group" aria-label="Filtrar las guías">
+          <button type="button" className="pb-chip" aria-pressed={!nivel && !soloMemes} onClick={() => ver({ filtro: null })}>
             Todas <small>{guias.length}</small>
           </button>
           {niveles.map((n) => (
-            <button key={n.id} type="button" className="pb-chip" aria-pressed={nivel?.id === n.id} onClick={() => ver({ nivel: n.id })}>
+            <button key={n.id} type="button" className="pb-chip" aria-pressed={nivel?.id === n.id} onClick={() => ver({ filtro: n.id })}>
               {n.nombre} <small>{n.guias}</small>
             </button>
           ))}
+          {memes.length > 0 && (
+            <button type="button" className="pb-chip" aria-pressed={soloMemes} onClick={() => ver({ filtro: "meme" })}>
+              Meme coins <small>{memes.length}</small>
+            </button>
+          )}
         </div>
         <p className="gu-conteo" aria-live="polite">
           <b>{total} {total === 1 ? "guía" : "guías"}</b>
           {nivel && <> de nivel {nivel.nombre.toLowerCase()}</>}
+          {soloMemes && <> de meme coins</>}
           {totalPaginas > 1 && <> · página {pagina} de {totalPaginas}</>}
         </p>
       </div>

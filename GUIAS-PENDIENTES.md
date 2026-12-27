@@ -41,48 +41,28 @@ Una guía por moneda, poco a poco, como las de Worldcoin, Render, Hyperliquid y 
 curl -s "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50"   | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>JSON.parse(d).forEach(c=>console.log(c.market_cap_rank,c.symbol.toUpperCase(),c.name)))"
 ```
 
-**No queda ninguna.** Las 15 que quedaban se escribieron y auditaron el 14-11-2026 y están en `BORRADORES` (`src/lib/guides.ts`), a la espera de su portada y de que el admin las publique: Zcash, NEAR, Bitcoin Cash, Litecoin, Avalanche, Uniswap, Canton, Sui, Toncoin (ahora Gram), Hedera, Rain, Bittensor, Quant, Ethena y Aave. Lo que les falta está en `TAREAS.md`.
+**No queda ninguna pendiente** de las que cerró el admin: las últimas se hicieron el 27-12-2026 y están en `BORRADORES`. Si quiere seguir, las siguientes candidatas son las de aquí abajo.
 
-### Segunda tanda: del puesto 50 al 100 (CoinGecko, 15-11-2026)
+### Para más adelante: del puesto 50 al 100 (CoinGecko, 15-11-2026)
 
-Mismo criterio que la primera: fuera estables, tokens de exchange, memes y activos tradicionales tokenizados. Para ver el tramo, el comando de arriba con `per_page=100`. **El puesto es el de ese día** y cambia: antes de empezar una, se vuelve a mirar, y si la moneda ha caído mucho o el proyecto ha cambiado, se decide con el admin si sigue mereciendo guía.
+Mismo criterio que la primera: fuera estables, tokens de exchange, memes (salvo las tres de la categoría «Meme coins»: Dogecoin, Shiba Inu y Pepe) y activos tradicionales tokenizados. Para ver el tramo, el comando de arriba con `per_page=100`. **El puesto es el de ese día** y cambia: antes de empezar una, se vuelve a mirar, y si la moneda ha caído mucho o el proyecto ha cambiado, se decide con el admin si sigue mereciendo guía.
 
-Quedan **24 por explicar**, en el orden del ranking (dos de ellas, por verificar):
+Se guardan por si el admin quiere seguir después.
 
 | Puesto | Proyecto | Símbolo | Qué es, en una línea | Nota |
 |---|---|---|---|---|
 | 54 | World Liberty Financial | WLFI | Token de gobierno del proyecto DeFi de la familia Trump, emisor de la estable USD1 | Tema político: datos y fuentes con cuidado; sin opinión |
-| 57 | Pump.fun | PUMP | Plataforma para lanzar memecoins; PUMP es el token de la plataforma, no un meme | Entra por decisión del admin (15-11-2026): se explica la plataforma y su riesgo, no se anuncia ningún meme |
-| 59 | Aster | ASTER | Exchange descentralizado de futuros perpetuos en BNB Chain | Rival de Hyperliquid: enlazar su guía |
-| 60 | Morpho | MORPHO | Protocolo de préstamos que optimiza y crea mercados de crédito sobre otros | Enlaza con Aave |
-| 61 | Mantle | MNT | Capa 2 de Ethereum, muy ligada a Bybit | No es token de exchange, pero contar el vínculo |
-| 62 | Sky (antes Maker) | SKY | Gobierno del emisor de DAI y USDS; sustituyó a MKR | La migración MKR → SKY es la pregunta típica |
-| 64 | Internet Computer | ICP | Cadena que aloja webs y aplicaciones enteras en la red | |
-| 65 | JUST | JST | Plataforma DeFi del ecosistema TRON (préstamos y estables) | Enlaza con TRON |
-| 68 | Bitway | BTW | Token de gobierno de una plataforma de rendimiento, pagos y financiación sobre bitcoin | **Por verificar**: proyecto reciente y con poca información pública |
-| 71 | Ethereum Classic | ETC | La cadena original de Ethereum que no aceptó el hard fork de 2016 | Ficha `hard-fork` |
-| 74 | Venice | VVV | IA generativa privada: modelos abiertos sin guardar conversaciones; VVV da acceso a la API | |
-| 77 | Jupiter | JUP | Agregador de intercambios y perpetuos de Solana | Enlaza con Solana |
-| 78 | Midnight | NIGHT | Cadena de privacidad del ecosistema Cardano, con pruebas de conocimiento cero | Enlaza con Cardano, Zcash y Monero |
-| 82 | Lighter | LIT | Exchange descentralizado de perpetuos con pruebas de conocimiento cero | Rival de Hyperliquid y Aster |
-| 84 | Algorand | ALGO | Prueba de participación pura, con finalidad inmediata | |
-| 86 | Cosmos Hub | ATOM | El «internet de cadenas»: el protocolo IBC y su centro | |
-| 87 | Injective | INJ | Cadena hecha para finanzas y derivados, sobre Cosmos | |
-| 89 | Beldex | BDX | Moneda de privacidad derivada de Monero, con mensajería y VPN propias | Enlaza con Monero; la misma norma europea le afecta |
-| 91 | Pearl | PEARL | Prueba de trabajo útil: la minería sale del cálculo de IA en GPU | Muy reciente: comprobar que el proyecto funciona |
 | 92 | LayerZero | ZRO | Protocolo de mensajería entre cadenas | Fichas `bridge`, `interoperabilidad` |
-| 93 | XDC Network | XDC | Cadena empresarial para comercio internacional y financiación de exportaciones | |
-| 95 | PancakeSwap | CAKE | El mayor exchange descentralizado de BNB Chain | Enlaza con BNB y Uniswap |
 | 97 | Filecoin | FIL | Almacenamiento descentralizado pagado en FIL | |
-| 99 | Pieverse | PIEVERSE | Proyecto de IA en BNB Chain; CoinGecko no publica descripción | **Por verificar**: si no hay un producto que explicar, se descarta |
 
 **Fuera de este tramo, y por qué** (el mismo criterio de abajo):
 
+- **Bitway (BTW):** descartada por el admin el 27-12-2026. Había caído un 87 % desde su récord del 12-12-2026, con acusaciones públicas sin probar de manipulación, y estaba en el puesto 100.
 - **Ya tienen guía o borrador:** Aave (51), Ethena (52), Worldcoin (70) y Render (79).
 - **Estables:** USDD, BFUSD, USDGO, Open USD, GHO, Usual USD, EURC, TrueUSD y YLDS.
 - **Tokens de exchange:** HTX DAO, Bitget Token, KuCoin y Gate.
 - **Plataforma centralizada:** NEXO, la moneda de la casa de un servicio de préstamos y compraventa. Fuera por el mismo motivo que los exchanges (decidido por el admin el 15-11-2026).
-- **Memes:** Pepe.
+- **Descartada tras comprobarla (27-12-2026):** Pieverse. Tiene producto (asistentes de IA en aplicaciones de chat), pero su token no hace falta para usarlo, no publica usuarios ni ingresos y ha cambiado de rumbo varias veces.
 - **Activos tradicionales tokenizados:** Invesco USTB y Janus Henderson JAAA (fondos de deuda). Irían en la guía única sobre tokenización.
 
 Asomaban justo detrás del 100, por si el ranking se mueve: Stacks, Ether.fi, Dash, Pyth Network, Flare y Aptos.
@@ -90,10 +70,10 @@ Asomaban justo detrás del 100, por si el ranking se mueve: Stacks, Ether.fi, Da
 **Fuera de la lista, y por qué:**
 
 - **Ya explicadas en la web**: XRP y Hyperliquid (tienen guía) y Bitcoin (guía en `BORRADORES` desde el 27-12-2026 y curso *Bitcoin y DCA*).
-- **Hechas el 27-12-2026, en `BORRADORES`**: Ondo, Polkadot, Arbitrum, Polygon, Kaspa y Pi Network.
+- **Hechas el 27-12-2026, en `BORRADORES`**: Ondo, Polkadot, Arbitrum, Polygon, Kaspa y Pi Network; y después Dogecoin, Shiba Inu, Pepe, Venice, JUST, Morpho, Pump.fun, Sky, Aster, Algorand, Internet Computer y Ethereum Classic; y, del puesto 61 al 100, Jupiter, PancakeSwap, Cosmos, Starknet, Midnight, Mantle, Lighter, Pearl, Injective, XDC Network y Beldex.
 - **Estables**: USDT, USDC, USDS, USDe, DAI, USD1, RLUSD, PYUSD, USDG y USDF. Se explican en el curso *DeFi y stablecoins*, no una a una.
 - **Tokens de exchange** (decidido por el admin el 13-11-2026): LEO Token, WhiteBIT Coin, Cronos y OKB. BNB es la única excepción y está en la lista. Son la moneda de la casa de un exchange; se explican, si hace falta, dentro de lo que cuenta de cada exchange, no como guía propia.
-- **Memes**: Dogecoin, Shiba Inu, Pepe y MemeCore (una red hecha para memes, que CoinGecko clasifica como meme).
+- **Memes**: MemeCore (una red hecha para memes, que CoinGecko clasifica como meme). Dogecoin, Shiba Inu y Pepe sí tienen guía, en su categoría «Meme coins».
 - **Activos tradicionales tokenizados**, que no son una criptomoneda propia sino un activo de fuera envuelto en un token: Figure HELOC (préstamos hipotecarios), Tether Gold y PAX Gold (oro), Ondo USDY y Circle USYC (deuda del Tesoro de EE. UU.) y Spiko Amundi (un fondo monetario en euros). Si interesan, darían para **una sola guía** sobre la tokenización de activos.
 
 **Hechas el 13-11-2026, también en `BORRADORES`:** Ethereum, Solana, Cardano, Chainlink, BNB, TRON, Monero y Stellar.
