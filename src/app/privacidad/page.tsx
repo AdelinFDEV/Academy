@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacidadPage() {
   return (
-    <LegalShell ruta="/privacidad" title="Política de Privacidad" lastUpdated={LEGAL.ultimaActualizacion}>
+    <LegalShell ruta="/privacidad" title="Política de Privacidad" lastUpdated="28 de diciembre de 2026">
 
       <p className="lg-intro">
         En {LEGAL.marca} respetamos tu privacidad y tratamos tus datos personales conforme al
@@ -87,7 +87,7 @@ export default function PrivacidadPage() {
             <tr>
               <td>Contenido que tú creas</td>
               <td>Al usar las herramientas</td>
-              <td>Diario de Trading (operaciones, notas, capital y las capturas de gráficos que subas), términos guardados y progreso en guías y cursos. Son <strong>privados</strong>: solo tú puedes verlos</td>
+              <td>Diario de Trading (operaciones, notas, capital y las capturas de gráficos que subas), términos guardados, progreso en guías y cursos y lo que escribes en los ejercicios de los cursos. Son <strong>privados</strong>: solo tú puedes verlos</td>
             </tr>
             <tr>
               <td>Datos de uso agregados</td>

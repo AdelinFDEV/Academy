@@ -302,7 +302,7 @@ export const CURSO_SEO: Record<string, CursoSeo> = {
     title: "Curso de fiscalidad de criptomonedas 2026",
     description:
       "Curso de fiscalidad de criptomonedas en España, revisado en diciembre de 2026: FIFO, staking, DeFi, pérdidas, Renta y 721, con un año entero de cuentas hechas.",
-    h1: "Curso de fiscalidad cripto en España",
+    h1: "Curso de fiscalidad de criptomonedas en España",
     terminos: {
       FIFO: "fifo",
       staking: "staking",
