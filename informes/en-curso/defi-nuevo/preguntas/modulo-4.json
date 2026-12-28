@@ -1,0 +1,282 @@
+[
+  {
+    "clave": "df2-m4-01",
+    "leccion": "prestamos-con-garantia",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué un protocolo de préstamos pide una garantía que vale más que el préstamo?",
+    "opciones": [
+      "Necesita ese dinero extra para pagar el gas de los usuarios",
+      "La ley europea exige ese porcentaje a quienes prestan",
+      "No puede reclamar la deuda, y el precio de la garantía cambia",
+      "Con el sobrante paga el interés a quienes depositan"
+    ],
+    "correcta": 2,
+    "explicacion": "El contrato no sabe quién eres ni puede ir a un juez: solo cuenta con lo que tiene en depósito, y ese depósito puede perder valor. El interés de los depositantes lo pagan quienes piden, no sale de la garantía."
+  },
+  {
+    "clave": "df2-m4-02",
+    "leccion": "prestamos-con-garantia",
+    "tipo": "aplicar",
+    "enunciado": "Olga deja 12.000 dólares en garantía, con un umbral de liquidación del 75 %, y pide 5.000. ¿Cuál es su factor de salud?",
+    "opciones": [
+      "2,4",
+      "1,8",
+      "0,56",
+      "1,25"
+    ],
+    "correcta": 1,
+    "explicacion": "12.000 × 0,75 = 9.000, y 9.000 ÷ 5.000 = 1,8. El 2,4 sale al dividir sin aplicar el umbral, y el 0,56, al dividir al revés."
+  },
+  {
+    "clave": "df2-m4-03",
+    "leccion": "prestamos-con-garantia",
+    "tipo": "aplicar",
+    "enunciado": "Un préstamo tiene 20.000 dólares de garantía, un umbral del 80 % y 10.000 de deuda. ¿Qué caída de la garantía lleva el factor de salud a 1?",
+    "opciones": [
+      "Un 50 %",
+      "Un 20 %",
+      "Un 62,5 %",
+      "Un 37,5 %"
+    ],
+    "correcta": 3,
+    "explicacion": "El valor límite es 10.000 ÷ 0,8 = 12.500 dólares. De 20.000 a 12.500 hay un 37,5 %. El 50 % sería la respuesta sin umbral: a esa altura, el préstamo ya llevaría tiempo en zona de liquidación."
+  },
+  {
+    "clave": "df2-m4-04",
+    "leccion": "prestamos-con-garantia",
+    "tipo": "caso",
+    "enunciado": "Rubén depositó USDC en un protocolo de préstamos. Un día de mucha tensión quiere retirarlo todo y la página no le deja, aunque su saldo sigue ahí. ¿Cuál es la explicación más probable?",
+    "opciones": [
+      "Casi todo el fondo está prestado y toca esperar",
+      "Su factor de salud ha bajado de 1 y le han liquidado",
+      "El emisor de USDC ha cerrado los canjes de ese día",
+      "Su permiso ha caducado y tiene que firmar otro nuevo"
+    ],
+    "correcta": 0,
+    "explicacion": "El dinero que se deposita se presta. Si la utilización llega al 100 %, no hay con qué pagar la retirada hasta que alguien devuelva o deposite. Rubén no debe nada, así que no tiene factor de salud que vigilar."
+  },
+  {
+    "clave": "df2-m4-05",
+    "leccion": "prestamos-con-garantia",
+    "tipo": "aplicar",
+    "enunciado": "Iker tiene 10.000 dólares de garantía con un umbral del 78 %. La página le deja pedir hasta 7.500. Quiere aguantar una caída del 40 % sin que le liquiden. ¿Cuánto puede pedir como mucho?",
+    "opciones": [
+      "7.500 dólares",
+      "6.000 dólares",
+      "4.680 dólares",
+      "3.120 dólares"
+    ],
+    "correcta": 2,
+    "explicacion": "Tras caer un 40 % la garantía vale 6.000 dólares, y con el umbral sostiene 6.000 × 0,78 = 4.680 de deuda. Los 6.000 olvidan el umbral, y los 7.500 son lo que la página permite, que no aguanta ni un 4 %."
+  },
+  {
+    "clave": "df2-m4-06",
+    "leccion": "prestamos-con-garantia",
+    "tipo": "caso",
+    "enunciado": "Lidia deja dólares digitales en garantía y pide prestado ether, porque cree que va a bajar. En una semana el ether sube un 30 %. ¿Qué le pasa a su factor de salud?",
+    "opciones": [
+      "Sube, porque el ether que pidió vale más que antes",
+      "Baja, porque su deuda vale ahora más dólares",
+      "No cambia, porque su garantía sigue valiendo lo mismo",
+      "No cambia, porque debe la misma cantidad de ether"
+    ],
+    "correcta": 1,
+    "explicacion": "Debe los mismos ether, pero cada uno cuesta un 30 % más. La deuda, medida en dólares, crece y el factor baja aunque la garantía no se haya movido."
+  },
+  {
+    "clave": "df2-m4-07",
+    "leccion": "prestamos-con-garantia",
+    "tipo": "caso",
+    "enunciado": "Pilar solo quiere depositar USDC, sin pedir nada. Duda entre dos protocolos iguales en todo, salvo que uno acepta como garantía un token pequeño recién creado. ¿Por qué le importa?",
+    "opciones": [
+      "Le pagarán sus intereses en ese token en lugar de en USDC",
+      "Bajará su propio factor de salud cuando el token pierda valor",
+      "Tendrá que aportar ella una parte de esa garantía al depositar",
+      "Si ese token se hunde, puede faltar dinero en el fondo donde deposita"
+    ],
+    "correcta": 3,
+    "explicacion": "Quien deposita responde de las garantías que acepta el protocolo. Si una deja de valer, el préstamo no se devuelve y queda una deuda incobrable. Pilar no tiene factor de salud: no debe nada."
+  },
+  {
+    "clave": "df2-m4-08",
+    "leccion": "liquidaciones-y-oraculos",
+    "tipo": "recordar",
+    "enunciado": "¿Quién ejecuta una liquidación en un protocolo de préstamos?",
+    "opciones": [
+      "Un tercero que paga la deuda y cobra un premio",
+      "El propio contrato, solo, al llegar la hora fijada",
+      "El equipo del protocolo, tras avisar al usuario",
+      "El oráculo, al publicar un precio más bajo"
+    ],
+    "correcta": 0,
+    "explicacion": "Un contrato no actúa si nadie le da la orden. La dan los liquidadores, porque reciben garantía por lo que pagan más una bonificación. El oráculo solo trae el precio."
+  },
+  {
+    "clave": "df2-m4-09",
+    "leccion": "liquidaciones-y-oraculos",
+    "tipo": "aplicar",
+    "enunciado": "Un liquidador paga 4.000 dólares de una deuda. La bonificación de esa moneda es del 6 %. ¿Cuánta garantía pierde el dueño del préstamo?",
+    "opciones": [
+      "3.760 dólares",
+      "4.000 dólares",
+      "240 dólares",
+      "4.240 dólares"
+    ],
+    "correcta": 3,
+    "explicacion": "Pierde lo pagado más el premio: 4.000 × 1,06 = 4.240. Los 240 dólares son solo la penalización; los otros 4.000 han servido para reducir su deuda."
+  },
+  {
+    "clave": "df2-m4-10",
+    "leccion": "liquidaciones-y-oraculos",
+    "tipo": "caso",
+    "enunciado": "Tomás tiene en Aave V3 un préstamo con 1.900 dólares de garantía y 1.500 de deuda. Su factor de salud acaba de bajar a 0,97. ¿Cuánta deuda puede pagar un liquidador de una vez?",
+    "opciones": [
+      "750 dólares, la mitad justa",
+      "Nada, hasta que baje de 0,95",
+      "1.500 dólares, toda la deuda",
+      "1.425 dólares, el 95 % de la deuda"
+    ],
+    "correcta": 2,
+    "explicacion": "La regla de la mitad pide dos cosas: un factor por encima de 0,95 y que garantía y deuda lleguen cada una a 2.000 dólares. La segunda no se cumple, así que se puede liquidar entero."
+  },
+  {
+    "clave": "df2-m4-11",
+    "leccion": "liquidaciones-y-oraculos",
+    "tipo": "aplicar",
+    "enunciado": "Tras una caída, un préstamo tiene 11.000 dólares de garantía y 9.000 de deuda. El factor es 0,98 y se liquida la mitad de la deuda, con una bonificación del 5 %. ¿Cuánto vale lo que le queda al dueño, restando lo que debe?",
+    "opciones": [
+      "2.000 dólares",
+      "1.775 dólares",
+      "6.275 dólares",
+      "2.225 dólares"
+    ],
+    "correcta": 1,
+    "explicacion": "El liquidador paga 4.500 y se lleva 4.725. Quedan 6.275 de garantía y 4.500 de deuda: 1.775. Antes tenía 2.000; la diferencia, 225 dólares, es la penalización. Los 6.275 olvidan que aún debe 4.500."
+  },
+  {
+    "clave": "df2-m4-12",
+    "leccion": "liquidaciones-y-oraculos",
+    "tipo": "caso",
+    "enunciado": "Un protocolo nuevo toma el precio de un token de un único fondo con 50.000 dólares por lado y lo acepta como garantía. ¿Cuál es el peligro más claro?",
+    "opciones": [
+      "Alguien infla ese precio un instante, pide prestado y no devuelve",
+      "El fondo se queda sin comisiones y el token deja de cotizar",
+      "Los intereses suben tanto que nadie querrá pedir prestado",
+      "El oráculo cobrará más gas cada vez que actualice el precio"
+    ],
+    "correcta": 0,
+    "explicacion": "Mover el precio de un fondo tan pequeño cuesta poco, y se puede hacer con dinero que se pide y se devuelve en la misma operación. El agujero lo soportan quienes depositaron."
+  },
+  {
+    "clave": "df2-m4-13",
+    "leccion": "liquidaciones-y-oraculos",
+    "tipo": "recordar",
+    "enunciado": "¿Para qué necesita un oráculo un protocolo de préstamos?",
+    "opciones": [
+      "Para predecir si el precio subirá en los próximos días",
+      "Para comprobar la identidad de quien pide prestado",
+      "Para conocer dentro de la red el precio de las monedas",
+      "Para guardar la garantía fuera del alcance de atacantes"
+    ],
+    "correcta": 2,
+    "explicacion": "Una blockchain no puede consultar internet. El oráculo escribe dentro de ella el precio de fuera, y con ese dato se calcula cada factor de salud. No predice nada."
+  },
+  {
+    "clave": "df2-m4-14",
+    "leccion": "liquidaciones-y-oraculos",
+    "tipo": "caso",
+    "enunciado": "Un ajuste mal hecho valora una garantía un 4 % por debajo de su precio real durante una hora. Hugo tenía un factor de 1,02 y Noa, de 1,60. ¿Qué es lo esperable?",
+    "opciones": [
+      "Ninguno es liquidado, porque el precio era falso",
+      "Hugo puede ser liquidado; Noa apenas lo nota",
+      "Los dos son liquidados, porque el fallo es del protocolo",
+      "Noa puede ser liquidada; Hugo debe demasiado poco"
+    ],
+    "correcta": 1,
+    "explicacion": "El contrato obedece al precio que recibe. Con un 4 % menos, el factor de Hugo queda en 0,98 y el de Noa, en 1,54. Si después hay una devolución, será una decisión del protocolo, no algo automático."
+  },
+  {
+    "clave": "df2-m4-15",
+    "leccion": "de-donde-sale-el-rendimiento",
+    "tipo": "aplicar",
+    "enunciado": "Un protocolo anuncia un 18 %: 5 % de base en USDC y 13 % en su propio token. Si vendes esos tokens, de media, a la mitad del precio con que se calculó, ¿qué rendimiento te queda antes de costes?",
+    "opciones": [
+      "9 %",
+      "18 %",
+      "6,5 %",
+      "11,5 %"
+    ],
+    "correcta": 3,
+    "explicacion": "La base no cambia: 5 %. La parte en tokens se queda en 13 ÷ 2 = 6,5 %. En total, 11,5 %. El 9 % sale de partir todo por la mitad, también lo que cobras en USDC."
+  },
+  {
+    "clave": "df2-m4-16",
+    "leccion": "de-donde-sale-el-rendimiento",
+    "tipo": "recordar",
+    "enunciado": "Un token reparte los intereses de la deuda pública que tiene como respaldo. ¿Quién paga ese rendimiento?",
+    "opciones": [
+      "El Estado que emitió esa deuda",
+      "Los nuevos compradores del token",
+      "La red en la que circula el token",
+      "Quienes piden prestado ese token"
+    ],
+    "correcta": 0,
+    "explicacion": "Es una de las cinco fuentes: un Estado paga por el dinero que le prestan. La red solo lleva el registro del token."
+  },
+  {
+    "clave": "df2-m4-17",
+    "leccion": "de-donde-sale-el-rendimiento",
+    "tipo": "caso",
+    "enunciado": "A Bruno le ofrecen un 15 % fijo y garantizado en dólares digitales. Pregunta de dónde sale y le contestan: «De nuestra estrategia propia». ¿Qué ha averiguado?",
+    "opciones": [
+      "Que el rendimiento viene de comisiones de intercambio",
+      "Que hay cinco fuentes combinadas y el riesgo está repartido",
+      "Que cobra APR y le conviene pedir la cifra en APY",
+      "Que no sabe quién paga, y con eso basta para no depositar"
+    ],
+    "correcta": 3,
+    "explicacion": "Una respuesta útil tiene sujeto: quienes piden, quienes cambian, un Estado. «Nuestra estrategia» no nombra a nadie, y ninguna de las cinco fuentes puede garantizar un tipo fijo tan alto."
+  },
+  {
+    "clave": "df2-m4-18",
+    "leccion": "de-donde-sale-el-rendimiento",
+    "tipo": "aplicar",
+    "enunciado": "Supón que la deuda pública a pocas semanas rinde un 3 %. Un protocolo ofrece un 5,5 % en la misma moneda: 2,5 % de base y 3 % en su token. ¿Qué lectura es la correcta?",
+    "opciones": [
+      "Paga 2,5 puntos más que la deuda pública, y seguros",
+      "Paga casi el doble que la deuda pública por poco riesgo",
+      "Sin contar el token, paga menos que la deuda pública",
+      "No se pueden comparar, porque uno está en la blockchain"
+    ],
+    "correcta": 2,
+    "explicacion": "La parte que alguien paga por un servicio es 2,5 %, por debajo del 3 %. Los otros 3 puntos dependen de a cuánto se venda el token, y más de la mitad llega así. Se comparan bien porque están en la misma moneda."
+  },
+  {
+    "clave": "df2-m4-19",
+    "leccion": "de-donde-sale-el-rendimiento",
+    "tipo": "aplicar",
+    "enunciado": "Un depósito rinde un 5 % anual y retiras los intereses cada año, sin reinvertirlos. Si un fallo se llevara el depósito entero, ¿cuántos años de intereses harían falta para compensarlo?",
+    "opciones": [
+      "20 años",
+      "5 años",
+      "10 años",
+      "14 años"
+    ],
+    "correcta": 0,
+    "explicacion": "100 ÷ 5 = 20. Reinvirtiendo serían unos 14, pero aquí los intereses se retiran. Es la razón para mirar antes qué puede hacerte perder el depósito que cuánto paga."
+  },
+  {
+    "clave": "df2-m4-20",
+    "leccion": "de-donde-sale-el-rendimiento",
+    "tipo": "aplicar",
+    "enunciado": "Dos depósitos iguales en todo, ambos con cobro diario y sin coste por reinvertir. Uno anuncia un 9 % APR y el otro, un 9 % APY. ¿Cuál paga más si reinviertes cada cobro?",
+    "opciones": [
+      "El del 9 % APY, porque ya incluye la reinversión",
+      "El del 9 % APR, que equivale a un 9,4 % APY",
+      "Pagan lo mismo, porque la cifra anunciada es igual",
+      "El del 9 % APY, porque el APR no cuenta el gas"
+    ],
+    "correcta": 1,
+    "explicacion": "El APY ya lleva dentro la reinversión: ese 9 % es todo lo que hay. El 9 % APR, reinvertido cada día, llega a un 9,4 %. Para comparar, las dos cifras tienen que ser del mismo tipo."
+  }
+]

@@ -1,53 +1,148 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>La autocustodia es guardar tú mismo tus claves. Te quita el riesgo de que un intermediario quiebre o te bloquee, pero te pasa a ti toda la responsabilidad: si pierdes tus palabras, nadie te las puede recuperar. No es mejor ni peor que la custodia: es otro reparto del riesgo, y tiene sentido cuando sabes guardar bien tus claves.</p>
+  <p>Guardar tú tus claves se llama autocustodia. Te libra de que una plataforma quiebre con tu dinero dentro, y a cambio te deja a ti toda la responsabilidad. Antes de mover una cantidad seria se hace un ensayo con una cantidad mínima: crear la cartera, borrarla y recuperarla. Aquí lo haces paso a paso, y sabrás si estás preparado.</p>
 </div>
 
-<h2>Cambias un riesgo por otro</h2>
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "hot-wallet-y-cold-wallet",
+  "enunciado": "A Marta se le cae el móvil al mar. En él tenía la aplicación con sus 400 euros en criptomonedas. ¿Qué necesita para recuperarlos?",
+  "opciones": [
+    "La factura del teléfono y su número de serie",
+    "Las palabras de recuperación que apuntó al crear la cartera",
+    "Llamar al fabricante de la aplicación para que le restaure la cuenta",
+    "Nada: al perder el teléfono, las monedas se pierden con él"
+  ],
+  "correcta": 1,
+  "explicacion": "Las monedas no estaban en el teléfono, sino apuntadas en la blockchain. La cartera solo guardaba las claves, y esas salen de las palabras de recuperación."
+}
+</script></div>
 
-<p>Con la <a href="/glosario/autocustodia">autocustodia</a> no desaparece el riesgo: cambia de sitio. Dejas de depender de la plataforma y pasas a depender de ti.</p>
+<h2>Marta quiere sacar sus 2.000 euros</h2>
+
+<p>Marta tiene 2.000 euros en bitcoin en la plataforma donde compra. Después de leer lo que pasó con Mt. Gox y con FTX, quiere pasarlos a una cartera suya. Un amigo le dice que es fácil: instalar, enviar y listo.</p>
+
+<p>Lo es, y por eso es peligroso hacerlo deprisa. <strong>Con la <a href="/glosario/autocustodia">autocustodia</a> el riesgo no desaparece: cambia de manos.</strong> Deja de depender de la plataforma y pasa a depender de ella.</p>
+
+<h2>Lo que ganas y lo que pasas a cargar tú</h2>
 
 <table class="prose-table">
   <thead>
-    <tr><th>Riesgo</th><th>Con custodia (exchange)</th><th>Con autocustodia</th></tr>
+    <tr><th>Qué puede pasar</th><th>En la plataforma</th><th>En tu cartera</th></tr>
   </thead>
   <tbody>
-    <tr><td>Quiebra o fraude de la plataforma</td><td>Te afecta</td><td>No te afecta</td></tr>
-    <tr><td>Bloqueo de tu cuenta</td><td>Puede pasar</td><td>Nadie puede bloquearte</td></tr>
-    <tr><td>Olvidar la contraseña</td><td>Se recupera</td><td>Sin la seed phrase, no hay nada que hacer</td></tr>
-    <tr><td>Perder o filtrar tu seed phrase</td><td>No aplica</td><td>Pérdida total</td></tr>
-    <tr><td>Estafas y firmas maliciosas</td><td>Te afectan</td><td>Te afectan, y sin nadie que pueda frenarlas</td></tr>
+    <tr><td>La plataforma quiebra o la hackean</td><td>Te afecta</td><td>No te afecta</td></tr>
+    <tr><td>Te bloquean la cuenta</td><td>Puede pasar</td><td>Con bitcoin, nadie puede</td></tr>
+    <tr><td>Olvidas la contraseña</td><td>Se recupera</td><td>Sin tus palabras, no hay arreglo</td></tr>
+    <tr><td>Pierdes las palabras de recuperación</td><td>No existen</td><td>Lo pierdes todo</td></tr>
+    <tr><td>Te engaña un estafador</td><td>Te afecta</td><td>Te afecta igual</td></tr>
   </tbody>
 </table>
 
-<p>Fíjate en la última fila: la autocustodia <strong>no te protege de las estafas</strong>. Si te convencen de escribir tus palabras en una web falsa, da igual que tengas la mejor cold wallet del mundo.</p>
+<p>Fíjate en la última fila. Una cartera propia no te protege de las estafas: si entregas tus palabras, da igual lo buena que sea. Las palabras de recuperación, o <a href="/glosario/seed-phrase">seed phrase</a>, son la lista de 12 o 24 palabras que la cartera te da al crearla. Con ellas se recupera todo; sin ellas, nada. El módulo 3 entero va de cómo guardarlas.</p>
 
-<h2>Cuándo tiene sentido</h2>
+<h2>El ensayo, paso a paso</h2>
+
+<p>Antes de mover los 2.000 euros, Marta hace una prueba con 20, que después devolverá a la plataforma. La hace en una aplicación nueva, donde no tiene ninguna otra cartera. La idea es comprobar lo único que importa: que con sus palabras, y sin nada más, vuelve a tener su dinero.</p>
 
 <ol class="prose-pasos">
-  <li><strong>Cuando la cantidad es importante para ti.</strong> Si perderla te haría daño, merece el esfuerzo de no depender de un tercero.</li>
-  <li><strong>Cuando no la vas a tocar a menudo.</strong> Lo que guardas a largo plazo es lo que más gana con estar fuera del exchange.</li>
-  <li><strong>Cuando ya sabes guardar una seed phrase.</strong> Es el módulo 3. Antes de mover una cantidad grande, practica con una pequeña.</li>
+  <li><strong>Instala la cartera</strong> desde la web oficial de quien la hace. Llega a ella escribiendo tú su dirección, no desde un anuncio ni un enlace que te manden.</li>
+  <li><strong>Apunta las palabras a mano</strong>, en papel, numeradas y en orden. La aplicación te las pedirá otra vez para comprobar que las tienes.</li>
+  <li><strong>Copia tu dirección.</strong> Es el código largo que das para recibir, como un número de cuenta. Apunta sus cuatro primeros y sus cuatro últimos caracteres. También se puede leer con un código QR.</li>
+  <li><strong>Envía 20 euros</strong> desde la plataforma a esa dirección y espera a verlos en la cartera.</li>
+  <li><strong>Borra la aplicación</strong> del teléfono. Es el momento que asusta, y para eso es el ensayo. Hazlo solo si dentro no hay ninguna otra cartera: se borraría también.</li>
+  <li><strong>Instálala otra vez</strong> y elige «recuperar» o «ya tengo una cartera». Escribe tus palabras, en su orden. Si se abre sola, sin pedírtelas, el ensayo no vale: el teléfono guardaba una copia.</li>
+  <li><strong>Comprueba</strong> que los 20 euros y el envío que los trajo siguen ahí. Si los ves, es tu cartera.</li>
 </ol>
 
-<div class="prose-callout prose-callout--info">
-  <div class="prose-callout-body">Una buena forma de empezar: crea una wallet propia, guarda bien la seed phrase, envía una cantidad pequeña y después <strong>practica una recuperación</strong>: bórrala del dispositivo y restáurala con tus palabras. Si funciona con poco, funcionará con mucho.</div>
+<div class="prose-dato">
+  <span class="prose-dato-cifra">20 € antes que 2.000</span>
+  <span class="prose-dato-texto">Si el ensayo falla, Marta pierde como mucho 20 euros y descubre a tiempo qué apuntó mal. Si falla con todo dentro, no hay segundo intento.</span>
 </div>
 
-<h2>Los mitos más comunes</h2>
+<div class="prose-callout prose-callout--danger">
+  <div class="prose-callout-body"><strong>No borres nunca una cartera cuyas palabras no tengas en papel.</strong> Si ya usas una y no las apuntaste, búscalas en los ajustes de la aplicación, en «copia de seguridad» o un nombre parecido, y cópialas a mano. Si no aparecen, crea otra cartera que te enseñe palabras nuevas, apúntalas y pásale el dinero antes de tocar la primera.</div>
+</div>
 
-<div data-bloque="verdadero-falso"><script type="application/json">
+<h2>Y si cambia un solo dato</h2>
+
+<p>Marta repite el ensayo, pero al copiar se equivoca en la palabra número 7. Pueden pasar dos cosas. Lo normal es que la aplicación la rechace, porque la última palabra sirve de comprobación del resto. Pero si por casualidad la combinación es válida, se abre <strong>otra cartera distinta, vacía</strong>, con otra dirección.</p>
+
+<p>La señal es una cartera sin saldo y sin historial. Las monedas no han desaparecido: está mirando una que no es la suya. Una dirección distinta, por sí sola, no quiere decir nada: muchas carteras de bitcoin enseñan una nueva después de cada ingreso, y las anteriores siguen siendo tuyas. Tiene que revisar las palabras, una a una y en su orden.</p>
+
+<p>Y Marta solo escribe sus palabras en esa pantalla de recuperación, en ningún otro sitio: ni en una web, ni en una nota, ni en una captura. Un teclado conectado a internet es el último lugar donde deberían estar.</p>
+
+<div data-bloque="ordenar"><script type="application/json">
 {
-  "titulo": "Autocustodia: verdad o mito",
-  "afirmaciones": [
-    { "texto": "Con autocustodia, si olvido mis palabras, el fabricante de la wallet me las puede recuperar.", "verdadero": false, "explicacion": "Nadie más tiene tus palabras. Si las pierdes, los fondos son irrecuperables." },
-    { "texto": "La autocustodia me protege de que una plataforma quiebre con mis fondos.", "verdadero": true, "explicacion": "Si las claves son tuyas, la quiebra de un intermediario no te afecta." },
-    { "texto": "Con una cold wallet ya no tengo que preocuparme del phishing.", "verdadero": false, "explicacion": "Si te engañan para que escribas tus palabras o firmes algo malicioso, la cold wallet no te salva." },
-    { "texto": "Antes de mover mucho, conviene practicar una recuperación con poca cantidad.", "verdadero": true, "explicacion": "Es la mejor prueba de que tu copia de la seed phrase funciona." }
+  "titulo": "El ensayo de Marta",
+  "instrucciones": "Ordena lo que hace, de lo primero a lo último.",
+  "pasos": [
+    "Apunta las palabras en papel, numeradas",
+    "Apunta el principio y el final de su dirección",
+    "Envía 20 euros desde la plataforma",
+    "Borra la aplicación del teléfono",
+    "Recupera la cartera escribiendo las palabras",
+    "Comprueba que los 20 euros y su envío siguen ahí"
   ]
 }
 </script></div>
 
+<h2>Cuándo no es para ti todavía</h2>
+
+<p>El ensayo demuestra que sabes recuperar. No demuestra que tus palabras estén bien guardadas, ni te protege de un engaño. Sacar tu dinero de la plataforma tiene sentido cuando se cumplen tres cosas: la cantidad te importa, no la vas a tocar a menudo y el ensayo te ha salido bien.</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Estás preparado</p>
+    <p class="prose-vs-sub">Puedes dar el paso</p>
+    <ul>
+      <li data-tono="favor">Has recuperado una cartera tú solo</li>
+      <li data-tono="favor">Tus palabras están en papel, no en el móvil</li>
+      <li data-tono="favor">Sabes que nadie te las va a pedir nunca</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Espera un poco</p>
+    <p class="prose-vs-sub">Mejor sigue en la plataforma</p>
+    <ul>
+      <li data-tono="contra">Aún no has hecho el ensayo</li>
+      <li data-tono="contra">No sabes dónde guardarías el papel</li>
+      <li data-tono="contra">Tienes muy poco y lo mueves a menudo</li>
+    </ul>
+  </div>
+</div>
+
+<p>Esperar no es un fracaso. Una plataforma autorizada, con la cuenta bien protegida, es un sitio razonable para una cantidad pequeña. Lo que no conviene es quedarse allí por no haberlo pensado: en la lección siguiente decides cuánto dejas en cada sitio, y por qué.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> pasar todo a una cartera propia el primer día, sin ensayo, y guardar las palabras «de momento» en una foto. Meses después cambia de móvil, la foto no está y nadie puede ayudarle. Con una plataforma habría bastado un correo; aquí no hay a quién escribir.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: tu ensayo de recuperación</h2>
+<p><strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> tu móvil, papel y bolígrafo. Se hace sin dinero, y <strong>en una aplicación donde no tengas ya ninguna cartera</strong>: al borrarla se borraría todo lo que haya dentro.</p>
+<ol class="prose-pasos">
+  <li><strong>Crea una cartera de prueba</strong> y apunta en papel sus palabras y el principio y el final de su dirección.</li>
+  <li><strong>Borra la aplicación</strong> y vuelve a instalarla.</li>
+  <li><strong>Recupérala con tus palabras</strong> y compara la dirección con la que apuntaste.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> la prueba de que sabes recuperar una cartera sin ayuda de nadie. Como nunca ha recibido nada, su dirección no cambia: si coincide, el ensayo ha salido bien. Esa cartera era de prueba: rompe el papel y no la uses para guardar nada.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Recuperas tu cartera de prueba, que nunca ha recibido nada. La aplicación se abre sin errores, pero la dirección no es la que apuntaste. ¿Qué ha pasado?",
+  "opciones": [
+    "La dirección cambia sola cada vez que se reinstala la aplicación",
+    "Alguien ha entrado en tu cartera mientras estaba borrada",
+    "La plataforma desde la que enviaste ha anulado el envío",
+    "Has escrito mal alguna palabra o su orden, y estás en otra cartera"
+  ],
+  "correcta": 3,
+  "explicacion": "En una cartera sin usar, las mismas palabras enseñan la misma primera dirección. Si es otra, las palabras que has escrito no son exactamente las tuyas."
+}
+</script></div>
+
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> la autocustodia elimina el riesgo de la plataforma y te pasa a ti el de perder o filtrar tus claves. No te protege de las estafas. Tiene sentido para cantidades importantes y a largo plazo, cuando ya sabes guardar tu seed phrase y has practicado una recuperación.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> guardar tú tus claves te libra del riesgo de la plataforma y te deja el de perderlas. No te protege de las estafas. Antes de mover una cantidad seria, haz el ensayo con muy poco: crear, borrar y recuperar. Si vuelves a ver tu dinero, estás preparado.</div>
 </div>

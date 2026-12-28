@@ -1,197 +1,282 @@
 [
   {
-    "clave": "cm-m2-01",
+    "clave": "cm2-m2-01",
     "leccion": "el-precio-por-moneda-no-dice-nada",
-    "enunciado": "Una moneda cuesta 0,001 € por unidad. ¿Qué te dice ese precio sobre si es cara o barata?",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué el precio de una sola unidad no sirve para comparar dos monedas?",
     "opciones": [
-      "Que es más arriesgada que una de 1.000 €",
-      "Que es una moneda pequeña",
-      "Nada: depende de cuántas unidades existan",
-      "Que es barata y tiene mucho recorrido"
+      "Porque cada plataforma lo publica en una divisa distinta",
+      "Porque solo es fiable en las monedas más antiguas",
+      "Porque depende de cuántas unidades creó cada proyecto",
+      "Porque las dos webs lo redondean cuando es muy bajo"
     ],
     "correcta": 2,
-    "explicacion": "El precio por unidad es el valor total dividido entre un número de unidades que el proyecto eligió. Solo no dice nada."
+    "explicacion": "El precio de una unidad reparte el tamaño de la moneda entre un número de unidades que eligió el proyecto. Lo comparable es la capitalización."
   },
   {
-    "clave": "cm-m2-02",
+    "clave": "cm2-m2-02",
     "leccion": "el-precio-por-moneda-no-dice-nada",
-    "enunciado": "¿Cómo se calcula la capitalización de una moneda en las dos webs?",
+    "tipo": "aplicar",
+    "enunciado": "Una moneda vale entera 120 millones de euros y circulan 80 millones de unidades. ¿Cuánto cuesta una?",
     "opciones": [
-      "Precio × volumen de 24 horas",
-      "Precio × oferta máxima",
-      "Volumen ÷ oferta circulante",
-      "Precio × oferta circulante"
-    ],
-    "correcta": 3,
-    "explicacion": "Es la fórmula que publican las dos. Con la oferta máxima se obtiene el FDV, que es otra cifra."
-  },
-  {
-    "clave": "cm-m2-03",
-    "leccion": "el-precio-por-moneda-no-dice-nada",
-    "enunciado": "Alfa vale 500 € y tiene 2 millones de unidades. Beta vale 0,005 € y tiene 400.000 millones. ¿Cuál es más grande?",
-    "opciones": [
-      "Beta: 2.000 millones frente a 1.000 millones",
-      "Alfa, porque cada unidad vale mucho más",
-      "Son iguales",
-      "No se puede saber sin el volumen"
+      "1,50 €",
+      "0,67 €",
+      "9,60 €",
+      "2,00 €"
     ],
     "correcta": 0,
-    "explicacion": "500 × 2 millones = 1.000 M€. 0,005 × 400.000 millones = 2.000 M€. La de céntimos es el doble de grande."
+    "explicacion": "Si precio × unidades da la capitalización, el precio es capitalización ÷ unidades: 120 ÷ 80 = 1,50 €. Los 0,67 € salen de dividir al revés."
   },
   {
-    "clave": "cm-m2-04",
+    "clave": "cm2-m2-03",
     "leccion": "el-precio-por-moneda-no-dice-nada",
-    "enunciado": "Una moneda cuesta 0,01 € y tiene 100.000 millones de unidades en circulación. Alguien asegura que «llegará a 1 €». ¿Qué capitalización exigiría eso?",
+    "tipo": "caso",
+    "enunciado": "A Judit le ofrecen un token a 0,004 € con 90.000 millones de unidades en circulación. «En cuanto llegue a 0,40 € serás rica», le dicen. ¿Qué comprueba con una cuenta?",
     "opciones": [
-      "1.000 millones de euros, la misma que hoy",
-      "100.000 millones de euros, cien veces la actual",
-      "100 millones de euros",
-      "10.000 millones de euros, diez veces la actual"
-    ],
-    "correcta": 1,
-    "explicacion": "1 € × 100.000 millones = 100.000 M€. Hoy vale 1.000 M€ (0,01 × 100.000 millones): tendría que multiplicarse por cien."
-  },
-  {
-    "clave": "cm-m2-05",
-    "leccion": "el-precio-por-moneda-no-dice-nada",
-    "enunciado": "¿Qué representa exactamente la capitalización de una moneda?",
-    "opciones": [
-      "El beneficio acumulado de sus compradores",
-      "El dinero que se podría retirar si todos vendieran",
-      "El último precio multiplicado por todas las unidades en circulación",
-      "El dinero total que se ha invertido en ella"
-    ],
-    "correcta": 2,
-    "explicacion": "Es una multiplicación, no una hucha. Que alguien pague cierto precio por una unidad no implica que haya compradores a ese precio para todas."
-  },
-  {
-    "clave": "cm-m2-06",
-    "leccion": "oferta-circulante-total-y-maxima",
-    "enunciado": "¿Qué cuenta la oferta circulante?",
-    "opciones": [
-      "Las unidades que podrán existir como máximo",
-      "Todas las unidades que existen hoy",
-      "Las unidades que se negociaron en las últimas 24 horas",
-      "Las unidades que están en el mercado, en manos del público"
+      "Que tendría que valer 360 millones, lo mismo que vale ahora",
+      "Que tendría que valer 36.000 millones, diez veces más que hoy",
+      "Que tendría que valer 3.600 millones, cien veces más que hoy",
+      "Que tendría que valer 36.000 millones, cien veces más que hoy"
     ],
     "correcta": 3,
-    "explicacion": "Es la que se usa para calcular la capitalización y ordenar el ranking."
+    "explicacion": "0,40 × 90.000 millones = 36.000 millones. Hoy vale 0,004 × 90.000 = 360 millones, y 36.000 ÷ 360 = 100."
   },
   {
-    "clave": "cm-m2-07",
-    "leccion": "oferta-circulante-total-y-maxima",
-    "enunciado": "Los tokens del equipo están bloqueados durante dos años. ¿En qué cifra de oferta están contados?",
+    "clave": "cm2-m2-04",
+    "leccion": "el-precio-por-moneda-no-dice-nada",
+    "tipo": "caso",
+    "enunciado": "Anselmo tiene 300 € y descarta una moneda porque una unidad cuesta 2.000 €. Prefiere otra de 0,03 €, «que da para muchas más». ¿Qué se le escapa?",
     "opciones": [
-      "En la total, pero no en la circulante",
-      "En ninguna hasta que se liberen",
-      "Solo en la máxima",
-      "En la circulante"
-    ],
-    "correcta": 0,
-    "explicacion": "Ya existen, así que cuentan en la oferta total, pero no pueden venderse y no están en manos del público."
-  },
-  {
-    "clave": "cm-m2-08",
-    "leccion": "oferta-circulante-total-y-maxima",
-    "enunciado": "Junto a la capitalización de una moneda en CoinMarketCap aparece un signo de interrogación. ¿Qué significa?",
-    "opciones": [
-      "Que la moneda va a salir del listado",
-      "Que la oferta circulante no se ha verificado lo suficiente",
-      "Que la moneda no tiene oferta máxima",
-      "Que el precio lleva horas sin actualizarse"
+      "Que las monedas de precio alto cobran una comisión más baja al comprarlas",
+      "Que puede comprar una fracción, y que tener más unidades no es tener más",
+      "Que la de 0,03 € es más pequeña y por eso tiene más margen para subir",
+      "Que con 300 € conviene repartir el dinero a partes iguales entre las dos"
     ],
     "correcta": 1,
-    "explicacion": "Lo dicen sus preguntas frecuentes. Esa capitalización se apoya en un dato que nadie ha confirmado."
+    "explicacion": "Con 300 € se compran 0,15 unidades de la primera. Si cualquiera de las dos sube un 10 %, tiene 330 €. Y el precio bajo no dice que la moneda sea pequeña."
   },
   {
-    "clave": "cm-m2-09",
-    "leccion": "oferta-circulante-total-y-maxima",
-    "enunciado": "Una moneda no tiene oferta máxima. ¿Qué implica?",
+    "clave": "cm2-m2-05",
+    "leccion": "el-precio-por-moneda-no-dice-nada",
+    "tipo": "aplicar",
+    "enunciado": "El precio de una moneda baja un 25 % en una semana y las unidades en circulación no cambian. ¿Qué le pasa a su capitalización?",
     "opciones": [
-      "Que no se pueden crear más unidades",
-      "Que su capitalización no se puede calcular",
-      "Que se seguirán creando unidades y tu parte se diluye con el tiempo",
-      "Que es una estafa"
-    ],
-    "correcta": 2,
-    "explicacion": "No es bueno ni malo por sí mismo, pero hay emisión permanente y conviene saber de cuánto al año."
-  },
-  {
-    "clave": "cm-m2-10",
-    "leccion": "fdv-y-su-relacion-con-la-capitalizacion",
-    "enunciado": "¿Qué es el FDV de una moneda?",
-    "opciones": [
-      "El valor de las monedas que se negociaron ayer",
-      "La capitalización descontando las monedas del equipo",
-      "El precio máximo que ha alcanzado",
-      "Lo que valdría al precio de hoy con todas sus unidades en el mercado"
+      "Se queda igual que estaba",
+      "Baja, pero menos de un 25 %",
+      "Sube, porque hay más ventas",
+      "Baja también un 25 %"
     ],
     "correcta": 3,
-    "explicacion": "Es la valoración totalmente diluida: precio por la oferta máxima (o la total, según la web)."
+    "explicacion": "Es una multiplicación: con las mismas unidades, la capitalización se mueve en la misma proporción que el precio."
   },
   {
-    "clave": "cm-m2-11",
-    "leccion": "fdv-y-su-relacion-con-la-capitalizacion",
-    "enunciado": "Una moneda tiene 300 millones de euros de capitalización y 1.500 millones de FDV. ¿Qué parte de su oferta circula?",
+    "clave": "cm2-m2-06",
+    "leccion": "oferta-circulante-total-y-maxima",
+    "tipo": "recordar",
+    "enunciado": "¿Qué cuenta la oferta total de una moneda?",
     "opciones": [
-      "Alrededor del 20 %",
-      "Alrededor del 5 %",
-      "Alrededor del 50 %",
-      "Alrededor del 80 %"
-    ],
-    "correcta": 0,
-    "explicacion": "300 ÷ 1.500 = 0,20. Una de cada cinco unidades está en el mercado; faltan cuatro por llegar."
-  },
-  {
-    "clave": "cm-m2-12",
-    "leccion": "fdv-y-su-relacion-con-la-capitalizacion",
-    "enunciado": "Dos fuentes dan cifras distintas de «market cap» para la misma moneda. ¿Qué conviene comprobar primero?",
-    "opciones": [
-      "Si la moneda cotiza en euros o en dólares",
-      "Qué oferta ha usado cada una en la multiplicación",
-      "Cuál publicó el dato antes",
-      "Cuál de las dos tiene más visitas"
+      "Las unidades que podrán llegar a existir algún día",
+      "Las unidades que existen hoy, sin las quemadas",
+      "Las unidades que están en manos del público",
+      "Las unidades que se han negociado en un día"
     ],
     "correcta": 1,
-    "explicacion": "Circulante, desbloqueada, total o máxima dan cuatro cifras distintas con el mismo precio."
+    "explicacion": "La total son las que existen ahora, circulen o no, menos las destruidas. Las que están en manos del público son la circulante, y las que podrán existir, la máxima."
   },
   {
-    "clave": "cm-m2-13",
-    "leccion": "fdv-y-su-relacion-con-la-capitalizacion",
-    "enunciado": "Ves una moneda «pequeña», de 80 millones de capitalización, con un cociente capitalización ÷ FDV de 0,08. Un amigo dice que por ser pequeña tiene mucho recorrido. ¿Qué le falta a su razonamiento?",
+    "clave": "cm2-m2-07",
+    "leccion": "oferta-circulante-total-y-maxima",
+    "tipo": "aplicar",
+    "enunciado": "De los 900 millones de unidades que existen de un token circula el 40 %. La oferta máxima es de 1.000 millones y no se ha quemado ninguna. ¿Cuántas están aún sin crear?",
     "opciones": [
-      "Que el FDV solo importa en bitcoin",
-      "Que un cociente bajo significa poca dilución",
-      "Que el proyecto entero ya se valora en 1.000 millones y el 92 % de la oferta está por llegar",
-      "Que las monedas pequeñas nunca suben"
+      "540 millones",
+      "640 millones",
+      "100 millones",
+      "360 millones"
     ],
     "correcta": 2,
-    "explicacion": "80 ÷ 0,08 = 1.000 M€ de FDV. Parece pequeña porque solo se ve la parte que circula."
+    "explicacion": "Sin crear están las que separan la total de la máxima: 1.000 − 900 = 100 millones. Los 540 ya existen y no circulan, y los 640 suman las dos cosas."
   },
   {
-    "clave": "cm-m2-14",
+    "clave": "cm2-m2-08",
+    "leccion": "oferta-circulante-total-y-maxima",
+    "tipo": "caso",
+    "enunciado": "Berta ve la misma moneda con 410 millones de unidades en circulación en una web y 455 en la otra. ¿Cuál es la explicación más probable?",
+    "opciones": [
+      "Cada web decide con su criterio qué unidades cuentan",
+      "Una de las dos muestra las unidades vendidas en el día",
+      "Una de las dos suma las que aún están sin crear",
+      "El proyecto ha emitido 45 millones entre una visita y otra"
+    ],
+    "correcta": 0,
+    "explicacion": "La circulante es una estimación: hay que decidir qué carteras están «en manos del público», y cada web lo hace a su manera."
+  },
+  {
+    "clave": "cm2-m2-09",
+    "leccion": "oferta-circulante-total-y-maxima",
+    "tipo": "caso",
+    "enunciado": "Anselmo encuentra un token con un interrogante junto a la oferta circulante en CoinMarketCap. ¿Cómo debe leer su capitalización?",
+    "opciones": [
+      "Como un cero, porque aún no hay ninguna unidad a la venta",
+      "Con normalidad, porque el precio sí está comprobado",
+      "Como la cifra más alta que la moneda podría alcanzar",
+      "Con reservas: la web no ha verificado cuántas circulan"
+    ],
+    "correcta": 3,
+    "explicacion": "El interrogante avisa de que la oferta circulante no está verificada lo suficiente. La capitalización se calcula con ella, así que arrastra la duda."
+  },
+  {
+    "clave": "cm2-m2-10",
+    "leccion": "oferta-circulante-total-y-maxima",
+    "tipo": "aplicar",
+    "enunciado": "Un proyecto declara 800 millones de unidades en circulación a 0,05 €. Más tarde se sabe que circulaban 200 millones. ¿Cuánto valía de verdad la moneda a ese precio?",
+    "opciones": [
+      "10 millones de euros, no 40",
+      "40 millones de euros, no 10",
+      "30 millones de euros, no 40",
+      "160 millones de euros, no 40"
+    ],
+    "correcta": 0,
+    "explicacion": "0,05 × 200 millones = 10 millones. Con la cifra declarada salían 40. Quien compró creyó entrar en algo cuatro veces más grande."
+  },
+  {
+    "clave": "cm2-m2-11",
+    "leccion": "fdv-y-su-relacion-con-la-capitalizacion",
+    "tipo": "recordar",
+    "enunciado": "¿Qué responde el cociente entre la capitalización y el FDV?",
+    "opciones": [
+      "Cuánto puede subir todavía el precio",
+      "En qué fecha sale lo que falta",
+      "Cuánto se negocia la moneda al día",
+      "Qué parte de la oferta circula ya"
+    ],
+    "correcta": 3,
+    "explicacion": "Va de 0 a 1 y dice qué parte de las unidades está en el mercado. Ni las fechas ni el precio futuro salen de ahí."
+  },
+  {
+    "clave": "cm2-m2-12",
+    "leccion": "fdv-y-su-relacion-con-la-capitalizacion",
+    "tipo": "aplicar",
+    "enunciado": "Una moneda cuesta 4 €. Circulan 30 millones de unidades, existen 50 y la máxima es de 80. ¿Qué FDV da cada web?",
+    "opciones": [
+      "200 millones en CoinMarketCap y 320 en CoinGecko",
+      "320 millones en CoinMarketCap y 200 en CoinGecko",
+      "320 millones en las dos, porque la máxima es la misma",
+      "120 millones en las dos, porque el precio es el mismo"
+    ],
+    "correcta": 1,
+    "explicacion": "CoinMarketCap multiplica por la máxima: 4 × 80 = 320. CoinGecko, por la total: 4 × 50 = 200. Los 120 millones son la capitalización, que solo cuenta lo que circula."
+  },
+  {
+    "clave": "cm2-m2-13",
+    "leccion": "fdv-y-su-relacion-con-la-capitalizacion",
+    "tipo": "aplicar",
+    "enunciado": "¿En cuál de estas monedas te pide este curso una explicación antes de seguir, por su cociente?",
+    "opciones": [
+      "Capitalización de 300 millones y FDV de 600",
+      "Capitalización de 50 millones y FDV de 125",
+      "Capitalización de 90 millones y FDV de 750",
+      "Capitalización de 700 millones y FDV de 800"
+    ],
+    "correcta": 2,
+    "explicacion": "90 ÷ 750 = 0,12, por debajo de 0,2. Las demás dan 0,50, 0,40 y 0,88. El umbral es una regla de este curso, no de la industria."
+  },
+  {
+    "clave": "cm2-m2-14",
+    "leccion": "fdv-y-su-relacion-con-la-capitalizacion",
+    "tipo": "caso",
+    "enunciado": "Judit ve que una moneda tiene 900 millones de FDV en CoinMarketCap y 600 en CoinGecko, con el mismo precio. ¿Qué mira primero?",
+    "opciones": [
+      "Si la oferta máxima es mayor que la total",
+      "Si una de las webs lleva horas sin actualizar",
+      "Si el volumen del día es distinto en cada una",
+      "Si la circulante es mayor en una de las dos"
+    ],
+    "correcta": 0,
+    "explicacion": "CoinMarketCap multiplica por la máxima y CoinGecko por la total. Cuando la máxima es bastante mayor, los dos FDV se separan sin que nadie se equivoque."
+  },
+  {
+    "clave": "cm2-m2-15",
+    "leccion": "fdv-y-su-relacion-con-la-capitalizacion",
+    "tipo": "caso",
+    "enunciado": "Anselmo compara dos monedas con 2.000 millones de FDV. Lima tiene 1.700 de capitalización; Coral, 160. Dice que Coral «tiene más recorrido porque es pequeña». ¿Qué le contestas?",
+    "opciones": [
+      "Que Coral vale lo mismo que Lima si se mira el precio",
+      "Que Lima subirá más, porque ya la conoce más gente",
+      "Que a Coral le falta por salir el 92 % de la oferta",
+      "Que las dos tienen por delante la misma dilución"
+    ],
+    "correcta": 2,
+    "explicacion": "160 ÷ 2.000 = 0,08: circula el 8 %. Coral parece pequeña porque casi toda su oferta está fuera del mercado, y tendrá que encontrar comprador."
+  },
+  {
+    "clave": "cm2-m2-16",
     "leccion": "desbloqueos-y-dilucion",
-    "enunciado": "Una moneda tiene 100 millones de unidades a 1 € y se desbloquean otros 100 millones. Si la capitalización no cambia, ¿cuánto pasa a valer cada unidad?",
+    "tipo": "aplicar",
+    "enunciado": "Circulan 400 millones de unidades de un token. ¿Cuál de estos desbloqueos se queda por debajo del límite que pone el curso?",
     "opciones": [
-      "1,00 €",
-      "2,00 €",
-      "0,10 €",
-      "0,50 €"
+      "15 millones cada mes, durante los tres próximos meses",
+      "30 millones, todos de una vez, dentro de dos meses",
+      "60 millones, todos de una vez, dentro de un mes",
+      "50 millones, todos de una vez, dentro de diez semanas"
     ],
-    "correcta": 3,
-    "explicacion": "Los mismos 100 millones de euros se reparten entre 200 millones de unidades. La capitalización no baja y cada comprador pierde la mitad."
+    "correcta": 1,
+    "explicacion": "30 ÷ 400 = 7,5 %, por debajo del 10 % en tres meses. Los 15 millones al mes suman 45, un 11,3 %: lo repartido también se suma. Los otros dan un 15 % y un 12,5 %."
   },
   {
-    "clave": "cm-m2-15",
+    "clave": "cm2-m2-17",
     "leccion": "desbloqueos-y-dilucion",
-    "enunciado": "Lees que «el 90 % de los desbloqueos presiona el precio a la baja», según el estudio de Keyrock. ¿Cómo hay que tomar ese dato?",
+    "tipo": "aplicar",
+    "enunciado": "Una moneda pasa de 50 a 80 millones de unidades en circulación y su capitalización se queda en 40 millones de euros. ¿Qué le pasa al precio?",
     "opciones": [
-      "Como una tendencia media, de un estudio de parte, que no garantiza la caída de un desbloqueo concreto",
-      "Como prueba de que conviene vender siempre el día antes",
-      "Como una garantía de que el precio caerá el día del desbloqueo",
-      "Como un dato sin valor, porque no es académico"
+      "Se queda en 0,80 €",
+      "Baja de 0,80 € a 0,30 €",
+      "Sube de 0,50 € a 0,80 €",
+      "Baja de 0,80 € a 0,50 €"
+    ],
+    "correcta": 3,
+    "explicacion": "40 ÷ 50 = 0,80 € y 40 ÷ 80 = 0,50 €. El mismo valor se reparte entre más unidades: eso es la dilución."
+  },
+  {
+    "clave": "cm2-m2-18",
+    "leccion": "desbloqueos-y-dilucion",
+    "tipo": "caso",
+    "enunciado": "Berta tiene una moneda cuya capitalización ha subido un 10 % este año. En ese tiempo, las unidades en circulación han crecido un 50 %. ¿Cómo le ha ido?",
+    "opciones": [
+      "Pierde: cada unidad vale alrededor de un 27 % menos",
+      "Gana un 10 %, lo mismo que la capitalización",
+      "Pierde: cada unidad vale justo un 50 % menos",
+      "Gana un 60 %, porque los dos crecimientos se suman"
     ],
     "correcta": 0,
-    "explicacion": "Keyrock es un creador de mercado y el dato es una media sobre miles de casos. Sirve para tomarse en serio el calendario, no para predecir una fecha."
+    "explicacion": "1,10 ÷ 1,50 = 0,73: el precio ha bajado cerca de un 27 %. La moneda es más grande, y su parte, más pequeña."
+  },
+  {
+    "clave": "cm2-m2-19",
+    "leccion": "desbloqueos-y-dilucion",
+    "tipo": "caso",
+    "enunciado": "Judit va a comprar un token. En seis semanas salen unidades para los inversores que equivalen al 25 % de lo que circula. ¿Qué pide la regla de este curso?",
+    "opciones": [
+      "Comprar ya, porque el calendario lo conoce todo el mundo",
+      "Vender la víspera, que es cuando empieza a notarse",
+      "Una explicación por escrito antes de seguir con la compra",
+      "Comparar las unidades que salen con el volumen de ese día"
+    ],
+    "correcta": 2,
+    "explicacion": "Más de un 10 % de lo que circula en los próximos tres meses pide explicación. El efecto suele empezar semanas antes de la fecha, y el volumen de un día puede estar inflado."
+  },
+  {
+    "clave": "cm2-m2-20",
+    "leccion": "desbloqueos-y-dilucion",
+    "tipo": "recordar",
+    "enunciado": "¿Qué es el calendario de «vesting» de un token?",
+    "opciones": [
+      "Las fechas en que el proyecto destruye unidades sobrantes",
+      "Las fechas en que equipo e inversores reciben lo suyo",
+      "Los días en que la web actualiza la oferta que circula",
+      "Los plazos para canjear un token viejo por otro nuevo"
+    ],
+    "correcta": 1,
+    "explicacion": "Lo habitual es un primer tiempo sin recibir nada y luego entregas periódicas. Cada entrega es un desbloqueo, y se compara con lo que circula."
   }
 ]

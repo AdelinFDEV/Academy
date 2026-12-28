@@ -1,137 +1,186 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>El DCA consiste en comprar la misma cantidad en euros cada cierto tiempo, sin mirar el precio. Al hacerlo, compras más unidades cuando el precio está bajo y menos cuando está alto, y tu precio medio queda por debajo de la media de los precios a los que compraste. Aquí lo ves con una cuenta completa de seis compras, y entiendes por qué su mayor ventaja no es matemática, sino que te quita de encima la decisión de cuándo entrar.</p>
+  <p>El DCA es comprar los mismos euros cada cierto tiempo, sin mirar el precio. Con el precio bajo te llevas más bitcoin y con el precio alto, menos. Por eso tu precio medio no es la media de los precios: se calcula dividiendo todo lo que has pagado entre todo el bitcoin que tienes. Aquí lo haces con seis compras de Candela, y luego con las quince.</p>
 </div>
 
-<h2>La idea, en una frase</h2>
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "ciclos-halving-y-modelos-que-fallan",
+  "enunciado": "Una web enseña una fórmula nueva: «Calcula los tres máximos anteriores casi al euro». ¿Qué te dice eso del próximo?",
+  "opciones": [
+    "Que caerá cerca: tres aciertos seguidos no son suerte",
+    "Poco: se hizo conociendo ya esos tres máximos",
+    "Que quedará por debajo, porque cada máximo sube menos",
+    "Nada, salvo que la fórmula también use la fecha del halving"
+  ],
+  "correcta": 1,
+  "explicacion": "Una fórmula se puede ajustar hasta que pase por los puntos conocidos. Es lo que hacía la del «por ocho» de la lección anterior, y con el cuarto máximo se quedó lejísimos."
+}
+</script></div>
 
-<p><a href="/glosario/dca">DCA</a> son las siglas en inglés de <em>dollar cost averaging</em>, que en español se suele traducir como promediar el coste. La regla es todo lo simple que puede ser una regla de inversión: <strong>la misma cantidad de dinero, cada cierto tiempo, pase lo que pase con el precio</strong>. Cien euros el día cinco de cada mes, por ejemplo.</p>
+<h2>Candela no sabe a cuánto ha comprado</h2>
 
-<p>No hay que decidir si hoy es buen momento. No hay que mirar gráficos ni noticias. Llega la fecha, se hace la compra y se cierra la aplicación hasta el mes siguiente. Esa falta de decisiones es precisamente lo que la hace funcionar para la mayoría de la gente.</p>
+<p>Candela ha hecho quince compras de 75 €, así que ha puesto 1.125 €. A 27 de diciembre de 2026 valen 771,04 €. Hasta ahí llega. Lo que no sabe contestar es una pregunta sencilla: ¿a qué precio ha comprado?</p>
+
+<p>Su primera idea es sumar los quince precios y dividir entre quince. Le salen 69.037 €. <strong>Ese número no es su precio medio</strong>, y en cuanto veas la cuenta entenderás por qué.</p>
+
+<h2>La regla, en una frase</h2>
+
+<p>Lo que hace Candela se llama <a href="/glosario/dca">DCA</a>, las siglas en inglés de «promediar el coste en dólares». La regla cabe en una línea:</p>
+
+<blockquote><strong>Los mismos euros, cada cierto tiempo, cueste lo que cueste bitcoin</strong></blockquote>
+
+<p>En su caso, 75 € el día 2 de cada mes. Llega el día, se hace la compra y se cierra la aplicación hasta el mes siguiente. No hay que decidir si hoy es buen momento. Fíjate en qué es lo fijo: los euros. El bitcoin que recibes cambia en cada compra.</p>
 
 <h2>Seis compras, con todas las cuentas</h2>
 
-<p>Mira un ejemplo inventado, con precios de bitcoin redondos para que la cuenta se siga con facilidad. Alguien aporta 100 € al mes durante seis meses, en un periodo en el que el precio cae a menos de la mitad y luego se recupera en parte.</p>
+<p>Estas son las seis primeras compras de Candela. Ella es inventada; los precios son los reales de esos días, al cierre. Las hemos elegido porque el precio bajó de una a la siguiente, siempre, y así se ve muy bien el mecanismo. No todos los medios años son así.</p>
 
 <table class="prose-table">
   <thead>
-    <tr><th>Mes</th><th>Precio de 1 BTC</th><th>Aportación</th><th>Bitcoin comprado</th></tr>
+    <tr><th>Día</th><th>Precio de 1 bitcoin</th><th>Paga</th><th>Bitcoin que recibe</th></tr>
   </thead>
   <tbody>
-    <tr><td>1</td><td>50.000 €</td><td>100 €</td><td>0,0020</td></tr>
-    <tr><td>2</td><td>40.000 €</td><td>100 €</td><td>0,0025</td></tr>
-    <tr><td>3</td><td>25.000 €</td><td>100 €</td><td>0,0040</td></tr>
-    <tr><td>4</td><td>20.000 €</td><td>100 €</td><td>0,0050</td></tr>
-    <tr><td>5</td><td>25.000 €</td><td>100 €</td><td>0,0040</td></tr>
-    <tr><td>6</td><td>40.000 €</td><td>100 €</td><td>0,0025</td></tr>
-    <tr><td><strong>Total</strong></td><td></td><td><strong>600 €</strong></td><td><strong>0,0200 BTC</strong></td></tr>
+    <tr><td>2-10-2025</td><td>102.839 €</td><td>75 €</td><td>0,00072200</td></tr>
+    <tr><td>2-11-2025</td><td>95.839 €</td><td>75 €</td><td>0,00077474</td></tr>
+    <tr><td>2-12-2025</td><td>78.511 €</td><td>75 €</td><td>0,00094573</td></tr>
+    <tr><td>2-1-2026</td><td>76.784 €</td><td>75 €</td><td>0,00096700</td></tr>
+    <tr><td>2-2-2026</td><td>66.689 €</td><td>75 €</td><td>0,00111338</td></tr>
+    <tr><td>2-3-2026</td><td>58.831 €</td><td>75 €</td><td>0,00126209</td></tr>
+    <tr><td><strong>Total</strong></td><td></td><td><strong>450 €</strong></td><td><strong>0,00578494</strong></td></tr>
   </tbody>
 </table>
 
-<p>Fíjate en la última columna. Con los mismos 100 €, en el mes 4 compró dos veces y media más bitcoin que en el mes 1. Nadie decidió «ahora está barato, compro más». Salió solo, de mantener fija la cantidad en euros.</p>
+<p>La plataforma se queda 0,75 € de cada compra, el 1 %. Por eso el primer día solo 74,25 € se convierten en bitcoin: 74,25 ÷ 102.839 = 0,00072200.</p>
 
-<h2>Tu precio medio de compra</h2>
+<p>Mira la última columna. Con los mismos 75 €, en marzo recibió un 75 % más de bitcoin que en octubre. Candela no pensó «ahora está barato, compro más». Salió solo, por mantener fijos los euros.</p>
 
-<p>Con el total invertido y el total de bitcoin, se calcula el dato más importante de cualquier plan de aportaciones: el <a href="/glosario/precio-medio-de-compra">precio medio de compra</a>.</p>
+<h2>El precio medio, paso a paso</h2>
 
-<blockquote><strong>Precio medio = total invertido ÷ total de bitcoin = 600 € ÷ 0,02 = 30.000 €</strong></blockquote>
+<ol class="prose-pasos">
+  <li><strong>Suma lo que has pagado</strong>, con la comisión dentro: 6 × 75 = 450 €.</li>
+  <li><strong>Suma el bitcoin que has recibido:</strong> 0,00578494.</li>
+  <li><strong>Divide lo primero entre lo segundo:</strong> 450 ÷ 0,00578494 = 77.788 €. Ese es su <a href="/glosario/precio-medio-de-compra">precio medio de compra</a>.</li>
+  <li><strong>Compáralo con el precio del día.</strong> El 2 de marzo, bitcoin estaba a 58.831 €. Está por debajo de su precio medio, así que Candela iba perdiendo.</li>
+</ol>
 
-<p>Ahora compáralo con la media de los seis precios a los que compró: 50.000, 40.000, 25.000, 20.000, 25.000 y 40.000 suman 200.000, que entre seis da 33.333 €. <strong>El precio medio de compra, 30.000 €, es más bajo que la media de los precios.</strong> No es casualidad ni un truco del ejemplo: ocurre siempre que el precio varía, porque los meses baratos pesan más al haberse comprado en ellos más unidades.</p>
+<blockquote><strong>Precio medio = todo lo que has pagado ÷ todo el bitcoin que tienes</strong></blockquote>
+
+<p>La media de los seis precios es otra: 79.916 €. ¿Por qué no coinciden? Porque al hacer esa media cada precio cuenta una vez, y Candela no recibió lo mismo cada mes. El 2 de marzo, a 58.831 €, le dieron un 75 % más de bitcoin que el 2 de octubre, a 102.839. Los días baratos pesan más en su cuenta.</p>
+
+<p>Ocurre siempre que pones los mismos euros y el precio cambia: antes de comisiones, tu precio medio queda por debajo de la media de los precios. Si el precio se mueve poco, la diferencia es tan pequeña que la comisión puede comérsela.</p>
+
+<h2>Una compra más, y después las quince</h2>
+
+<p>Cambia un dato: añade la séptima compra. El 2 de abril, bitcoin costaba 57.978 € y Candela recibió 0,00128066. Ahora ha pagado 525 € y tiene 0,00706560. Su precio medio baja de 77.788 a 74.304 €. Si repites la cuenta en cada compra, sale este dibujo:</p>
 
 <div data-bloque="grafico"><script type="application/json">
 {
   "tipo": "linea",
-  "titulo": "El precio de cada compra frente al precio medio",
-  "subtitulo": "Seis aportaciones de 100 €. El precio medio queda por debajo de la media de los precios.",
+  "titulo": "Las quince compras de Candela",
+  "subtitulo": "El precio de cada día de compra y cómo queda su precio medio después de comprar.",
   "formato": "eur",
   "datos": [
-    { "etiqueta": "Mes 1", "precio": 50000, "medio": 30000 },
-    { "etiqueta": "Mes 2", "precio": 40000, "medio": 30000 },
-    { "etiqueta": "Mes 3", "precio": 25000, "medio": 30000 },
-    { "etiqueta": "Mes 4", "precio": 20000, "medio": 30000 },
-    { "etiqueta": "Mes 5", "precio": 25000, "medio": 30000 },
-    { "etiqueta": "Mes 6", "precio": 40000, "medio": 30000 }
+    { "etiqueta": "Oct 25", "precio": 102839, "medio": 103878 },
+    { "etiqueta": "Nov 25", "precio": 95839, "medio": 100218 },
+    { "etiqueta": "Dic 25", "precio": 78511, "medio": 92120 },
+    { "etiqueta": "Ene 26", "precio": 76784, "medio": 87990 },
+    { "etiqueta": "Feb 26", "precio": 66689, "medio": 82912 },
+    { "etiqueta": "Mar 26", "precio": 58831, "medio": 77788 },
+    { "etiqueta": "Abr 26", "precio": 57978, "medio": 74304 },
+    { "etiqueta": "May 26", "precio": 67113, "medio": 73422 },
+    { "etiqueta": "Jun 26", "precio": 57373, "medio": 71307 },
+    { "etiqueta": "Jul 26", "precio": 53829, "medio": 69153 },
+    { "etiqueta": "Ago 26", "precio": 55028, "medio": 67652 },
+    { "etiqueta": "Sep 26", "precio": 66748, "medio": 67633 },
+    { "etiqueta": "Oct 26", "precio": 75154, "medio": 68205 },
+    { "etiqueta": "Nov 26", "precio": 68555, "medio": 68279 },
+    { "etiqueta": "Dic 26", "precio": 54288, "medio": 67181 }
   ],
   "series": [
-    { "clave": "precio", "nombre": "Precio del bitcoin", "color": "#fbbf24" },
-    { "clave": "medio", "nombre": "Tu precio medio de compra", "color": "#8fb0ff" }
+    { "clave": "precio", "nombre": "Precio de bitcoin", "color": "#fbbf24" },
+    { "clave": "medio", "nombre": "Precio medio de Candela", "color": "#8fb0ff" }
   ],
-  "nota": "Ejemplo inventado. Precio medio: 600 € ÷ 0,02 BTC = 30.000 €. Media simple de los seis precios: 33.333 €."
+  "nota": "Precios de cierre de Bitstamp, en euros, el día 2 de cada mes. El precio medio incluye la comisión del 1 %."
 }
 </script></div>
 
-<h2>El resultado, comparado con comprar de golpe</h2>
+<p>Tras las quince, su precio medio es de 67.181 €: 1.125 € entre 0,01674590 bitcoins. No son los 69.037 € que le salían a ojo. El 27 de diciembre de 2026 bitcoin está a 46.043,68 €, así que pierde un 31,5 %. Para quedarse en paz, el precio tendría que subir un 46 %, y nadie sabe si lo hará.</p>
 
-<p>Al final del mes 6 el bitcoin está a 40.000 €, un 20 % por debajo de donde empezó. Aun así:</p>
+<p>El dibujo enseña dos cosas más. Tu precio medio sube cuando compras por encima de él, como en octubre de 2026. Y cada compra lo mueve menos que las anteriores, porque se reparte entre más bitcoin.</p>
 
-<table class="prose-table">
-  <thead>
-    <tr><th></th><th>100 € al mes, seis meses</th><th>600 € de golpe el mes 1</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Bitcoin comprado</td><td>0,0200</td><td>0,0120</td></tr>
-    <tr><td>Precio medio de compra</td><td>30.000 €</td><td>50.000 €</td></tr>
-    <tr><td>Valor al final (a 40.000 €)</td><td>800 €</td><td>480 €</td></tr>
-    <tr><td><strong>Resultado</strong></td><td><strong>+200 € (+33 %)</strong></td><td><strong>−120 € (−20 %)</strong></td></tr>
-  </tbody>
-</table>
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Imagina que el 2 de enero de 2027 bitcoin sigue a 46.043,68 €. Candela hace su compra número dieciséis, de 75 €. ¿Qué le pasa a su precio medio de 67.181 €?",
+  "opciones": [
+    "Baja hasta 46.043,68 €, que es el precio al que acaba de comprar",
+    "Sube, porque ahora ha puesto 75 € más que antes",
+    "Se queda igual, porque el precio no ha cambiado desde diciembre",
+    "Baja un poco, hasta unos 65.400 €"
+  ],
+  "correcta": 3,
+  "explicacion": "Compra por debajo de su precio medio, así que baja. Pero son 75 € frente a los 1.125 € que ya había puesto: 1.200 € entre 0,01835850 bitcoins son unos 65.400 €. Una compra sola ya no lo cambia mucho."
+}
+</script></div>
 
-<div class="prose-dato">
-  <span class="prose-dato-cifra">+33 %</span>
-  <span class="prose-dato-texto">Lo que gana en el ejemplo quien repartió sus compras, en un periodo en el que el precio terminó un 20 % por debajo de donde empezó.</span>
-</div>
+<h2>La ventaja que no sale en la cuenta</h2>
 
-<div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">Este ejemplo está elegido para que se vea el mecanismo, y favorece al DCA porque el precio cae y se recupera. Si el precio hubiera subido sin parar desde el mes 1, comprar todo de golpe habría ganado con claridad. La lección siguiente cuenta qué pasa de media, con datos reales, y el resultado no es el que sugiere esta tabla.</div>
-</div>
-
-<h2>La ventaja que no sale en la tabla</h2>
-
-<p>La cuenta anterior es cierta, pero no es el motivo principal por el que el DCA funciona. El motivo principal es de comportamiento.</p>
+<p>El precio medio más bajo es cierto, pero no es el motivo principal para comprar así. El motivo es que la regla decide por ti los días en que peor decidimos.</p>
 
 <div class="prose-vs">
   <div class="prose-vs-lado prose-vs-lado--a">
     <p class="prose-vs-title">Sin regla fija</p>
     <p class="prose-vs-sub">Decides cada vez</p>
     <ul>
-      <li data-tono="contra">Compras cuando sube, porque da confianza</li>
-      <li data-tono="contra">Dejas de comprar cuando cae, porque da miedo</li>
-      <li data-tono="contra">Cada compra es una decisión que puede salir mal</li>
+      <li data-tono="contra">Apetece comprar cuando ha subido mucho</li>
+      <li data-tono="contra">Da miedo comprar cuando ha caído</li>
+      <li data-tono="contra">Cada mes vuelves a dudar</li>
     </ul>
   </div>
   <div class="prose-vs-lado prose-vs-lado--b">
     <p class="prose-vs-title">Con DCA</p>
-    <p class="prose-vs-sub">La regla decide por ti</p>
+    <p class="prose-vs-sub">Ya lo decidiste</p>
     <ul>
-      <li data-tono="favor">Compras igual suba o baje</li>
-      <li data-tono="favor">Las caídas pasan a ser compras baratas</li>
-      <li data-tono="favor">No hay un «momento equivocado» del que arrepentirse</li>
+      <li data-tono="favor">Compras igual si sube o si baja</li>
+      <li data-tono="favor">Ningún día suelto decide tu resultado</li>
+      <li data-tono="favor">Encaja con una nómina: ahorras y compras</li>
     </ul>
   </div>
 </div>
 
-<p>El instinto empuja exactamente al revés de lo que conviene: a comprar con euforia, cerca de los máximos, por <a href="/glosario/fomo">FOMO</a>, y a dejarlo cuando todo cae. El DCA no te hace más listo que el mercado. <strong>Te impide ser más tonto que tu propio plan.</strong></p>
+<p>Hay datos de ello. Un estudio del Banco de Pagos Internacionales, publicado en 2022, vio que el 73 % de los usuarios se descargó su aplicación de criptomonedas con bitcoin por encima de 20.000 dólares. Es decir, casi tres de cada cuatro llegaron con el precio ya alto. Comprar por miedo a quedarse fuera tiene nombre: <a href="/glosario/fomo">FOMO</a>. El DCA no te hace más listo que el mercado. <strong>Te ahorra tener que acertar cada mes.</strong></p>
 
-<p>Y hay otra ventaja práctica: encaja con cómo llega el dinero. Casi nadie tiene una gran suma esperando para invertirla. La mayoría ahorra un poco cada mes. Para esa persona, aportar cada mes no es una estrategia entre varias: es, sencillamente, invertir el dinero en cuanto lo tiene.</p>
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> comprar de más para «bajar la media». Si Candela pusiera hoy 1.000 € extra, su precio medio bajaría de 67.181 a unos 55.600 €. Parece un arreglo. Pero si bitcoin cayera después otro 20 %, perdería unos 716 € en vez de 508. Un precio medio más bajo no es una ganancia: es más dinero puesto.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: calcula un precio medio</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> una calculadora. Usa las tres últimas compras de Candela, de 75 € cada una: 2-10-2026, a 75.154 €, recibió 0,00098797; 2-11-2026, a 68.555 €, recibió 0,00108307; 2-12-2026, a 54.288 €, recibió 0,00136771.</p>
+<ol class="prose-pasos">
+  <li><strong>Suma lo pagado</strong> en las tres compras.</li>
+  <li><strong>Suma el bitcoin recibido.</strong> Con los ocho decimales, sin redondear.</li>
+  <li><strong>Divide</strong> lo pagado entre el bitcoin.</li>
+  <li><strong>Calcula la media de los tres precios</strong> y compara los dos resultados.</li>
+  <li><strong>Si ya compras tú,</strong> repítelo con tus compras. Hazlo en una hoja tuya: aquí no hay que escribir nada.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> la cuenta que dice si vas ganando o perdiendo. Está bien si te salen 225 € entre 0,00343875, unos 65.431 €, algo por debajo de los 65.999 € de la media de los precios.</p>
+</div>
 
 <div data-bloque="pregunta"><script type="application/json">
 {
-  "enunciado": "Aportas 100 € cada mes. El primer mes el bitcoin está a 50.000 € y el segundo a 25.000 €. ¿Cuál es tu precio medio de compra?",
+  "enunciado": "Con precios redondos e inventados: alguien compra 90 € cuando bitcoin está a 60.000 € y otros 90 € cuando está a 30.000 €. Sin comisiones, ¿cuál es su precio medio?",
   "opciones": [
-    "37.500 €, la media de los dos precios",
-    "33.333 €, porque el segundo mes compraste el doble de bitcoin",
-    "25.000 €, el último precio",
-    "50.000 €, el primero"
+    "45.000 €",
+    "40.000 €",
+    "30.000 €",
+    "50.000 €"
   ],
   "correcta": 1,
-  "explicacion": "Compraste 0,002 BTC y 0,004 BTC: 0,006 en total por 200 €. 200 ÷ 0,006 = 33.333 €. El mes barato pesa más."
+  "explicacion": "Recibe 0,0015 y 0,0030 bitcoins: 0,0045 en total por 180 €. 180 ÷ 0,0045 = 40.000 €. Los 45.000 € son la media de los dos precios, y olvidan que en la compra barata recibió el doble."
 }
 </script></div>
 
-<h2>Ejercicio: tus seis compras</h2>
-
-<p>Elige una cantidad mensual que te parezca realista y busca el precio de bitcoin, en euros, el primer día de cada uno de los últimos seis meses; el gráfico de cualquier web de datos te lo da al pasar el cursor. Haz la tabla: precio, aportación y bitcoin comprado. Suma, calcula tu precio medio y compáralo con la media de los seis precios y con el precio de hoy. No importa si el resultado es bueno o malo: importa que hagas la cuenta una vez con tus manos.</p>
-
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> el DCA es aportar la misma cantidad en euros cada cierto tiempo. Compra más unidades cuando el precio baja, así que tu precio medio queda por debajo de la media de los precios. Su mayor ventaja es que elimina la decisión de cuándo entrar, que es la que casi todos tomamos mal.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> DCA es poner los mismos euros cada cierto tiempo, sin mirar el precio. Tu precio medio es todo lo pagado entre todo el bitcoin que tienes, no la media de los precios. Si bitcoin está por debajo de ese número, vas perdiendo; si está por encima, vas ganando.</div>
 </div>

@@ -52,6 +52,7 @@ const L = {
   fraseMedia: 24,
   lecciones: [17, 24],
   posicion: 0.4,
+  masLarga: 0.4,
   columnas: 4,
   terminos: 1,
   fraseMaxima: 40,
@@ -135,6 +136,8 @@ function corrido(html) {
 }
 /** ¿Está `slug` como clave de un objeto en este archivo? Con comillas o, si es una sola palabra, sin ellas. */
 const tieneClave = (texto, slug) => new RegExp(`(?:"${slug}"|(?<![\\w-])${slug})\\s*:`).test(texto);
+/** ¿Es la correcta, ella sola, la opción más larga? Es la pista que más delata. */
+const esLaMasLarga = (p) => Array.isArray(p.opciones) && p.opciones.every((o, i) => i === p.correcta || String(o).length < String(p.opciones[p.correcta] ?? "").length);
 const EMOJI = /\p{Extended_Pictographic}/u;
 const sinSignos = (t) => t.replace(/[©®™↔]/g, "");
 /** Las lecciones de todos los cursos, para que ningún slug se repita entre dos. */
@@ -168,7 +171,9 @@ function revisar(slug) {
   // ── El curso ────────────────────────────────────────────────────────────
   if (fuera(c.modulos.length, L.modulos)) mirar.push(["Curso", `${c.modulos.length} módulos (${L.modulos.join("-")})`]);
   for (const m of c.modulos) {
-    if (fuera(m.lecciones.length, L.leccionesModulo)) mirar.push(["Curso", `el módulo ${m.orden} tiene ${m.lecciones.length} lecciones (${L.leccionesModulo.join("-")})`]);
+    // El último es el del plan: puede quedarse en dos lecciones, sin rellenarlo de teoría.
+    const [minimo, maximo] = m === c.modulos.at(-1) ? [2, L.leccionesModulo[1]] : L.leccionesModulo;
+    if (fuera(m.lecciones.length, [minimo, maximo])) mirar.push(["Curso", `el módulo ${m.orden} tiene ${m.lecciones.length} lecciones (${L.leccionesModulo.join("-")})`]);
     const tipos = new Set(m.lecciones.map((l) => l.tipo).filter(Boolean));
     if (tipos.size && tipos.size < 2 && m.lecciones.length >= 3) patron("Curso", `el módulo ${m.orden} solo tiene lecciones de tipo «${[...tipos][0]}»`, "módulos con un solo tipo de lección");
   }
@@ -196,8 +201,11 @@ function revisar(slug) {
   let total = 0, conEjercicio = 0, secuenciaAnterior = "";
   /** La clave de cada cuaderno, con su lección: con ella se guarda lo que escribe el alumno. */
   const cuadernos = new Map();
+  /** Los enunciados de los bloques de pregunta: un examen no los repite. */
+  const enBloques = new Set();
   const tiposBloque = new Set();
   const posiciones = [];
+  const deBloques = [];
   /** Las afirmaciones del diagnóstico de una lección, o null si no lo lleva. */
   const diagnosticoDe = (bloques) => bloques.find((b) => b.datos.diagnostico === true)?.datos.afirmaciones ?? null;
   let diagnostico = null;
@@ -249,6 +257,9 @@ function revisar(slug) {
     const suelto = corrido(html);
     const largo = Math.max(...suelto.split(CORTE).map(palabras));
     if (largo > L.muro) mirar.push([donde, `${largo} palabras seguidas sin una pieza ni un bloque (${L.muro} como mucho)`]);
+    // Un gráfico sin cifras parece un dato y no lo es.
+    if ([...html.matchAll(/class="prose-chart-value">([^<]*)</g)].some((m) => !/\d/.test(m[1]))) mirar.push([donde, "un gráfico de barras sin cifras («mucho», «poco»): o lleva datos o sobra"]);
+    for (const b of bloquesDe(html)) if (b.nombre === "pregunta" && typeof b.datos.enunciado === "string") enBloques.add(b.datos.enunciado.trim().toLowerCase());
     const columnas = Math.max(0, ...[...html.matchAll(/<thead>([\s\S]*?)<\/thead>/g)].map((m) => (m[1].match(/<th\b/g) ?? []).length));
     if (columnas > L.columnas) mirar.push([donde, `una tabla de ${columnas} columnas (${L.columnas} como mucho: en el móvil no cabe)`]);
 
@@ -274,7 +285,7 @@ function revisar(slug) {
     }
     const preguntan = bloques.filter((b) => PREGUNTAN.has(b.nombre));
     for (const b of bloques) {
-      if (b.nombre === "pregunta" && Number.isInteger(b.datos.correcta)) posiciones.push(b.datos.correcta);
+      if (b.nombre === "pregunta" && Number.isInteger(b.datos.correcta)) { posiciones.push(b.datos.correcta); deBloques.push(b.datos); }
       if (EMOJI.test(sinSignos(JSON.stringify(b.datos)))) mal.push([donde, `un bloque «${b.nombre}» lleva un emoji`]);
     }
     // El cierre del módulo: sus ideas y un bloque que las mezcla.
@@ -348,6 +359,8 @@ function revisar(slug) {
     if (Math.abs(l.minutos - estimados) / estimados > L.desvioMinutos) mirar.push([donde, `anuncia ${l.minutos} min y son unos ${Math.round(estimados)}`]);
   }
   if (tiposBloque.size < L.tiposBloque) mirar.push(["Curso", `${tiposBloque.size} tipos de bloque distintos (${L.tiposBloque} como mínimo)`]);
+  const largasEnBloques = deBloques.filter(esLaMasLarga).length;
+  if (deBloques.length >= 5 && largasEnBloques / deBloques.length > L.masLarga) patron("Curso", `en las preguntas de las lecciones, la correcta es la más larga en ${largasEnBloques} de ${deBloques.length}`, "preguntas de lección donde la correcta es casi siempre la más larga");
   // En los bloques de pregunta, la correcta no cae siempre en el mismo sitio.
   if (posiciones.length >= 8) {
     for (const p of [0, 1, 2, 3]) {
@@ -357,8 +370,6 @@ function revisar(slug) {
   }
 
   // ── Los bancos ──────────────────────────────────────────────────────────
-  // El largo de las opciones no se mira a propósito: el admin decidió dejar
-  // los exámenes publicados como están (27-12-2026).
   const banco = (nombre) => JSON.parse(leer(join(dir, "preguntas", `${nombre}.json`)) || "[]");
   const mirarBanco = (nombre, preguntas, [minimo, liston], deEstas, porLeccion) => {
     if (preguntas.length < minimo) mal.push([nombre, `${preguntas.length} preguntas (${minimo} como mínimo)`]);
@@ -381,6 +392,13 @@ function revisar(slug) {
       const veces = preguntas.filter((x) => x.correcta === p).length;
       if (preguntas.length >= 8 && veces / preguntas.length > L.posicion) mirar.push([nombre, `la correcta es la ${"ABCD"[p]} en ${veces} de ${preguntas.length}`]);
     }
+    const largas = preguntas.filter(esLaMasLarga);
+    if (preguntas.length >= 8 && largas.length / preguntas.length > L.masLarga) patron(nombre, `la correcta es la más larga en ${largas.length} de ${preguntas.length}`, "bancos donde la correcta es casi siempre la más larga");
+    // «La segunda disimula»: al barajar, la explicación acaba señalando otra opción.
+    const porSitio = preguntas.filter((p) => /\b(la|las) (primera|segunda|tercera|cuarta|última)s?( y la (primera|segunda|tercera|cuarta|última))? (opci|respuesta|disimula|es un|ha |son )/i.test(p.explicacion ?? ""));
+    if (porSitio.length) mirar.push([nombre, `la explicación nombra una opción por su sitio: ${porSitio.map((p) => p.clave).join(", ")}`]);
+    const copiadas = preguntas.filter((p) => enBloques.has((p.enunciado ?? "").trim().toLowerCase()));
+    if (copiadas.length) mirar.push([nombre, `repiten un bloque de la lección: ${copiadas.map((p) => p.clave).join(", ")}`]);
     const negadas = preguntas.filter((p) => /\bNO\b|\bEXCEPTO\b|¿[Cc]uál (de [^?]{0,60})?no /.test(p.enunciado ?? ""));
     if (negadas.length) patron(nombre, `enunciados en negativo: ${negadas.map((p) => p.clave).join(", ")}`, "preguntas con el enunciado en negativo");
     const conTipo = preguntas.filter((p) => TIPOS_PREGUNTA.has(p.tipo));

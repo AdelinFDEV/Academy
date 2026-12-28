@@ -1,0 +1,136 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>Hay stablecoins sin una empresa que guarde dólares. Unas piden dejar más garantía de la que emiten. Otras se sostenían con una moneda creada por el mismo proyecto. TerraUSD era de estas: pagaba cerca de un 20 % anual y en mayo de 2022 pasó de un dólar a 12 céntimos en una semana. Aquí ves cómo se hundió, qué señales había antes y cómo buscarlas en otra moneda.</p>
+</div>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "repasa": "stablecoins-respaldadas-por-reservas",
+  "titulo": "Lo que recuerdas de las reservas",
+  "afirmaciones": [
+    { "texto": "Si guardo USDC en mi propia wallet, el emisor ya no puede bloquearlos.", "verdadero": false, "explicacion": "El bloqueo se hace en el contrato de la moneda, no en tu wallet. La autocustodia te protege de la plataforma donde compraste, no del emisor." },
+    { "texto": "Una atestación mensual asegura que el dinero seguirá ahí la semana que viene.", "verdadero": false, "explicacion": "Confirma las cifras de una fecha. Es útil, pero es la foto de un día." },
+    { "texto": "Un residente en España puede pedir a Circle un dólar por cada USDC, aunque tarde unos días.", "verdadero": true, "explicacion": "Es un derecho que da la ley europea. Pide identificarse y una cuenta bancaria que acepte dólares, y no se cobra en el acto." }
+  ]
+}
+</script></div>
+
+<h2>Blanca y el 20 % anual</h2>
+
+<p>El 1 de mayo de 2022, Blanca compra 3.000 $ de TerraUSD, una stablecoin a la que todos llaman UST. La deja en Anchor, un protocolo de préstamos que paga cerca de un 20 % anual. Hace cuentas: 600 $ al año, en una moneda que vale siempre un dólar.</p>
+
+<p>El 14 de mayo, sus 3.000 $ valen 373, unos 360 €. Blanca es inventada; los precios y el protocolo son reales. No le robaron ni pulsó nada mal. <strong>Falló lo que sostenía la moneda</strong>, y eso se podía haber mirado antes.</p>
+
+<h2>Sin empresa: dejar más garantía de la que se emite</h2>
+
+<p>Empecemos por la que sí tiene algo detrás. Un contrato inteligente crea la stablecoin cuando alguien le deja otras criptomonedas como garantía, lo que también se llama <a href="/glosario/colateral">colateral</a>. DAI es un ejemplo conocido. Como la garantía cambia de precio, tiene que valer bastante más que lo emitido.</p>
+
+<p>Imagina un contrato que exige un 150 %, con el ether a 2.000 $. Es un número redondo: el 28 de diciembre de 2026 valía 1.548 $. Alguien deja 0,75 ether, que son 1.500 $, y crea 800 $ de stablecoin:</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>El ether</th><th>La garantía vale</th><th>Sobre lo emitido</th><th>Qué pasa</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A 2.000 $</td><td>1.500 $</td><td>187,5 %</td><td>Va con margen</td></tr>
+    <tr><td>Cae un 20 %</td><td>1.200 $</td><td>150 %</td><td>Está en el límite</td></tr>
+    <tr><td>Cae un 25 %</td><td>1.125 $</td><td>140,6 %</td><td>El contrato permite vender la garantía</td></tr>
+  </tbody>
+</table>
+
+<p>Esa venta forzosa es una <a href="/glosario/liquidacion">liquidación</a>, y la verás entera en el módulo 4. Si hubiera creado 1.000 $, el máximo, estaría en el límite desde el primer día: cualquier bajada bastaría. El sistema protege al que tiene la stablecoin, no al que dejó la garantía. Y tampoco es infalible: una caída muy rápida puede no dar tiempo a vender.</p>
+
+<h2>La otra idea: apoyarse en una moneda propia</h2>
+
+<p>UST era una stablecoin algorítmica: confiaba en un mecanismo, no en una garantía ajena. El proyecto tenía otra moneda, LUNA, y una regla:</p>
+
+<blockquote><strong>1 UST se cambia siempre por LUNA recién creada que valga 1 dólar</strong></blockquote>
+
+<p>Si UST bajaba a 0,98, alguien lo compraba, lo cambiaba por un dólar en LUNA y la vendía. Ganaba dos céntimos y UST subía. Funcionaba mientras alguien quisiera comprar esa LUNA. <strong>Lo que respaldaba a UST era la confianza en el mismo proyecto que la emitía.</strong></p>
+
+<h2>Una semana de mayo de 2022</h2>
+
+<div class="prose-hitos">
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Sábado 7 de mayo</span>
+    <p>Varias ventas muy grandes separan a UST del dólar, un 1,3 % como mucho. En Anchor hay unos 11.100 millones de dólares en UST, según DefiLlama.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Lunes 9 de mayo</span>
+    <p>Los que más tienen sacan su dinero de Anchor. A medianoche, UST vale 0,80 $.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Miércoles 11 de mayo</span>
+    <p>Lo depositado en Anchor en UST vale ya 3.800 millones. Para salir se cambia UST por LUNA y se vende: se crea más y más LUNA.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Viernes 13 de mayo</span>
+    <p>LUNA, que una semana antes valía 82 $, cotiza a 0,0012 $. UST, a 0,37 $.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Sábado 14 de mayo</span>
+    <p>UST vale 0,12 $.</p>
+  </div>
+</div>
+
+<p>Los precios son de DefiLlama; lo demás, de un informe de la empresa Jump Crypto de junio de 2022. Cada una cuenta los depósitos a su manera, así que sus cifras no se suman ni se restan. La prensa ha estimado lo perdido en unos 40.000 millones de dólares.</p>
+
+<p>El mecanismo que debía salvar a UST la hundió. Cuanto más bajaba, más LUNA había que crear. Cuanta más LUNA, menos valía. Y cuanto menos valía, menos sostenía a UST. A eso se le llama espiral.</p>
+
+<h2>Las señales que estaban a la vista</h2>
+
+<p>Ninguna exigía saber programar, y se podían mirar antes de la caída:</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Lo que se veía</th><th>La pregunta que faltó</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cerca de un 20 % anual en una moneda «estable»</td><td>¿Quién paga? Según Jump, Anchor llegó a tener 14.000 millones depositados y solo 3.000 prestados</td></tr>
+    <tr><td>El respaldo era LUNA, del mismo proyecto</td><td>¿Qué queda si se pierde la confianza en él?</td></tr>
+    <tr><td>Casi tres de cada cuatro UST estaban en Anchor</td><td>¿Para qué la quiere la gente, aparte de cobrar?</td></tr>
+  </tbody>
+</table>
+
+<p>La primera se comprueba con una resta. Si solo pagan intereses los 3.000 millones prestados, y hay que dar un 20 % a 14.000, hacen falta 2.800 millones al año. Con los préstamos solos, tendrían que cobrar más de un 90 %.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> quedarse porque «siempre ha vuelto». El martes 10, UST llegó a recuperar los 0,93 $. Si Blanca hubiera vendido entonces, habría cobrado unos 2.790 $. Esperó al sábado y tenía 373: le costó más de 2.400 $, unos 2.300 €.</div>
+</div>
+
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "titulo": "¿Qué sostiene a cada moneda?",
+  "instrucciones": "Lleva cada descripción a su familia.",
+  "grupos": [
+    { "id": "reservas", "nombre": "Reservas de un emisor" },
+    { "id": "cripto", "nombre": "Garantía en criptomonedas" },
+    { "id": "algo", "nombre": "Algorítmica" }
+  ],
+  "elementos": [
+    { "texto": "Para crear 500 hay que dejar bitcoin por valor de 900", "grupo": "cripto", "explicacion": "La garantía es ajena al proyecto y vale más que lo emitido." },
+    { "texto": "Una empresa compra deuda pública con lo que le entregan", "grupo": "reservas", "explicacion": "Depende de que esa empresa cumpla y de que sus reservas se puedan vender." },
+    { "texto": "Se puede cambiar por otra moneda que crea el mismo equipo", "grupo": "algo", "explicacion": "Es lo que hacía UST con LUNA: si falla la confianza, fallan las dos." },
+    { "texto": "Si la garantía baja demasiado, el contrato deja que otros la vendan", "grupo": "cripto", "explicacion": "Es una liquidación. Mantiene el respaldo por encima de lo emitido, si da tiempo." },
+    { "texto": "Para devolver el dinero, necesita que su banco esté abierto", "grupo": "reservas", "explicacion": "Sus dólares están en el sistema bancario, con sus horarios y sus fallos." }
+  ]
+}
+</script></div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: hazle las preguntas de Terra a otra moneda</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> una calculadora. Todos los datos están aquí.</p>
+<p>«Norte» es una stablecoin inventada. En su propia aplicación hay 120 millones de dólares depositados y paga un 15 % anual. Los préstamos que hace con ellos dejan 6 millones al año; el resto lo pone un fondo del proyecto, en el que quedan 6 millones. Cada Norte está respaldado por 30 céntimos en USDC y 70 en NORT, un token del mismo equipo.</p>
+<ol class="prose-pasos">
+  <li><strong>¿Quién paga?</strong> Calcula lo que cuesta ese 15 % en un año y réstale lo que dejan los préstamos.</li>
+  <li><strong>¿Cuánto dura?</strong> Divide el fondo entre lo que falta cada mes.</li>
+  <li><strong>¿Qué queda sin confianza?</strong> Imagina que NORT pasa a valer cero. ¿Cuántos céntimos respaldan a cada Norte?</li>
+  <li><strong>Escribe una frase</strong> que empiece por «El 15 % lo paga…».</li>
+</ol>
+<p>Ha salido bien si tienes esto. Pagar cuesta 18 millones y los préstamos dejan 6: faltan 12 al año, uno al mes. El fondo se acaba en seis meses. Y sin NORT quedan 30 céntimos. La frase de Marina: «El 15 % lo pagan, en su tercera parte, quienes piden prestado; el resto, un fondo que se vacía en medio año».</p>
+<p><strong>Lo que te llevas:</strong> tres cuentas cortas que habrían avisado con Terra. En este curso, un respaldo hecho sobre todo con el token del propio proyecto basta para no depositar.</p>
+</div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> una garantía sirve si vale más que lo emitido y no depende del mismo proyecto. UST se apoyaba en LUNA y pagaba cerca de un 20 % que sus préstamos no daban. Pregunta quién paga, qué hay detrás y qué quedaría si nadie confiara mañana.</div>
+</div>

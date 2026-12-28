@@ -1,528 +1,702 @@
 [
   {
-    "clave": "fc-f-01",
+    "clave": "fc2-f-01",
     "leccion": "que-grava-el-irpf",
-    "enunciado": "El cónyuge no separado y los hijos menores de Álvaro viven en España, pero él pasa casi todo el año trabajando fuera. Según el artículo 9 de la Ley del IRPF, ¿qué efecto tiene ese dato sobre su residencia fiscal?",
+    "tipo": "caso",
+    "enunciado": "César tiene una duda que no aclaran ni la ley ni ninguna respuesta de Hacienda. ¿Qué hace?",
     "opciones": [
-      "Solo cuenta si además tiene la nacionalidad española",
-      "Ninguno: lo único que cuenta son los días de permanencia en el país",
-      "Se presume que reside en España, salvo prueba en contrario",
-      "Lo convierte en residente sin que pueda probar lo contrario"
+      "Sigue una lectura prudente, la apunta y la mantiene",
+      "Lo deja fuera: lo que nadie ha regulado no tributa",
+      "Elige cada año la lectura que le salga más barata",
+      "Retrasa la declaración hasta que haya una respuesta"
+    ],
+    "correcta": 0,
+    "explicacion": "Que nadie lo haya resuelto no significa que no cuente. Lo que mejor se defiende es un criterio prudente, escrito y aplicado siempre igual. Si es mucho dinero, con un asesor."
+  },
+  {
+    "clave": "fc2-f-02",
+    "leccion": "que-grava-el-irpf",
+    "tipo": "aplicar",
+    "enunciado": "La cartera de Dolores ha bajado 6.300 € este año. No ha vendido, cambiado ni gastado nada. ¿Qué pérdida lleva a su Renta?",
+    "opciones": [
+      "6.300 €, en la base general",
+      "Ninguna, porque todo sigue siendo suyo",
+      "1.575 €, que es el 25 %",
+      "6.300 €, en la base del ahorro"
+    ],
+    "correcta": 1,
+    "explicacion": "Las bajadas funcionan como las subidas: no cuentan hasta que entregas la moneda. El 25 % es un límite para restar pérdidas que ya existen."
+  },
+  {
+    "clave": "fc2-f-03",
+    "leccion": "que-grava-el-irpf",
+    "tipo": "caso",
+    "enunciado": "Felisa vive en Pamplona y va a calcular sus ganancias con lo aprendido en este curso. ¿Qué tiene que comprobar?",
+    "opciones": [
+      "Las normas del país de su plataforma",
+      "Nada: el IRPF es igual en todas partes",
+      "Las reglas y la escala de su Hacienda foral",
+      "Solo las fechas, que cambian cada año"
     ],
     "correcta": 2,
-    "explicacion": "Es el tercer criterio del artículo 9: si el cónyuge no separado y los hijos menores que dependen de él residen en España, se presume la residencia. Es una presunción que se puede destruir con prueba en contrario. La nacionalidad no decide nada."
+    "explicacion": "Navarra tiene su propio IRPF, igual que el País Vasco. Las ideas se parecen, pero puede haber reglas y porcentajes distintos."
   },
   {
-    "clave": "fc-f-02",
-    "leccion": "que-grava-el-irpf",
-    "enunciado": "Marcos vive en Sevilla y guarda 3 ETH en un exchange con sede en otro país. En 2026 su ether sube un 150 %. El 29 de diciembre cambia 1 ETH por SOL dentro del exchange y no retira ni un euro al banco. ¿Qué lleva a su Renta de 2026?",
-    "opciones": [
-      "Nada: no ha convertido nada a euros ni ha retirado dinero a su banco",
-      "Nada en España: esas ganancias tributan en el país del exchange",
-      "La revalorización de los 3 ETH, porque los tenía a 31 de diciembre",
-      "El resultado de permutar 1 ETH; la subida del resto no se declara"
-    ],
-    "correcta": 3,
-    "explicacion": "Un residente en España tributa por su renta mundial. La permuta es una alteración patrimonial y se imputa al año en que se hace, 2026, aunque no haya euros. Los 2 ETH que no ha tocado solo tienen una plusvalía latente, que no tributa en el IRPF."
-  },
-  {
-    "clave": "fc-f-03",
+    "clave": "fc2-f-04",
     "leccion": "base-general-y-base-del-ahorro",
-    "enunciado": "Elena cierra el año con 48.000 € de ganancia por vender bitcoin y 7.000 € de dividendos de acciones. No tiene nada más en la base del ahorro. ¿Qué cuota le sale con la escala vigente desde 2025?",
+    "tipo": "aplicar",
+    "enunciado": "Con la escala vigente en 2026, ¿qué cuota sale para una base del ahorro de 60.000 €?",
     "opciones": [
-      "10.450 €",
-      "11.530 €",
-      "11.550 €",
-      "12.650 €"
+      "13.800 €",
+      "12.600 €",
+      "11.400 €",
+      "12.680 €"
     ],
-    "correcta": 1,
-    "fijo": true,
-    "explicacion": "Ganancias y dividendos van a la misma caja: 55.000 €. Los primeros 6.000 € al 19 % (1.140 €), los 44.000 € siguientes al 21 % (9.240 €) y los 5.000 € que pasan de 50.000 € al 23 % (1.150 €). Total: 11.530 €. Los tramos son marginales."
+    "correcta": 3,
+    "explicacion": "6.000 al 19 % son 1.140 €; 44.000 al 21 %, 9.240 €; y los 10.000 que pasan de 50.000, al 23 %, 2.300 €. En total, 12.680 €. Los 13.800 € salen de aplicar el 23 % a todo."
   },
   {
-    "clave": "fc-f-04",
-    "leccion": "lo-que-hacienda-ya-sabe",
-    "enunciado": "En noviembre de 2026, ¿en qué situación está la orden ministerial que preveía los modelos 042 y 175 y las nuevas versiones del 172 y del 721?",
+    "clave": "fc2-f-05",
+    "leccion": "base-general-y-base-del-ahorro",
+    "tipo": "aplicar",
+    "enunciado": "Germán puede ganar 1.000 € de dos formas: con un airdrop o vendiendo ether. Su último euro de la base general paga un 37 % y no tiene nada en la del ahorro. ¿Cuánto más paga por el airdrop?",
     "opciones": [
-      "Se retiró definitivamente porque la directiva DAC8 fue derogada",
-      "Sigue en proyecto y no se ha aprobado",
-      "Está en vigor desde el 1 de enero de 2026, a la vez que la directiva DAC8",
-      "Se aprobó en octubre de 2026 y el modelo 175 ya sustituye al 173"
+      "370 €",
+      "180 €",
+      "0 €",
+      "160 €"
     ],
     "correcta": 1,
-    "explicacion": "La orden salió a información pública en marzo de 2026 y sigue siendo un proyecto: se apoya en una ley y en un real decreto que no existen, porque el proyecto de ley caducó al disolverse las Cortes. Los modelos vigentes son el 172, el 173 y el 721 de 2023."
+    "explicacion": "Por el airdrop paga 370 €, en la base general. Por la venta, 190 €, el 19 % de la del ahorro. La diferencia es de 180 €. Con 160 € se usa el 21 %, que empieza a partir de 6.000 €."
   },
   {
-    "clave": "fc-f-05",
+    "clave": "fc2-f-06",
     "leccion": "lo-que-hacienda-ya-sabe",
-    "enunciado": "¿Qué aporta el reglamento europeo MiCA al control fiscal de las criptomonedas?",
+    "tipo": "recordar",
+    "enunciado": "El modelo 173 recoge operaciones con criptomonedas y el 721, las que te guardan fuera de España. ¿Quién presenta cada uno?",
     "opciones": [
-      "Crea un impuesto europeo sobre las ganancias obtenidas con criptoactivos",
-      "Fija el método FIFO como regla de cálculo común para toda la Unión",
-      "No es fiscal, pero obliga a las plataformas a identificar a sus clientes",
-      "Obliga a cada cliente a presentar el modelo 172 con sus saldos"
+      "El 173, la plataforma; el 721, tú",
+      "Los dos, tú",
+      "El 721, la plataforma; el 173, tú",
+      "Los dos, la plataforma"
+    ],
+    "correcta": 0,
+    "explicacion": "El 173 es de las empresas con presencia en España, que informan de sus clientes. El 721 es una obligación personal: nadie lo presenta por ti."
+  },
+  {
+    "clave": "fc2-f-07",
+    "leccion": "lo-que-hacienda-ya-sabe",
+    "tipo": "caso",
+    "enunciado": "En los datos fiscales de Ignacio solo aparece su nómina, de 24.000 €. Ese año ganó 35 € al vender cardano en una plataforma de fuera. ¿Qué hace?",
+    "opciones": [
+      "Declara solo la nómina, que es lo que consta",
+      "No declara, porque la ganancia es muy pequeña",
+      "Declara, y añade la venta por su cuenta",
+      "Pregunta a la plataforma si tiene que declararla"
     ],
     "correcta": 2,
-    "explicacion": "MiCA (Reglamento UE 2023/1114) se aplica por completo desde el 30 de diciembre de 2024. No regula impuestos, pero las plataformas autorizadas deben identificar a sus clientes con un proceso de KYC: una cuenta en un exchange regulado es una cuenta a tu nombre."
+    "explicacion": "Los datos fiscales son una ayuda y pueden estar incompletos. Con esa nómina está obligado a presentar la Renta, y lo que falte tiene que ponerlo Ignacio."
   },
   {
-    "clave": "fc-f-06",
+    "clave": "fc2-f-08",
     "leccion": "cuando-hay-que-tributar",
-    "enunciado": "¿Qué ha dicho la Dirección General de Tributos sobre los pagos con una tarjeta cripto que vende tus monedas en cada compra?",
+    "tipo": "aplicar",
+    "enunciado": "Julia tiene una tarjeta que vende sus monedas cada vez que paga. En un mes la recarga dos veces con euros, pasa bitcoin a su monedero una vez y paga tres compras. ¿Cuántas operaciones tiene que calcular?",
     "opciones": [
-      "Que cada pago es una venta, en la consulta V0648-24",
-      "Que solo tributa el saldo que quede en la tarjeta a 31 de diciembre",
-      "Que los pagos inferiores a 1.000 € al año no tributan",
-      "Nada: lo coherente es tratar cada pago como una venta"
+      "Ninguna",
+      "Una",
+      "Seis",
+      "Tres"
     ],
     "correcta": 3,
-    "explicacion": "La DGT no se ha pronunciado sobre las tarjetas cripto. Si la tarjeta vende tus monedas en cada pago, lo coherente con el resto de criterios es calcular cada pago como una transmisión, pero es una deducción, no un criterio publicado."
+    "explicacion": "Cada pago entrega monedas a cambio de algo: son tres. Meter euros y mover bitcoin entre sitios suyos no saca nada de su cartera."
   },
   {
-    "clave": "fc-f-07",
-    "leccion": "valor-de-adquisicion-y-transmision",
-    "enunciado": "Raquel entrega 0,05 BTC que le costaron 2.400 €, comisiones incluidas. En ese momento valen 4.100 €, y recibe a cambio 1,3 ETH que valen 4.120 €. La plataforma le cobra aparte 8 € de comisión. ¿Qué ganancia declara y con qué coste quedan los ETH?",
+    "clave": "fc2-f-09",
+    "leccion": "cuando-hay-que-tributar",
+    "tipo": "caso",
+    "enunciado": "Karim envía 0,4 ETH al monedero de su hermano, que se los queda como regalo. Dice que es un simple traspaso. ¿Lo es?",
     "opciones": [
-      "Ganancia de 1.712 €; los ETH quedan con un coste de 4.120 €",
-      "Ganancia de 1.720 €; los ETH quedan con un coste de 2.400 €",
-      "Ganancia de 1.692 €; los ETH quedan con un coste de 4.100 €",
-      "Ninguna ganancia hasta que venda los ETH por euros"
+      "No: es una donación, y cuenta aunque no cobre",
+      "No: es una venta, y su hermano debe pagársela",
+      "Sí: ha pasado de un monedero a otro",
+      "Sí: sin dinero a cambio no hay nada que mirar"
     ],
     "correcta": 0,
-    "explicacion": "En una permuta se toma el mayor de los dos valores de mercado: 4.120 € (artículo 37.1.h de la Ley del IRPF). La comisión de la operación resta del valor de transmisión: 4.120 − 8 = 4.112 €. Ganancia: 4.112 − 2.400 = 1.712 €. Lo recibido queda con el valor tomado en la permuta, 4.120 €."
+    "explicacion": "Un traspaso va de un sitio tuyo a otro tuyo. Aquí el ether cambia de dueño: Karim calcula su ganancia como si transmitiera, y su hermano mira el impuesto de donaciones."
   },
   {
-    "clave": "fc-f-08",
+    "clave": "fc2-f-10",
     "leccion": "valor-de-adquisicion-y-transmision",
-    "enunciado": "No existe una cotización oficial de las criptomonedas. Según el criterio de la DGT desde la consulta V0999-18, ¿qué valor de mercado se usa para valorar una operación?",
+    "tipo": "aplicar",
+    "enunciado": "Entregas una moneda que te costó 5.300 € y vale 4.800 €. La que recibes vale 4.860 € y pagas 12 € de comisión. ¿Qué resultado sale?",
     "opciones": [
-      "El precio medio del mes en el que se hace la operación",
-      "El que acordarían partes independientes, probado por cualquier medio válido",
-      "El precio de cierre diario que publica el Banco de España para cada criptomoneda",
-      "El del exchange con más volumen, tomado a las doce de la noche"
+      "Una pérdida de 512 €",
+      "Una pérdida de 440 €",
+      "Ninguno: es un cambio",
+      "Una pérdida de 452 €"
     ],
-    "correcta": 1,
-    "explicacion": "La DGT no impone un exchange ni una hora: el valor de mercado es el que pactarían partes independientes en ese momento, y probarlo es una cuestión de hecho. Por eso conviene usar el precio de la propia operación y la misma fuente todo el año."
+    "correcta": 3,
+    "explicacion": "Manda el mayor de los dos valores: 4.860 − 12 = 4.848 €. Menos 5.300 €, una pérdida de 452 €. Los 512 € salen de usar el valor más bajo, y los 440 €, de olvidar la comisión."
   },
   {
-    "clave": "fc-f-09",
-    "leccion": "el-metodo-fifo",
-    "enunciado": "Jorge compró 2 ETH en 2022 en el exchange A por 2.000 € más 4 € de comisión, y 3 ETH en 2024 en el exchange B por 6.000 € más 12 € de comisión. Hoy vende 3 ETH desde el exchange B por 7.500 € y paga 15 € de comisión. ¿Qué ganancia sale con el criterio de Hacienda?",
+    "clave": "fc2-f-11",
+    "leccion": "valor-de-adquisicion-y-transmision",
+    "tipo": "aplicar",
+    "enunciado": "Compraste unas monedas por 2.150 € y las vendes por 3.400 dólares. Ese día un dólar valía 0,92 €. Sin comisiones, ¿qué ganancia declaras?",
     "opciones": [
-      "1.473 €",
-      "2.675,40 €",
-      "3.477 €",
-      "3.500 €"
+      "1.150 €",
+      "3.128 €",
+      "978 €",
+      "1.250 €"
     ],
     "correcta": 2,
-    "fijo": true,
-    "explicacion": "Valor de transmisión: 7.500 − 15 = 7.485 €. Con FIFO global salen los 2 ETH de 2022 (2.004 €) y 1 ETH del lote de 2024, un tercio de 6.012 € (2.004 €). Coste: 4.008 €. Ganancia: 3.477 €. Los 1.473 € saldrían de un FIFO «por exchange» y los 2.675,40 €, del precio medio: ninguno de los dos vale."
+    "explicacion": "Primero pasas todo a euros con el cambio de ese día: 3.400 × 0,92 = 3.128 €. Menos 2.150 €, son 978 €. Con 1.250 € se restan dólares y euros como si fueran lo mismo."
   },
   {
-    "clave": "fc-f-10",
+    "clave": "fc2-f-12",
     "leccion": "el-metodo-fifo",
-    "enunciado": "¿Qué dijo la Dirección General de Tributos en la consulta V0525-25, de marzo de 2025, sobre las criptomonedas y el FIFO?",
+    "tipo": "aplicar",
+    "enunciado": "Compraste 10 unidades a 20 € y, después, 5 unidades a 44 €. Vendes 12 a 50 €. Sin comisiones, ¿qué ganancia sale?",
     "opciones": [
-      "Que son valores homogéneos, igual que las acciones cotizadas",
-      "Que, tras la sentencia del País Vasco, puede usarse el precio medio",
-      "Que el FIFO debe calcularse por separado en cada plataforma",
-      "Que son bienes homogéneos, aunque no valores, y el FIFO se mantiene"
-    ],
-    "correcta": 3,
-    "explicacion": "La V0525-25 precisa que las criptomonedas no son «valores homogéneos» en sentido reglamentario, pero sí bienes homogéneos por ser fungibles, así que el FIFO sigue aplicándose. La V1550-25 añadió después que se aplica sin distinguir por plataforma."
-  },
-  {
-    "clave": "fc-f-11",
-    "leccion": "caso-practico-un-ano-de-operaciones",
-    "enunciado": "Leire tiene un único lote de 0,40 BTC que le costó 12.040 €. Lo traspasa a su cold wallet y la red le cobra 0,0005 BTC de comisión, con el bitcoin a 60.000 €. Con la lectura prudente que aplica el caso práctico del módulo 2, ¿qué apunta por ese movimiento?",
-    "opciones": [
-      "Una ganancia de 14,95 € por la comisión pagada en bitcoin",
-      "Una pérdida de 15,05 €, que es lo que le costó la comisión",
-      "Una ganancia de 11.960 €, como si hubiera vendido los 0,40 BTC",
-      "Una ganancia de 30 €, que es el valor de la comisión pagada"
-    ],
-    "correcta": 0,
-    "explicacion": "Mover monedas a una wallet propia no tributa. La comisión pagada en bitcoin no tiene criterio publicado; la lectura prudente del curso la trata como una transmisión de 0,0005 BTC: valen 30 € y, por FIFO, costaron 0,0005 × 30.100 = 15,05 €. Ganancia: 14,95 €. Además, el lote baja a 0,3995 BTC."
-  },
-  {
-    "clave": "fc-f-12",
-    "leccion": "caso-practico-un-ano-de-operaciones",
-    "enunciado": "En 2025 Dani hizo tres operaciones: pasó bitcoin a USDC con 9.400 € de ganancia, permutó ether por SOL con 1.150 € de pérdida y vendió SOL por euros con 2.750 € de ganancia. No tiene nada más en la base del ahorro. ¿Qué cuota paga?",
-    "opciones": [
-      "2.190 €",
-      "2.310 €",
-      "2.431,50 €",
-      "2.551,50 €"
-    ],
-    "correcta": 0,
-    "fijo": true,
-    "explicacion": "Las tres operaciones son transmisiones y se suman y restan entre sí: 9.400 − 1.150 + 2.750 = 11.000 €. Los primeros 6.000 € al 19 % (1.140 €) y los 5.000 € restantes al 21 % (1.050 €): 2.190 €. Sin declarar la pérdida habría pagado 2.431,50 €."
-  },
-  {
-    "clave": "fc-f-13",
-    "leccion": "staking-y-lending",
-    "enunciado": "Nuria cobra en 2026 recompensas de staking valoradas en 2.400 € el día de cada cobro. Para sacar parte de sus monedas antes de tiempo paga una penalización de 100 €, y la plataforma le cobra además 60 € de gastos de custodia. Según los criterios de la DGT, ¿qué rendimiento declara?",
-    "opciones": [
-      "2.240 €: resta la penalización y la custodia",
-      "2.400 €: no puede restar ninguno de los dos gastos",
-      "2.300 €: resta la penalización, pero no la custodia",
-      "2.340 €: resta la custodia, pero no la penalización"
-    ],
-    "correcta": 2,
-    "explicacion": "La penalización por desbloquear antes de tiempo reduce el rendimiento íntegro (V0648-24): 2.400 − 100 = 2.300 €. Los gastos de administración y depósito no se deducen, porque la ley los reserva a los valores negociables (V1766-22, V0648-24 y V1551-25)."
-  },
-  {
-    "clave": "fc-f-14",
-    "leccion": "staking-y-lending",
-    "enunciado": "¿Qué criterio publicado hay sobre las cuentas «earn» de un exchange?",
-    "opciones": [
-      "La consulta V0648-24 las trata como una actividad económica",
-      "La consulta V0612-26 las declara exentas hasta que se retira el saldo",
-      "La consulta V2005-22 las califica como ganancia patrimonial de la base general",
-      "Ninguno propio; lo prudente es tratarlas como el staking en un exchange"
-    ],
-    "correcta": 3,
-    "explicacion": "No tienen consulta propia: la V2005-22 recibió una pregunta sobre plataformas de ingresos pasivos y no se pronunció por falta de información. La lectura prudente es declararlas como rendimiento del capital mobiliario, valorado el día de cada abono."
-  },
-  {
-    "clave": "fc-f-15",
-    "leccion": "airdrops-y-recompensas",
-    "enunciado": "Sergio tiene una nómina y en 2026 recibe un airdrop valorado en 4.000 €. Ese año pierde 4.000 € vendiendo altcoins y cobra 800 € de staking. No tiene más rentas del ahorro. ¿Cómo queda su declaración?",
-    "opciones": [
-      "Airdrop a la base general; la pérdida resta 200 € del staking y deja 3.800 € pendientes",
-      "La pérdida de 4.000 € anula el airdrop de 4.000 € y solo tributan los 800 € del staking",
-      "Airdrop y staking van a la base del ahorro y, restada la pérdida, tributa por 800 €",
-      "Airdrop a la base general; la pérdida anula todo el staking y deja 3.200 € pendientes"
-    ],
-    "correcta": 0,
-    "explicacion": "El airdrop es una ganancia que no deriva de una transmisión: base general, sin que la pérdida de las ventas pueda cruzar de caja (V0648-24). En la base del ahorro, la pérdida solo resta del staking hasta el 25 % de su saldo: 25 % de 800 = 200 €. Tributa por 600 € de staking y arrastra 3.800 €."
-  },
-  {
-    "clave": "fc-f-16",
-    "leccion": "airdrops-y-recompensas",
-    "enunciado": "¿De qué trata en realidad la consulta V1948-21, que a menudo se cita como «la de los airdrops»?",
-    "opciones": [
-      "Del cashback que devuelven las tarjetas cripto",
-      "De las recompensas tipo «aprende y gana» de un exchange",
-      "De las monedas que se reciben tras un hard fork",
-      "De las comisiones que se cobran por traer referidos a una plataforma"
+      "360 €",
+      "312 €",
+      "264 €",
+      "240 €"
     ],
     "correcta": 1,
-    "explicacion": "La V1948-21 trata de los tokens que un exchange entrega por ver vídeos, hacer tutoriales o compartir enlaces: ganancia del artículo 37.1.l), en la base general. El airdrop está en la V0648-24. Hard forks, cashback y referidos no tienen criterio publicado."
+    "explicacion": "Cobras 600 €. Salen las 10 primeras (200 €) y 2 de las otras (88 €): 600 − 288 = 312 €. Con el precio medio saldrían 264 €, y empezando por las últimas, 240 €."
   },
   {
-    "clave": "fc-f-17",
+    "clave": "fc2-f-13",
+    "leccion": "el-metodo-fifo",
+    "tipo": "caso",
+    "enunciado": "Mateo tiene en su cold wallet ether de 2021, muy barato, y en una plataforma ether de 2026, más caro. Vende el de la plataforma para declarar menos ganancia. ¿Qué coste usa?",
+    "opciones": [
+      "El de 2026, porque es el que ha vendido",
+      "La media de los dos, porque son iguales",
+      "El de 2021, aunque siga en su cold wallet",
+      "El que él elija, si guarda la prueba"
+    ],
+    "correcta": 2,
+    "explicacion": "La fila es una sola por moneda y no mira dónde está cada una. Sale primero lo más antiguo, así que elegir la plataforma no cambia la ganancia."
+  },
+  {
+    "clave": "fc2-f-14",
+    "leccion": "caso-practico-un-ano-de-operaciones",
+    "tipo": "aplicar",
+    "enunciado": "En un año ganas 7.200 € con un cambio y 1.300 € con una venta, y pierdes 870 € con otra. No tienes nada más en la base del ahorro. ¿Cuánto pagas?",
+    "opciones": [
+      "1.665,00 €",
+      "1.449,70 €",
+      "1.602,30 €",
+      "1.482,30 €"
+    ],
+    "correcta": 3,
+    "explicacion": "El saldo es 7.630 €: 6.000 al 19 % son 1.140 €, y 1.630 al 21 %, 342,30 €. Los 1.665 € salen de olvidar la pérdida, y los 1.602,30 €, de aplicar el 21 % a todo."
+  },
+  {
+    "clave": "fc2-f-15",
+    "leccion": "caso-practico-un-ano-de-operaciones",
+    "tipo": "caso",
+    "enunciado": "Nicolás tiene los historiales de tres plataformas y va a preparar su año. ¿Qué hace primero?",
+    "opciones": [
+      "Juntar, moneda a moneda, todas las compras por fecha",
+      "Separar las que acabaron en euros de las demás",
+      "Calcular cada plataforma y sumar los tres resultados",
+      "Empezar por la venta en la que más dinero ganó"
+    ],
+    "correcta": 0,
+    "explicacion": "Hasta que no están todas las compras de una moneda en la misma fila no se sabe qué lote sale. Por plataformas sueltas el coste sale mal, y los cambios sin euros también cuentan."
+  },
+  {
+    "clave": "fc2-f-16",
+    "leccion": "staking-y-lending",
+    "tipo": "aplicar",
+    "enunciado": "Leticia cobra recompensas de staking por valor de 1.250 €. Meses después, ese mismo año, las vende por 1.100 €. ¿Qué apunta?",
+    "opciones": [
+      "1.100 € de rendimiento, que es lo que ha cobrado",
+      "1.250 € de rendimiento y 150 € de pérdida",
+      "1.250 € de rendimiento y 1.100 € de ganancia",
+      "1.100 € de ganancia, porque no le costaron nada"
+    ],
+    "correcta": 1,
+    "explicacion": "Son dos momentos. Al cobrarlas declara lo que valían ese día, y ese valor es su coste. Al venderlas, 1.100 − 1.250 = −150 €."
+  },
+  {
+    "clave": "fc2-f-17",
+    "leccion": "staking-y-lending",
+    "tipo": "caso",
+    "enunciado": "Octavio presta USDC en una plataforma que le abona intereses cada día. Puede retirarlos cuando quiera, pero los deja allí hasta el año siguiente. ¿Cuándo cuentan?",
+    "opciones": [
+      "El día en que los cambie por euros",
+      "El día de cada abono, porque ya puede usarlos",
+      "El último día del préstamo, todos juntos",
+      "El día en que los retire a su monedero"
+    ],
+    "correcta": 1,
+    "explicacion": "Cuenta poder disponer de ellos, no usarlos. Dejarlos en la plataforma es decisión suya y no mueve la fecha."
+  },
+  {
+    "clave": "fc2-f-18",
+    "leccion": "airdrops-y-recompensas",
+    "tipo": "aplicar",
+    "enunciado": "Marcelo recibe un airdrop que vale 240 €. Un año después lo vende por 390 €. ¿Qué ha declarado en total, y dónde?",
+    "opciones": [
+      "240 € en la del ahorro y 150 € en la general",
+      "390 € en la general, el año en que lo vende",
+      "390 € en la del ahorro, el año en que lo vende",
+      "240 € en la general y 150 € en la del ahorro"
+    ],
+    "correcta": 3,
+    "explicacion": "Recibirlo va a la base general, por su valor de aquel día. Venderlo es una transmisión: 390 − 240 = 150 €, en la del ahorro."
+  },
+  {
+    "clave": "fc2-f-19",
+    "leccion": "airdrops-y-recompensas",
+    "tipo": "caso",
+    "enunciado": "Una plataforma le regala a Ramona 45 € en bitcoin por aprobar un test. ¿Qué hace en su Renta?",
+    "opciones": [
+      "Los declara en la base general, por su valor de ese día",
+      "Los declara en la del ahorro, igual que el staking",
+      "Los apunta con coste cero y espera a venderlos",
+      "Los deja fuera, porque es un premio de la plataforma"
+    ],
+    "correcta": 0,
+    "explicacion": "Ha recibido algo sin entregar nada: se trata como un airdrop. Si los vende más adelante, su coste serán los 45 € que ya declaró, no cero."
+  },
+  {
+    "clave": "fc2-f-20",
+    "leccion": "defi-pools-y-tokens-envueltos",
+    "tipo": "aplicar",
+    "enunciado": "Aportas a una pool monedas que te costaron 3.600 € y valen 4.200 €. Meses después retiras 3.900 €. Con la lectura prudente, ¿qué apuntas?",
+    "opciones": [
+      "300 € de pérdida al salir y nada al entrar",
+      "600 € de ganancia al entrar y 300 € de ganancia al salir",
+      "600 € de ganancia al entrar y 300 € de pérdida al salir",
+      "300 € de ganancia al salir y nada al entrar"
+    ],
+    "correcta": 2,
+    "explicacion": "La lectura prudente trata la entrada y la salida como cambios: 4.200 − 3.600 = 600 €, y 3.900 − 4.200 = −300 €. Declarar solo 300 € al salir es la otra lectura, que también da un total de 300 €."
+  },
+  {
+    "clave": "fc2-f-21",
+    "leccion": "defi-pools-y-tokens-envueltos",
+    "tipo": "caso",
+    "enunciado": "Un protocolo vende la garantía de Samira para cobrarse un préstamo. Era ether que le costó 2.200 € y salió por 3.100 €. ¿Cómo lo calcula con prudencia?",
+    "opciones": [
+      "Como un gasto del préstamo, de 900 €",
+      "Como un robo, con 3.100 € de pérdida",
+      "Como nada, porque ella no dio la orden",
+      "Como una venta suya, con 900 € de ganancia"
+    ],
+    "correcta": 3,
+    "explicacion": "El ether era suyo y ha servido para pagar su deuda. No hay una respuesta de Hacienda para este caso, y lo prudente es tratarlo como una venta: 3.100 − 2.200 = 900 €."
+  },
+  {
+    "clave": "fc2-f-22",
     "leccion": "mineria-y-actividad-economica",
-    "enunciado": "Una app reparte monedas por ver un anuncio al día y lo anuncia como «minería». Según la consulta V5017-26, ¿cómo se trata lo que recibe el usuario?",
+    "tipo": "caso",
+    "enunciado": "Tomasa compra y vende unos quince NFT al año con sus ahorros. No los crea ni trabaja para nadie. ¿Dónde van sus resultados?",
     "opciones": [
-      "Como rendimiento de una actividad económica, con alta en el IAE",
-      "Como rendimiento del capital mobiliario, igual que el staking",
-      "Como ganancia en la base general, si puede fijarse su valor",
-      "Como renta exenta, porque esas monedas no cotizan"
+      "A la base general, como actividad",
+      "A la base del ahorro, como inversora",
+      "A la base general, como un airdrop",
+      "A ninguna: un NFT no es una criptomoneda"
     ],
-    "correcta": 2,
-    "explicacion": "Para la DGT no es una actividad económica: es la ganancia patrimonial del artículo 37.1.l), en la base general, y solo en la medida en que pueda determinarse el valor de mercado en euros de esas monedas. Fijar ese valor es una cuestión de prueba."
+    "correcta": 1,
+    "explicacion": "Mueve su propio dinero y no organiza nada para producir o vender. Que sean NFT o que sean quince no la convierte en un negocio."
   },
   {
-    "clave": "fc-f-18",
+    "clave": "fc2-f-23",
+    "leccion": "mineria-y-actividad-economica",
+    "tipo": "caso",
+    "enunciado": "Úrsula tiene varias máquinas minando y vende lo que obtiene cada mes. Pregunta cómo se declara. ¿Qué respuesta es la más exacta?",
+    "opciones": [
+      "Es una actividad: así lo dice expresamente la ley del IRPF",
+      "No se declara mientras las monedas no salgan de su monedero",
+      "Lo habitual es tratarlo como actividad, sin confirmación escrita",
+      "Es un rendimiento del ahorro: Hacienda lo equipara al staking"
+    ],
+    "correcta": 2,
+    "explicacion": "Organiza medios para producir algo, y por eso se suele tratar como actividad. Pero ninguna respuesta de Hacienda lo ha dicho sobre la Renta de un particular."
+  },
+  {
+    "clave": "fc2-f-24",
     "leccion": "donaciones-y-herencias",
-    "enunciado": "Carmen compró 2 ETH por 1.800 € y se los regala a su hijo cuando valen 5.000 €. Él los declara por 5.000 € en el Impuesto sobre Sucesiones y Donaciones y, meses después, los vende por 4.600 €. ¿Qué resultado tiene cada uno en su IRPF?",
+    "tipo": "aplicar",
+    "enunciado": "Vicente hereda solana. Su madre pagó 1.200 € por ella y valía 9.500 € el día en que murió. Él la vende por 8.900 €. ¿Qué resultado apunta?",
     "opciones": [
-      "Carmen, nada; su hijo, una pérdida de 400 €",
-      "Carmen, nada; su hijo, una ganancia de 2.800 €",
-      "Carmen, una ganancia de 3.200 €; su hijo, una ganancia de 2.800 €",
-      "Carmen, una ganancia de 3.200 €; su hijo, una pérdida de 400 €"
+      "Una pérdida de 600 €",
+      "Ninguno: es una herencia",
+      "Una ganancia de 7.700 €",
+      "Una ganancia de 8.900 €"
     ],
-    "correcta": 3,
-    "explicacion": "Donar es transmitir (artículo 34.1.a de la Ley del IRPF): Carmen tiene 5.000 − 1.800 = 3.200 € de ganancia en la base del ahorro. Su hijo estrena valor de adquisición, el del Impuesto sobre Sucesiones y Donaciones (artículo 36): 4.600 − 5.000 = −400 €."
+    "correcta": 0,
+    "explicacion": "Su coste es el valor del día del fallecimiento: 8.900 − 9.500 = −600 €. Los 7.700 € salen de usar lo que pagó su madre."
   },
   {
-    "clave": "fc-f-19",
+    "clave": "fc2-f-25",
     "leccion": "donaciones-y-herencias",
-    "enunciado": "En una herencia, ¿qué comunidad autónoma es la competente para el Impuesto sobre Sucesiones y Donaciones, según la Ley 22/2009?",
+    "tipo": "caso",
+    "enunciado": "Wanda y su hija viven en Madrid. Quiere regalarle 18.000 € en bitcoin y que se aplique la rebaja del 99 %. ¿Qué tiene que hacer?",
     "opciones": [
-      "La de la residencia habitual del fallecido",
-      "La que elija el heredero entre la suya y la del fallecido",
-      "La de la residencia habitual del heredero",
-      "La del domicilio social del exchange que custodia las monedas"
-    ],
-    "correcta": 0,
-    "explicacion": "En las herencias manda la residencia habitual del fallecido (artículo 32.2.a de la Ley 22/2009). En las donaciones de bienes que no son inmuebles es al revés: la comunidad donde reside quien recibe."
-  },
-  {
-    "clave": "fc-f-20",
-    "leccion": "defi-pools-y-tokens-envueltos",
-    "enunciado": "Aitor aporta a una pool de liquidez 1 ETH que le costó 1.200 € y que hoy vale 2.000 €. Recibe a cambio el token que representa su parte de la pool. ¿Cómo hay que entender ese paso?",
-    "opciones": [
-      "Es un rendimiento del capital mobiliario de 2.000 €, según la V0648-24",
-      "Sin criterio de la DGT; lo prudente es una permuta con 800 € de ganancia",
-      "La consulta V0648-24 lo califica expresamente de permuta, con 800 € de ganancia",
-      "La consulta V0612-26 dice que no tributa, por ser un simple depósito"
+      "Enviarlos de un monedero a otro y guardar la captura",
+      "Donarlos ante notario, sin que pase el plazo",
+      "Esperar a la Renta y declararlos juntas",
+      "Partirlos en dos envíos el mismo día"
     ],
     "correcta": 1,
-    "explicacion": "La V0648-24 dice que la obtención y el reembolso de esos tokens exceden de la consulta, y nadie ha dicho que el razonamiento de la V0612-26 alcance a las pools. La lectura prudente del curso es contar con una permuta: 2.000 − 1.200 = 800 €, y tratar igual la salida."
+    "explicacion": "En Madrid, si la donación, sumada a las de los tres años anteriores entre las mismas personas, pasa de 10.000 €, la rebaja exige hacerla ante notario, y no vale ir cuando el plazo ya ha terminado. Además, Wanda declara en su Renta lo que haya ganado."
   },
   {
-    "clave": "fc-f-21",
-    "leccion": "defi-pools-y-tokens-envueltos",
-    "enunciado": "Un protocolo te reparte tokens de gobernanza como recompensa por aportar liquidez. ¿Cómo tributan?",
+    "clave": "fc2-f-26",
+    "leccion": "robos-estafas-y-exchanges-quebrados",
+    "tipo": "aplicar",
+    "enunciado": "Una plataforma española en concurso debe 12.000 € a Yago. El juez aprueba un convenio con una rebaja del 40 %. ¿Qué pérdida cuenta, y dónde?",
     "opciones": [
-      "No tributan hasta que se venden, según la consulta V2513-25",
-      "Como rendimiento del capital mobiliario, según la consulta V0612-26",
-      "No hay consulta: puede leerse como rendimiento o como airdrop",
-      "Como un airdrop en la base general, según la consulta V0648-24"
+      "4.800 €, en la base general",
+      "7.200 €, en la base general",
+      "12.000 €, en la base general",
+      "4.800 €, en la base del ahorro"
+    ],
+    "correcta": 0,
+    "explicacion": "La rebaja es lo que ya no va a cobrar: 12.000 × 40 % = 4.800 €. Va a la base general porque no nace de una venta. Los 7.200 € restantes todavía se los deben."
+  },
+  {
+    "clave": "fc2-f-27",
+    "leccion": "robos-estafas-y-exchanges-quebrados",
+    "tipo": "caso",
+    "enunciado": "A Zaida le roban 2.200 € en criptomonedas, sin autor conocido. El mismo año recibe un airdrop de 700 €. ¿Puede restar una cosa de la otra?",
+    "opciones": [
+      "Sí, pero solo el 25 % del airdrop",
+      "No: el robo va a la base del ahorro",
+      "Sí: las dos van a la base general",
+      "No: un airdrop no admite pérdidas"
     ],
     "correcta": 2,
-    "explicacion": "Ninguna consulta los menciona. Pueden verse como un rendimiento más de la pool, en la base del ahorro, o como un airdrop, en la base general. Lo prudente es elegir una lectura, aplicarla siempre igual y dejarla por escrito."
+    "explicacion": "Ninguna de las dos nace de una venta, así que comparten caja y se restan entre sí. Con una pérdida por vender no podría, porque esa va a la del ahorro."
   },
   {
-    "clave": "fc-f-22",
-    "leccion": "nft-comprar-vender-y-crear",
-    "enunciado": "Un artista paga a la plataforma el coste de acuñación para crear los NFT que vende. Según la consulta V2388-24, ¿puede restarlo de sus ingresos?",
+    "clave": "fc2-f-28",
+    "leccion": "como-se-compensan-las-perdidas",
+    "tipo": "aplicar",
+    "enunciado": "Adoración cierra el año con −3.100 € en sus ventas y 4.400 € de dividendos. No tiene nada más en la base del ahorro. ¿Cuánto paga ese año por esa base?",
     "opciones": [
-      "No: los gastos pagados en criptomonedas nunca son deducibles",
-      "Sí, pero como pérdida patrimonial en la base del ahorro",
-      "Solo la mitad, por tratarse de un gasto mixto",
-      "Sí, si guarda correlación con los ingresos de su actividad"
+      "836 €",
+      "247 €",
+      "0 €",
+      "627 €"
     ],
     "correcta": 3,
-    "explicacion": "El artista tributa por actividad económica y puede restar gastos. La V2388-24 admite el coste de acuñación si guarda correlación con los ingresos, es decir, si se paga para obtenerlos."
+    "explicacion": "Puede restar hasta el 25 % de los dividendos: 1.100 €. Paga por 3.300 €, y el 19 % son 627 €. Con 247 € se resta la pérdida entera, y con 836 €, ninguna."
   },
   {
-    "clave": "fc-f-23",
-    "leccion": "robos-estafas-y-exchanges-quebrados",
-    "enunciado": "Una plataforma española con la que opera Íñigo entra en concurso en 2026 con 9.000 € suyos dentro. Ese mismo año gana 9.000 € vendiendo bitcoin y no tiene nada más en la base del ahorro. ¿Qué le sale por 2026?",
+    "clave": "fc2-f-29",
+    "leccion": "como-se-compensan-las-perdidas",
+    "tipo": "aplicar",
+    "enunciado": "Bernabé declaró en 2024 una pérdida de su año 2023 y aún no ha podido usarla. ¿Cuál es la última Renta en la que le sirve?",
     "opciones": [
-      "Paga 1.770 € por el bitcoin; lo de la plataforma aún no es una pérdida",
-      "Paga 1.770 € por el bitcoin y declara ya 9.000 € de pérdida en la base general",
-      "Paga 1.710 € por el bitcoin y resta los 9.000 € perdidos de su sueldo",
-      "No paga nada: la pérdida de la plataforma anula la ganancia del bitcoin"
-    ],
-    "correcta": 0,
-    "explicacion": "Con un deudor identificado tiene un crédito: no hay pérdida hasta que se cumpla una circunstancia del artículo 14.2.k, como una quita en el convenio o el fin del concurso sin cobrar. Y cuando llegue irá a la base general. La ganancia tributa entera: 1.140 € + 21 % de 3.000 € = 1.770 €."
-  },
-  {
-    "clave": "fc-f-24",
-    "leccion": "robos-estafas-y-exchanges-quebrados",
-    "enunciado": "Declaraste en su día la pérdida de un crédito incobrable contra una plataforma y, años después, recuperas una parte. ¿Cómo se trata lo que cobras?",
-    "opciones": [
-      "Como rendimiento del capital mobiliario del año del concurso",
-      "Como una ganancia patrimonial del año en que lo cobras",
-      "No tributa: es la devolución de tu propio dinero",
-      "Rectificando la declaración del año en que declaraste la pérdida"
+      "La Renta 2028",
+      "La Renta 2027",
+      "Ninguna: ya no le sirve",
+      "La Renta 2026"
     ],
     "correcta": 1,
-    "explicacion": "Si después de computar la pérdida recuperas algo, lo cobrado es una ganancia patrimonial del año en que lo cobras. No se reabre el ejercicio en el que se declaró la pérdida."
+    "explicacion": "Son los cuatro años siguientes al que nació: 2024, 2025, 2026 y 2027. Se cuenta desde el año de la pérdida, no desde que la declaró."
   },
   {
-    "clave": "fc-f-25",
-    "leccion": "como-se-compensan-las-perdidas",
-    "enunciado": "Bea cierra 2026 con un saldo de −9.000 € por ventas de criptomonedas y 2.000 € de staking. En 2027 obtiene 3.000 € de ganancias por ventas y 4.000 € de staking, sin pérdidas nuevas. No tiene nada más en la base del ahorro. ¿Cuánta pérdida le queda pendiente al acabar 2027?",
+    "clave": "fc2-f-30",
+    "leccion": "la-regla-de-la-recompra",
+    "tipo": "caso",
+    "enunciado": "Clara vende todo su cardano con pérdida en septiembre. Olvida que tiene una compra automática de cardano cada mes. Con la lectura prudente, ¿qué ocurre?",
     "opciones": [
-      "1.500 €",
-      "3.500 €",
-      "4.500 €",
-      "5.500 €"
+      "Nada, si cada compra es menor que lo que vendió",
+      "Nada: una compra automática no cuenta como recompra",
+      "Pierde para siempre la pérdida de lo que ha recomprado",
+      "Se aplaza la parte de la pérdida que ha vuelto a comprar"
+    ],
+    "correcta": 3,
+    "explicacion": "La regla mira si has vuelto a comprar, no quién pulsó el botón. Lo recomprado aplaza su parte de la pérdida, que se recupera al vender esas monedas."
+  },
+  {
+    "clave": "fc2-f-31",
+    "leccion": "la-regla-de-la-recompra",
+    "tipo": "recordar",
+    "enunciado": "Tienes una pérdida aplazada por una recompra. ¿Cuándo la puedes restar?",
+    "opciones": [
+      "Al año siguiente, aunque sigas teniendo las monedas",
+      "Cuando la moneda recupere el precio de la primera venta",
+      "Al vender lo recomprado, si no lo recompras otra vez",
+      "Nunca: una pérdida aplazada ya no se puede usar"
     ],
     "correcta": 2,
-    "fijo": true,
-    "explicacion": "En 2026 cruza el 25 % de 2.000 = 500 € y arrastra 8.500 €. En 2027 la pendiente va primero contra las ganancias de su clase (3.000 €) y quedan 5.500 €; después se cruza con el staking hasta el 25 % de 4.000 = 1.000 €. Pendiente: 4.500 € (artículo 49 de la Ley del IRPF)."
+    "explicacion": "Aplazar no es perder. La pérdida espera a que salgan de verdad de tu cartera las monedas que volviste a comprar."
   },
   {
-    "clave": "fc-f-26",
-    "leccion": "como-se-compensan-las-perdidas",
-    "enunciado": "El tope del 25 % para cruzar pérdidas patrimoniales con rendimientos del capital mobiliario, ¿cómo funciona cuando hay pérdidas del año y pérdidas pendientes de años anteriores?",
-    "opciones": [
-      "Las antiguas pasan a la base general cuando no caben",
-      "Hay un 25 % para las del año y otro 25 % para las antiguas",
-      "Las antiguas no tienen tope; las del propio año, sí",
-      "Es conjunto: las antiguas solo usan el hueco que quede"
-    ],
-    "correcta": 3,
-    "explicacion": "El artículo 49 fija un tope conjunto: si ese año ya has cruzado pérdidas del propio ejercicio, las pendientes solo aprovechan el margen que quede hasta el 25 %. Y nunca cruzan a la base general."
-  },
-  {
-    "clave": "fc-f-27",
-    "leccion": "la-regla-de-la-recompra",
-    "enunciado": "Pilar vive en Zaragoza. El 3 de octubre de 2026 vende ether con 2.400 € de pérdida y el 20 de octubre compra bitcoin con ese dinero. No vuelve a comprar ether. ¿Qué pasa con la pérdida?",
-    "opciones": [
-      "Cuenta en 2026: comprar bitcoin no es recomprar lo vendido",
-      "Queda aplazada, porque recompró criptomonedas antes de un año",
-      "Queda aplazada, porque recompró antes de que pasaran dos meses",
-      "Se pierde: no se computa si se reinvierte en criptomonedas"
-    ],
-    "correcta": 0,
-    "explicacion": "La letra e) del artículo 33.5, que es la lectura prudente para las criptomonedas, habla de volver a adquirir el mismo elemento. Vender ether y comprar bitcoin no lo es, así que la pérdida se computa en 2026 con cualquiera de las lecturas. La regla de dos meses es para valores cotizados."
-  },
-  {
-    "clave": "fc-f-28",
-    "leccion": "la-regla-de-la-recompra",
-    "enunciado": "Mientras Hacienda no aclare qué regla de recompra se aplica en territorio común, ¿qué opción hace que una pérdida cuente con cualquiera de las lecturas?",
-    "opciones": [
-      "Esperar dos meses y un día antes de recomprar la misma moneda",
-      "Dejar pasar un año antes de recomprar la misma moneda",
-      "Recomprar la moneda en un exchange distinto del de la venta",
-      "Recomprar la moneda pasando antes por una stablecoin"
-    ],
-    "correcta": 1,
-    "explicacion": "Sin criterio publicado, la única certeza es el plazo más largo: pasado un año, ni la letra e) del artículo 33.5 ni ninguna otra lectura aplazan la pérdida. Recomprar antes es elegir entre aplazarla, que es lo prudente, o defender una posición discutida."
-  },
-  {
-    "clave": "fc-f-29",
+    "clave": "fc2-f-32",
     "leccion": "planificar-antes-del-31-de-diciembre",
-    "enunciado": "Rubén arrastra 5.000 € de pérdidas de 2022. En 2026 no ha vendido nada y tiene bitcoin con 8.000 € de plusvalía latente. No tiene nada más en la base del ahorro. Si lo vende todo antes del 31 de diciembre de 2026, ¿qué ocurre?",
+    "tipo": "aplicar",
+    "enunciado": "Es 12 de diciembre. Domingo lleva 34.000 € ganados con sus ventas y nada más en la base del ahorro. Vende una moneda que ya no quiere con 4.600 € de pérdida. ¿Cuánto menos paga?",
     "opciones": [
-      "Tributa por 6.000 €: solo puede restar el 25 % de la ganancia",
-      "No paga nada: una pérdida pendiente anula toda la ganancia del año",
-      "Tributa por 3.000 €: paga 570 € y usa la pérdida antes de que caduque",
-      "Tributa por 8.000 €: las pérdidas de 2022 caducaron en la Renta de 2025"
+      "966 €",
+      "1.150 €",
+      "4.600 €",
+      "874 €"
     ],
-    "correcta": 2,
-    "explicacion": "Las pérdidas de 2022 se usan por última vez en la Renta de 2026. La ganancia de 8.000 € se compensa con los 5.000 € pendientes, sin tope por ser de la misma clase: 3.000 € al 19 %, 570 €. Si no vende, esa pérdida caduca."
+    "correcta": 0,
+    "explicacion": "Baja de 34.000 a 29.400 €, y todo ese trozo está en el tramo del 21 %: 4.600 × 21 % = 966 €. Los 1.150 € salen de usar el 25 %, que es un límite para restar de los rendimientos."
   },
   {
-    "clave": "fc-f-30",
+    "clave": "fc2-f-33",
+    "leccion": "planificar-antes-del-31-de-diciembre",
+    "tipo": "caso",
+    "enunciado": "Este año Débora no tiene ganancias ni rendimientos del ahorro. Un compañero le dice que venda una moneda con 1.000 € de pérdida «para pagar menos». ¿Qué consigue?",
+    "opciones": [
+      "Que la pérdida se sume a la base general",
+      "Este año nada: la pérdida queda pendiente",
+      "Que le devuelvan 190 € de su nómina",
+      "Restar 250 € de lo que paga por su sueldo"
+    ],
+    "correcta": 1,
+    "explicacion": "Sin nada de lo que restar en la base del ahorro, la pérdida no baja lo que paga. Le servirá durante los cuatro años siguientes, si gana algo en esa base."
+  },
+  {
+    "clave": "fc2-f-34",
     "leccion": "obligacion-de-declarar-y-calendario",
-    "enunciado": "Con las reglas del ejercicio 2025: Alba es estudiante y no tiene nómina ni otras rentas. En el año ganó 400 € en una permuta y perdió 650 € en la venta de otra moneda. ¿Tiene que presentar la Renta?",
+    "tipo": "aplicar",
+    "enunciado": "Emiliana ha cobrado 14.000 € de una empresa y 2.300 € de otra. No ha tenido nada más. ¿Está obligada a presentar la Renta?",
     "opciones": [
-      "Sí: cualquier operación con criptomonedas obliga a declarar",
-      "No: el resultado neto del año es negativo",
-      "No: sus rentas no llegan a 1.000 €",
-      "Sí: sus pérdidas patrimoniales llegan a 500 €"
-    ],
-    "correcta": 3,
-    "explicacion": "La regla correctora del Manual práctico de Renta 2025 exige dos cosas: rentas de hasta 1.000 € y pérdidas patrimoniales inferiores a 500 €. Alba cumple la primera, pero sus pérdidas son de 650 €. Además, declararlas es lo que le permitirá compensarlas después."
-  },
-  {
-    "clave": "fc-f-31",
-    "leccion": "modelo-721-y-patrimonio",
-    "enunciado": "¿Alcanza a las criptomonedas el «impuesto de salida» del artículo 95 bis de la Ley del IRPF cuando alguien deja de residir en España?",
-    "opciones": [
-      "No: solo cubre acciones y participaciones en entidades",
-      "Sí, desde que la directiva DAC8 se aplica en la Unión",
-      "Sí, cuando su valor conjunto supera los 4.000.000 €",
-      "No, porque una consulta de la DGT las excluye expresamente"
-    ],
-    "correcta": 0,
-    "explicacion": "El artículo 95 bis grava la plusvalía latente de acciones o participaciones en entidades, con sus umbrales. Las criptomonedas no lo son, así que no las alcanza. Es la lectura directa del texto: no hay consulta que lo diga expresamente para criptomonedas."
-  },
-  {
-    "clave": "fc-f-32",
-    "leccion": "renta-web-monedas-virtuales",
-    "enunciado": "¿Ha dicho la Agencia Tributaria si las operaciones de una misma moneda pueden sumarse en un solo bloque del apartado de monedas virtuales?",
-    "opciones": [
-      "Sí: obliga a declarar un único bloque por moneda y por año",
-      "No expresamente; lo firme es que se calcula por operación",
-      "Sí: obliga a introducir cada operación con su fecha exacta",
-      "Sí: permite agrupar únicamente las operaciones con pérdida"
-    ],
-    "correcta": 1,
-    "explicacion": "No se ha localizado ninguna frase oficial que lo resuelva, y el apartado ni siquiera tiene casilla de fecha. Lo que sí dice la Agencia Tributaria es que la ganancia o pérdida se calcula por operación, con FIFO. Lo prudente es hacer y guardar ese cálculo detallado."
-  },
-  {
-    "clave": "fc-f-33",
-    "leccion": "renta-web-monedas-virtuales",
-    "enunciado": "En 2025 Olga vendió ether por euros con 2.100 € de ganancia, pasó bitcoin a USDC con 300 € de pérdida, recibió un airdrop valorado en 500 € y cobró 240 € de staking. ¿Qué importes acaban en las casillas 1814 y 1813 de su declaración?",
-    "opciones": [
-      "1.800 € en la 1814 y nada en la 1813",
-      "2.340 € en la 1814 y 300 € en la 1813",
-      "2.100 € en la 1814 y 300 € en la 1813",
-      "2.840 € en la 1814 y 300 € en la 1813"
+      "No: suma 16.300 € y su límite es de 22.000 €",
+      "Sí: con dos pagadores se declara siempre",
+      "Sí: suma 16.300 € y su límite es de 15.876 €",
+      "No: de la segunda cobra menos de 15.876 €"
     ],
     "correcta": 2,
-    "explicacion": "El apartado de monedas virtuales es solo para ventas y permutas: la 1814 suma las ganancias y la 1813, las pérdidas, sin restarlas a mano. El airdrop va a las ganancias que no derivan de una transmisión, en la base general, y el staking, a los rendimientos del capital mobiliario."
+    "explicacion": "Del segundo pagador cobra más de 1.500 €, y eso baja su límite de 22.000 a 15.876 €. Con dos pagadores y menos de 1.500 € del segundo, el límite no habría cambiado."
   },
   {
-    "clave": "fc-f-34",
-    "leccion": "documentacion-y-herramientas",
-    "enunciado": "Según el artículo 108.4 de la Ley General Tributaria, ¿qué valor tienen los datos que tu exchange comunica a Hacienda en sus modelos informativos?",
+    "clave": "fc2-f-35",
+    "leccion": "obligacion-de-declarar-y-calendario",
+    "tipo": "aplicar",
+    "enunciado": "Fausto no trabaja. En el año perdió 520 € vendiendo criptomonedas y cobró 60 € de intereses. ¿Tiene que declarar?",
     "opciones": [
-      "Son una prueba definitiva, que no admite ninguna discusión posterior",
-      "Solo valen si coinciden con tu extracto bancario",
-      "No tienen ningún valor mientras tú no los confirmes",
-      "Se presumen ciertos, pero puedes alegar que son inexactos"
+      "No: con pérdidas no hay nada que pagar",
+      "Sí: cualquier venta obliga a declarar",
+      "No: ha ganado menos de 1.000 €",
+      "Sí: sus pérdidas pasan de 500 €"
     ],
     "correcta": 3,
-    "explicacion": "Los datos comunicados por terceros se presumen ciertos, pero si el contribuyente alega su inexactitud la Administración debe contrastarlos. Para alegarlo con éxito hace falta un historial propio y ordenado."
+    "explicacion": "La puerta de los 1.000 € pide además que las pérdidas no lleguen a 500 €. Que no haya nada que pagar no quita la obligación, y le conviene: podrá usar esa pérdida."
   },
   {
-    "clave": "fc-f-35",
-    "leccion": "modelo-721-y-patrimonio",
-    "enunciado": "Laura presentó el modelo 721 con un saldo de 70.000 €. A 31 de diciembre del año siguiente tiene 93.000 € en custodios extranjeros y, además, ha comprado 30.000 € en bitcoin que guarda en su cold wallet. ¿Tiene que presentarlo de nuevo?",
+    "clave": "fc2-f-36",
+    "leccion": "renta-web-monedas-virtuales",
+    "tipo": "caso",
+    "enunciado": "Gracia vendió por 6.500 € con 13 € de comisión unas monedas que le costaron 4.900 €. Esperaba 1.587 € de ganancia y el programa da 1.574 €. ¿Qué ha pasado?",
     "opciones": [
-      "Sí: el saldo en custodios extranjeros ha subido 23.000 €",
-      "Sí, e informa también de los 30.000 € que tiene en la cold wallet",
-      "No: el modelo solo se presenta la primera vez",
-      "No: la subida no llega a 50.000 €"
+      "Ha restado dos veces la comisión",
+      "Ha escrito la venta en dólares",
+      "Ha olvidado escribir la comisión",
+      "Ha sumado la comisión a la venta"
     ],
     "correcta": 0,
-    "explicacion": "Tras la primera presentación, se repite si el saldo conjunto sube más de 20.000 € respecto del último declarado: 93.000 − 70.000 = 23.000 €. Las monedas en autocustodia no cuentan ni se informan en el 721."
+    "explicacion": "Puso el importe ya neto, 6.487 €, y otra vez los 13 € en gastos. Se restan una vez. Si la hubiera olvidado, saldrían 1.600 €, y si la hubiera sumado, 1.613 €."
   },
   {
-    "clave": "fc-f-36",
-    "leccion": "declaracion-complementaria-y-recargos",
-    "enunciado": "Gema no declaró una permuta en su Renta 2024, cuyo plazo acabó el 30 de junio de 2025. La cuota que dejó de ingresar es de 1.800 €. El 20 de febrero de 2026, con 7 meses completos de retraso y sin requerimiento previo, lo corrige y lo paga todo en plazo. ¿Qué presenta y qué recargo paga?",
+    "clave": "fc2-f-37",
+    "leccion": "renta-web-monedas-virtuales",
+    "tipo": "aplicar",
+    "enunciado": "Humberto tiene en el año 8.200 € de ganancias y 1.400 € de pérdidas en ventas, 300 € de staking y un airdrop de 500 €. ¿Cuál es su base del ahorro?",
     "opciones": [
-      "Una autoliquidación rectificativa; 270 € de recargo más intereses de demora",
-      "Una autoliquidación rectificativa; 144 € de recargo, que bajan a 108 €",
-      "Una autoliquidación complementaria; 126 € de recargo, que bajan a 94,50 €",
-      "Una solicitud de rectificación; sin recargo, porque se adelanta a Hacienda"
+      "7.600 €",
+      "6.800 €",
+      "8.500 €",
+      "7.100 €"
     ],
-    "correcta": 1,
-    "explicacion": "Desde la Renta 2024 la vía es la autoliquidación rectificativa. El recargo es un 1 % más un 1 % por cada mes completo: 8 % de 1.800 € = 144 € (artículo 27.2 de la LGT). Al ingresar la cuota al presentar y el recargo en su plazo, baja un 25 %: 108 €. Sin sanción ni intereses."
+    "correcta": 3,
+    "explicacion": "8.200 − 1.400 + 300 = 7.100 €. El airdrop va a la base general: con 7.600 € se ha colado en la del ahorro. Con 6.800 € se olvida el staking."
   },
   {
-    "clave": "fc-f-37",
-    "leccion": "declaracion-complementaria-y-recargos",
-    "enunciado": "Descubres en 2026 una ganancia que olvidaste declarar en 2023 y la incluyes en tu Renta 2025 para no rehacer la antigua. ¿Qué consecuencia tiene?",
+    "clave": "fc2-f-38",
+    "leccion": "renta-web-monedas-virtuales",
+    "tipo": "recordar",
+    "enunciado": "¿En qué apartado de la Renta se escribe un airdrop?",
     "opciones": [
-      "Es válido si se indica el año de origen en un anexo",
-      "Queda regularizada con el recargo mínimo del 1 %",
-      "No regulariza nada y es una infracción leve",
-      "Queda regularizada sin recargo, porque se declara en plazo"
+      "En las ganancias que no vienen de una transmisión",
+      "En los rendimientos del capital mobiliario",
+      "En los rendimientos del trabajo, con la nómina",
+      "En el bloque de ventas de monedas virtuales"
+    ],
+    "correcta": 0,
+    "explicacion": "No has entregado nada, así que no es una venta, y tampoco te pagan por tener dinero invertido. Va a esas otras ganancias, que acaban en la base general junto al sueldo."
+  },
+  {
+    "clave": "fc2-f-39",
+    "leccion": "modelo-721-y-patrimonio",
+    "tipo": "aplicar",
+    "enunciado": "El 31 de diciembre, Hortensia tiene en una plataforma de fuera de España 47.000 € en criptomonedas y 6.000 € en euros sin invertir. Nunca ha presentado el 721. ¿Le toca?",
+    "opciones": [
+      "No: solo obliga a quien ha vendido",
+      "Sí: en la plataforma tiene 53.000 €",
+      "No: en criptomonedas tiene 47.000 €",
+      "Sí: pasó de cero a más de 20.000 €"
     ],
     "correcta": 2,
-    "explicacion": "El artículo 27.4 de la LGT exige que la declaración tardía identifique el período que corrige y contenga solo datos de ese período. Meter la renta en otro ejercicio no regulariza, y el artículo 191.6 lo trata como una infracción leve. Lo correcto para 2023 es una complementaria de ese año."
+    "explicacion": "El 721 cuenta las criptomonedas que te guardan fuera, y los euros parados no entran. Los 20.000 € de subida son para quien ya lo presentó otra vez."
   },
   {
-    "clave": "fc-f-38",
+    "clave": "fc2-f-40",
+    "leccion": "modelo-721-y-patrimonio",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué unas monedas que no has vendido cuentan para Patrimonio y no para la Renta?",
+    "opciones": [
+      "Porque Patrimonio lo paga la plataforma, y la Renta, tú",
+      "Porque Patrimonio mira lo que tienes, y la Renta, lo que ganas",
+      "Porque Patrimonio solo mira lo que está fuera de España",
+      "Porque la Renta solo mira lo que ha llegado a tu banco"
+    ],
+    "correcta": 1,
+    "explicacion": "Uno suma tus bienes a 31 de diciembre. La otra, lo que has ganado en el año, llegue o no a tu banco. El que se fija en lo que está fuera de España es el modelo 721."
+  },
+  {
+    "clave": "fc2-f-41",
+    "leccion": "declaracion-complementaria-y-recargos",
+    "tipo": "aplicar",
+    "enunciado": "A Inés le faltan por pagar 900 € de su Renta 2025, cuyo plazo acabó el 30 de junio de 2026. Corrige por su cuenta el 8 de septiembre y lo paga todo en plazo. ¿Qué recargo paga?",
+    "opciones": [
+      "20,25 €",
+      "13,50 €",
+      "18,00 €",
+      "27,00 €"
+    ],
+    "correcta": 0,
+    "explicacion": "Han pasado dos meses completos: 1 + 2 = 3 %, 27 €. Por pagar en plazo baja un 25 %: 20,25 €. Los 13,50 € salen de olvidar el 1 % fijo."
+  },
+  {
+    "clave": "fc2-f-42",
+    "leccion": "declaracion-complementaria-y-recargos",
+    "tipo": "caso",
+    "enunciado": "Jerónimo ve que en su Renta 2025 olvidó unas comisiones y pagó 130 € de más. ¿Qué presenta?",
+    "opciones": [
+      "Nada: solo se corrige lo pagado de menos",
+      "Una declaración complementaria de 2025",
+      "Una autoliquidación rectificativa de 2025",
+      "La Renta siguiente, con 130 € menos"
+    ],
+    "correcta": 2,
+    "explicacion": "Desde la Renta 2024 hay una sola vía para corregir, a favor o en contra. La complementaria queda para años anteriores en los que se pagó de menos, y cada año se arregla en su propia declaración."
+  },
+  {
+    "clave": "fc2-f-43",
+    "leccion": "declaracion-complementaria-y-recargos",
+    "tipo": "caso",
+    "enunciado": "Lucía calculó su Renta 2025 con el informe de una sola plataforma. Ahora junta las dos que usa y la ganancia sale mayor. Nadie le ha escrito. ¿Qué hace?",
+    "opciones": [
+      "Suma la diferencia a la Renta que presente ahora",
+      "Rehace la fila con las dos y rectifica aquella Renta",
+      "Lo deja: siguió el informe de la propia plataforma",
+      "Rehace la fila con las dos, pero solo desde este año"
+    ],
+    "correcta": 1,
+    "explicacion": "El coste sale de una sola fila con todas sus compras, y el informe de una plataforma no la conoce. El error es de 2025 y se corrige en 2025, con recargo si se adelanta a Hacienda."
+  },
+  {
+    "clave": "fc2-f-44",
     "leccion": "requerimientos-de-hacienda",
-    "enunciado": "Te notifican un requerimiento de información el jueves 5 de noviembre de 2026, con diez días para contestar. Si no hay festivos por medio, ¿cuál es el último día del plazo?",
+    "tipo": "caso",
+    "enunciado": "A Manuela le piden por carta los extractos de 2025. Al buscarlos descubre un error en su Renta 2024, por la que nadie le ha preguntado. ¿Qué hace?",
     "opciones": [
-      "El domingo 15 de noviembre",
-      "El lunes 16 de noviembre",
-      "El jueves 19 de noviembre",
-      "El viernes 20 de noviembre"
+      "Corrige 2024 y deja la carta para más adelante",
+      "Contesta que todo está bien en los dos años",
+      "Contesta sobre 2025 y espera a que pregunten por 2024",
+      "Contesta sobre 2025 y corrige 2024 cuanto antes"
+    ],
+    "correcta": 3,
+    "explicacion": "Son dos cosas distintas. La carta tiene su plazo y se contesta a lo que pide. Para 2024 todavía puede adelantarse y pagar un recargo en vez de una sanción."
+  },
+  {
+    "clave": "fc2-f-45",
+    "leccion": "requerimientos-de-hacienda",
+    "tipo": "aplicar",
+    "enunciado": "Te notifican una petición de datos el martes 4 de mayo de 2027, con diez días hábiles. No hay festivos por medio. ¿Cuándo acaba el plazo?",
+    "opciones": [
+      "El miércoles 19 de mayo",
+      "El viernes 14 de mayo",
+      "El lunes 17 de mayo",
+      "El martes 18 de mayo"
+    ],
+    "correcta": 3,
+    "explicacion": "El día uno es el miércoles 5 y, sin contar sábados ni domingos, el día diez es el martes 18. El viernes 14 sale de contar también el fin de semana, y el lunes 17, de contar el día de la notificación."
+  },
+  {
+    "clave": "fc2-f-46",
+    "leccion": "sanciones-y-prescripcion",
+    "tipo": "aplicar",
+    "enunciado": "Hacienda descubre que Narciso pagó 2.600 € de menos. Es una infracción leve. Acepta la cuenta, paga la sanción en plazo y no recurre. ¿Cuánto paga de sanción?",
+    "opciones": [
+      "546 €",
+      "780 €",
+      "910 €",
+      "1.300 €"
+    ],
+    "correcta": 0,
+    "explicacion": "El 50 % son 1.300 €. Con la conformidad, un 30 % menos: 910 €. Y al pagar en plazo, un 40 % menos sobre lo que queda: 546 €. Además paga la deuda y los intereses."
+  },
+  {
+    "clave": "fc2-f-47",
+    "leccion": "sanciones-y-prescripcion",
+    "tipo": "aplicar",
+    "enunciado": "El plazo de la Renta 2022 acabó el 30 de junio de 2023. Olegario la corrigió el 14 de marzo de 2025 y nadie le ha escrito. ¿Hasta cuándo puede Hacienda revisar ese año?",
+    "opciones": [
+      "Hasta el 31 de diciembre de 2028",
+      "Hasta el 14 de marzo de 2035",
+      "Hasta el 14 de marzo de 2029",
+      "Hasta el 30 de junio de 2027"
     ],
     "correcta": 2,
-    "fijo": true,
-    "explicacion": "Son días hábiles, sin sábados ni domingos, y empiezan a contar el día siguiente a la notificación. El día uno es el viernes 6; la semana del 9 al 13 suma hasta el día seis, y el día diez es el jueves 19. Si no llegas, puedes pedir cinco días más antes de los tres días previos al vencimiento."
+    "explicacion": "Al corregirla, los cuatro años volvieron a empezar ese día. Sin la corrección habrían acabado el 30 de junio de 2027. Los diez años son para las pérdidas pendientes."
   },
   {
-    "clave": "fc-f-39",
-    "leccion": "sanciones-y-prescripcion",
-    "enunciado": "Arrastras en tu declaración unas pérdidas pendientes que en realidad no existen, aunque ese año no dejas de pagar nada. ¿Qué prevé el artículo 195 de la Ley General Tributaria?",
+    "clave": "fc2-f-48",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "aplicar",
+    "enunciado": "Compraste 40 monedas, cobraste 3 de recompensa, pasaste 10 a tu monedero y vendiste 18. ¿Cuántas tienen que quedarte en total?",
     "opciones": [
-      "Una sanción del 15 % de las pérdidas indebidas",
-      "Solo la pérdida del derecho a compensarlas",
-      "Ninguna sanción mientras esas pérdidas no se compensen",
-      "Una sanción del 50 % de las pérdidas declaradas"
+      "35",
+      "25",
+      "15",
+      "22"
     ],
-    "correcta": 0,
-    "explicacion": "Declarar pérdidas que no existen se sanciona aunque ese año no se deje de ingresar nada: un 15 % de las pérdidas acreditadas indebidamente. Importa a quien arrastra saldos negativos de años anteriores."
+    "correcta": 1,
+    "explicacion": "Entraron 43 y salieron 18: quedan 25. Las 10 del monedero siguen siendo tuyas. Con 15 se restan como si las hubieras vendido, y con 22 se olvidan las recompensas."
   },
   {
-    "clave": "fc-f-40",
-    "leccion": "sanciones-y-prescripcion",
-    "enunciado": "Una inspección descubre una ganancia sin declarar. La cuota no ingresada es de 5.000 € y hay ocultación, así que la infracción es grave. Si la sanción se impone en su mínimo y el contribuyente da su conformidad, paga en plazo y no recurre, ¿cuánto paga de sanción?",
+    "clave": "fc2-f-49",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "caso",
+    "enunciado": "Patricia declaró una pérdida en su Renta 2021, la terminó de restar en la de 2024 y ahora, en 2027, quiere tirar los papeles de aquella venta. ¿Puede?",
     "opciones": [
-      "1.050 €",
-      "1.500 €",
-      "1.750 €",
-      "2.500 €"
+      "Sí: han pasado más de cuatro años desde la venta",
+      "Sí: ya la ha restado entera y no le queda nada",
+      "No: los papeles de una pérdida se guardan siempre",
+      "No: esa pérdida se puede comprobar durante diez años"
+    ],
+    "correcta": 3,
+    "explicacion": "Los diez años se cuentan desde que acabó el plazo de la Renta 2021, así que llegan a 2032. Y la Renta 2024, donde la usó, también sigue abierta."
+  },
+  {
+    "clave": "fc2-f-50",
+    "leccion": "tu-expediente-fiscal",
+    "tipo": "caso",
+    "enunciado": "En octubre, Leopoldo deja una plataforma y abre cuenta en otra. ¿Qué hace con su expediente?",
+    "opciones": [
+      "Añade la nueva y descarga el historial de la antigua",
+      "Espera a diciembre y descarga solo la nueva",
+      "Nada: el expediente se rellena una sola vez",
+      "Borra la antigua, porque ya no tiene nada en ella"
     ],
     "correcta": 0,
-    "fijo": true,
-    "explicacion": "Grave: del 50 % al 100 %; en su mínimo, 2.500 €. Menos un 30 % por conformidad: 1.750 €. Menos un 40 % sobre lo que queda por pagar en plazo sin recurrir: 1.050 €, el 42 % de la inicial (artículos 191 y 188 de la LGT). Aparte van la cuota y los intereses de demora."
+    "explicacion": "Lo que compró en la antigua seguirá siendo el coste de sus ventas futuras, y puede perder el acceso. Un expediente se pone al día cuando cambian sus cuentas."
   }
 ]

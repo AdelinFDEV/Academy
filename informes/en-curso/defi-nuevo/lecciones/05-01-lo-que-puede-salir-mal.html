@@ -1,0 +1,185 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>En marzo de 2023 vaciaron Euler, un protocolo auditado varias veces y con más de un año de vida: 197 millones de dólares. Fallaba una comprobación que nadie había echado en falta. De ahí salen dos ideas: hay seis formas de perder el dinero, casi todas con una señal previa, y ninguna lista las evita todas. Aquí aprendes a buscar esas señales, y las buscas en Almenara.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "de-donde-sale-el-rendimiento",
+  "enunciado": "Una web ofrece un 9 % fijo por depositar dólares digitales. Explica que los préstamos dan un 3 % y que una reserva del proyecto pone lo que falta. ¿Quién paga ese 9 %?",
+  "opciones": [
+    "Quienes piden prestado, que pagan el 9 % entero",
+    "La stablecoin, que genera intereses por sí sola",
+    "Un tercio, quienes piden prestado; el resto, una reserva que se gasta",
+    "Nadie todavía: se paga al retirar, con lo que haya ganado el protocolo"
+  ],
+  "correcta": 2,
+  "explicacion": "Solo el 3 % sale de una actividad. Los otros seis puntos duran lo que dure la reserva, y por eso un 9 % «fijo» no puede ser fijo. La pregunta es siempre quién paga, con nombre."
+}
+</script></div>
+
+<h2>«Está auditado, así que está bien»</h2>
+
+<p>Víctor (una persona inventada) tiene 3.000 euros en un protocolo de préstamos. Lo eligió con cuidado: varias auditorías, más de un año funcionando y un premio de un millón de dólares para quien encontrase un fallo grave. Una <a href="/glosario/auditoria-de-seguridad">auditoría</a> es una revisión del código hecha por una empresa externa.</p>
+
+<p>Ese protocolo existió y se llamaba Euler. <strong>Lo que le pasó enseña qué se puede comprobar antes de depositar, y qué no.</strong></p>
+
+<h2>Euler: tres semanas entre el robo y la devolución</h2>
+
+<p>Lo contó el propio equipo, en un relato publicado en su web.</p>
+
+<div class="prose-hitos">
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Julio de 2022</span>
+    <p>Se corrige un fallo pequeño que había avisado un investigador. Para arreglarlo se añade una función nueva al contrato. La revisa un auditor, que además aseguraba el protocolo.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">13 de marzo de 2023</span>
+    <p>Un atacante usa esa función para sacar unos 197 millones de dólares. Hay varios miles de afectados, y entre ellos otros protocolos que tenían allí su dinero.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">25 de marzo</span>
+    <p>Tras días de mensajes y negociación, devuelve 51.000 ether, casi la mitad de lo robado.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">3 de abril</span>
+    <p>Devuelve lo último. En total, unos 240 millones: más que lo robado, porque el ether había subido entre tanto.</p>
+  </div>
+</div>
+
+<p>El final feliz es la excepción. El propio equipo escribe que recuperar el 100 % es raro en cualquier circunstancia y, en criptomonedas, casi inaudito.</p>
+
+<h2>Por qué pasó, y qué se podía haber visto</h2>
+
+<p>La función nueva dejaba regalar parte de tu garantía a la reserva del protocolo, y se olvidaba de comprobar si después tu préstamo seguía cubierto. El atacante regaló la suya a propósito, dejó su préstamo sin cubrir y se liquidó a sí mismo. El premio por liquidar valía más que lo regalado. A un ataque así se le llama <a href="/glosario/exploit">exploit</a>.</p>
+
+<p>¿Había señales? Una pequeña: el contrato había cambiado ocho meses antes. Lo demás estaba en orden. <strong>Con una buena lista en la mano, Euler seguramente habría pasado.</strong> A Víctor solo podía protegerle no tener allí más de lo que podía perder entero.</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Lo que da una auditoría</p>
+    <p class="prose-vs-sub">Menos probabilidad de fallo</p>
+    <ul>
+      <li data-tono="favor">Alguien de fuera ha buscado errores</li>
+      <li data-tono="favor">Hay un informe con lo que encontró</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Lo que no da</p>
+    <p class="prose-vs-sub">Una garantía</p>
+    <ul>
+      <li data-tono="contra">Solo cubre la versión que se revisó</li>
+      <li data-tono="contra">No protege si roban una clave del equipo</li>
+      <li data-tono="contra">Se le puede escapar el fallo, como en Euler</li>
+    </ul>
+  </div>
+</div>
+
+<p>El tiempo funcionando también ayuda, y tampoco prueba nada. Mira la fecha del último cambio, no solo la del primer día.</p>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Un protocolo lleva tres años abierto y enseña dos auditorías de 2024. En octubre de 2026 cambió el contrato que guarda los depósitos. ¿Qué te dicen hoy esas auditorías?",
+  "opciones": [
+    "Poco sobre lo que ha cambiado: revisaron la versión anterior",
+    "Que el contrato es seguro, porque dos empresas coincidieron en ello",
+    "Que el cambio también está revisado, al ser del mismo equipo",
+    "Nada en absoluto: una auditoría caduca al cumplir un año"
+  ],
+  "correcta": 0,
+  "explicacion": "Una auditoría habla del código que tuvo delante. Lo que se añade después necesita otra revisión, y ni siquiera eso basta: la función que hundió a Euler sí estaba revisada."
+}
+</script></div>
+
+<h2>Las seis formas de perder el dinero</h2>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Qué falla</th><th>Qué ocurre</th><th>La señal previa</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>El código</td><td>Alguien usa un error para sacar los fondos</td><td>Menos de un año con dinero de verdad, o ninguna auditoría</td></tr>
+    <tr><td>La clave</td><td>Quien controla el contrato lo vacía, o le roban la clave</td><td>Una sola clave puede cambiarlo, sin plazo de espera</td></tr>
+    <tr><td>Los creadores</td><td>Se llevan el dinero y desaparecen</td><td>No se sabe quién paga, o más de la mitad se paga en su token</td></tr>
+    <tr><td>El diseño</td><td>Aguanta los días normales y se rompe en una caída</td><td>Acepta tokens pequeños como garantía</td></tr>
+    <tr><td>Una pieza ajena</td><td>Falla la stablecoin, el puente o el <a href="/glosario/oraculo">oráculo</a></td><td>No enseña de qué piezas depende</td></tr>
+    <tr><td>Tu firma</td><td>Autorizas algo en una página falsa</td><td>Has llegado por un enlace sin comprobar</td></tr>
+  </tbody>
+</table>
+
+<p>La segunda fila ya la conoces: es Resolv, el emisor que viste en las lecciones 1.4 y 2.1. Allí el programa hizo lo que tenía escrito. Lo que cayó fue la clave, y revisar el código no dice quién la guarda ni cómo.</p>
+
+<h2>Lo que se robó en 2026</h2>
+
+<p>Chainalysis, una empresa que rastrea fondos robados, publicó su recuento el 17 de diciembre de 2026. Es un récord. Cuenta toda la industria, no solo DeFi.</p>
+
+<div class="prose-chart">
+  <div class="prose-chart-title">Criptomonedas robadas, en millones de dólares (Chainalysis; 2026, hasta principios de diciembre)</div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">Todo 2026</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:100%"></div></div>
+    <span class="prose-chart-value">más de 10.000</span>
+  </div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">De ello, solo Binance</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:64%"></div></div>
+    <span class="prose-chart-value">6.400</span>
+  </div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">De ello, carteras personales</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:13%"></div></div>
+    <span class="prose-chart-value">más de 1.300</span>
+  </div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">Todo 2025</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:43%"></div></div>
+    <span class="prose-chart-value">4.340</span>
+  </div>
+</div>
+
+<p>El mayor robo fue a una plataforma con dueño, y empezó con una oferta de trabajo falsa a un empleado. Y casi 105.000 víctimas perdieron fondos de su propia cartera, casi siempre por claves robadas, <a href="/glosario/phishing">phishing</a> o programas maliciosos. Esa es la sexta fila de la tabla, la única que depende de ti.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> leer «auditado» como «garantizado» y dejar allí todo lo que se tiene para esto. Con 3.000 euros en un solo protocolo, el día del ataque Víctor los ve desaparecer enteros. Después llega el segundo golpe: desconocidos que ofrecen recuperarlos si paga por adelantado. En Euler el dinero volvió negociando con el atacante, no porque cada usuario pagase a un desconocido.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: pasa a Almenara por las seis filas</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> la tabla de las seis formas y estos datos de Almenara, el protocolo inventado que le han enseñado a Marina, o un protocolo que tú mires.</p>
+<ul>
+  <li>Lleva cinco meses abierto y tiene dos auditorías.</li>
+  <li>Una sola clave puede cambiar el contrato, sin plazo de espera.</li>
+  <li>Dos tercios de lo que paga son tokens ALMENARA. Se deposita USDC, que publica sus reservas.</li>
+  <li>Acepta tokens pequeños como garantía. Marina aún no ha encontrado qué oráculo usa.</li>
+  <li>El enlace que recibió Marina era el oficial.</li>
+</ul>
+<ol class="prose-pasos">
+  <li><strong>Marca cada fila</strong> con «me para», «pide explicación», «no lo sé» o «sin señal».</li>
+  <li><strong>Relee tu cuaderno de firmas.</strong> Abre «Tu plan» y busca las reglas que escribiste en la lección 2.3. ¿Cuál de ellas cubre la sexta fila? Si ninguna lo hace, añádela allí.</li>
+  <li><strong>Busca la puerta de salida:</strong> cuánto se tarda en retirar. En Almenara, siete días. Si algo se tuerce un lunes, lo pedido ese lunes llega el lunes siguiente.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> el perfil de riesgo de un protocolo, hecho sin saber programar. A Marina le salen tres «me para» (el código, la clave y los creadores), un «pide explicación» (el diseño), un «no lo sé» (el oráculo) y un «sin señal» (la firma). La espera de siete días la apunta aparte, como cuarta señal que para.</p>
+</div>
+
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "titulo": "¿Qué ha fallado?",
+  "instrucciones": "Lleva cada noticia a lo que falló.",
+  "grupos": [
+    { "id": "codigo", "nombre": "El código" },
+    { "id": "clave", "nombre": "La clave" },
+    { "id": "pieza", "nombre": "Una pieza ajena" },
+    { "id": "firma", "nombre": "La firma del usuario" }
+  ],
+  "elementos": [
+    { "texto": "Un fallo en la función de retirar permite cobrar dos veces el mismo depósito", "grupo": "codigo", "explicacion": "El programa hace algo que nadie había previsto. Es un exploit." },
+    { "texto": "Entran en el ordenador de un fundador y cambian el contrato en su nombre", "grupo": "clave", "explicacion": "El código funciona como debe. Lo que ha caído es quien puede cambiarlo." },
+    { "texto": "El puente que traía la stablecoin a esa red pierde su respaldo", "grupo": "pieza", "explicacion": "El protocolo no ha fallado, pero lo que guarda ya no vale lo mismo." },
+    { "texto": "Alguien aprueba un permiso en una copia de la web", "grupo": "firma", "explicacion": "El protocolo sigue intacto. La única defensa estaba en llegar a la página buena y leer el permiso." }
+  ]
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> una auditoría y los años de vida bajan la probabilidad de un fallo, no la eliminan: Euler tenía las dos cosas y perdió 197 millones de dólares. Mira las seis filas antes de depositar y párate con una sola señal grave. Y cuenta con que un día falle uno que las pasaba todas.</div>
+</div>

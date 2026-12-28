@@ -1,67 +1,131 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>La mayoría de los ataques a cuentas se frenan con tres cosas: una contraseña única para cada servicio, un segundo factor que no sea el SMS y un correo bien protegido, porque es la llave para recuperar todas las demás. Es una configuración de una tarde que trabaja sola durante años.</p>
+  <p>Tus cuentas se protegen en un orden. Primero el correo, porque con él se cambia la contraseña de todas las demás. Después, una contraseña distinta en cada sitio, guardada en un gestor. Y por último, un segundo paso para entrar que no dependa de un SMS. Aquí ves el proceso entero con las cuentas de Marta. Después revisas las tuyas y arreglas la primera.</p>
 </div>
 
-<h2>Contraseñas únicas, con un gestor</h2>
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "tus-reglas-contra-las-estafas",
+  "enunciado": "A Marta le escribe por mensaje privado un «agente» de su plataforma: ha visto un acceso extraño y necesita el código que le acaba de llegar por SMS para bloquearlo. ¿Qué hace Marta?",
+  "opciones": [
+    "Le da el código, porque es de un solo uso y caduca en un minuto",
+    "Le pide su número de empleado y, si se lo da, le pasa el código",
+    "No da el código y entra ella en la plataforma por su vía de siempre",
+    "Espera a que le llegue un segundo código para ver si va en serio"
+  ],
+  "correcta": 2,
+  "explicacion": "Nadie legítimo pide un código, y la prisa es la señal. Ese código es justo lo que le falta al estafador para entrar. Se comprueba por el canal propio, nunca por el que te han abierto."
+}
+</script></div>
 
-<p>Si usas la misma contraseña en varios sitios, basta con que se filtre la de uno para que entren en todos. Por eso cada cuenta importante necesita su propia contraseña, larga y distinta. Recordarlas todas es imposible, así que se usa un <strong>gestor de contraseñas</strong>: un programa que las genera y las guarda cifradas detrás de una sola contraseña maestra.</p>
+<h2>Marta repite una contraseña</h2>
 
-<div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">El gestor de contraseñas es para las contraseñas de tus cuentas, <strong>nunca para tu seed phrase</strong>. Las palabras de tu wallet se quedan fuera de cualquier dispositivo, como viste en el módulo 3.</div>
-</div>
+<p>Marta entra en la plataforma donde tiene sus 2.000 euros con la misma contraseña que usa en su correo y en una tienda de ropa por internet. Para entrar, la plataforma le manda además un código por SMS. Ella cree que con eso basta.</p>
 
-<h2>Un segundo factor de verdad</h2>
+<p>Imagina que a esa tienda le roban la lista de clientes, algo que ocurre a menudo. Quien se queda con la lista tiene el correo de Marta y su contraseña, y lo primero que hace es probarlos en el propio correo. Entra. Desde ahí pulsa «he olvidado mi contraseña» en la plataforma, y el enlace para cambiarla le llega a él.</p>
 
-<p>El <a href="/glosario/2fa">2FA</a>, o verificación en dos pasos, añade algo que tienes a algo que sabes: aunque roben tu contraseña, sin el segundo factor no pueden entrar. Pero no todos los segundos factores protegen igual.</p>
+<p>Entre un desconocido y los 2.000 euros ya solo queda un SMS. En el módulo 4 viste que el número de teléfono también se puede robar. <strong>Marta no ha hecho nada raro: ha repetido una contraseña.</strong></p>
 
-<div class="prose-chart">
-  <div class="prose-chart-title">Cuánto protege cada segundo factor</div>
-  <div class="prose-chart-row">
-    <span class="prose-chart-label">Llave física</span>
-    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:100%"></div></div>
-    <span class="prose-chart-value">Máxima</span>
-  </div>
-  <div class="prose-chart-row">
-    <span class="prose-chart-label">App de autenticación</span>
-    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:80%"></div></div>
-    <span class="prose-chart-value">Alta</span>
-  </div>
-  <div class="prose-chart-row">
-    <span class="prose-chart-label">SMS</span>
-    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:35%"></div></div>
-    <span class="prose-chart-value">Baja</span>
-  </div>
-</div>
+<blockquote><strong>Una contraseña repetida es tan segura como el sitio peor protegido donde la usas.</strong></blockquote>
 
-<p>El SMS es mejor que nada, pero es vulnerable al <a href="/glosario/sim-swapping">SIM swapping</a>, como viste en la lección 4.4. Una <strong>app de autenticación</strong> genera los códigos en tu propio teléfono, sin pasar por la operadora. Una <strong>llave física</strong> es un pequeño dispositivo que hay que conectar o acercar, y además resiste el phishing, porque solo funciona en la web verdadera.</p>
+<h2>Por qué el correo va primero</h2>
 
-<div class="prose-callout prose-callout--info">
-  <div class="prose-callout-body">Al activar una app de autenticación, guarda los <strong>códigos de recuperación</strong> que te da el servicio, en papel y en un lugar seguro. Si pierdes el teléfono, son la única forma de volver a entrar.</div>
-</div>
+<p>Casi todas las cuentas tienen un botón para quien olvida la contraseña, y ese botón manda un enlace al correo. Por eso quien entra en tu correo puede cambiar la contraseña de las demás, una por una, sin conocer ninguna.</p>
 
-<h2>Tu correo, la llave de todo</h2>
+<p>Piensa qué pasa si Marta lo hace al revés. Cambia hoy la contraseña de la plataforma y deja el correo como estaba. El intruso pide otra contraseña nueva desde el correo, y el cambio de Marta no ha servido de nada. <strong>El correo es la llave que abre las otras, y se protege antes que ninguna.</strong></p>
 
-<p>Si alguien entra en tu correo, puede pedir el cambio de contraseña de casi cualquier otra cuenta. Por eso el correo que usas para tu exchange merece la máxima protección: contraseña única, la mejor verificación en dos pasos que tengas y, si puedes, <strong>un correo dedicado solo a tus cuentas financieras</strong>, que no publiques en ningún sitio.</p>
+<p>Hay un segundo motivo. Los avisos de la plataforma llegan al correo: una entrada desde otro aparato, una retirada, un cambio de datos. Quien controla el correo puede borrarlos antes de que Marta los vea.</p>
+
+<h2>El proceso, paso a paso</h2>
+
+<p>Marta lo hace en este orden. Cada paso deja cerrada una puerta antes de pasar a la siguiente.</p>
+
+<ol class="prose-pasos">
+  <li><strong>Cambia la contraseña del correo</strong> por una larga que no use en ningún otro sitio.</li>
+  <li><strong>Le pone al correo un segundo paso para entrar.</strong> Se llama segundo factor o <a href="/glosario/2fa">2FA</a>: además de algo que sabes, la contraseña, hace falta algo que tienes, como tu móvil. Elige una aplicación de códigos o una llave física, no el SMS. Y quita tu número como forma de recuperar la contraseña: si se queda, quien te robe la línea entra igual.</li>
+  <li><strong>Apunta en papel los códigos de recuperación</strong> que el correo le da al activarlo. Sirven para entrar si un día pierde el móvil.</li>
+  <li><strong>Instala un gestor de contraseñas</strong> crea con él una contraseña nueva para la plataforma y guarda también la del correo.</li>
+  <li><strong>Cambia el SMS de la plataforma</strong> por la aplicación de códigos o la llave, y apunta también sus códigos de recuperación.</li>
+  <li><strong>Activa las protecciones de la plataforma</strong>, si las ofrece: el código antiphishing y la lista de direcciones permitidas.</li>
+</ol>
+
+<p>Un gestor de contraseñas es un programa que inventa una contraseña distinta para cada sitio y las guarda todas cifradas. Tú solo recuerdas una, la que abre el gestor. Esa tiene que ser larga y no usarse en ningún otro sitio. Apúntala en papel, con tus códigos de recuperación: fiarla a la memoria es la forma más común de perderlo todo.</p>
+
+<p>Las dos protecciones del último paso no las tienen todas las plataformas. El código antiphishing es una palabra que eliges tú y que aparece en cada correo auténtico de la plataforma: un correo sin ella es falso. Una dirección es el código largo que identifica una cartera, como un número de cuenta. Con la lista de direcciones permitidas solo se puede retirar a las que tú diste de alta.</p>
+
+<h2>No todos los segundos pasos protegen igual</h2>
+
+<p>Google lo midió durante un año en sus propias cuentas, con investigadores de las universidades de Nueva York y de California en San Diego. Publicó el resultado en mayo de 2019. Comparó cuántos intentos de entrar frenaba cada segundo paso, según quién atacaba.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Segundo paso</th><th>Phishing en masa</th><th>Ataque dirigido</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Código por SMS</td><td>Frenó el 96 %</td><td>Frenó el 76 %</td></tr>
+    <tr><td>Aviso en el propio teléfono</td><td>Frenó el 99 %</td><td>Frenó el 90 %</td></tr>
+    <tr><td>Llave física</td><td>Sin cifra publicada</td><td>Ninguna víctima entre quienes solo usaban llave</td></tr>
+  </tbody>
+</table>
+
+<p>El <a href="/glosario/phishing">phishing</a> en masa es el correo falso que se manda a miles de personas a la vez. Un ataque dirigido es alguien que va a por ti en concreto, porque sabe que tienes dinero. Ahí el SMS dejó pasar casi uno de cada cuatro intentos.</p>
+
+<p>El dato tiene sus límites. Son cuentas de Google de hace unos años, no cuentas de plataformas de criptomonedas, y el estudio no midió por separado las aplicaciones de códigos. Sirve para ver el orden, que es el mismo en todas partes: <strong>el SMS es mejor que nada y es el más débil de los tres.</strong></p>
+
+<p>La razón está en el camino que recorre el código. El SMS pasa por tu operadora, y quien se queda con tu número lo recibe en tu lugar: es el <a href="/glosario/sim-swapping">SIM swapping</a> del módulo 4. La aplicación de códigos los crea en tu propio teléfono, sin operadora de por medio. La llave física es un aparato pequeño que se conecta o se acerca, y solo responde a la web auténtica.</p>
 
 <div data-bloque="ordenar"><script type="application/json">
 {
-  "titulo": "Blindar tus cuentas",
-  "instrucciones": "Ordena los pasos para blindar tus cuentas, del primero al último.",
+  "titulo": "Luis empieza de cero",
+  "instrucciones": "Luis usa la misma contraseña en todo y solo tiene SMS. Ordena lo que hace, de lo primero a lo último.",
   "pasos": [
-    "Proteger primero el correo con contraseña única y 2FA con app",
-    "Instalar un gestor de contraseñas y crear contraseñas únicas",
-    "Cambiar el 2FA por SMS del exchange por una app de autenticación",
-    "Guardar en papel los códigos de recuperación",
-    "Activar el código antiphishing y la lista blanca de direcciones del exchange"
+    "Pone una contraseña nueva y única en su correo",
+    "Activa en el correo una aplicación de códigos",
+    "Guarda en papel los códigos de recuperación del correo",
+    "Crea con un gestor una contraseña nueva para la plataforma",
+    "Quita el SMS de la plataforma y pone la aplicación de códigos"
   ]
 }
 </script></div>
 
-<h2>Ejercicio del módulo, primera parte</h2>
+<h2>Y si Marta pierde el móvil</h2>
 
-<p>Elige una tarde y haz la lista de arriba, empezando por el correo. Si en el módulo 4 apuntaste que usabas SMS, este es el momento de cambiarlo por una app.</p>
+<p>Cambia un dato. Marta ya lo tiene todo configurado y se le cae el teléfono al mar. La aplicación de códigos iba dentro, así que ya no puede crear ninguno. Sin un plan, se queda fuera de su correo y de su plataforma a la vez.</p>
+
+<p>Para eso apuntó los códigos de recuperación en los pasos 3 y 5. Con uno entra, y desde dentro pasa la aplicación a su móvil nuevo. Algunas aplicaciones guardan una copia en la nube y los códigos vuelven solos; conviene mirarlo antes, no ese día. Si no los tuviera, le quedaría pedir ayuda al soporte de cada servicio, un trámite que puede alargarse días.</p>
+
+<p>Estas medidas tienen también un límite. No sirven de nada si eres tú quien entrega el código, a un falso agente o en una web clonada. Y el gestor es para las contraseñas de tus cuentas, <strong>nunca para las palabras de tu cartera</strong>. Tu <a href="/glosario/seed-phrase">seed phrase</a> sigue en papel, como decidiste en el módulo 3.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> blindar la plataforma y dejar el correo con la contraseña de hace diez años. El segundo error llega después: activar la aplicación de códigos y no apuntar los de recuperación. El primero deja la puerta de atrás abierta. El segundo te deja fuera a ti el día que cambias de móvil.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: revisa tus tres cuentas</h2>
+<p><strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> tu móvil, papel y bolígrafo. Si aún no tienes plataforma, hazlo con tu correo y con otra cuenta donde haya dinero.</p>
+<ol class="prose-pasos">
+  <li><strong>Dibuja una tabla</strong> con tres filas: tu correo, tu plataforma y la cuenta de tu operadora de teléfono.</li>
+  <li><strong>Abre los ajustes de seguridad</strong> de cada una y apunta tres cosas: si la contraseña la usas en otro sitio, qué segundo paso tiene (ninguno, SMS, aplicación o llave) y si guardas sus códigos de recuperación en papel.</li>
+  <li><strong>No escribas ninguna contraseña.</strong> En la tabla solo van «sí», «no» y el tipo de segundo paso.</li>
+  <li><strong>Rodea el primer cambio</strong> que te toca, siguiendo el orden de la lección, y <strong>hazlo ahora</strong>. Si es el correo, son tres: contraseña nueva, segundo paso sin SMS y sus códigos de recuperación, en papel, antes de cerrar la página.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> tu primera cuenta arreglada y la lista de las que faltan. Ha salido bien si no queda ninguna casilla en blanco y el cambio rodeado está hecho. Pon fecha a los demás.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Esta es la tabla de Marta. Correo: contraseña repetida, SMS, sin códigos en papel. Plataforma: contraseña repetida, SMS. Operadora: contraseña única, sin segundo paso. ¿Qué cambio rodea?",
+  "opciones": [
+    "Pasar el SMS de la plataforma a una aplicación de códigos",
+    "Poner al correo una contraseña nueva que no use en otro sitio",
+    "Instalar un gestor y guardar en él todas sus contraseñas",
+    "Activar un segundo paso en la cuenta de su operadora"
+  ],
+  "correcta": 1,
+  "explicacion": "Mientras el correo tenga una contraseña repetida, cualquier cambio en las demás cuentas se puede deshacer desde él. Los otros tres cambios son buenos, pero van después."
+}
+</script></div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> una contraseña única por cuenta con un gestor, un segundo factor con app o llave física en vez de SMS, y tu correo protegido como la llave de todo lo demás. Guarda en papel los códigos de recuperación y nunca metas tu seed phrase en el gestor de contraseñas.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> el correo se protege primero, porque desde él se cambian las contraseñas de todo lo demás. Una contraseña distinta en cada sitio, con un gestor, y un segundo paso con aplicación o llave en vez de SMS. Apunta en papel los códigos de recuperación, y no metas nunca en el gestor las palabras de tu cartera.</div>
 </div>

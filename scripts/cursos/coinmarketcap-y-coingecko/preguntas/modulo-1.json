@@ -1,197 +1,282 @@
 [
   {
-    "clave": "cm-m1-01",
+    "clave": "cm2-m1-01",
     "leccion": "que-son-los-agregadores-de-datos",
-    "enunciado": "¿Qué hace, en esencia, un agregador como CoinMarketCap o CoinGecko?",
+    "tipo": "caso",
+    "enunciado": "Nerea quiere poner 300 € en un token. Su argumento: «Tiene ficha en CoinMarketCap, con logotipo y todo». ¿Qué demuestra eso?",
     "opciones": [
-      "Vende criptomonedas al precio que publica",
-      "Emite un sello de garantía sobre las monedas que lista",
-      "Recoge los datos de muchas plataformas, calcula cifras de referencia y ordena las monedas",
-      "Guarda las criptomonedas de sus usuarios"
+      "Que una persona de la web ha revisado el proyecto",
+      "Que el token lleva tiempo negociándose sin problemas",
+      "Que la web tiene datos suyos que enseñar",
+      "Que hay gente que ya ha ganado dinero con él"
     ],
     "correcta": 2,
-    "explicacion": "Juntan y ordenan datos de otros. No venden, no custodian y no avalan."
+    "explicacion": "La mayoría de las fichas se crean hoy de forma automática. Tener una indica que hay datos, no que alguien responda por el proyecto ni por el dinero de nadie."
   },
   {
-    "clave": "cm-m1-02",
+    "clave": "cm2-m1-02",
     "leccion": "que-son-los-agregadores-de-datos",
-    "enunciado": "Una moneda aparece listada en un agregador. ¿Qué puedes concluir de eso?",
+    "tipo": "caso",
+    "enunciado": "En la ficha de un token, Bruno pulsa el botón de una plataforma y se abre allí una cuenta. ¿Qué le conviene saber de ese botón?",
     "opciones": [
-      "Que está supervisada por un regulador financiero",
-      "Que es una buena inversión a largo plazo",
-      "Que la web ha comprobado que el proyecto es fiable",
-      "Que cumple los requisitos de datos de esa web, nada más"
-    ],
-    "correcta": 3,
-    "explicacion": "Estar en la lista es una cuestión de datos, no un aval sobre el proyecto."
-  },
-  {
-    "clave": "cm-m1-03",
-    "leccion": "que-son-los-agregadores-de-datos",
-    "enunciado": "¿A quién pertenece CoinMarketCap desde 2020?",
-    "opciones": [
-      "A Binance, que anunció la compra en abril de ese año",
-      "A una fundación sin ánimo de lucro",
-      "A un regulador europeo",
-      "A CoinGecko"
+      "Que la web puede cobrar algo si él opera allí",
+      "Que la web ha elegido la plataforma más barata",
+      "Que esa plataforma tiene el mejor precio del día",
+      "Que la web responderá si la plataforma falla"
     ],
     "correcta": 0,
-    "explicacion": "Binance anunció la compra el 2 de abril de 2020. Las dos empresas dijeron que la web seguiría funcionando de forma independiente."
+    "explicacion": "CoinMarketCap cobra cuando alguien opera tras pulsar ciertos enlaces. No quiere decir que la plataforma sea mala: quiere decir que el botón no es un consejo."
   },
   {
-    "clave": "cm-m1-04",
+    "clave": "cm2-m1-03",
     "leccion": "que-son-los-agregadores-de-datos",
-    "enunciado": "Sabiendo que un exchange es dueño de uno de los agregadores, ¿cuál es la forma sensata de usar sus datos?",
+    "tipo": "aplicar",
+    "enunciado": "En una ficha lees «200 millones de unidades en circulación, dato declarado por el proyecto». ¿Cómo lo tratas?",
     "opciones": [
-      "Dar por hecho que sus clasificaciones están manipuladas",
-      "Contrastar en las dos webs lo que vayas a usar para decidir",
-      "Dejar de usar esa web por completo",
-      "Fiarte solo de esa web, porque tiene más datos"
+      "Como un recuento que ha hecho la web en la red del token",
+      "Como lo que dice el interesado, aún sin comprobar",
+      "Como una suma de lo que declaran las plataformas",
+      "Como un dato falso, porque no lo firma un tercero"
     ],
     "correcta": 1,
-    "explicacion": "Hay un conflicto de interés evidente, pero nadie ha demostrado manipulación. Lo razonable es contrastar."
+    "explicacion": "Las unidades las declara el proyecto, y la web lo avisa cuando no las ha podido comprobar. No es mentira por eso, pero tampoco es seguro, y el tamaño de la moneda se calcula con ese número."
   },
   {
-    "clave": "cm-m1-05",
+    "clave": "cm2-m1-04",
     "leccion": "que-son-los-agregadores-de-datos",
-    "enunciado": "En la ficha de una moneda ves un botón grande de «Comprar». ¿Qué es?",
+    "tipo": "recordar",
+    "enunciado": "¿Quién declara el dinero que se ha negociado de una moneda en las últimas 24 horas?",
     "opciones": [
-      "La forma de comprar directamente al agregador",
-      "Una señal de que la moneda ha sido verificada",
-      "Publicidad o un enlace de afiliación a una plataforma",
-      "Una recomendación de compra de la web"
-    ],
-    "correcta": 2,
-    "explicacion": "Los agregadores viven de publicidad y afiliación. El botón lleva a una plataforma que paga por estar ahí."
-  },
-  {
-    "clave": "cm-m1-06",
-    "leccion": "que-son-los-agregadores-de-datos",
-    "enunciado": "¿Quién suele escribir la descripción de un proyecto que aparece en su ficha?",
-    "opciones": [
-      "Un regulador",
-      "Un auditor independiente",
-      "Los usuarios, por votación",
-      "El propio proyecto, que la envía a la web"
+      "El equipo que creó la moneda",
+      "La red en la que vive la moneda",
+      "La web, que lo mide en directo",
+      "Cada plataforma, por lo suyo"
     ],
     "correcta": 3,
-    "explicacion": "Los textos y los enlaces los suele mandar quien más interés tiene en que la moneda se vea bien."
+    "explicacion": "El volumen nace en las plataformas. La web lo recoge, lo filtra y lo suma, pero no lo ha visto ocurrir."
   },
   {
-    "clave": "cm-m1-07",
-    "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
-    "enunciado": "¿Qué es un «par de mercado»?",
+    "clave": "cm2-m1-05",
+    "leccion": "que-son-los-agregadores-de-datos",
+    "tipo": "aplicar",
+    "enunciado": "Amparo encuentra un dato dudoso sobre una plataforma en CoinMarketCap, que pertenece a Binance, otro exchange. ¿Qué hace con él?",
     "opciones": [
-      "Una moneda negociada contra otra en una plataforma concreta",
-      "Dos monedas que suben y bajan a la vez",
-      "Dos plataformas que comparten sus datos",
-      "La pareja de precios de compra y de venta de un agregador"
+      "Buscar el mismo dato en CoinGecko y comparar los dos",
+      "Descartarlo, porque toda la web está manipulada",
+      "Darlo por bueno, porque Binance prometió no influir",
+      "Preguntar en el grupo donde se enteró de la moneda"
     ],
     "correcta": 0,
-    "explicacion": "Cada combinación de moneda, contrapartida y plataforma es un mercado separado, con su propio precio."
+    "explicacion": "No se conoce una prueba pública de que Binance influya, y tampoco basta con su palabra. Ante un conflicto de interés, contrastar en otra web es gratis y no obliga a creer a nadie."
   },
   {
-    "clave": "cm-m1-08",
-    "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
-    "enunciado": "¿Qué significa que el precio de un agregador sea una media «ponderada por volumen»?",
+    "clave": "cm2-m1-06",
+    "leccion": "que-son-los-agregadores-de-datos",
+    "tipo": "caso",
+    "enunciado": "Iván lee que una web reúne casi 70 millones de criptomonedas y la otra, unas 20.500. Deduce que la segunda está muy incompleta. ¿Qué se le escapa?",
     "opciones": [
-      "Que se hace la media simple de todos los precios",
-      "Que el precio de cada mercado pesa según cuánto se negocia en él",
-      "Que solo cuenta el precio de la plataforma más grande",
-      "Que se elige siempre el precio más bajo"
+      "Que la segunda solo enseña las que se pagan en euros",
+      "Que la primera cuenta cada moneda una vez por plataforma",
+      "Que la primera suma también tokens que crea cualquiera",
+      "Que la segunda lleva años sin actualizar su lista"
+    ],
+    "correcta": 2,
+    "explicacion": "La diferencia sale sobre todo de los tokens que cualquiera crea en una red y que la primera añade de forma automática. Una lista más larga no es una lista más revisada."
+  },
+  {
+    "clave": "cm2-m1-07",
+    "leccion": "que-son-los-agregadores-de-datos",
+    "tipo": "recordar",
+    "enunciado": "¿Qué diferencia a un token de una moneda como bitcoin?",
+    "opciones": [
+      "Vale siempre menos de un euro por unidad",
+      "Solo se puede comprar en una plataforma",
+      "No aparece en el orden de la portada",
+      "Funciona dentro de la red de otra criptomoneda"
+    ],
+    "correcta": 3,
+    "explicacion": "Una moneda tiene su propia red. Un token vive en la de otra, como los que se crean dentro de Ethereum. El precio y el puesto no tienen nada que ver."
+  },
+  {
+    "clave": "cm2-m1-08",
+    "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
+    "tipo": "aplicar",
+    "enunciado": "Una plataforma pequeña declara el 3 % del volumen de una moneda y la tiene un 50 % más cara que las demás. Si la web no aparta ese precio, ¿cuánto sube la media?",
+    "opciones": [
+      "Un 50 %",
+      "Un 1,5 %",
+      "Un 25 %",
+      "Un 3 %"
     ],
     "correcta": 1,
-    "explicacion": "Un mercado donde se negocia mucho dice más sobre el precio que uno donde casi no hay operaciones."
+    "explicacion": "Cada precio pesa según su volumen: 0,97 × 1 + 0,03 × 1,5 = 1,015. Con poco volumen, un precio disparatado apenas mueve la media. El peligro es que esa plataforma declare mucho más."
   },
   {
-    "clave": "cm-m1-09",
+    "clave": "cm2-m1-09",
     "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
-    "enunciado": "Una moneda cotiza a 2,00 € en una plataforma con el 80 % del volumen, a 2,04 € en otra con el 15 % y a 2,50 € en otra con el 5 %. ¿Cuál es, aproximadamente, su precio medio ponderado por volumen?",
+    "tipo": "aplicar",
+    "enunciado": "Un token se negocia a 1,00 € en una plataforma, con 4 millones de volumen, y a 2,00 € en otra, con 1 millón. La segunda pasa a declarar 4 millones. ¿Cómo cambia la media ponderada?",
     "opciones": [
-      "2,18 €",
-      "2,50 €",
-      "2,03 €",
-      "2,25 €"
-    ],
-    "correcta": 2,
-    "explicacion": "2,00 × 0,80 + 2,04 × 0,15 + 2,50 × 0,05 = 2,03. La media simple, 2,18, se deja arrastrar por el mercado pequeño."
-  },
-  {
-    "clave": "cm-m1-10",
-    "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
-    "enunciado": "En la pestaña de mercados de CoinMarketCap, un par lleva un asterisco (*). ¿Qué indica?",
-    "opciones": [
-      "Que es el par recomendado para comprar",
-      "Que es el par con más volumen",
-      "Que la plataforma ha pagado por destacarlo",
-      "Que su precio se ha dejado fuera de la media porque no parece de libre mercado"
-    ],
-    "correcta": 3,
-    "explicacion": "Pasa, por ejemplo, cuando una plataforma tiene los depósitos o las retiradas desactivados y su precio se despega del resto."
-  },
-  {
-    "clave": "cm-m1-11",
-    "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
-    "enunciado": "¿Por qué CoinMarketCap solo acepta precios que vengan de plataformas conectadas, con su volumen detrás?",
-    "opciones": [
-      "Porque un precio sin mercado detrás permitiría inflar la capitalización y el puesto de una moneda",
-      "Porque lo exige la normativa europea",
-      "Porque así cobra una comisión a cada plataforma",
-      "Porque los precios de otras fuentes son siempre más bajos"
+      "De 1,20 € a 1,50 €",
+      "De 1,50 € a 1,20 €",
+      "De 1,20 € a 1,80 €",
+      "No cambia de 1,50 €"
     ],
     "correcta": 0,
-    "explicacion": "Si bastara con declarar un precio, un proyecto podría fijar uno artificial y subir en el ranking sin que nadie comprara nada."
+    "explicacion": "Antes: (4 + 2) ÷ 5 = 1,20 €. Después: (4 + 8) ÷ 8 = 1,50 €. Ningún precio se ha movido; solo lo que una plataforma dice que negocia."
   },
   {
-    "clave": "cm-m1-12",
+    "clave": "cm2-m1-10",
     "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
-    "enunciado": "Vas a comprar una moneda pequeña y el agregador marca 0,50 €. ¿Qué precio vas a pagar tú?",
+    "tipo": "caso",
+    "enunciado": "Lola ve en la ficha de un token 0,40 €. En su plataforma, en ese momento, se lo venden a 0,44 €. Quiere poner 220 €. ¿Cuántas unidades recibirá, sin contar comisiones?",
     "opciones": [
-      "Siempre menos de 0,50 €",
-      "El de tu plataforma, en tu par y en ese momento, que puede diferir varios puntos de la referencia",
-      "El precio medio de la última semana",
-      "Exactamente 0,50 €, en cualquier plataforma"
+      "550, porque la ficha recoge el precio de todo el mercado",
+      "524, porque se aplica la media entre los dos precios",
+      "500, porque manda el precio de su plataforma",
+      "550, y la plataforma le abona después la diferencia"
+    ],
+    "correcta": 2,
+    "explicacion": "220 ÷ 0,44 = 500 unidades. Las 550 saldrían con el precio de la ficha, que es una referencia: ninguna plataforma está obligada a vender a ese precio."
+  },
+  {
+    "clave": "cm2-m1-11",
+    "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
+    "tipo": "caso",
+    "enunciado": "Rafa ve el mismo token a 5,00 € en una web y a 5,02 € en la otra, casi a la misma hora. ¿Qué es lo más razonable pensar?",
+    "opciones": [
+      "Que una de las dos ha sido atacada",
+      "Que puede ganar dinero comprando en la más barata",
+      "Que el token acaba de subir un 0,4 % en el mercado",
+      "Que cada web usa plataformas y filtros distintos"
+    ],
+    "correcta": 3,
+    "explicacion": "No miran las mismas plataformas, no apartan los mismos precios ni actualizan a la vez. Y en las webs no se compra a ese precio: son dos medias, no dos tiendas."
+  },
+  {
+    "clave": "cm2-m1-12",
+    "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
+    "tipo": "recordar",
+    "enunciado": "En CoinMarketCap, un par lleva tres asteriscos junto a su precio. ¿Qué quiere decir?",
+    "opciones": [
+      "Que es el par con más volumen y el que más pesa en la media",
+      "Que se aleja demasiado de los demás y queda fuera de la media",
+      "Que el par es nuevo y su precio todavía no se ha publicado",
+      "Que esa plataforma ha pagado para salir en un sitio destacado"
     ],
     "correcta": 1,
-    "explicacion": "El agregador da una referencia. En una moneda pequeña, la diferencia con el precio real de compra puede ser de varios puntos."
+    "explicacion": "Es la marca de un valor atípico. La web lo enseña, pero no lo usa para calcular el precio de referencia."
   },
   {
-    "clave": "cm-m1-13",
-    "leccion": "la-portada-columna-a-columna",
-    "enunciado": "¿Con qué criterio están ordenadas por defecto las monedas en la portada?",
+    "clave": "cm2-m1-13",
+    "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
+    "tipo": "aplicar",
+    "enunciado": "Celia cambia la divisa de CoinMarketCap a euros. ¿De dónde sale la cifra que ve ahora?",
     "opciones": [
-      "Por antigüedad",
-      "Por la valoración de los usuarios",
-      "Por capitalización, de mayor a menor",
-      "Por precio por unidad"
+      "De la media de los pares que se negocian en euros",
+      "Del último precio en la mayor plataforma europea",
+      "Del precio en dólares, convertido luego a euros",
+      "Del precio en dólares, más la comisión de cambio"
     ],
     "correcta": 2,
-    "explicacion": "El puesto dice quién es más grande, no quién es mejor."
+    "explicacion": "La web calcula en dólares y después convierte. Por eso no tiene que coincidir con el par en euros de tu plataforma."
   },
   {
-    "clave": "cm-m1-14",
+    "clave": "cm2-m1-14",
     "leccion": "la-portada-columna-a-columna",
-    "enunciado": "Una moneda cayó un 30 % ayer a las 10:00 y no se ha movido desde entonces. Hoy a las 11:00, ¿qué marca su columna de 24 horas?",
+    "tipo": "recordar",
+    "enunciado": "¿Con qué criterio ordena la portada las monedas al abrirla?",
     "opciones": [
-      "−30 %, porque la caída fue ayer",
-      "−15 %, la mitad de la caída",
-      "+30 %, porque está recuperando",
-      "0 %, porque la caída ya ha salido de la ventana de 24 horas"
-    ],
-    "correcta": 3,
-    "explicacion": "La columna compara con el precio de hace exactamente 24 horas. La caída sigue ahí, pero ya no se ve en esa columna: sí en la de 7 días."
-  },
-  {
-    "clave": "cm-m1-15",
-    "leccion": "la-portada-columna-a-columna",
-    "enunciado": "Dos monedas tienen el mismo dibujo en su gráfico pequeño de 7 días. ¿Qué puedes afirmar?",
-    "opciones": [
-      "Nada sobre cuánto se han movido: cada gráfico tiene su propia escala",
-      "Que tienen la misma capitalización",
-      "Que se negocian en las mismas plataformas",
-      "Que han subido el mismo porcentaje"
+      "Por su capitalización",
+      "Por su precio por unidad",
+      "Por su subida en 24 horas",
+      "Por la nota de la web"
     ],
     "correcta": 0,
-    "explicacion": "Cada línea se ajusta a su máximo y su mínimo. Para saber cuánto se ha movido hay que mirar el número."
+    "explicacion": "Va de mayor a menor tamaño. El puesto dice quién es más grande, no quién es mejor ni quién ha subido más."
+  },
+  {
+    "clave": "cm2-m1-15",
+    "leccion": "la-portada-columna-a-columna",
+    "tipo": "aplicar",
+    "enunciado": "Una moneda está a 12 € y tiene 5 millones de unidades en circulación. Otra está a 0,30 € y tiene 400 millones. ¿Cuál sale más arriba en la portada?",
+    "opciones": [
+      "La de 12 €, porque cada unidad cuesta cuarenta veces más",
+      "La de 12 €, porque tiene menos unidades y es más escasa",
+      "Ninguna, porque con precios tan distintos no se comparan",
+      "La de 0,30 €, porque en conjunto vale el doble"
+    ],
+    "correcta": 3,
+    "explicacion": "12 × 5 = 60 millones. 0,30 × 400 = 120 millones. La lista mira el conjunto, así que la de 0,30 € va por delante."
+  },
+  {
+    "clave": "cm2-m1-16",
+    "leccion": "la-portada-columna-a-columna",
+    "tipo": "aplicar",
+    "enunciado": "Un token marca +6 % en 1 hora, −4 % en 24 horas y +20 % en 7 días. ¿Qué se sabe seguro con esos tres números?",
+    "opciones": [
+      "Que en total ha subido un 22 %, la suma de los tres",
+      "Que vale más que hace una hora y menos que ayer",
+      "Que en la última semana no ha bajado ningún día",
+      "Que mañana valdrá más, porque la última hora sube"
+    ],
+    "correcta": 1,
+    "explicacion": "Cada columna compara el precio de ahora con el de un momento distinto. No se suman, no cuentan lo que pasó en medio y no dicen nada de mañana."
+  },
+  {
+    "clave": "cm2-m1-17",
+    "leccion": "la-portada-columna-a-columna",
+    "tipo": "aplicar",
+    "enunciado": "Un token cae de 2,00 € a 0,40 € y después sube a 0,60 €. La portada marca +50 %. ¿Cuánto pierde quien compró a 2,00 €?",
+    "opciones": [
+      "Un 70 %",
+      "Un 30 %",
+      "Un 50 %",
+      "Un 80 %"
+    ],
+    "correcta": 0,
+    "explicacion": "De 2,00 € a 0,60 € hay 1,40 € menos: 1,40 ÷ 2,00 = 70 %. El +50 % se calcula desde 0,40 €, no desde lo que pagó esa persona."
+  },
+  {
+    "clave": "cm2-m1-18",
+    "leccion": "la-portada-columna-a-columna",
+    "tipo": "caso",
+    "enunciado": "Vera busca en la web el token del que le han hablado y le salen tres con el mismo nombre y las mismas siglas. ¿Qué debería pensar?",
+    "opciones": [
+      "Que es el mismo token en tres plataformas",
+      "Que el auténtico es el primero que sale",
+      "Que el auténtico es el más caro de los tres",
+      "Que el nombre no basta para saber cuál es"
+    ],
+    "correcta": 3,
+    "explicacion": "Ni el nombre ni las siglas son únicos. A un token lo identifica la dirección de su contrato. El puesto en el buscador y el precio no prueban nada."
+  },
+  {
+    "clave": "cm2-m1-19",
+    "leccion": "la-portada-columna-a-columna",
+    "tipo": "caso",
+    "enunciado": "Pilar compara los gráficos pequeños de 7 días de dos monedas. Las dos líneas suben con la misma forma. ¿Qué mira para saber cuál ha subido más?",
+    "opciones": [
+      "La altura a la que termina cada línea",
+      "El color de la línea, más o menos intenso",
+      "El porcentaje de la columna de 7 días",
+      "El precio por unidad de cada moneda"
+    ],
+    "correcta": 2,
+    "explicacion": "Cada gráfico se ajusta a su propia escala, así que la forma no dice cuánto. El número de la columna, sí."
+  },
+  {
+    "clave": "cm2-m1-20",
+    "leccion": "la-portada-columna-a-columna",
+    "tipo": "aplicar",
+    "enunciado": "Una moneda tiene 5.000 millones de euros de capitalización y 1 millón de volumen en 24 horas. Otra, 800 millones de capitalización y 40 de volumen. ¿Qué dice la portada?",
+    "opciones": [
+      "La primera es más grande, y por eso es más fácil de vender",
+      "La primera es más grande y la segunda se negocia más",
+      "La segunda es más grande, porque mueve más dinero cada día",
+      "Las dos se negocian parecido si se tiene en cuenta su tamaño"
+    ],
+    "correcta": 1,
+    "explicacion": "El tamaño lo da la capitalización; el movimiento, el volumen. No van juntos: la primera negocia el 0,02 % de lo que vale, y la segunda, el 5 %."
   }
 ]

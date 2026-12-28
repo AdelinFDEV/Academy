@@ -1,41 +1,98 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>De todas las reglas psicológicas, la más eficaz no es mental: es aritmética. Si decides antes de entrar que nunca arriesgarás más de un pequeño porcentaje de tu cuenta por operación, ninguna pérdida podrá descontrolarte y ninguna racha podrá arruinarte. El tamaño de la posición sale de ahí, no de las ganas. Hoy lo calculas con tus propios números.</p>
+  <p>El tamaño de una operación se calcula al revés de como parece: primero cuánto aceptas perder, después dónde va el stop, y de ahí sale cuánto compras. Con un riesgo pequeño y fijo, un error cuesta poco y una mala racha se puede aguantar. No te hace invulnerable: si el precio salta por encima de tu stop, pierdes más. Aquí haces la cuenta y ves su límite.</p>
 </div>
 
-<h2>La regla que trabaja por ti cuando tu cabeza no puede</h2>
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "piensa-en-r",
+  "enunciado": "Elena arriesgaba 25 € en una operación y ha perdido 50 €. ¿Qué le dice ese resultado, medido en R?",
+  "opciones": [
+    "Que ha perdido 0,5R: la mitad de lo que tenía previsto",
+    "Que ha perdido 1R, como en cualquier stop que salta",
+    "Que ha perdido 25R, la diferencia con lo que arriesgaba",
+    "Que ha perdido 2R: algo no salió según el plan"
+  ],
+  "correcta": 3,
+  "explicacion": "50 ÷ 25 = 2. Una pérdida normal ronda −1R, con un pequeño margen por comisiones. Con −2R hay que mirar si movió el stop, si no lo puso o si el precio saltó."
+}
+</script></div>
 
-<p>En los módulos anteriores has visto cómo la emoción empuja a mover stops, a subir el tamaño tras ganar y a perseguir las pérdidas. Todas esas trampas tienen algo en común: <strong>hacen daño a través del tamaño</strong>. Una mala decisión con una posición pequeña es una lección barata; la misma decisión con una posición enorme puede acabar con la cuenta.</p>
+<h2>El mismo error, a dos precios</h2>
 
-<p>Por eso Van Tharp, en <em>Trade Your Way to Financial Freedom</em>, insiste en que el <a href="/glosario/tamano-de-posicion">tamaño de posición</a> es una de las piezas que más decide los resultados de un trader. Y por eso aquí lo tratamos como una regla psicológica: es la única que sigue protegiéndote cuando ya estás nervioso.</p>
+<p>En la operación número 7, Sergio movió el stop y perdió el doble de lo previsto: 80 euros en vez de 40. En una cuenta de 4.000 euros es un 2 %. Le fastidió la tarde.</p>
 
-<h2>Primero lo que puedes perder, después el tamaño</h2>
+<p>Ahora imagina que hubiera arriesgado 400 euros, el 10 %. Mismo gráfico, mismo nervio y mismo error: 800 euros, la quinta parte de su cuenta. <strong>El fallo de cabeza es idéntico; lo que cambia es la factura.</strong></p>
 
-<p>El orden importa. La mayoría decide al revés: «tengo 1.000 €, compro por 1.000 €» y luego mira dónde pondría el stop. El orden correcto es:</p>
+<p>Mover un stop, perseguir una pérdida o venirse arriba hacen daño a través del tamaño. No puedes prometer que nunca volverás a equivocarte. Sí puedes decidir hoy cuánto te costará.</p>
+
+<h2>Primero lo que puedes perder</h2>
+
+<p>Mucha gente empieza por el final: «tengo 1.000 euros, compro 1.000 euros». Después busca dónde poner el stop. Sergio lo hace en el orden contrario. Quiere comprar una moneda que está a 50 euros:</p>
 
 <ol class="prose-pasos">
-  <li><strong>Decide qué porcentaje de tu cuenta arriesgas por operación.</strong> Eso es tu 1R. Es habitual moverse entre el 0,5 % y el 2 %; tu Diario marca como agresiva cualquier operación que pase del 2 %.</li>
-  <li><strong>Decide dónde está tu <a href="/glosario/stop-loss">stop-loss</a></strong>, según tu análisis: el punto donde tu idea queda invalidada.</li>
-  <li><strong>El tamaño sale solo:</strong> lo que arriesgas dividido entre la distancia de la entrada al stop.</li>
+  <li><strong>Cuánto acepto perder.</strong> El 1 % de su cuenta: 4.000 × 0,01 = 40 euros. Esa es su 1R.</li>
+  <li><strong>Dónde me equivoco.</strong> Si baja a 48, su idea ya no vale. Ahí va el <a href="/glosario/stop-loss">stop-loss</a>.</li>
+  <li><strong>Cuánto pierdo por unidad.</strong> De 50 a 48 hay 2 euros.</li>
+  <li><strong>Cuántas compro.</strong> 40 ÷ 2 = 20 unidades, que cuestan 1.000 euros.</li>
 </ol>
+
+<blockquote><strong>Unidades = lo que aceptas perder ÷ distancia de la entrada al stop</strong></blockquote>
+
+<p>Ese es su <a href="/glosario/tamano-de-posicion">tamaño de posición</a>. Compra por 1.000 euros y arriesga 40: son dos cifras distintas, y confundirlas es lo más común. Su objetivo de 80 euros, +2R, queda en 54.</p>
 
 <div data-bloque="calculadora-r"><script type="application/json">
 {
   "titulo": "Calcula tu tamaño de posición",
-  "capital": 5000,
+  "capital": 4000,
   "riesgo": 1,
-  "entrada": 60000,
-  "stop": 58500,
-  "objetivo": 64500,
-  "nota": "Cambia los números por los de tu cuenta y tu próxima operación. Fíjate en que, si alejas el stop, el tamaño baja solo: lo que arriesgas sigue siendo el mismo."
+  "entrada": 50,
+  "stop": 48,
+  "objetivo": 54,
+  "nota": "Son los números de Sergio. Aleja el stop a 46 y verás que el tamaño baja a la mitad mientras el riesgo sigue en 40 €. Después pon los de tu cuenta."
 }
 </script></div>
 
-<p>Fíjate en algo que sorprende la primera vez: con un stop cercano, la posición puede valer más que toda tu cuenta, y sin embargo solo arriesgas el 1 %. El tamaño no lo decide tu saldo ni tu convicción: lo decide la distancia al stop. Y al revés: el <a href="/glosario/apalancamiento">apalancamiento</a> no es en sí lo que arruina, sino usarlo para arriesgar mucho más de 1R. Cuando el riesgo real supera lo que puedes soportar, llega la <a href="/glosario/liquidacion">liquidación</a>.</p>
+<h2>La misma cuenta, con el stop más cerca</h2>
+
+<p>Si acerca el stop, la fórmula le deja comprar más por los mismos 40 euros de riesgo. Parece un regalo, y tiene dos pegas.</p>
+
+<p>La primera: puede necesitar más dinero del que tiene. Eso solo se consigue con <a href="/glosario/apalancamiento">apalancamiento</a>, es decir, con una posición mayor que tu cuenta. Si va en contra y se agota el dinero que pusiste para abrirla, la plataforma la cierra por su cuenta: es la <a href="/glosario/liquidacion">liquidación</a>. En marzo de 2018, la ESMA acordó limitarlo a 2 a 1 para particulares en los CFD sobre criptomonedas.</p>
+
+<p>La segunda es menos conocida. El stop es una orden de vender cuando se toca un precio, no la garantía de vender a ese precio. En una caída brusca, el mercado puede saltárselo. Mira qué pasa si la moneda pasa de golpe a 45:</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Stop</th><th>Cuánto compra</th><th>Si el stop se cumple</th><th>Si salta a 45</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>48</td><td>20 uds. (1.000 €)</td><td>−40 €</td><td>−100 € (−2,5R)</td></tr>
+    <tr><td>49,50</td><td>80 uds. (4.000 €)</td><td>−40 €</td><td>−400 € (−10R)</td></tr>
+    <tr><td>49,80</td><td>200 uds. (10.000 €)</td><td>−40 €</td><td>−1.000 € (−25R)</td></tr>
+  </tbody>
+</table>
+
+<p>Sobre el papel, las tres arriesgan el 1 %. En un salto, la última pierde la cuarta parte de la cuenta. <strong>El 1 % es lo que pierdes si el stop funciona, no lo máximo que puedes perder.</strong></p>
+
+<p>Por eso el curso pone un tope, que es una elección nuestra: <strong>la suma de lo que tienes abierto no pasa del dinero de tu cuenta, sin apalancamiento.</strong> Si el stop está tan cerca que la cuenta te da más, compras menos y arriesgas menos de 1R. Con el stop en 49,80, Sergio compraría 80 unidades como mucho, 4.000 €, y arriesgaría 16 € en vez de 40. El tope no quita el salto: con esas 80, una caída a 45 le costaría 400 €.</p>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Elena tiene 2.000 € y arriesga el 1 %. Para «aprovechar mejor» su cuenta, acerca el stop hasta que la posición vale 6.000 €. ¿Qué ha cambiado?",
+  "opciones": [
+    "Necesita apalancamiento, y un salto del precio le costaría mucho más",
+    "Nada importante: si salta el stop sigue perdiendo 20 €",
+    "Ha bajado su riesgo, porque el stop está más cerca del precio",
+    "Ha subido su 1R de 20 € a 60 €, el triple que antes"
+  ],
+  "correcta": 0,
+  "explicacion": "Su 1R sigue siendo 20 €, y eso es lo que engaña. La posición vale tres veces su cuenta, así que tiene que apalancarse, y cada euro que el precio salte más allá del stop se multiplica por más unidades."
+}
+</script></div>
 
 <h2>Por qué un 1 % y no un 10 %</h2>
 
-<p>La respuesta está en las rachas. En la lección siguiente verás que cualquier método, también uno rentable, encadena pérdidas. Mira lo que le pasa a tu cuenta con diez pérdidas seguidas según cuánto arriesgues en cada una:</p>
+<p>Cualquier método encadena pérdidas, también uno que gane a la larga. Esto pierde una cuenta con diez seguidas, según lo que arriesgue en cada una. El porcentaje se recalcula tras cada pérdida:</p>
 
 <div class="prose-chart">
   <div class="prose-chart-title">Lo que pierde la cuenta tras 10 pérdidas seguidas</div>
@@ -61,35 +118,43 @@
   </div>
 </div>
 
-<p>Y recuperar cuesta más que caer. Tras un −9,6 % necesitas ganar un 10,6 % para volver a donde estabas. Tras un −40,1 %, un 67 %. Tras un −65,1 %, casi un 187 %. Es la matemática del <a href="/glosario/drawdown">drawdown</a>, y tiene un efecto psicológico directo: <strong>una caída grande empuja a arriesgar todavía más para recuperar</strong>, que es el efecto «querer empatar» del módulo 2.</p>
+<p>¿Y si arriesgas los mismos euros en las diez, sin recalcular? Entonces es más: un 10 %, un 20 %, un 50 % y, arriesgando el 10 %, el 100 %. La cuenta entera.</p>
 
-<div class="prose-dato">
-  <span class="prose-dato-cifra">2 %</span>
-  <span class="prose-dato-texto">El límite a partir del cual tu Diario de Trading marca una operación como agresiva. El hito «Disciplina de riesgo» cuenta cuántas operaciones seguidas haces sin pasarlo.</span>
+<p>Y volver cuesta más que caer. Tras perder un 9,6 % hay que ganar un 10,6 % para quedar como al principio. Tras un 40,1 %, un 67 %. Tras un 65,1 %, casi un 187 %. A esa caída desde el máximo se la llama <a href="/glosario/drawdown">drawdown</a>, y cuanto más honda es, más ganas dan de empatar, como viste en el módulo 2.</p>
+
+<p>El 1 % no sale de un estudio: es una elección prudente y fácil de calcular. Lo que importa es que sea pequeño y fijo. <strong>Nunca sube por una racha ni por un presentimiento.</strong> Solo puede bajar, y solo por una regla escrita de antemano. Esas reglas las escribes en el módulo 5.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> subir el riesgo «solo esta vez», porque la operación se ve clarísima. Si Sergio pone un 5 % y falla, pierde 200 euros: lo mismo que cinco operaciones normales falladas. Y lo clara que se vea no la hace más probable; suele medir cuánto le apetece entrar.</div>
 </div>
 
-<h2>La regulación piensa igual</h2>
-
-<p>No es casualidad que la ESMA, cuando intervino los CFD en 2018, limitara el apalancamiento para minoristas e impidiera que nadie pudiera perder más de lo depositado. Los supervisores llegaron a la misma conclusión por otro camino: <strong>limitar cuánto puedes perder es lo que más protege al inversor de sí mismo</strong>.</p>
+<div class="prose-ejercicio">
+<h2>Ejercicio: calcula tu próxima operación</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> el saldo de tu cuenta y un gráfico. Si no operas, usa la cuenta de Sergio: 4.000 euros, un 1 % de riesgo, entrada en 80 y stop en 75. No hace falta abrir ninguna operación.</p>
+<ol class="prose-pasos">
+  <li><strong>Calcula tu 1R</strong> en euros: saldo por porcentaje.</li>
+  <li><strong>Mide la distancia</strong> entre la entrada y el stop, y divide tu 1R entre ella.</li>
+  <li><strong>Multiplica</strong> las unidades por el precio. ¿La posición, sumada a lo que tengas abierto, cabe en tu cuenta? Si no, compra menos hasta que quepa.</li>
+  <li><strong>Pon un salto.</strong> Calcula cuánto perderías si el precio cayera al doble de distancia que tu stop.</li>
+  <li><strong>Repasa</strong> los tres primeros pasos con la calculadora de arriba.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> tu tamaño calculado y lo que te costaría un mal día. Con los datos de Sergio está bien si te salen 8 unidades, 640 euros de posición y 80 euros perdidos en el salto a 70. Guarda tu porcentaje: lo escribes en la lección siguiente.</p>
+</div>
 
 <div data-bloque="pregunta"><script type="application/json">
 {
-  "enunciado": "Tienes 4.000 € y arriesgas el 1 % por operación. Tu entrada es 20 y tu stop, 19. ¿Cuántas unidades compras?",
+  "enunciado": "Repite la cuenta con otros datos: cuenta de 2.500 €, riesgo del 1 %, entrada en 10 y stop en 9,50. ¿Cuánto compras?",
   "opciones": [
-    "200 unidades, con todo tu capital",
-    "40 unidades: 40 € de riesgo entre 1 de distancia al stop",
-    "4 unidades, el 1 % de 400",
-    "Las que te permita el apalancamiento máximo"
+    "250 unidades, que cuestan 2.500 €",
+    "25 unidades, que cuestan 250 €",
+    "50 unidades, que cuestan 500 €",
+    "5 unidades, que cuestan 50 €"
   ],
-  "correcta": 1,
-  "explicacion": "1R = 1 % de 4.000 = 40 €. La distancia al stop es 1. 40 / 1 = 40 unidades, que valen 800 €. Si salta el stop pierdes 40 €, justo lo planeado."
+  "correcta": 2,
+  "explicacion": "1R = 25 €. La distancia es 0,50. 25 ÷ 0,50 = 50 unidades, a 10 € cada una. Quien responde 25 ha dividido entre 1, y quien responde 250 ha gastado toda la cuenta."
 }
 </script></div>
 
-<h2>Ejercicio del módulo, segunda parte</h2>
-
-<p>Fija tu porcentaje de riesgo por operación, escríbelo en la nota del día en tu Diario y no lo cambies durante las 20 operaciones del ejercicio. Asegúrate de tener definido tu capital inicial en el Diario: sin él, el Diario no puede calcular qué porcentaje arriesgas ni contar el hito «Disciplina de riesgo». Objetivo: que <strong>ninguna</strong> de las 20 pase del 2 %.</p>
-
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> primero decides cuánto puedes perder (1R, un pequeño porcentaje de la cuenta), después dónde va el stop, y el tamaño sale solo. Arriesgar poco hace que ninguna racha te arruine y que ninguna pérdida te descontrole.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> decide cuánto aceptas perder, pon el stop donde tu idea deja de valer y divide: el tamaño sale solo. Un riesgo pequeño y fijo abarata tus errores, pero no los elimina, y un salto del precio puede romper el 1 %. Lo que tienes abierto no pasa del dinero de tu cuenta. El porcentaje nunca sube por ganas.</div>
 </div>

@@ -1,197 +1,282 @@
 [
   {
-    "clave": "bd-m2-01",
+    "clave": "bd2-m2-01",
     "leccion": "la-volatilidad-de-bitcoin-en-numeros",
-    "enunciado": "¿Qué mide la volatilidad de un activo?",
+    "tipo": "recordar",
+    "enunciado": "¿Qué te dice la volatilidad de un activo?",
     "opciones": [
-      "El número de personas que lo compran",
-      "La probabilidad de que quiebre",
-      "Cuánto se mueve su precio, hacia arriba y hacia abajo",
-      "Cuánto ha subido en el último año"
-    ],
-    "correcta": 2,
-    "explicacion": "No dice hacia dónde va el precio, sino cómo de brusco es el camino."
-  },
-  {
-    "clave": "bd-m2-02",
-    "leccion": "la-volatilidad-de-bitcoin-en-numeros",
-    "enunciado": "Según el recuento de Grayscale Research, ¿cuántas veces ha caído bitcoin un 10 % o más desde 2010?",
-    "opciones": [
-      "Unas 500",
-      "Cuatro",
-      "Unas 5",
-      "Unas 50"
-    ],
-    "correcta": 3,
-    "explicacion": "Unas cincuenta, con una caída media del 30 %. De media, tres veces al año."
-  },
-  {
-    "clave": "bd-m2-03",
-    "leccion": "la-volatilidad-de-bitcoin-en-numeros",
-    "enunciado": "¿Cuál ha sido la caída media de bitcoin en los episodios en que bajó al menos un 10 %?",
-    "opciones": [
-      "Un 30 %",
-      "Un 10 %",
-      "Un 5 %",
-      "Un 80 %"
+      "Cómo de bruscos son los movimientos de su precio",
+      "Cuánto va a subir su precio en los próximos años",
+      "Qué probabilidad hay de que su precio llegue a cero",
+      "Cuánta gente lo ha comprado durante el último mes"
     ],
     "correcta": 0,
-    "explicacion": "Es el dato que conviene tener presente: lo normal, no lo excepcional, es ver un 30 % menos en algún momento."
+    "explicacion": "Mide cuánto se mueve el precio, hacia arriba y hacia abajo. No dice en qué dirección irá."
   },
   {
-    "clave": "bd-m2-04",
+    "clave": "bd2-m2-02",
     "leccion": "la-volatilidad-de-bitcoin-en-numeros",
-    "enunciado": "Tu posición cae un 30 %. ¿Cuánto tiene que subir desde ahí para volver al valor inicial?",
+    "tipo": "aplicar",
+    "enunciado": "Un activo cierra a 40.000 euros y semanas después a 26.000. ¿Cuánto ha caído?",
     "opciones": [
-      "Un 70 %",
-      "Alrededor de un 43 %",
-      "Un 30 %",
-      "Un 15 %"
+      "Un 14 %",
+      "Un 54 %",
+      "Un 35 %",
+      "Un 65 %"
+    ],
+    "correcta": 2,
+    "explicacion": "26.000 ÷ 40.000 = 0,65: queda el 65 %, así que ha caído un 35 %. El 54 % es lo que tendría que subir para volver."
+  },
+  {
+    "clave": "bd2-m2-03",
+    "leccion": "la-volatilidad-de-bitcoin-en-numeros",
+    "tipo": "aplicar",
+    "enunciado": "Tu saldo pasa de 600 a 450 euros, un 25 % menos. ¿Cuánto tiene que subir desde ahí para volver a 600?",
+    "opciones": [
+      "Un 25 %",
+      "Un 33 %",
+      "Un 50 %",
+      "Un 75 %"
     ],
     "correcta": 1,
-    "explicacion": "Si 100 pasa a 70, volver a 100 exige subir 30 sobre 70: un 43 %. Las caídas y las subidas no son simétricas."
+    "explicacion": "Faltan 150 euros y quedan 450: 150 ÷ 450 = 0,33. La subida se calcula sobre lo que queda, que es menos de lo que había."
   },
   {
-    "clave": "bd-m2-05",
+    "clave": "bd2-m2-04",
     "leccion": "la-volatilidad-de-bitcoin-en-numeros",
-    "enunciado": "¿Cuándo se producen las caídas del 25 % que describe el recuento de Grayscale?",
+    "tipo": "caso",
+    "enunciado": "Marcos tenía 2.000 euros. Cayeron un 40 % y luego subieron un 40 %. Dice que está como al principio. ¿Cuánto tiene?",
     "opciones": [
-      "Solo durante las grandes crisis",
-      "Solo cuando bitcoin deja de negociarse",
-      "También dentro de las fases en que el precio sube",
-      "Únicamente el año posterior a un halving"
-    ],
-    "correcta": 2,
-    "explicacion": "Son las caídas de una fase alcista: un 25 % de media, durante dos o tres meses."
-  },
-  {
-    "clave": "bd-m2-06",
-    "leccion": "la-volatilidad-de-bitcoin-en-numeros",
-    "enunciado": "¿Por qué la volatilidad de bitcoin hace perder dinero a tanta gente?",
-    "opciones": [
-      "Porque las plataformas cobran más cuando cae",
-      "Porque cada caída destruye monedas",
-      "Porque la red se detiene en las caídas",
-      "Porque les empuja a vender tras una caída que no esperaban"
+      "2.000 euros: las dos variaciones se compensan entre sí",
+      "1.200 euros: la subida del 40 % no llega a notarse nada",
+      "2.320 euros: la subida ha pesado más que la caída previa",
+      "1.680 euros: aún le faltan 320 para volver a los 2.000"
     ],
     "correcta": 3,
-    "explicacion": "La pérdida se hace real al vender. La volatilidad no quita el dinero: empuja a que te lo quites tú."
+    "explicacion": "2.000 menos un 40 % son 1.200. Un 40 % de 1.200 son 480: en total, 1.680. Para volver a 2.000 necesitaba subir un 67 %."
   },
   {
-    "clave": "bd-m2-07",
-    "leccion": "las-grandes-caidas-de-bitcoin",
-    "enunciado": "¿Cuántas grandes caídas, de más del 75 %, ha tenido bitcoin?",
+    "clave": "bd2-m2-05",
+    "leccion": "la-volatilidad-de-bitcoin-en-numeros",
+    "tipo": "caso",
+    "enunciado": "Un vídeo cuenta 40 caídas de bitcoin en un periodo y un artículo cuenta 90 en el mismo. ¿Qué compruebas primero?",
     "opciones": [
-      "Cuatro",
-      "Más de veinte",
-      "Ninguna",
-      "Una"
+      "La regla con la que cada uno empieza y termina una caída",
+      "Cuál de los dos es más reciente, porque ese será el bueno",
+      "Si alguno usa euros, ya que en euros nunca salen las cuentas",
+      "Quién tiene más seguidores, porque habrá recibido más críticas"
     ],
     "correcta": 0,
-    "explicacion": "Tras los máximos de 2011, 2013, 2017 y 2021, con caídas de entre un 77 % y más de un 90 %."
+    "explicacion": "El número depende de cuánto tiene que bajar para contar y cuánto rebotar para darla por terminada. Con reglas distintas, los dos pueden estar bien hechos."
   },
   {
-    "clave": "bd-m2-08",
-    "leccion": "las-grandes-caidas-de-bitcoin",
-    "enunciado": "Alguien puso 1.000 € en el máximo de noviembre de 2021. ¿Cuánto valía su posición, aproximadamente, en el peor momento de la caída?",
+    "clave": "bd2-m2-06",
+    "leccion": "la-volatilidad-de-bitcoin-en-numeros",
+    "tipo": "caso",
+    "enunciado": "Elena ve su saldo un 30 % más bajo que hace dos meses y cree que ha pasado algo nunca visto. ¿Qué dicen los datos?",
     "opciones": [
-      "Unos 900 €",
-      "Unos 230 €",
-      "Unos 500 €",
-      "Unos 770 €"
+      "Que solo ha pasado cuatro veces en toda su historia",
+      "Que ocurre todas las semanas y no merece atención",
+      "Que solo pasa cuando una gran plataforma ha quebrado",
+      "Que eso ha ocurrido, de media, una o dos veces al año"
+    ],
+    "correcta": 3,
+    "explicacion": "Entre 2017 y 2026, bitcoin cayó un 30 % o más una o dos veces al año de media. Lo que ha pasado pocas veces son las caídas de más del 75 %."
+  },
+  {
+    "clave": "bd2-m2-07",
+    "leccion": "la-volatilidad-de-bitcoin-en-numeros",
+    "tipo": "aplicar",
+    "enunciado": "Con la regla del 10 %, el precio más alto es 80.000 y el más bajo, 68.000. Después pasa, en este orden, por 70.000, 72.000, 75.000 y 80.000. ¿Con cuál se da por terminada la caída?",
+    "opciones": [
+      "Con 70.000, porque deja de bajar y empieza a recuperarse",
+      "Con 75.000, porque ya rebota un 10 % desde el más bajo",
+      "Con 72.000, porque es el 90 % del precio más alto que hubo",
+      "Con 80.000, porque hay que volver al punto exacto de partida"
     ],
     "correcta": 1,
-    "explicacion": "La caída fue de alrededor del 77 %. Y fue la menor de las cuatro."
+    "explicacion": "Termina con el primer precio que rebota un 10 % desde el mínimo: 68.000 × 1,1 = 74.800. El primero que lo cumple es 75.000; con 72.000, el rebote es de un 6 %, y al llegar a 80.000 ya había terminado."
   },
   {
-    "clave": "bd-m2-09",
+    "clave": "bd2-m2-08",
     "leccion": "las-grandes-caidas-de-bitcoin",
-    "enunciado": "¿Cuánto tardó bitcoin en volver a superar sus máximos de 2013, 2017 y 2021?",
+    "tipo": "recordar",
+    "enunciado": "A 27 de diciembre de 2026, ¿cuántas veces ha caído bitcoin más de un 75 % desde un máximo?",
     "opciones": [
-      "Más de diez años",
-      "Entre tres y seis meses",
-      "Entre dos y algo más de tres años",
-      "Unas pocas semanas"
-    ],
-    "correcta": 2,
-    "explicacion": "Algo más de tres años, tres años y unos dos años y cuatro meses, respectivamente."
-  },
-  {
-    "clave": "bd-m2-10",
-    "leccion": "las-grandes-caidas-de-bitcoin",
-    "enunciado": "¿Por qué el argumento «siempre se ha recuperado» no garantiza nada?",
-    "opciones": [
-      "Porque las recuperaciones fueron manipuladas",
-      "Porque en realidad nunca se ha recuperado",
-      "Porque solo se recuperó una vez",
-      "Porque cuatro casos son una muestra pequeña y nadie sabía, en el mínimo, que volvería"
-    ],
-    "correcta": 3,
-    "explicacion": "Las recuperaciones dicen de qué ha sido capaz, no qué ocurrirá. Otras monedas que cayeron lo mismo no volvieron."
-  },
-  {
-    "clave": "bd-m2-11",
-    "leccion": "las-grandes-caidas-de-bitcoin",
-    "enunciado": "Dos personas invierten lo mismo: una, todo en el máximo; otra, repartido durante la caída posterior. ¿Quién vuelve antes a positivo?",
-    "opciones": [
-      "La segunda: su precio medio queda muy por debajo del máximo",
-      "La primera: compró antes",
-      "Las dos el mismo día",
-      "Ninguna puede volver a positivo"
+      "Cuatro, y la caída que empezó en 2025 no llega a esa cifra",
+      "Una sola, la de 2011, cuando casi nadie conocía bitcoin",
+      "Cinco, contando la que empezó en 2025, que ha sido la mayor",
+      "Diez, a razón de una por cada año de bitcoin desde el inicio"
     ],
     "correcta": 0,
-    "explicacion": "Quien reparte vuelve a positivo cuando el precio supera su media, no cuando supera la cima."
+    "explicacion": "Son las que empezaron en 2011, 2013, 2017 y 2021. La que empezó en octubre de 2025 es del 68 %, por ahora."
   },
   {
-    "clave": "bd-m2-12",
-    "leccion": "ciclos-halving-y-modelos-que-fallan",
-    "enunciado": "¿En cuántas observaciones se apoya la idea del «ciclo de cuatro años» de bitcoin?",
+    "clave": "bd2-m2-09",
+    "leccion": "las-grandes-caidas-de-bitcoin",
+    "tipo": "recordar",
+    "enunciado": "¿Qué es un «drawdown»?",
     "opciones": [
-      "En ninguna: es una regla del programa",
-      "En cuatro halvings",
-      "En un siglo de datos",
-      "En cuarenta ciclos"
+      "El tiempo que tarda el precio en volver a su máximo anterior",
+      "La comisión que cobra la plataforma cuando vendes perdiendo",
+      "La caída desde un máximo hasta el punto más bajo posterior",
+      "La subida que hace falta para recuperar lo que se ha perdido"
+    ],
+    "correcta": 2,
+    "explicacion": "Mide el tamaño de la caída, no su duración. El tiempo de caer y el tiempo de volver se cuentan aparte."
+  },
+  {
+    "clave": "bd2-m2-10",
+    "leccion": "las-grandes-caidas-de-bitcoin",
+    "tipo": "aplicar",
+    "enunciado": "Un activo hace máximo en marzo de 2020, mínimo en enero de 2021 y supera aquel máximo en julio de 2022. ¿Cuánto tardó en caer y cuánto en volver?",
+    "opciones": [
+      "Dieciocho meses en caer y diez en volver",
+      "Diez meses en caer y dieciocho en volver",
+      "Veintiocho meses en caer y ninguno en volver",
+      "Diez meses en caer y veintiocho en volver"
     ],
     "correcta": 1,
-    "explicacion": "2012, 2016, 2020 y 2024. Con cuatro casos, y todos distintos, no se puede deducir una ley."
+    "explicacion": "De marzo de 2020 a enero de 2021 van diez meses. De enero de 2021 a julio de 2022, dieciocho. Los veintiocho son la suma de los dos tiempos."
   },
   {
-    "clave": "bd-m2-13",
-    "leccion": "ciclos-halving-y-modelos-que-fallan",
-    "enunciado": "¿Qué opinaba Grayscale Research, en diciembre de 2025, sobre la tesis del ciclo de cuatro años?",
+    "clave": "bd2-m2-11",
+    "leccion": "las-grandes-caidas-de-bitcoin",
+    "tipo": "aplicar",
+    "enunciado": "Marcos puso 3.000 euros en un activo que después cae un 78 % desde ese precio. ¿Cuánto le queda en el peor momento?",
     "opciones": [
-      "Que solo falla si no hay halving",
-      "Que permite predecir el mes del próximo máximo",
-      "Que cree que resultará incorrecta",
-      "Que es una ley que se cumple siempre"
-    ],
-    "correcta": 2,
-    "explicacion": "Argumentaba que no hubo una subida parabólica y que la estructura del mercado ha cambiado."
-  },
-  {
-    "clave": "bd-m2-14",
-    "leccion": "ciclos-halving-y-modelos-que-fallan",
-    "enunciado": "¿Cuál es un defecto común de los modelos que predicen el precio de bitcoin?",
-    "opciones": [
-      "Están prohibidos por los supervisores",
-      "Usan demasiados datos de demanda",
-      "Nunca han coincidido con el pasado",
-      "Se ajustan a los datos pasados y solo miran la oferta, no la demanda"
+      "780 euros",
+      "2.340 euros",
+      "2.220 euros",
+      "660 euros"
     ],
     "correcta": 3,
-    "explicacion": "Cualquier curva puede pasar por puntos ya conocidos. La demanda depende de cosas que ningún modelo captura."
+    "explicacion": "Queda el 22 %: 3.000 × 0,22 = 660 euros. Los 2.340 son lo que ha perdido."
   },
   {
-    "clave": "bd-m2-15",
-    "leccion": "ciclos-halving-y-modelos-que-fallan",
-    "enunciado": "Aceptas que no puedes predecir el precio. ¿Qué plan encaja con eso?",
+    "clave": "bd2-m2-12",
+    "leccion": "las-grandes-caidas-de-bitcoin",
+    "tipo": "caso",
+    "enunciado": "Un activo cae un 60 %, sube un 45 % en tres meses y un amigo te dice: «Se acabó la caída, entra ya». ¿Qué le contestas?",
     "opciones": [
-      "Uno cuyo resultado no dependa de acertar el momento, como aportar una cantidad fija",
-      "Seguir el modelo que más haya acertado hasta ahora",
-      "Esperar al mínimo exacto para entrar de golpe",
-      "Comprar cuando el ciclo diga que toca"
+      "Que tiene razón, porque ninguna caída rebota más de un 40 %",
+      "Que espere al 60 %, que es lo que falta para haberlo recuperado",
+      "Que un rebote así también se puede dar a mitad de una caída",
+      "Que tiene razón si el rebote ha durado tres meses completos"
+    ],
+    "correcta": 2,
+    "explicacion": "En 2026 bitcoin subió casi un 50 % entre junio y octubre, y en diciembre marcó un mínimo más bajo. Un rebote no avisa de si es el último. Y tras un −60 % hace falta un +150 % para recuperarse."
+  },
+  {
+    "clave": "bd2-m2-13",
+    "leccion": "las-grandes-caidas-de-bitcoin",
+    "tipo": "caso",
+    "enunciado": "Elena lee: «Bitcoin siempre ha vuelto a su máximo, así que en dos años recuperas seguro». ¿Qué le falta a esa frase?",
+    "opciones": [
+      "Decir que son pocos casos y que alguno tardó más de tres años",
+      "Decir que en realidad ninguna de esas caídas llegó a recuperarse",
+      "Decir que solo se recupera quien compró en el mínimo exacto",
+      "Decir que el plazo correcto es de un año, contado desde el mínimo"
     ],
     "correcta": 0,
-    "explicacion": "Si no se puede adivinar, lo sensato es no necesitarlo."
+    "explicacion": "Cuatro recuperaciones no garantizan la siguiente. Y volver al máximo llevó desde veinte meses hasta algo más de tres años."
+  },
+  {
+    "clave": "bd2-m2-14",
+    "leccion": "las-grandes-caidas-de-bitcoin",
+    "tipo": "caso",
+    "enunciado": "Marcos mira un gráfico de quince años y dice que él habría aguantado todas las caídas sin inmutarse. ¿Qué está pasando por alto?",
+    "opciones": [
+      "Que el gráfico está en dólares y él habría comprado en euros",
+      "Que en aquellos años no se podía vender durante una caída",
+      "Que las caídas antiguas fueron más pequeñas que las recientes",
+      "Que quien vivía cada caída no sabía cómo iba a terminar aquello"
+    ],
+    "correcta": 3,
+    "explicacion": "Él ve el final de la película. En el mínimo nadie sabía que lo era. Y las caídas antiguas fueron mayores, no menores: la de 2011 llegó al 93 %."
+  },
+  {
+    "clave": "bd2-m2-15",
+    "leccion": "ciclos-halving-y-modelos-que-fallan",
+    "tipo": "recordar",
+    "enunciado": "¿Qué dice el relato del «ciclo de cuatro años»?",
+    "opciones": [
+      "Que cada cuatro años se crean el doble de bitcoins que antes",
+      "Que el precio se multiplica por cuatro después de cada caída",
+      "Que tras cada halving el precio sube, hace un máximo y cae",
+      "Que bitcoin solo se puede vender con ganancias cada cuatro años"
+    ],
+    "correcta": 2,
+    "explicacion": "Encaja bastante con lo ocurrido. En el halving los bitcoins nuevos por bloque bajan a la mitad; no se doblan."
+  },
+  {
+    "clave": "bd2-m2-16",
+    "leccion": "ciclos-halving-y-modelos-que-fallan",
+    "tipo": "recordar",
+    "enunciado": "¿Cuándo llegó el máximo de 2025, contando desde el halving de abril de 2024?",
+    "opciones": [
+      "Unos 6 meses después",
+      "Unos 17,5 meses después",
+      "Unos 48 meses después",
+      "Unos 30 meses después"
+    ],
+    "correcta": 1,
+    "explicacion": "Fue en octubre de 2025. El plazo se parece al de los dos ciclos anteriores, de 17 y 18 meses, y aun así son muy pocos casos para llamarlo ley."
+  },
+  {
+    "clave": "bd2-m2-17",
+    "leccion": "ciclos-halving-y-modelos-que-fallan",
+    "tipo": "caso",
+    "enunciado": "Marcos quiere poner todos sus ahorros en una fecha que ha calculado con el ciclo: «Ha funcionado siempre». ¿Cuál es el mejor consejo?",
+    "opciones": [
+      "Que espere al próximo halving, que es la fecha más segura",
+      "Que no apueste sus ahorros a un patrón con tan pocos casos",
+      "Que pida la fecha a dos expertos y se quede con la media",
+      "Que lo haga, porque el máximo de 2025 confirmó el patrón"
+    ],
+    "correcta": 1,
+    "explicacion": "El último caso encaja, pero cuatro halvings no permiten distinguir una regla de una coincidencia. Una fecha calculada con ellos sigue siendo una apuesta."
+  },
+  {
+    "clave": "bd2-m2-18",
+    "leccion": "ciclos-halving-y-modelos-que-fallan",
+    "tipo": "aplicar",
+    "enunciado": "Una fórmula dice que el precio se triplica tras cada halving. En el último era de 50.000 y el máximo fue de 90.000. ¿Cómo ha quedado la fórmula?",
+    "opciones": [
+      "Ha acertado: el precio subió, que es lo que anunciaba",
+      "Ha acertado a medias: anunciaba 100.000 y faltaron 10.000",
+      "Aún no se sabe: hay que esperar al siguiente halving",
+      "Ha fallado: anunciaba 150.000 y solo llegó al 60 % de eso"
+    ],
+    "correcta": 3,
+    "explicacion": "50.000 × 3 = 150.000, y 90.000 es el 60 % de esa cifra. Que el precio subiera no salva a una fórmula que daba un número concreto."
+  },
+  {
+    "clave": "bd2-m2-19",
+    "leccion": "ciclos-halving-y-modelos-que-fallan",
+    "tipo": "caso",
+    "enunciado": "Una empresa que vende productos de bitcoin publica que el año que viene habrá nuevos máximos. ¿Cómo lo lees?",
+    "opciones": [
+      "Como un dato, porque una empresa así maneja más información",
+      "Como una garantía, porque de lo contrario no lo publicaría",
+      "Como una opinión de alguien a quien le interesa que suba",
+      "Como una señal de que el precio va a caer justo ese año"
+    ],
+    "correcta": 2,
+    "explicacion": "Una previsión no es un dato, venga de quien venga. En diciembre de 2025, Grayscale veía posibles nuevos máximos en 2026, y a 27 de diciembre de ese año no habían llegado."
+  },
+  {
+    "clave": "bd2-m2-20",
+    "leccion": "ciclos-halving-y-modelos-que-fallan",
+    "tipo": "caso",
+    "enunciado": "Elena escribe qué hará si lo suyo vale la mitad. ¿Cuál de estas frases le sirve para su plan?",
+    "opciones": [
+      "«Ese día no vendo ni compro de más, y dejo el móvil»",
+      "«Aguanto, porque a los dos años siempre se ha recuperado»",
+      "«Compro más, porque después de caer tanto toca que suba»",
+      "«Vendo cuando un modelo fiable me diga que va a seguir cayendo»"
+    ],
+    "correcta": 0,
+    "explicacion": "Nombra un gesto que depende de Elena y no de lo que hará el precio. Las otras se apoyan en un pronóstico: que se recupera, que toca subir o que un modelo acertará."
   }
 ]

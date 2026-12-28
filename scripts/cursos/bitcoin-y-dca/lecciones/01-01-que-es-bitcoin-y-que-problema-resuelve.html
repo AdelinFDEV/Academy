@@ -1,23 +1,51 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>Bitcoin es dinero que se envía por internet de una persona a otra sin pasar por un banco. La idea se publicó en 2008 y resolvía un problema concreto: cómo evitar que un dinero digital se gaste dos veces sin que nadie central lleve la cuenta. Aquí ves qué problema era, cómo se resuelve con una red de ordenadores que se vigilan entre sí, y qué significa eso para ti: lo bueno y lo que exige a cambio.</p>
+  <p>Bitcoin es dinero digital que se envía de una persona a otra sin que un banco lleve la cuenta. La cuenta la llevan miles de ordenadores, cada uno con una copia de la misma lista, y por eso nadie puede gastar dos veces lo mismo. A cambio, los errores no se deshacen. Aquí lo ves con un envío, conoces a Candela y a Rubén, y descubres qué tendrás escrito al terminar.</p>
 </div>
 
-<h2>Una idea de nueve páginas</h2>
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "diagnostico": true,
+  "titulo": "¿Verdadero o falso? Contesta lo que crees hoy",
+  "afirmaciones": [
+    { "texto": "Hace falta comprar un bitcoin entero", "verdadero": false, "explicacion": "Cada bitcoin se divide en cien millones de partes, así que se puede comprar una fracción por unos pocos euros. Lo ves en la lección siguiente." },
+    { "texto": "Bitcoin ha caído más de un 75 % varias veces", "verdadero": true, "explicacion": "Ha pasado cuatro veces desde 2011. Las verás en el módulo 2, junto a la caída que empezó en octubre de 2025." },
+    { "texto": "Si compras cada mes, a la larga no puedes perder", "verdadero": false, "explicacion": "Comprar cada mes reparte el precio de entrada, pero no evita las pérdidas. Lo comprobarás con compras reales en el módulo 3." },
+    { "texto": "El límite de 21 millones hace que el precio tenga que subir", "verdadero": false, "explicacion": "El límite dice cuántos bitcoins puede haber, no cuánta gente querrá comprarlos. Lo ves en la lección siguiente." },
+    { "texto": "Mis bitcoins en una plataforma dependen de que esa empresa cumpla", "verdadero": true, "explicacion": "Mientras están allí, los guarda ella. En el módulo 5 verás qué les pasó a los clientes de dos empresas que quebraron." }
+  ]
+}
+</script></div>
 
-<p>El 31 de octubre de 2008, alguien que firmaba como Satoshi Nakamoto publicó un documento de nueve páginas titulado «Bitcoin: un sistema de dinero electrónico entre pares». Nadie sabe con certeza quién era, o quiénes. El documento empieza con una frase que resume todo lo demás: una versión de dinero electrónico puramente entre pares permitiría enviar pagos en línea directamente de una parte a otra, sin pasar por una institución financiera.</p>
+<h2>Candela compra cada mes y no sabe qué compra</h2>
 
-<p>La red empezó a funcionar en enero de 2009. Desde entonces no ha dejado de hacerlo, sin una empresa detrás, sin oficina y sin nadie al mando. Eso es <a href="/glosario/bitcoin">bitcoin</a>: un programa que ejecutan miles de ordenadores en todo el mundo, y la moneda que ese programa crea y contabiliza.</p>
+<p>Candela pone 75 € en bitcoin el día 2 de cada mes. Empezó en octubre de 2025 porque se lo dijo un compañero. Una amiga le pregunta qué es exactamente lo que tiene, y no sabe contestar.</p>
 
-<div class="prose-callout prose-callout--info">
-  <div class="prose-callout-body">Se suele escribir Bitcoin, con mayúscula, para hablar de la red, y bitcoin, con minúscula, para la moneda. En el día a día se usa todo mezclado. Su símbolo es BTC.</div>
-</div>
+<p>Rubén, su compañero, siguió la misma regla, pero empezó cuatro años antes. Así les va a los dos:</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>A 27 de diciembre de 2026</th><th>Candela</th><th>Rubén</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Primera compra</td><td>2 de octubre de 2025</td><td>2 de noviembre de 2021</td></tr>
+    <tr><td>Compras de 75 €</td><td>15</td><td>36, hasta octubre de 2024</td></tr>
+    <tr><td>Dinero puesto</td><td>1.125 €</td><td>2.700 €</td></tr>
+    <tr><td>Lo que vale</td><td>771,04 €</td><td>4.057,40 €</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Misma regla, distinta fecha, distinto resultado.</strong> Por qué ocurre, y qué puedes decidir tú, es de lo que va este curso.</p>
+
+<p>Los dos son inventados. Los precios son reales: el cierre de cada día en Bitstamp, una plataforma de compraventa. Bitcoin no cierra como una bolsa: llamamos <strong>cierre</strong> al último precio del día, a medianoche en hora universal. Su plataforma cobra un 1 % por compra, ya descontado.</p>
 
 <h2>El problema: copiar es gratis</h2>
 
-<p>Todo lo digital se puede copiar. Una foto, una canción, un documento: enviarlos no hace que tú dejes de tenerlos. Con el dinero eso es un desastre. Si un euro digital fuera un archivo, podrías enviárselo a una persona y, con el mismo archivo, a otra. A esto se le llama <strong>el problema del doble gasto</strong>.</p>
+<p>Todo lo digital se puede copiar. Si envías una foto, tú la sigues teniendo. Con el dinero, eso sería un desastre: si un billete de 50 € fuera un archivo, podrías mandárselo a una persona y, después, el mismo archivo a otra. A eso se le llama <strong>el problema del doble gasto</strong>.</p>
 
-<p>La solución de siempre es un intermediario. Tu banco lleva una lista de cuánto tiene cada cliente. Cuando pagas, resta de tu línea y suma a la de otro. No puedes gastar dos veces el mismo dinero porque el banco lleva la cuenta y no te deja. Funciona bien, pero tiene un precio: <strong>dependes de ese intermediario</strong>. Puede cobrarte, tardar, equivocarse, bloquear tu cuenta o, en los casos extremos, quebrar.</p>
+<p>La solución de siempre es un intermediario. Tu banco tiene una lista con lo que hay en cada cuenta. Cuando pagas 50 €, los resta de tu línea y los suma en la de otro. Funciona, pero dependes de él.</p>
+
+<p>El 31 de octubre de 2008, alguien que firmaba como Satoshi Nakamoto publicó un documento de nueve páginas con otra idea: enviar dinero por internet sin pasar por una entidad financiera. La red arrancó en enero de 2009. Eso es <a href="/glosario/bitcoin">bitcoin</a>. Ninguna de las dos formas es mejor en todo:</p>
 
 <div class="prose-vs">
   <div class="prose-vs-lado prose-vs-lado--a">
@@ -34,7 +62,7 @@
     <p class="prose-vs-title">Sin intermediario</p>
     <p class="prose-vs-sub">La cuenta la lleva una red</p>
     <ul>
-      <li data-tono="favor">Nadie puede impedirte enviar</li>
+      <li data-tono="favor">Con tus propias claves, nadie puede congelar tus bitcoins</li>
       <li data-tono="favor">Las reglas no dependen de una empresa</li>
       <li data-tono="contra">Un envío equivocado no tiene vuelta atrás</li>
       <li data-tono="contra">Si pierdes tus claves, nadie te las devuelve</li>
@@ -42,85 +70,68 @@
   </div>
 </div>
 
-<h2>La solución: una lista que tiene todo el mundo</h2>
+<h2>La solución: una lista que tienen miles de ordenadores</h2>
 
-<p>La propuesta de 2008 fue quitar al intermediario sin quitar la lista. En lugar de un banco con un libro de cuentas privado, hay <strong>un libro público del que miles de ordenadores guardan una copia idéntica</strong>. Ese libro es la <a href="/glosario/blockchain">blockchain</a>: una cadena de bloques, cada uno con un puñado de operaciones, enlazados de forma que cambiar uno antiguo obligaría a rehacer todos los posteriores.</p>
-
-<p>Cuando alguien envía bitcoins, lo anuncia a la red. Los ordenadores comprueban que tiene esas monedas y que no las ha gastado ya, y la operación entra en el siguiente bloque. Como todos tienen el libro entero, nadie puede colar un doble gasto: los demás lo verían.</p>
+<p>Bitcoin quita al banco, pero no la lista. La lista es pública, pero no lleva nombres: solo códigos. La guardan miles de ordenadores conectados entre sí, más de 20.000 a finales de 2026, según el recuento de la web Bitnodes. Se escribe por páginas, los bloques, y cada una lleva un código que resume la anterior: si alguien cambia una vieja, deja de cuadrar. Por eso se llama <a href="/glosario/blockchain">blockchain</a>, cadena de bloques. Así viajaría un envío de Rubén a Candela de 0,001 bitcoins, unos 46 € el 27 de diciembre de 2026:</p>
 
 <ol class="prose-pasos">
-  <li><strong>Anuncias el envío.</strong> Lo firmas con tu <a href="/glosario/clave-privada">clave privada</a>, que demuestra que las monedas son tuyas sin revelar la clave.</li>
-  <li><strong>La red lo comprueba.</strong> Miles de ordenadores verifican que esas monedas existen y no se han gastado.</li>
-  <li><strong>Entra en un bloque.</strong> Un bloque nuevo se añade a la cadena aproximadamente cada diez minutos.</li>
-  <li><strong>Queda escrito.</strong> Cada bloque posterior lo entierra un poco más y lo hace más difícil de alterar.</li>
+  <li><strong>Rubén escribe la dirección de Candela y firma el envío.</strong> La <strong>dirección</strong> es el código largo que dice adónde van, como un número de cuenta. Firma con su <a href="/glosario/clave-privada">clave privada</a>, un número secreto que demuestra que esos bitcoins son suyos. La clave no se enseña a nadie.</li>
+  <li><strong>Lo anuncia a la red.</strong> El mensaje pasa de un ordenador a otro.</li>
+  <li><strong>La red lo comprueba.</strong> Cada ordenador mira en su copia que esos bitcoins existen y que Rubén no los ha gastado ya.</li>
+  <li><strong>Entra en un bloque.</strong> Se añade uno nuevo cada diez minutos, de media.</li>
+  <li><strong>Queda debajo de otros.</strong> Cuantos más bloques se añaden después, más difícil es cambiarlo.</li>
 </ol>
 
-<h2>Quién añade los bloques, y por qué lo hace</h2>
+<p>Si Rubén intentara mandar esos mismos bitcoins también a otra persona, la red aceptaría solo uno de los dos envíos. No hace falta que nadie se fíe de él: basta con mirarla.</p>
 
-<p>Falta una pieza: quién decide qué bloque es el siguiente. Si cualquiera pudiera añadir bloques sin coste, alguien con muchos ordenadores podría reescribir la historia a su favor.</p>
+<h2>Quién escribe la página siguiente</h2>
 
-<p>La respuesta se llama <a href="/glosario/prueba-de-trabajo">prueba de trabajo</a>. Para proponer un bloque hay que resolver antes un problema matemático que solo se resuelve probando combinaciones, gastando electricidad y máquinas. Quien lo consigue primero añade el bloque y recibe a cambio bitcoins recién creados. A esos participantes se les llama mineros, por analogía con los buscadores de oro: gastan recursos para poner monedas nuevas en circulación. El documento original usa esa misma comparación.</p>
-
-<p>El diseño tiene una lógica económica. Para falsear la historia haría falta más potencia de cálculo que la de todos los demás juntos. Y quien tuviera semejante potencia ganaría más siguiendo las reglas y cobrando las recompensas que destruyendo el sistema del que salen. La seguridad no depende de que nadie sea honrado: depende de que hacer trampa salga más caro que no hacerla.</p>
+<p>Si añadir un bloque fuera gratis, cualquiera podría llenar la lista de páginas falsas. Por eso cuesta. Hay que resolver antes un problema que solo sale probando números, con máquinas y electricidad. Se llama <a href="/glosario/prueba-de-trabajo">prueba de trabajo</a>, y quienes la hacen son los <a href="/glosario/minero">mineros</a>. El primero que lo consigue añade el bloque y cobra bitcoins recién creados, más las comisiones de los envíos.</p>
 
 <div class="prose-dato">
   <span class="prose-dato-cifra">10 minutos</span>
-  <span class="prose-dato-texto">Lo que tarda, de media, en añadirse un bloque nuevo. La red ajusta sola la dificultad del problema para mantener ese ritmo, entren más mineros o salgan.</span>
+  <span class="prose-dato-texto">Lo que tarda en salir un bloque, de media. Si hay más máquinas buscando, la red hace el problema más difícil; si hay menos, más fácil. Así mantiene el ritmo sola.</span>
 </div>
 
-<h2>Lo que esto significa para ti</h2>
-
-<p>Para comprar bitcoin no hace falta entender la criptografía, igual que no hace falta saber cómo funciona un motor para conducir. Pero sí conviene tener claras tres consecuencias prácticas del diseño, porque condicionan todo lo que harás en este curso.</p>
-
-<table class="prose-table">
-  <thead>
-    <tr><th>Característica</th><th>Lo bueno</th><th>Lo que exige</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>No hay intermediario</td><td>Nadie puede congelar tus monedas</td><td>Nadie puede rescatarte si te equivocas</td></tr>
-    <tr><td>Las operaciones no se deshacen</td><td>Un pago recibido es definitivo</td><td>Un envío a una dirección errónea se pierde</td></tr>
-    <tr><td>El libro es público</td><td>Cualquiera puede comprobar que las reglas se cumplen</td><td>Tus movimientos se pueden rastrear si se conoce tu dirección</td></tr>
-  </tbody>
-</table>
-
-<p>La segunda columna es la que se anuncia. La tercera es la que se aprende por las malas. En el módulo 4 verás cómo decidir dónde guardar tus bitcoins teniendo las dos en cuenta.</p>
+<p>Para cambiar un pago antiguo habría que rehacer su bloque y todos los posteriores, más deprisa que el resto de la red. <strong>La seguridad no depende de que la gente sea honrada, sino de que hacer trampa salga más caro que cumplir.</strong> No es un sistema perfecto. Tuvo dos fallos graves. En 2010 se crearon bitcoins de más, y lo verás en la lección siguiente. En marzo de 2013, dos versiones del programa dejaron de entenderse y la cadena se partió en dos durante unas horas, hasta que todos volvieron a la misma.</p>
 
 <div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">Entender cómo funciona bitcoin no dice nada sobre si su precio subirá. Una tecnología puede ser ingeniosa y su moneda, una mala inversión, o al revés. De qué depende el precio es el tema de la lección 1.3 y de todo el módulo 2.</div>
+  <div class="prose-callout-body"><strong>El error habitual:</strong> creer que, por comprar bitcoin, ya no dependes de nadie. Candela tiene los suyos en la plataforma donde los compra: las claves son de la empresa y ella tiene una línea en su lista. Si esa empresa falla, los 771,04 € están en juego, aunque la red funcione perfectamente.</div>
 </div>
-
-<div data-bloque="ordenar"><script type="application/json">
-{
-  "titulo": "El recorrido de un envío de bitcoin",
-  "instrucciones": "Ordena los pasos desde que decides enviar.",
-  "pasos": [
-    "Firmas el envío con tu clave privada",
-    "Lo anuncias a la red",
-    "Los ordenadores comprueban que no has gastado ya esas monedas",
-    "Un minero lo incluye en un bloque nuevo",
-    "Los bloques siguientes lo hacen cada vez más difícil de alterar"
-  ]
-}
-</script></div>
 
 <div data-bloque="pregunta"><script type="application/json">
 {
-  "enunciado": "¿Qué problema resolvía la propuesta de bitcoin de 2008?",
+  "enunciado": "La plataforma donde compra Candela avisa de que hoy no se puede retirar nada. Candela mira la red de bitcoin y ve que siguen entrando bloques cada pocos minutos. ¿Qué está pasando?",
   "opciones": [
-    "Que los pagos con tarjeta eran demasiado lentos",
-    "Que un dinero digital pudiera gastarse dos veces si nadie central llevaba la cuenta",
-    "Que los bancos no ofrecían intereses",
-    "Que no existían monedas comunes entre países"
+    "Los mineros han dejado sus envíos fuera hasta que pague una comisión mayor",
+    "La lista pública se ha estropeado y hay que esperar a que se repare",
+    "La red funciona, pero sus bitcoins dependen de la plataforma",
+    "Sus bitcoins se han gastado dos veces y la red los ha retenido"
   ],
-  "correcta": 1,
-  "explicacion": "Es el problema del doble gasto. Bitcoin lo resuelve con un libro público que guardan miles de ordenadores, en lugar de con un intermediario."
+  "correcta": 2,
+  "explicacion": "Son dos cosas distintas. La red no tiene ningún problema. Quien tiene las claves de los bitcoins de Candela es la empresa, y mientras no las use, ella no puede moverlos."
 }
 </script></div>
 
-<h2>Ejercicio: mira la red funcionando</h2>
+<h2>Lo que tendrás escrito al terminar</h2>
 
-<p>Abre un <a href="/glosario/explorador-de-bloques">explorador de bloques</a> de bitcoin; cualquiera de los que aparecen al buscarlo sirve. Localiza el último bloque añadido y apunta tres datos: su número, la hora a la que se añadió y cuántas operaciones contiene. Espera unos minutos y recarga la página. Verás aparecer el siguiente. Eso que estás mirando es el libro público del que habla esta lección, y lleva escribiéndose sin interrupción desde 2009.</p>
+<p>Saber cómo funciona bitcoin no dice si su precio subirá. Este curso tampoco lo dice, y puedes perder todo lo que pongas. Lo que te llevas es <strong>tu plan de DCA</strong>. <a href="/glosario/dca">DCA</a> es comprar la misma cantidad cada cierto tiempo, como hace Candela. Lo escribirás en ocho partes: por qué lo quieres, qué harías en una caída, cómo compras, tus números, dónde lo guardas, qué puede esperar, cuándo vendes y cuándo lo revisas.</p>
+
+<p>No hace falta que compres nada para hacerlo. Si al final tu plan dice «no compro», también está bien.</p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: mira la lista con tus ojos</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> internet. No hay que registrarse ni tener bitcoins.</p>
+<ol class="prose-pasos">
+  <li><strong>Abre un <a href="/glosario/explorador-de-bloques">explorador de bloques</a></strong> de bitcoin, una web que enseña la lista pública. Búscalo por ese nombre. Si te pide claves o que conectes algo, ciérralo: para mirar no hacen falta.</li>
+  <li><strong>Busca el último bloque</strong> y apunta su número, su hora y cuántos envíos lleva dentro.</li>
+  <li><strong>Resta 981.900</strong>, que es el número que vio Candela el 27 de diciembre de 2026.</li>
+  <li><strong>Divide entre 144</strong>, los bloques que salen en un día a uno cada diez minutos.</li>
+</ol>
+<p>Ha salido bien si el resultado se parece a los días que han pasado desde ese 27 de diciembre. Por ejemplo, si vieras el bloque 986.220, serían 4.320 bloques más, unos 30 días. Que se desvíe un poco es normal: los diez minutos son una media.</p>
+<p><strong>Lo que te llevas:</strong> has comprobado el ritmo de la red por tu cuenta, sin fiarte de esta lección ni de nadie.</p>
+</div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> bitcoin es dinero digital que se envía sin intermediario. Evita el doble gasto con un libro público que guardan miles de ordenadores y que se amplía con un bloque cada diez minutos. A cambio de no depender de nadie, los errores son tuyos y no se deshacen.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> bitcoin evita el doble gasto con una lista pública que guardan miles de ordenadores y que crece con un bloque cada diez minutos. Sin intermediario no hay quien te bloquee, ni quien te arregle un error. Y si compras en una plataforma, sigues dependiendo de ella.</div>
 </div>

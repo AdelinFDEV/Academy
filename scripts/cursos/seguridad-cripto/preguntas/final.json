@@ -1,522 +1,702 @@
 [
   {
-    "clave": "sc-f-01",
+    "clave": "sc2-f-01",
     "leccion": "hackeos-estafas-y-errores",
-    "enunciado": "¿Por qué conviene proteger tus claves por encima de todo, según los datos de 2024?",
+    "tipo": "aplicar",
+    "enunciado": "Un vecino te dice: «No compro criptomonedas porque un hacker me las quitaría». Con las cifras de 2025 en la mano, ¿qué le contestas?",
     "opciones": [
-      "Porque las claves caducan cada año",
-      "Porque las claves comprometidas fueron la causa más frecuente de los robos",
-      "Porque la blockchain se rompe sin ellas",
-      "Porque lo exige Hacienda"
-    ],
-    "correcta": 1,
-    "explicacion": "Casi la mitad de lo robado en hackeos fue por claves comprometidas."
-  },
-  {
-    "clave": "sc-f-02",
-    "leccion": "hackeos-estafas-y-errores",
-    "enunciado": "¿Qué causó más pérdidas a los particulares en Estados Unidos en 2024, según el FBI?",
-    "opciones": [
-      "Las estafas de inversión con cripto",
-      "Los fallos de las cold wallets",
-      "Las comisiones de red",
-      "Los errores de las blockchains"
+      "Que se pierde mucho más dinero por engaños",
+      "Que ningún hacker ha robado nunca a un particular",
+      "Que los hackers solo atacan a quien tiene más de un millón",
+      "Que con una cartera en el móvil ese riesgo desaparece"
     ],
     "correcta": 0,
-    "explicacion": "Unos 5.800 millones de dólares."
+    "explicacion": "El robo a particulares existe, 713 millones de dólares en 2025, pero los fraudes denunciados en un solo país sumaron 11.366 millones."
   },
   {
-    "clave": "sc-f-03",
-    "leccion": "lo-que-no-se-puede-deshacer",
-    "enunciado": "Te equivocas de dirección al enviar. ¿Qué puedes esperar?",
+    "clave": "sc2-f-02",
+    "leccion": "hackeos-estafas-y-errores",
+    "tipo": "caso",
+    "enunciado": "Teresa guardó sus claves en un único papel y lo tiró sin querer en una mudanza. Nadie la atacó. ¿A qué grupo de pérdidas pertenece?",
     "opciones": [
-      "Que, una vez confirmada, la transacción no se pueda deshacer",
-      "Que la blockchain la anule sola en 24 horas",
-      "Que el banco te devuelva el dinero",
-      "Que el destinatario esté obligado por ley a devolverlo al instante"
-    ],
-    "correcta": 0,
-    "explicacion": "Por eso la cantidad de prueba es tan importante."
-  },
-  {
-    "clave": "sc-f-04",
-    "leccion": "lo-que-no-se-puede-deshacer",
-    "enunciado": "¿Qué protege MiCA y qué no?",
-    "opciones": [
-      "Solo protege a las plataformas, no a los clientes",
-      "Lo protege todo",
-      "No protege nada",
-      "Protege frente a ciertos fallos de las plataformas autorizadas, pero no frente a tus errores ni a los estafadores"
+      "Fallo de la plataforma que usaba",
+      "Engaño, porque alguien pudo recoger el papel",
+      "Robo, porque el dinero ya no está a su alcance",
+      "Error propio: faltaba una copia"
     ],
     "correcta": 3,
-    "explicacion": "MiCA regula a las plataformas; tus envíos y tus claves siguen siendo cosa tuya."
+    "explicacion": "No hubo plataforma ni estafador. Los errores propios son los que más dependen de uno y se evitan con costumbres."
   },
   {
-    "clave": "sc-f-05",
+    "clave": "sc2-f-03",
+    "leccion": "hackeos-estafas-y-errores",
+    "tipo": "recordar",
+    "enunciado": "En 2025, ¿qué tipo de fraude con criptomonedas acumuló más pérdidas en las denuncias del FBI?",
+    "opciones": [
+      "El robo del número de teléfono",
+      "Los ataques a plataformas de compraventa",
+      "Las inversiones falsas",
+      "Los errores al escribir una dirección"
+    ],
+    "correcta": 2,
+    "explicacion": "Fueron 7.228 de los 11.366 millones de dólares: casi dos de cada tres."
+  },
+  {
+    "clave": "sc2-f-04",
+    "leccion": "lo-que-no-se-puede-deshacer",
+    "tipo": "aplicar",
+    "enunciado": "Una plataforma exige tres confirmaciones para abonar un ingreso en bitcoin. ¿Cuánto tarda, más o menos, desde que el envío entra en un bloque?",
+    "opciones": [
+      "Es inmediato, porque ya está en un bloque",
+      "Unos veinte minutos más",
+      "Unas tres horas, una por confirmación",
+      "Un día hábil, como una transferencia"
+    ],
+    "correcta": 1,
+    "explicacion": "El bloque donde entra ya es la primera confirmación. Faltan dos bloques, a diez minutos de media cada uno."
+  },
+  {
+    "clave": "sc2-f-05",
+    "leccion": "lo-que-no-se-puede-deshacer",
+    "tipo": "caso",
+    "enunciado": "Víctor envía 200 euros a una dirección válida que nadie usa. ¿Qué pasa con ese dinero?",
+    "opciones": [
+      "Vuelve a su cartera al cabo de unos días",
+      "Queda allí y nadie puede moverlo",
+      "La red rechaza el envío por falta de dueño",
+      "Pasa al minero que confirmó el bloque"
+    ],
+    "correcta": 1,
+    "explicacion": "La red solo comprueba la firma. Si nadie tiene la clave de esa dirección, el dinero no lo puede mover nadie."
+  },
+  {
+    "clave": "sc2-f-06",
+    "leccion": "lo-que-no-se-puede-deshacer",
+    "tipo": "aplicar",
+    "enunciado": "¿Por qué un ladrón que tiene tu clave puede mover tus monedas sin que la red lo impida?",
+    "opciones": [
+      "La red comprueba la firma, no la persona",
+      "La red tarda una hora en verificar la identidad",
+      "La red confía en quien paga más comisión",
+      "La red solo revisa los envíos de mucho valor"
+    ],
+    "correcta": 0,
+    "explicacion": "Con la clave, la firma del ladrón es tan buena como la tuya. No hay nadie que compruebe quién la usa."
+  },
+  {
+    "clave": "sc2-f-07",
     "leccion": "tu-mapa-de-riesgos",
-    "enunciado": "¿Cuál es el frente más atacado?",
+    "tipo": "aplicar",
+    "enunciado": "El mapa de Rocío: 300 euros en una plataforma con contraseña única, y 4.000 en una cartera cuyas palabras están en su correo. ¿Cuál es su frente más débil?",
     "opciones": [
-      "Tú, mediante la ingeniería social",
-      "La blockchain",
-      "El precio",
-      "La electricidad"
-    ],
-    "correcta": 0,
-    "explicacion": "Convencerte a ti es más fácil que romper un sistema."
-  },
-  {
-    "clave": "sc-f-06",
-    "leccion": "el-exchange-y-la-custodia",
-    "enunciado": "Tienes todos tus ahorros en un exchange que quiebra y no separa los fondos de sus clientes. ¿Qué te pasa?",
-    "opciones": [
-      "Pasan solos a tu cold wallet",
-      "Nada, porque son tuyos",
-      "El banco central te los devuelve",
-      "Puedes perderlos, como les ocurrió a los clientes de Mt. Gox y FTX"
+      "La plataforma, porque no controla su seguridad",
+      "Ella misma, porque es quien hace los envíos",
+      "Los tres pesan lo mismo: hay que reforzarlos a la vez",
+      "Sus aparatos y cuentas, por el correo"
     ],
     "correcta": 3,
-    "explicacion": "Por eso MiCA exige separar los fondos de los clientes."
+    "explicacion": "Quien entre en su correo se lleva 4.000 euros. En la plataforma hay poco y está bien cerrada."
   },
   {
-    "clave": "sc-f-07",
+    "clave": "sc2-f-08",
+    "leccion": "tu-mapa-de-riesgos",
+    "tipo": "caso",
+    "enunciado": "Álvaro tiene una tarde libre y quiere mejorar su seguridad. ¿Por dónde empieza según el curso?",
+    "opciones": [
+      "Por comprar una cartera en frío cuanto antes",
+      "Por cambiar todas sus contraseñas a la vez",
+      "Por el frente por el que perdería más dinero",
+      "Por sacar ya todo su saldo de la plataforma"
+    ],
+    "correcta": 2,
+    "explicacion": "No se refuerza todo a la vez. El mapa sirve para saber por dónde es más fácil que se vaya más dinero."
+  },
+  {
+    "clave": "sc2-f-09",
     "leccion": "el-exchange-y-la-custodia",
-    "enunciado": "¿Qué conviene dejar en un exchange?",
+    "tipo": "caso",
+    "enunciado": "Una plataforma presume en su portada de «regulada en Europa». ¿Qué hace Gema antes de ingresar?",
     "opciones": [
-      "Nada nunca, bajo ningún concepto",
-      "Todos tus ahorros",
-      "Lo que vas a usar para comprar, vender u operar pronto",
-      "Tu seed phrase"
+      "Mira cuántos seguidores tiene en redes sociales",
+      "Comprueba que la web lleve candado y esté en español",
+      "Busca su nombre legal en el registro de ESMA",
+      "Ingresa poco y ve si puede retirarlo al día siguiente"
     ],
     "correcta": 2,
-    "explicacion": "La custodia es cómoda para operar; el riesgo crece con la cantidad."
+    "explicacion": "Que lo diga la propia web no prueba nada. Lo que cuenta es el registro, y se busca la empresa, no la marca."
   },
   {
-    "clave": "sc-f-08",
-    "leccion": "hot-wallet-y-cold-wallet",
-    "enunciado": "Pierdes el móvil con tu hot wallet. ¿Qué te salva?",
+    "clave": "sc2-f-10",
+    "leccion": "el-exchange-y-la-custodia",
+    "tipo": "aplicar",
+    "enunciado": "¿Qué obliga MiCA a hacer a una plataforma autorizada con las monedas de sus clientes?",
     "opciones": [
-      "Nada, se pierde todo",
-      "Tener el ticket de compra del móvil",
-      "Tener tu seed phrase bien guardada",
-      "El número de serie del móvil"
-    ],
-    "correcta": 2,
-    "explicacion": "Con la seed phrase restauras la wallet en otro dispositivo."
-  },
-  {
-    "clave": "sc-f-09",
-    "leccion": "hot-wallet-y-cold-wallet",
-    "enunciado": "¿Dónde conviene comprar una cold wallet?",
-    "opciones": [
-      "De segunda mano, por precio",
-      "En la web oficial del fabricante o en un distribuidor autorizado",
-      "A un desconocido en un grupo",
-      "En cualquier web que salga primero en un anuncio"
+      "Asegurarlas en un fondo público europeo",
+      "Tenerlas separadas de las suyas",
+      "Devolverlas en 24 horas si un cliente lo pide",
+      "Guardarlas siempre en carteras sin conexión"
     ],
     "correcta": 1,
-    "explicacion": "Una cold wallet manipulada puede venir preparada para robarte."
+    "explicacion": "El artículo 75 exige separarlas, y los acreedores de la empresa no pueden cobrarse con ellas. No es un seguro."
   },
   {
-    "clave": "sc-f-10",
+    "clave": "sc2-f-11",
+    "leccion": "el-exchange-y-la-custodia",
+    "tipo": "recordar",
+    "enunciado": "¿Qué enseñó la quiebra de FTX sobre dejar el dinero en una plataforma?",
+    "opciones": [
+      "Que la empresa puede usarlo sin decirlo",
+      "Que las plataformas grandes no pueden quebrar",
+      "Que el saldo se pierde si no operas cada mes",
+      "Que un juez puede anular los envíos de clientes"
+    ],
+    "correcta": 0,
+    "explicacion": "Su fundador decía que los fondos estaban separados y los había pasado a otra empresa suya."
+  },
+  {
+    "clave": "sc2-f-12",
+    "leccion": "hot-wallet-y-cold-wallet",
+    "tipo": "aplicar",
+    "enunciado": "El ordenador de Fran tiene malware y él usa una cartera en frío. ¿Qué puede conseguir aún el malware?",
+    "opciones": [
+      "Copiar la clave cuando el aparato firma el envío",
+      "Firmar un envío sin que Fran pulse nada",
+      "Leer las palabras guardadas dentro del aparato",
+      "Cambiar la dirección antes de que él confirme"
+    ],
+    "correcta": 3,
+    "explicacion": "La clave no sale del aparato, pero la dirección pasa por el ordenador. Por eso se lee la pantalla del aparato antes de confirmar."
+  },
+  {
+    "clave": "sc2-f-13",
+    "leccion": "hot-wallet-y-cold-wallet",
+    "tipo": "caso",
+    "enunciado": "Silvia tiene 200 euros que usa cada semana y 6.000 que no tocará en años. ¿Qué reparto encaja mejor?",
+    "opciones": [
+      "Todo en frío, para no tener dos carteras",
+      "Todo en el móvil, para tenerlo a mano",
+      "Todo en la plataforma, para poder reclamar",
+      "Los 200 en el móvil y los 6.000 en frío"
+    ],
+    "correcta": 3,
+    "explicacion": "Poco y para usar, en la cartera cómoda. Mucho y quieto, donde la clave no toca internet."
+  },
+  {
+    "clave": "sc2-f-14",
+    "leccion": "hot-wallet-y-cold-wallet",
+    "tipo": "recordar",
+    "enunciado": "¿Qué convierte a una cartera en «fría»?",
+    "opciones": [
+      "Que pide una contraseña cada vez que se abre",
+      "Que la fabrica una empresa autorizada en la UE",
+      "Que la clave está en un aparato sin conexión",
+      "Que solo permite un envío al día"
+    ],
+    "correcta": 2,
+    "explicacion": "La diferencia está en dónde se encuentra la clave en el momento de firmar."
+  },
+  {
+    "clave": "sc2-f-15",
     "leccion": "la-autocustodia",
-    "enunciado": "¿Cuándo tiene más sentido la autocustodia?",
+    "tipo": "caso",
+    "enunciado": "Joaquín hace su ensayo: borra la aplicación, escribe sus palabras y vuelve a ver sus 20 euros y su historial. ¿Qué ha demostrado?",
     "opciones": [
-      "Para cantidades importantes y a largo plazo, cuando ya sabes guardar tu seed phrase",
-      "Siempre, desde el primer euro y sin aprender nada",
-      "Nunca",
-      "Solo para operar a diario"
+      "Que nadie más conoce sus palabras",
+      "Que sabe recuperar su cartera él solo",
+      "Que su cartera es inmune a las estafas",
+      "Que la plataforma puede ayudarle si las pierde"
     ],
-    "correcta": 0,
-    "explicacion": "Te pasa toda la responsabilidad: conviene dominar lo básico antes."
+    "correcta": 1,
+    "explicacion": "El ensayo prueba que las palabras funcionan. No dice si están bien guardadas ni protege de un engaño."
   },
   {
-    "clave": "sc-f-11",
+    "clave": "sc2-f-16",
+    "leccion": "la-autocustodia",
+    "tipo": "caso",
+    "enunciado": "Berta quiere hacer el ensayo en la aplicación donde ya guarda 900 euros, y no sabe dónde apuntó sus palabras. ¿Qué hace?",
+    "opciones": [
+      "No borra nada: primero apunta sus palabras",
+      "Borra la aplicación: al reinstalarla vuelve el saldo",
+      "Borra la aplicación y pide las palabras al fabricante",
+      "Hace el ensayo, pero enviando antes otros 20 euros"
+    ],
+    "correcta": 0,
+    "explicacion": "Al borrar la aplicación se borra la cartera, y sin palabras nadie puede recuperarla. El ensayo se hace donde no hay dinero."
+  },
+  {
+    "clave": "sc2-f-17",
+    "leccion": "la-autocustodia",
+    "tipo": "caso",
+    "enunciado": "A Begoña le bloquean durante semanas la cuenta de la plataforma donde tiene su bitcoin. ¿Le habría pasado en una cartera propia?",
+    "opciones": [
+      "No: en su cartera nadie puede bloquearlo",
+      "Sí: MiCA obliga a bloquear también las carteras",
+      "Sí: el fabricante puede cerrar la aplicación",
+      "No, pero solo si la cartera es en frío"
+    ],
+    "correcta": 0,
+    "explicacion": "Es una de las cosas que se ganan con la autocustodia. A cambio, tampoco hay nadie que restablezca el acceso."
+  },
+  {
+    "clave": "sc2-f-18",
     "leccion": "como-repartir-tus-criptomonedas",
-    "enunciado": "¿Qué regla evita acabar con todo en el exchange sin darte cuenta?",
+    "tipo": "aplicar",
+    "enunciado": "Nacho tiene 3.000 euros en criptomonedas: 2.700 en la plataforma y 300 en el móvil. ¿Qué parte de su dinero perdería si la plataforma cayera?",
     "opciones": [
-      "Comprar todo de golpe",
-      "Retirar a tu wallet propia cuando el saldo supere una cantidad decidida",
-      "Cambiar de exchange cada mes",
-      "No mirar nunca el saldo"
+      "El 27 %",
+      "El 70 %",
+      "El 100 %",
+      "El 90 %"
+    ],
+    "correcta": 3,
+    "explicacion": "2.700 entre 3.000 son nueve de cada diez euros en un solo sitio. Repartir sirve para que ningún fallo se lo lleve casi todo."
+  },
+  {
+    "clave": "sc2-f-19",
+    "leccion": "que-es-una-seed-phrase",
+    "tipo": "aplicar",
+    "enunciado": "Gonzalo tiene las doce palabras de su cartera bien copiadas, pero ha cambiado de sitio la quinta y la sexta. ¿Qué pasará al recuperarla?",
+    "opciones": [
+      "Se abrirá igual: son las mismas doce palabras",
+      "Se abrirá, pero con la mitad del saldo",
+      "No abrirá su cartera: el orden cuenta",
+      "Se abrirá, y le pedirá corregir el orden"
+    ],
+    "correcta": 2,
+    "explicacion": "La frase son las palabras y su orden. Por eso se apuntan numeradas."
+  },
+  {
+    "clave": "sc2-f-20",
+    "leccion": "que-es-una-seed-phrase",
+    "tipo": "caso",
+    "enunciado": "Un formulario promete monedas gratis si demuestras que la cartera es tuya escribiendo solo tres de tus palabras. ¿Qué haces?",
+    "opciones": [
+      "Escribir tres, porque faltan las demás",
+      "No escribir ninguna",
+      "Escribir tres falsas para cobrar el premio",
+      "Escribirlas si la web es de una marca conocida"
     ],
     "correcta": 1,
-    "explicacion": "Si compras poco a poco, el saldo del exchange crece solo."
+    "explicacion": "Nadie legítimo pide las palabras, ni todas ni unas pocas. Cada palabra que das deja menos por adivinar."
   },
   {
-    "clave": "sc-f-12",
+    "clave": "sc2-f-21",
     "leccion": "que-es-una-seed-phrase",
-    "enunciado": "Una web te pide tu seed phrase para darte un airdrop. ¿Qué haces?",
+    "tipo": "aplicar",
+    "enunciado": "¿Qué dos cosas tienen que fallar a la vez para que pierdas el dinero de tu propia cartera sin que nadie te robe?",
     "opciones": [
-      "No dársela: ningún airdrop legítimo la necesita",
-      "Dársela, porque es gratis",
-      "Darle solo la mitad",
-      "Dársela si la web tiene un candado"
-    ],
-    "correcta": 0,
-    "explicacion": "Es una de las formas más comunes de robar wallets."
-  },
-  {
-    "clave": "sc-f-13",
-    "leccion": "que-es-una-seed-phrase",
-    "enunciado": "¿Por qué puedes restaurar tu wallet en otra marca distinta?",
-    "opciones": [
-      "Porque el exchange guarda una copia",
-      "Porque casi todas siguen el estándar BIP39",
-      "Porque la seed phrase se sincroniza sola",
-      "No se puede"
+      "Olvidar el PIN y cambiar de teléfono",
+      "Perder el aparato y perder las palabras",
+      "Borrar la aplicación y quedarte sin cobertura",
+      "Olvidar el PIN y que cierre el fabricante"
     ],
     "correcta": 1,
-    "explicacion": "No dependes de una marca concreta."
+    "explicacion": "Con las palabras se recupera todo en otro aparato. Con el aparato funcionando, aún puedes pasar el dinero a otra cartera."
   },
   {
-    "clave": "sc-f-14",
+    "clave": "sc2-f-22",
     "leccion": "como-guardar-tu-seed-phrase",
-    "enunciado": "¿Cuál de estas formas de guardar la seed phrase es correcta?",
+    "tipo": "caso",
+    "enunciado": "Rubén guarda dos copias de sus palabras en papel, las dos en el mismo cajón. ¿Qué cambiaría el curso?",
     "opciones": [
-      "En un correo a ti mismo",
-      "En una foto del móvil",
-      "Escrita a mano en papel, en un lugar seguro, con otra copia en otro sitio",
-      "En el gestor de contraseñas"
+      "Llevar una de las copias a otro edificio",
+      "Hacer cinco copias más en ese mismo cajón",
+      "Escanear una de las dos y subirla a la nube",
+      "Poner un rótulo que diga lo que contienen"
     ],
-    "correcta": 2,
-    "explicacion": "Fuera de cualquier dispositivo conectado y a salvo de un único accidente."
+    "correcta": 0,
+    "explicacion": "Un incendio o un robo se llevaría las dos. Pocas copias, en sitios distintos y sin rótulo."
   },
   {
-    "clave": "sc-f-15",
+    "clave": "sc2-f-23",
     "leccion": "como-guardar-tu-seed-phrase",
-    "enunciado": "Un papel con tu seed phrase lleva escrito encima «MIS PALABRAS DE BITCOIN». ¿Qué problema tiene?",
+    "tipo": "aplicar",
+    "enunciado": "¿Por qué no sirve borrar la foto de tus palabras y seguir con la misma cartera?",
     "opciones": [
-      "Ninguno, así no se pierde",
-      "Que dice lo que es a quien lo encuentre",
-      "Que la tinta se borra",
-      "Que el exchange no lo acepta"
+      "La cartera deja de funcionar al borrar la foto",
+      "Las palabras caducan a los pocos días",
+      "La foto borrada bloquea los envíos",
+      "No sabes en cuántos sitios quedó copiada"
     ],
-    "correcta": 1,
-    "explicacion": "Mejor que no diga lo que es."
+    "correcta": 3,
+    "explicacion": "Las fotos se copian a la nube y las leen otras aplicaciones. Unas palabras que ya no son secretas se cambian."
   },
   {
-    "clave": "sc-f-16",
+    "clave": "sc2-f-24",
     "leccion": "passphrase-y-herencia",
-    "enunciado": "Alguien encuentra el papel con tus 24 palabras, pero usas passphrase. ¿Qué ve?",
+    "tipo": "caso",
+    "enunciado": "Miriam quiere proteger su cartera de 300 euros con una passphrase. ¿Qué le aconseja la lección?",
     "opciones": [
-      "Todos tus fondos",
-      "Una wallet distinta, vacía o casi vacía, sin tus fondos",
-      "Tu passphrase escrita",
-      "Nada, porque las palabras no sirven"
+      "Hacerlo hoy y confiarla solo a su memoria",
+      "Hacerlo y guardarla junto a sus palabras",
+      "Esperar: añade un secreto que no puede fallar",
+      "Hacerlo con la contraseña de su correo"
     ],
-    "correcta": 1,
-    "explicacion": "Sin la passphrase correcta, las palabras abren otra wallet."
+    "correcta": 2,
+    "explicacion": "Con poco dinero no compensa: son dos copias más, en otros dos sitios, y si se pierde la passphrase se pierde todo."
   },
   {
-    "clave": "sc-f-17",
+    "clave": "sc2-f-25",
     "leccion": "passphrase-y-herencia",
-    "enunciado": "¿Qué debe saber tu persona de confianza en un plan de herencia?",
+    "tipo": "aplicar",
+    "enunciado": "¿Qué debe conseguir una buena hoja de herencia?",
     "opciones": [
-      "Tu seed phrase de memoria",
-      "Que existe un documento con las instrucciones y dónde está",
-      "Tu contraseña del correo",
-      "Nada"
+      "Que cualquiera que la lea pueda mover el dinero",
+      "Que la plataforma avise sola a los herederos",
+      "Que tu familia llegue a los fondos y un extraño no",
+      "Que el notario pueda recuperar las palabras"
     ],
-    "correcta": 1,
-    "explicacion": "No se le dan las palabras hoy: se le deja la forma de llegar a ellas."
+    "correcta": 2,
+    "explicacion": "Dice qué hay, dónde buscar y qué hacer, con pistas que solo entiende tu persona de confianza."
   },
   {
-    "clave": "sc-f-18",
+    "clave": "sc2-f-26",
     "leccion": "phishing-y-falso-soporte",
-    "enunciado": "Necesitas ayuda con tu exchange. ¿Qué haces?",
+    "tipo": "aplicar",
+    "enunciado": "Tu plataforma está en ejemplo.com. ¿Cuál de estas direcciones es suya?",
     "opciones": [
-      "Publicar tu problema con tu número de cuenta en redes",
-      "Aceptar la ayuda de quien te escribe por privado",
-      "Entrar en la web oficial desde tus favoritos y abrir una consulta allí",
-      "Instalar el programa de acceso remoto que te recomiendan"
+      "ejemplo-ayuda.com/acceso",
+      "ayuda.ejemplo.com/acceso",
+      "ejemplo.com.acceso-seguro.net",
+      "acceso.ejernplo.com/ayuda"
     ],
-    "correcta": 2,
-    "explicacion": "El soporte real nunca te escribe primero por privado."
+    "correcta": 1,
+    "explicacion": "El dominio va justo antes de la primera barra: solo en «ayuda.ejemplo.com/acceso» es ejemplo.com. En «ejernplo», «rn» imita a la «m»."
   },
   {
-    "clave": "sc-f-19",
+    "clave": "sc2-f-27",
     "leccion": "phishing-y-falso-soporte",
-    "enunciado": "Un anuncio en el buscador lleva a una web con un nombre casi igual al de tu wallet. ¿Qué es lo más probable?",
+    "tipo": "caso",
+    "enunciado": "Noelia busca su plataforma en un buscador y el primer resultado es un anuncio con el mismo nombre y logotipo. ¿Cómo entra?",
     "opciones": [
-      "Un airdrop legítimo",
-      "La web oficial",
-      "Una actualización de tu wallet",
-      "Una web de phishing"
-    ],
-    "correcta": 3,
-    "explicacion": "Los estafadores compran anuncios para aparecer arriba."
-  },
-  {
-    "clave": "sc-f-20",
-    "leccion": "inversiones-falsas-y-chiringuitos",
-    "enunciado": "Una plataforma te promete un 2 % diario garantizado. ¿Qué piensas?",
-    "opciones": [
-      "Que hay que invertir rápido",
-      "Que es una gran oportunidad",
-      "Que es normal en cripto",
-      "Que nadie puede garantizar algo así: es una señal de estafa"
-    ],
-    "correcta": 3,
-    "explicacion": "Las rentabilidades garantizadas son la marca de los Ponzi y los chiringuitos."
-  },
-  {
-    "clave": "sc-f-21",
-    "leccion": "inversiones-falsas-y-chiringuitos",
-    "enunciado": "Alguien que conociste hace un mes en una app de citas te anima a invertir en su plataforma. ¿Qué haces?",
-    "opciones": [
-      "Invertir poco para probar",
-      "No invertir: es el patrón del pig butchering",
-      "Invertir mucho porque confías en esa persona",
-      "Pedirle que invierta por ti"
-    ],
-    "correcta": 1,
-    "explicacion": "Nunca inviertas por recomendación de alguien que solo conoces por internet."
-  },
-  {
-    "clave": "sc-f-22",
-    "leccion": "inversiones-falsas-y-chiringuitos",
-    "enunciado": "Ya te han pagado dos veces los «beneficios» prometidos. ¿Demuestra eso que la plataforma es legítima?",
-    "opciones": [
-      "Sí, si la web es bonita",
-      "Sí, ya está demostrado",
-      "Sí, si los pagos llegan puntuales",
-      "No: pagar al principio forma parte del engaño de un Ponzi"
-    ],
-    "correcta": 3,
-    "explicacion": "El Ponzi paga a los primeros con el dinero de los siguientes."
-  },
-  {
-    "clave": "sc-f-23",
-    "leccion": "permisos-de-tokens",
-    "enunciado": "Conectas tu wallet a una web de NFT gratis y te pide firmar una aprobación que no entiendes. ¿Qué haces?",
-    "opciones": [
-      "Firmar, porque el NFT es gratis",
-      "No firmar",
-      "Firmar y revocar mañana",
-      "Escribir tu seed phrase para verificar"
-    ],
-    "correcta": 1,
-    "explicacion": "Es el escenario típico de los drainers."
-  },
-  {
-    "clave": "sc-f-24",
-    "leccion": "permisos-de-tokens",
-    "enunciado": "¿Por qué es peligroso un permiso de token ilimitado a un contrato malicioso?",
-    "opciones": [
-      "No es peligroso",
-      "Porque hace subir las comisiones",
-      "Porque bloquea tu wallet para siempre",
-      "Porque puede vaciarte esos tokens cuando quiera, incluso meses después"
-    ],
-    "correcta": 3,
-    "explicacion": "El permiso sigue activo hasta que lo revocas."
-  },
-  {
-    "clave": "sc-f-25",
-    "leccion": "permisos-de-tokens",
-    "enunciado": "¿Qué ocurrió en el caso BadgerDAO?",
-    "opciones": [
-      "Un exchange quebró por falta de clientes",
-      "Una web comprometida pedía aprobaciones que acabaron a favor de los atacantes, unos 121 millones",
-      "Se perdió una seed phrase",
-      "Un airdrop legítimo salió mal"
-    ],
-    "correcta": 1,
-    "explicacion": "Es un ejemplo clásico de robo por aprobaciones."
-  },
-  {
-    "clave": "sc-f-26",
-    "leccion": "direcciones-falsas-y-sim-swapping",
-    "enunciado": "¿Cuál es la mejor defensa contra el envenenamiento de direcciones?",
-    "opciones": [
-      "Comprobar solo los primeros caracteres",
-      "Guardar las direcciones en la libreta de tu wallet y no copiar nunca del historial",
-      "Cambiar de wallet cada día",
-      "Usar SMS como segundo factor"
-    ],
-    "correcta": 1,
-    "explicacion": "Y comprobar la dirección completa antes de enviar."
-  },
-  {
-    "clave": "sc-f-27",
-    "leccion": "direcciones-falsas-y-sim-swapping",
-    "enunciado": "Tu móvil se queda sin cobertura de repente y sin motivo. ¿Qué puede estar pasando?",
-    "opciones": [
-      "Nada importante",
-      "Que la blockchain está saturada",
-      "Que tu wallet se ha actualizado",
-      "Un SIM swapping: conviene llamar enseguida a la operadora"
-    ],
-    "correcta": 3,
-    "explicacion": "Un duplicado de tu SIM deja tu teléfono sin línea."
-  },
-  {
-    "clave": "sc-f-28",
-    "leccion": "direcciones-falsas-y-sim-swapping",
-    "enunciado": "¿Qué recomendó el FBI frente al SIM swapping?",
-    "opciones": [
-      "Desactivar el segundo factor",
-      "Usar solo SMS",
-      "Publicar tu teléfono en redes",
-      "No depender del SMS y usar apps de autenticación o llaves físicas"
-    ],
-    "correcta": 3,
-    "explicacion": "También no presumir de tus criptomonedas en redes."
-  },
-  {
-    "clave": "sc-f-29",
-    "leccion": "cuentas-blindadas",
-    "enunciado": "Usas la misma contraseña en tu exchange y en un foro que sufre una filtración. ¿Qué riesgo corres?",
-    "opciones": [
-      "Ninguno",
-      "Que entren en tu exchange con esa contraseña",
-      "Que el foro te cobre",
-      "Que la blockchain te bloquee"
-    ],
-    "correcta": 1,
-    "explicacion": "Por eso cada cuenta importante necesita una contraseña única."
-  },
-  {
-    "clave": "sc-f-30",
-    "leccion": "cuentas-blindadas",
-    "enunciado": "¿Qué ventaja extra tiene una llave física frente al phishing?",
-    "opciones": [
-      "Es más barata que un SMS",
-      "Solo funciona en la web verdadera",
-      "Guarda tu seed phrase",
-      "Hace las compras más rápidas"
-    ],
-    "correcta": 1,
-    "explicacion": "Aunque caigas en una web clonada, la llave no la reconoce."
-  },
-  {
-    "clave": "sc-f-31",
-    "leccion": "cuentas-blindadas",
-    "enunciado": "¿Por qué conviene un correo dedicado solo a tus cuentas financieras?",
-    "opciones": [
-      "Porque, al no publicarlo, es más difícil de atacar",
-      "Porque es obligatorio",
-      "Porque así no pagas comisiones",
-      "No tiene ninguna ventaja"
+      "Desde el favorito que guardó en su día",
+      "Desde el anuncio, porque ha pagado por estar ahí",
+      "Desde el anuncio, si la web lleva candado",
+      "Desde el enlace del último correo que recibió"
     ],
     "correcta": 0,
-    "explicacion": "Es la llave para recuperar tus otras cuentas: cuanto menos expuesto, mejor."
+    "explicacion": "Ni los anuncios ni los correos dicen de quién es una web, y el candado tampoco. El favorito lo guardaste tú."
   },
   {
-    "clave": "sc-f-32",
-    "leccion": "enviar-y-firmar-sin-errores",
-    "enunciado": "Envías una stablecoin a una plataforma por una red que esa plataforma no admite. ¿Qué puede pasar?",
+    "clave": "sc2-f-28",
+    "leccion": "phishing-y-falso-soporte",
+    "tipo": "caso",
+    "enunciado": "Un técnico «de tu cartera» te pide instalar un programa para arreglarte un problema a distancia. ¿Qué quiere conseguir?",
     "opciones": [
-      "Que se dupliquen",
-      "Que lleguen igual, siempre",
-      "Que los fondos queden inaccesibles o requieran un trámite largo",
-      "Que se conviertan en bitcoin"
+      "Actualizar la cartera sin que pierdas el saldo",
+      "Comprobar si tu móvil es compatible",
+      "Acelerar la confirmación de tus envíos",
+      "Manejar tu aparato para llegar a tu dinero"
+    ],
+    "correcta": 3,
+    "explicacion": "Es una de las tres peticiones del falso soporte: tus palabras, tu firma o el control de tu aparato."
+  },
+  {
+    "clave": "sc2-f-29",
+    "leccion": "inversiones-falsas-y-chiringuitos",
+    "tipo": "caso",
+    "enunciado": "Un conocido gana dinero en una web que paga más a quien trae a otros. Está convencido porque «lleva un año cobrando». ¿Qué le explicas?",
+    "opciones": [
+      "Que un año cobrando demuestra que es solvente",
+      "Que solo es arriesgado para quien no trae a nadie",
+      "Que mientras cobre, la CNMV la considera autorizada",
+      "Que se paga con el dinero de los nuevos"
+    ],
+    "correcta": 3,
+    "explicacion": "Es un esquema Ponzi. Funciona mientras entra gente; cuando deja de entrar, no hay para nadie."
+  },
+  {
+    "clave": "sc2-f-30",
+    "leccion": "inversiones-falsas-y-chiringuitos",
+    "tipo": "aplicar",
+    "enunciado": "Te garantizan un 1 % diario sobre 1.000 euros, acumulando ganancias. ¿Qué te dice esa cifra?",
+    "opciones": [
+      "Que es prudente: un 1 % es poco",
+      "Que es razonable si la empresa es extranjera",
+      "Que es un cebo: en un año serían más de 37.000",
+      "Que es fiable si te dejan retirar el primer mes"
     ],
     "correcta": 2,
-    "explicacion": "Una misma moneda puede existir en varias redes."
+    "explicacion": "Ningún negocio real multiplica el dinero por 37 en un año, y menos aún lo garantiza."
   },
   {
-    "clave": "sc-f-33",
-    "leccion": "enviar-y-firmar-sin-errores",
-    "enunciado": "¿Cuál es el orden correcto para enviar una cantidad importante?",
+    "clave": "sc2-f-31",
+    "leccion": "inversiones-falsas-y-chiringuitos",
+    "tipo": "aplicar",
+    "enunciado": "¿Qué diferencia hay entre los dos buscadores de la CNMV?",
     "opciones": [
-      "Copiar del historial y enviarlo todo",
-      "Enviarlo todo y comprobar después",
-      "Copiar de fuente de confianza, comprobar la dirección y la red, enviar una prueba y después el resto",
-      "Pedir la dirección a un grupo y enviarla"
+      "Uno es para bancos y el otro para criptomonedas",
+      "Uno lista avisos; el otro, entidades registradas",
+      "Uno es gratuito y el otro solo para inversores",
+      "Uno es de España y el otro de toda Europa"
+    ],
+    "correcta": 1,
+    "explicacion": "Hacen falta los dos: no salir en los avisos no quiere decir estar registrada."
+  },
+  {
+    "clave": "sc2-f-32",
+    "leccion": "permisos-de-tokens",
+    "tipo": "aplicar",
+    "enunciado": "Vas a usar una aplicación nueva y tu cartera te propone un permiso «ilimitado». Solo vas a cambiar 40 euros. ¿Qué haces?",
+    "opciones": [
+      "Poner tú la cantidad: 40 euros",
+      "Aceptarlo: solo alcanza a lo que cambies hoy",
+      "Aceptarlo y desconectar la cartera al terminar",
+      "Aceptarlo: sin tus palabras no pueden usarlo"
+    ],
+    "correcta": 0,
+    "explicacion": "Un permiso ilimitado también alcanza lo que guardes después. Limitarlo a lo de hoy recorta lo que se puede perder."
+  },
+  {
+    "clave": "sc2-f-33",
+    "leccion": "permisos-de-tokens",
+    "tipo": "caso",
+    "enunciado": "Tu cartera te muestra una petición de permiso a favor de una dirección que no conoces, en una web que usas a diario. ¿Qué haces?",
+    "opciones": [
+      "La rechazas: la web puede estar manipulada",
+      "La firmas, porque la web es la de siempre",
+      "La firmas y retiras el permiso al día siguiente",
+      "La firmas, pero con una cantidad ilimitada"
+    ],
+    "correcta": 0,
+    "explicacion": "En BadgerDAO la web era la auténtica. La única señal estaba en la pantalla de la cartera."
+  },
+  {
+    "clave": "sc2-f-34",
+    "leccion": "permisos-de-tokens",
+    "tipo": "recordar",
+    "enunciado": "¿En qué se diferencia firmar un permiso de firmar un envío?",
+    "opciones": [
+      "El permiso mueve el dinero en ese momento",
+      "El permiso se puede anular sin coste alguno",
+      "El permiso exige escribir tus palabras",
+      "El permiso queda abierto para más adelante"
+    ],
+    "correcta": 3,
+    "explicacion": "Un envío sale una vez y termina. Un permiso deja que un contrato mueva tus tokens hasta que lo retiras."
+  },
+  {
+    "clave": "sc2-f-35",
+    "leccion": "direcciones-falsas-y-sim-swapping",
+    "tipo": "caso",
+    "enunciado": "Has quitado el SMS como segundo paso de tu correo, pero la opción «recuperar con mi teléfono» sigue activa. ¿Qué pasa si te duplican la SIM?",
+    "opciones": [
+      "Nada: el segundo paso ya no usa SMS",
+      "Nada, si la contraseña del correo es larga",
+      "Pueden entrar: recuperan la cuenta con un SMS",
+      "Solo podrían leer correos antiguos"
     ],
     "correcta": 2,
-    "explicacion": "La rutina de los cinco pasos."
+    "explicacion": "El número sigue siendo una llave mientras sirva para recuperar la contraseña. Se quita también de ahí."
   },
   {
-    "clave": "sc-f-34",
-    "leccion": "si-algo-sale-mal",
-    "enunciado": "¿Qué haces primero si sospechas que te han robado acceso a tu wallet?",
+    "clave": "sc2-f-36",
+    "leccion": "direcciones-falsas-y-sim-swapping",
+    "tipo": "aplicar",
+    "enunciado": "¿Qué costumbre hace más difícil que alguien pida un duplicado de tu SIM en tu nombre?",
     "opciones": [
-      "Mover lo que queda a una wallet nueva en un dispositivo limpio",
-      "Esperar unos días",
-      "Contestar a quien te ofrece recuperar el dinero",
-      "Borrar todas las pruebas"
-    ],
-    "correcta": 0,
-    "explicacion": "Primero se pone a salvo lo que queda."
-  },
-  {
-    "clave": "sc-f-35",
-    "leccion": "si-algo-sale-mal",
-    "enunciado": "Un «hacker ético» te promete recuperar tus fondos robados por una comisión por adelantado. ¿Qué haces?",
-    "opciones": [
-      "Pagar, porque es tu única opción",
-      "No pagar: es otra estafa",
-      "Darle tu seed phrase para que trabaje",
-      "Pagar la mitad"
+      "Cambiar de contraseña del correo cada mes",
+      "No publicar tu número ni tus datos",
+      "Usar una tarjeta de prepago",
+      "Tener dos aplicaciones de códigos"
     ],
     "correcta": 1,
-    "explicacion": "Los falsos recuperadores atacan a quien ya ha sido víctima."
+    "explicacion": "Quien suplanta a un titular necesita su nombre, su DNI y sus datos. Cuantos menos circulen, más difícil."
   },
   {
-    "clave": "sc-f-36",
-    "leccion": "si-algo-sale-mal",
-    "enunciado": "¿Qué organismo publica advertencias sobre chiringuitos financieros en España?",
+    "clave": "sc2-f-37",
+    "leccion": "tus-reglas-contra-las-estafas",
+    "tipo": "caso",
+    "enunciado": "Un mensaje que nunca habías visto te pide «validar» tu cuenta en diez minutos o la perderás. No sabes qué estafa es. ¿Qué te dice tu regla?",
     "opciones": [
-      "La CNMV",
-      "La DGT",
-      "El INE",
-      "El Banco Mundial"
-    ],
-    "correcta": 0,
-    "explicacion": "Y tiene un buscador para comprobar si una entidad está autorizada."
-  },
-  {
-    "clave": "sc-f-37",
-    "leccion": "si-algo-sale-mal",
-    "enunciado": "¿Qué recoge tu plan de seguridad del curso?",
-    "opciones": [
-      "Dónde están tus fondos y tus copias, tus reglas fijas, tus cuentas, tu rutina de envío, qué hacer si algo sale mal y tu herencia",
-      "Solo tu contraseña del exchange",
-      "Tu seed phrase escrita",
-      "Nada: no hace falta escribirlo"
-    ],
-    "correcta": 0,
-    "explicacion": "Todo el curso en una hoja, sin escribir las palabras."
-  },
-  {
-    "clave": "sc-f-38",
-    "leccion": "tu-mapa-de-riesgos",
-    "enunciado": "Tienes 50 euros en una app para aprender. ¿Qué protección es la prioritaria?",
-    "opciones": [
-      "Una cuenta bien protegida y no caer en estafas",
-      "Comprar tres cold wallets",
-      "Grabar la seed phrase en titanio",
-      "Contratar un abogado"
-    ],
-    "correcta": 0,
-    "explicacion": "El esfuerzo crece con la cantidad; lo primero siempre es no caer en engaños."
-  },
-  {
-    "clave": "sc-f-39",
-    "leccion": "que-es-una-seed-phrase",
-    "enunciado": "¿Qué relación hay entre la seed phrase y la clave privada?",
-    "opciones": [
-      "Son lo mismo que el PIN",
-      "La clave privada se calcula a partir de la seed phrase",
-      "La clave privada es la contraseña del exchange",
-      "No tienen relación"
+      "Buscar primero cómo se llama esa estafa",
+      "Parar y entrar tú por tu camino de siempre",
+      "Validar rápido y cambiar la contraseña después",
+      "Contestar para pedir más información"
     ],
     "correcta": 1,
-    "explicacion": "Por eso, con la seed phrase, regeneras todas tus claves."
+    "explicacion": "No hace falta reconocer la estafa: basta con ver sus piezas. Alguien que llega primero, una prisa y una petición."
   },
   {
-    "clave": "sc-f-40",
-    "leccion": "inversiones-falsas-y-chiringuitos",
-    "enunciado": "¿Qué señal es típica de un esquema Ponzi o piramidal?",
+    "clave": "sc2-f-38",
+    "leccion": "cuentas-blindadas",
+    "tipo": "caso",
+    "enunciado": "Lidia ha puesto a su correo una contraseña nueva, larga y que no usa en otro sitio. ¿Cuál es su siguiente paso?",
     "opciones": [
-      "Pagarte más cuantas más personas traigas",
-      "Mostrarte los riesgos con claridad",
-      "Estar en el registro de la CNMV",
-      "No prometer ninguna rentabilidad"
+      "Un segundo paso sin SMS para ese correo",
+      "Repetir esa contraseña en su plataforma",
+      "Escribirla en una nota del móvil",
+      "Cambiarla otra vez dentro de un mes"
     ],
     "correcta": 0,
-    "explicacion": "Premiar por captar a otros es una marca clásica."
+    "explicacion": "Primero se cierra del todo el correo: contraseña única, segundo paso y códigos de recuperación en papel. Después, la plataforma."
+  },
+  {
+    "clave": "sc2-f-39",
+    "leccion": "cuentas-blindadas",
+    "tipo": "aplicar",
+    "enunciado": "Ordena estos segundos pasos del más débil al más fuerte frente a alguien que va a por ti.",
+    "opciones": [
+      "Llave física, SMS, aviso en el teléfono",
+      "Aviso en el teléfono, llave física, SMS",
+      "SMS, llave física, aviso en el teléfono",
+      "SMS, aviso en el teléfono, llave física"
+    ],
+    "correcta": 3,
+    "explicacion": "En el estudio de Google de 2019, el SMS frenó el 76 % de los ataques dirigidos; el aviso, el 90 %; y nadie que usara solo llave cayó."
+  },
+  {
+    "clave": "sc2-f-40",
+    "leccion": "cuentas-blindadas",
+    "tipo": "caso",
+    "enunciado": "Se te rompe el móvil donde tenías la aplicación de códigos. ¿Qué te permite entrar en tu correo?",
+    "opciones": [
+      "Un SMS con los mismos códigos de la aplicación",
+      "La contraseña del gestor escrita dos veces",
+      "Los códigos de recuperación que apuntaste",
+      "Esperar 24 horas a que se desactive el segundo paso"
+    ],
+    "correcta": 2,
+    "explicacion": "Se apuntan en papel al activar el segundo paso, y sirven justo para el día en que pierdes el móvil."
+  },
+  {
+    "clave": "sc2-f-41",
+    "leccion": "enviar-y-firmar-sin-errores",
+    "tipo": "caso",
+    "enunciado": "Tu plataforma te enseña una dirección y un memo para ingresar. Tu cartera no tiene casilla para el memo. ¿Qué haces?",
+    "opciones": [
+      "Envías igual: la dirección ya es tuya",
+      "Envías y escribes el memo en un correo",
+      "No envías hasta saber cómo añadirlo",
+      "Envías solo la mitad, por si acaso"
+    ],
+    "correcta": 2,
+    "explicacion": "Sin memo, el dinero llega a la plataforma pero no a tu cuenta. Se resuelve antes de pulsar, no después."
+  },
+  {
+    "clave": "sc2-f-42",
+    "leccion": "enviar-y-firmar-sin-errores",
+    "tipo": "aplicar",
+    "enunciado": "Pagas una comisión de más por enviar primero 20 euros de prueba y luego 980. ¿Qué compras con ella?",
+    "opciones": [
+      "Que el segundo envío se pueda anular",
+      "Que un error te cueste 20 euros y no 1.000",
+      "Que la red confirme antes el envío grande",
+      "Que la plataforma asegure la operación"
+    ],
+    "correcta": 1,
+    "explicacion": "La prueba demuestra que esa dirección y esa red funcionan antes de mover el resto."
+  },
+  {
+    "clave": "sc2-f-43",
+    "leccion": "enviar-y-firmar-sin-errores",
+    "tipo": "recordar",
+    "enunciado": "¿Cómo se compara una dirección antes de enviar?",
+    "opciones": [
+      "Entera; como mínimo, inicio, medio y final",
+      "Basta con los cuatro primeros caracteres",
+      "Basta con los extremos, que son los que varían",
+      "No hace falta si se ha copiado y pegado"
+    ],
+    "correcta": 0,
+    "explicacion": "Hay direcciones fabricadas para coincidir en los extremos. El medio es lo que las delata."
+  },
+  {
+    "clave": "sc2-f-44",
+    "leccion": "direcciones-envenenadas",
+    "tipo": "aplicar",
+    "enunciado": "¿Qué hace que una dirección gemela engañe a tanta gente?",
+    "opciones": [
+      "Que la red cambia las direcciones cada mes",
+      "Que las direcciones iguales comparten dueño",
+      "Que el historial borra los envíos antiguos",
+      "Que las carteras enseñan solo los extremos"
+    ],
+    "correcta": 3,
+    "explicacion": "Se ven los primeros y los últimos caracteres, y son los que el estafador consigue copiar. El medio la delata."
+  },
+  {
+    "clave": "sc2-f-45",
+    "leccion": "direcciones-envenenadas",
+    "tipo": "aplicar",
+    "enunciado": "¿Qué necesita un estafador para envenenar tu historial?",
+    "opciones": [
+      "Tus palabras de recuperación",
+      "Que pulses antes un enlace suyo",
+      "Acceso a tu correo electrónico",
+      "Solo tu dirección, que es pública"
+    ],
+    "correcta": 3,
+    "explicacion": "Los movimientos se ven en la blockchain. Le basta con mandarte unos céntimos desde una dirección parecida."
+  },
+  {
+    "clave": "sc2-f-46",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "caso",
+    "enunciado": "Han salido 100 euros de tu cartera y quedan 700. En el explorador ves que han entrado en una plataforma conocida. Ya has puesto a salvo los 700. ¿Qué te conviene?",
+    "opciones": [
+      "Escribir al ladrón y ofrecerle un trato",
+      "Pedir a la red que anule el envío",
+      "Avisar a su soporte y decirlo en la denuncia",
+      "Esperar a que la plataforma te avise"
+    ],
+    "correcta": 2,
+    "explicacion": "El envío no se anula, pero una plataforma puede bloquear la cuenta si se lo piden la policía o un juez, y solo si se llega a tiempo."
+  },
+  {
+    "clave": "sc2-f-47",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "aplicar",
+    "enunciado": "Tienes que vaciar una cartera cuyas palabras ha visto otro. ¿Para qué la recuperas en un aparato limpio?",
+    "opciones": [
+      "Para seguir usándola desde allí",
+      "Solo para pasar el dinero a otra nueva",
+      "Para que el ladrón pierda el acceso",
+      "Para que la policía pueda revisarla"
+    ],
+    "correcta": 1,
+    "explicacion": "Las palabras vistas no vuelven a ser secretas. Se recupera para vaciarla y no se usa más."
+  },
+  {
+    "clave": "sc2-f-48",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "aplicar",
+    "enunciado": "¿Qué señal comparten todos los falsos «recuperadores»?",
+    "opciones": [
+      "Piden dinero antes de hacer nada",
+      "Llaman desde un número extranjero",
+      "Piden que denuncies ante la policía",
+      "Cobran solo si recuperan algo"
+    ],
+    "correcta": 0,
+    "explicacion": "La CNMV lo resume en una regla: no pagar nunca por adelantado por un servicio de recuperación."
+  },
+  {
+    "clave": "sc2-f-49",
+    "leccion": "tu-plan-de-seguridad",
+    "tipo": "caso",
+    "enunciado": "Vas a escribir tu plan en la web del curso. ¿Cuál de estas frases puede ir en él?",
+    "opciones": [
+      "«Antes de enviar, mando 20 euros de prueba»",
+      "«Mis palabras están en casa de mi madre»",
+      "«La clave de mi correo es la de siempre»",
+      "«Tengo 8.200 euros en la cartera del móvil»"
+    ],
+    "correcta": 0,
+    "explicacion": "Un plan lleva decisiones y reglas, también un tope. Escondites, contraseñas y lo que tienes en cada sitio se quedan fuera de la web."
+  },
+  {
+    "clave": "sc2-f-50",
+    "leccion": "tu-plan-de-seguridad",
+    "tipo": "aplicar",
+    "enunciado": "¿Cuándo toca releer tu plan de seguridad?",
+    "opciones": [
+      "Solo si te han robado alguna vez",
+      "Nunca: un buen plan no se cambia",
+      "Cada vez que sube el precio de bitcoin",
+      "Al cambiar de aparato o de plataforma"
+    ],
+    "correcta": 3,
+    "explicacion": "Un plan que no se relee describe a alguien que ya no eres. Se revisa cada pocos meses y con cada cambio."
   }
 ]

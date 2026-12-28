@@ -1,126 +1,151 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>Nunca habrá más de 21 millones de bitcoins. Las monedas nuevas salen como recompensa a los mineros, y esa recompensa se parte por la mitad cada cuatro años aproximadamente, en un evento llamado halving. Aquí ves el calendario completo, cuántos bitcoins existen ya, cuántos se dan por perdidos y qué se puede concluir de todo eso para el precio, que es bastante menos de lo que se suele decir.</p>
+  <p>Nunca habrá más de 21 millones de bitcoins, y a finales de 2026 ya se ha creado más del 95 %. Los nuevos salen con cada bloque, y esa cantidad se parte por la mitad cada cuatro años, más o menos. El límite lo hacen cumplir los ordenadores de la red, no una empresa. Aquí haces la cuenta tú, y ves por qué un límite de cantidad no obliga al precio a subir.</p>
 </div>
 
-<h2>Un techo escrito en el programa</h2>
-
-<p>El euro no tiene un máximo de unidades: el banco central emite más o menos según su política. Bitcoin funciona al revés. Su programa fija desde el primer día cuántas monedas se crean y cuándo, y el total nunca pasará de <strong>21 millones</strong>. No lo decide un comité ni se puede cambiar por votación de una empresa: cambiarlo exigiría que la inmensa mayoría de quienes ejecutan la red aceptara un programa distinto.</p>
-
-<p>Esa previsibilidad es la propiedad que más se cita a su favor. Puedes saber hoy, con bastante precisión, cuántos bitcoins existirán dentro de diez años. Con casi ningún otro activo financiero se puede decir lo mismo.</p>
-
-<h2>De dónde salen los bitcoins nuevos</h2>
-
-<p>Como viste en la lección anterior, el minero que añade un bloque recibe una recompensa en bitcoins recién creados. Esa es la única vía por la que nacen monedas. Al principio eran 50 bitcoins por bloque. Cada 210.000 bloques, que a un bloque cada diez minutos son unos cuatro años, la recompensa se divide entre dos. Ese recorte es el <a href="/glosario/halving">halving</a>.</p>
-
-<table class="prose-table">
-  <thead>
-    <tr><th>Fecha</th><th>Recompensa por bloque</th><th>Bitcoins nuevos al día, aprox.</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Enero de 2009 (inicio)</td><td>50 BTC</td><td>7.200</td></tr>
-    <tr><td>28 de noviembre de 2012</td><td>25 BTC</td><td>3.600</td></tr>
-    <tr><td>9 de julio de 2016</td><td>12,5 BTC</td><td>1.800</td></tr>
-    <tr><td>11 de mayo de 2020</td><td>6,25 BTC</td><td>900</td></tr>
-    <tr><td>20 de abril de 2024</td><td>3,125 BTC</td><td>450</td></tr>
-    <tr><td>Hacia abril de 2028 (previsto)</td><td>1,5625 BTC</td><td>225</td></tr>
-  </tbody>
-</table>
-
-<p>La columna de la derecha sale de multiplicar la recompensa por los 144 bloques que se añaden de media cada día. La fecha de 2028 es una estimación: depende del ritmo real de los bloques y puede moverse unas semanas.</p>
-
-<div data-bloque="grafico"><script type="application/json">
+<div data-bloque="pregunta"><script type="application/json">
 {
-  "tipo": "barras",
-  "titulo": "Bitcoins nuevos que salen cada día",
-  "subtitulo": "Cada halving parte la emisión por la mitad.",
-  "formato": "num",
-  "datos": [
-    { "etiqueta": "2009-2012", "emision": 7200 },
-    { "etiqueta": "2012-2016", "emision": 3600 },
-    { "etiqueta": "2016-2020", "emision": 1800 },
-    { "etiqueta": "2020-2024", "emision": 900 },
-    { "etiqueta": "2024-2028", "emision": 450 },
-    { "etiqueta": "Desde 2028", "emision": 225 }
+  "repasa": "que-es-bitcoin-y-que-problema-resuelve",
+  "enunciado": "Rubén se equivoca al copiar la dirección, el código que dice adónde van sus bitcoins. Envía 0,05 y el envío ya está en un bloque. ¿Quién puede devolvérselos?",
+  "opciones": [
+    "El minero que añadió el bloque, si Rubén le paga una comisión",
+    "Quien controle esa dirección, si existe y quiere hacerlo",
+    "La red, si la mayoría de los ordenadores vota a su favor",
+    "Su banco, si lo reclama durante las primeras 24 horas"
   ],
-  "series": [{ "clave": "emision", "nombre": "BTC al día", "color": "#fbbf24" }],
-  "nota": "Recompensa por bloque × 144 bloques al día. 50 × 144 = 7.200; 3,125 × 144 = 450."
+  "correcta": 1,
+  "explicacion": "Sin intermediario, nadie anula un envío. Solo podría devolverlo quien tenga las claves de esa dirección, y puede que no las tenga nadie."
 }
 </script></div>
 
-<h2>Casi todos existen ya</h2>
+<h2>«Solo habrá 21 millones: tiene que subir»</h2>
 
-<p>Como la emisión empezó alta y se va reduciendo, la mayor parte de los bitcoins se creó en los primeros años. Hoy circulan cerca de 20 de los 21 millones. Lo que queda, alrededor de un millón, tardará más de un siglo en salir, cada vez más despacio.</p>
+<p>Eso oyó Candela en la oficina antes de su primera compra, el 2 de octubre de 2025. Le pareció lógico: si algo es limitado, valdrá más. Aquel día puso 75 €. El 27 de diciembre de 2026, lo que compró con ellos vale 33,24 €.</p>
 
-<p>Eso tiene una consecuencia que enlaza con lo que quizá hayas visto en otras monedas: en bitcoin apenas queda dilución por delante. La oferta en circulación y la oferta máxima están muy cerca. Quien compra hoy no tiene que preocuparse de que dentro de tres años haya el triple de unidades, que es el problema de muchos tokens recién lanzados.</p>
+<p>El límite no ha cambiado en ese tiempo. Así que la frase mezcla dos cosas: una que se puede comprobar y otra que no. Vamos a separarlas.</p>
+
+<h2>De dónde sale cada bitcoin nuevo</h2>
+
+<p>En la lección anterior viste que el minero que añade un bloque cobra bitcoins recién creados. Es la única forma de que nazcan. Al principio eran 50 por bloque. Cada 210.000 bloques, unos cuatro años, la cantidad se parte por la mitad. Ese recorte se llama <a href="/glosario/halving">halving</a>.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Desde</th><th>Por bloque</th><th>Nuevos al día</th><th>Creados en ese periodo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Enero de 2009</td><td>50</td><td>7.200</td><td>10.500.000</td></tr>
+    <tr><td>28 de noviembre de 2012</td><td>25</td><td>3.600</td><td>5.250.000</td></tr>
+    <tr><td>9 de julio de 2016</td><td>12,5</td><td>1.800</td><td>2.625.000</td></tr>
+    <tr><td>11 de mayo de 2020</td><td>6,25</td><td>900</td><td>1.312.500</td></tr>
+    <tr><td>20 de abril de 2024</td><td>3,125</td><td>450</td><td>En marcha</td></tr>
+  </tbody>
+</table>
+
+<p>Los nuevos al día salen de multiplicar por 144, los bloques que caben en un día a uno cada diez minutos. El próximo halving llegará en el bloque 1.050.000, hacia abril de 2028. La fecha es aproximada, porque los bloques no salen siempre al mismo ritmo.</p>
+
+<h2>La cuenta: cuántos existen hoy</h2>
+
+<p>No hace falta creerse la cifra de nadie. Con la tabla y el número del último bloque sale en cuatro pasos. El 27 de diciembre de 2026 la red iba por el bloque 981.900.</p>
+
+<ol class="prose-pasos">
+  <li><strong>Suma los cuatro periodos cerrados:</strong> 10.500.000 + 5.250.000 + 2.625.000 + 1.312.500 = 19.687.500 bitcoins, hasta el bloque 840.000.</li>
+  <li><strong>Cuenta los bloques desde entonces:</strong> 981.900 − 840.000 = 141.900.</li>
+  <li><strong>Multiplica por lo que crea cada uno:</strong> 141.900 × 3,125 = unos 443.440.</li>
+  <li><strong>Suma y compara con 21 millones:</strong> 19.687.500 + 443.440 = 20.130.940. Entre 21.000.000, el 95,9 %.</li>
+</ol>
 
 <div class="prose-dato">
-  <span class="prose-dato-cifra">Más del 94 %</span>
-  <span class="prose-dato-texto">La parte de los 21 millones de bitcoins que ya se ha emitido. El resto saldrá a lo largo de más de cien años.</span>
+  <span class="prose-dato-cifra">20,13 millones</span>
+  <span class="prose-dato-texto">Bitcoins creados a 27 de diciembre de 2026, más del 95 % del total. Quedan menos de 900.000, que tardarán más de un siglo en salir, cada vez más despacio.</span>
 </div>
 
-<h2>Los que no volverán a moverse</h2>
+<p>Cambia un solo dato, el número del bloque, y tienes la cifra de otro día. En el bloque 1.050.000 serán 20.343.750, el 96,9 %. Desde ahí esta cuenta deja de valer tal cual, porque cada bloque creará la mitad y habrá que añadir otra fila a la tabla.</p>
 
-<p>Hay una cifra más que conviene conocer. Una parte de los bitcoins emitidos se considera perdida para siempre: están en direcciones cuyas claves nadie tiene ya. Discos duros tirados, contraseñas olvidadas, dueños fallecidos sin dejar instrucciones.</p>
+<p>Un aviso sobre la palabra «existen»: son los creados, no los que se pueden usar. Una parte se perdió porque sus dueños perdieron las claves, y nadie sabe con exactitud cuántos son.</p>
 
-<p>La firma de análisis Chainalysis ha estimado esa cantidad en torno a <strong>3,7 millones de bitcoins</strong>. Es una inferencia, no un recuento: considera perdidas las monedas que llevan muchos años sin moverse, y no hay forma de saber con certeza si alguien conserva esas claves. Pero el orden de magnitud dice dos cosas. La oferta realmente disponible es menor que la oficial. Y, sobre todo, <strong>perder el acceso a tus bitcoins es un riesgo real y frecuente</strong>, no una anécdota.</p>
+<h2>No hace falta uno entero</h2>
+
+<p>Cada bitcoin se divide en cien millones de partes, llamadas <a href="/glosario/satoshi">satoshis</a>. Por eso Candela puede comprar 75 € cada mes. Si el precio sube o baja un 10 %, lo suyo sube o baja un 10 %, igual que un bitcoin entero.</p>
+
+<div class="prose-dato">
+  <span class="prose-dato-cifra">1.674.590 satoshis</span>
+  <span class="prose-dato-texto">Lo que suman las 15 compras de Candela. Escrito en bitcoins son 0,01674590: la misma cantidad, con la coma ocho puestos más a la izquierda.</span>
+</div>
+
+<h2>Quién hace cumplir el límite</h2>
+
+<p>No hay un guardia ni una empresa. El límite está escrito en el programa que ejecuta cada ordenador de la red, y todos revisan cada bloque. Si un minero se apuntara 6 bitcoins en lugar de 3,125, los demás rechazarían su bloque. Habría gastado la electricidad para nada.</p>
+
+<p>Tampoco es una ley de la naturaleza. En agosto de 2010, un fallo del programa dejó crear de golpe más de 184.000 millones de bitcoins, según la Bitcoin Wiki, la enciclopedia que mantiene la comunidad. En unas cinco horas había una versión corregida. La red la adoptó y aquellos bitcoins quedaron fuera de la lista.</p>
+
+<p>La historia enseña las dos caras. <strong>El límite se mantiene porque quienes usan la red ejecutan un programa que lo exige.</strong> Para cambiarlo tendrían que aceptar otro programa, y quien tiene bitcoins pierde si se crean más de lo previsto. Es muy difícil que ocurra, pero depende de personas.</p>
+
+<h2>Por qué el límite no fija el precio</h2>
+
+<p>Un precio sale de dos lados: cuánto hay y cuánta gente lo quiere. El programa fija el primero. Del segundo no dice nada. Compara el día del último halving con el 27 de diciembre de 2026, con precios reales:</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Qué</th><th>20 de abril de 2024</th><th>27 de diciembre de 2026</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Bitcoins nuevos al día</td><td>Bajan de 900 a 450</td><td>450</td></tr>
+    <tr><td>Bitcoins creados</td><td>19.687.500</td><td>20.130.940</td></tr>
+    <tr><td>Precio al cierre</td><td>61.082 €</td><td>46.043,68 €, un 25 % menos</td></tr>
+  </tbody>
+</table>
+
+<p>Entre medias también estuvo mucho más alto. Un caso no demuestra que el halving haga bajar el precio, igual que una subida no demuestra lo contrario. Además, la fecha se conoce con años de antelación: quien compra y vende ya puede contar con ella.</p>
 
 <div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">Nadie puede recuperar un bitcoin cuya clave se ha perdido: no hay servicio de atención al cliente ni botón de «he olvidado mi contraseña». Es la otra cara de no depender de un intermediario, y por eso la custodia tiene su propia lección en el módulo 4.</div>
+  <div class="prose-callout-body"><strong>El error habitual:</strong> comprar deprisa «porque se acaban». No se acaban: cada día cambian de manos bitcoins que ya existen. Quien puso 1.000 € el día del último halving por esa razón tenía unos 754 € el 27 de diciembre de 2026, sin contar comisiones.</div>
 </div>
 
-<h2>Bitcoin se puede dividir</h2>
-
-<p>Un malentendido frecuente es pensar que, con tan pocas unidades y un precio alto, hay que comprar un bitcoin entero. No. Cada bitcoin se divide en cien millones de partes. La más pequeña se llama <a href="/glosario/satoshi">satoshi</a>, en honor al autor del documento original.</p>
-
-<p>Puedes comprar 20 € de bitcoin igual que puedes comprar 20.000 €. Tendrás una fracción, y esa fracción se comporta exactamente igual que una moneda entera: sube y baja en el mismo porcentaje. El precio por unidad no dice si es caro o barato; lo que importa es cuánto vale la red entera y qué parte tienes tú.</p>
-
-<h2>Lo que el halving dice del precio, y lo que no</h2>
-
-<p>Aquí es donde más se exagera. El razonamiento popular es: si cada cuatro años se emite la mitad, y la demanda sigue igual, el precio tiene que subir. Tiene una parte de verdad y un salto lógico.</p>
-
-<div class="prose-vs">
-  <div class="prose-vs-lado prose-vs-lado--a">
-    <p class="prose-vs-title">Lo que sí es cierto</p>
-    <p class="prose-vs-sub">Hechos comprobables</p>
-    <ul>
-      <li data-tono="favor">La emisión nueva se reduce a la mitad</li>
-      <li data-tono="favor">La fecha se conoce con años de antelación</li>
-      <li data-tono="favor">Los mineros tienen menos monedas nuevas que vender</li>
-    </ul>
-  </div>
-  <div class="prose-vs-lado prose-vs-lado--b">
-    <p class="prose-vs-title">Lo que no se deduce</p>
-    <p class="prose-vs-sub">Conclusiones que se cuelan</p>
-    <ul>
-      <li data-tono="contra">Que la demanda vaya a mantenerse</li>
-      <li data-tono="contra">Que el mercado no lo haya descontado ya</li>
-      <li data-tono="contra">Que lo ocurrido cuatro veces vaya a repetirse</li>
-    </ul>
-  </div>
-</div>
-
-<p>La segunda línea de la columna derecha es la clave. Un acontecimiento que todo el mundo conoce con años de antelación difícilmente es una sorpresa. Y fíjate en las cifras de la tabla: en 2024 la emisión diaria bajó en 450 bitcoins, una cantidad pequeña frente a lo que se negocia cada día. El efecto del halving sobre la oferta es cada vez menor, porque cada vez queda menos por recortar.</p>
-
-<p>El módulo 2 dedica una lección entera a los «ciclos de cuatro años». De momento quédate con la versión prudente: <strong>el halving es un hecho de la oferta, no una predicción del precio</strong>.</p>
-
-<div data-bloque="verdadero-falso"><script type="application/json">
+<div data-bloque="clasificar"><script type="application/json">
 {
-  "titulo": "La oferta de bitcoin",
-  "afirmaciones": [
-    { "texto": "Nunca habrá más de 21 millones de bitcoins.", "verdadero": true, "explicacion": "Es el techo que fija el programa desde el primer día." },
-    { "texto": "Los bitcoins nuevos los emite una empresa cuando lo considera oportuno.", "verdadero": false, "explicacion": "Solo nacen como recompensa a quien añade un bloque, a un ritmo fijado de antemano." },
-    { "texto": "Tras el halving de abril de 2024, la recompensa por bloque es de 3,125 BTC.", "verdadero": true, "explicacion": "Pasó de 6,25 a 3,125. El siguiente recorte se espera hacia abril de 2028." },
-    { "texto": "Hay que comprar al menos un bitcoin entero.", "verdadero": false, "explicacion": "Se divide en cien millones de partes, los satoshis. Puedes comprar la fracción que quieras." },
-    { "texto": "Como el halving reduce la emisión, garantiza que el precio suba.", "verdadero": false, "explicacion": "Reduce la oferta nueva, pero el precio depende también de la demanda, y el mercado conoce la fecha con años de antelación." }
+  "titulo": "¿Lo fija el programa o depende de la gente?",
+  "instrucciones": "Lleva cada frase a su grupo.",
+  "grupos": [
+    { "id": "programa", "nombre": "Lo fija el programa" },
+    { "id": "gente", "nombre": "Depende de la gente" }
+  ],
+  "elementos": [
+    { "texto": "Cuántos bitcoins crea hoy cada bloque", "grupo": "programa", "explicacion": "Son 3,125 hasta el próximo halving, y cada ordenador lo revisa." },
+    { "texto": "Cuánto pagará alguien por un bitcoin en 2028", "grupo": "gente", "explicacion": "El programa no sabe nada de precios: dependen de quien compra y de quien vende." },
+    { "texto": "En qué bloque llega el próximo halving", "grupo": "programa", "explicacion": "En el 1.050.000. Lo aproximado es el día, no el bloque." },
+    { "texto": "Que se sigan usando las reglas actuales", "grupo": "gente", "explicacion": "Las reglas valen porque miles de personas ejecutan el programa que las lleva. Por eso cambiarlas es tan difícil, pero no imposible." },
+    { "texto": "Cuántas personas querrán comprar el año que viene", "grupo": "gente", "explicacion": "Es la mitad del precio que ningún límite de cantidad puede asegurar." }
   ]
 }
 </script></div>
 
-<h2>Ejercicio: la oferta, hoy</h2>
+<div class="prose-ejercicio">
+<h2>Ejercicio: cuenta los bitcoins de hoy</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> calculadora y el número del último bloque, que sale en cualquier explorador de bloques. Si no quieres buscarlo, usa el de Candela: 981.900.</p>
+<ol class="prose-pasos">
+  <li><strong>Resta 840.000</strong> al número del bloque y multiplica por 3,125.</li>
+  <li><strong>Suma 19.687.500.</strong> Son los bitcoins creados hasta ese bloque.</li>
+  <li><strong>Divide entre 21.000.000</strong> y multiplica por 100 para tener el porcentaje.</li>
+  <li><strong>Calcula lo que falta para el halving:</strong> resta tu bloque a 1.050.000 y divide entre 144. Son días.</li>
+</ol>
+<p>Con el bloque de Candela salen 20,13 millones, el 95,9 % y unos 473 días. Con uno posterior, los dos primeros resultados tienen que ser algo mayores y los días, menos.</p>
+<p><strong>Lo que te llevas:</strong> una cifra que has calculado tú. La próxima vez que alguien te meta prisa con que «quedan pocos», sabrás cuántos quedan.</p>
+</div>
 
-<p>En una web de datos de mercado, abre la ficha de bitcoin y apunta su oferta circulante y su oferta máxima. Divide la primera entre la segunda: ese es el porcentaje ya emitido. Después busca la altura actual de la cadena, es decir, el número del último bloque, y resta esa cifra de 1.050.000, que es el bloque del próximo halving. Divide el resultado entre 144 y tendrás los días que faltan, aproximadamente.</p>
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Haces la misma cuenta el día en que la red llega al bloque 1.000.000. ¿Qué te sale?",
+  "opciones": [
+    "20.187.500 creados y unos 347 días para el halving",
+    "20.187.500 creados y unos 1.111 días para el halving",
+    "20.687.500 creados y unos 347 días para el halving",
+    "3.125.000 creados y unos 347 días para el halving"
+  ],
+  "correcta": 0,
+  "explicacion": "Van 160.000 bloques desde el 840.000: por 3,125 son 500.000, y con los 19.687.500 suman 20.187.500. Faltan 50.000 bloques, que entre 144 son unos 347 días. Si te salen 3.125.000, has multiplicado todos los bloques por 3,125, y los antiguos crearon bastante más."
+}
+</script></div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> habrá 21 millones de bitcoins como mucho, y casi todos existen ya. La emisión se parte por la mitad cada cuatro años: desde abril de 2024 son 3,125 BTC por bloque. Varios millones se dan por perdidos. El halving es un dato cierto sobre la oferta; sobre el precio no garantiza nada.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> habrá 21 millones como mucho y más del 95 % ya se ha creado. El límite lo hacen cumplir miles de ordenadores que rechazan lo que se salte la regla. Dice cuántos bitcoins puede haber, no cuánto se pagará por ellos: cuando oigas «tiene que subir», pregunta quién va a querer comprarlos.</div>
 </div>

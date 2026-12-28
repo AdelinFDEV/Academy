@@ -1,40 +1,77 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>Las dos fases más peligrosas para un trader son opuestas y se parecen más de lo que crees. En una racha ganadora, la euforia empuja a subir el tamaño; en una caída, la necesidad de recuperar empuja a lo mismo. Las dos son el efecto de Thaler y Johnson en sus dos caras, y las dos se frenan con lo mismo: reglas de tamaño que no dependan de cómo te ha ido. Hoy preparas tu plan para ambas, antes de que lleguen.</p>
+  <p>Toda cuenta tiene rachas buenas y caídas, también con un método que gana. Lo que las hace peligrosas es cambiar el tamaño en caliente. Aquí aprendes a convertir una caída de R en un porcentaje de tu cuenta: con un riesgo del 1 %, 10R son cerca del 10 %. Y a calcular cuánto hay que ganar para volver, que siempre es algo más. Con esos números escribirás tu plan para las dos fases.</p>
 </div>
 
-<h2>La euforia: cuando todo sale bien</h2>
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "repasa": "la-revision-semanal",
+  "titulo": "La revisión de cada semana",
+  "afirmaciones": [
+    { "texto": "Una operación que siguió el plan y acabó en −1R se apunta como el error de la semana.", "verdadero": false, "explicacion": "Se revisa la decisión, no lo que hizo el precio. Perder siguiendo el plan entra en lo previsto." },
+    { "texto": "Si la semana acaba en verde, también se revisa.", "verdadero": true, "explicacion": "La mejor semana de Sergio escondía su pérdida más grande, la del stop movido." },
+    { "texto": "Si pruebas tres cambios a la vez y mejoras, sabrás que los tres sirven.", "verdadero": false, "explicacion": "No sabrás cuál ha servido. Por eso se prueba uno, y el domingo se comprueba si se cumplió." }
+  ]
+}
+</script></div>
 
-<p>Nadie busca ayuda en mitad de una racha ganadora, y por eso es tan peligrosa. Todo encaja: aciertas, la cuenta sube, sientes que por fin entiendes el mercado. En el módulo 2 viste por qué ese estado es arriesgado:</p>
+<h2>El mejor lunes y el martes siguiente</h2>
 
-<ul>
-  <li><strong>El efecto dinero de la casa:</strong> lo ganado se siente como dinero que no es tuyo, y arriesgarlo duele menos.</li>
-  <li><strong>El <a href="/glosario/exceso-de-confianza">exceso de confianza</a>:</strong> una racha corta se lee como prueba de habilidad, cuando con pocas operaciones el azar lo explica casi todo (lección 4.4).</li>
-  <li><strong>La hipótesis de Coates y Herbert:</strong> una racha que mantiene alta la testosterona podría empujar a asumir más riesgo. Es una hipótesis, pero describe bien lo que se siente.</li>
-</ul>
+<p>La cuarta semana de Sergio empieza con una ganancia de 80 €. Ese día marca «Fantástico». El martes a las 18:00, todavía eufórico, entra en una idea que ha visto en un grupo, fuera de su plan. Pierde. ¿Cuánto? Depende de lo que hiciera con el tamaño:</p>
 
-<p>El resultado típico es subir el tamaño justo al final de la racha. Y como las rachas no duran para siempre, la primera pérdida con el tamaño nuevo se come varias ganancias con el tamaño viejo. Vigílalo tú: en el Resumen de tu Diario, la tarjeta «Tus operaciones» lleva una etiqueta con tu racha en curso. Cuando marque cuatro ganadas seguidas o más, cuidado con subir el tamaño por euforia.</p>
+<table class="prose-table">
+  <thead>
+    <tr><th>Qué hace el martes</th><th>Pierde</th><th>Le queda de los 80 € del lunes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Dobla el riesgo: «estoy en racha»</td><td>80 €</td><td>Nada</td></tr>
+    <tr><td>Arriesga lo de siempre, que es lo que hizo</td><td>40 €</td><td>40 €</td></tr>
+    <tr><td>Sigue el semáforo: euforia es ámbar, a mitad</td><td>20 €</td><td>60 €</td></tr>
+  </tbody>
+</table>
 
-<h2>El drawdown: cuando todo sale mal</h2>
+<p>La regla del curso cabe en una línea: <strong>el riesgo nunca sube por una racha; puede bajar, y solo por una regla escrita antes.</strong> Con la lista previa del módulo 5, además, no habría entrado: la idea no era de su plan. La regla vale igual cuando ganas y te crees invencible que cuando pierdes y quieres volver deprisa. Lo que falta es saber cuánto es una caída y cuánto cuesta deshacerla.</p>
 
-<p>El <a href="/glosario/drawdown">drawdown</a> es la caída de tu cuenta desde su último máximo. En la lección 4.3 viste su matemática: recuperar cuesta más que caer. Y en la 4.4, que cualquier método, también uno ganador, pasa por rachas de pérdidas largas. El drawdown no es una posibilidad: es una certeza que llegará.</p>
+<h2>De R a porcentaje, paso a paso</h2>
+
+<p>La caída de una cuenta desde su punto más alto se llama <a href="/glosario/drawdown">drawdown</a>. Se mide siempre desde el máximo, no desde el dinero con el que empezaste. Esta es la mayor de Sergio en el mes:</p>
+
+<ol class="prose-pasos">
+  <li><strong>Busca el máximo.</strong> Empezó con 4.000 € y la primera operación le dio 80. Su cuenta llegó a 4.080 €.</li>
+  <li><strong>Busca el punto más bajo que vino después.</strong> El lunes de las tres pérdidas acabó con 3.920 €.</li>
+  <li><strong>Resta.</strong> 4.080 − 3.920 = 160 €. Como su R son 40 €, la caída es de 160 / 40 = 4R.</li>
+  <li><strong>Pásala a porcentaje.</strong> 160 / 4.080 = 0,039. Un 3,9 % desde el máximo.</li>
+  <li><strong>Calcula la vuelta.</strong> Para recuperar 160 € parte de 3.920: 160 / 3.920 = 0,041. Necesita ganar un 4,1 %.</li>
+</ol>
+
+<p>Hay un atajo que basta para hacer tu plan. Si arriesgas siempre el mismo porcentaje, multiplica las R de la caída por ese porcentaje:</p>
+
+<blockquote><strong>Caída en R × riesgo por operación ≈ caída de la cuenta</strong></blockquote>
+
+<p>Los 4R de Sergio, al 1 %, son cerca del 4 %. Y 10R serían cerca del 10 %, unos 400 €.</p>
+
+<h2>La misma caída con otro riesgo</h2>
+
+<p>Cambia un solo dato. Con el mismo método y las mismas 10R de caída, pero arriesgando el 2 %, la cuenta baja cerca de un 20 %. El método no ha empeorado: la caída es el doble porque lo es el riesgo.</p>
+
+<p>La vuelta crece más deprisa que la caída, porque se gana sobre una cuenta más pequeña:</p>
 
 <div class="prose-chart">
-  <div class="prose-chart-title">Lo que hay que ganar para recuperar una caída</div>
+  <div class="prose-chart-title">Lo que hay que ganar para volver al máximo</div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">Caída del 5 %</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:5%"></div></div>
+    <span class="prose-chart-value">+5,3 %</span>
+  </div>
   <div class="prose-chart-row">
     <span class="prose-chart-label">Caída del 10 %</span>
     <div class="prose-chart-track"><div class="prose-chart-fill" style="width:11%"></div></div>
-    <span class="prose-chart-value">+11 %</span>
+    <span class="prose-chart-value">+11,1 %</span>
   </div>
   <div class="prose-chart-row">
     <span class="prose-chart-label">Caída del 20 %</span>
     <div class="prose-chart-track"><div class="prose-chart-fill" style="width:25%"></div></div>
     <span class="prose-chart-value">+25 %</span>
-  </div>
-  <div class="prose-chart-row">
-    <span class="prose-chart-label">Caída de un tercio</span>
-    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:50%"></div></div>
-    <span class="prose-chart-value">+50 %</span>
   </div>
   <div class="prose-chart-row">
     <span class="prose-chart-label">Caída del 50 %</span>
@@ -43,60 +80,82 @@
   </div>
 </div>
 
-<p>En un drawdown aparece la otra cara del efecto de Thaler y Johnson: <strong>querer empatar</strong>. La caída se siente como una deuda, y la tentación es subir el tamaño para salir antes. Es exactamente lo que convierte una caída del 15 % en una del 40 %. La segunda gran trampa del drawdown es abandonar el método justo antes de que vuelva a rendir, por no haber esperado la caída.</p>
+<p>La cuenta es siempre la misma: lo perdido, dividido entre lo que te queda. Si caes un 20 %, te queda el 80 %, y 20 / 80 es un 25 %. <strong>Con caídas pequeñas la diferencia casi no se nota; con las grandes, manda.</strong></p>
 
-<div class="prose-vs">
-  <div class="prose-vs-lado prose-vs-lado--a">
-    <p class="prose-vs-title">Racha ganadora</p>
-    <p class="prose-vs-sub">Euforia</p>
-    <ul>
-      <li data-tono="contra">«Ahora puedo permitirme más»</li>
-      <li data-tono="contra">Sube el tamaño</li>
-      <li data-tono="contra">Baja la exigencia de la lista</li>
-    </ul>
-  </div>
-  <div class="prose-vs-lado prose-vs-lado--b">
-    <p class="prose-vs-title">Drawdown</p>
-    <p class="prose-vs-sub">Querer empatar</p>
-    <ul>
-      <li data-tono="contra">«Tengo que recuperarlo»</li>
-      <li data-tono="contra">Sube el tamaño</li>
-      <li data-tono="contra">Cambias de método a mitad</li>
-    </ul>
-  </div>
-</div>
+<h2>Cuánta caída es normal</h2>
 
-<p>Fíjate en la fila del medio. <strong>Las dos fases terminan en el mismo error: subir el tamaño.</strong> Por eso la defensa es la misma para las dos.</p>
-
-<h2>Un plan para cada fase, escrito de antemano</h2>
-
-<ol class="prose-pasos">
-  <li><strong>El tamaño no depende de la racha.</strong> Arriesgas el mismo porcentaje de la cuenta en cada operación, gane o pierda la anterior. Como es un porcentaje, el tamaño baja solo cuando la cuenta cae y sube solo cuando crece, sin que tengas que decidir nada.</li>
-  <li><strong>Tu caída normal, por escrito.</strong> Mira tu historial y la simulación de la lección 4.4: ¿qué caída es esperable con tu riesgo por operación? Escríbela. Cuando llegue, será «la que esperaba», no una sorpresa.</li>
-  <li><strong>Un umbral de revisión, no de pánico.</strong> Por ejemplo: si la caída supera el doble de lo esperable, bajo a la mitad de riesgo y reviso el método con calma, con los datos de mi Diario, no en mitad de la sesión.</li>
-  <li><strong>Tras una racha ganadora, una revisión igual de exigente.</strong> Pasa la lista con el mismo cuidado. La operación que más se salta la lista es la que viene después de cinco aciertos.</li>
-</ol>
+<p>Pulsa varias veces y mira la «peor caída desde un máximo». Es un método inventado que acierta el 45 % de las veces y gana 1,5R cuando acierta: de media, gana.</p>
 
 <div data-bloque="rachas"><script type="application/json">
 {
-  "titulo": "Las caídas de un método ganador",
+  "titulo": "Las caídas de un método que gana de media",
   "operaciones": 200,
   "acierto": 45,
   "ganancia_r": 1.5,
   "perdida_r": 1,
-  "nota": "Un método que acierta el 45 % y gana 1,5R por acierto: esperanza positiva. Mira la «peor caída desde un máximo» en varias series. Esa es la caída que tienes que esperar antes de que llegue."
+  "nota": "Los números de este método son fijos: no son los tuyos. Multiplica la peor caída por tu riesgo por operación y verás cuánto habría bajado tu cuenta."
 }
 </script></div>
 
 <div class="prose-dato">
-  <span class="prose-dato-cifra">Vuelta a máximos</span>
-  <span class="prose-dato-texto">El hito de tu Diario que cuenta las caídas de más del 5 % que recuperaste hasta un nuevo máximo. Premia aguantar el drawdown con el método, no salir de él a la desesperada.</span>
+  <span class="prose-dato-cifra">12R</span>
+  <span class="prose-dato-texto">La mitad de las series de este método tiene una caída de 12R o más en 200 operaciones, unas tres de cada diez llegan a 15R y una de cada diez, a 20R. Lo hemos simulado 100.000 veces. Al 1 % son cerca del 12 % y del 20 % de la cuenta.</span>
 </div>
 
-<h2>Ejercicio del módulo, tercera parte</h2>
+<p>Dos avisos. Tu método no es ese: con menos ventaja, las caídas suelen ser mayores. Y el atajo es aproximado. Vale si tu R son los mismos euros, como dentro de un mes. Si la caída dura más y recalculas tu 1 % el día 1, cada pérdida quita algo menos. Si el precio salta por encima de tu stop, quitan más.</p>
 
-<p>Escribe en la nota del día de tu Diario tus dos planes de fase: qué haces tras una racha de cuatro ganadas y qué haces si la cuenta cae de tu máximo más de lo esperable. Usa la simulación de arriba, con tu acierto y tu relación entre ganancia y pérdida si los conoces, para estimar tu caída normal. Pasarán al plan final.</p>
+<p>Una caída de 10R, entonces, no demuestra que tu método esté roto. Tampoco anuncia que vaya a recuperarse: la siguiente operación no sabe lo que has perdido. Es <strong>una señal para revisar con calma</strong>, no para decidir ese mismo día.</p>
+
+<h2>Tres frenos, decididos antes</h2>
+
+<p>Los números son una elección de este curso, no un dato de ningún estudio. Se cuentan en euros, desde tu máximo:</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Caída</th><th>Qué haces</th><th>Cómo vuelves</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>5R</td><td>No abres nada nuevo hasta la revisión del domingo. Lo abierto sigue con su stop y su objetivo</td><td>Con el riesgo que diga tu lista: si tus dos últimas son pérdidas, la mitad</td></tr>
+    <tr><td>10R</td><td>Una semana sin abrir nada nuevo. Lo abierto, igual</td><td>A mitad de riesgo, hasta recuperar la mitad de la caída</td></tr>
+    <tr><td>15R</td><td>No abres nada nuevo y miras de dónde vienen las pérdidas. Lo abierto, igual</td><td>Como tras 10R, y solo tras corregir o comprobar</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Cada freno salta una sola vez por caída, al bajar. Vuelve a contar cuando la cuenta marca un nuevo máximo.</strong> Si vuelves tras el de 5R y pierdes otra, estás en 6R y no paras otra vez: el siguiente freno es el de 10R.</p>
+
+<p>El de 15R es una excepción a «no juzgo mi método hasta las cien operaciones». <strong>No prueba que el método falle:</strong> al de arriba, que gana de media, le pasa en unas 14 de cada 100 series de cien operaciones. Lo hemos simulado, siempre con el mismo riesgo y sin que una operación influya en otra. Sirve para no seguir perdiendo sin mirar. Si las pérdidas vienen de saltarte el plan, corriges eso. Si vienen de cumplirlo, compruebas las reglas sin dinero antes de seguir.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> subir el riesgo «solo hasta recuperar». Si Sergio cae un 10 % y pasa a arriesgar el 3 %, otras 10R en contra ya no le quitan otro 10 %, sino cerca del 30 % de lo que queda. La cuenta pasaría de 3.600 € a unos 2.520.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: tus caídas de 5R y de 10R, en euros</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> el tamaño de tu cuenta y tu riesgo por operación. Si no operas, usa una cuenta de 2.000 € al 1 %.</p>
+<ol class="prose-pasos">
+  <li><strong>Calcula tu R en euros:</strong> tu cuenta por tu porcentaje de riesgo.</li>
+  <li><strong>Multiplícala por 5 y por 10.</strong> Son los euros que perderías en cada caída.</li>
+  <li><strong>Pásalos a porcentaje:</strong> divide cada cifra entre el tamaño de tu cuenta.</li>
+  <li><strong>Calcula la vuelta:</strong> divide los euros perdidos entre los que te quedarían.</li>
+  <li><strong>Mira la cifra de 10R en euros.</strong> Si verla en tu cuenta te haría abandonar tu plan, tu riesgo es demasiado alto para ti. En la lección siguiente harás otra vez esta cuenta, con tu caja de riesgo delante, para bajar el porcentaje si hace falta.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> saber hacer la cuenta que usarás en tu plan de caídas. No hace falta que guardes los números: en la 6.4 la repites. Con la cuenta de 2.000 € salen 100 € (un 5 %, y un 5,3 % para volver) y 200 € (un 10 %, y un 11,1 %). Si con los tuyos la vuelta no sale mayor que la caída, repasa el paso 4.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Una cuenta está en su máximo, 6.000 €, y arriesga 60 € por operación. Encadena una caída de 8R. ¿Cuánto ha bajado y cuánto tiene que ganar para volver?",
+  "opciones": [
+    "Un 8 %, y necesita ganar otro 8 %",
+    "Un 8 %, y necesita ganar cerca de un 8,7 %",
+    "Un 4,8 %, y necesita ganar cerca de un 5 %",
+    "Un 13 %, y necesita ganar cerca de un 15 %"
+  ],
+  "correcta": 1,
+  "explicacion": "8 × 60 = 480 €, que son el 8 % de 6.000. Quedan 5.520, y 480 / 5.520 es un 8,7 %. Contestar otra vez un 8 % olvida que se vuelve desde una cuenta más pequeña."
+}
+</script></div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> la euforia de una racha y la desesperación de un drawdown terminan en el mismo error, subir el tamaño. Riesgo fijo en porcentaje, tu caída normal escrita de antemano y un umbral de revisión con calma te protegen en las dos fases.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> las R de una caída por tu riesgo por operación dan, más o menos, lo que baja tu cuenta: 10R al 1 % son cerca del 10 %, y para volver hace falta un 11,1 %. También un método que gana pasa por ahí. El riesgo no sube nunca por una racha, ni buena ni mala; solo baja por una regla escrita.</div>
 </div>

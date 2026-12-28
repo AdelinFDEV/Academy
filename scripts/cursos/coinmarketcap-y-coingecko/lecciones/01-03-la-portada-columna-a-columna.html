@@ -1,106 +1,180 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>La portada de las dos webs es una tabla con las mismas columnas: puesto, nombre, precio, variaciones, capitalización, volumen, oferta y un gráfico pequeño. Aquí las recorres una a una para saber qué mide cada cual, cuáles se pueden comparar entre monedas y cuáles no. Es el mapa del resto del curso: cada columna tiene después su lección.</p>
+  <p>La portada ordena las monedas por tamaño, no por calidad. De sus columnas, tres dicen lo importante: capitalización, volumen y suministro en circulación. El precio por unidad no sirve para comparar, y los porcentajes solo cuentan lo que ha pasado en su ventana de tiempo. Con eso eliges las tres monedas que te acompañarán todo el curso y empiezas a escribir tu revisión.</p>
 </div>
 
-<h2>Una tabla ordenada por tamaño, no por calidad</h2>
-
-<p>Lo primero que ves al entrar es una lista con bitcoin arriba. El orden no es alfabético ni de antigüedad, y mucho menos de «mejor a peor». <strong>Las monedas están ordenadas por capitalización</strong>: el valor de todas sus unidades en circulación. La primera es la más grande, no la más recomendable.</p>
-
-<p>Ese orden se puede cambiar. Si pulsas la cabecera de cualquier columna, la tabla se reordena por ella: por volumen, por subida en 24 horas, por precio. Es útil, y también es la forma más rápida de acabar mirando monedas que no deberías, como verás en el módulo 5 con las listas de mayores subidas.</p>
-
-<h2>Las columnas, una a una</h2>
-
-<table class="prose-table">
-  <thead>
-    <tr><th>Columna</th><th>Qué mide</th><th>¿Sirve para comparar monedas?</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><strong># (puesto)</strong></td><td>La posición por capitalización</td><td>Sí: dice quién es más grande</td></tr>
-    <tr><td><strong>Precio</strong></td><td>El precio de referencia de una unidad</td><td>No. Es la trampa del módulo 2</td></tr>
-    <tr><td><strong>1 h, 24 h, 7 d</strong></td><td>Cuánto ha cambiado el precio en ese tiempo</td><td>Con cuidado: son ventanas móviles</td></tr>
-    <tr><td><strong>Capitalización</strong></td><td>Precio × unidades en circulación</td><td>Sí: es la medida de tamaño</td></tr>
-    <tr><td><strong>Volumen (24 h)</strong></td><td>Cuánto dinero se ha negociado en un día</td><td>Sí, en relación con la capitalización</td></tr>
-    <tr><td><strong>Oferta circulante</strong></td><td>Cuántas unidades hay en el mercado</td><td>Solo dentro de la misma moneda</td></tr>
-    <tr><td><strong>Últimos 7 días</strong></td><td>Un gráfico mínimo del precio</td><td>No: cada uno tiene su propia escala</td></tr>
-  </tbody>
-</table>
-
-<p>Vamos con lo que no se ve a simple vista en cada una.</p>
-
-<h2>El puesto y el nombre</h2>
-
-<p>Junto al puesto va el nombre de la moneda y su símbolo, un código de tres a cinco letras: BTC, ETH, SOL. Aquí hay un aviso temprano: <strong>el símbolo no es único</strong>. Nada impide que dos proyectos distintos usen las mismas letras, y pasa a menudo con las monedas pequeñas. Lo único que identifica de verdad a un token es su dirección de contrato, que verás en el módulo 4.</p>
-
-<p>En CoinMarketCap, además, no todas las monedas tienen puesto. Su metodología distingue varios niveles: las 200 primeras, que exigen oferta verificada y otros requisitos; las del 201 en adelante, con capitalización verificada; y las <strong>sin clasificar</strong>, que no tienen capitalización verificada y se ordenan por volumen. Una moneda sin puesto no es necesariamente mala, pero es una de la que la web no ha podido confirmar cuántas unidades circulan. Es un dato.</p>
-
-<h2>Las variaciones: ventanas que se mueven</h2>
-
-<p>Las columnas de 1 hora, 24 horas y 7 días dicen cuánto ha cambiado el precio respecto a hace ese tiempo. Son <strong>ventanas móviles</strong>: la de 24 horas compara el precio de ahora con el de hace exactamente 24 horas, no con el de «ayer al cierre», porque aquí no hay cierre.</p>
-
-<p>Eso tiene una consecuencia práctica. Si una moneda cayó un 30 % ayer a las diez de la mañana y no se ha movido desde entonces, a las once de hoy su columna de 24 horas marcará un 0 %. La caída no ha desaparecido: ha salido de la ventana. Por eso conviene mirar siempre las tres columnas juntas, y el gráfico.</p>
-
-<div data-bloque="grafico"><script type="application/json">
+<div data-bloque="pregunta"><script type="application/json">
 {
-  "tipo": "linea",
-  "titulo": "Una caída que «desaparece» de la columna de 24 h",
-  "subtitulo": "El precio cae un 30 % y se queda plano. Lo que marca la columna depende de la hora a la que mires.",
-  "formato": "eur",
-  "datos": [
-    { "etiqueta": "Ayer 08:00", "precio": 1.0 },
-    { "etiqueta": "Ayer 10:00", "precio": 0.7 },
-    { "etiqueta": "Ayer 16:00", "precio": 0.7 },
-    { "etiqueta": "Ayer 22:00", "precio": 0.71 },
-    { "etiqueta": "Hoy 04:00", "precio": 0.7 },
-    { "etiqueta": "Hoy 09:00", "precio": 0.7 },
-    { "etiqueta": "Hoy 11:00", "precio": 0.7 }
+  "repasa": "como-se-calcula-el-precio-de-una-criptomoneda",
+  "enunciado": "Kike sigue un token que se negocia en cuatro plataformas. Tres lo tienen a 0,50 €. La cuarta, a 0,70 €, declara de pronto muchísimo más volumen que las otras juntas. Si la web no aparta nada, ¿qué le pasa al precio de la ficha?",
+  "opciones": [
+    "Sigue en 0,50 €, porque tres plataformas de cuatro coinciden en ese precio",
+    "Se acerca a 0,70 €, aunque en las otras tres no haya cambiado nada",
+    "Queda en 0,55 €, que es la media de los cuatro precios que hay",
+    "Baja de 0,50 €, porque hay más unidades a la venta que antes"
   ],
-  "series": [{ "clave": "precio", "nombre": "Precio", "color": "#ff8a7a" }],
-  "nota": "Ejemplo inventado. A las 09:00 de hoy la columna de 24 h marca −30 % (frente a 1,00 €). A las 11:00 marca 0 % (frente a 0,70 €). La de 7 días sigue marcando −30 %."
+  "correcta": 1,
+  "explicacion": "Pesa más quien más volumen declara, no lo que diga la mayoría. Los 0,55 € serían la media normal, en la que todas cuentan igual."
 }
 </script></div>
 
-<div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">Un porcentaje grande en verde tampoco significa lo que parece. Una moneda que cae de 1,00 € a 0,10 € y después sube a 0,20 € marca «+100 %» y sigue un 80 % por debajo de donde estaba. El porcentaje siempre se calcula sobre el punto de partida de la ventana.</div>
-</div>
+<h2>Cuatro monedas en la misma pantalla</h2>
 
-<h2>Capitalización, volumen y oferta: el triángulo del curso</h2>
+<p>Aurora abre la portada y hace lo que hace todo el mundo: mira la columna del precio. Bitcoin cuesta casi 46.000 €; Brisa, 0,08 €. «Una es carísima y la otra está tirada de precio», piensa. Después mira las dos columnas de al lado:</p>
 
-<p>Las tres columnas siguientes son las que de verdad describen a una moneda, y dedicarás a ellas los módulos 2 y 3. De momento, quédate con qué pregunta responde cada una:</p>
+<table class="prose-table">
+  <thead>
+    <tr><th>Moneda</th><th>Precio</th><th>Capitalización</th><th>Volumen 24 h</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Bitcoin</td><td>45.954 €</td><td>925.113 millones €</td><td>15.791 millones €</td></tr>
+    <tr><td>LEO</td><td>8,36 €</td><td>7.691 millones €</td><td>0,69 millones €</td></tr>
+    <tr><td>Uniswap (UNI)</td><td>4,23 €</td><td>2.561 millones €</td><td>198 millones €</td></tr>
+    <tr><td>Brisa (inventada)</td><td>0,08 €</td><td>12 millones €</td><td>3,6 millones €</td></tr>
+  </tbody>
+</table>
 
-<ol class="prose-pasos">
-  <li><strong>Capitalización: ¿cómo de grande es?</strong> Es el precio multiplicado por las unidades en circulación. Es lo que permite comparar una moneda de céntimos con otra de miles de euros. Tiene su ficha en el diccionario: <a href="/glosario/market-cap">market cap</a>.</li>
-  <li><strong>Volumen: ¿cuánto se mueve?</strong> Es el dinero negociado en las últimas 24 horas. Una moneda grande que casi no se negocia y una pequeña con un volumen enorme son, las dos, señales que hay que saber leer.</li>
-  <li><strong>Oferta circulante: ¿cuántas hay?</strong> Las unidades que están en manos del público. Al lado suele ir una barra que indica qué parte de la oferta máxima ya ha salido. Su ficha: <a href="/glosario/oferta-circulante">oferta circulante</a>.</li>
-</ol>
+<p>Las tres primeras son reales, con datos de CoinGecko del 27 de diciembre de 2026. Fíjate en LEO y en UNI: LEO vale el triple en conjunto y, sin embargo, ese día se negoció casi 300 veces menos. Con el precio solo, nada de eso se ve.</p>
 
-<p>Fíjate en que las tres están atadas: la capitalización sale de multiplicar precio por oferta. Si sabes dos de las tres cifras, puedes calcular la tercera, y lo harás a mano en la lección 2.1.</p>
+<p><strong>La lista va de mayor a menor capitalización: el primero es el más grande, no el mejor.</strong> Y el puesto depende de quién cuenta. Ese día LEO era el 12 en CoinGecko y el 11 en CoinMarketCap.</p>
 
-<h2>El gráfico pequeño engaña</h2>
+<h2>Qué dice cada columna</h2>
 
-<p>La última columna es una línea diminuta con el precio de los últimos siete días, en verde si sube y en rojo si baja. Es cómoda, pero <strong>cada línea tiene su propia escala</strong>. La de una moneda que se ha movido un 1 % ocupa el mismo alto que la de una que se ha movido un 60 %. Dos líneas con la misma forma pueden esconder movimientos que no se parecen en nada. Para saber cuánto, mira el número de la columna de 7 días, no el dibujo.</p>
+<p>Los nombres son los de CoinMarketCap en español, a diciembre de 2026. Pueden cambiar; la idea, no.</p>
 
-<div data-bloque="verdadero-falso"><script type="application/json">
+<table class="prose-table">
+  <thead>
+    <tr><th>Columna</th><th>Qué mide</th><th>¿Sirve para comparar?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Precio</td><td>Lo que cuesta una unidad, de media</td><td>No. Lo verás en la lección siguiente</td></tr>
+    <tr><td>1 h, 24 h, 7 d</td><td>Cuánto ha cambiado el precio en ese tiempo</td><td>Con cuidado: olvidan lo anterior</td></tr>
+    <tr><td>Capitalización de mercado</td><td>Precio × unidades en circulación</td><td>Sí: es el tamaño</td></tr>
+    <tr><td>Volumen (24 h)</td><td>El dinero negociado en un día, según las plataformas</td><td>Sí, junto a la capitalización</td></tr>
+    <tr><td>Suministro en circulación</td><td>Cuántas unidades hay en el mercado</td><td>Solo con la misma moneda</td></tr>
+    <tr><td>Gráfico de 7 días</td><td>La forma del precio en una semana</td><td>No: cada uno tiene su propia escala</td></tr>
+  </tbody>
+</table>
+
+<p>Las tres que más usarás son la <a href="/glosario/market-cap">capitalización</a>, el <a href="/glosario/volumen">volumen</a> y el suministro, u <a href="/glosario/oferta-circulante">oferta circulante</a>. A cada una le dedicamos varias lecciones.</p>
+
+<p>Falta el nombre, que engaña más de lo que parece. <strong>Ni el nombre ni las siglas son únicos</strong>: cualquiera puede crear otro token que se llame Brisa. Lo que distingue a un token es la dirección de su contrato, el código que lo identifica en su red. Lo comprobarás en el módulo 4. Mientras tanto, si buscas un nombre y salen varios, no des por hecho cuál es el tuyo.</p>
+
+<div data-bloque="clasificar"><script type="application/json">
 {
-  "titulo": "¿Lo has leído bien?",
-  "afirmaciones": [
-    { "texto": "La moneda que está en el puesto 1 es la mejor inversión de la lista.", "verdadero": false, "explicacion": "El puesto ordena por capitalización, es decir, por tamaño. No dice nada sobre si es buena compra." },
-    { "texto": "Si la columna de 24 h marca 0 %, la moneda no ha tenido ninguna caída reciente.", "verdadero": false, "explicacion": "Solo dice que el precio es igual al de hace 24 horas. Una caída anterior ya ha salido de la ventana." },
-    { "texto": "Dos monedas distintas pueden compartir el mismo símbolo.", "verdadero": true, "explicacion": "El símbolo no es único. Lo que identifica a un token es su dirección de contrato." },
-    { "texto": "Con el precio y la oferta circulante se puede calcular la capitalización.", "verdadero": true, "explicacion": "Capitalización = precio × oferta circulante. Lo harás a mano en el módulo 2." },
-    { "texto": "Los gráficos pequeños de 7 días comparten todos la misma escala.", "verdadero": false, "explicacion": "Cada uno se ajusta a su propio máximo y mínimo: la forma no dice cuánto se ha movido." }
+  "titulo": "¿Se puede concluir eso?",
+  "instrucciones": "Fermín mira solo la portada. Lleva cada frase a su grupo.",
+  "grupos": [
+    { "id": "si", "nombre": "Lo dice la portada" },
+    { "id": "no", "nombre": "No se sabe con eso" }
+  ],
+  "elementos": [
+    { "texto": "«Esta moneda es más grande que aquella: tiene más capitalización»", "grupo": "si", "explicacion": "Es justo lo que mide la capitalización." },
+    { "texto": "«Está en el puesto 15, así que es más segura que la del 40»", "grupo": "no", "explicacion": "El puesto ordena por tamaño. No mide la seguridad." },
+    { "texto": "«Hoy se ha declarado menos volumen en esta que en la de abajo»", "grupo": "si", "explicacion": "Se compara el volumen de las dos. Que sea cierto es otra pregunta: lo declaran las plataformas." },
+    { "texto": "«Cuesta 0,02 €: tiene más recorrido que una de 300 €»", "grupo": "no", "explicacion": "El precio de una unidad no dice cuánto puede subir. Falta saber cuántas unidades hay." },
+    { "texto": "«Las dos líneas tienen la misma forma: han subido lo mismo»", "grupo": "no", "explicacion": "Cada gráfico pequeño tiene su escala. Una subida del 1 % y otra del 60 % pueden dibujar la misma línea." }
   ]
 }
 </script></div>
 
-<h2>Lo que la portada no enseña</h2>
+<h2>Los porcentajes tienen mala memoria</h2>
 
-<p>La tabla es un resumen, y como todo resumen deja cosas fuera. No aparece el FDV, que dice cuánto valdría la moneda con todas sus unidades en el mercado. No aparece dónde se negocia ni con cuánta facilidad. No aparece cuántas unidades se van a liberar el mes que viene. Todo eso está un clic más adentro, en la ficha de cada moneda, y algunas columnas se pueden añadir a la tabla desde el botón de personalizar.</p>
+<p>La columna de 24 horas compara el precio de ahora con el de hace exactamente 24 horas. No hay cierre ni apertura: la ventana se mueve contigo. Si un token se hundió un 30 % ayer a las diez y no se ha movido desde entonces, hoy a las once su columna marca 0 %. La caída no se ha arreglado: ha salido de la ventana.</p>
 
-<h2>Ejercicio: personaliza tu tabla</h2>
+<p>Pasa también con monedas reales. Este es UNI el mismo día, según hasta dónde mires:</p>
 
-<p>En la web que prefieras, busca el botón para personalizar columnas y añade dos: la valoración totalmente diluida (FDV o «Fully Diluted Market Cap») y el cociente entre volumen y capitalización, si lo ofrece. Cambia también la moneda de referencia a euros. Con eso tendrás delante la tabla con la que vas a trabajar el resto del curso.</p>
+<div data-bloque="grafico"><script type="application/json">
+{
+  "tipo": "barras",
+  "titulo": "La misma moneda, cinco ventanas",
+  "subtitulo": "Cuánto ha cambiado el precio de UNI en euros desde hace…",
+  "formato": "pct",
+  "datos": [
+    { "etiqueta": "24 h", "cambio": -0.2 },
+    { "etiqueta": "7 días", "cambio": 3.3 },
+    { "etiqueta": "30 días", "cambio": -3.8 },
+    { "etiqueta": "60 días", "cambio": -34.8 },
+    { "etiqueta": "1 año", "cambio": -15.5 }
+  ],
+  "series": [{ "clave": "cambio", "nombre": "Cambio", "color": "#ff8a7a" }],
+  "nota": "Datos de CoinGecko, 27 de diciembre de 2026. Quien solo mire los 7 días ve una moneda que sube; en 60 días ha perdido más de un tercio de su precio."
+}
+</script></div>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> ordenar la lista por la mayor subida y comprar la de arriba. Quien puso 1.000 € en un token que cayó un 90 % se quedó con 100 €. Si después sube un 100 %, la portada lo enseña en verde, el primero de la lista. Esa persona tiene 200 €: sigue perdiendo 800.</div>
+</div>
+
+<h2>Elige tus tres monedas</h2>
+
+<p>A partir de aquí todo se practica con tres monedas, siempre las mismas. Elegirlas <strong>no es comprarlas</strong>: son tu material de prácticas. Conviene que sean distintas entre sí, porque cada una enseña algo que las otras no:</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Cómo tiene que ser</th><th>Para qué te sirve</th><th>La de Aurora</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Grande y conocida</td><td>Ver una ficha con todos sus datos</td><td>UNI, el token de una plataforma de intercambio</td></tr>
+    <tr><td>Grande que casi no se negocie, o una mediana</td><td>Ver que tamaño y movimiento no van juntos</td><td>LEO, el token que emitió el grupo de la plataforma Bitfinex</td></tr>
+    <tr><td>Un token pequeño que tenga contrato</td><td>Practicar donde hay más peligro</td><td>Brisa, la del mensaje</td></tr>
+  </tbody>
+</table>
+
+<p>Para la segunda, busca entre las cien primeras una con mucha capitalización y un volumen ridículo a su lado. Para la tercera, comprueba que en su ficha aparece el apartado «Contratos». Si dudas, usa las tres de Aurora: el curso te da sus datos.</p>
+
+<h2>El orden de tu revisión</h2>
+
+<p>Al final del curso le harás a cada moneda siete preguntas, siempre en este orden: <strong>identidad, tamaño, oferta, volumen, liquidez, historia y contexto</strong>. Es decir: si es la auténtica, cuánto vale entera, cuántas unidades faltan por salir, si se negocia de verdad, si cabe tu compra, de dónde viene y cómo está el mercado.</p>
+
+<p>Lo aprenderás en otro orden, porque para entender la primera hacen falta los números de las demás. La primera vez se tarda media hora por moneda; con práctica, diez minutos.</p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: elige las tres y di por qué</h2>
+<p><strong>Tu revisión, parte 1 de 7.</strong> <strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> una de las dos webs, o la tabla de Aurora. No hay que comprar nada.</p>
+<ol class="prose-pasos">
+  <li><strong>Busca una moneda para cada fila</strong> de la tabla. No uses enlaces que te hayan enviado: escribe el nombre en el buscador de la web.</li>
+  <li><strong>Apunta tres datos de cada una:</strong> capitalización, volumen de 24 horas y suministro en circulación. Escríbelos en la caja, con la fecha al lado, porque mañana serán otros.</li>
+  <li><strong>Comprueba que son distintas.</strong> La mayor tiene que ser al menos diez veces más grande que la pequeña. Y si la segunda es de las que casi no se negocian, su volumen no llegará a la milésima parte de su capitalización.</li>
+  <li><strong>Escribe por qué has elegido cada una</strong>, en media línea. «Porque va a subir» no vale: aquí se elige lo que ayuda a practicar.</li>
+  <li><strong>Pon en orden las columnas.</strong> Con la tabla de esta lección delante, decide cuál mirarás primero y cuál la última.</li>
+</ol>
+<p>Ha salido bien si alguien que no te conoce entiende qué te enseña cada una. A Aurora le sale: UNI es unas 200 veces más grande que Brisa, y LEO apenas se negocia para lo que vale. Si usas las suyas, el suministro en circulación es de 605,3 millones de unidades en UNI, 919,9 millones en LEO y 150 millones en Brisa.</p>
+<p><strong>Lo que te llevas:</strong> tus tres monedas de prácticas. Las usarás en todos los módulos.</p>
+</div>
+
+<div data-bloque="cuaderno"><script type="application/json">
+{
+  "clave": "mis-tres-monedas",
+  "titulo": "¿Qué tres monedas sigo, por qué esas y qué columnas miro primero?",
+  "uso": "Es la parte 1 de tu revisión. La abrirás en la lección 2.1, para calcular el tamaño de cada una, y en la última.",
+  "ayuda": "Una línea por moneda, con su capitalización, su volumen, su suministro en circulación y la fecha. Otra para las columnas. No escribas cuánto tienes ni ninguna dirección tuya.",
+  "ejemplo": "Datos del 27-12-2026. 1. UNI: grande y conocida, para ver una ficha con todos sus datos. Capitalización, 2.561 M€; volumen, 198 M€; circulan 605,3 millones. 2. LEO: está entre las mayores y casi no se negocia; quiero entender qué significa eso. 7.691 M€; volumen, 0,69 M€; circulan 919,9 millones. 3. Brisa: pequeña y con contrato, la que me recomendaron en el grupo. 12 M€; volumen, 3,6 M€; circulan 150 millones. Miro primero la capitalización, después el volumen y después el suministro en circulación. El precio por unidad, el último."
+}
+</script></div>
+
+<h2>Antes del examen</h2>
+
+<ol class="prose-pasos">
+  <li><strong>Los agregadores juntan datos de otros.</strong> Las plataformas declaran precio y volumen; el proyecto, sus unidades. Tener ficha no es un aval.</li>
+  <li><strong>El precio es una media.</strong> Pesa más quien más volumen declara, y por eso un volumen hinchado la mueve. Tú pagarás el de tu plataforma.</li>
+  <li><strong>La portada ordena por tamaño.</strong> Se compara la capitalización, nunca el precio por unidad.</li>
+  <li><strong>Los porcentajes solo ven su ventana.</strong> Un 0 % puede esconder una caída, y un +100 %, una pérdida enorme.</li>
+</ol>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "titulo": "Repaso del módulo",
+  "afirmaciones": [
+    { "texto": "Si la ficha dice cuántas unidades circulan, ese número lo ha contado la web por su cuenta.", "verdadero": false, "explicacion": "Lo declara el proyecto. La web lo comprueba o avisa de que no ha podido. Lección 1.1." },
+    { "texto": "Que CoinMarketCap sea de un exchange es una razón para mirar el mismo dato en otra web.", "verdadero": true, "explicacion": "No hay prueba pública de que influya, pero el conflicto de interés existe, y contrastar es gratis. Lección 1.1." },
+    { "texto": "Si una plataforma tiene un precio raro pero negocia muy poco, la media ponderada apenas se mueve.", "verdadero": true, "explicacion": "Cada precio pesa según su volumen, y el suyo es pequeño. Lección 1.2." },
+    { "texto": "Si la ficha marca 1,00 €, mi plataforma tiene que venderme a 1,00 €.", "verdadero": false, "explicacion": "El precio de la ficha es una referencia. El tuyo lo pone la plataforma donde compras. Lección 1.2." },
+    { "texto": "Una moneda que marca 0 % en 24 horas puede haberse hundido hace dos días.", "verdadero": true, "explicacion": "Esa caída ya ha salido de la ventana. Por eso se mira también la de 7 días. Lección 1.3." }
+  ]
+}
+</script></div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> la tabla ordena por tamaño, no por calidad. El precio por unidad no sirve para comparar; la capitalización, sí. Las variaciones son ventanas móviles y los gráficos pequeños no comparten escala. Lo importante está en tres columnas: capitalización, volumen y oferta.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> la portada ordena por tamaño, no por calidad. Mira la capitalización, el volumen y el suministro antes que el precio, y desconfía de un porcentaje suelto. Ya tienes tres monedas; en la lección siguiente descubrirás si 0,08 € es barato.</div>
 </div>

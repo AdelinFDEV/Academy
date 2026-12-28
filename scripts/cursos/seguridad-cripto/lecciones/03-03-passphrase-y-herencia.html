@@ -1,72 +1,164 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>Hay dos temas que casi nadie trata hasta que es tarde. La passphrase, una contraseña opcional que se añade a tu seed phrase y protege tus fondos aunque alguien encuentre tus palabras. Y la herencia: si te pasa algo, ¿sabría alguien de tu confianza que tienes criptomonedas y cómo recuperarlas? Sin un plan, se pierden para siempre.</p>
-</div>
-
-<h2>La passphrase: una capa extra</h2>
-
-<p>El estándar BIP39 permite añadir a tus palabras una contraseña opcional, la <a href="/glosario/passphrase">passphrase</a>, también llamada «palabra 25». Con ella, las mismas palabras generan una wallet completamente distinta. Sin la passphrase correcta, quien encuentre tu papel solo verá una wallet vacía.</p>
-
-<div class="prose-vs">
-  <div class="prose-vs-lado prose-vs-lado--a">
-    <p class="prose-vs-title">Lo que gana</p>
-    <p class="prose-vs-sub">Protección si encuentran tus palabras</p>
-    <ul>
-      <li data-tono="favor">Un robo del papel no basta para vaciar tu wallet</li>
-      <li data-tono="favor">Útil para cantidades importantes</li>
-    </ul>
-  </div>
-  <div class="prose-vs-lado prose-vs-lado--b">
-    <p class="prose-vs-title">Lo que arriesga</p>
-    <p class="prose-vs-sub">Un nuevo punto de fallo</p>
-    <ul>
-      <li data-tono="contra">Si la olvidas, pierdes los fondos aunque tengas las palabras</li>
-      <li data-tono="contra">Un error de una letra lleva a otra wallet</li>
-      <li data-tono="contra">Tus herederos también la necesitarán</li>
-    </ul>
-  </div>
-</div>
-
-<div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">La passphrase es para quien ya domina lo básico. Si la activas, guárdala por separado de las palabras, pero igual de segura, y practica una recuperación completa antes de mover nada importante.</div>
-</div>
-
-<h2>La herencia: el riesgo del que nadie habla</h2>
-
-<p>Si guardas tú tus claves, nadie más puede acceder a tus fondos. Eso incluye a tu familia si te pasa algo. No hay banco que avise ni registro donde aparezcan: si nadie sabe que existen o cómo llegar a ellas, <strong>se pierden para siempre</strong>.</p>
-
-<p>Un plan de herencia no consiste en dar tus palabras a nadie hoy. Consiste en dejar las instrucciones para que una persona de confianza pueda recuperarlas cuando haga falta.</p>
-
-<ol class="prose-pasos">
-  <li><strong>Un inventario</strong>: qué tienes, en qué plataformas y wallets, sin incluir las palabras.</li>
-  <li><strong>Dónde están las copias</strong> de la seed phrase y, si existe, cómo se llega a la passphrase.</li>
-  <li><strong>Instrucciones sencillas</strong> para recuperar los fondos, pensadas para alguien que no sabe de cripto.</li>
-  <li><strong>Una persona de confianza</strong> que sepa que ese documento existe y dónde está.</li>
-  <li><strong>Las cuentas en exchanges</strong>: tus herederos pueden reclamarlas a la plataforma con la documentación legal.</li>
-</ol>
-
-<div class="prose-callout prose-callout--info">
-  <div class="prose-callout-body">La parte legal de una herencia (testamento, impuestos) depende de tu país y de tu situación. Para eso conviene un notario o un abogado. Este curso solo cubre la parte práctica: que alguien pueda encontrar y recuperar los fondos.</div>
+  <p>La passphrase es una contraseña opcional que se suma a tus palabras: quien encuentre el papel, sin ella, no ve tu dinero. A cambio, si la olvidas, tú tampoco. Y hay un riesgo que no depende de ningún ladrón: que te pase algo y nadie sepa que tus monedas existen. Aquí escribes, en papel, la hoja que lo evita.</p>
 </div>
 
 <div data-bloque="ordenar"><script type="application/json">
 {
-  "titulo": "Tu plan de herencia",
-  "instrucciones": "Ordena los pasos de un plan de herencia sencillo.",
+  "repasa": "como-guardar-tu-seed-phrase",
+  "titulo": "Guardar unas palabras nuevas",
+  "instrucciones": "Ordena lo que haces el día que creas una cartera, de lo primero a lo último.",
   "pasos": [
-    "Hacer un inventario de plataformas y wallets, sin las palabras",
-    "Anotar dónde están las copias de la seed phrase",
-    "Escribir instrucciones de recuperación para alguien sin conocimientos",
-    "Decirle a una persona de confianza que ese documento existe y dónde está",
-    "Revisarlo cuando cambies de wallet o de plataforma"
+    "Apuntas las palabras a mano, numeradas",
+    "Compruebas cada palabra contra la pantalla",
+    "Haces una segunda copia y la comparas con la primera",
+    "Guardas cada copia en un sitio distinto, sin rótulo",
+    "Recuperas la cartera con ellas antes de enviarle dinero"
   ]
 }
 </script></div>
 
-<h2>Ejercicio del módulo, segunda parte</h2>
+<h2>Dos preguntas que Marta no se había hecho</h2>
 
-<p>Empieza tu plan de herencia con el inventario de tu mapa del módulo 1, sin escribir ninguna palabra de tu seed phrase. Piensa a quién se lo confiarías y dónde guardarías las instrucciones.</p>
+<p>Marta ya tiene su cartera nueva y dos hojas bien guardadas. Su hermano Dani, que no sabe nada de criptomonedas, le hace dos preguntas. La primera: «¿Y si alguien encuentra una de esas hojas?». La segunda le cuesta más: «¿Y si te pasa algo a ti? Yo no sabría ni por dónde empezar».</p>
+
+<p>Las dos tienen respuesta, y van en direcciones opuestas. Una añade un secreto más. <strong>La otra obliga a que alguien, por fin, sepa algo.</strong></p>
+
+<h2>La passphrase: una contraseña sobre tus palabras</h2>
+
+<p>La misma norma BIP39 que define las palabras permite sumarles una contraseña que eliges tú: la <a href="/glosario/passphrase">passphrase</a>. No sale de la lista de 2.048 palabras. Puede ser cualquier texto, y cuentan las mayúsculas, los espacios y cada signo.</p>
+
+<p>Funciona así: las mismas palabras, con una passphrase distinta, abren una cartera distinta. Sin passphrase se abre una; con «Lluvia-en-Soria-88», otra que no tiene nada que ver. Quien encuentre la hoja de Marta y no conozca la contraseña verá una cartera vacía.</p>
+
+<p>Algunos fabricantes la llaman «palabra 25», porque sus aparatos usan frases de 24. El nombre confunde: con una frase de 12 sería la decimotercera, y además no es una palabra de la lista. Quédate con que es una contraseña aparte.</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Lo que ganas</p>
+    <p class="prose-vs-sub">El papel solo ya no basta</p>
+    <ul>
+      <li data-tono="favor">Quien encuentra una copia no puede vaciarte</li>
+      <li data-tono="favor">Tienes tiempo de mover el dinero si falta una hoja</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Lo que arriesgas</p>
+    <p class="prose-vs-sub">Un secreto más que no puede fallar</p>
+    <ul>
+      <li data-tono="contra">Si la olvidas, pierdes el dinero aunque tengas las palabras</li>
+      <li data-tono="contra">Una letra distinta abre otra cartera, sin avisar</li>
+      <li data-tono="contra">Quien te herede la necesitará también</li>
+    </ul>
+  </div>
+</div>
+
+<p>La segunda línea de la derecha es la trampa: <strong>no existe la passphrase «incorrecta».</strong> Cualquier texto abre una cartera válida, así que una letra cambiada no da error: enseña una cartera vacía.</p>
+
+<p>Si decides usarla, se guarda con las mismas reglas que las palabras, y con una más: nunca junto a ellas.</p>
+
+<ol class="prose-pasos">
+  <li><strong>Escríbela a mano</strong>, en papel, con letra de imprenta, de modo que se distingan mayúsculas, ceros y espacios.</li>
+  <li><strong>Haz dos copias</strong>, igual que con las palabras. Fiarla a la memoria es la forma más común de perderla.</li>
+  <li><strong>Guárdalas lejos de las palabras:</strong> otro mueble no basta. Ninguna copia de la passphrase comparte sitio con una copia de la frase: dos copias de cada una son cuatro sitios, y por eso no compensa con poco dinero.</li>
+  <li><strong>Sin rótulo y fuera de cualquier aparato</strong>, ni siquiera en un gestor de contraseñas.</li>
+  <li><strong>Haz un ensayo completo:</strong> recupera la cartera con palabras y passphrase, y comprueba que es la misma, antes de enviarle dinero.</li>
+</ol>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> activarla el primer día porque «da más seguridad», no apuntarla y confiar en acordarse. Pasan dos años sin escribirla. Las palabras están perfectas en sus dos hojas, y no sirven de nada: sin la passphrase exacta abren una cartera vacía. Con 400 euros, como Marta, lo sensato suele ser no usarla todavía.</div>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Pablo recupera su cartera con sus 24 palabras y su passphrase. La aplicación no da ningún error, pero el saldo es cero y la dirección no es la que tenía apuntada. ¿Qué es lo más probable?",
+  "opciones": [
+    "Le han robado: alguien encontró sus palabras y vació la cartera",
+    "Ha escrito la passphrase con alguna letra o mayúscula distinta",
+    "La passphrase caducó por llevar demasiado tiempo sin usarse",
+    "La aplicación nueva no es compatible con las passphrases antiguas"
+  ],
+  "correcta": 1,
+  "explicacion": "Tras un robo, la dirección seguiría siendo la suya, con saldo cero. Una dirección distinta quiere decir que está en otra cartera: cualquier passphrase abre una válida, y basta una mayúscula cambiada. Una passphrase no caduca."
+}
+</script></div>
+
+<h2>La herencia: lo que nadie puede reclamar por ti</h2>
+
+<p>Con una cuenta bancaria, la familia acaba sabiendo que existe: hay una entidad, cartas y un procedimiento. Con una cartera propia no hay nada de eso. Si Marta falta y nadie sabe que tiene dos hojas guardadas, ni para qué sirven, sus bitcoins seguirán apuntados en la <a href="/glosario/blockchain">blockchain</a> para siempre, sin que nadie pueda moverlos.</p>
+
+<p>Preparar la herencia no es darle hoy tus palabras a nadie. Es dejar una hoja que le diga a una persona de tu confianza qué existe, dónde buscar y qué hacer, el día que haga falta. <strong>Esa hoja se escribe en papel y no se teclea nunca.</strong> Dónde están tus copias y quién lo sabe son datos casi tan delicados como las propias palabras: no van en un documento, ni en un correo, ni en esta web.</p>
+
+<p>Lo que tienes en una plataforma es distinto: ahí sí hay una empresa a la que dirigirse. Cada una tiene su procedimiento y pide sus documentos, así que a tu hoja le basta con decir en cuáles tienes cuenta. No apuntes la contraseña.</p>
+
+<div class="prose-callout prose-callout--info">
+  <div class="prose-callout-body">La parte legal de una herencia, con su testamento y sus impuestos, depende de tu país y es trabajo de un notario o un abogado. Aquí solo se cubre la parte práctica: que alguien sepa que el dinero existe y pueda llegar a él.</div>
+</div>
+
+<h2>La hoja de Marta, ya rellena</h2>
+
+<p>Marta la escribe a mano, en una sola cara, pensando en que la leerá Dani sin ella al lado. Fíjate en la última columna: por ella, perder esta hoja no es perder el dinero.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Apartado</th><th>Lo que escribe Marta</th><th>Lo que no escribe</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Qué tengo</td><td>Bitcoin en una plataforma y en una cartera del móvil. Nombre de la plataforma y de la aplicación</td><td>Cantidades exactas, usuarios y contraseñas</td></tr>
+    <tr><td>Cómo se recupera la cartera</td><td>«Hay dos hojas con doce palabras numeradas. Con ellas se recupera todo»</td><td>Ninguna de las doce palabras</td></tr>
+    <tr><td>Dónde están las copias</td><td>«Una, donde escondíamos los regalos de Reyes. Otra, con quien nos enseñó a nadar»</td><td>Una dirección que entienda un desconocido</td></tr>
+    <tr><td>Qué hacer</td><td>«No tengas prisa. No escribas las palabras en ninguna web. Nadie de soporte las pide. Busca a alguien de confianza que sepa»</td><td>Pasos técnicos que caducan</td></tr>
+    <tr><td>Quién lo sabe</td><td>«Dani sabe que esta hoja existe y dónde está»</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<p>Marta no usa passphrase. Si la usara, la hoja diría que existe y dónde está su copia, con el mismo tipo de pista. La hoja va en un tercer sitio, sin las palabras al lado, y Dani solo sabe dos cosas: que existe y dónde encontrarla.</p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: tu hoja de herencia</h2>
+<p><strong>Tu plan de seguridad, parte 3 de 6.</strong> <strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> una hoja de papel y un bolígrafo. Nada de esto se escribe en el móvil ni en el ordenador. Si todavía no tienes criptomonedas, escribe la hoja de Marta como si fuera tuya.</p>
+<ol class="prose-pasos">
+  <li><strong>Haz tu inventario.</strong> Cada plataforma y cada cartera, por su nombre. Sin cantidades, sin contraseñas y sin palabras.</li>
+  <li><strong>Di cómo se recupera</strong> cada cartera: cuántas copias hay, de cuántas palabras, y si existe una passphrase.</li>
+  <li><strong>Escribe dónde está cada copia</strong> con una pista que solo entienda tu persona de confianza.</li>
+  <li><strong>Añade cuatro líneas de instrucciones</strong> para alguien que no sabe de esto: sin prisa, nunca en una web, nadie las pide, busca ayuda de confianza.</li>
+  <li><strong>Guarda la hoja</strong> en un sitio distinto de las copias, y dile a esa persona que existe y dónde está.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> una hoja con la que otra persona podría llegar a tu dinero, y con la que un desconocido no podría. Compruébala con dos preguntas. ¿Sabría seguirla alguien que no ha oído hablar de una seed phrase? Si la encuentra un extraño, ¿le falta algo para robarte? Las dos respuestas tienen que ser «sí». Debajo, en la web, solo se escriben tus reglas.</p>
+</div>
+
+<div data-bloque="cuaderno"><script type="application/json">
+{
+  "clave": "mis-reglas-con-mis-palabras",
+  "titulo": "¿Qué reglas vas a seguir con las palabras de tu cartera?",
+  "uso": "Es la parte 3 de tu plan de seguridad. La releerás en la última lección del curso y cada vez que crees una cartera nueva.",
+  "ayuda": "Cuántas copias, en qué material y qué no harás nunca. Ni las palabras, ni dónde están, ni quién lo sabe.",
+  "ejemplo": "Dos copias a mano, en papel, numeradas y sin rótulo, en dos edificios distintos. Ninguna copia en el móvil, el correo ni la nube: si alguna vez hay una, cambio de cartera. Antes de enviar dinero a una cartera nueva, la recupero una vez. No uso passphrase mientras tenga poco. No le doy mis palabras a nadie."
+}
+</script></div>
+
+<h2>Antes del examen</h2>
+
+<ol class="prose-pasos">
+  <li><strong>Qué es.</strong> Tu seed phrase es un número enorme escrito con palabras, casi siempre 12 o 24, y de ella salen todas tus claves, en todas las redes.</li>
+  <li><strong>Quién la pide.</strong> Nadie legítimo. El PIN solo abre la aplicación en tu aparato; las palabras abren la cartera en cualquier parte.</li>
+  <li><strong>Cómo se guarda.</strong> A mano, comprobada, en dos copias y dos sitios, sin rótulo y fuera de cualquier aparato conectado.</li>
+  <li><strong>Si hubo copia digital,</strong> se cambia de cartera, con un envío de prueba primero.</li>
+  <li><strong>La passphrase</strong> protege el papel y añade un secreto que no puede fallar: se guarda en papel, lejos de las palabras.</li>
+  <li><strong>La herencia</strong> es una hoja en papel: qué hay, dónde buscar y qué hacer. Sin secretos, y con alguien que sepa que existe.</li>
+</ol>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "titulo": "Repaso del módulo",
+  "afirmaciones": [
+    { "texto": "Una frase de 18 palabras no puede ser una seed phrase de verdad: solo existen de 12 y de 24.", "verdadero": false, "explicacion": "La norma BIP39 admite 12, 15, 18, 21 y 24. Lo habitual es 12 o 24, pero las otras existen. Lección 3.1." },
+    { "texto": "Si mis palabras estuvieron una semana en una nota del móvil y ya la borré, vuelven a ser seguras.", "verdadero": false, "explicacion": "No puedes saber dónde quedó copiada. Se crea una cartera nueva y se le pasa el dinero. Lección 3.2." },
+    { "texto": "Si escribo mal mi passphrase, la cartera se abre igual, pero es otra y está vacía.", "verdadero": true, "explicacion": "Cualquier passphrase abre una cartera válida: no hay mensaje de error. Lección 3.3." },
+    { "texto": "La hoja de herencia debe incluir las palabras, para que mi familia no tenga que buscarlas.", "verdadero": false, "explicacion": "La hoja dice que existen y da una pista de dónde están. Con las palabras dentro, quien la encuentre se lo lleva todo. Lección 3.3." }
+  ]
+}
+</script></div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> la passphrase protege tus fondos si encuentran tus palabras, pero si la olvidas los pierdes; es para cuando ya dominas lo básico. Y si guardas tú tus claves, necesitas un plan de herencia: un inventario, dónde están las copias, instrucciones sencillas y una persona de confianza que sepa que existe.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> la passphrase protege tu dinero si alguien encuentra tus palabras, y lo pierde si la olvidas: en papel, y lejos de ellas. Y si guardas tú tus claves, nadie podrá reclamar nada por ti. Deja una hoja en papel, sin secretos, y una persona que sepa que existe.</div>
 </div>

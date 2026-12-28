@@ -1,197 +1,282 @@
 [
   {
-    "clave": "sc-m4-01",
+    "clave": "sc2-m4-01",
     "leccion": "phishing-y-falso-soporte",
-    "enunciado": "¿Qué es el phishing?",
+    "tipo": "recordar",
+    "enunciado": "¿Qué parte de una dirección web dice de quién es la página?",
     "opciones": [
-      "Un engaño con una web o mensaje que imita a una empresa de confianza para robarte datos",
-      "Una forma de minar criptomonedas",
-      "Un tipo de cold wallet",
-      "Un impuesto"
+      "La primera palabra, la que va delante de todo lo demás",
+      "El candado que aparece a la izquierda de la dirección",
+      "Lo que va justo antes de la primera barra inclinada",
+      "El nombre que se lee en la pestaña del navegador"
+    ],
+    "correcta": 2,
+    "explicacion": "Eso es el dominio. Lo que va delante, separado por puntos, lo escribe su dueño como quiere, y el candado solo indica que la conexión va cifrada."
+  },
+  {
+    "clave": "sc2-m4-02",
+    "leccion": "phishing-y-falso-soporte",
+    "tipo": "aplicar",
+    "enunciado": "La plataforma de Marta está en ejemplo.com. Un correo la manda a «ejemplo-soporte.com/acceso». ¿Qué es esa página?",
+    "opciones": [
+      "Una página de otro dominio, que no es suya",
+      "La sección de soporte de su propia plataforma",
+      "La versión para móvil de su plataforma",
+      "Una copia de seguridad de la web oficial"
     ],
     "correcta": 0,
-    "explicacion": "Te lleva a una copia casi perfecta de una web conocida."
+    "explicacion": "Antes de la primera barra pone ejemplo-soporte.com, que es un dominio distinto de ejemplo.com aunque contenga la misma palabra. Es el truco del caso real: las mismas palabras, colocadas de otra forma."
   },
   {
-    "clave": "sc-m4-02",
+    "clave": "sc2-m4-03",
     "leccion": "phishing-y-falso-soporte",
-    "enunciado": "Tras preguntar en un grupo, alguien te escribe por privado: «soy del soporte, te ayudo». ¿Qué es lo más probable?",
+    "tipo": "caso",
+    "enunciado": "Andrés entra en lo que cree que es su plataforma. La página le dice que su cuenta está bloqueada y le da un teléfono de atención al cliente. ¿Qué hace?",
     "opciones": [
-      "Un amigo",
-      "El soporte oficial",
-      "Un falso soporte",
-      "Un error del grupo"
-    ],
-    "correcta": 2,
-    "explicacion": "El soporte real nunca te escribe primero por privado."
-  },
-  {
-    "clave": "sc-m4-03",
-    "leccion": "phishing-y-falso-soporte",
-    "enunciado": "¿Cuál es la forma más segura de entrar en la web de tu exchange?",
-    "opciones": [
-      "Desde un anuncio del buscador",
-      "Desde el enlace de un correo urgente",
-      "Desde tus favoritos o escribiendo tú la dirección",
-      "Desde un enlace que te pasa alguien en un grupo"
-    ],
-    "correcta": 2,
-    "explicacion": "Los estafadores usan anuncios y enlaces que llevan a webs clonadas."
-  },
-  {
-    "clave": "sc-m4-04",
-    "leccion": "phishing-y-falso-soporte",
-    "enunciado": "¿Para qué sirve el código antiphishing de un exchange?",
-    "opciones": [
-      "Para recuperar la seed phrase",
-      "Para no pagar comisiones",
-      "Para reconocer sus correos reales, que llevan una palabra tuya",
-      "Para comprar más rápido"
-    ],
-    "correcta": 2,
-    "explicacion": "Si un correo no lleva tu código, es falso."
-  },
-  {
-    "clave": "sc-m4-05",
-    "leccion": "phishing-y-falso-soporte",
-    "enunciado": "«Tu cuenta se bloqueará en 24 horas si no verificas tus datos.» ¿Qué resorte usa este mensaje?",
-    "opciones": [
-      "La paciencia",
-      "La codicia",
-      "La urgencia",
-      "La confianza"
-    ],
-    "correcta": 2,
-    "explicacion": "La urgencia busca que actúes antes de pensar."
-  },
-  {
-    "clave": "sc-m4-06",
-    "leccion": "inversiones-falsas-y-chiringuitos",
-    "enunciado": "¿Qué es un chiringuito financiero?",
-    "opciones": [
-      "Un bar donde se paga con bitcoin",
-      "Un exchange autorizado por MiCA",
-      "Un tipo de wallet",
-      "Una empresa que ofrece servicios de inversión sin estar autorizada"
+      "Llamar a ese teléfono antes de que pasen las 24 horas del aviso",
+      "Escribir otra vez su contraseña, por si la tecleó mal la primera",
+      "Pedir en el chat de esa misma página que le quiten el bloqueo",
+      "Cerrarla y entrar en su cuenta desde sus favoritos"
     ],
     "correcta": 3,
-    "explicacion": "No tiene supervisor ni garantías si desaparece con tu dinero."
+    "explicacion": "El teléfono, el chat y los botones de un aviso llevan a quien lo ha puesto. Si el bloqueo es real, lo verá al entrar por su camino de siempre. Así perdió más de 240.000 dólares la víctima de 2022."
   },
   {
-    "clave": "sc-m4-07",
-    "leccion": "inversiones-falsas-y-chiringuitos",
-    "enunciado": "¿Dónde puedes comprobar en España si una empresa de inversión está autorizada o tiene advertencias?",
+    "clave": "sc2-m4-04",
+    "leccion": "phishing-y-falso-soporte",
+    "tipo": "caso",
+    "enunciado": "Lucía pregunta en un grupo por qué no le llega un envío. A los cinco minutos le escribe por privado «Soporte oficial», con el logotipo de su cartera, y le pide conectarla a una web para «sincronizarla». ¿Qué es lo más probable?",
     "opciones": [
-      "En los comentarios de su web",
-      "En el registro de la propiedad",
-      "En el ayuntamiento",
-      "En la CNMV"
-    ],
-    "correcta": 3,
-    "explicacion": "La CNMV publica advertencias y tiene un buscador de entidades."
-  },
-  {
-    "clave": "sc-m4-08",
-    "leccion": "inversiones-falsas-y-chiringuitos",
-    "enunciado": "¿Cómo paga un esquema Ponzi a los primeros inversores?",
-    "opciones": [
-      "Con los beneficios de un negocio real",
-      "Con el dinero de los que llegan después",
-      "Con dinero del banco central",
-      "No les paga nunca"
+      "El soporte: usa el nombre y el logotipo oficiales de la cartera",
+      "Un estafador: el soporte de verdad no escribe primero por privado",
+      "Un miembro del grupo con experiencia que quiere echar una mano",
+      "Un aviso automático que la cartera envía cuando falla un envío"
     ],
     "correcta": 1,
-    "explicacion": "Por eso se hunde cuando deja de entrar dinero nuevo."
+    "explicacion": "Un nombre y un logotipo se copian en un minuto. Lo que delata al falso soporte es que llega él primero, por privado, y que acaba pidiendo algo: tus palabras, un programa o una firma."
   },
   {
-    "clave": "sc-m4-09",
-    "leccion": "inversiones-falsas-y-chiringuitos",
-    "enunciado": "¿En qué consiste el pig butchering?",
+    "clave": "sc2-m4-05",
+    "leccion": "phishing-y-falso-soporte",
+    "tipo": "recordar",
+    "enunciado": "En el caso de la web falsa que terminó en condena en 2024, la contraseña robada no bastaba para entrar en la cuenta. ¿Cómo consiguieron lo que faltaba?",
     "opciones": [
-      "Una wallet de hardware",
-      "Un robo de tu número de teléfono",
-      "Ganarse tu confianza durante semanas antes de llevarte a una plataforma falsa",
-      "Un airdrop oficial"
-    ],
-    "correcta": 2,
-    "explicacion": "A menudo empieza como una amistad o un romance por internet."
-  },
-  {
-    "clave": "sc-m4-10",
-    "leccion": "inversiones-falsas-y-chiringuitos",
-    "enunciado": "Para retirar tus ganancias, la plataforma te pide pagar antes unos «impuestos». ¿Qué significa?",
-    "opciones": [
-      "Que es la fase final de una estafa",
-      "Que es un trámite normal",
-      "Que has ganado un premio",
-      "Que el exchange está autorizado"
+      "Un falso empleado se lo pidió a la víctima por teléfono",
+      "Un programa fue probando códigos hasta dar con el bueno",
+      "Un empleado de la plataforma se lo vendió a los ladrones",
+      "Lo leyeron en el correo de la víctima, que también robaron"
     ],
     "correcta": 0,
-    "explicacion": "Una plataforma legítima descuenta comisiones del saldo; pedirte pagar para retirar es la estafa."
+    "explicacion": "Faltaba el código de verificación, el segundo factor. La web falsa daba un teléfono de «atención al cliente» y el propio cliente lo dictó, según la nota de la fiscalía de octubre de 2024."
   },
   {
-    "clave": "sc-m4-11",
-    "leccion": "permisos-de-tokens",
-    "enunciado": "¿Qué es una aprobación de token?",
+    "clave": "sc2-m4-06",
+    "leccion": "inversiones-falsas-y-chiringuitos",
+    "tipo": "caso",
+    "enunciado": "Nuria busca una empresa de inversión en los registros oficiales de la CNMV y aparece. Antes de enviar dinero, ¿qué le queda por comprobar?",
     "opciones": [
-      "Un airdrop gratuito",
-      "La contraseña de tu wallet",
-      "Un permiso que firmas para que un contrato pueda mover tus tokens",
-      "Una comisión del exchange"
-    ],
-    "correcta": 2,
-    "explicacion": "Es necesaria para usar DeFi, pero un permiso a un estafador te puede vaciar."
-  },
-  {
-    "clave": "sc-m4-12",
-    "leccion": "permisos-de-tokens",
-    "enunciado": "¿Qué es el ice phishing, según Microsoft?",
-    "opciones": [
-      "Congelar el precio de una moneda",
-      "Robar la seed phrase con una cámara",
-      "Engañarte para que firmes una aprobación a favor del atacante",
-      "Un tipo de cold wallet"
-    ],
-    "correcta": 2,
-    "explicacion": "El atacante no necesita tu clave: le basta tu firma."
-  },
-  {
-    "clave": "sc-m4-13",
-    "leccion": "permisos-de-tokens",
-    "enunciado": "¿Cómo se retira un permiso de token que ya no usas?",
-    "opciones": [
-      "Cambiando el PIN",
-      "Borrando la app del móvil",
-      "Revocándolo con una herramienta de un explorador de bloques",
-      "No se puede retirar nunca"
-    ],
-    "correcta": 2,
-    "explicacion": "Revocar cuesta una pequeña comisión, mucho menos que un robo."
-  },
-  {
-    "clave": "sc-m4-14",
-    "leccion": "direcciones-falsas-y-sim-swapping",
-    "enunciado": "¿En qué consiste el envenenamiento de direcciones?",
-    "opciones": [
-      "Enviarte un correo falso del banco",
-      "Robar tu número de teléfono",
-      "Romper el cifrado de la blockchain",
-      "Colarte en el historial una dirección casi igual a una que usas"
-    ],
-    "correcta": 3,
-    "explicacion": "Se aprovecha de copiar del historial y de mirar solo el principio y el final."
-  },
-  {
-    "clave": "sc-m4-15",
-    "leccion": "direcciones-falsas-y-sim-swapping",
-    "enunciado": "¿Por qué el SMS es un segundo factor débil?",
-    "opciones": [
-      "Porque los SMS son de pago",
-      "Porque un SIM swapping permite al atacante recibir tus SMS",
-      "Porque el exchange no los lee",
-      "Porque solo funcionan en España"
+      "Que la empresa aparezca también en la lista de advertencias",
+      "Que la web que le han dado es de verdad la de esa empresa",
+      "Que la rentabilidad prometida venga firmada en un contrato",
+      "Nada más: una empresa registrada ya no puede ser un engaño"
     ],
     "correcta": 1,
-    "explicacion": "El FBI recomienda apps de autenticación o llaves físicas en lugar del SMS."
+    "explicacion": "La CNMV avisa de que algunas entidades usan el nombre de empresas autorizadas para dar confianza. Estar registrada vale para la empresa de verdad, no para quien la imita."
+  },
+  {
+    "clave": "sc2-m4-07",
+    "leccion": "inversiones-falsas-y-chiringuitos",
+    "tipo": "recordar",
+    "enunciado": "¿Qué dos buscadores de la CNMV hay que consultar antes de enviar dinero a una empresa?",
+    "opciones": [
+      "El de entidades advertidas y el de noticias de prensa",
+      "El de registros oficiales y el de reclamaciones resueltas",
+      "El de entidades advertidas y el del Banco de España",
+      "El de entidades advertidas y el de registros oficiales"
+    ],
+    "correcta": 3,
+    "explicacion": "El primero dice de quién se ha avisado ya; el segundo, quién está registrado. Hace falta el segundo porque la lista de advertencias no es exhaustiva."
+  },
+  {
+    "clave": "sc2-m4-08",
+    "leccion": "inversiones-falsas-y-chiringuitos",
+    "tipo": "caso",
+    "enunciado": "Raúl lleva seis semanas hablando con alguien que conoció por un mensaje equivocado. Ha metido 3.000 euros en la plataforma que le enseñó y la pantalla marca 4.100. Al retirar, le piden 600 euros de «impuestos» por adelantado. ¿Qué hace?",
+    "opciones": [
+      "Pagar los 600: recupera 4.100 y aún sale ganando 500 euros",
+      "Pagar solo la mitad y pedir que descuenten el resto del saldo",
+      "No pagar: es la última fase de la estafa, y esos 600 tampoco volverían",
+      "Meter más dinero para subir de nivel y retirar sin impuestos"
+    ],
+    "correcta": 2,
+    "explicacion": "Los 4.100 son números en una página que maneja el estafador. Una plataforma legítima descuenta sus comisiones del saldo: pedir un pago para poder retirar es la fase final del engaño."
+  },
+  {
+    "clave": "sc2-m4-09",
+    "leccion": "inversiones-falsas-y-chiringuitos",
+    "tipo": "recordar",
+    "enunciado": "¿Qué enseña el caso del director de banco de Kansas condenado en agosto de 2024?",
+    "opciones": [
+      "Que saber mucho de dinero no protege de estas estafas",
+      "Que los bancos pequeños son los que más invierten en cripto",
+      "Que estas estafas solo funcionan con cantidades muy grandes",
+      "Que el dinero se recupera si el banco denuncia a tiempo"
+    ],
+    "correcta": 0,
+    "explicacion": "Envió 47,1 millones de dólares del banco a carteras de desconocidos, según el Departamento de Justicia de Estados Unidos. Lo que falla no es lo que sabes, sino a quién crees."
+  },
+  {
+    "clave": "sc2-m4-10",
+    "leccion": "inversiones-falsas-y-chiringuitos",
+    "tipo": "aplicar",
+    "enunciado": "Una plataforma paga a Carmen sus «intereses» con puntualidad durante tres meses, y le ofrece un porcentaje mayor si trae a dos amigos. ¿Qué indica eso?",
+    "opciones": [
+      "Que es solvente: tres meses pagando no se pueden fingir",
+      "Que quizá paga con el dinero de los que van entrando",
+      "Que tiene un programa de fidelidad como el de un banco",
+      "Que conviene traer amigos antes de que cierren el cupo"
+    ],
+    "correcta": 1,
+    "explicacion": "Pagar al principio y premiar por captar a otros son las dos marcas de un esquema Ponzi. Funciona mientras entra gente nueva, y cuando deja de entrar no hay para nadie."
+  },
+  {
+    "clave": "sc2-m4-11",
+    "leccion": "permisos-de-tokens",
+    "tipo": "recordar",
+    "enunciado": "¿Qué tres datos enseña la cartera cuando una aplicación pide permiso sobre un token?",
+    "opciones": [
+      "Tu saldo total, tu dirección y tus palabras de recuperación",
+      "El precio del token, la comisión y la hora de la operación",
+      "El nombre de la web, su país y su número de registro",
+      "Qué token es, a favor de qué dirección va y hasta qué cantidad"
+    ],
+    "correcta": 3,
+    "explicacion": "Son las tres cosas que hay que leer antes de firmar. Si alguna no se entiende, o el permiso no lo has pedido tú, se rechaza."
+  },
+  {
+    "clave": "sc2-m4-12",
+    "leccion": "permisos-de-tokens",
+    "tipo": "aplicar",
+    "enunciado": "Sergio firmó en enero un permiso ilimitado sobre una moneda estable, cuando tenía 50 euros de ese token. En octubre guarda 800 euros más del mismo token en esa cartera. ¿A cuánto alcanza hoy el permiso?",
+    "opciones": [
+      "A los 50 euros que tenía el día que lo firmó",
+      "A los 800 nuevos, pero no a los 50 de enero",
+      "A los 850 euros: todo lo que hay de ese token",
+      "A nada: caducó al cerrar la aplicación en enero"
+    ],
+    "correcta": 2,
+    "explicacion": "Un permiso ilimitado no mira cuánto había al firmar ni cuánto tiempo ha pasado: vale para todo ese token en esa cartera hasta que se retira."
+  },
+  {
+    "clave": "sc2-m4-13",
+    "leccion": "permisos-de-tokens",
+    "tipo": "caso",
+    "enunciado": "A Elena le llega un enlace: «Has ganado 300 dólares en tokens. Conecta tu cartera y confirma». Al pulsar, su cartera le muestra una petición de permiso ilimitado sobre su moneda estable. ¿Qué hace?",
+    "opciones": [
+      "Rechazar: para recibir un regalo no hace falta dar permiso sobre lo suyo",
+      "Firmar: un permiso no saca nada de la cartera en ese momento",
+      "Firmar y desconectar la cartera de la web nada más terminar",
+      "Firmar, pero solo después de comprobar que la web lleva candado"
+    ],
+    "correcta": 0,
+    "explicacion": "Para recibir tokens no hace falta autorizar a nadie a gastar los tuyos. Que hoy no salga nada es justo la trampa, y desconectar la cartera no anula un permiso ya firmado."
+  },
+  {
+    "clave": "sc2-m4-14",
+    "leccion": "permisos-de-tokens",
+    "tipo": "recordar",
+    "enunciado": "En el robo a los usuarios de BadgerDAO, en 2021, ¿qué fue lo que manipularon los atacantes?",
+    "opciones": [
+      "Los contratos, que tenían un fallo de programación grave",
+      "La web de la aplicación, que pedía un permiso de más",
+      "Los móviles de los usuarios, con un programa espía",
+      "Los correos de la empresa, para pedir las palabras"
+    ],
+    "correcta": 1,
+    "explicacion": "Colaron un fragmento de programa en la web auténtica el 10 de noviembre de 2021 y usaron los permisos el 2 de diciembre: 121 millones de dólares, según el análisis de Microsoft. Los contratos no se tocaron."
+  },
+  {
+    "clave": "sc2-m4-15",
+    "leccion": "permisos-de-tokens",
+    "tipo": "aplicar",
+    "enunciado": "Tomás mira su dirección en la herramienta de permisos de un explorador de bloques y ve un «Unlimited» a favor de una aplicación que ya no usa. Quiere quitarlo. ¿Qué le va a exigir?",
+    "opciones": [
+      "Nada: se borra al pulsar, porque consultar es gratis",
+      "Escribir sus palabras de recuperación en la web del explorador",
+      "Esperar a que caduque solo, que no cuesta nada",
+      "Conectar la cartera, firmar y pagar una comisión a la red"
+    ],
+    "correcta": 3,
+    "explicacion": "Mirar los permisos es gratis y no pide conectar nada. Retirar uno es otra operación en la red: se firma con la cartera y paga comisión. Las palabras no se escriben nunca en una web."
+  },
+  {
+    "clave": "sc2-m4-16",
+    "leccion": "direcciones-falsas-y-sim-swapping",
+    "tipo": "recordar",
+    "enunciado": "¿Qué consigue quien logra que la operadora le dé un duplicado de tu tarjeta SIM?",
+    "opciones": [
+      "Ver las fotos y las aplicaciones que guardas en tu teléfono",
+      "Abrir tu cartera, porque las palabras van en la tarjeta",
+      "Recibir tus llamadas y tus SMS, con sus códigos dentro",
+      "Leer desde su móvil lo que genera tu aplicación de códigos"
+    ],
+    "correcta": 2,
+    "explicacion": "Se queda con el número, no con el teléfono. Lo que hay dentro de tu aparato, incluida la aplicación de códigos, sigue en tu aparato."
+  },
+  {
+    "clave": "sc2-m4-17",
+    "leccion": "direcciones-falsas-y-sim-swapping",
+    "tipo": "aplicar",
+    "enunciado": "Ana protege su plataforma con un código por SMS, Bea con una aplicación de códigos y Carla con una llave física. A las tres les duplican la tarjeta SIM. ¿A quién le puede leer el código el ladrón?",
+    "opciones": [
+      "Solo a Ana",
+      "A Ana y a Bea",
+      "A las tres",
+      "A ninguna"
+    ],
+    "correcta": 0,
+    "explicacion": "El SMS viaja hasta el número, que ahora tiene el ladrón. La aplicación genera el código dentro del teléfono de Bea y la llave de Carla es un aparato que tiene ella."
+  },
+  {
+    "clave": "sc2-m4-18",
+    "leccion": "direcciones-falsas-y-sim-swapping",
+    "tipo": "caso",
+    "enunciado": "Llaman a Diego: «Somos tu operadora, hay un problema con tu línea. Para arreglarlo, confírmame tu DNI y la clave de tu cuenta de cliente». ¿Qué hace?",
+    "opciones": [
+      "Dar el DNI, que no es secreto, y callarse la clave",
+      "Colgar y llamar él al número de atención de su operadora",
+      "Pedir que le manden un SMS para saber que son ellos de verdad",
+      "Contestar deprisa, no vaya a quedarse sin línea"
+    ],
+    "correcta": 1,
+    "explicacion": "Con esos datos alguien puede hacerse pasar por él y pedir un duplicado. El FBI recomienda no dar datos de la línea a quien llama y comprobarlo llamando uno mismo a la operadora."
+  },
+  {
+    "clave": "sc2-m4-19",
+    "leccion": "direcciones-falsas-y-sim-swapping",
+    "tipo": "recordar",
+    "enunciado": "Según el FBI, ¿cómo cambiaron entre 2023 y 2025 las pérdidas denunciadas por robo del número en Estados Unidos?",
+    "opciones": [
+      "Subieron cada año, hasta 48,8 millones de dólares",
+      "Se quedaron en unos 26 millones los tres años",
+      "Bajaron en 2024 y volvieron a subir en 2025",
+      "Bajaron cada año, hasta 17,4 millones de dólares"
+    ],
+    "correcta": 3,
+    "explicacion": "Fueron 48,8 millones en 2023, 26 en 2024 y 17,4 en 2025, con 971 denuncias ese último año. Son solo los casos denunciados en Estados Unidos."
+  },
+  {
+    "clave": "sc2-m4-20",
+    "leccion": "tus-reglas-contra-las-estafas",
+    "tipo": "aplicar",
+    "enunciado": "¿Cuál de estas reglas cumple lo que la lección pide a una regla fija?",
+    "opciones": [
+      "«Tendré mucho cuidado con las inversiones que me ofrezcan»",
+      "«Nunca daré mis códigos, salvo que me llame mi plataforma»",
+      "«Antes de enviar dinero, siempre busco la empresa en la CNMV»",
+      "«Solo firmaré permisos en las webs que me parezcan del todo seguras»"
+    ],
+    "correcta": 2,
+    "explicacion": "Empieza por «Antes de… siempre», nombra un gesto concreto y no tiene excepciones. Las otras dependen del olfato del momento o dejan un «salvo que», que es por donde entra el estafador."
   }
 ]

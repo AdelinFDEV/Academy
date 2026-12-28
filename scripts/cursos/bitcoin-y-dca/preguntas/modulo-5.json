@@ -1,197 +1,282 @@
 [
   {
-    "clave": "bd-m5-01",
-    "leccion": "aguantar-las-caidas",
-    "enunciado": "¿En qué momento se rompe la mayoría de los planes de aportaciones?",
+    "clave": "bd2-m5-01",
+    "leccion": "donde-comprar-y-donde-guardar-bitcoin",
+    "tipo": "recordar",
+    "enunciado": "En marzo de 2026, los clientes de FTX habían cobrado casi todo lo que el juzgado les reconoció, o algo más. ¿Por qué quien tenía bitcoin salió, aun así, muy perjudicado?",
     "opciones": [
-      "En mitad de una caída larga",
-      "Durante las subidas fuertes",
-      "Al alcanzar el tope fijado",
-      "El primer mes"
+      "Se le pagó en dólares, al valor de noviembre de 2022",
+      "Se le descontó el sueldo del administrador judicial",
+      "Se le pagó con los bitcoins que quedaban, repartidos entre todos",
+      "Se le obligó a devolver lo retirado antes de la quiebra"
     ],
     "correcta": 0,
-    "explicacion": "Primero se salta un mes «para ver qué pasa», luego otro, y el plan termina cerca del peor precio."
+    "explicacion": "El juzgado valoró la deuda en dólares con los precios del día en que FTX pidió la quiebra, el 11 de noviembre de 2022. Cuando empezaron los cobros, en febrero de 2025, bitcoin valía varias veces más."
   },
   {
-    "clave": "bd-m5-02",
-    "leccion": "aguantar-las-caidas",
-    "enunciado": "¿Qué dice la aversión a la pérdida, según Kahneman y Tversky?",
+    "clave": "bd2-m5-02",
+    "leccion": "donde-comprar-y-donde-guardar-bitcoin",
+    "tipo": "recordar",
+    "enunciado": "¿A qué obliga el reglamento europeo MiCA a una plataforma autorizada que guarda bitcoins de sus clientes?",
     "opciones": [
-      "Que solo duelen las pérdidas superiores al 50 %",
-      "Que una pérdida pesa aproximadamente el doble que una ganancia igual",
-      "Que las ganancias se olvidan antes de un mes",
-      "Que las pérdidas y las ganancias se sienten igual"
-    ],
-    "correcta": 1,
-    "explicacion": "Por eso un plan que parecía sólido en frío se tambalea al ver la pérdida real en pantalla."
-  },
-  {
-    "clave": "bd-m5-03",
-    "leccion": "aguantar-las-caidas",
-    "enunciado": "En un DCA con importe fijo, ¿qué compras aportan más bitcoin por euro?",
-    "opciones": [
-      "Todas aportan lo mismo",
-      "Las del primer mes",
-      "Las de los meses en que el precio está más bajo",
-      "Las de los meses en que el precio está más alto"
+      "A asegurarlos en un fondo público",
+      "A devolverlos al precio de compra",
+      "A tenerlos separados de los suyos",
+      "A guardarlos en un banco de la UE"
     ],
     "correcta": 2,
-    "explicacion": "En el ejemplo, los dos meses más bajos daban casi la mitad de todo el bitcoin con un tercio del dinero."
+    "explicacion": "Lo del cliente no se mezcla con lo de la empresa. Eso no es un seguro: si no puede devolverlos, no hay un fondo que indemnice."
   },
   {
-    "clave": "bd-m5-04",
-    "leccion": "aguantar-las-caidas",
-    "enunciado": "¿Qué pasó en el ejemplo con quien se saltó los dos meses más bajos?",
+    "clave": "bd2-m5-03",
+    "leccion": "donde-comprar-y-donde-guardar-bitcoin",
+    "tipo": "caso",
+    "enunciado": "Elena encuentra en el registro de la ESMA a la empresa que firma con ella, con su nombre legal exacto. Entre sus servicios figura el cambio de euros por criptomonedas, pero no la custodia. ¿Qué concluye?",
     "opciones": [
-      "Perdió todo lo invertido",
-      "Ganó más, porque arriesgó menos dinero",
-      "Evitó la caída y quedó igual",
-      "Su resultado bajó de un +33 % a un +10 %"
+      "Que puede guardárselos, porque salir en el registro basta",
+      "Que esa empresa no está autorizada para guardarle los bitcoins",
+      "Que la custodia se sobreentiende si puede vendérselos",
+      "Que debe buscar la marca, que es la que tiene la custodia"
+    ],
+    "correcta": 1,
+    "explicacion": "La autorización es para servicios concretos. Si la custodia no está en la lista, esa empresa no la tiene concedida, aunque pueda vender."
+  },
+  {
+    "clave": "bd2-m5-04",
+    "leccion": "pasar-bitcoin-a-tu-cartera",
+    "tipo": "aplicar",
+    "enunciado": "Marcos sigue la regla de sacar sus bitcoins cuando el aparato cueste el 10 % de lo que protege. El que ha elegido cuesta 120 €. ¿A partir de qué cantidad los saca?",
+    "opciones": [
+      "1.200 €",
+      "1.080 €",
+      "1.320 €",
+      "2.400 €"
+    ],
+    "correcta": 0,
+    "explicacion": "120 ÷ 0,10 = 1.200 €. Con esa cantidad, 120 € son justo el 10 %."
+  },
+  {
+    "clave": "bd2-m5-05",
+    "leccion": "pasar-bitcoin-a-tu-cartera",
+    "tipo": "aplicar",
+    "enunciado": "Elena tiene 240 € en una plataforma autorizada y mira un aparato de 60 €. Su regla es que no cueste más del 10 % de lo que guarda. ¿Qué hace?",
+    "opciones": [
+      "Lo compra, porque 60 € es menos que 240 €",
+      "Lo compra, porque el aparato sería el 4 %",
+      "Vende los 240 € hasta que pueda comprarlo",
+      "Espera, porque el aparato sería el 25 %"
     ],
     "correcta": 3,
-    "explicacion": "Saltárselos no le protegió: subió su precio medio de 30.000 € a 36.364 €."
+    "explicacion": "60 ÷ 240 = 25 %, muy por encima de su 10 %. Con una cantidad pequeña, una plataforma autorizada y una cuenta bien protegida son razonables. Sale el 4 % si la división se hace al revés: 240 entre 60."
   },
   {
-    "clave": "bd-m5-05",
-    "leccion": "aguantar-las-caidas",
-    "enunciado": "¿Cuál de estos motivos justifica pausar las aportaciones?",
+    "clave": "bd2-m5-06",
+    "leccion": "pasar-bitcoin-a-tu-cartera",
+    "tipo": "caso",
+    "enunciado": "Marcos envía 25 € a su aparato, lo borra y lo restaura con sus palabras. El aparato se abre sin errores, pero sin saldo y sin historial. ¿Qué hace?",
     "opciones": [
-      "Has perdido ingresos o has gastado tu fondo de emergencia",
-      "Otra moneda ha subido más este mes",
-      "En redes dicen que bitcoin se acaba",
-      "El precio ha caído un 40 %"
-    ],
-    "correcta": 0,
-    "explicacion": "El plan se cambia cuando cambia tu situación, no cuando cambia el precio."
-  },
-  {
-    "clave": "bd-m5-06",
-    "leccion": "aguantar-las-caidas",
-    "enunciado": "¿Para qué sirve la regla de esperar un mes antes de aplicar un cambio al plan?",
-    "opciones": [
-      "Para pagar menos comisiones",
-      "Para que las decisiones tomadas por miedo no lleguen a ejecutarse",
-      "Para comprar siempre a mejor precio",
-      "Para cumplir una obligación fiscal"
-    ],
-    "correcta": 1,
-    "explicacion": "Casi todas las decisiones tomadas en mitad de una caída parecen otra cosa treinta días después."
-  },
-  {
-    "clave": "bd-m5-07",
-    "leccion": "cuando-vender-y-reequilibrar",
-    "enunciado": "¿Por qué «vender en el máximo» no sirve como regla de salida?",
-    "opciones": [
-      "Porque bitcoin nunca hace máximos",
-      "Porque los impuestos son más altos en el máximo",
-      "Porque nadie reconoce un máximo hasta mucho después",
-      "Porque en el máximo no se puede vender"
+      "Envía el resto, porque se ha abierto sin errores",
+      "Pide a la plataforma que le anule el envío de 25 €",
+      "Revisa las palabras y no mueve nada más",
+      "Escribe las palabras en una web que las compruebe"
     ],
     "correcta": 2,
-    "explicacion": "En cada techo, la mayoría estaba convencida de que quedaba recorrido."
+    "explicacion": "Lo más probable es una palabra mal escrita, que abre otra cartera, vacía. Los 25 € siguen donde estaban. Un envío no se anula, y ninguna web necesita tus palabras."
   },
   {
-    "clave": "bd-m5-08",
-    "leccion": "cuando-vender-y-reequilibrar",
-    "enunciado": "¿En qué consiste reequilibrar?",
+    "clave": "bd2-m5-07",
+    "leccion": "donde-comprar-y-donde-guardar-bitcoin",
+    "tipo": "caso",
+    "enunciado": "A Elena le llega un correo con el logotipo de su plataforma: «Cerramos mañana. Retire hoy sus fondos desde este botón». ¿Qué hace?",
     "opciones": [
-      "En comprar más cada vez que el precio sube",
-      "En cambiar bitcoin por otra criptomoneda cada año",
-      "En vender todo y volver a comprar más barato",
-      "En devolver el peso de bitcoin en tu ahorro al porcentaje que decidiste"
+      "Pulsa el botón, porque si es verdad mañana será tarde",
+      "Abre ella la aplicación de siempre y mira si hay algún aviso",
+      "Contesta al correo y pide que le confirmen que es auténtico",
+      "Espera a su revisión de enero, porque el plan no se cambia"
+    ],
+    "correcta": 1,
+    "explicacion": "Un aviso de cierre puede ser real, y entonces se actúa el mismo día. Pero es también una estafa muy común. Se comprueba entrando por tu cuenta, nunca desde el enlace ni preguntando a quien lo envía."
+  },
+  {
+    "clave": "bd2-m5-08",
+    "leccion": "donde-comprar-y-donde-guardar-bitcoin",
+    "tipo": "aplicar",
+    "enunciado": "Marcos quiere 4.000 € en un producto cotizado que siga a bitcoin. Uno cobra un 0,15 % al año y otro, un 2,50 %. Si el valor no cambiara, ¿cuánto más pagaría el primer año con el caro?",
+    "opciones": [
+      "60 €",
+      "100 €",
+      "235 €",
+      "94 €"
     ],
     "correcta": 3,
-    "explicacion": "Si ha subido y pesa de más, se vende parte; si ha caído y pesa de menos, se aporta más."
+    "explicacion": "El 0,15 % de 4.000 € son 6 €. El 2,50 % son 100 €. La diferencia es de 94 € al año, y se repite cada año."
   },
   {
-    "clave": "bd-m5-09",
-    "leccion": "cuando-vender-y-reequilibrar",
-    "enunciado": "Tienes 1.000 € en bitcoin y 19.000 € en el resto. Bitcoin se triplica. ¿Cuánto pesa ahora en tu ahorro?",
+    "clave": "bd2-m5-09",
+    "leccion": "donde-comprar-y-donde-guardar-bitcoin",
+    "tipo": "caso",
+    "enunciado": "Elena no quiere cuidar claves ni piensa enviar bitcoin a nadie, y se plantea un producto cotizado. ¿Qué acepta a cambio?",
     "opciones": [
-      "Alrededor del 13,6 %",
-      "El 5 %",
-      "El 15 %",
-      "El 30 %"
-    ],
-    "correcta": 0,
-    "explicacion": "3.000 € sobre un total de 22.000 €. Sin decidir nada, tu exposición se ha multiplicado por más de dos y medio."
-  },
-  {
-    "clave": "bd-m5-10",
-    "leccion": "cuando-vender-y-reequilibrar",
-    "enunciado": "¿Qué es un DCA de salida?",
-    "opciones": [
-      "Vender solo cuando el precio marca un nuevo máximo",
-      "Vender una parte fija cada cierto tiempo en lugar de todo de una vez",
-      "Dejar de aportar cuando el precio cae",
-      "Comprar el doble antes de vender"
-    ],
-    "correcta": 1,
-    "explicacion": "No garantiza el mejor precio, pero evita vender todo el peor día."
-  },
-  {
-    "clave": "bd-m5-11",
-    "leccion": "cuando-vender-y-reequilibrar",
-    "enunciado": "Vas a necesitar dentro de dos años el dinero que tienes en bitcoin. ¿Qué es lo prudente?",
-    "opciones": [
-      "Esperar al último mes para vender todo",
-      "Comprar más para llegar antes a la cifra",
-      "Empezar a salir poco a poco antes de la fecha",
-      "Cambiarlo por otra criptomoneda más estable"
+      "Guardar en papel las palabras del emisor",
+      "Vender solo cuando el emisor lo autorice",
+      "Pagar una comisión anual y depender del emisor",
+      "Pagar el IRPF cada año, aunque no venda"
     ],
     "correcta": 2,
-    "explicacion": "Bitcoin ha tardado años en recuperarse de sus grandes caídas. Quien espera al final se la juega a que ese mes sea bueno."
+    "explicacion": "Se compra y se vende en bolsa, sin claves que guardar. El precio de esa comodidad es una comisión anual y depender de quien lo emite."
   },
   {
-    "clave": "bd-m5-12",
-    "leccion": "cuando-vender-y-reequilibrar",
-    "enunciado": "Alguien no vende una ganancia del 200 % «para no pagar impuestos». ¿Qué riesgo corre?",
+    "clave": "bd2-m5-10",
+    "leccion": "pasar-bitcoin-a-tu-cartera",
+    "tipo": "aplicar",
+    "enunciado": "Al retirar bitcoin a su aparato, la plataforma le ofrece a Elena varias redes. La de Bitcoin es la que más comisión cobra. ¿Cuál elige?",
     "opciones": [
-      "Que el impuesto se cobre aunque no venda",
-      "Que le suban el tipo por esperar",
-      "Ninguno: no vender nunca es lo más rentable",
-      "Ver desaparecer la ganancia por ahorrarse una parte pequeña de ella"
+      "La más barata, porque todas llegan igual",
+      "La más rápida, y luego la cambia en el aparato",
+      "La que venga marcada, porque es la recomendada",
+      "La de Bitcoin, aunque la comisión sea más alta"
     ],
     "correcta": 3,
-    "explicacion": "El impuesto se paga sobre lo ganado. No haber vendido a tiempo sale mucho más caro."
+    "explicacion": "La red tiene que ser la misma en la que recibe su aparato: la de Bitcoin. Por otra red puede perderse el envío entero, y no hay a quién pedir que lo anule."
   },
   {
-    "clave": "bd-m5-13",
-    "leccion": "tu-plan-de-dca-por-escrito",
-    "enunciado": "¿Por qué conviene tener el plan por escrito?",
+    "clave": "bd2-m5-11",
+    "leccion": "los-impuestos-de-un-dca-en-espana",
+    "tipo": "recordar",
+    "enunciado": "¿Cuál de estos movimientos hay que declarar en el IRPF?",
     "opciones": [
-      "Porque un plan mental cambia con el ánimo y acaba siguiendo al precio",
-      "Porque es obligatorio presentarlo a Hacienda",
-      "Porque lo exige la plataforma",
-      "Porque así se pagan menos comisiones"
+      "Pagar un viaje con bitcoin",
+      "Comprar 300 € de bitcoin con euros",
+      "Pasar bitcoin a una cartera propia",
+      "Ver cómo tu bitcoin dobla su valor"
     ],
     "correcta": 0,
-    "explicacion": "Escrito, es un punto fijo redactado sin presión. En el momento difícil solo hay que cumplirlo."
+    "explicacion": "Al pagar entregas bitcoin a cambio de otra cosa, y eso cuenta como venderlo. Comprar, guardar y mover entre lo tuyo no tributa."
   },
   {
-    "clave": "bd-m5-14",
-    "leccion": "tu-plan-de-dca-por-escrito",
-    "enunciado": "Un plan dice: «aportaré 400 € al mes hasta llegar a mi tope de 2.000 €». ¿Qué fallo tiene?",
+    "clave": "bd2-m5-12",
+    "leccion": "los-impuestos-de-un-dca-en-espana",
+    "tipo": "aplicar",
+    "enunciado": "Compraste 0,002 BTC por 80 € en enero, en una plataforma; 0,002 por 50 € en mayo, en otra; y 0,002 por 90 € en septiembre, en la primera. Vendes 0,004 BTC desde la primera y recibes 200 €, ya sin la comisión. ¿Qué ganancia sale con FIFO?",
     "opciones": [
-      "El tope es demasiado bajo",
-      "Llega al tope en cinco meses: es demasiado rápido para repartir compras",
-      "Ninguno: es un plan correcto",
-      "La aportación debería ser semanal"
-    ],
-    "correcta": 1,
-    "explicacion": "Un DCA sirve para repartir las compras entre muchos precios. En cinco meses casi no hay reparto."
-  },
-  {
-    "clave": "bd-m5-15",
-    "leccion": "tu-plan-de-dca-por-escrito",
-    "enunciado": "¿Qué te asegura un buen plan de DCA?",
-    "opciones": [
-      "No pasar nunca un periodo en pérdidas",
-      "Más rentabilidad que comprar de golpe",
-      "Saber qué harás tú en cada escenario y cuánto puedes perder como máximo",
-      "Que bitcoin subirá a largo plazo"
+      "30 €",
+      "53 €",
+      "70 €",
+      "60 €"
     ],
     "correcta": 2,
-    "explicacion": "Convierte una apuesta desordenada en un riesgo medido. Lo que haga el precio no depende del plan."
+    "explicacion": "Salen las dos compras más antiguas, estén donde estén: 80 + 50 = 130 €, y 200 − 130 = 70 €. Los 30 € salen de contar solo la primera plataforma; los 60, de empezar por lo último; los 53, del precio medio."
+  },
+  {
+    "clave": "bd2-m5-13",
+    "leccion": "pasar-bitcoin-a-tu-cartera",
+    "tipo": "aplicar",
+    "enunciado": "Compras 100 € de bitcoin cada mes y tu plataforma cobra 4 € por cada retirada. Si haces tres envíos al año a tu cartera, ¿qué parte de lo comprado se va en retiradas?",
+    "opciones": [
+      "Un 1 %",
+      "Un 4 %",
+      "Un 12 %",
+      "Un 0,3 %"
+    ],
+    "correcta": 0,
+    "explicacion": "Son 3 × 4 = 12 € sobre 1.200 € al año: un 1 %. El 4 % es lo que costaría enviar cada mes: 48 € sobre 1.200."
+  },
+  {
+    "clave": "bd2-m5-14",
+    "leccion": "los-impuestos-de-un-dca-en-espana",
+    "tipo": "aplicar",
+    "enunciado": "Elena vende bitcoin por 3.000 € y su ganancia es de 1.200 €. No tiene otras ganancias ni otros ahorros ese año, y vive en Sevilla. ¿Cuánto paga?",
+    "opciones": [
+      "570 €",
+      "228 €",
+      "360 €",
+      "900 €"
+    ],
+    "correcta": 1,
+    "explicacion": "Se paga por la ganancia, no por lo vendido, y los primeros 6.000 € van al 19 %: 1.200 × 0,19 = 228 €. Salen 570 € si se aplica a los 3.000 € de la venta."
+  },
+  {
+    "clave": "bd2-m5-15",
+    "leccion": "los-impuestos-de-un-dca-en-espana",
+    "tipo": "caso",
+    "enunciado": "Marcos compra 50 € cada mes. En marzo vende una parte de sus bitcoins con 400 € de pérdida y sigue comprando como siempre. Con la lectura prudente, ¿qué hace con esos 400 € en la Renta?",
+    "opciones": [
+      "Los resta enteros: la venta ya está hecha",
+      "Resta 50 €, que es lo que compró ese mes",
+      "Los da por perdidos y borra la venta",
+      "No los resta aún: quedan aplazados"
+    ],
+    "correcta": 3,
+    "explicacion": "Ha comprado lo mismo antes y después de vender, y lo conserva. La pérdida se aplaza hasta que venda lo recomprado. No desaparece, así que la venta se queda apuntada."
+  },
+  {
+    "clave": "bd2-m5-16",
+    "leccion": "pasar-bitcoin-a-tu-cartera",
+    "tipo": "caso",
+    "enunciado": "Elena va a enviar su bitcoin al aparato. La dirección que ha pegado en la plataforma empieza y termina igual que la de la pantalla del aparato, pero en el medio hay tres letras distintas. ¿Qué hace?",
+    "opciones": [
+      "Envía, porque el principio y el final son los que cuentan",
+      "No envía nada: es otra dirección",
+      "Envía todo rápido, antes de que vuelva a cambiar",
+      "Corrige a mano las tres letras y envía el total"
+    ],
+    "correcta": 1,
+    "explicacion": "Una sola letra distinta es otra dirección. Hay programas que cambian la que copias por una parecida. Se para, se revisa el ordenador y se vuelve a copiar, sin teclear nada a mano."
+  },
+  {
+    "clave": "bd2-m5-17",
+    "leccion": "los-impuestos-de-un-dca-en-espana",
+    "tipo": "caso",
+    "enunciado": "La plataforma de Elena anuncia en su propia aplicación que cerrará dentro de tres meses. Elena ya ha comprobado que el aviso es real. Además de sacar sus bitcoins, ¿qué hace ese mismo día?",
+    "opciones": [
+      "Descarga el historial y lo guarda fuera",
+      "Vende todo, para no tener que apuntar nada",
+      "Apunta solo el saldo final que ve en la pantalla",
+      "Espera a enero, que es cuando toca descargarlo"
+    ],
+    "correcta": 0,
+    "explicacion": "Sin el historial no podrá probar lo que le costó cada compra cuando venda. El saldo final no dice ni fechas ni precios, y la cita de enero no sirve si hay un cierre anunciado."
+  },
+  {
+    "clave": "bd2-m5-18",
+    "leccion": "los-impuestos-de-un-dca-en-espana",
+    "tipo": "recordar",
+    "enunciado": "Pasar bitcoin de la plataforma a tu cartera no tributa. ¿Por qué conviene apuntarlo igualmente?",
+    "opciones": [
+      "Para que cuente como una compra nueva",
+      "Para restar la comisión como una pérdida",
+      "Para que la salida no parezca una venta",
+      "Para que la fecha del lote empiece de cero"
+    ],
+    "correcta": 2,
+    "explicacion": "En el historial solo se ve que salieron bitcoins. Con el envío apuntado puedes explicar que siguen siendo tuyos, con su fecha y su coste de siempre."
+  },
+  {
+    "clave": "bd2-m5-19",
+    "leccion": "los-impuestos-de-un-dca-en-espana",
+    "tipo": "aplicar",
+    "enunciado": "Elena paga 120 € por una compra, con 1,20 € de comisión incluidos, y recibe 0,0025 BTC. En la columna «coste por bitcoin» de su hoja, ¿qué cifra sale?",
+    "opciones": [
+      "47.520 €",
+      "48.480 €",
+      "30.000 €",
+      "48.000 €"
+    ],
+    "correcta": 3,
+    "explicacion": "120 ÷ 0,0025 = 48.000 €. La comisión forma parte de lo que costó. Salen 47.520 € si se quita, y 48.480 € si se suma otra vez."
+  },
+  {
+    "clave": "bd2-m5-20",
+    "leccion": "los-impuestos-de-un-dca-en-espana",
+    "tipo": "caso",
+    "enunciado": "Marcos se muda a Bilbao y allí hará su próxima declaración. Un amigo de Madrid le pasa su hoja de impuestos «para que la copie tal cual». ¿Qué hace?",
+    "opciones": [
+      "La copia: el IRPF es igual en toda España",
+      "Consulta antes las normas que se aplican allí",
+      "La copia, pero aplica solo el tipo más bajo",
+      "No declara, porque allí el bitcoin no tributa"
+    ],
+    "correcta": 1,
+    "explicacion": "El País Vasco y Navarra tienen sus propias normas, también para esto. Lo que vale en Madrid puede no valer en Bilbao."
   }
 ]

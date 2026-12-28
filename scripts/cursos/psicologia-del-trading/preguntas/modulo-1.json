@@ -1,197 +1,282 @@
 [
   {
-    "clave": "pt-m1-01",
+    "clave": "pt2-m1-01",
     "leccion": "lo-que-dicen-los-datos",
-    "enunciado": "Según los análisis que la ESMA citó en 2018, ¿qué proporción de cuentas minoristas perdía dinero con CFD?",
+    "tipo": "recordar",
+    "enunciado": "¿Qué miden el 74 % y el 89 % que publicó la ESMA?",
     "opciones": [
-      "Entre el 30 % y el 40 %",
-      "Entre el 50 % y el 60 %",
-      "Entre el 74 % y el 89 %",
-      "Más del 99 %"
+      "Las cuentas de particulares que se quedan a cero con CFD",
+      "Los particulares que pierden dinero con cualquier inversión",
+      "Las cuentas de particulares que pierden dinero operando con CFD",
+      "Las operaciones con CFD que se cierran en pérdidas cada año"
     ],
     "correcta": 2,
-    "explicacion": "La ESMA citó análisis de los supervisores nacionales según los cuales entre el 74 % y el 89 % de las cuentas minoristas perdían dinero con CFD."
+    "explicacion": "Son cuentas en negativo, de particulares y con un producto concreto. No dice que lo pierdan todo ni habla de quien invierte en otras cosas."
   },
   {
-    "clave": "pt-m1-02",
+    "clave": "pt2-m1-02",
     "leccion": "lo-que-dicen-los-datos",
-    "enunciado": "¿Cuál de estas medidas tomó la ESMA en 2018 para los CFD vendidos a minoristas?",
+    "tipo": "aplicar",
+    "enunciado": "De los 142 millones que perdieron los clientes con CFD en el estudio de la CNMV, 90 fueron comisiones y otros costes. ¿Qué se deduce?",
     "opciones": [
-      "Prohibirlos por completo",
-      "Obligar a operar solo en horario de bolsa",
-      "Limitar el apalancamiento e impedir perder más de lo depositado",
-      "Exigir un título universitario para operar"
-    ],
-    "correcta": 2,
-    "explicacion": "Limitó el apalancamiento, prohibió incentivos, introdujo la protección frente a saldo negativo y obligó a publicar el porcentaje de clientes que pierde. Las opciones binarias sí se prohibieron."
-  },
-  {
-    "clave": "pt-m1-03",
-    "leccion": "lo-que-dicen-los-datos",
-    "enunciado": "En el estudio de la CNMV sobre 2015 y 2016, ¿qué porcentaje de clientes que operaron con CFD perdió dinero?",
-    "opciones": [
-      "El 18 %",
-      "El 50 %",
-      "El 82 %",
-      "El 97 %"
-    ],
-    "correcta": 2,
-    "explicacion": "El 82 %. Y buena parte de lo perdido se fue en comisiones y costes, no solo en malas operaciones."
-  },
-  {
-    "clave": "pt-m1-04",
-    "leccion": "lo-que-dicen-los-datos",
-    "enunciado": "¿Qué concluyó el boletín del Banco de Pagos Internacionales de 2023 sobre las apps de criptomonedas?",
-    "opciones": [
-      "Que la mayoría de sus usuarios ganó dinero con bitcoin",
-      "Que las apps cripto no tienen usuarios minoristas",
-      "Que bitcoin no tuvo pérdidas entre 2015 y 2022",
-      "Que en casi todos los países estudiados la mayoría de sus usuarios perdió dinero con bitcoin"
-    ],
-    "correcta": 3,
-    "explicacion": "Con datos de agosto de 2015 a diciembre de 2022, la mayoría de los usuarios de apps cripto perdió dinero con sus bitcoins en casi todos los países estudiados."
-  },
-  {
-    "clave": "pt-m1-05",
-    "leccion": "lo-que-dicen-los-datos",
-    "enunciado": "¿Cuál es la lectura honesta de las cifras de pérdidas de los minoristas?",
-    "opciones": [
-      "Que ganar es imposible",
-      "Que a quien estudia un poco no le afectan",
-      "Que son cifras inventadas por los reguladores",
-      "Que especular a corto plazo con apalancamiento es una actividad en la que pierde la mayoría, y empezar es estar en ese grupo"
-    ],
-    "correcta": 3,
-    "explicacion": "No dicen que sea imposible ganar, sino que la mayoría pierde de forma repetida, en varios países y productos. Cada cifra va con su producto y su periodo."
-  },
-  {
-    "clave": "pt-m1-06",
-    "leccion": "operar-mas-no-es-operar-mejor",
-    "enunciado": "En el estudio de Barber y Odean (2000), ¿cuánto ganaron al año los hogares que más operaban, frente al mercado?",
-    "opciones": [
-      "Un 25 % frente a un 17,9 %",
-      "Un 17,9 % frente a un 11,4 %",
-      "Un 11,4 % frente a un 17,9 %",
-      "Lo mismo que el mercado"
-    ],
-    "correcta": 2,
-    "explicacion": "Los que más operaban obtuvieron un 11,4 % anual, frente al 17,9 % del mercado, en un periodo alcista."
-  },
-  {
-    "clave": "pt-m1-07",
-    "leccion": "operar-mas-no-es-operar-mejor",
-    "enunciado": "¿Qué encontró Odean (1999) al comparar lo que los inversores compraban con lo que vendían para comprarlo?",
-    "opciones": [
-      "Lo comprado rendía después peor, incluso antes de costes",
-      "Lo comprado rendía mejor, pero las comisiones lo anulaban",
-      "No había ninguna diferencia",
-      "Lo vendido quebraba siempre"
+      "Que más de la mitad de lo perdido se fue en pagar los costes de operar",
+      "Que sin comisiones aquellos clientes habrían ganado 90 millones",
+      "Que las comisiones solo las pagaron los clientes que perdieron",
+      "Que los otros 52 millones se los quedaron también los brókeres"
     ],
     "correcta": 0,
-    "explicacion": "Lo comprado rendía peor que lo vendido aun sin contar costes: de media, se cambiaba algo bueno por algo peor."
+    "explicacion": "90 de 142 es un 63 %. Sin costes seguirían perdiendo los otros 52 millones, que salieron del resultado de sus operaciones."
   },
   {
-    "clave": "pt-m1-08",
-    "leccion": "operar-mas-no-es-operar-mejor",
-    "enunciado": "¿Qué explicación psicológica proponen Barber y Odean para que la gente opere tanto?",
+    "clave": "pt2-m1-03",
+    "leccion": "lo-que-dicen-los-datos",
+    "tipo": "caso",
+    "enunciado": "Una plataforma de CFD anuncia que el 68 % de sus clientes pierde. Raúl concluye: «Aquí es más fácil ganar que en otras». ¿Qué le falta por ver?",
     "opciones": [
-      "La aversión a la pérdida",
-      "El anclaje",
-      "El exceso de confianza",
-      "El efecto disposición"
-    ],
-    "correcta": 2,
-    "explicacion": "Quien cree que su criterio es mejor que el del mercado ve oportunidades en todas partes, y cada oportunidad es una operación."
-  },
-  {
-    "clave": "pt-m1-09",
-    "leccion": "se-puede-vivir-del-day-trading",
-    "enunciado": "En el estudio de Chague, De-Losso y Giovannetti sobre Brasil, ¿qué porcentaje de quienes insistieron más de 300 días en el day trading perdió dinero?",
-    "opciones": [
-      "El 50 %",
-      "El 75 %",
-      "El 97 %",
-      "El 100 %"
-    ],
-    "correcta": 2,
-    "explicacion": "El 97 %. Y es la parte más comprometida de la muestra: los que persistieron más de 300 días."
-  },
-  {
-    "clave": "pt-m1-10",
-    "leccion": "se-puede-vivir-del-day-trading",
-    "enunciado": "En ese mismo estudio, ¿qué proporción ganó más que el salario mínimo brasileño?",
-    "opciones": [
-      "El 1,1 %",
-      "El 11 %",
-      "El 25 %",
-      "El 40 %"
-    ],
-    "correcta": 0,
-    "explicacion": "Solo el 1,1 %, y solo el 0,5 % superó el sueldo inicial de un cajero de banco."
-  },
-  {
-    "clave": "pt-m1-11",
-    "leccion": "se-puede-vivir-del-day-trading",
-    "enunciado": "¿Qué dijeron los autores del estudio brasileño sobre el aprendizaje?",
-    "opciones": [
-      "Que quien insiste un año acaba siendo rentable",
-      "Que los cursos garantizan el aprendizaje",
-      "Que el aprendizaje es rápido en los primeros tres meses",
-      "Que no encontraron pruebas de que la gente mejorara con la práctica"
+      "Que ese porcentaje es una simulación hecha con descargas",
+      "Que por debajo del 74 % la cifra tiene que ser falsa",
+      "Que ese 68 % se refiere a los clientes que pierden todo su dinero",
+      "Que aun así pierde la mayoría, y él empieza en ese grupo"
     ],
     "correcta": 3,
-    "explicacion": "Operar más días no mejoraba los resultados. La experiencia sola no convertía a nadie en rentable."
+    "explicacion": "Dos de cada tres clientes pierden. La diferencia con otra plataforma puede deberse a qué clientes tiene, y no cambia el punto de partida de Raúl."
   },
   {
-    "clave": "pt-m1-12",
-    "leccion": "se-puede-vivir-del-day-trading",
-    "enunciado": "Según Barber, Lee, Liu y Odean, ¿cuántos day traders de Taiwán batían al mercado de forma predecible en un año medio?",
+    "clave": "pt2-m1-04",
+    "leccion": "lo-que-dicen-los-datos",
+    "tipo": "caso",
+    "enunciado": "En un vídeo dicen: «Nueve de cada diez traders fracasan». No citan nada más. ¿Qué haces con esa cifra?",
     "opciones": [
-      "La mayoría",
-      "Alrededor de la mitad",
-      "Del orden de un millar, entre unos 360.000",
-      "Ninguno"
-    ],
-    "correcta": 2,
-    "explicacion": "Una fracción mínima: del orden de un millar entre unos 360.000 que hacían day trading en un año medio."
-  },
-  {
-    "clave": "pt-m1-13",
-    "leccion": "que-puede-hacer-la-psicologia",
-    "enunciado": "¿Qué encontraron Lo, Repin y Steenbarger (2005) en su estudio con 80 day traders?",
-    "opciones": [
-      "Que quienes reaccionaban con más intensidad emocional a ganar y perder obtenían peores resultados",
-      "Que los traders más fríos emocionalmente ganaban siempre",
-      "Que la personalidad predice quién será rentable",
-      "Que las emociones no influyen en los resultados"
-    ],
-    "correcta": 0,
-    "explicacion": "Las reacciones emocionales intensas a las ganancias y pérdidas iban con resultados significativamente peores. Y no encontraron un perfil de personalidad de trader."
-  },
-  {
-    "clave": "pt-m1-14",
-    "leccion": "que-puede-hacer-la-psicologia",
-    "enunciado": "Tu método tiene esperanza negativa en una muestra de 200 operaciones. ¿Qué puede hacer la psicología del trading por ti?",
-    "opciones": [
-      "Convertirlo en rentable si controlas tus emociones",
-      "Nada sobre el método: ejecutarlo mejor solo hará que pierdas de forma más ordenada; hay que revisar el método",
-      "Duplicar su rentabilidad",
-      "Hacer que aciertes más operaciones"
+      "La uso, porque se parece bastante a la que dio la ESMA para los CFD",
+      "No la uso: no sé quién la midió, ni con qué producto, ni en qué años",
+      "La descarto, porque los datos oficiales dicen que gana la mayoría",
+      "La uso solo para criptomonedas, que son un mercado más arriesgado"
     ],
     "correcta": 1,
-    "explicacion": "La psicología trabaja la ejecución. Sin una ventaja en el método, no hay nada que ejecutar bien."
+    "explicacion": "Que se parezca a un dato bueno no la convierte en uno. Sin saber quién, qué producto, dónde y cuándo, no se puede comprobar."
   },
   {
-    "clave": "pt-m1-15",
-    "leccion": "que-puede-hacer-la-psicologia",
-    "enunciado": "Seguiste todas tus reglas y la operación terminó en −1R. ¿Qué tipo de problema es?",
+    "clave": "pt2-m1-05",
+    "leccion": "lo-que-dicen-los-datos",
+    "tipo": "aplicar",
+    "enunciado": "Un informe dice: «Suponiendo que cada usuario comprara 50 € al mes, siete de cada diez habrían perdido». ¿Cómo se cuenta bien?",
     "opciones": [
-      "Un problema de ejecución",
-      "Ninguno: es una pérdida normal de un método con ventaja",
-      "Una prueba de que el método no funciona",
-      "Un sesgo de confirmación"
+      "«Se estima que habrían perdido siete de cada diez, con esa compra»",
+      "«Siete de cada diez usuarios han perdido dinero, según sus cuentas»",
+      "«Siete de cada diez usuarios compran 50 € al mes y acaban perdiendo»",
+      "«Quien compre 50 € al mes tiene un 70 % de posibilidades de perder»"
+    ],
+    "correcta": 0,
+    "explicacion": "Hay un supuesto en medio, y hay que decirlo. No se miraron cuentas reales, y lo que habría pasado en unas fechas no es un pronóstico."
+  },
+  {
+    "clave": "pt2-m1-06",
+    "leccion": "operar-mas-no-es-operar-mejor",
+    "tipo": "recordar",
+    "enunciado": "En el estudio de 66.465 hogares, ¿por qué los que más operaban acabaron con menos rentabilidad?",
+    "opciones": [
+      "Porque elegían acciones mucho peores que las del resto de los hogares",
+      "Porque los costes se llevaron una parte mucho mayor de lo que ganaban",
+      "Porque operaban en unos años en los que la bolsa bajó casi sin parar",
+      "Porque tenían carteras pequeñas y no podían repartir bien su dinero"
     ],
     "correcta": 1,
-    "explicacion": "Si seguiste el plan, es parte del método. Toda estrategia tiene operaciones perdedoras. El método se juzga con una muestra grande."
+    "explicacion": "Antes de costes, los que más y los que menos operaban ganaron casi lo mismo. Después, un 11,4 % frente a un 18,5 %."
+  },
+  {
+    "clave": "pt2-m1-07",
+    "leccion": "operar-mas-no-es-operar-mejor",
+    "tipo": "aplicar",
+    "enunciado": "Haces 120 operaciones al año con una cuenta de 2.000 €, y las comisiones se llevan un 9 % de la cuenta. ¿Cuánto pagas por operación?",
+    "opciones": [
+      "0,75 €",
+      "3 €",
+      "0,90 €",
+      "1,50 €"
+    ],
+    "correcta": 3,
+    "explicacion": "El 9 % de 2.000 € son 180 €, y 180 ÷ 120 = 1,50 €. Es la cuenta de la lección al revés: lo que pagas al año, repartido entre tus operaciones."
+  },
+  {
+    "clave": "pt2-m1-08",
+    "leccion": "operar-mas-no-es-operar-mejor",
+    "tipo": "aplicar",
+    "enunciado": "Abrir una operación te cuesta 1,20 € y cerrarla, otros 1,20 €. Haces 200 al año. ¿Cuánto pagas?",
+    "opciones": [
+      "480 €",
+      "240 €",
+      "120 €",
+      "960 €"
+    ],
+    "correcta": 0,
+    "explicacion": "Cada operación paga dos veces: 2,40 €. Y 200 × 2,40 = 480 €. Contar solo la entrada da la mitad, 240 €."
+  },
+  {
+    "clave": "pt2-m1-09",
+    "leccion": "operar-mas-no-es-operar-mejor",
+    "tipo": "caso",
+    "enunciado": "Teresa paga un 14 % de su cuenta al año en comisiones. Baja de 30 operaciones al mes a 15, con el mismo coste en cada una. ¿Qué cambia seguro?",
+    "opciones": [
+      "Acertará más, porque elegirá con más calma",
+      "Ganará un 7 % más de lo que ganaba antes",
+      "Pagará cerca de un 7 % al año por operar",
+      "Su método pasará a tener ventaja sin cambiarlo"
+    ],
+    "correcta": 2,
+    "explicacion": "La mitad de operaciones es la mitad de comisiones. Lo demás puede pasar o no: esta cuenta mide lo que pagas, no si operas bien."
+  },
+  {
+    "clave": "pt2-m1-10",
+    "leccion": "operar-mas-no-es-operar-mejor",
+    "tipo": "caso",
+    "enunciado": "Iván vende una moneda, compra otra y un año después la vendida ha subido un 20 % y la nueva, un 12 %. No pagó comisión. ¿Qué le ha restado dinero?",
+    "opciones": [
+      "El spread, que es lo que explica esos ocho puntos de menos",
+      "Nada: ha ganado un 12 %, así que el cambio fue acertado",
+      "El número de operaciones, porque ha operado más que la mayoría",
+      "La elección: cambió algo por otra cosa que rindió menos"
+    ],
+    "correcta": 3,
+    "explicacion": "Es el otro problema, el que midió Odean en 1999: lo comprado rindió menos que lo vendido. Ni con comisión cero habría salido a cuenta."
+  },
+  {
+    "clave": "pt2-m1-11",
+    "leccion": "se-puede-vivir-del-day-trading",
+    "tipo": "recordar",
+    "enunciado": "En el estudio de Brasil, ¿de quiénes es el 97 % que perdió dinero?",
+    "opciones": [
+      "De quienes siguieron operando durante al menos 300 días",
+      "De todos los que probaron el day trading una vez",
+      "De quienes lo dejaron antes de llegar a 300 días",
+      "De quienes operaban con acciones y no con futuros"
+    ],
+    "correcta": 0,
+    "explicacion": "Es la parte que insistió, dentro de quienes empezaron con futuros de bolsa entre 2013 y 2015. No son todos los que probaron."
+  },
+  {
+    "clave": "pt2-m1-12",
+    "leccion": "se-puede-vivir-del-day-trading",
+    "tipo": "aplicar",
+    "enunciado": "Imagina 500 personas como las del estudio de Brasil, que siguen al menos 300 días. ¿Cuántas ganarían más que un cajero de banco?",
+    "opciones": [
+      "Unas 15",
+      "Unas 20",
+      "Unas 2",
+      "Unas 50"
+    ],
+    "correcta": 2,
+    "explicacion": "El 0,4 % de 500 son 2. Quince serían las que no pierden, el 3 %, pero casi todas se quedan por debajo de ese sueldo."
+  },
+  {
+    "clave": "pt2-m1-13",
+    "leccion": "se-puede-vivir-del-day-trading",
+    "tipo": "aplicar",
+    "enunciado": "Carmen tiene 20.000 € y supone que su cuenta rendirá un 6 % al año. ¿Cuánto podría sacar cada mes sin que la cuenta baje?",
+    "opciones": [
+      "1.200 €",
+      "100 €",
+      "600 €",
+      "120 €"
+    ],
+    "correcta": 1,
+    "explicacion": "El 6 % de 20.000 € son 1.200 € al año, y 1.200 ÷ 12 = 100 € al mes. Y es una suposición: ningún año garantiza ese 6 %."
+  },
+  {
+    "clave": "pt2-m1-14",
+    "leccion": "se-puede-vivir-del-day-trading",
+    "tipo": "caso",
+    "enunciado": "Un curso enseña los resultados de una alumna que ganó 3.000 € en un mes. ¿Qué dato te ayuda más a decidir si te lo crees?",
+    "opciones": [
+      "Cuántas horas al día dedicaba ella a mirar los gráficos",
+      "Cuántos seguidores tiene en redes la persona que lo vende",
+      "Cómo les fue a otras dos alumnas elegidas por el propio curso",
+      "Cómo les fue a todos los alumnos que empezaron con ella"
+    ],
+    "correcta": 3,
+    "explicacion": "Lo valioso del estudio de Brasil es que tomó a todos los que empezaban. Uno o tres casos elegidos por el vendedor no dicen cómo le va al resto."
+  },
+  {
+    "clave": "pt2-m1-15",
+    "leccion": "se-puede-vivir-del-day-trading",
+    "tipo": "caso",
+    "enunciado": "Andrés gana dinero operando durante 2 meses y quiere dejar su trabajo. ¿Qué dato de la lección le ayuda más a decidir?",
+    "opciones": [
+      "El 97 % de Brasil: como él gana, ya está fuera de ese grupo",
+      "Los 300 días: si llega a ellos, estará entre los que ganan",
+      "Los 1.000 de 360.000: los que ganan de forma previsible",
+      "El 13 % de Taiwán: como él gana, ya es uno de ese grupo"
+    ],
+    "correcta": 2,
+    "explicacion": "En Taiwán, entre los que más operaban, cerca del 13 % ganaba algo después de costes en un año normal, pero solo unos 1.000 de 360.000 lo hacían de forma previsible. Dos meses buenos no dicen en qué grupo está."
+  },
+  {
+    "clave": "pt2-m1-16",
+    "leccion": "que-puede-hacer-la-psicologia",
+    "tipo": "recordar",
+    "enunciado": "¿Cuándo se dice que un método tiene ventaja?",
+    "opciones": [
+      "Cuando acierta más de la mitad de las veces durante varios meses seguidos",
+      "Cuando, de media y en muchas operaciones, gana más dinero del que pierde",
+      "Cuando las últimas veinte operaciones han acabado, en total, en positivo",
+      "Cuando lo usa con buenos resultados un trader que lleva muchos años en esto"
+    ],
+    "correcta": 1,
+    "explicacion": "La ventaja es una media sobre muchas operaciones. Se puede tener acertando menos de la mitad, y veinte operaciones no la demuestran."
+  },
+  {
+    "clave": "pt2-m1-17",
+    "leccion": "que-puede-hacer-la-psicologia",
+    "tipo": "aplicar",
+    "enunciado": "De 10 operaciones, 3 ganan 100 € cada una y 7 pierden 30 € cada una. ¿Cómo acaban y qué enseña?",
+    "opciones": [
+      "Pierden 90 €: con siete fallos de cada diez no se puede ganar",
+      "Ganan 90 €: el método ya ha demostrado que tiene ventaja",
+      "Pierden 210 €: las tres ganadoras no cubren ninguna pérdida",
+      "Ganan 90 €: se puede ganar fallando más de lo que se acierta"
+    ],
+    "correcta": 3,
+    "explicacion": "300 − 210 = 90 €. Fallar a menudo no impide ganar si los aciertos son mayores. Pero diez operaciones no demuestran una ventaja."
+  },
+  {
+    "clave": "pt2-m1-18",
+    "leccion": "que-puede-hacer-la-psicologia",
+    "tipo": "caso",
+    "enunciado": "Eva acaba el mes con −50 €. Al separar, ve +210 € siguiendo su plan y −260 € fuera de él. ¿Por dónde empieza?",
+    "opciones": [
+      "Por lo que hizo fuera del plan, que es donde se le fue todo el dinero",
+      "Por buscar otra estrategia, porque la suya acaba el mes en negativo",
+      "Por arriesgar más en las del plan, que ya ha probado que funcionan",
+      "Por nada: 50 € es muy poco dinero para sacar una lección del mes"
+    ],
+    "correcta": 0,
+    "explicacion": "Lo que restó fue la ejecución. Cambiar de método tocaría la parte que ese mes sumó, y un mes bueno tampoco justifica arriesgar más."
+  },
+  {
+    "clave": "pt2-m1-19",
+    "leccion": "que-puede-hacer-la-psicologia",
+    "tipo": "caso",
+    "enunciado": "Hugo sigue sus reglas al pie de la letra en 300 operaciones y, de media, pierde. ¿Qué le aporta trabajar sus emociones?",
+    "opciones": [
+      "Mucho: con más calma, ese mismo método empezará a ganar",
+      "Mucho: perder de media es siempre señal de falta de disciplina",
+      "Poco: cumple bien unas reglas que, de media, le hacen perder",
+      "Poco: con 300 operaciones aún no se puede sospechar del método"
+    ],
+    "correcta": 2,
+    "explicacion": "Su ejecución es buena, y lo que falla son las reglas. La psicología ayuda a cumplir un método, no lo convierte en ganador."
+  },
+  {
+    "clave": "pt2-m1-20",
+    "leccion": "que-puede-hacer-la-psicologia",
+    "tipo": "caso",
+    "enunciado": "Rosa pide un préstamo para recuperar lo perdido operando y no se lo cuenta a nadie en casa. ¿Qué necesita primero?",
+    "opciones": [
+      "Parar un mes y volver con unas reglas mucho más estrictas",
+      "Dejar de operar hoy y pedir ayuda, por ejemplo en el 900 200 225",
+      "Contárselo a alguien de casa y seguir con un límite por día",
+      "Usar el préstamo solo en las operaciones de su plan escrito"
+    ],
+    "correcta": 1,
+    "explicacion": "Perseguir lo perdido, esconderlo y usar dinero que no sobra son señales de un problema que no se arregla con reglas ni con límites. El teléfono de FEJAR es gratuito, anónimo y confidencial."
   }
 ]

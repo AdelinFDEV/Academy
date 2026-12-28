@@ -1,0 +1,168 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>Entre que pulsas «cambiar» y tu orden se ejecuta pasan unos segundos, y el precio puede empeorar. A veces lo empeora alguien a propósito. La tolerancia que fijas es lo máximo que aceptas perder por ello: bajarla limita el daño, no lo impide. Aquí ves con números cuánto te pueden quitar, y cierras el módulo con la parte 3 de tu lista.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "la-perdida-impermanente",
+  "enunciado": "Lorenzo puso ether y USDC en un fondo. El ether ha caído a la mitad y él dice: «Solo he perdido un 5,7 %». ¿Qué le falta?",
+  "opciones": [
+    "Que con una caída la pérdida es del 2 %, no del 5,7 %",
+    "Lo que ha caído su ether, que va aparte de ese 5,7 %",
+    "Nada: el 5,7 % ya recoge la caída del precio",
+    "Que al retirar, la pérdida desaparece y recupera lo que puso"
+  ],
+  "correcta": 1,
+  "explicacion": "El 5,7 % es la diferencia frente a guardar las dos monedas. Guardándolas también habría perdido una cuarta parte. Entre las dos cosas, tiene casi un 30 % menos de lo que puso. El 2 % es lo que cuesta que suba un 50 %."
+}
+</script></div>
+
+<h2>Lorenzo recibe menos de lo que ponía</h2>
+
+<p>Lorenzo quiere ether y va al fondo de siempre: 10 ether y 20.000 dólares. La página le promete 0,909 ether por sus 2.000 dólares. Como la orden le había fallado una vez, ha subido un ajuste llamado «tolerancia» al 20 %. Confirma y le llegan 0,758.</p>
+
+<p>Le faltan 0,15 ether, unos 303 dólares o 283 euros. Nadie ha entrado en su wallet. <strong>Alguien ha visto su orden antes de que se ejecutara y se ha colocado delante.</strong></p>
+
+<h2>Tres cosas que encarecen un cambio</h2>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Qué es</th><th>Quién lo causa</th><th>Cuándo lo sabes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="/glosario/impacto-en-el-precio">Impacto en el precio</a></td><td>Tu propia orden, por su tamaño</td><td>Antes: lo enseña la página</td></tr>
+    <tr><td>Comisión</td><td>El fondo</td><td>Antes: es un porcentaje fijo</td></tr>
+    <tr><td>Deslizamiento</td><td>Las órdenes de otros mientras esperas</td><td>Después de ejecutarse</td></tr>
+  </tbody>
+</table>
+
+<p>El <a href="/glosario/slippage">deslizamiento</a>, o <em>slippage</em>, existe porque tu orden espera turno. En Ethereum esa espera ocurre en una sala pública, la <a href="/glosario/mempool">mempool</a>. Allí cualquiera puede leer qué fondo usas, con cuánto dinero y qué tolerancia has puesto.</p>
+
+<p>No todas las redes son iguales. En Arbitrum, donde funciona Almenara, el protocolo inventado que mira Marina, la documentación dice que esa cola es privada. Eso dificulta que se te adelanten, pero el precio puede moverse igual mientras esperas.</p>
+
+<h2>El sándwich de Lorenzo, con números</h2>
+
+<p>Un programa lee su orden y mete dos suyas, una justo antes y otra justo después. Por eso se llama ataque sándwich. Lo que se gana jugando con el orden de las operaciones tiene un nombre, <a href="/glosario/mev">MEV</a>.</p>
+
+<ol class="prose-pasos">
+  <li><strong>El programa compra antes,</strong> con 2.000 dólares. Se lleva 0,909 ether y encarece el fondo.</li>
+  <li><strong>Entra la orden de Lorenzo.</strong> Sus 2.000 dólares ya solo compran 0,758 ether, un 16,7 % menos. Como había aceptado hasta un 20 %, la orden sigue adelante.</li>
+  <li><strong>El programa vende detrás.</strong> Devuelve sus 0,909 ether y recibe 2.361 dólares. Gana 361, antes de comisiones y gas.</li>
+</ol>
+
+<p>¿Y con una tolerancia del 1 %? El programa ya no puede meter 2.000 dólares, porque la orden de Lorenzo se cancelaría. Pero todavía le caben unos 106. Lorenzo recibe justo su mínimo, 0,900 ether, y el programa gana unos 22 dólares antes de comisiones y gas.</p>
+
+<div class="prose-dato">
+  <span class="prose-dato-cifra">303 $ → 18 $</span>
+  <span class="prose-dato-texto">Lo que pierde Lorenzo por el ataque con una tolerancia del 20 % y con una del 1 %. Bajarla recorta mucho el daño y a menudo quita el negocio, según lo que cueste el gas ese día. No lo hace imposible.</span>
+</div>
+
+<h2>Qué ajuste poner, y qué cuesta cada uno</h2>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Tolerancia baja</p>
+    <p class="prose-vs-sub">Por ejemplo, 0,5 %</p>
+    <ul>
+      <li data-tono="favor">En 1.000 dólares, arriesgas 5</li>
+      <li data-tono="favor">Deja poco margen a quien se adelanta</li>
+      <li data-tono="contra">En plena caída la orden falla, y el gas se suele pagar igual</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Tolerancia alta</p>
+    <p class="prose-vs-sub">Por ejemplo, 5 %</p>
+    <ul>
+      <li data-tono="favor">La orden entra casi siempre</li>
+      <li data-tono="contra">En 1.000 dólares, aceptas perder hasta 50</li>
+      <li data-tono="contra">Alguien puede quedarse con ese margen</li>
+    </ul>
+  </div>
+</div>
+
+<p>Decide el tope con calma, porque el día que quieras salir con prisa las órdenes pueden fallar y te tentará subirlo sin pensar. Algunas wallets ofrecen además un envío por un canal privado, que evita la sala pública. Ayuda contra el sándwich, no contra el impacto ni contra una caída.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> partir la orden creyendo que así cuesta menos. En nuestro fondo, 2 ether de una vez cuestan 5.000 dólares. En dos compras seguidas de 1, cuestan 2.222 y 2.778: otra vez 5.000, y pagas gas dos veces. Solo ahorras si entre una y otra el <a href="/glosario/arbitraje">arbitraje</a> devuelve el precio a su sitio (4.444 dólares) o si usas fondos distintos.</div>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Quieres cambiar 3.000 dólares por un token. La página muestra un impacto del 4 % y te sugiere una tolerancia del 12 %. ¿Qué lectura es la correcta?",
+  "opciones": [
+    "Tu orden costará un 12 % como mucho, porque ese tope ya incluye el impacto y la comisión del fondo",
+    "El 4 % es seguro y el 12 % es una protección: cuanto más alta, mejor",
+    "Partiendo la orden en cuatro seguidas, el impacto baja al 1 %",
+    "El fondo se te queda pequeño, y aceptas perder hasta otro 12 %"
+  ],
+  "correcta": 3,
+  "explicacion": "El impacto lo causas tú y dice que la orden es grande para ese fondo. La tolerancia va aparte y se cuenta desde lo que la página te promete: hasta 360 dólares más. Partirla sin esperar cuesta lo mismo, más gas. Buscar un fondo mayor o no operar son dos salidas sensatas."
+}
+</script></div>
+
+<h2>La regla de Marina</h2>
+
+<p>Marina junta el módulo antes de escribir su parte de la lista. Usa la cuenta de la lección 3.2: 1.000 dólares, mitad ether y mitad USDC, que dejan 67 al año después de entrar y salir. ¿Con qué movimiento deja de compensar?</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>El ether, en un año…</th><th>Pérdida impermanente</th><th>Frente a guardar</th><th>Le queda, de 1.000 $</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>cae un 25 %</td><td>9 $</td><td>+58 $</td><td>933 $</td></tr>
+    <tr><td>cae un 50 %</td><td>43 $</td><td>+24 $</td><td>774 $</td></tr>
+    <tr><td><strong>cae un 60 %</strong></td><td><strong>68 $</strong></td><td><strong>−1 $</strong></td><td><strong>699 $</strong></td></tr>
+    <tr><td>cae un 75 %</td><td>125 $</td><td>−58 $</td><td>567 $</td></tr>
+    <tr><td>se dobla</td><td>86 $</td><td>−19 $</td><td>1.481 $</td></tr>
+  </tbody>
+</table>
+
+<p>Su límite está en una caída del 60 %. No es una rareza: el ether pasó de 4.830 dólares el 23 de agosto de 2025 a 1.548 el 28 de diciembre de 2026, un 68 % menos.</p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: tu regla de los fondos</h2>
+<p><strong>Tu lista, parte 3 de 7.</strong> <strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> la tabla de Marina. No hace falta tener criptomonedas.</p>
+<ol class="prose-pasos">
+  <li><strong>Mira la última columna.</strong> ¿Qué fila no podrías aceptar?</li>
+  <li><strong>Decide si aportarías a un fondo así,</strong> y con qué par de monedas. «No» es una respuesta completa.</li>
+  <li><strong>Escribe la caída con la que dejaría de compensar.</strong> Si no tienes una cuenta tuya, usa el 60 % de Marina.</li>
+  <li><strong>Añade qué mirarías antes de creerte el porcentaje:</strong> cuántos días resume y qué parte son comisiones.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> tu respuesta para cuando alguien te enseñe un fondo que «renta mucho». Está bien si dice sí o no, nombra una caída y separa ir mejor que guardando de ganar dinero.</p>
+</div>
+
+<div data-bloque="cuaderno"><script type="application/json">
+{
+  "clave": "mi-regla-de-los-fondos",
+  "titulo": "¿Aportarías dinero a un fondo de liquidez, y con qué caída dejaría de compensarte?",
+  "uso": "Es la parte 3 de tu lista. La releerás en la lección 4.3 y en la última lección.",
+  "ayuda": "Dos o tres frases: sí o no, con qué monedas, y la caída a partir de la cual habría sido mejor guardarlas. Sin importes tuyos.",
+  "ejemplo": "Hoy no aportaría a un fondo de ether y dólares digitales. Con las comisiones de mi cuenta deja de compensar si el ether cae un 60 % o si se dobla, y además perdería lo que cayera el ether. Antes de volver a mirarlo pediría el rendimiento de varias semanas, no el de un día, y solo la parte que sale de comisiones."
+}
+</script></div>
+
+<h2>Antes del examen</h2>
+
+<ol class="prose-pasos">
+  <li><strong>El precio.</strong> Sale de dividir un montón entre el otro. Comprar el 10 % cuesta de media un 11,1 % más y mueve el precio un 23,5 %.</li>
+  <li><strong>Aportar.</strong> Se cobra una parte de lo que se negocia, menos lo que se quede el protocolo. Si entra más dinero, toca a menos.</li>
+  <li><strong>Pérdida impermanente.</strong> Un 5,7 % si se dobla o cae a la mitad, además de lo que caiga la moneda.</li>
+  <li><strong>Tolerancia.</strong> Es el máximo que te pueden quitar. Bajarla lo limita, no lo impide.</li>
+</ol>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "titulo": "Repaso del módulo",
+  "afirmaciones": [
+    { "texto": "Comprar 5 ether en un fondo de 1.000 ether sale, en proporción, más barato que comprar 1 ether en uno de 20.", "verdadero": true, "explicacion": "En el primero te llevas el 0,5 % y en el segundo, el 5 %. Lección 3.1." },
+    { "texto": "Si un fondo negocia el doble y también tiene el doble de dinero, su rendimiento por comisiones se dobla.", "verdadero": false, "explicacion": "Se queda igual: cuenta lo que se negocia por cada dólar depositado. Lección 3.2." },
+    { "texto": "Se puede acabar mejor que guardando las monedas y, aun así, perder dinero.", "verdadero": true, "explicacion": "Si las comisiones superan la pérdida impermanente, vas mejor que guardando. Si la moneda ha caído mucho, tienes menos de lo que pusiste. Lección 3.3." },
+    { "texto": "Con una tolerancia del 0,5 % nadie puede colocarse delante de tu orden.", "verdadero": false, "explicacion": "Pueden, pero como mucho te quitan ese 0,5 %, y quizá no les compense. Esta lección." }
+  ]
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> la tolerancia es lo que aceptas perder de más, y alguien puede cobrarla. Ponla baja, decide antes hasta dónde la subirías y desconfía del token que exige un 10 % o más para poder comprarse. Partir la orden no abarata nada si el precio no se recupera entre medias.</div>
+</div>

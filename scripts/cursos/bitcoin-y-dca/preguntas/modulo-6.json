@@ -1,0 +1,282 @@
+[
+  {
+    "clave": "bd2-m6-01",
+    "leccion": "aguantar-las-caidas",
+    "tipo": "recordar",
+    "enunciado": "Según el Banco de Pagos Internacionales, ¿qué hicieron las direcciones con menos de un bitcoin en los días siguientes a los golpes de 2022?",
+    "opciones": [
+      "Dejaron de moverse durante meses",
+      "Aumentaron lo que tenían",
+      "Lo cambiaron por dólares digitales",
+      "Lo vendieron casi todo"
+    ],
+    "correcta": 1,
+    "explicacion": "Las pequeñas compraron más mientras las que tenían más de 1.000 bitcoins reducían. Eso no dice si acertaron: el estudio acaba en diciembre de 2022."
+  },
+  {
+    "clave": "bd2-m6-02",
+    "leccion": "aguantar-las-caidas",
+    "tipo": "recordar",
+    "enunciado": "Según el plan del curso, ¿cuál de estos cambios se hace el mismo día?",
+    "opciones": [
+      "Subir la compra porque bitcoin está más barato",
+      "Vender la mitad porque en redes esperan otra caída",
+      "Bajar la compra porque el precio lleva un mes cayendo",
+      "Pausar las compras porque has perdido ingresos"
+    ],
+    "correcta": 3,
+    "explicacion": "Quedarte con menos ingresos es un problema tuyo y pausar reduce tu riesgo. Los otros tres salen del precio o de una opinión: se escriben y esperan un mes, o no se hacen."
+  },
+  {
+    "clave": "bd2-m6-03",
+    "leccion": "aguantar-las-caidas",
+    "tipo": "aplicar",
+    "enunciado": "Tu tope es de 4.000 €, llevas puestos 2.400 y compras 80 € al mes. El precio cae a la mitad y tus ingresos no han cambiado. Si sigues tu plan, ¿cuántas compras te quedan?",
+    "opciones": [
+      "10",
+      "Ninguna, porque has perdido la mitad",
+      "50",
+      "20"
+    ],
+    "correcta": 3,
+    "explicacion": "Quedan 4.000 − 2.400 = 1.600 €, y 1.600 ÷ 80 = 20. El tope cuenta los euros puestos, así que la caída no lo mueve. Las 50 son las del plan entero."
+  },
+  {
+    "clave": "bd2-m6-04",
+    "leccion": "aguantar-las-caidas",
+    "tipo": "caso",
+    "enunciado": "Elena escribió en su parte 1 que dejaría de comprar si la red tuviera un fallo grave que no se arreglara. Hoy confirma en varias fuentes que ha ocurrido. ¿Qué hace?",
+    "opciones": [
+      "Lo escribe y espera un mes, como con cualquier cambio de su plan",
+      "Compra el doble, porque el precio habrá caído con la noticia",
+      "Deja de comprar hoy, y después escribe qué hará con lo que tiene",
+      "Mira el precio y solo para si ha bajado más de un 20 %"
+    ],
+    "correcta": 2,
+    "explicacion": "El mes de espera es para los cambios que nacen del miedo o del precio. Aquí se ha roto la razón por la que compraba, y ella misma decidió en frío qué lo haría cambiar."
+  },
+  {
+    "clave": "bd2-m6-05",
+    "leccion": "aguantar-las-caidas",
+    "tipo": "caso",
+    "enunciado": "Marcos lee en la web oficial de su plataforma que ha perdido la autorización. No tiene una cartera propia. ¿Qué hace?",
+    "opciones": [
+      "Los envía a la dirección que le ofrece un usuario del foro de la plataforma",
+      "Los deja allí y apaga la compra automática hasta que haya noticias",
+      "Lo escribe y espera un mes, como con cualquier cambio de plan",
+      "Saca hoy sus bitcoins a una cuenta suya en otra plataforma autorizada"
+    ],
+    "correcta": 3,
+    "explicacion": "Es un riesgo real y ya comprobado, así que no espera un mes. Van a una cuenta a su nombre, nunca a una dirección que le dé otra persona. Apagar la compra no protege lo que ya está allí."
+  },
+  {
+    "clave": "bd2-m6-06",
+    "leccion": "aguantar-las-caidas",
+    "tipo": "caso",
+    "enunciado": "Elena ha gastado 900 € de su fondo de emergencia en arreglar el coche. Mañana le toca comprar bitcoin. ¿Qué dice el plan del curso?",
+    "opciones": [
+      "Escribirlo y seguir comprando durante un mes",
+      "Comprar el doble cuando haya rehecho el fondo",
+      "Pausar las compras hasta rehacer el fondo",
+      "Comprar igual, porque el plan no se cambia"
+    ],
+    "correcta": 2,
+    "explicacion": "Usar el fondo es uno de los motivos para pausar ese mismo día. Seguir comprando la dejaría sin red ante el próximo imprevisto. Y al volver, la compra es la de siempre."
+  },
+  {
+    "clave": "bd2-m6-07",
+    "leccion": "aguantar-las-caidas",
+    "tipo": "caso",
+    "enunciado": "A Marcos le agobia ver su saldo, aunque no tiene problemas de dinero. El 3 de mayo escribe que quiere bajar su compra de 100 a 60 €. Con las reglas del curso, ¿cuándo la cambia?",
+    "opciones": [
+      "Ese mismo 3 de mayo, antes de arrepentirse",
+      "Nunca: la cantidad no se puede tocar",
+      "El día en que el precio se recupere",
+      "El 3 de junio, si sigue pensando igual"
+    ],
+    "correcta": 3,
+    "explicacion": "Es un cambio legítimo, pero no urgente: se escribe y espera un mes. Atarlo a que el precio se recupere es volver a decidir por el precio."
+  },
+  {
+    "clave": "bd2-m6-08",
+    "leccion": "aguantar-las-caidas",
+    "tipo": "caso",
+    "enunciado": "Un vídeo cita un estudio: «En 2022 las direcciones pequeñas compraron más. Por tanto, comprar en las caídas es lo correcto». ¿Qué falla?",
+    "opciones": [
+      "Que las ballenas compraron todavía más que ellas",
+      "Que el estudio solo preguntó por acciones",
+      "Que en realidad las direcciones pequeñas vendieron",
+      "Que compraran no demuestra que les saliera bien"
+    ],
+    "correcta": 3,
+    "explicacion": "El dato es cierto; la conclusión no sale de él. El mismo estudio calcula que la mayoría de los particulares probablemente iba perdiendo a finales de 2022."
+  },
+  {
+    "clave": "bd2-m6-09",
+    "leccion": "aguantar-las-caidas",
+    "tipo": "caso",
+    "enunciado": "Dos amigos dejaron de comprar en plena caída, cada uno en un año distinto. A uno le salió mejor que seguir y al otro, peor. ¿Qué marcó la diferencia?",
+    "opciones": [
+      "El dinero que llevaba puesto cada uno",
+      "El día del mes en que compraban",
+      "El precio que vino después de parar",
+      "La plataforma que usaba cada uno"
+    ],
+    "correcta": 2,
+    "explicacion": "Si el precio vuelve, las compras de abajo son las que más ayudan. Si no vuelve, parar ahorra dinero. En el momento de parar nadie sabe cuál de las dos cosas pasará."
+  },
+  {
+    "clave": "bd2-m6-10",
+    "leccion": "cuando-vender-y-reequilibrar",
+    "tipo": "recordar",
+    "enunciado": "¿Cuándo se aparta el dinero del impuesto de una venta?",
+    "opciones": [
+      "El mismo día en que vendes",
+      "En la revisión de cada enero",
+      "Al presentar la declaración",
+      "Cuando Hacienda lo reclama"
+    ],
+    "correcta": 0,
+    "explicacion": "La declaración llega meses después. Si no lo apartas al vender, puede que entonces ya lo hayas gastado o vuelto a invertir."
+  },
+  {
+    "clave": "bd2-m6-11",
+    "leccion": "cuando-vender-y-reequilibrar",
+    "tipo": "recordar",
+    "enunciado": "Usas la regla de peso y en enero ves que bitcoin pesa menos de lo que elegiste. ¿Qué te dice la regla?",
+    "opciones": [
+      "Que subas la compra de cada mes",
+      "Nada: solo sirve para vender",
+      "Que vendas lo que te queda",
+      "Que compres hasta volver a tu porcentaje"
+    ],
+    "correcta": 1,
+    "explicacion": "La regla protege de tener demasiado en bitcoin. No obliga a comprar cuando cae: eso lo limita tu tope, que se mide por lo que pones."
+  },
+  {
+    "clave": "bd2-m6-12",
+    "leccion": "cuando-vender-y-reequilibrar",
+    "tipo": "aplicar",
+    "enunciado": "Elena eligió un 5 % en bitcoin y vende si pasa del 10 %. En enero su bitcoin vale 3.000 € y el resto de su ahorro, 22.000 €. ¿Cuánto vende?",
+    "opciones": [
+      "Nada, porque no pasa del límite",
+      "1.750 €",
+      "500 €",
+      "1.900 €"
+    ],
+    "correcta": 1,
+    "explicacion": "Pesa 3.000 ÷ 25.000 = 12 %, y pasa del 10 %. Debe quedar el 5 % de 25.000, que son 1.250 €: vende 1.750. Con 500 € solo volvería al 10 %, no a lo que eligió."
+  },
+  {
+    "clave": "bd2-m6-13",
+    "leccion": "cuando-vender-y-reequilibrar",
+    "tipo": "aplicar",
+    "enunciado": "Quieres sacar 3.000 € limpios. La mitad de lo que vendes es ganancia y pagas el 19 % por ella. ¿Cuánto tienes que vender, más o menos?",
+    "opciones": [
+      "3.315 €",
+      "3.570 €",
+      "3.000 €",
+      "3.704 €"
+    ],
+    "correcta": 0,
+    "explicacion": "Por cada euro vendido pagas 0,50 × 0,19 = 0,095 y te quedan 0,905: 3.000 ÷ 0,905 = 3.315 €. Los 3.704 € salen de aplicar el 19 % a toda la venta, y los 3.570, de sumarle un 19 % a lo que quieres."
+  },
+  {
+    "clave": "bd2-m6-14",
+    "leccion": "cuando-vender-y-reequilibrar",
+    "tipo": "aplicar",
+    "enunciado": "En un año ganas 8.000 € vendiendo bitcoin y no tienes otras ganancias. Hasta 6.000 € se paga el 19 % y desde ahí, el 21 %. ¿Cuánto apartas?",
+    "opciones": [
+      "1.560 €",
+      "1.520 €",
+      "1.680 €",
+      "1.140 €"
+    ],
+    "correcta": 0,
+    "explicacion": "Los primeros 6.000 € pagan 1.140 y los 2.000 restantes, 420: en total, 1.560 €. Los 1.680 € salen de aplicar el 21 % a todo, y cada parte paga su porcentaje."
+  },
+  {
+    "clave": "bd2-m6-15",
+    "leccion": "cuando-vender-y-reequilibrar",
+    "tipo": "caso",
+    "enunciado": "Elena vende su bitcoin en 24 partes, una al mes, para un objetivo que puede esperar unos meses, no años. En la quinta venta el precio ha caído un 35 %. ¿Qué dice su regla?",
+    "opciones": [
+      "Que venda ese día todo lo que le queda",
+      "Que haga la venta de ese mes, como estaba escrito",
+      "Que pare hasta que el precio se recupere",
+      "Que recompre con lo que ya ha vendido"
+    ],
+    "correcta": 1,
+    "explicacion": "Parar es apostar a que se recupera a tiempo, y venderlo todo es apostar a que seguirá cayendo. Repartir no la salva de la caída, pero evita que todo dependa de un solo día."
+  },
+  {
+    "clave": "bd2-m6-16",
+    "leccion": "cuando-vender-y-reequilibrar",
+    "tipo": "caso",
+    "enunciado": "El tope de Marcos es de 3.000 €, pero ya ha puesto 3.900. Si perdiera esos 900 € de más, tendría que dejar sus estudios. ¿Qué hace?",
+    "opciones": [
+      "Espera a no perder con ellos y entonces los vende de una vez",
+      "Sigue comprando un poco más para bajar su precio medio",
+      "Empieza ya a vender lo que sobra, en partes iguales",
+      "Sube el tope a 3.900 €, porque ese dinero ya está puesto"
+    ],
+    "correcta": 2,
+    "explicacion": "No puede perderlos, así que es un riesgo real y no espera un mes. Esperar a no perder puede no llegar nunca, y subir el tope no hace que pueda permitírselo."
+  },
+  {
+    "clave": "bd2-m6-17",
+    "leccion": "cuando-vender-y-reequilibrar",
+    "tipo": "caso",
+    "enunciado": "Elena eligió un 10 % y no tiene fecha para usar el dinero. En un año su bitcoin se ha doblado y en enero pesa un 17 % de su ahorro. ¿Qué hace?",
+    "opciones": [
+      "Vende hasta volver al 10 %, porque ya lo ha pasado",
+      "No vende: no pasa del doble de lo que eligió",
+      "Compra más, porque todavía no llega al 20 %",
+      "Vende la mitad, porque el precio se ha doblado"
+    ],
+    "correcta": 1,
+    "explicacion": "Su límite es el 20 %. Con un 17 % no toca nada: vender a cada subida sería otra vez opinar sobre el precio. Tampoco compra de más, porque eso lo decide su tope."
+  },
+  {
+    "clave": "bd2-m6-18",
+    "leccion": "tu-plan-de-dca-por-escrito",
+    "tipo": "recordar",
+    "enunciado": "¿En qué momento permite el plan del curso cambiar tu tope?",
+    "opciones": [
+      "En la revisión anual",
+      "Después de vender una parte",
+      "En una caída del 50 %",
+      "En cada revisión trimestral"
+    ],
+    "correcta": 0,
+    "explicacion": "El tope solo se toca en enero, y sin prisa. Cambiarlo al vender o en plena caída sería dejar que lo decida el precio."
+  },
+  {
+    "clave": "bd2-m6-19",
+    "leccion": "tu-plan-de-dca-por-escrito",
+    "tipo": "caso",
+    "enunciado": "Elena relee su plan. La parte 4 dice «compro hasta diciembre de 2032». La 7, «vendo en 24 partes, de enero de 2033 a diciembre de 2034, para usarlo desde 2035». ¿Qué corrige?",
+    "opciones": [
+      "La 4: tiene que dejar de comprar antes de 2030",
+      "La 7: tiene que vender en menos partes",
+      "La 4: puede seguir comprando hasta 2034",
+      "Nada: deja de comprar antes de empezar a vender"
+    ],
+    "correcta": 0,
+    "explicacion": "Entre la última compra y el objetivo tienen que quedar cinco años: tres de margen y dos vendiendo. 2035 − 5 = 2030. Comprando hasta 2032 no le queda margen si llega una caída larga."
+  },
+  {
+    "clave": "bd2-m6-20",
+    "leccion": "tu-plan-de-dca-por-escrito",
+    "tipo": "caso",
+    "enunciado": "En su revisión de abril, Marcos ve que la compra se hizo cada mes, pero el coste ha pasado del 1 % al 2,4 %. ¿Qué hace?",
+    "opciones": [
+      "Vende las compras que le salieron más caras",
+      "Deja de mirarlo mientras el precio suba",
+      "Busca otra plataforma o compra menos veces",
+      "Nada: el coste solo se mira en enero"
+    ],
+    "correcta": 2,
+    "explicacion": "El coste es una de las dos cosas que se miran cada tres meses, y tiene que quedar por debajo del 2 %. Lo ya pagado no se arregla vendiendo."
+  }
+]

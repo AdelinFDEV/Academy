@@ -1,197 +1,282 @@
 [
   {
-    "clave": "fc-m1-01",
+    "clave": "fc2-m1-01",
     "leccion": "que-grava-el-irpf",
-    "enunciado": "¿Qué decide si una persona tributa por el IRPF español?",
+    "tipo": "aplicar",
+    "enunciado": "Teo cambia litecoin por cardano el 30 de diciembre de 2026 y vende ese cardano por euros el 4 de enero de 2027. ¿A qué Renta va cada operación?",
     "opciones": [
-      "La moneda en la que cobra",
-      "Su nacionalidad",
-      "Su residencia fiscal",
-      "El país donde está su exchange"
+      "Las dos a la de 2027, que es cuando llegan los euros",
+      "Las dos a la de 2026, que es cuando empezó todo",
+      "El cambio, a la de 2026; la venta, a la de 2027",
+      "Solo la venta, a la de 2027; el cambio no se declara"
     ],
     "correcta": 2,
-    "explicacion": "Lo decide la residencia fiscal, según los criterios del artículo 9 de la Ley del IRPF: días en España, centro de intereses económicos y presunción familiar."
+    "explicacion": "Cada operación va al año en que se hace. El cambio ya cuenta por sí mismo, porque sale una moneda y entra otra, aunque los euros lleguen con la venta de enero."
   },
   {
-    "clave": "fc-m1-02",
+    "clave": "fc2-m1-02",
     "leccion": "que-grava-el-irpf",
-    "enunciado": "¿Cuántos días hay que pasar en España durante el año natural para ser residente fiscal por el criterio de permanencia?",
+    "tipo": "caso",
+    "enunciado": "Rosalía vive y trabaja todo el año en Sevilla. Tiene sus criptomonedas en una plataforma de Singapur y allí gana 900 € con una venta. ¿Dónde los declara?",
     "opciones": [
-      "Más de 120",
-      "Más de 90",
-      "Los 365",
-      "Más de 183"
-    ],
-    "correcta": 3,
-    "explicacion": "Más de 183 días del año natural. Las ausencias esporádicas cuentan como días en España salvo que se acredite la residencia fiscal en otro país."
-  },
-  {
-    "clave": "fc-m1-03",
-    "leccion": "que-grava-el-irpf",
-    "enunciado": "Un residente fiscal en España tiene sus criptomonedas en un exchange de otro país. ¿Qué pasa con las ganancias que obtiene allí?",
-    "opciones": [
-      "Tributan en España, porque un residente tributa por su renta mundial",
-      "No tributan en ningún sitio",
-      "Tributan solo en el país del exchange",
-      "Solo tributan si las transfiere a un banco español"
+      "En España, porque vive aquí y la plataforma da igual",
+      "En Singapur, porque allí está la plataforma",
+      "En España, pero solo lo que traiga a su banco",
+      "En ningún país mientras no cierre esa cuenta"
     ],
     "correcta": 0,
-    "explicacion": "Un residente fiscal en España tributa aquí por toda su renta, obtenga donde la obtenga."
+    "explicacion": "Quien reside en España declara aquí lo que gana en cualquier parte del mundo. Ni la sede de la plataforma ni el banco donde acaben los euros cambian eso."
   },
   {
-    "clave": "fc-m1-04",
+    "clave": "fc2-m1-03",
     "leccion": "que-grava-el-irpf",
-    "enunciado": "¿Cuándo se pone de manifiesto una ganancia patrimonial según el artículo 33 de la Ley del IRPF?",
+    "tipo": "aplicar",
+    "enunciado": "Íñigo compró criptomonedas por 3.000 € en 2025. A 31 de diciembre valían 7.500 € y no ha hecho nada más con ellas. ¿Qué ganancia lleva a su Renta 2025?",
     "opciones": [
-      "Cuando el activo sube de precio",
-      "Con ocasión de una alteración en la composición del patrimonio",
-      "Cuando se retiran euros a una cuenta bancaria",
-      "Al final de cada trimestre"
+      "4.500 €, porque es lo que han subido durante el año",
+      "Ninguna, porque no ha vendido, cambiado ni gastado nada",
+      "7.500 €, que es el valor que tienen a 31 de diciembre",
+      "4.500 €, pero solo si están en una plataforma española"
     ],
     "correcta": 1,
-    "explicacion": "La ganancia o pérdida aflora con la alteración del patrimonio: vender, permutar, pagar con cripto. La subida sin operación y la retirada al banco no son lo que dispara el impuesto."
+    "explicacion": "La subida de algo que sigue siendo suyo es una plusvalía latente y no paga en el IRPF. Los 4.500 € contarían el día que las vendiera, las cambiara o pagara con ellas a ese precio."
   },
   {
-    "clave": "fc-m1-05",
+    "clave": "fc2-m1-04",
     "leccion": "que-grava-el-irpf",
-    "enunciado": "Compraste bitcoin hace dos años y hoy vale el triple. No has hecho ninguna operación. ¿Qué declaras en el IRPF por esa revalorización?",
+    "tipo": "aplicar",
+    "enunciado": "Pau paga un portátil de 1.200 € con unas criptomonedas que le habían costado 500 €. ¿Qué resultado tiene para el IRPF?",
     "opciones": [
-      "Una ganancia patrimonial por la diferencia",
-      "Un 1 % del valor actual",
-      "Nada: la plusvalía latente no tributa en el IRPF",
-      "Un rendimiento del capital mobiliario"
-    ],
-    "correcta": 2,
-    "explicacion": "Mientras no haya alteración patrimonial, la ganancia es latente y no tributa en el IRPF. Otra cosa es el Impuesto sobre el Patrimonio, que mira el valor a 31 de diciembre."
-  },
-  {
-    "clave": "fc-m1-06",
-    "leccion": "que-grava-el-irpf",
-    "enunciado": "Una permuta de ether por otra criptomoneda el 30 de diciembre de 2026, ¿a qué declaración va?",
-    "opciones": [
-      "A la de 2027, porque se cobra en euros después",
-      "A la del año en que se compró el ether",
-      "A ninguna hasta que se retire a euros",
-      "A la de 2026, que se presenta en 2027"
+      "Una ganancia de 1.200 €",
+      "Ninguno, porque no recibe euros",
+      "Un gasto de 1.200 € que puede restar",
+      "Una ganancia de 700 €"
     ],
     "correcta": 3,
-    "explicacion": "El IRPF va por años naturales: la renta se imputa al año en que se produce y se declara en la campaña de la primavera siguiente."
+    "explicacion": "Pagar con criptomonedas cuenta: salen por un valor de 1.200 € y habían costado 500 €. La ganancia es la diferencia, no el precio entero del portátil."
   },
   {
-    "clave": "fc-m1-07",
-    "leccion": "base-general-y-base-del-ahorro",
-    "enunciado": "¿A qué base del IRPF va la ganancia por vender criptomonedas por euros?",
+    "clave": "fc2-m1-05",
+    "leccion": "que-grava-el-irpf",
+    "tipo": "recordar",
+    "enunciado": "El curso sigue las normas del IRPF de territorio común. ¿Quién se rige por unas normas propias?",
     "opciones": [
-      "A la base del ahorro",
-      "A la base del trabajo",
-      "A una base especial para criptoactivos",
-      "A la base general"
+      "Quien reside en Navarra o en el País Vasco",
+      "Quien reside en Canarias o en las Illes Balears",
+      "Quien reside en Madrid o en la Comunitat Valenciana",
+      "Quien usa una plataforma extranjera"
     ],
     "correcta": 0,
-    "explicacion": "Las ganancias y pérdidas derivadas de transmisiones, como vender o permutar, se integran en la base del ahorro."
+    "explicacion": "Navarra y el País Vasco tienen su propia normativa del IRPF. Madrid o la Comunitat Valenciana fijan parte de su escala general, pero siguen la ley común. Y la plataforma no decide qué normas te tocan."
   },
   {
-    "clave": "fc-m1-08",
-    "leccion": "base-general-y-base-del-ahorro",
-    "enunciado": "Con la escala vigente desde 2025, ¿cuánto se paga por una base del ahorro de 10.000 €?",
+    "clave": "fc2-m1-06",
+    "leccion": "que-grava-el-irpf",
+    "tipo": "recordar",
+    "enunciado": "Un artículo dice: «Según una consulta de la Dirección General de Tributos…». ¿Qué valor tiene eso?",
     "opciones": [
-      "2.100 €",
-      "1.980 €",
-      "2.300 €",
-      "1.900 €"
+      "Es una ley nueva, que sustituye a la anterior en ese punto concreto",
+      "Es la opinión de un asesor, sin relación con lo que hará Hacienda",
+      "Es una sentencia, y solo otro tribunal puede cambiarla más adelante",
+      "Es el criterio de Hacienda para aplicar la ley, y puede cambiar"
+    ],
+    "correcta": 3,
+    "explicacion": "La DGT contesta por escrito a preguntas de contribuyentes. Es más firme que la opinión de un particular y menos que la ley: si cambia su criterio, cambia la respuesta."
+  },
+  {
+    "clave": "fc2-m1-07",
+    "leccion": "que-grava-el-irpf",
+    "tipo": "caso",
+    "enunciado": "Jimena vendió en junio unas criptomonedas con 400 € de pérdida. Dice que no va a declararlo, «porque solo tributan las ganancias». ¿Qué le dirías?",
+    "opciones": [
+      "Que tiene razón: la Renta solo recoge las ventas en las que se gana",
+      "Que las pérdidas por vender también van a la Renta de ese año",
+      "Que tiene razón, salvo que haya pasado los euros de la venta a su banco",
+      "Que espere a volver a comprar esas monedas"
     ],
     "correcta": 1,
-    "explicacion": "Los primeros 6.000 € al 19 % (1.140 €) y los 4.000 € siguientes al 21 % (840 €): 1.980 € en total."
+    "explicacion": "En una venta se compara lo que vale con lo que costó, y el resultado se declara tanto si es ganancia como si es pérdida. Que los euros vayan o no al banco da igual."
   },
   {
-    "clave": "fc-m1-09",
+    "clave": "fc2-m1-08",
     "leccion": "base-general-y-base-del-ahorro",
-    "enunciado": "Tu base del ahorro es de 60.000 €. ¿Qué afirmación es correcta?",
+    "tipo": "aplicar",
+    "enunciado": "¿Qué cuota sale para una base del ahorro de 16.000 €, con la escala vigente en 2026?",
     "opciones": [
-      "Pagas el 19 % de todo, porque es cripto",
-      "Pagas el 21 % de todo",
-      "Pagas el 23 % solo de la parte que supera los 50.000 €",
-      "Pagas el 23 % de los 60.000 €"
-    ],
-    "correcta": 2,
-    "explicacion": "Los tramos son marginales: cada tipo se aplica solo a la parte de la base que cae dentro de su tramo."
-  },
-  {
-    "clave": "fc-m1-10",
-    "leccion": "base-general-y-base-del-ahorro",
-    "enunciado": "¿Cuál es el tipo máximo de la escala del ahorro desde 2025 y a partir de qué cantidad se aplica?",
-    "opciones": [
-      "45 % a partir de 300.000 €",
-      "28 % a partir de 200.000 €",
-      "26 % a partir de 200.000 €",
-      "30 % a partir de 300.000 €"
-    ],
-    "correcta": 3,
-    "explicacion": "La Ley 7/2024 subió el último tramo del 28 % al 30 %, aplicable a la base del ahorro que supere los 300.000 €."
-  },
-  {
-    "clave": "fc-m1-11",
-    "leccion": "base-general-y-base-del-ahorro",
-    "enunciado": "Tienes una pérdida de 2.000 € por vender una criptomoneda y has recibido un airdrop valorado en 2.000 €. ¿Puedes compensar una cosa con la otra?",
-    "opciones": [
-      "No, porque van a bases distintas: la pérdida a la del ahorro y el airdrop a la general",
-      "Sí, se anulan y no declaras nada",
-      "Sí, pero solo hasta el 25 %",
-      "Solo si es la misma criptomoneda"
-    ],
-    "correcta": 0,
-    "explicacion": "La pérdida por transmisión va a la base del ahorro y el airdrop, a la general. Lo que pasa en una caja no se compensa con lo que pasa en la otra."
-  },
-  {
-    "clave": "fc-m1-12",
-    "leccion": "base-general-y-base-del-ahorro",
-    "enunciado": "¿Qué diferencia hay entre el tipo marginal y el tipo efectivo?",
-    "opciones": [
-      "El efectivo siempre es más alto que el marginal",
-      "El marginal es el del último euro; el efectivo, lo pagado dividido entre todo lo ganado",
-      "El marginal solo se aplica en la base general",
-      "Son lo mismo"
+      "3.040 €",
+      "3.240 €",
+      "3.360 €",
+      "3.680 €"
     ],
     "correcta": 1,
-    "explicacion": "Como la escala sube por tramos, el tipo efectivo queda por debajo del marginal: los primeros euros pagan menos que los últimos."
+    "explicacion": "6.000 × 0,19 = 1.140 € y 10.000 × 0,21 = 2.100 €: en total, 3.240 €. Los 3.360 € salen de aplicar el 21 % a todo, sin separar el primer tramo."
   },
   {
-    "clave": "fc-m1-13",
-    "leccion": "lo-que-hacienda-ya-sabe",
-    "enunciado": "¿Quién presenta los modelos 172 y 173?",
+    "clave": "fc2-m1-09",
+    "leccion": "base-general-y-base-del-ahorro",
+    "tipo": "aplicar",
+    "enunciado": "Marcial ha ganado 4.500 € vendiendo criptomonedas y ha cobrado 2.500 € de dividendos. No tiene nada más en la base del ahorro. ¿Qué cuota le sale en esa caja?",
     "opciones": [
-      "El inversor, junto con su Renta",
-      "El Banco de España",
-      "Los proveedores de servicios de criptomonedas con presencia en España",
-      "La CNMV"
+      "855 €",
+      "1.330 €",
+      "1.350 €",
+      "1.470 €"
     ],
     "correcta": 2,
-    "explicacion": "Son declaraciones informativas que presentan las plataformas sobre sus clientes: el 172 con los saldos a 31 de diciembre y el 173 con las operaciones del año."
+    "explicacion": "Las dos cantidades van a la misma caja: 7.000 €. Los primeros 6.000 al 19 % son 1.140 € y los otros 1.000 al 21 %, 210 €. Con 855 € se habría olvidado de los dividendos."
   },
   {
-    "clave": "fc-m1-14",
-    "leccion": "lo-que-hacienda-ya-sabe",
-    "enunciado": "¿Cuál es la situación de DAC8 en España en noviembre de 2026?",
+    "clave": "fc2-m1-10",
+    "leccion": "base-general-y-base-del-ahorro",
+    "tipo": "caso",
+    "enunciado": "Nuria tiene una base del ahorro de 49.000 € y duda si vender algo más: pasaría a 52.000 €. Teme que el 23 % se aplique a todo. ¿Qué parte pagaría ese 23 %?",
     "opciones": [
-      "No afecta a España, solo a los demás países de la Unión Europea",
-      "Se derogó antes de empezar a aplicarse y ya no hay intercambio previsto",
-      "Está incorporada con una ley que permite expresamente embargar criptoactivos",
-      "La directiva se aplica en la Unión desde 2026, pero España no la ha incorporado a su ley"
-    ],
-    "correcta": 3,
-    "explicacion": "La Directiva (UE) 2023/2226 se aplica en la Unión desde el 1 de enero de 2026. En España, el proyecto de ley caducó al disolverse las Cortes (Real Decreto 806/2026) y la orden de los nuevos modelos sigue en proyecto. Los modelos 172, 173 y 721 de 2023 siguen vigentes."
-  },
-  {
-    "clave": "fc-m1-15",
-    "leccion": "lo-que-hacienda-ya-sabe",
-    "enunciado": "Con los modelos informativos que ya presentan las plataformas, ¿cómo se comprueban cada vez más las declaraciones con criptomonedas?",
-    "opciones": [
-      "Por cruce automático entre lo que declaras y lo que informan las plataformas",
-      "Solo si retiras más de 10.000 € a un banco",
-      "No se comprueban",
-      "Solo si un inspector elige tu expediente al azar"
+      "Los 2.000 € que pasan de 50.000 €",
+      "Los 3.000 € que gana con la venta nueva",
+      "Los 52.000 € enteros, al cambiar de tramo",
+      "Los 46.000 € que pasan de los primeros 6.000 €"
     ],
     "correcta": 0,
-    "explicacion": "Como Hacienda recibe saldos y operaciones de las plataformas, una discrepancia con tu declaración aparece por cruce de datos, igual que con una nómina."
+    "explicacion": "Cada porcentaje toca solo su tramo. De los 3.000 € nuevos, 1.000 caben todavía en el tramo del 21 % y los otros 2.000 pagan el 23 %. Lo anterior sigue pagando lo mismo."
+  },
+  {
+    "clave": "fc2-m1-11",
+    "leccion": "base-general-y-base-del-ahorro",
+    "tipo": "caso",
+    "enunciado": "Saúl perdió 900 € vendiendo avalanche y ese mismo año recibió un airdrop que valía 900 €. Cree que una cosa anula la otra. ¿Tiene razón?",
+    "opciones": [
+      "Sí: las dos cosas son del mismo año y se restan enteras",
+      "Sí, si las dos monedas están en la misma plataforma",
+      "No: las pérdidas con criptomonedas no se declaran nunca",
+      "No: la pérdida va al ahorro y el airdrop, a la general"
+    ],
+    "correcta": 3,
+    "explicacion": "Se resta dentro de cada caja, no de una a otra. La pérdida sí se declara, pero le servirá contra ganancias de la base del ahorro, no contra un airdrop."
+  },
+  {
+    "clave": "fc2-m1-12",
+    "leccion": "base-general-y-base-del-ahorro",
+    "tipo": "aplicar",
+    "enunciado": "Óscar recibe un airdrop que vale 600 €. El último euro de su base general paga un 37 %, y suponemos que todo el airdrop también. ¿Cuánto sale a pagar por él?",
+    "opciones": [
+      "114 €",
+      "126 €",
+      "222 €",
+      "0 €, hasta que lo venda"
+    ],
+    "correcta": 2,
+    "explicacion": "El airdrop se suma a su sueldo en la base general: 600 × 0,37 = 222 €. Los 114 € y los 126 € salen de usar la escala del ahorro, que aquí no toca."
+  },
+  {
+    "clave": "fc2-m1-13",
+    "leccion": "base-general-y-base-del-ahorro",
+    "tipo": "recordar",
+    "enunciado": "En una declaración, ¿a qué se llama «cuota»?",
+    "opciones": [
+      "A todo lo que has ganado en el año antes de aplicar la escala",
+      "A lo que sale a pagar cuando se aplica la escala a la base",
+      "Al porcentaje que le corresponde al último euro que ganas",
+      "A la parte de la ganancia que no paga ningún impuesto"
+    ],
+    "correcta": 1,
+    "explicacion": "Primero se suma lo ganado, que es la base; se le aplica la escala, y sale la cuota. El porcentaje del último euro es el tipo marginal."
+  },
+  {
+    "clave": "fc2-m1-14",
+    "leccion": "base-general-y-base-del-ahorro",
+    "tipo": "caso",
+    "enunciado": "Nora y Gustavo han ganado 5.000 € cada uno vendiendo criptomonedas. Por esa ganancia, Nora paga 950 € y Gustavo, 1.050 €. ¿Qué lo explica?",
+    "opciones": [
+      "Gustavo cobra un sueldo bastante más alto que el de Nora",
+      "Gustavo vendió en una plataforma de fuera de España",
+      "Gustavo tardó más de un año en vender sus monedas",
+      "Gustavo ya tenía más de 6.000 € en la base del ahorro"
+    ],
+    "correcta": 3,
+    "explicacion": "Nora paga el 19 %, el primer tramo entero. Los de Gustavo se suman a lo que ya había en esa caja y caen en el tramo del 21 %. El sueldo va a la otra base y no mueve esta escala."
+  },
+  {
+    "clave": "fc2-m1-15",
+    "leccion": "lo-que-hacienda-ya-sabe",
+    "tipo": "recordar",
+    "enunciado": "¿Qué plataformas entregan a Hacienda las listas de saldos y de operaciones de sus clientes, los modelos 172 y 173?",
+    "opciones": [
+      "Las que residen en España o tienen aquí un establecimiento",
+      "Todas las que tengan algún cliente español, estén donde estén",
+      "Solo las que pertenecen a un banco registrado en España",
+      "Ninguna todavía: empezarán cuando haya una ley de la DAC8"
+    ],
+    "correcta": 0,
+    "explicacion": "La obligación alcanza a las empresas residentes en España y a las extranjeras con establecimiento aquí, y se cumple cada enero desde 2024. No depende de la DAC8, que es para el intercambio entre países."
+  },
+  {
+    "clave": "fc2-m1-16",
+    "leccion": "lo-que-hacienda-ya-sabe",
+    "tipo": "caso",
+    "enunciado": "Vanesa compró en una plataforma sin presencia en España. Pasó las monedas a otra que sí la tiene y allí las vendió por 4.200 €. ¿Qué sabe Hacienda por esta segunda plataforma?",
+    "opciones": [
+      "La venta y también el precio de la compra original",
+      "La ganancia exacta, ya lista para copiar en la Renta",
+      "La venta y su valor, pero no lo que Vanesa pagó",
+      "Nada, porque la compra se hizo fuera de España"
+    ],
+    "correcta": 2,
+    "explicacion": "La plataforma informa de lo que pasa por ella: la entrada de las monedas y la venta. El precio de compra en otro sitio no lo conoce. Ese dato lo tiene que aportar y demostrar Vanesa."
+  },
+  {
+    "clave": "fc2-m1-17",
+    "leccion": "lo-que-hacienda-ya-sabe",
+    "tipo": "caso",
+    "enunciado": "Julio abre sus datos fiscales y ve un aviso sobre monedas virtuales. ¿Qué significa?",
+    "opciones": [
+      "Que le han abierto una inspección y tiene que esperar una carta",
+      "Que Hacienda tiene algún dato y le toca hacer sus cuentas",
+      "Que le han puesto una multa, aunque todavía puede recurrirla",
+      "Que su ganancia está calculada y solo tiene que aceptarla"
+    ],
+    "correcta": 1,
+    "explicacion": "El aviso es un recordatorio, no una multa ni una inspección. Tampoco trae la cuenta hecha: la ganancia la calcula él con su historial."
+  },
+  {
+    "clave": "fc2-m1-18",
+    "leccion": "lo-que-hacienda-ya-sabe",
+    "tipo": "recordar",
+    "enunciado": "A diciembre de 2026, ¿han llevado a sus normas la directiva DAC8 las administraciones españolas?",
+    "opciones": [
+      "El Estado sí; Navarra, Gipuzkoa y Álava, no",
+      "Todas, desde el 1 de enero de 2026",
+      "El Estado no; Navarra, Gipuzkoa y Álava, sí",
+      "Nadie ha resuelto si obliga a España"
+    ],
+    "correcta": 2,
+    "explicacion": "El proyecto de ley estatal caducó al disolverse las Cortes en octubre de 2026. Navarra y territorios vascos como Gipuzkoa y Álava sí la han incorporado en sus normas. Que España tiene que incorporarla no se discute: el plazo acababa el 31 de diciembre de 2025."
+  },
+  {
+    "clave": "fc2-m1-19",
+    "leccion": "lo-que-hacienda-ya-sabe",
+    "tipo": "caso",
+    "enunciado": "Celia envía ether desde una plataforma con presencia en España a un monedero que es suyo. ¿Qué le conviene hacer?",
+    "opciones": [
+      "Nada: un envío a un monedero propio no llega a Hacienda",
+      "Declarar como ganancia el valor en euros de lo que envía",
+      "Pedir a la plataforma que no incluya ese envío en su lista",
+      "Guardar la fecha, la cantidad y una nota de que el monedero es suyo"
+    ],
+    "correcta": 3,
+    "explicacion": "El envío no tributa, porque el ether sigue siendo suyo. Pero la plataforma informa de él, y desde fuera no se ve de quién es el destino. Su nota lo aclara si algún día preguntan."
+  },
+  {
+    "clave": "fc2-m1-20",
+    "leccion": "lo-que-hacienda-ya-sabe",
+    "tipo": "caso",
+    "enunciado": "Mireia vive en Burgos y durante 2026 opera en una plataforma de otro país de la Unión, sin presencia en España. A diciembre de 2026, ¿qué se sabe de cómo llegarán esos datos a Hacienda?",
+    "opciones": [
+      "La directiva prevé el envío en 2027, pero falta la norma estatal",
+      "Llegan cada mes de enero, igual que los de las plataformas españolas",
+      "No llegarán, porque solo informan las plataformas que están en España",
+      "Los envía ella misma antes de que termine el año, tenga el saldo que tenga"
+    ],
+    "correcta": 0,
+    "explicacion": "Los países tienen que intercambiarse los datos de 2026 como muy tarde el 30 de septiembre de 2027. El Estado no ha aprobado todavía la ley que lo ordene aquí. En cualquier caso, Mireia declara lo que gane."
   }
 ]

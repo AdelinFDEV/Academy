@@ -1,0 +1,282 @@
+[
+  {
+    "clave": "df2-m5-01",
+    "leccion": "lo-que-puede-salir-mal",
+    "tipo": "caso",
+    "enunciado": "Olga compara dos protocolos. Uno lleva cuatro años con mucho dinero dentro, pero cambió su contrato hace un mes. ¿Qué comprueba antes de fiarse de esos cuatro años?",
+    "opciones": [
+      "Si el rendimiento ha subido desde que hicieron el cambio",
+      "Si el otro protocolo ha cambiado también su contrato",
+      "Si alguien ha revisado el cambio del último mes",
+      "Si la primera auditoría la hizo una empresa conocida"
+    ],
+    "correcta": 2,
+    "explicacion": "Los años hablan del código que ha estado funcionando. Lo que se añadió hace un mes lleva un mes a prueba. En Euler, el fallo entró con un cambio posterior."
+  },
+  {
+    "clave": "df2-m5-02",
+    "leccion": "lo-que-puede-salir-mal",
+    "tipo": "aplicar",
+    "enunciado": "Un protocolo tiene cinco auditorías. Su contrato lo puede cambiar una sola persona, en el momento y sin avisar. ¿Qué riesgo dejan sin cubrir las auditorías?",
+    "opciones": [
+      "Que esa persona, o quien le robe la clave, vacíe el contrato",
+      "Que el código tenga errores que nadie haya buscado todavía",
+      "Que el protocolo pague menos de lo que anunciaba",
+      "Que las cinco empresas hayan revisado versiones iguales"
+    ],
+    "correcta": 0,
+    "explicacion": "La auditoría mira el programa. Quién guarda la clave, y si hay un plazo para reaccionar, es otra pregunta y se busca aparte."
+  },
+  {
+    "clave": "df2-m5-03",
+    "leccion": "lo-que-puede-salir-mal",
+    "tipo": "recordar",
+    "enunciado": "¿Cómo consiguió el atacante de Euler sacar los fondos?",
+    "opciones": [
+      "Con la clave privada de uno de los fundadores",
+      "Con una copia de la web que pedía permisos",
+      "Con un puente que perdió su respaldo",
+      "Con una función a la que le faltaba una comprobación"
+    ],
+    "correcta": 3,
+    "explicacion": "Podía dejar su propio préstamo sin cubrir y liquidarse con beneficio. Nadie robó claves ni engañó a los usuarios: falló el código."
+  },
+  {
+    "clave": "df2-m5-04",
+    "leccion": "lo-que-puede-salir-mal",
+    "tipo": "caso",
+    "enunciado": "A Ramiro le vaciaron un protocolo ayer. Hoy le escribe un «equipo de rescate»: le devuelven sus 1.800 euros si adelanta 150 para la comisión. ¿Qué hace?",
+    "opciones": [
+      "Paga, porque 150 es poco al lado de 1.800",
+      "No paga ni contesta: es una segunda estafa",
+      "Les pide que descuenten la comisión de lo recuperado",
+      "Les da su frase semilla en lugar del dinero"
+    ],
+    "correcta": 1,
+    "explicacion": "Quien acaba de perder es el blanco perfecto. Aunque a veces se recuperen fondos, como en Euler, no pasa por un pago adelantado a un desconocido."
+  },
+  {
+    "clave": "df2-m5-05",
+    "leccion": "lo-que-puede-salir-mal",
+    "tipo": "aplicar",
+    "enunciado": "Una stablecoin pierde su respaldo y un protocolo de préstamos que la aceptaba acumula pérdidas. Su código ha funcionado como estaba escrito. ¿Qué ha fallado?",
+    "opciones": [
+      "Una pieza ajena de la que dependía",
+      "La clave de quien lo administra",
+      "La firma de sus usuarios",
+      "El código de su contrato"
+    ],
+    "correcta": 0,
+    "explicacion": "Un protocolo hereda los riesgos de lo que usa: monedas, puentes y oráculos. Por eso se pregunta de qué piezas depende."
+  },
+  {
+    "clave": "df2-m5-06",
+    "leccion": "lo-que-puede-salir-mal",
+    "tipo": "aplicar",
+    "enunciado": "Un protocolo reparte su propio token: de cada 10 euros que paga, 7 son ese token. El equipo no dice quién es. ¿A cuál de las seis formas de perder apunta más esa señal?",
+    "opciones": [
+      "A que falle el oráculo del que saca los precios",
+      "A que un usuario firme en una página falsa",
+      "A que los creadores se lleven el dinero y desaparezcan",
+      "A que el puente de esa red deje de funcionar"
+    ],
+    "correcta": 2,
+    "explicacion": "Más de la mitad en su propio token y nadie con nombre detrás es el dibujo típico de un abandono. No lo demuestra, y basta para no depositar."
+  },
+  {
+    "clave": "df2-m5-07",
+    "leccion": "lo-que-puede-salir-mal",
+    "tipo": "recordar",
+    "enunciado": "Según Chainalysis, ¿a quién se hizo el mayor robo de criptomonedas de 2026?",
+    "opciones": [
+      "A un protocolo de préstamos",
+      "A una plataforma con dueño",
+      "A un puente entre dos redes",
+      "A miles de carteras personales"
+    ],
+    "correcta": 1,
+    "explicacion": "Fue Binance, y el ataque empezó con una oferta de trabajo falsa a un empleado. Tener una empresa detrás no evita un robo."
+  },
+  {
+    "clave": "df2-m5-08",
+    "leccion": "regulacion-e-impuestos",
+    "tipo": "recordar",
+    "enunciado": "¿A quién obliga el reglamento europeo MiCA?",
+    "opciones": [
+      "A cualquier programa que mueva dinero en una blockchain",
+      "A las personas que compran criptomonedas en Europa",
+      "A los bancos, y solo cuando venden criptomonedas",
+      "A empresas que emiten criptoactivos o prestan servicios con ellos"
+    ],
+    "correcta": 3,
+    "explicacion": "Sus obligaciones necesitan una empresa a la que exigírselas. Lo totalmente descentralizado, sin intermediario, queda fuera."
+  },
+  {
+    "clave": "df2-m5-09",
+    "leccion": "regulacion-e-impuestos",
+    "tipo": "caso",
+    "enunciado": "Noelia busca en el registro la empresa de sus condiciones. Sale, con custodia y cambio de monedas, pero entre los países no está ES. Ella vive en Zaragoza. ¿Qué concluye?",
+    "opciones": [
+      "Que no consta que pueda darle esos servicios en España",
+      "Que puede usarla: una autorización vale en toda la Unión",
+      "Que la empresa ha cerrado y conviene retirar el dinero",
+      "Que sus condiciones no valen y puede reclamar a la ESMA"
+    ],
+    "correcta": 0,
+    "explicacion": "Se leen tres cosas: servicio, país y vigencia. Si falta el país, se pregunta por escrito a la empresa antes de enviar nada."
+  },
+  {
+    "clave": "df2-m5-10",
+    "leccion": "regulacion-e-impuestos",
+    "tipo": "aplicar",
+    "enunciado": "En el registro, una empresa tiene rellena la columna «ac_authorisationEndDate» con una fecha de hace tres meses. ¿Qué significa?",
+    "opciones": [
+      "Que ese día se actualizó su ficha",
+      "Que ese día empezó su autorización",
+      "Que su autorización terminó en esa fecha",
+      "Que tiene tres meses para renovarla"
+    ],
+    "correcta": 2,
+    "explicacion": "Las empresas que pierden la autorización siguen en la tabla, con su fecha de fin. Encontrar el nombre no basta."
+  },
+  {
+    "clave": "df2-m5-11",
+    "leccion": "regulacion-e-impuestos",
+    "tipo": "caso",
+    "enunciado": "Fermín no encuentra un protocolo en el registro y tampoco en la lista de incumplidores. Un amigo le dice: «Entonces es legal». ¿Qué le contesta?",
+    "opciones": [
+      "Que es legal, pero sin permiso para hacer publicidad",
+      "Que ninguna de las dos ausencias lo demuestra",
+      "Que es ilegal, porque todos los protocolos deben salir",
+      "Que lo será en cuanto pase una auditoría europea"
+    ],
+    "correcta": 1,
+    "explicacion": "Puede no haber empresa que registrar, o haber una que debería estar. Lo práctico es que, si falla, no tendrá a quién reclamar."
+  },
+  {
+    "clave": "df2-m5-12",
+    "leccion": "regulacion-e-impuestos",
+    "tipo": "aplicar",
+    "enunciado": "Una plataforma autorizada en la Unión quiebra y no puede devolver las criptomonedas de sus clientes. ¿Qué fondo público las cubre?",
+    "opciones": [
+      "El de garantía de depósitos, hasta 100.000 euros",
+      "Uno de la ESMA, para empresas de su registro",
+      "El del país que le dio la autorización",
+      "Ninguno: no hay un fondo que las compense"
+    ],
+    "correcta": 3,
+    "explicacion": "La autorización obliga a separar lo del cliente y a responder por los errores propios. No convierte el saldo en un depósito bancario."
+  },
+  {
+    "clave": "df2-m5-13",
+    "leccion": "regulacion-e-impuestos",
+    "tipo": "caso",
+    "enunciado": "Adela lee «entidad autorizada» en una aplicación. En el registro, su empresa solo tiene el servicio de transferencias. La aplicación le ofrece prestar sus monedas en un protocolo. ¿Qué parte está cubierta?",
+    "opciones": [
+      "Las transferencias que haga esa empresa",
+      "El préstamo, por pasar por su aplicación",
+      "Todo, mientras la empresa siga autorizada",
+      "Las ganancias, pero no lo que deposite"
+    ],
+    "correcta": 0,
+    "explicacion": "La autorización va servicio a servicio. Lo que ocurra dentro del contrato del protocolo queda fuera."
+  },
+  {
+    "clave": "df2-m5-14",
+    "leccion": "como-tributa-defi-en-espana",
+    "tipo": "aplicar",
+    "enunciado": "Tomás cobra de un protocolo tokens que valen 220 euros el día en que los recibe. En diciembre no los ha vendido y valen 90. ¿Qué rendimiento declara ese año?",
+    "opciones": [
+      "90 euros",
+      "130 euros",
+      "220 euros",
+      "Ninguno"
+    ],
+    "correcta": 2,
+    "explicacion": "Cuenta el valor del día del cobro. La bajada solo aparecerá, como pérdida, el año en que los venda."
+  },
+  {
+    "clave": "df2-m5-15",
+    "leccion": "como-tributa-defi-en-espana",
+    "tipo": "aplicar",
+    "enunciado": "Irene declaró 310 euros por unos tokens cobrados. Al año siguiente los vende todos por 450, sin comisiones. ¿Qué ganancia declara por la venta?",
+    "opciones": [
+      "450 euros",
+      "310 euros",
+      "760 euros",
+      "140 euros"
+    ],
+    "correcta": 3,
+    "explicacion": "Los 310 por los que ya tributó son su coste: 450 − 310 = 140. Partir de cero le haría pagar dos veces por lo mismo."
+  },
+  {
+    "clave": "df2-m5-16",
+    "leccion": "como-tributa-defi-en-espana",
+    "tipo": "aplicar",
+    "enunciado": "Bruno cobra 400 euros en rendimientos y ese mismo año pierde 250 al vender los tokens recibidos. No tiene nada más. ¿Por cuánto tributa ese año?",
+    "opciones": [
+      "Por 150 euros",
+      "Por 300 euros",
+      "Por 400 euros",
+      "Por 337,50 euros"
+    ],
+    "correcta": 1,
+    "explicacion": "El tope es el 25 % de 400, que son 100. Tributa por 300 y guarda 150 de pérdida para los cuatro años siguientes."
+  },
+  {
+    "clave": "df2-m5-17",
+    "leccion": "como-tributa-defi-en-espana",
+    "tipo": "caso",
+    "enunciado": "Celia deposita ether que compró muy barato y recibe un token que representa su depósito. ¿Qué sabe sobre si eso ya tributa?",
+    "opciones": [
+      "Que no hay respuesta, y que lo prudente es calcularlo como un cambio",
+      "Que Hacienda ha confirmado que depositar nunca cuenta como un cambio",
+      "Que solo tributa si el protocolo le envía un certificado a final de año",
+      "Que tributa como un sueldo, por el valor del ether depositado ese día"
+    ],
+    "correcta": 0,
+    "explicacion": "La consulta dejó fuera esos tokens. Como su ether ha subido mucho, la lectura que elija importa: la escribe, la mantiene y consulta a un asesor."
+  },
+  {
+    "clave": "df2-m5-18",
+    "leccion": "como-tributa-defi-en-espana",
+    "tipo": "caso",
+    "enunciado": "Martín cobra 500 euros por depositar en un protocolo y paga 180 de intereses por un préstamo que pidió allí. Quiere declarar 320. ¿Es correcto?",
+    "opciones": [
+      "Sí: los intereses pagados restan de los cobrados",
+      "No: declara 680, porque se suman las dos cantidades",
+      "Sí, siempre que los dos sean del mismo protocolo",
+      "No: declara 500, porque esos intereses no se restan"
+    ],
+    "correcta": 3,
+    "explicacion": "Hacienda ha contestado que lo que pagas por tomar prestado no resta de lo que cobras."
+  },
+  {
+    "clave": "df2-m5-19",
+    "leccion": "como-tributa-defi-en-espana",
+    "tipo": "recordar",
+    "enunciado": "¿Qué datos de cada cobro conviene apuntar el mismo día?",
+    "opciones": [
+      "Solo la cantidad: el precio lo calcula Hacienda",
+      "El total del mes y el nombre del protocolo",
+      "Fecha, moneda, cantidad y su valor en euros",
+      "El saldo de la wallet antes y después del pago"
+    ],
+    "correcta": 2,
+    "explicacion": "Un protocolo no manda ningún resumen anual. Sin la fecha y el valor de ese día no puedes calcular el rendimiento ni el coste de lo recibido."
+  },
+  {
+    "clave": "df2-m5-20",
+    "leccion": "como-tributa-defi-en-espana",
+    "tipo": "caso",
+    "enunciado": "Rosa compró 2.000 USDC por 1.760 euros. Los vende cuando el dólar ha subido, por 1.850 euros. La stablecoin ha valido un dólar todo el tiempo. ¿Qué declara?",
+    "opciones": [
+      "Nada: una stablecoin no cambia de precio",
+      "Una ganancia de 90 euros",
+      "Un rendimiento de 1.850 euros",
+      "Una pérdida de 150 euros"
+    ],
+    "correcta": 1,
+    "explicacion": "Hacienda mira euros. La moneda no se ha movido de su dólar, pero el dólar sí frente al euro: 1.850 − 1.760 = 90."
+  }
+]

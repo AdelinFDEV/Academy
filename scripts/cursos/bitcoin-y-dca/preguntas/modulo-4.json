@@ -1,197 +1,286 @@
 [
   {
-    "clave": "bd-m4-01",
+    "clave": "bd2-m4-01",
     "leccion": "el-dinero-que-no-vas-a-necesitar",
-    "enunciado": "¿Qué tamaño de fondo de emergencia recomienda el Banco de España en sus materiales de educación financiera?",
+    "tipo": "recordar",
+    "enunciado": "¿Sobre qué cifra se calcula un fondo de emergencia?",
     "opciones": [
-      "El 10 % de lo que tengas invertido",
-      "Un mes de ingresos",
-      "Entre tres y seis meses de gastos",
-      "Dos años de gastos"
-    ],
-    "correcta": 2,
-    "explicacion": "Y en un producto seguro y líquido, del que se pueda disponer rápido y sin coste."
-  },
-  {
-    "clave": "bd-m4-02",
-    "leccion": "el-dinero-que-no-vas-a-necesitar",
-    "enunciado": "¿Dónde debe estar guardado el fondo de emergencia?",
-    "opciones": [
-      "En una wallet fría, para que no se toque",
-      "En la misma plataforma del DCA",
-      "En bitcoin, para que crezca mientras tanto",
-      "En un producto seguro y líquido, no en bitcoin"
-    ],
-    "correcta": 3,
-    "explicacion": "Su trabajo no es rentar, es estar disponible el día que haga falta sin haber perdido valor."
-  },
-  {
-    "clave": "bd-m4-03",
-    "leccion": "el-dinero-que-no-vas-a-necesitar",
-    "enunciado": "Tienes una tarjeta con saldo aplazado al 20 % anual. ¿Qué va antes, cancelarla o empezar el DCA?",
-    "opciones": [
-      "Cancelarla: es un 20 % asegurado que dejas de perder",
-      "El DCA: bitcoin puede rendir más del 20 %",
-      "Las dos cosas a la vez, a partes iguales",
-      "Ninguna: primero hay que esperar a que baje el precio"
-    ],
-    "correcta": 0,
-    "explicacion": "Ningún activo garantiza una rentabilidad así, y liquidar la deuda no tiene riesgo."
-  },
-  {
-    "clave": "bd-m4-04",
-    "leccion": "el-dinero-que-no-vas-a-necesitar",
-    "enunciado": "Vas a necesitar 8.000 € dentro de 18 meses para la entrada de un piso. ¿Es dinero para bitcoin?",
-    "opciones": [
-      "Sí, si se guarda en una wallet propia",
-      "No: una gran caída puede tardar años en recuperarse",
-      "Sí: 18 meses es largo plazo",
-      "Sí, siempre que se haga con DCA"
+      "Lo que ingresas en un mes normal",
+      "Lo que gastas en un mes normal",
+      "Lo que tienes ahorrado en total",
+      "Lo que piensas poner en bitcoin"
     ],
     "correcta": 1,
-    "explicacion": "Tras cada gran caída, bitcoin tardó entre dos y algo más de tres años en recuperar su máximo. El dinero con fecha no va ahí."
+    "explicacion": "El fondo sirve para vivir mientras no entra dinero, así que lo que cuenta es lo que sale. Con el gasto de un mes se multiplica por tres, cuatro, cinco o seis."
   },
   {
-    "clave": "bd-m4-05",
-    "leccion": "cuanto-de-tu-ahorro-en-bitcoin",
-    "enunciado": "Según la lección, ¿de qué pregunta conviene partir para decidir cuánto poner en bitcoin?",
+    "clave": "bd2-m4-02",
+    "leccion": "el-dinero-que-no-vas-a-necesitar",
+    "tipo": "caso",
+    "enunciado": "Marcos gasta 1.600 € al mes, tiene 800 € ahorrados y debe 1.500 € en una tarjeta al 24 %. Este mes le sobran 200 €. ¿Adónde van?",
     "opciones": [
-      "De cuánto tienen otros en redes",
-      "De cuánto ha subido en el último año",
-      "De cuánto puedes perder sin abandonar el plan",
-      "De cuánto puedes ganar si se triplica"
-    ],
-    "correcta": 2,
-    "explicacion": "La pérdida tolerable depende de ti y se puede contestar. La ganancia depende de un precio que nadie conoce."
-  },
-  {
-    "clave": "bd-m4-06",
-    "leccion": "cuanto-de-tu-ahorro-en-bitcoin",
-    "enunciado": "La mayor pérdida que puedes tolerar son 800 €. Con una caída del 80 % como referencia, ¿cuál es tu posición máxima?",
-    "opciones": [
-      "640 €",
-      "800 €",
-      "4.000 €",
-      "1.000 €"
+      "A la tarjeta, hasta dejarla pagada",
+      "A los ahorros, hasta juntar 4.800 €",
+      "A bitcoin, mientras siga barato",
+      "A los ahorros, hasta juntar 1.600 €"
     ],
     "correcta": 3,
-    "explicacion": "800 ÷ 0,8 = 1.000 €. Tras una caída del 80 % quedarían 200 € y habrías perdido 800 €."
+    "explicacion": "Aún no tiene un mes de gastos apartado, y ese es el primer paso. Sin ese colchón, cualquier avería volvería a la tarjeta. Después va la deuda, y solo cuando esté pagada, los 4.800 € de tres meses."
   },
   {
-    "clave": "bd-m4-07",
-    "leccion": "cuanto-de-tu-ahorro-en-bitcoin",
-    "enunciado": "Alguien tiene el 10 % de su ahorro en bitcoin, que cae un 80 %. Si el resto no cambia, ¿cuánto pierde su ahorro total?",
+    "clave": "bd2-m4-03",
+    "leccion": "el-dinero-que-no-vas-a-necesitar",
+    "tipo": "caso",
+    "enunciado": "Elena empezó a comprar en 2025 y quiere usar el dinero desde 2034, aunque puede esperar. Es enero de 2028 y le quedan seis años. ¿Qué hace con sus compras?",
     "opciones": [
-      "Un 8 %",
-      "Un 18 %",
-      "Un 10 %",
-      "Un 80 %"
+      "Sigue, y termina antes de que empiece 2029",
+      "Las para hoy: le quedan menos de ocho años",
+      "Sigue, y termina antes de que empiece 2032",
+      "Las dobla para acabar antes de que se le eche encima"
     ],
     "correcta": 0,
-    "explicacion": "Peso por caída: 10 % × 80 % = 8 %. Con la mitad del ahorro en bitcoin, sería un 40 %."
+    "explicacion": "Los ocho años se piden para empezar, y ella empezó con nueve. Para seguir basta con que queden cinco o más: 2034 − 5 = 2029. Desde ahí, tres años de margen y dos vendiendo."
   },
   {
-    "clave": "bd-m4-08",
-    "leccion": "cuanto-de-tu-ahorro-en-bitcoin",
-    "enunciado": "¿Por qué un tamaño demasiado grande suele dar peor resultado que uno pequeño, aunque el activo acabe subiendo?",
+    "clave": "bd2-m4-04",
+    "leccion": "el-dinero-que-no-vas-a-necesitar",
+    "tipo": "aplicar",
+    "enunciado": "Debes 2.000 € en una tarjeta al 18 % anual y dejas la deuda igual durante un año para comprar bitcoin. ¿Cuánto pagas de intereses ese año?",
     "opciones": [
-      "Porque bitcoin sube menos cuando se tiene mucho",
-      "Porque en las caídas intermedias casi nadie aguanta y se vende abajo",
-      "Porque las posiciones grandes pagan más impuestos",
-      "Porque las plataformas limitan las posiciones grandes"
+      "18 €",
+      "180 €",
+      "360 €",
+      "1.800 €"
+    ],
+    "correcta": 2,
+    "explicacion": "2.000 × 0,18 = 360 €. Es un coste seguro. Para que compensara, bitcoin tendría que subir más que eso, y nadie puede asegurarlo.",
+    "fijo": true
+  },
+  {
+    "clave": "bd2-m4-05",
+    "leccion": "el-dinero-que-no-vas-a-necesitar",
+    "tipo": "caso",
+    "enunciado": "Alguien pide un préstamo de 5.000 € para comprar bitcoin. Al año, el precio está un 80 % más abajo. ¿Cómo queda, sin contar lo que ya haya devuelto?",
+    "opciones": [
+      "Tiene 1.000 € en bitcoin y debe otros 1.000 al banco",
+      "Tiene 1.000 € en bitcoin y debe el préstamo con sus intereses",
+      "No tiene nada, pero la deuda también ha desaparecido",
+      "Tiene 4.000 € en bitcoin y debe 1.000 del préstamo"
     ],
     "correcta": 1,
-    "explicacion": "Un tamaño que no puedes sostener no te da la rentabilidad del activo: te da la de haber vendido en el peor momento."
+    "explicacion": "La deuda no baja con el precio. Quedan 1.000 € de los 5.000, y el préstamo se sigue debiendo entero. Por eso nunca se compra con dinero prestado."
   },
   {
-    "clave": "bd-m4-09",
-    "leccion": "donde-comprar-y-donde-guardar-bitcoin",
-    "enunciado": "Dejas tus bitcoins en la plataforma donde los compraste. ¿Qué tienes en realidad?",
+    "clave": "bd2-m4-06",
+    "leccion": "el-dinero-que-no-vas-a-necesitar",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué la última compra se hace al menos cinco años antes del año en que quieres usar el dinero?",
     "opciones": [
-      "Un depósito garantizado por el Estado",
-      "Una participación en un fondo cotizado",
-      "Un saldo que la plataforma se compromete a entregarte",
-      "Las claves privadas de tus monedas"
+      "Porque a los cinco años bitcoin siempre ha terminado subiendo",
+      "Porque la ley obliga a mantener la inversión cinco años",
+      "Para dar margen a una caída larga y a vender poco a poco",
+      "Para pagar menos impuestos cuando llegue el día de vender"
     ],
     "correcta": 2,
-    "explicacion": "Las claves las tiene la plataforma. Si falla, no hay un fondo público que te devuelva las monedas."
+    "explicacion": "Las cuatro mayores caídas tardaron entre veinte meses y algo más de tres años en recuperarse, y la venta se reparte en dos. Cinco años dan margen, no una garantía. Por eso solo vale para objetivos que pueden esperar."
   },
   {
-    "clave": "bd-m4-10",
-    "leccion": "donde-comprar-y-donde-guardar-bitcoin",
-    "enunciado": "¿Qué riesgo asumes al pasar tus bitcoins a una wallet propia?",
+    "clave": "bd2-m4-07",
+    "leccion": "el-dinero-que-no-vas-a-necesitar",
+    "tipo": "caso",
+    "enunciado": "Marcos tiene el fondo completo y ningún gasto previsto. Solo debe una hipoteca al 2 %, que paga sin problemas. ¿Tiene que cancelarla antes de poner una parte en bitcoin?",
     "opciones": [
-      "Que te cobren una comisión anual de gestión",
-      "Que la plataforma quiebre con tus monedas dentro",
-      "Que solo puedas operar en horario de bolsa",
-      "Perder la seed phrase o que alguien se haga con ella"
-    ],
-    "correcta": 3,
-    "explicacion": "Eliminas los riesgos de la plataforma y asumes toda la responsabilidad de las claves."
-  },
-  {
-    "clave": "bd-m4-11",
-    "leccion": "donde-comprar-y-donde-guardar-bitcoin",
-    "enunciado": "¿Qué describe mejor un producto cotizado de bitcoin?",
-    "opciones": [
-      "Exposición al precio desde un bróker, sin tener las monedas",
-      "Bitcoin con un precio mínimo garantizado",
-      "Una wallet gestionada por un banco",
-      "Una forma de guardar tus propias claves en bolsa"
+      "No: es una deuda barata y sigue pagándola mes a mes",
+      "Sí: antes de invertir hay que pagar todas las deudas",
+      "Sí: una hipoteca es la deuda más grande que tiene",
+      "No: puede dejar de pagarla mientras compra bitcoin"
     ],
     "correcta": 0,
-    "explicacion": "No puedes retirar ni enviar bitcoins: tienes un instrumento financiero que sigue su precio, con una comisión anual."
+    "explicacion": "El paso 2 habla de deudas caras: tarjetas a plazos, créditos rápidos, números rojos. Una hipoteca barata convive con el ahorro, siempre que la cuota se siga pagando."
   },
   {
-    "clave": "bd-m4-12",
-    "leccion": "donde-comprar-y-donde-guardar-bitcoin",
-    "enunciado": "Vas a retirar por primera vez una cantidad importante a tu wallet. ¿Qué haces antes?",
+    "clave": "bd2-m4-08",
+    "leccion": "cuanto-de-tu-ahorro-en-bitcoin",
+    "tipo": "aplicar",
+    "enunciado": "Alguien escribe un tope de 5.000 € y dice que aguantaría ver perdidos 2.000 € sin vender. ¿Encajan las dos cifras?",
     "opciones": [
-      "Desactivar la verificación en dos pasos",
-      "Enviar primero una cantidad pequeña y comprobar que llega",
-      "Enviar todo de una vez para pagar una sola comisión",
-      "Compartir tu seed phrase con la plataforma"
+      "No: con ese tope puede aguantar otros 3.000 €",
+      "Sí: 2.000 € son menos de la mitad del tope",
+      "No: con una caída del 80 % perdería 4.000 €",
+      "Sí: mientras no venda, no llega a perderlos"
+    ],
+    "correcta": 2,
+    "explicacion": "5.000 × 0,8 = 4.000 €, el doble de lo que dice que aguanta. Con 2.000 € de pérdida, el tope sería 2.000 ÷ 0,8 = 2.500 €, y solo si además pudiera perderlo entero."
+  },
+  {
+    "clave": "bd2-m4-09",
+    "leccion": "cuanto-de-tu-ahorro-en-bitcoin",
+    "tipo": "caso",
+    "enunciado": "A Elena le sale un tope de 4.500 € con la primera pregunta. Al hacerse la segunda, ve que lo máximo que puede perder sin cambiar sus planes son 1.500 €. ¿Cuál es su tope?",
+    "opciones": [
+      "4.500 €, la primera cuenta",
+      "3.000 €, a medio camino",
+      "1.875 €, al dividir entre 0,8",
+      "1.500 €, la cifra más baja"
+    ],
+    "correcta": 3,
+    "explicacion": "Cuando las dos preguntas no coinciden, manda la más baja. Los 1.500 € ya son la pérdida total que puede asumir, así que no se dividen entre 0,8: con 1.875 podría perder más de lo que aguanta."
+  },
+  {
+    "clave": "bd2-m4-10",
+    "leccion": "cuanto-de-tu-ahorro-en-bitcoin",
+    "tipo": "aplicar",
+    "enunciado": "Has puesto 1.200 € en bitcoin y quieres mirar un caso peor que el de la cuenta del tope: que quede un 93 % por debajo de tu precio medio. ¿Cuánto perderías?",
+    "opciones": [
+      "840 €",
+      "960 €",
+      "1.116 €",
+      "1.200 €"
+    ],
+    "correcta": 2,
+    "explicacion": "1.200 × 0,93 = 1.116 €. El 93 % es lo que cayó en 2011, aunque allí se midió desde el máximo. Los 960 € corresponden al 80 %, la referencia de la cuenta y no el límite. Lo máximo es perder los 1.200.",
+    "fijo": true
+  },
+  {
+    "clave": "bd2-m4-11",
+    "leccion": "cuanto-de-tu-ahorro-en-bitcoin",
+    "tipo": "recordar",
+    "enunciado": "¿Qué se mira para saber si has llegado a tu tope?",
+    "opciones": [
+      "Los euros que han salido de tu bolsillo",
+      "Lo que valen hoy los bitcoins que tienes",
+      "La cantidad de bitcoin que has comprado",
+      "El peso de bitcoin en tu ahorro de hoy"
+    ],
+    "correcta": 0,
+    "explicacion": "El tope limita tu dinero, no el valor. Si contara el valor, cada caída abriría sitio para poner más y la pérdida posible no tendría fin."
+  },
+  {
+    "clave": "bd2-m4-12",
+    "leccion": "cuanto-de-tu-ahorro-en-bitcoin",
+    "tipo": "caso",
+    "enunciado": "Tu tope es de 2.400 € y lo completaste en marzo. En junio vendes una parte y recibes 800 €. En julio el precio baja. ¿Cuánto puedes volver a comprar?",
+    "opciones": [
+      "800 €, lo mismo que sacaste al vender",
+      "Nada: vender no vuelve a abrir el tope",
+      "2.400 €, porque el tope es nuevo cada año",
+      "400 €, la mitad de lo que has vendido"
     ],
     "correcta": 1,
-    "explicacion": "Un envío a una dirección equivocada no se puede deshacer. La prueba cuesta una comisión de red."
+    "explicacion": "Al llegar al tope se deja de comprar, y vender no lo reabre. Solo puede cambiar en la revisión de enero, contestando otra vez a las dos preguntas."
   },
   {
-    "clave": "bd-m4-13",
-    "leccion": "los-impuestos-de-un-dca-en-espana",
-    "enunciado": "¿Cuál de estas operaciones NO genera ganancia o pérdida en el IRPF?",
+    "clave": "bd2-m4-13",
+    "leccion": "cuanto-de-tu-ahorro-en-bitcoin",
+    "tipo": "aplicar",
+    "enunciado": "Tu ahorro a largo plazo es de 40.000 € y un 5 % está en bitcoin. Si bitcoin cae un 80 % y el resto no cambia, ¿cuánto baja tu ahorro?",
     "opciones": [
-      "Vender bitcoin por euros",
-      "Pagar una compra con bitcoin",
-      "Comprar bitcoin con euros",
-      "Cambiar bitcoin por otra criptomoneda"
-    ],
-    "correcta": 2,
-    "explicacion": "Comprar y mantener no tributa. Las otras tres son formas de transmitirlo."
-  },
-  {
-    "clave": "bd-m4-14",
-    "leccion": "los-impuestos-de-un-dca-en-espana",
-    "enunciado": "¿Qué método obliga a usar la norma española para calcular la ganancia al vender?",
-    "opciones": [
-      "El precio de la última compra",
-      "El precio medio de todas las compras",
-      "El que elija el contribuyente cada año",
-      "FIFO: se consideran vendidas primero las unidades más antiguas"
-    ],
-    "correcta": 3,
-    "explicacion": "Y se aplica al conjunto de tus bitcoins, no por separado en cada plataforma."
-  },
-  {
-    "clave": "bd-m4-15",
-    "leccion": "los-impuestos-de-un-dca-en-espana",
-    "enunciado": "Compraste 0,002 BTC por 100 € y después 0,004 BTC por 100 €. Vendes 0,002 BTC por 150 €. ¿Qué ganancia sale con FIFO, antes de comisiones?",
-    "opciones": [
-      "50 €",
-      "100 €",
-      "83 €",
-      "150 €"
+      "1.600 €, un 4 % del total",
+      "2.000 €, un 5 % del total",
+      "8.000 €, un 20 % del total",
+      "32.000 €, un 80 % del total"
     ],
     "correcta": 0,
-    "explicacion": "Sale el lote más antiguo, que costó 100 €. 150 − 100 = 50 €. Con el precio medio saldría otra cifra, que no es la válida."
+    "explicacion": "El 5 % de 40.000 son 2.000 €, y el 80 % de 2.000 son 1.600. Sobre el total es un 4 %. La caída es la misma para todos; lo que cambia es cuánto pesa."
+  },
+  {
+    "clave": "bd2-m4-14",
+    "leccion": "disena-tu-dca",
+    "tipo": "aplicar",
+    "enunciado": "Tu tope es de 4.800 € y compras 100 € al mes. Ya has hecho 20 compras. ¿Cuántas te quedan?",
+    "opciones": [
+      "20",
+      "28",
+      "36",
+      "48"
+    ],
+    "correcta": 1,
+    "explicacion": "4.800 ÷ 100 = 48 compras en total, y 48 − 20 = 28. Los 36 meses se comprueban con el plan entero, que dura 48, no con lo que falta.",
+    "fijo": true
+  },
+  {
+    "clave": "bd2-m4-15",
+    "leccion": "disena-tu-dca",
+    "tipo": "aplicar",
+    "enunciado": "Tu tope es de 1.620 € y quieres repartirlo en 36 compras mensuales. ¿De cuánto es cada una?",
+    "opciones": [
+      "36 €",
+      "45 €",
+      "54 €",
+      "58 €"
+    ],
+    "correcta": 1,
+    "explicacion": "1.620 ÷ 36 = 45 €. De los tres números ya tenías dos, el tope y los meses, y el tercero sale de la división.",
+    "fijo": true
+  },
+  {
+    "clave": "bd2-m4-16",
+    "leccion": "disena-tu-dca",
+    "tipo": "caso",
+    "enunciado": "Apartas 40 € al mes. Tu plataforma cobra 1 € fijo por compra, más un 1 % entre comisión y diferencia de precio. ¿Con qué ritmo bajas del 2 %?",
+    "opciones": [
+      "10 € cada semana",
+      "40 € cada mes",
+      "80 € cada dos meses",
+      "120 € cada tres meses"
+    ],
+    "correcta": 3,
+    "explicacion": "Con 120 € pagas 1 + 1,20 = 2,20 €, un 1,8 %. Con 80 € son 1,80, un 2,25 %: se queda cerca, pero no llega. Con 40 € son 1,40, un 3,5 %, y con 10 € el fijo ya se lleva el 10 %."
+  },
+  {
+    "clave": "bd2-m4-17",
+    "leccion": "disena-tu-dca",
+    "tipo": "caso",
+    "enunciado": "Marcos recibe 7.200 € de una herencia. No tiene bitcoin, todo lo anterior está resuelto y su tope son 3.600 €. ¿Qué plan cumple las reglas del curso?",
+    "opciones": [
+      "36 compras de 100 €, y el resto fuera de bitcoin",
+      "36 compras de 200 €, hasta gastar toda la herencia",
+      "6 compras de 600 €, y el resto fuera de bitcoin",
+      "72 compras de 100 €, para no parar en el tope"
+    ],
+    "correcta": 0,
+    "explicacion": "3.600 ÷ 100 = 36 meses, y el total no pasa del tope. Con 600 € al mes terminaría en medio año, dentro quizá de una sola caída. La herencia no cambia el tope: lo cambian las dos preguntas."
+  },
+  {
+    "clave": "bd2-m4-18",
+    "leccion": "disena-tu-dca",
+    "tipo": "recordar",
+    "enunciado": "¿Qué se busca con un plan de 36 meses o más?",
+    "opciones": [
+      "Asegurar que el plan termine con ganancias",
+      "Conseguir el precio más bajo de cada año",
+      "Pagar menos comisiones por cada compra",
+      "No comprarlo todo dentro de la misma caída"
+    ],
+    "correcta": 3,
+    "explicacion": "Las grandes caídas tardaron entre veinte meses y algo más de tres años en recuperarse, y un plan corto puede caer entero en una. No asegura nada: entre 2016 y 2026 hubo planes de 36 compras que acabaron perdiendo, el peor un 38,7 %."
+  },
+  {
+    "clave": "bd2-m4-19",
+    "leccion": "disena-tu-dca",
+    "tipo": "caso",
+    "enunciado": "Marcos calcula un tope de 2.500 € y descubre que ya lleva puestos 3.200. Se pregunta si podría perder los 3.200 enteros sin que cambie su vida, y la respuesta es que sí. ¿Qué hace hoy?",
+    "opciones": [
+      "Vende hoy mismo los 700 € que le sobran",
+      "Sube el tope a 3.200 € y sigue comprando",
+      "Deja de comprar, y no hace falta que venda hoy",
+      "Compra la mitad cada mes para compensar"
+    ],
+    "correcta": 2,
+    "explicacion": "Con el tope pasado no se compra más. Como puede perder ese dinero, no tiene que vender hoy: venderá cuando lo diga su regla de salida. Si no pudiera perderlo, empezaría a vender lo que sobra sin esperar."
+  },
+  {
+    "clave": "bd2-m4-20",
+    "leccion": "disena-tu-dca",
+    "tipo": "caso",
+    "enunciado": "Elena compra 60 € el día 5 de cada mes. En dos meses el precio ha caído un 40 % y llega el día 5. ¿Qué dice su plan?",
+    "opciones": [
+      "Que compre 120 €, porque ahora está más barato",
+      "Que espere a que el precio deje de caer del todo",
+      "Que compre 30 € y guarde la otra mitad por si baja",
+      "Que compre 60 €, como cualquier otro mes"
+    ],
+    "correcta": 3,
+    "explicacion": "La misma cantidad, el mismo día, sin mirar el precio. Doblar adelanta el final del plan y gasta el dinero que querías repartir. Esperar a que deje de caer exige saber cuándo será, y eso no se sabe."
   }
 ]

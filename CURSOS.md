@@ -106,7 +106,7 @@ Un curso dice que sigue este patrón con `"patron": 2` en su `curso.json`. Con e
 | **Último módulo · Tu plan** | Convierte lo aprendido en decisiones propias | Aquí no entra teoría nueva importante |
 | **Última lección · El cierre** | Termina la pieza final | Es un taller, se titula con la pieza («Tu plan por escrito»), **repite el diagnóstico** de la 1.1, cuenta cómo es el examen final y recomienda el curso que sigue |
 
-**Tamaño:** de 5 a 7 módulos de 3 a 5 lecciones; entre 17 y 24 lecciones, de tres horas y media a cinco y media.
+**Tamaño:** de 5 a 7 módulos de 3 a 5 lecciones (el último puede tener dos: es el del plan, y no se rellena con teoría); entre 17 y 24 lecciones, de tres horas y media a cinco y media.
 
 **La pieza final** es lo que el alumno se lleva hecho: un plan, una lista, un método, un reglamento. Tiene nombre, es el **último objetivo** del curso (así sale en la ficha), se anuncia en la lección 1.1, se construye por partes al final de cada módulo y se termina en la última lección. Es el único objetivo que no se examina: se comprueba haciéndolo.
 
@@ -199,12 +199,13 @@ Va en su propia pieza, una ficha con la cabecera del color del curso, y dentro n
 | **Decisión** | Escribe una regla suya: cuánto, cuándo, qué no hará. En un `cuaderno`, si el curso la vuelve a usar | Una lista de dos o tres condiciones que su regla tiene que cumplir |
 | **Parte de la pieza** | Rellena su parte del plan (última lección del módulo). Siempre en un `cuaderno` | El ejemplo relleno de la lección, o el `ejemplo` del propio cuaderno |
 
-- Toda lección tiene el suyo, de 5 a 15 minutos, que se puede hacer **sin gastar un euro** y sin abrir una cuenta nueva.
+- Toda lección tiene el suyo, de 5 a 15 minutos, que se puede hacer **sin gastar un euro** y sin abrir una cuenta nueva. Y **lo puede hacer quien todavía no tiene nada**: si pide «tus datos», da también los del ejemplo. Lo mismo si pide «la tuya» (tu plataforma, tu moneda, tu wallet): lleva una de ejemplo, con su nombre, y se hace entero con ella antes de publicarlo.
 - **Lo que se escribe, se escribe en la web.** Justo después del ejercicio va un bloque `cuaderno` por cada cosa que el alumno tiene que escribir: se guarda solo y viaja con su cuenta. Nada de «apúntalo en un papel».
 - **Una caja, solo donde lo escrito se vuelve a usar.** Vale para una decisión, una regla o una cifra del alumno que forma parte de la pieza final o que una lección posterior le hará releer. Si la respuesta no se vuelve a usar, la caja sobra y el ejercicio se queda en su tarjeta: escribir por escribir es una redacción de colegio.
+- **Una caja no pide nunca un secreto.** Ni claves, ni palabras de una cartera, ni contraseñas, ni dónde están escondidas: eso va en papel, y la lección lo dice. Tampoco importes, documentos de identidad ni años sin declarar: eso se queda en la hoja del alumno. En la web se escriben decisiones y reglas.
 - **Cada caja dice para qué.** Su campo `uso` le cuenta al alumno, antes de que escriba, dónde va a volver a leerlo: «Lo releerás en el módulo 5, el día que bitcoin caiga y dudes». Y lo que promete se cumple: la lección que se nombra le pide abrir «Tu plan» y releerlo.
 - **«Tu plan»** (`/aula/<curso>/plan`) junta todos los cuadernos del curso en el orden del temario, y se imprime. Es la pieza final, hecha: por eso los cuadernos de las últimas lecciones de cada módulo son sus partes, y el título de cada uno tiene que entenderse solo, fuera de su lección.
-- Donde encaje de verdad, se hace en una herramienta de la academia (Diario de Trading, Portfolio Adelin, Predicción de Precio). Abre antes la herramienta y comprueba que hace lo que vas a decir.
+- Donde encaje de verdad, se hace en una herramienta de la academia (Diario de Trading, Portfolio Adelin, Predicción de Precio). Abre antes su código y comprueba que hace lo que vas a decir. **Y al cambiar una herramienta, se busca en los cursos quién la usa:** once lecciones de Psicología pedían un campo del Diario que ya se había quitado.
 
 ### El repaso: cuándo vuelve cada cosa
 
@@ -290,14 +291,14 @@ Sale del campo `color` de `curso.json` y tiñe solo la portada, la ficha, el aul
 
 | Curso | Slug | `color` | Nivel | Pieza final | Al acabar recomienda |
 |---|---|---|---|---|---|
-| Bitcoin y DCA a largo plazo | `bitcoin-y-dca` | `#fbbf24` ámbar | básico | Tu plan por escrito | Seguridad cripto |
+| Bitcoin y DCA a largo plazo | `bitcoin-y-dca` | `#fbbf24` ámbar | básico | Tu plan de DCA | Seguridad cripto |
 | Seguridad cripto | `seguridad-cripto` | `#a78bfa` violeta | básico | Tu plan de seguridad | Cómo leer CoinMarketCap y CoinGecko |
 | Cómo leer CoinMarketCap y CoinGecko | `coinmarketcap-y-coingecko` | `#ff8a7a` coral | básico | Tu revisión en diez minutos | DeFi y stablecoins, o Análisis técnico sin humo |
 | DeFi y stablecoins | `defi-y-stablecoins` | `#22d3ee` cian | intermedio | Tu lista antes de depositar | Fiscalidad cripto en España |
 | Análisis técnico sin humo | `analisis-tecnico-sin-humo` | `#a3e635` verde lima | intermedio | Tu método en una página | Futuros y apalancamiento |
 | Futuros y apalancamiento | `futuros-y-apalancamiento` | `#f472b6` rosa | intermedio | Tu reglamento | Psicología del trading |
 | Psicología del trading | `psicologia-del-trading` | `#5ec8c4` turquesa | intermedio | Tu plan psicológico | Fiscalidad cripto en España |
-| Fiscalidad cripto en España | `fiscalidad-cripto-espana` | `#e6b455` dorado | intermedio | **No tiene: pendiente** | — |
+| Fiscalidad cripto en España | `fiscalidad-cripto-espana` | `#e6b455` dorado | intermedio | Tu expediente fiscal | Seguridad cripto |
 
 Libre para el siguiente: verde esmeralda `#34d399`. Después habrá que abrir familia (rojo ladrillo, marrón, gris azulado). Descartados por cercanía: naranja teja `#fb923c` (el Diario), índigo `#818cf8` (Seguridad) y azul cobalto `#6f9bff` (el Portfolio).
 
@@ -441,7 +442,7 @@ Copia `plantillas/cursos/leccion.html`: trae la lección entera en su orden y to
 | Dejar una fórmula o una regla | `<blockquote><strong>…</strong></blockquote>` |
 | Avisar | `prose-callout` con `--info`, `--warning` o `--danger` (este, solo si se puede perder dinero) |
 
-Cada pieza se elige por lo que enseña. **Si al quitarla no se pierde nada, sobra.** El `--warning` se guarda para el error típico, que lleva toda lección; `--info`, solo cuando hay algo que aclarar. Tres avisos por lección dejan de ser avisos.
+Cada pieza se elige por lo que enseña. **Si al quitarla no se pierde nada, sobra.** Un gráfico solo lleva cifras de la hoja de datos: barras con «mucho» y «poco», o con porcentajes sin fuente, son un adorno que parece un dato. El `--warning` se guarda para el error típico, que lleva toda lección; `--info`, solo cuando hay algo que aclarar. Tres avisos por lección dejan de ser avisos.
 
 ### Los bloques interactivos
 
@@ -477,7 +478,7 @@ Dos marcas, que valen en cualquier bloque que pregunte:
 - **Los que preguntan** son `pregunta`, `verdadero-falso`, `clasificar` y `ordenar`. Los demás enseñan o calculan: cuentan como bloque, no como pregunta. El `cuaderno` va aparte: ni pregunta ni cuenta en el tope.
 - **Preguntan por usar la idea, no por repetir la frase.** Mejor un caso con números que «¿qué es X?».
 - **La explicación enseña:** dice por qué es la buena y qué falla en la que más engaña.
-- En los bloques de `pregunta`, **la correcta cambia de sitio**: no siempre la primera.
+- En los bloques de `pregunta`, **la correcta cambia de sitio** (no siempre la primera) **y no es la más larga**.
 - A lo largo del curso se usan **al menos cuatro tipos distintos**, y el repaso no es siempre una `pregunta`.
 - Si ninguno sirve, se propone uno nuevo en el informe y se espera permiso ([`AULA.md`](./AULA.md) § 8).
 
@@ -487,7 +488,16 @@ Dos marcas, que valen en cualquier bloque que pregunte:
 - **La idea clave de cada apartado, en `<strong>`.** Una, no cinco.
 - El título de cada apartado dice algo: «El banco que tenía las reservas», no «Contexto».
 - Las cuentas se comprueban de verdad (un script basta) antes de escribir la cifra.
-- Cada cifra nombra su fuente en el texto (quién y cuándo). Sin enlaces externos.
+- Cada cifra nombra su fuente en el texto (quién y cuándo). Sin enlaces externos. En la hoja de datos se apunta si se leyó el original o solo un resumen, y quien añade un dato apunta su URL en el momento.
+- **Un ejemplo real se comprueba en su propia página el día que se escribe**, y cada cifra viva lleva su plataforma y su fecha. En CoinMarketCap, dos lecciones enseñaban una etiqueta que la ficha ya no mostraba.
+- **El nombre de un protocolo, un token o una empresa inventados se busca antes de usarlo** (DefiLlama, CoinGecko y la lista de avisos de la ESMA). En DeFi, «Faro» se parecía a dos protocolos reales y a una entidad de la lista de la ESMA.
+- **Las señales y las reglas se prueban con el caso real del propio curso.** En CoinMarketCap, la lista de alarmas no detectaba el fraude que contaba la lección de al lado. Y cada señal lleva su número: «poco volumen» no se puede comprobar.
+- **Lo que la ficha promete que se descarga tiene que estar en un cuaderno.** «Cópialo en una hoja» no llega a «Tu plan».
+- **Una regla se enuncia antes de usarla.** Si la lección 4 la aplica y la 5 la explica, se adelanta la explicación.
+- **Un precio «al cierre» se toma con el día cerrado.** El de hoy todavía se mueve: se usa el de ayer. En Bitcoin se tomó antes de medianoche y hubo que rehacer 14 lecciones.
+- **Un porcentaje de caída o de subida lleva su moneda y su medida**: dólares o euros, dentro del día o a cierre. Y **el peor momento se calcula, no se supone**: en Bitcoin, la caída que se contaba como la peor (−41 %) no lo era (−54 %).
+- **Un consejo que protege dice hasta dónde.** «Limita» no es «impide»: se rehace la cuenta con el consejo aplicado y se mira cuánto se pierde todavía.
+- **Cuidado con «nadie», «siempre» y «todos» al lado de una cifra.** «En esas denuncias nadie rompió ningún sistema» era falso: el informe incluía también robos de datos.
 - Una cifra que caduca lleva su fecha, o se enseña a consultarla en vez de escribirla.
 - Los números, a la española: `1.250,50 €`, `4,5 %`.
 - Un recurso propio (guía publicada u otro curso) se enlaza **cuando aporta el ejemplo o el detalle**, dos por lección como mucho y con el destino comprobado.
@@ -534,7 +544,7 @@ De una lección `taller` basta una pregunta en cada banco: enseña a hacer la pi
 ]
 ```
 
-- `clave`: única en el curso, con su prefijo: `<prefijo>-m<n>-NN` y `<prefijo>-f-NN`. **Una clave es una pregunta para siempre** (punto 10).
+- `clave`: única en el curso, con su prefijo: `<prefijo>-m<n>-NN` y `<prefijo>-f-NN`. **Una clave es una pregunta para siempre** (punto 10): si se rehace un banco, las preguntas nuevas estrenan prefijo (`sc2-` en vez de `sc-`).
 - `leccion`: la que el alumno repasa si falla.
 - `tipo`, uno de tres:
 
@@ -545,13 +555,13 @@ De una lección `taller` basta una pregunta en cada banco: enseña a hacer la pi
 | `caso` | Una persona, una situación y una decisión que tomar | |
 
 - En el final, además, casos que juntan dos módulos. Llevan la `leccion` de la idea que más pesa, y cuentan para el módulo de esa lección.
-- **Se examina el objetivo, no la memoria.** Solo se pregunta lo que las lecciones explican.
+- **Se examina el objetivo, no la memoria.** Solo se pregunta lo que las lecciones explican, y **ninguna pregunta repite un bloque de la lección ni otra de otro banco**, tampoco con otros nombres: el alumno ya la ha contestado. El final se escribe con los enunciados de los módulos delante.
 - **Cuatro opciones plausibles.** Las falsas son los errores que de verdad comete la gente: salen de las creencias equivocadas del informe. Nada de bromas, ni de «todas las anteriores», ni de enunciados en negativo («¿cuál NO es…?»).
 - **Reparte la posición de la correcta** entre 0, 1, 2 y 3. Lo cómodo es escribirla la primera y pasar al final `node scripts/barajar-preguntas.mjs <slug>`. Una pregunta con `"fijo": true` no se baraja: para números en orden. **Solo mientras se escribe:** el script se niega con un curso dado por terminado.
-- Cuida que la correcta no sea siempre la más larga: es la pista que más delata.
-- La explicación dice por qué, con la fuente si es una cifra. En las preguntas no hay enlaces.
+- **La correcta no es la más larga.** Es la pista que más delata: quien no sabe, elige la respuesta mejor explicada y acierta. Las cuatro opciones miden parecido, y en un banco la correcta es la más larga en una de cada cuatro preguntas, no más de cuatro de cada diez. Vale igual para las preguntas de las lecciones.
+- La explicación dice por qué, con la fuente si es una cifra. En las preguntas no hay enlaces. **Nunca nombra una opción por su sitio** («la segunda», «la última»): al barajar deja de ser verdad y acaba señalando la buena como mala. Se cita su texto.
 
-**Decidido por el admin (27-12-2026):** los exámenes de los cursos ya publicados se dejan como están en lo de la opción más larga. No se rehacen por eso.
+**Los cursos anteriores al patrón** tienen la correcta como la más larga en casi todas sus preguntas. Se arregla al revisar cada curso (decidido por el admin el 27-12-2026), junto con las respuestas falsas que son una broma: sin cambiar el orden de las opciones ni el sentido de la pregunta.
 
 **Puerta:** `npm run check:curso -- <slug>` sin ningún ✗ en los exámenes, y `node --env-file=.env.local scripts/subir-curso.mjs <slug> --probar` sin errores.
 
@@ -566,8 +576,8 @@ Quien acaba de escribir no ve sus fallos. Por eso la revisión tiene dos partes.
 1. **La máquina.** `npm run check:curso -- <slug>`: cero ✗, y cada ! mirado.
 2. **Los datos.** Cada cifra, fecha y norma, contra la hoja de datos del informe; y las que caducan, otra vez en su fuente. Cada cuenta, rehecha.
 3. **El alumno que no sabe nada.** Se lee seguido, sin volver atrás. Se apunta cada palabra sin explicar, cada salto y cada párrafo que se tiene que leer dos veces.
-4. **La práctica.** Se hacen todos los ejercicios y se contesta cada bloque. El ejercicio que no se puede acabar con lo explicado se arregla.
-5. **El patrón.** El arco, los módulos, los tipos y el repaso del punto 2, y la tabla de objetivos del informe, ya con el curso escrito.
+4. **La práctica.** Se hacen todos los ejercicios y se contesta cada bloque. El ejercicio que no se puede acabar con lo explicado se arregla. Y de cada paso que borra, envía, firma o cambia algo se pregunta: **¿qué pierde el alumno que lo hace en el peor momento?** Si la respuesta es su dinero o su acceso, el aviso va dentro del paso, no después. **Una regla urgente se prueba en el peor día:** «sácalo hoy» no sirve si abrir otra cuenta tarda una semana; lo que tarda se deja decidido antes.
+5. **El patrón y la promesa.** El arco, los módulos, los tipos y el repaso del punto 2, y la tabla de objetivos del informe, ya con el curso escrito. Y la `descripcion`, frase a frase: lo que dice que hace «cada lección» tiene que ser verdad en todas. Lo que se escribe en un cuaderno se vuelve a abrir en alguna lección de en medio, no solo el último día, y el `uso` dice en cuál. Cada «lo verás en la 6.2» y cada `uso` de un cuaderno se abre y se comprueba al final: en Bitcoin, dos promesas no las cumplía nadie.
 
 **Segunda parte: el revisor.** Otro ayudante, **que empieza de cero y no ha visto cómo se hizo el curso**, lo lee como un alumno. Se le da el encargo de `plantillas/cursos/revisor.md` tal cual, cambiando solo el nombre del curso. No se le cuenta qué se quería conseguir ni qué preocupa: si lo sabe, deja de servir. Devuelve sus tropiezos lección por lección, los ejercicios que no le salen, las preguntas de examen dudosas y su nota.
 
@@ -688,10 +698,10 @@ Cuando lo cumple todo, se le pone `"patron": 2`.
 |---|---|---|
 | Reescribir una lección con el mismo `slug` | Conserva su progreso | Se puede |
 | Cambiar el `slug` de una lección | Para la web es otra: se pierde lo hecho y queda la vieja | **Nunca** |
-| Añadir una lección a un módulo | A quien iba por ahí se le abre una pendiente; quien aprobó el módulo no lo pierde | Se puede, avisando al admin, y **solo al final del módulo**: en medio, la subida falla a la mitad |
-| Cambiar el orden de las lecciones de un módulo | La subida falla a la mitad: dos lecciones no pueden tener el mismo número | **Hoy no se puede** |
+| Añadir una lección a un módulo | A quien iba por ahí se le abre una pendiente; quien aprobó el módulo no lo pierde | Se puede, avisando al admin |
+| Mover una lección de sitio, dentro de su módulo o a otro | Conserva su progreso: el script la aparta antes de colocarla (desde el 28-12-2026) | Se puede. Antes, mirar si alguien ha aprobado ese módulo |
 | Añadir un módulo | Quien aún no ha aprobado el final tiene uno más por delante; los certificados no cambian | Solo si el admin lo aprueba |
-| Quitar una lección o un módulo | El script no lo borra: solo avisa | Se consulta con el admin |
+| Quitar una lección o un módulo | El script no lo borra: avisa, y deja la lección al final de su módulo | Se consulta con el admin |
 | Cambiar el orden de los módulos | Los exámenes aprobados se quedan pegados al número, no al tema | **Nunca** |
 | Añadir preguntas | Entran en los sorteos siguientes | Se puede |
 | Corregir una errata en una pregunta | No afecta | Se puede, sin mover las opciones |
@@ -700,9 +710,13 @@ Cuando lo cumple todo, se le pone `"patron": 2`.
 | Cambiar la `clave` de un cuaderno, o quitarlo | Lo que los alumnos tenían escrito ahí deja de salir en su lección y en «Tu plan» | **Nunca** la clave. Quitarlo, solo con el admin |
 | Cambiar el nombre del curso o el color | Cambian también los certificados ya emitidos | Solo si lo pide el admin |
 
-**Paso 8 · Presentarlo.** Al admin se le da el informe de revisión: la nota, qué se propone y qué no se toca. **Se espera su sí.**
+**Paso 8 · Presentarlo.** Al admin se le da el informe de revisión: la nota, qué se propone y qué no se toca. **Se espera su sí.** Con ese sí, un curso que ya existe **se rehace entero de una vez**, sin lecciones piloto ni paradas intermedias, y se le entrega terminado (decidido por el admin el 27-12-2026: las paradas son para los cursos nuevos).
 
-**Paso 9 · Hacerlo**, módulo a módulo, con las Fases 3 y 4. Se trabaja en los archivos: mientras no se sube, el alumno no ve nada.
+**Paso 9 · Hacerlo**, módulo a módulo, con las Fases 3 y 4. Antes de escribir se fija **la ficha del personaje**: nombre, cifras, familia, y qué ha cambiado al cerrar cada módulo. Si varios escriben a la vez, todos la llevan; sin ella, la misma persona acaba con dos hermanos distintos y con un dinero que ya había movido. Con ella van **las reglas comunes** del curso, una sola vez y con sus números (cuándo baja el riesgo, cuál es el límite, qué se escribe en la web), **una línea del tiempo del personaje** (qué sabe y qué ha hecho en cada módulo: en Fiscalidad cuadraban los euros y chocaban las fechas) y los nombres que puede usar cada módulo para las demás personas, para que ninguna lección contradiga a otra. **Antes de escribir se ponen a prueba con los casos feos:** varias cosas abiertas a la vez, el valor justo en el límite, dos reglas que mandan cosas distintas, y cómo se sale de cada freno. El plan de Psicología necesitó dos revisiones por no hacerlo. La última lección se escribe al final, copiando su plan de ejemplo del `ejemplo` de cada cuaderno. Y al juntar los módulos **se lee el curso entero de un tirón**: hay fallos que ninguna lección enseña por separado. Se trabaja en los archivos: mientras no se sube, el alumno no ve nada. **Dos reglas que se cumplen a la vez se suman antes de escribirlas:** en Bitcoin, «36 compras o más» y «parar cinco años antes» exigían ocho años y no lo decía nadie.
+
+**Quien ha escrito el curso no se pone la nota.** La pone un revisor nuevo, que no ha visto el curso ni la revisión anterior (`plantillas/cursos/revisor.md`). Por debajo de 17 se corrige y lo lee **otro** revisor nuevo. Bitcoin pasaba todos los controles y salió con un 14: el control cuenta, no lee.
+
+**Un curso con precios o con normas lleva en su informe la lista de qué tocar y cuándo**, lección por lección.
 
 **Paso 10 · Medir otra vez.** Nota nueva, `check:curso` sin ✗, `--probar` limpio y la fecha `revisado` al día. Si se ha reescrito la mitad, la auditoría SEO de la ficha se repite.
 

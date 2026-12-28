@@ -1,79 +1,147 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>Si sacas tus criptomonedas del exchange, las guardas en una wallet propia. Las hay de dos tipos: las hot wallets, apps conectadas a internet, cómodas para el día a día; y las cold wallets, dispositivos que guardan tus claves sin conexión, pensadas para lo que no vas a tocar. No compiten: cada una tiene su sitio.</p>
+  <p>Una cartera no guarda monedas: guarda las claves que las mueven. La del móvil, o hot wallet, las tiene en un aparato conectado a internet y sirve para lo de cada día. La cartera en frío, o cold wallet, las tiene en un aparato aparte y sirve para lo que no vas a tocar. Ninguna de las dos te protege si entregas tus palabras de recuperación.</p>
 </div>
 
-<h2>Lo que de verdad guarda una wallet</h2>
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "el-exchange-y-la-custodia",
+  "enunciado": "La plataforma de Marta está autorizada en la Unión Europea. Un día quiebra con sus 2.000 euros dentro. ¿Qué tiene Marta a su favor?",
+  "opciones": [
+    "Un fondo de garantía público le devuelve hasta 100.000 euros",
+    "Sus monedas debían estar separadas de las de la empresa",
+    "La autoridad europea le paga el saldo mientras dura la quiebra",
+    "Puede anular sus compras y pedir los euros a su banco"
+  ],
+  "correcta": 1,
+  "explicacion": "MiCA obliga a separar lo de los clientes, y los acreedores de la empresa no pueden cobrarse con ello. Pero no hay fondo que indemnice: el fondo de garantía es de los depósitos bancarios, no de las criptomonedas."
+}
+</script></div>
 
-<p>Una idea que lo aclara todo: <strong>tus criptomonedas no están dentro de la wallet</strong>. Están registradas en la blockchain. Lo que guarda una <a href="/glosario/wallet">wallet</a> son las claves que te permiten moverlas. Por eso, si pierdes el móvil pero tienes tu seed phrase, puedes recuperar tus fondos en otra wallet: las monedas nunca estuvieron en el teléfono.</p>
+<h2>Lo que de verdad guarda una cartera</h2>
+
+<p>Marta tiene 400 euros en una aplicación del móvil. Un compañero le pregunta qué pasa si se le rompe el teléfono, y ella no sabe qué contestar. Cree que las monedas están dentro, como las fotos.</p>
+
+<p>No lo están. <strong>Tus monedas no viven en la cartera: están apuntadas en la <a href="/glosario/blockchain">blockchain</a></strong>, el registro público de todos los movimientos. Lo que guarda una <a href="/glosario/wallet">wallet</a>, o cartera, es la <a href="/glosario/clave-privada">clave privada</a>: el secreto que demuestra que esas monedas son tuyas y te deja moverlas.</p>
+
+<p>Al crear la cartera, la aplicación te enseña una lista de 12 o 24 palabras corrientes. Son las palabras de recuperación, o <a href="/glosario/seed-phrase">seed phrase</a>. De ellas salen todas tus claves. El módulo 3 enseña a guardarlas.</p>
+
+<div class="prose-dato">
+  <span class="prose-dato-cifra">12 o 24 palabras</span>
+  <span class="prose-dato-texto">Con ellas se reconstruye la cartera entera en otro aparato, aunque el primero se rompa. Y quien las tenga, tiene tus monedas: no hace falta nada más.</span>
+</div>
+
+<h2>Firmar es lo único que hace una cartera</h2>
+
+<p>Para enviar monedas hay que firmar. Firmar es dar la orden con tu clave privada, como quien firma un cheque: el resto del mundo comprueba que la firma es tuya, sin llegar a ver la clave. Sin firma no se mueve nada. Con ella, el envío queda hecho y no se anula.</p>
+
+<p>Por eso la pregunta que separa una cartera de otra es una sola: <strong>dónde está la clave en el momento de firmar</strong>. Si está en un aparato conectado a internet, la cartera es caliente. Si está en un aparato que nunca se conecta, es fría.</p>
 
 <div class="prose-vs">
   <div class="prose-vs-lado prose-vs-lado--a">
     <p class="prose-vs-title">Hot wallet</p>
-    <p class="prose-vs-sub">Una app en el móvil o el navegador</p>
+    <p class="prose-vs-sub">Una aplicación en el móvil o en el navegador</p>
     <ul>
-      <li data-tono="favor">Gratuita y fácil de usar</li>
-      <li data-tono="favor">Ideal para pagos y para usar aplicaciones</li>
-      <li data-tono="contra">Las claves viven en un dispositivo conectado</li>
-      <li data-tono="contra">Expuesta a malware y a webs maliciosas</li>
+      <li data-tono="favor">Gratuita y lista en cinco minutos</li>
+      <li data-tono="favor">Cómoda para pagar y mover a menudo</li>
+      <li data-tono="contra">La clave está en un aparato conectado</li>
+      <li data-tono="contra">Un programa malicioso puede alcanzarla</li>
     </ul>
   </div>
   <div class="prose-vs-lado prose-vs-lado--b">
     <p class="prose-vs-title">Cold wallet</p>
-    <p class="prose-vs-sub">Un dispositivo físico, sin conexión</p>
+    <p class="prose-vs-sub">Un aparato pequeño, aparte</p>
     <ul>
-      <li data-tono="favor">Las claves nunca tocan internet</li>
-      <li data-tono="favor">Cada operación se confirma en el propio aparato</li>
+      <li data-tono="favor">La clave nunca sale del aparato</li>
+      <li data-tono="favor">Cada envío se confirma en su pantalla</li>
       <li data-tono="contra">Cuesta dinero y hay que aprender a usarla</li>
-      <li data-tono="contra">Menos cómoda para el uso diario</li>
+      <li data-tono="contra">Incómoda para el día a día</li>
     </ul>
   </div>
 </div>
 
-<h2>La hot wallet: tu cartera del bolsillo</h2>
+<h2>La cartera del móvil, para lo de cada día</h2>
 
-<p>Una <a href="/glosario/hot-wallet">hot wallet</a> es una aplicación que guarda tus claves en tu móvil o tu ordenador. Es como la cartera que llevas encima: perfecta para lo de cada día, pero no llevarías en ella tus ahorros. Su riesgo es el dispositivo: si tu teléfono tiene <a href="/glosario/malware">malware</a>, o entras en una web falsa y firmas lo que no debes, el atacante puede llegar a tus fondos.</p>
+<p>Una <a href="/glosario/hot-wallet">hot wallet</a> es una aplicación que guarda tus claves en el móvil o en el ordenador. Es como la cartera que llevas en el bolsillo: sirve para lo de hoy, y nadie lleva en ella sus ahorros.</p>
 
-<p>Para usarla bien: descárgala solo desde la tienda oficial o la web oficial (hay apps falsas que copian el nombre), mantén el teléfono actualizado y <strong>guarda en ella solo lo que vas a usar</strong>.</p>
+<p>Su punto débil es el aparato. El <a href="/glosario/malware">malware</a> es un programa malicioso que se instala sin que te des cuenta, a menudo escondido en una aplicación falsa o en un archivo que te mandan. Una vez dentro, puede copiar lo que escribes o buscar las claves que el aparato guarda.</p>
 
-<h2>La cold wallet: tu caja fuerte</h2>
+<p>Para usarla bien bastan tres costumbres:</p>
 
-<p>Una <a href="/glosario/cold-wallet">cold wallet</a>, o monedero de hardware, es un pequeño aparato que genera y guarda tus claves sin conectarse nunca a internet. Cuando quieres enviar, el ordenador prepara la transacción, pero la firma se hace dentro del aparato, y tienes que confirmarla pulsando sus botones. Aunque tu ordenador estuviera infectado, el atacante no podría sacar tus claves.</p>
+<ol class="prose-pasos">
+  <li><strong>Descárgala de la web oficial</strong> de quien la hace. Hay copias falsas con el mismo nombre.</li>
+  <li><strong>Mantén el teléfono actualizado.</strong> Las actualizaciones cierran los agujeros por los que entra el malware.</li>
+  <li><strong>Ten en ella solo lo que vayas a usar.</strong> Los 400 euros de Marta son una cantidad razonable para una cartera así.</li>
+</ol>
+
+<h2>La cartera en frío, para lo que no vas a tocar</h2>
+
+<p>Una <a href="/glosario/cold-wallet">cold wallet</a> es un aparato del tamaño de un pendrive que crea y guarda tus claves sin conectarse nunca a internet. Cuando quieres enviar, el ordenador prepara el envío y se lo pasa, casi siempre por cable; la clave no sale de él. El aparato te enseña en su pantalla cuánto sale y a qué dirección, que es el código largo que identifica a quien recibe. Tú lo confirmas pulsando sus botones, y la firma se hace dentro.</p>
+
+<p>Así, aunque el ordenador tenga malware, la clave no se puede copiar: nunca ha estado en él. Lo que sí puede hacer el malware es cambiar la dirección por el camino. Por eso se lee siempre la pantalla del aparato antes de confirmar.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Qué puede pasar</th><th>Cartera del móvil</th><th>Cartera en frío</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Un programa malicioso en tu aparato</td><td>Puede llegar a la clave</td><td>No llega a la clave</td></tr>
+    <tr><td>Se rompe o lo pierdes</td><td>Se recupera con las palabras</td><td>Se recupera con las palabras</td></tr>
+    <tr><td>Confirmas un envío sin leerlo</td><td>Puedes perderlo</td><td>Puedes perderlo</td></tr>
+    <tr><td>Das tus palabras a un estafador</td><td>Lo pierdes todo</td><td>Lo pierdes todo</td></tr>
+  </tbody>
+</table>
+
+<p>Un aparato así cuesta dinero, y el precio se mira en la web del fabricante. La cuenta es sencilla. Supón que cuesta 80 euros: para proteger los 400 de Marta sería gastar una quinta parte de lo guardado. Para proteger sus 2.000, es un 4 %. Cuanto más guardas y menos lo tocas, más sentido tiene.</p>
+
+<p>Cómprala solo al fabricante o a un distribuidor que él reconozca, nunca de segunda mano. Y si al abrir la caja ya trae unas palabras escritas, no la uses: esas palabras las conoce quien las puso ahí. Una cartera de verdad las crea contigo delante.</p>
 
 <div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">Compra una cold wallet solo en la web oficial del fabricante o en un distribuidor autorizado, nunca de segunda mano. Si al abrirla ya trae unas palabras escritas en un papel, no la uses: una wallet legítima genera tu seed phrase contigo, nunca viene con una.</div>
+  <div class="prose-callout-body"><strong>El error habitual:</strong> creer que con una cartera en frío ya no te pueden estafar. Mira las dos últimas filas de la tabla. El aparato protege la clave de un programa, no de ti. Si escribes tus palabras en una web falsa, o confirmas sin leer, el estafador no necesita tocar el aparato. Se pierde lo mismo que con la cartera del móvil: todo lo que había.</div>
 </div>
 
 <div data-bloque="clasificar"><script type="application/json">
 {
-  "titulo": "¿Hot o cold?",
+  "titulo": "¿En el móvil o en frío?",
+  "instrucciones": "Lleva cada cosa a la cartera donde tiene más sentido.",
   "grupos": [
-    { "id": "hot", "nombre": "Mejor en una hot wallet" },
-    { "id": "cold", "nombre": "Mejor en una cold wallet" }
+    { "id": "hot", "nombre": "Cartera del móvil" },
+    { "id": "cold", "nombre": "Cartera en frío" }
   ],
   "elementos": [
-    { "texto": "Los ahorros en bitcoin que no piensas tocar en años", "grupo": "cold" },
-    { "texto": "20 € para probar una aplicación descentralizada", "grupo": "hot" },
-    { "texto": "La mayor parte de tu patrimonio cripto", "grupo": "cold" },
-    { "texto": "Lo que usas para pagar o mover a menudo", "grupo": "hot" }
+    { "texto": "3.000 euros en bitcoin que no piensas tocar en cinco años", "grupo": "cold", "explicacion": "Mucho y quieto: la incomodidad no molesta y la clave queda fuera de internet." },
+    { "texto": "30 euros para probar una aplicación nueva", "grupo": "hot", "explicacion": "Poco y para usar. Si algo falla, pierdes 30 euros, no tus ahorros." },
+    { "texto": "Lo que usas cada semana para pagar a un amigo", "grupo": "hot", "explicacion": "Sacar el aparato y confirmar cada vez sería incómodo, y la cantidad es pequeña." },
+    { "texto": "La parte de tus ahorros que crece con cada compra mensual", "grupo": "cold", "explicacion": "Es lo que más vale y lo que menos se mueve." }
   ]
 }
 </script></div>
 
 <div data-bloque="pregunta"><script type="application/json">
 {
-  "enunciado": "Pierdes el móvil con tu hot wallet, pero tienes tu seed phrase bien guardada. ¿Qué pasa con tus criptomonedas?",
+  "enunciado": "Marta ya usa una cartera en frío. Copia en el ordenador la dirección de un amigo y prepara un envío de 150 euros. En la pantalla del aparato aparece una dirección que no coincide con la que copió. ¿Qué hace?",
   "opciones": [
-    "Se pierden para siempre, porque estaban dentro del teléfono",
-    "Puedes recuperarlas en otra wallet con tu seed phrase, porque están en la blockchain",
-    "Las recupera automáticamente el fabricante del móvil",
-    "Pasan al exchange donde las compraste"
+    "Confirma: el aparato es seguro y sabe a quién envía",
+    "Rechaza el envío: algo ha cambiado la dirección en el ordenador",
+    "Escribe sus palabras de recuperación para reiniciar el aparato",
+    "Confirma y, si no llega, pide a su amigo que lo reclame"
   ],
   "correcta": 1,
-  "explicacion": "Las monedas están en la blockchain; la wallet solo guarda las claves. Con la seed phrase, las recuperas en otra wallet."
+  "explicacion": "El aparato firma lo que tú confirmas, sea lo que sea. La pantalla es la última comprobación: si no coincide, no se pulsa. Y las palabras no se escriben para arreglar nada."
 }
 </script></div>
 
+<div class="prose-ejercicio">
+<h2>Ejercicio: quién tiene las claves de cada sitio</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> la lista de la lección 1.1, con cada sitio donde tienes criptomonedas, y un bolígrafo. Si aún no tienes nada, usa la de Marta: 2.000 euros en la plataforma y 400 en una aplicación del móvil.</p>
+<ol class="prose-pasos">
+  <li><strong>Escribe junto a cada sitio quién tiene las claves:</strong> la plataforma o tú.</li>
+  <li><strong>En los que las tienes tú, apunta qué cartera es:</strong> del móvil o en frío.</li>
+  <li><strong>Contesta con un sí o un no:</strong> ¿apuntaste las palabras de recuperación al crearla? No escribas las palabras ni dónde están.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> tu lista con una columna nueva, la de quién tiene las claves. Ha salido bien si ningún sitio se queda con un «no lo sé». Si en alguna cartera tuya la respuesta al paso 3 es «no», es lo primero que tienes que resolver, y no borres esa aplicación: la lección siguiente te dice qué hacer.</p>
+</div>
+
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> la wallet guarda tus claves, no tus monedas. La hot wallet es tu cartera del bolsillo, para lo de cada día; la cold wallet es tu caja fuerte, para lo que no vas a tocar. Descárgalas y cómpralas solo de fuentes oficiales, y nunca uses una cold wallet que venga con palabras ya escritas.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> la cartera guarda tus claves, no tus monedas, y todo se recupera con las palabras. La del móvil es para lo de cada día; la cartera en frío, para lo que no vas a tocar. Ninguna te salva si entregas las palabras o confirmas sin leer la pantalla.</div>
 </div>

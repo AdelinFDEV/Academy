@@ -1,127 +1,186 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>El slippage es la diferencia entre el precio que esperabas y el que acabas pagando, porque tu orden se va comiendo el libro. En una moneda grande es despreciable; en una pequeña puede costarte más que todas las comisiones juntas. Aquí lo calculas a mano con un libro de órdenes, ves por qué la capitalización no es dinero que se pueda sacar y aprendes a estimar tu coste de entrada y de salida antes de comprar.</p>
-</div>
-
-<h2>Tu orden se come el libro</h2>
-
-<p>Cuando compras «a mercado», le dices a la plataforma: quiero esta cantidad ya, al mejor precio que haya. Si tu orden es pequeña, se llena con la primera línea del libro. Si es mayor que lo que hay en esa línea, sigue con la siguiente, que es más cara, y con la siguiente. El precio que pagas es la media de todas las líneas que has consumido.</p>
-
-<p>Esa diferencia entre el precio que veías y el precio medio que has pagado es el <a href="/glosario/slippage">slippage</a>, o deslizamiento. No es una comisión y no aparece en ningún recibo como tal. Simplemente, compras más caro o vendes más barato de lo que esperabas.</p>
-
-<h2>La cuenta, paso a paso</h2>
-
-<p>Vuelve al libro inventado de la lección anterior. Estas son las órdenes de venta que hay esperando:</p>
-
-<table class="prose-table">
-  <thead>
-    <tr><th>Precio</th><th>Unidades a la venta</th><th>Coste de llevárselas todas</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>1,01 €</td><td>8.000</td><td>8.080 €</td></tr>
-    <tr><td>1,02 €</td><td>25.000</td><td>25.500 €</td></tr>
-    <tr><td>1,03 €</td><td>40.000</td><td>41.200 €</td></tr>
-  </tbody>
-</table>
-
-<p>Quieres comprar 20.000 unidades. La pantalla marca 1,00 € de precio de referencia, así que esperas gastar unos 20.000 €. Lo que ocurre es esto:</p>
-
-<ol class="prose-pasos">
-  <li><strong>Las primeras 8.000 unidades</strong> las compras a 1,01 €: 8.080 €.</li>
-  <li><strong>Las 12.000 restantes</strong> salen de la línea siguiente, a 1,02 €: 12.240 €.</li>
-  <li><strong>Total: 20.320 €</strong> por 20.000 unidades. Precio medio: 1,016 €.</li>
-</ol>
-
-<p>Has pagado un 1,6 % más que el precio que veías. Y fíjate en lo que ha pasado en el libro: la línea de 1,01 € ha desaparecido. El mejor precio de venta es ahora 1,02 €. <strong>Tu compra ha movido el precio</strong>, y la web lo reflejará en el siguiente dato.</p>
-
-<div data-bloque="grafico"><script type="application/json">
-{
-  "tipo": "barras",
-  "titulo": "Slippage al comprar, según el tamaño de la orden",
-  "subtitulo": "El mismo libro inventado, con órdenes cada vez mayores.",
-  "formato": "pct",
-  "datos": [
-    { "etiqueta": "5.000 unidades", "slippage": 1.0 },
-    { "etiqueta": "20.000 unidades", "slippage": 1.6 },
-    { "etiqueta": "33.000 unidades", "slippage": 1.76 },
-    { "etiqueta": "60.000 unidades", "slippage": 2.32 }
-  ],
-  "series": [{ "clave": "slippage", "nombre": "Sobrecoste frente a 1,00 €", "color": "#ff8a7a" }],
-  "nota": "5.000: todas a 1,01 €. 20.000: 8.000 a 1,01 y 12.000 a 1,02. 33.000: 8.000 a 1,01 y 25.000 a 1,02. 60.000: además 27.000 a 1,03 €, media 1,0232 €."
-}
-</script></div>
-
-<h2>La salida cuesta lo mismo, o más</h2>
-
-<p>Al vender pasa lo contrario: tu orden consume las órdenes de compra, de la mejor a la peor, y recibes cada vez menos. Si entraste con un 1,6 % de sobrecoste y sales con otro tanto, has perdido más de un 3 % sin que el precio «de la pantalla» se haya movido, y a eso hay que sumarle las comisiones de la plataforma.</p>
-
-<p>Hay una asimetría que conviene tener grabada. Compras cuando quieres, con calma, y puedes partir la orden en trozos. Pero muchas veces vendes cuando el precio cae y otros venden también. En ese momento las órdenes de compra desaparecen del libro, la profundidad se reduce a una fracción de la que viste y <strong>el slippage real es mucho mayor que el que calculaste en un día tranquilo</strong>.</p>
-
-<div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">La profundidad que enseña la pestaña de mercados es una foto del momento. Quien tiene órdenes puestas puede retirarlas en un segundo, y es justo lo que hace cuando el mercado se pone feo. Tómala como el mejor caso, no como una garantía.</div>
-</div>
-
-<h2>Por qué la capitalización no es dinero que se pueda sacar</h2>
-
-<p>Con esto puedes entender una de las ideas más importantes del curso. Imagina una moneda con 100 millones de unidades a 1 €: 100 millones de euros de capitalización. Un tenedor grande tiene 10 millones de unidades, que «valen» 10 millones de euros. ¿Puede convertirlas en 10 millones de euros?</p>
-
-<p>Mira el lado de compra del libro: hay 10.000 unidades a 0,99 €, 30.000 a 0,98 € y 45.000 a 0,97 €. En total, 85.000 unidades con comprador a menos de un 3 % del precio. Para vender 10 millones tendría que ir bajando por un libro que se vacía enseguida, y el precio se desplomaría mucho antes de haber vendido una pequeña parte.</p>
-
-<div class="prose-dato">
-  <span class="prose-dato-cifra">0,85 %</span>
-  <span class="prose-dato-texto">La parte de la posición de ese tenedor que encuentra comprador a menos de un 3 % del precio. Sus 10 millones existen solo mientras no intente venderlos.</span>
-</div>
-
-<p>Por eso se dice que la capitalización es una valoración <strong>marginal</strong>: se calcula con el precio de la última unidad negociada y se aplica a todas, como si todas pudieran venderse a ese precio. No pueden. Es una medida útil para comparar tamaños, y es una mala medida de cuánto dinero «hay» en una moneda.</p>
-
-<p>Funciona también en la otra dirección, y explica las subidas espectaculares de los tokens pequeños. Si el libro de ventas tiene pocas unidades, unas compras modestas suben mucho el precio, y ese precio nuevo se multiplica por toda la oferta. Una entrada de 50.000 € puede «crear» varios millones de capitalización. Ese dinero no ha entrado: es una multiplicación.</p>
-
-<h2>Cómo estimar tu coste antes de comprar</h2>
-
-<p>No hace falta reconstruir el libro. Con la pestaña de mercados tienes suficiente para una estimación gruesa, que es todo lo que necesitas.</p>
-
-<table class="prose-table">
-  <thead>
-    <tr><th>Tu orden frente a la profundidad a ±2 %</th><th>Qué esperar</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Menos de la décima parte</td><td>Slippage despreciable. Pagarás poco más que el spread</td></tr>
-    <tr><td>Entre la décima parte y la mitad</td><td>Notarás algo, por debajo del 1 %. Mejor una orden limitada</td></tr>
-    <tr><td>Más de la mitad</td><td>Vas a mover el precio en torno a un 2 % o más. Parte la orden</td></tr>
-    <tr><td>Más que toda la profundidad</td><td>El mercado eres tú. Replantéate el tamaño o la moneda</td></tr>
-  </tbody>
-</table>
-
-<p>Y tres formas de reducirlo, por orden de eficacia:</p>
-
-<ol class="prose-pasos">
-  <li><strong>Usar órdenes limitadas.</strong> En vez de aceptar el precio que haya, fijas el tuyo y esperas a que alguien te lo dé. No sufres slippage; a cambio, puede que la orden no se ejecute.</li>
-  <li><strong>Partir la orden.</strong> Varias compras pequeñas repartidas en el tiempo dejan que el libro se rellene entre una y otra.</li>
-  <li><strong>Elegir bien el par y la plataforma.</strong> La misma moneda puede tener diez veces más profundidad en un sitio que en otro. Está en la tabla.</li>
-</ol>
-
-<div class="prose-callout prose-callout--info">
-  <div class="prose-callout-body">En un DEX, la aplicación te pide una «tolerancia al slippage»: el máximo que aceptas que se desvíe el precio antes de cancelar la operación. Si para que la compra de un token se ejecute tienes que subirla al 10 % o al 20 %, la aplicación te está diciendo con toda claridad cuánta liquidez tiene.</div>
+  <p>Una orden grande se come el libro y paga cada vez peor: eso es el slippage. Entrar y salir cuesta un spread, más el slippage de la compra, más el de la venta, más las comisiones. Para que tu compra quepa, este curso usa dos reglas: que la profundidad a −2 % sea al menos cinco veces lo que pones y, en un DEX, no pasar del 1 % del pool.</p>
 </div>
 
 <div data-bloque="pregunta"><script type="application/json">
 {
-  "enunciado": "Un token recién lanzado pasa de 2 a 20 millones de capitalización en una hora. ¿Significa que han entrado 18 millones de euros?",
+  "repasa": "mercados-pares-y-profundidad",
+  "enunciado": "Un token solo se negocia en un pool corriente de 60.000 €, a partes iguales. ¿Cuánto dinero hay ahí para pagar a quienes vendan?",
   "opciones": [
-    "Sí: la capitalización es el dinero invertido en la moneda",
-    "No: con poca liquidez, unas compras modestas suben el precio y ese precio se multiplica por toda la oferta",
-    "Sí, pero solo si el volumen fue de 18 millones",
-    "No: la capitalización solo cuenta las monedas del equipo"
+    "Unos 60.000 €, el tamaño que anuncia el pool",
+    "Unos 30.000 €, y no se puede sacar entero",
+    "Unos 1.200 €, el 2 % del total",
+    "Tanto como su capitalización, que es lo que vale"
   ],
   "correcta": 1,
-  "explicacion": "La capitalización aplica el último precio a todas las unidades. En un libro con pocas órdenes, una cantidad pequeña de dinero mueve mucho ese precio."
+  "explicacion": "La mitad del pool son los propios tokens. La otra mitad, unos 30.000 €, es lo que paga, y cada venta cobra peor que la anterior, así que nunca se vacía al precio de la pantalla."
 }
 </script></div>
 
-<h2>Ejercicio del módulo: tu coste de entrada y de salida</h2>
+<h2>Aurora tiene 600 € y una puerta de 900</h2>
 
-<p>Con la línea de liquidez de tus tres monedas, elige una cantidad que te parecería razonable invertir —por ejemplo, 1.000 €— y compárala con la profundidad a +2 % y a −2 % de cada una. Clasifica cada moneda en una de las cuatro filas de la tabla, para la entrada y para la salida. Suma el spread del par principal dos veces, una por operación. Esa cifra, antes de comisiones, es lo que te cuesta entrar y salir si el precio no se mueve. Apúntala al lado de cada moneda.</p>
+<p>En la plataforma que Aurora conoce hay 900 € esperando a −2 % para comprar Brisa, el token inventado del curso. Ella quiere poner 600. «Caben», piensa: 600 es menos que 900.</p>
+
+<p>Hoy, sí. Para saber si cabrían el día que quiera salir hacen falta dos cosas: ver cómo una orden se come el libro y dejar un margen. Vamos con la primera.</p>
+
+<h2>Tu orden se come el libro: la cuenta</h2>
+
+<p>Vuelve al libro inventado de la lección anterior, el de la moneda de 1 €. Esperaban para vender 8.000 unidades a 1,01 €, 25.000 a 1,02 € y 40.000 a 1,03 €. Compras 20.000 unidades «a mercado», es decir, al precio que haya:</p>
+
+<ol class="prose-pasos">
+  <li><strong>Las primeras 8.000</strong> salen a 1,01 €: 8.080 €.</li>
+  <li><strong>Las 12.000 restantes</strong> salen de la línea siguiente, a 1,02 €: 12.240 €.</li>
+  <li><strong>El total</strong> son 20.320 €. Entre 20.000 unidades, un precio medio de 1,016 €.</li>
+  <li><strong>El sobrecoste</strong> frente al precio de 1 € es un 1,6 %. El primer 1 % es medio spread, y lo paga cualquiera. El 0,6 % restante lo has causado tú.</li>
+</ol>
+
+<p>Esa última parte es el <a href="/glosario/slippage">slippage</a>: <strong>lo que empeora tu precio porque tu orden es grande para ese libro</strong>. No es una comisión y casi nunca aparece como tal en el recibo.</p>
+
+<div data-bloque="grafico"><script type="application/json">
+{
+  "tipo": "barras",
+  "titulo": "Sobrecoste al comprar, según el tamaño de la orden",
+  "subtitulo": "El mismo libro inventado, con órdenes cada vez mayores.",
+  "formato": "pct",
+  "datos": [
+    { "etiqueta": "5.000 unidades", "sobrecoste": 1.0 },
+    { "etiqueta": "20.000 unidades", "sobrecoste": 1.6 },
+    { "etiqueta": "33.000 unidades", "sobrecoste": 1.76 },
+    { "etiqueta": "60.000 unidades", "sobrecoste": 2.32 }
+  ],
+  "series": [{ "clave": "sobrecoste", "nombre": "Sobrecoste frente a 1,00 €", "color": "#ff8a7a" }],
+  "nota": "En todas, el primer 1 % es medio spread. Lo que pasa de ahí es slippage."
+}
+</script></div>
+
+<h2>Lo que cuesta entrar y salir</h2>
+
+<p>Al vender pasa lo mismo hacia abajo. En ese libro esperaban para comprar 10.000 unidades a 0,99 € y 30.000 a 0,98 €. Tus 20.000 unidades se cobran así: 9.900 € más 9.800 €, 19.700 € en total. Habías pagado 20.320. Has perdido un 3,05 % sin que el mercado se haya movido.</p>
+
+<blockquote><strong>Coste de entrar y salir = un spread + slippage de la compra + slippage de la venta + comisiones</strong></blockquote>
+
+<p>Cambia un dato: 1.000 unidades en vez de 20.000. Todo se compra a 1,01 € y se vende a 0,99 €. Pierdes un 1,98 %, que es solo el spread. Fíjate en que se cuenta <strong>una vez, no dos</strong>.</p>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Inés vende 3.000 unidades a mercado. Esperan para comprarle 1.000 a 0,50 €, 1.500 a 0,49 € y 4.000 a 0,47 €. ¿Cuánto cobra, sin comisiones?",
+  "opciones": [
+    "1.500 €",
+    "1.410 €",
+    "1.460 €",
+    "1.470 €"
+  ],
+  "correcta": 3,
+  "explicacion": "500 € por las primeras 1.000, 735 € por las 1.500 siguientes y 235 € por las 500 que faltan: 1.470 €. Los 1.500 € suponen que todo se vende al mejor precio. Los 1.460 € salen de hacer la media de los tres precios sin mirar cuántas unidades hay en cada uno."
+}
+</script></div>
+
+<h2>Por qué la capitalización no se puede sacar</h2>
+
+<p>Imagina que esa moneda tiene 100 millones de unidades: a 1 €, 100 millones de capitalización. Alguien posee 10 millones de unidades, que «valen» 10 millones de euros. ¿Puede cobrarlos?</p>
+
+<p>En ese libro hay compradores esperando para 85.000 unidades hasta 0,97 €, contando las 45.000 de la última línea. Son el 0,85 % de lo que tiene. El resto tendría que venderlo mucho más abajo. <strong>La capitalización multiplica el último precio por todas las unidades, como si todas se pudieran vender a ese precio.</strong> Sirve para comparar tamaños, no para saber cuánto dinero hay.</p>
+
+<h2>¿Cabe tu compra? Dos reglas</h2>
+
+<p>La profundidad es una foto de un día tranquilo. En una caída, quien tenía órdenes puestas las retira. Cuántas, no se sabe antes. Por eso este curso pone un margen amplio: hace la cuenta como si solo quedara la quinta parte. Es una regla nuestra, no de la industria.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Dónde</th><th>La regla</th><th>Ejemplo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Exchange con libro de órdenes</td><td><strong>Las cinco veces:</strong> profundidad a −2 % ÷ 5 = tu máximo</td><td>Brisa: 900 ÷ 5 = 180 €. Los 600 € no caben</td></tr>
+    <tr><td>DEX, pool corriente a partes iguales</td><td><strong>El 1 % del pool</strong> entero, como máximo</td><td>Pool de 40.000 €: 400 €. Al venderlos cobras un 2 % menos; con 5.000 €, un 20 % menos</td></tr>
+  </tbody>
+</table>
+
+<p>En un pool no confundas <strong>cuánto baja el precio</strong> con <strong>cuánto cobras de menos</strong>. Vender 200 € lo deja un 2 % más abajo, pero cobras solo un 1 % menos, porque las primeras unidades salieron más caras. Con 400 €, el precio baja casi un 4 % y cobras un 2 % menos.</p>
+
+<p>¿Por qué el pool no lleva el margen de cinco? Porque su dinero no son órdenes que cada cual retira cuando se asusta, y con el 1 % el golpe ya es pequeño. Aun así, quien puso ese dinero puede llevárselo: por eso se mira quién es.</p>
+
+<p>Si no cabe, hay dos salidas: bajar la cantidad o no comprar. Aurora podría poner 180 €. No «600 € con cuidado».</p>
+
+<p>¿Y una <a href="/glosario/orden-limitada">orden limitada</a>, en la que fijas tú el precio? Ayuda, pero no igual en los dos sentidos:</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Al comprar</p>
+    <p class="prose-vs-sub">Te protege del precio</p>
+    <ul>
+      <li data-tono="favor">Nunca pagas más de lo que has fijado</li>
+      <li data-tono="favor">Si no se cumple, te quedas con tu dinero</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Al vender en una caída</p>
+    <p class="prose-vs-sub">Puede dejarte dentro</p>
+    <ul>
+      <li data-tono="contra">Si el precio cae por debajo del tuyo, no se ejecuta</li>
+      <li data-tono="contra">Eliges entre salir peor o quedarte con la moneda</li>
+    </ul>
+  </div>
+</div>
+
+<div class="prose-callout prose-callout--danger">
+  <div class="prose-callout-body"><strong>El error habitual en un DEX: subir la tolerancia para que la compra pase.</strong> La tolerancia es cuánto peor aceptas que sea el precio. Con un 20 % y 600 €, aceptas recibir tokens por valor de 480. Si solo pasa subiéndola, no se sube: no se compra.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: ¿cabe tu compra?</h2>
+<p><strong>Tu revisión, parte 3 de 7.</strong> <strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> una cantidad de ejemplo, como los 600 € de Aurora, y los datos de cada moneda. Los de Aurora:</p>
+<table class="prose-table">
+  <thead>
+    <tr><th></th><th>Volumen</th><th>Dónde se negocia</th><th>A −2 %</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>UNI</td><td>7,7 %</td><td>Muy repartido: las dos mayores, un 22 %</td><td>640.900 $, Binance</td></tr>
+    <tr><td>LEO</td><td>0,009 %</td><td>CoinUp.io y GroveX, un 86 %</td><td>9.560 $, Bitfinex</td></tr>
+    <tr><td>Brisa</td><td>30 %</td><td>Plataforma Z, un 82 %</td><td>900 €, la que conoce</td></tr>
+  </tbody>
+</table>
+<ol class="prose-pasos">
+  <li><strong>Pon todo en la misma moneda.</strong> Si la profundidad está en dólares, pasa tu cantidad a dólares. El 27 de diciembre de 2026, 600 € eran unos 640 $.</li>
+  <li><strong>Divide entre cinco</strong> la profundidad a −2 % de cada moneda. En un pool, calcula el 1 % de su tamaño.</li>
+  <li><strong>Compara</strong> y escribe la profundidad, el máximo, la fecha y «cabe» o «no cabe».</li>
+  <li><strong>Añade el volumen:</strong> qué parte de la capitalización es, y si más de la mitad está en una o dos plataformas que no conoces, o en la del propio proyecto.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> una respuesta por moneda. Con 640 $, a Aurora le sale: UNI en Binance, máximo de unos 128.000 $, cabe; LEO en Bitfinex, unos 1.900 $, cabe; Brisa, 180 €, no cabe. Que quepa no es una razón para comprar: LEO cabe, y su volumen deja dos cosas por explicar, lo poco que es y dónde se negocia. En UNI no salta ninguna.</p>
+</div>
+
+<div data-bloque="cuaderno"><script type="application/json">
+{
+  "clave": "mi-regla-de-liquidez",
+  "titulo": "¿Dónde se negocian de verdad mis tres monedas, y cabe en ellas mi compra?",
+  "uso": "Es la parte 3 de tu revisión. La abrirás en la 4.1, en la 5.3 y en la última lección.",
+  "ayuda": "Por cada moneda: volumen, dónde se negocia, profundidad a −2 %, máximo que cabría y fecha. Tu regla, al final. No escribas cuánto dinero tienes: basta con «cabe» o «no cabe».",
+  "ejemplo": "Datos del 27-12-2026. UNI: volumen, 7,7 % de su tamaño, muy repartido: las dos plataformas mayores suman un 22 %; en Binance, 640.900 $ a −2 %, máximo 128.000 $: cabe. LEO: volumen, 0,009 %, todo el mes por debajo del 0,1 %, y el 86 % en dos plataformas que no conozco, CoinUp.io y GroveX: dos cosas por explicar; en Bitfinex, 9.560 $, máximo 1.900 $: cabe. Brisa: volumen, 30 %, y el 82 % en una plataforma que no conozco; en la que sí conozco, 900 €, máximo 180 €: no cabe. Mi regla: la profundidad a −2 % tiene que ser cinco veces mi compra, en la plataforma donde voy a vender. En un DEX, no paso del 1 % del pool ni subo la tolerancia. Si no cabe, bajo la cantidad o no compro."
+}
+</script></div>
+
+<h2>Antes del examen</h2>
+
+<ol class="prose-pasos">
+  <li><strong>El cociente.</strong> Volumen ÷ capitalización. Por debajo del 0,1 %, o más que la capitalización entera, varios días seguidos: pide explicación.</li>
+  <li><strong>El volumen fabricado.</strong> Lo declaran las plataformas y se ha vendido por encargo. No te apoyes en el que viene de plataformas que no conoces: no sabes qué empresa las lleva o quién las autoriza.</li>
+  <li><strong>La profundidad.</strong> A −2 %, en la plataforma donde vas a vender. En un pool a partes iguales, la mitad son los propios tokens.</li>
+  <li><strong>El coste y el tamaño.</strong> Un spread, dos slippages y las comisiones. Tu compra cabe si hay cinco veces más esperando, o si no pasa del 1 % del pool.</li>
+</ol>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "titulo": "Repaso del módulo",
+  "afirmaciones": [
+    { "texto": "Una moneda de 300 millones de capitalización y 6 millones de volumen negocia un 2 % de su tamaño al día.", "verdadero": true, "explicacion": "6 ÷ 300 = 0,02. Es una cifra corriente. Lección 3.1." },
+    { "texto": "Si una moneda sale entre las más negociadas de una web, su volumen está comprobado.", "verdadero": false, "explicacion": "El volumen lo declaran las plataformas. Gotbit lo fabricaba para que sus clientes entraran en CoinMarketCap y en plataformas mayores. Lección 3.2." },
+    { "texto": "Para saber si podré salir, me fijo en la profundidad a +2 %.", "verdadero": false, "explicacion": "Esa habla de comprar. La de salir es la de −2 %, en la plataforma donde vas a vender. Lección 3.3." },
+    { "texto": "Con 4.000 € esperando a −2 %, una compra de 1.000 € cumple la regla de las cinco veces.", "verdadero": false, "explicacion": "4.000 ÷ 5 = 800 €. Los 1.000 € no caben. Esta lección." },
+    { "texto": "Al vender en plena caída, una orden limitada puede quedarse sin ejecutar.", "verdadero": true, "explicacion": "Si el precio ya está por debajo del que has fijado, nadie te compra a ese precio y sigues dentro. Esta lección." }
+  ]
+}
+</script></div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> una orden grande se come el libro y paga un precio medio peor que el de la pantalla: eso es el slippage. La capitalización aplica el último precio a todas las unidades, y no todas pueden venderse a ese precio. Compara lo que vas a invertir con la profundidad antes de entrar, y recuerda que al salir habrá menos.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> el tamaño de tu compra lo decide la salida, no tus ganas de entrar. Divide entre cinco lo que espera a −2 % donde vas a vender, o quédate en el 1 % del pool entero. Si no cabe, baja la cantidad o no compres. Y si un DEX te pide más tolerancia, la respuesta es no.</div>
 </div>

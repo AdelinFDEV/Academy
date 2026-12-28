@@ -1,197 +1,282 @@
 [
   {
-    "clave": "pt-m6-01",
+    "clave": "pt2-m6-01",
     "leccion": "el-diario-como-herramienta-psicologica",
-    "enunciado": "¿Por qué la memoria es un mal registro de tus operaciones?",
+    "tipo": "aplicar",
+    "enunciado": "Has acabado el día y vas a escribir tu nota del Diario. ¿Cuál de estas te servirá más dentro de un mes?",
     "opciones": [
-      "Porque se olvida todo en un día",
-      "Porque sesgos como el exceso de confianza y el de confirmación editan lo que recuerdas",
-      "Porque no se pueden recordar los números",
-      "No lo es: la memoria basta"
-    ],
-    "correcta": 1,
-    "explicacion": "Recordamos los aciertos y los análisis que nos daban la razón. Lo apuntado en el momento no se reescribe."
-  },
-  {
-    "clave": "pt-m6-02",
-    "leccion": "el-diario-como-herramienta-psicologica",
-    "enunciado": "Según la revisión de Pennebaker (1997), ¿qué predecía mejor los beneficios de escribir sobre experiencias emocionales?",
-    "opciones": [
-      "Escribir muy rápido",
-      "La longitud del texto",
-      "Escribir solo cosas positivas",
-      "Los cambios en cómo la gente organizaba y entendía lo que le había pasado"
-    ],
-    "correcta": 3,
-    "explicacion": "No bastaba con desahogarse: ayudaba entender lo vivido."
-  },
-  {
-    "clave": "pt-m6-03",
-    "leccion": "el-diario-como-herramienta-psicologica",
-    "enunciado": "¿Qué advirtió Richard Bootzin sobre la escritura emocional?",
-    "opciones": [
-      "Que no tiene ningún efecto",
-      "Que era prematuro recomendarla como tratamiento para problemas concretos",
-      "Que es mejor que la terapia",
-      "Que solo funciona en traders"
-    ],
-    "correcta": 1,
-    "explicacion": "Hay pruebas de efectos beneficiosos, pero no es un tratamiento. Un diario de trading no es terapia."
-  },
-  {
-    "clave": "pt-m6-04",
-    "leccion": "el-diario-como-herramienta-psicologica",
-    "enunciado": "¿Cuál de estas notas de operación es más útil?",
-    "opciones": [
-      "«Mal día.»",
-      "«Moví el stop porque sentí que me cazaba. Mañana: esperar 10 minutos antes de tocarlo.»",
-      "«−2R.»",
-      "«El mercado está loco.»"
-    ],
-    "correcta": 1,
-    "explicacion": "Dice qué pasó, por qué y qué cambiar. Las otras solo describen."
-  },
-  {
-    "clave": "pt-m6-05",
-    "leccion": "el-diario-como-herramienta-psicologica",
-    "enunciado": "¿Qué hace el Diario de Trading con lo que apuntas?",
-    "opciones": [
-      "Cálculos sobre tus propios datos: cifras de riesgo y de rachas, el cruce de tu ánimo con tus resultados y los hitos",
-      "Los lee una inteligencia artificial que interpreta tus notas y predice el mercado",
-      "Los convierte en señales de compra y de venta",
-      "Los revisa un asesor financiero que te dice qué operar"
+      "«Cerré la segunda antes de tiempo por miedo. Mañana no la miro»",
+      "«Día complicado: el mercado se ha movido sin ningún sentido toda la mañana»",
+      "«Gané 30 € en la primera y perdí 45 € en la segunda; en total, 15 € menos»",
+      "«Hoy me ha faltado disciplina otra vez. Mañana tengo que estar centrado»"
     ],
     "correcta": 0,
-    "explicacion": "No inventa nada ni predice el mercado: calcula con lo que registras y te lo enseña en cifras. Leerlas y decidir te toca a ti."
+    "explicacion": "Dice qué se salió del plan, qué lo provocó y qué hacer. «Gané 30 € en la primera…» repite cifras que el Diario ya guarda, y «tengo que estar centrado» es un propósito sin ningún gesto concreto."
   },
   {
-    "clave": "pt-m6-06",
-    "leccion": "la-revision-semanal",
-    "enunciado": "¿Qué pregunta central propone la revisión centrada en soluciones de Steenbarger?",
+    "clave": "pt2-m6-02",
+    "leccion": "el-diario-como-herramienta-psicologica",
+    "tipo": "aplicar",
+    "enunciado": "En un mes has hecho nueve operaciones con el ánimo en «Mal» y han perdido casi todas. Las nueve son de dos días. ¿Cómo lo lees?",
     "opciones": [
-      "¿Por qué siempre fallo?",
-      "¿Cuándo sí seguí el plan, y qué fue distinto esos días?",
-      "¿Quién tiene la culpa?",
-      "¿Cuánto he ganado esta semana?"
+      "Como una prueba: nueve operaciones ya son bastantes para decidir",
+      "Como una sospecha: solo son dos días, y pudieron torcerse por otra causa",
+      "Como un error del Diario, que debería repartirlas entre más días",
+      "Como mala suerte, porque el ánimo nunca influye en cómo se opera"
     ],
     "correcta": 1,
-    "explicacion": "Las excepciones contienen la solución: algo en esos días era diferente y se puede repetir."
+    "explicacion": "El ánimo se apunta por día, así que en realidad has visto dos casos, no nueve. Basta para vigilarlo y ser prudente, no para darlo por demostrado."
   },
   {
-    "clave": "pt-m6-07",
-    "leccion": "la-revision-semanal",
-    "enunciado": "¿Por qué la revisión semanal termina en un solo cambio?",
+    "clave": "pt2-m6-03",
+    "leccion": "el-diario-como-herramienta-psicologica",
+    "tipo": "caso",
+    "enunciado": "Lucía lleva un mes apuntando. En los días «Muy mal» ha hecho dos operaciones, y las dos han ganado. Piensa quitar el rojo de su semáforo. ¿Qué le dirías?",
     "opciones": [
-      "Porque es más rápido",
-      "Porque los demás no importan",
-      "Porque solo se permite un cambio al mes",
-      "Porque un cambio concreto se puede aplicar y comprobar, y si cambias diez no sabes cuál funcionó"
-    ],
-    "correcta": 3,
-    "explicacion": "Una lista de propósitos no cambia la conducta. Un solo cambio, escrito como regla, sí se puede comprobar."
-  },
-  {
-    "clave": "pt-m6-08",
-    "leccion": "la-revision-semanal",
-    "enunciado": "Descubres que los días en que respetaste el plan operaste solo por la mañana. ¿Qué haría una revisión centrada en soluciones?",
-    "opciones": [
-      "Ignorarlo, porque es casualidad",
-      "Probarlo como cambio de la semana siguiente y comprobarlo después con los datos",
-      "Dejar de operar para siempre",
-      "Cambiar de estrategia de entrada"
-    ],
-    "correcta": 1,
-    "explicacion": "La excepción se convierte en un experimento, no en una conclusión definitiva."
-  },
-  {
-    "clave": "pt-m6-09",
-    "leccion": "la-revision-semanal",
-    "enunciado": "¿Con qué empieza la revisión semanal que propone el curso?",
-    "opciones": [
-      "El calendario de festivos",
-      "El ranking de otros usuarios",
-      "El precio de bitcoin",
-      "La foto de la semana en el Resumen del Diario"
-    ],
-    "correcta": 3,
-    "explicacion": "Primero la vista general (el calendario, la esperanza y el ratio «Ganancia / pérdida») y después el detalle: los números de ejecución, las excepciones y el error más caro."
-  },
-  {
-    "clave": "pt-m6-10",
-    "leccion": "euforia-rachas-y-drawdown",
-    "enunciado": "¿Qué error tienen en común la euforia de una racha ganadora y la desesperación de un drawdown?",
-    "opciones": [
-      "Subir el tamaño de las posiciones",
-      "Dejar de operar",
-      "Operar solo por la noche",
-      "Cambiar de broker"
-    ],
-    "correcta": 0,
-    "explicacion": "La euforia sube el tamaño por el dinero de la casa; el drawdown, por querer empatar. Mismo error, dos caras."
-  },
-  {
-    "clave": "pt-m6-11",
-    "leccion": "euforia-rachas-y-drawdown",
-    "enunciado": "Tras una caída del 50 %, ¿cuánto hay que ganar para volver al punto de partida?",
-    "opciones": [
-      "Un 50 %",
-      "Un 75 %",
-      "Un 100 %",
-      "Un 150 %"
+      "Que lo quite: sus propios datos valen más que una regla general",
+      "Que lo cambie por ámbar, porque dos de dos ya es una señal clara",
+      "Que lo deje: dos operaciones no dicen nada, y la regla la protege",
+      "Que lo deje, porque las dos siguientes seguramente perderán"
     ],
     "correcta": 2,
-    "explicacion": "Si 1.000 € caen a 500 €, hay que ganar 500 € más, un 100 %, para recuperar los 1.000 €."
+    "explicacion": "Con dos operaciones manda el azar. Y que esas dos hayan ganado tampoco hace más probable que las próximas pierdan."
   },
   {
-    "clave": "pt-m6-12",
-    "leccion": "euforia-rachas-y-drawdown",
-    "enunciado": "¿Por qué arriesgar un porcentaje fijo de la cuenta ayuda en un drawdown?",
+    "clave": "pt2-m6-04",
+    "leccion": "el-diario-como-herramienta-psicologica",
+    "tipo": "caso",
+    "enunciado": "El mes de Hugo: con ánimo «Bien», 10 operaciones y 1 fuera de su plan; con «Mal», 8 operaciones y 6 fuera. ¿Qué es lo más útil que puede sacar?",
     "opciones": [
-      "Porque el tamaño baja solo cuando la cuenta cae, sin que tengas que decidirlo",
-      "Porque garantiza recuperar la caída",
-      "Porque evita las rachas de pérdidas",
-      "Porque permite doblar el tamaño"
-    ],
-    "correcta": 0,
-    "explicacion": "Como es un porcentaje, la regla ajusta el tamaño por ti, en las rachas buenas y en las malas."
-  },
-  {
-    "clave": "pt-m6-13",
-    "leccion": "euforia-rachas-y-drawdown",
-    "enunciado": "¿Qué premia el hito «Vuelta a máximos» de tu Diario?",
-    "opciones": [
-      "Ganar en todas las operaciones",
-      "Arriesgar más de lo habitual",
-      "Operar todos los días",
-      "Recuperar hasta un nuevo máximo caídas de más del 5 %"
+      "Que su plan funciona, porque casi siempre lo sigue si está bien",
+      "Que el mal ánimo le hace perder dinero en todas las operaciones",
+      "Que debería apuntar «Bien» más días para mejorar esa proporción",
+      "Que en los días «Mal» es cuando más necesita una regla escrita"
     ],
     "correcta": 3,
-    "explicacion": "Premia aguantar el drawdown con el método, no salir de él a la desesperada."
+    "explicacion": "La tabla cuenta reglas rotas, no dinero: no dice si el plan gana ni cuánto pierde. Lo que señala es dónde se rompe, y ahí es donde sirve una regla."
   },
   {
-    "clave": "pt-m6-14",
-    "leccion": "tu-plan-psicologico",
-    "enunciado": "¿Cómo pide el plan psicológico que identifiques tus sesgos?",
+    "clave": "pt2-m6-05",
+    "leccion": "el-diario-como-herramienta-psicologica",
+    "tipo": "recordar",
+    "enunciado": "¿Qué parte del análisis de tu mes tienes que hacer tú, porque el Diario no la hace?",
     "opciones": [
-      "Con lo que sientas",
-      "Con un dato de tu propio Diario para cada uno",
-      "Con lo que opinen otros traders",
-      "Con un test de personalidad"
+      "Contar qué operaciones se salieron de tu plan",
+      "Sumar cuánto dinero has hecho con cada ánimo",
+      "Calcular el acierto de los días de cada ánimo",
+      "Contar cuántos días has operado con cada ánimo"
     ],
-    "correcta": 1,
-    "explicacion": "Una impresión no se puede comprobar ni corregir; un dato sí."
+    "correcta": 0,
+    "explicacion": "El Diario cruza el ánimo con los días, el acierto y el dinero. No sabe si seguiste el plan: eso sale de tus notas."
   },
   {
-    "clave": "pt-m6-15",
-    "leccion": "tu-plan-psicologico",
-    "enunciado": "¿Cada cuánto conviene revisar tu plan psicológico, según el curso?",
+    "clave": "pt2-m6-06",
+    "leccion": "el-diario-como-herramienta-psicologica",
+    "tipo": "aplicar",
+    "enunciado": "Tres notas de Nuria, de días distintos: «Entré sin señal, recién salida del trabajo», «Cerré antes, venía del trabajo con prisa» y «Moví el stop, acababa de llegar del trabajo». ¿Qué ves al juntarlas?",
     "opciones": [
-      "Nunca: es definitivo",
-      "Cada mes, con los datos de tu Diario",
-      "Solo cuando pierdas dinero",
-      "Cada cinco años"
+      "Tres errores distintos, que piden tres reglas distintas",
+      "Una causa que se repite: operar nada más salir del trabajo",
+      "Que su método falla por las tardes y tiene que cambiarlo",
+      "Nada: hacen falta cien operaciones para leer unas notas"
     ],
     "correcta": 1,
-    "explicacion": "Es la versión 1. Un plan que no cambia nunca suele ser un plan que no se lee."
+    "explicacion": "Los errores son distintos, pero lo que los provoca es lo mismo. Tres días no lo demuestran; bastan para probar un cambio, como esperar un rato antes de operar. Del método no dicen nada."
+  },
+  {
+    "clave": "pt2-m6-07",
+    "leccion": "la-revision-semanal",
+    "tipo": "aplicar",
+    "enunciado": "Esta semana has hecho seis operaciones: cuatro según tu plan, con −1, −1, +2 y −1R; y dos fuera, con +0,5 y +1R. ¿Qué concluyes en tu revisión?",
+    "opciones": [
+      "Que fuera del plan te va mejor, y conviene hacerlo más a menudo",
+      "Que el plan no sirve, porque sus cuatro operaciones suman −1R",
+      "Que dos reglas rotas siguen siendo lo que tienes que corregir",
+      "Que la semana fue buena y no hace falta revisar nada más"
+    ],
+    "correcta": 2,
+    "explicacion": "Se revisa la decisión, no lo que pagó. Seis operaciones no bastan para juzgar el plan, y que saltárselo haya salido bien esta vez es lo que lo vuelve tentador."
+  },
+  {
+    "clave": "pt2-m6-08",
+    "leccion": "la-revision-semanal",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué se pregunta también por el día en que sí seguiste el plan?",
+    "opciones": [
+      "Porque compensa el mal sabor de haber repasado los errores",
+      "Porque ese día siempre es el que más dinero ha dado",
+      "Porque así la revisión dura menos y es más fácil de acabar",
+      "Porque lo distinto de ese día se puede repetir"
+    ],
+    "correcta": 3,
+    "explicacion": "Saber por qué fallas no te dice qué hacer en su lugar. La excepción sí: enseña algo que ya sabes hacer y que puedes convertir en regla."
+  },
+  {
+    "clave": "pt2-m6-09",
+    "leccion": "la-revision-semanal",
+    "tipo": "caso",
+    "enunciado": "El cambio de Marcos es «si pierdo, no opero en toda la semana». Lleva tres domingos contestando que no lo ha cumplido. ¿Qué hace en su revisión?",
+    "opciones": [
+      "Cambiarlo por uno más pequeño, que pueda cumplir y comprobar",
+      "Repetirlo otra semana, pero esta vez con mucha más voluntad",
+      "Añadirle otros dos cambios, para compensar las tres semanas",
+      "Dejar las revisiones, porque está visto que con él no sirven"
+    ],
+    "correcta": 0,
+    "explicacion": "Una regla que nunca se cumple no protege. «Si pierdo, no abro nada en una hora» es más pequeña, y el domingo se sabe si se cumplió. Y sigue siendo un solo cambio."
+  },
+  {
+    "clave": "pt2-m6-10",
+    "leccion": "la-revision-semanal",
+    "tipo": "aplicar",
+    "enunciado": "Tu cambio de la semana era: «Si pierdo una operación, espero una hora desde el cierre». Has perdido dos veces y has esperado las dos. La semana acaba en −2R. ¿Cómo la valoras?",
+    "opciones": [
+      "El cambio ha fallado, porque la semana ha acabado en pérdidas",
+      "Cambio cumplido; si mejora mis resultados, aún no lo sé",
+      "El cambio ha funcionado, porque sin él habría perdido más",
+      "No se puede valorar nada hasta tener una semana en verde"
+    ],
+    "correcta": 1,
+    "explicacion": "Son dos preguntas distintas: si cumpliste, lo sabes el domingo. Que habrías perdido más sin la regla puede ser verdad, pero no hay forma de saberlo."
+  },
+  {
+    "clave": "pt2-m6-11",
+    "leccion": "la-revision-semanal",
+    "tipo": "caso",
+    "enunciado": "Dos pérdidas de la semana de Alba: una de −1R, siguiendo su plan, y otra de −0,5R, en una entrada sin señal. ¿Cuál es su error más caro?",
+    "opciones": [
+      "La de −1R, porque es la que más dinero le quitó",
+      "Las dos, porque juntas suman −1,5R",
+      "La de −0,5R, porque es la única que se saltó el plan",
+      "Ninguna, porque las dos son pérdidas pequeñas"
+    ],
+    "correcta": 2,
+    "explicacion": "La de −1R no es un error: siguió su plan y perdió, que pasa con cualquier método. Se busca el error más caro entre lo que se salió del plan."
+  },
+  {
+    "clave": "pt2-m6-12",
+    "leccion": "euforia-rachas-y-drawdown",
+    "tipo": "aplicar",
+    "enunciado": "Una cuenta empezó con 5.000 €, llegó a 5.500 y ahora está en 5.060. ¿De cuánto es la caída desde el máximo?",
+    "opciones": [
+      "No hay caída: está por encima de lo que tenía al empezar",
+      "De 60 €, algo más del 1 %",
+      "De 440 €, cerca del 8,8 %",
+      "De 440 €, un 8 %"
+    ],
+    "correcta": 3,
+    "explicacion": "Se mide desde el punto más alto: 5.500 − 5.060 = 440, y 440 / 5.500 es un 8 %. El 8,8 % sale de dividir entre los 5.000 del principio."
+  },
+  {
+    "clave": "pt2-m6-13",
+    "leccion": "euforia-rachas-y-drawdown",
+    "tipo": "aplicar",
+    "enunciado": "Una cuenta de 10.000 € cae hasta 7.500. ¿Cuánto tiene que ganar desde ahí para volver a los 10.000?",
+    "opciones": [
+      "Cerca de un 33 %",
+      "Un 25 %",
+      "Cerca de un 29 %",
+      "Un 50 %"
+    ],
+    "correcta": 0,
+    "explicacion": "Faltan 2.500 € y se parte de 7.500: 2.500 / 7.500 = 33 %. El 25 % es lo que ha caído; volver siempre cuesta un porcentaje mayor."
+  },
+  {
+    "clave": "pt2-m6-14",
+    "leccion": "euforia-rachas-y-drawdown",
+    "tipo": "caso",
+    "enunciado": "Raúl arriesga 80 € por operación. Su plan dice: «Si caigo 5R desde mi máximo, reviso». Su cuenta llegó a 8.000 € y hoy tiene 7.640. ¿Toca revisar por esa regla?",
+    "opciones": [
+      "Sí: ha bajado 360 €, más de lo que pierde en un día malo",
+      "Todavía no: ha caído 4,5R, y la regla salta con 5R",
+      "Sí: ha bajado un 4,5 %, que en R son casi 6",
+      "No: solo cuenta la caída desde el dinero con que empezó"
+    ],
+    "correcta": 1,
+    "explicacion": "8.000 − 7.640 = 360 €, y 360 / 80 = 4,5R. La regla salta a los 400 € de caída, en 7.600. Tener la cifra escrita evita decidirlo a ojo."
+  },
+  {
+    "clave": "pt2-m6-15",
+    "leccion": "euforia-rachas-y-drawdown",
+    "tipo": "aplicar",
+    "enunciado": "No quieres que una caída de 15R te quite más de un 12 % de la cuenta, más o menos. ¿Cuál es el riesgo por operación más alto que puedes elegir?",
+    "opciones": [
+      "El 1,2 %",
+      "El 1 %",
+      "El 0,8 %",
+      "El 0,5 %"
+    ],
+    "correcta": 2,
+    "explicacion": "Es el atajo al revés: 12 / 15 = 0,8. Con el 1 %, 15R serían cerca del 15 %. El 0,5 % también cumple, pero no es el más alto."
+  },
+  {
+    "clave": "pt2-m6-16",
+    "leccion": "euforia-rachas-y-drawdown",
+    "tipo": "recordar",
+    "enunciado": "Tu método ha ganado de media en muchas operaciones y ahora lleva una caída de 10R. ¿Qué indica esa caída por sí sola?",
+    "opciones": [
+      "Que el mercado ha cambiado y hay que buscar otro método",
+      "Que la recuperación está cerca, porque ya toca ganar",
+      "Que tu riesgo es bajo y conviene subirlo para volver",
+      "Que toca revisar con calma, sin dar el método por roto"
+    ],
+    "correcta": 3,
+    "explicacion": "También los métodos que ganan de media pasan por caídas así. No prueba que esté roto, ni hace más probable que la siguiente gane."
+  },
+  {
+    "clave": "pt2-m6-17",
+    "leccion": "euforia-rachas-y-drawdown",
+    "tipo": "aplicar",
+    "enunciado": "Elena empezó el mes en el máximo de su cuenta, 5.000 €, y arriesga el 1 %. El día 12 le quedan 4.800 €, su última operación ganó y su semáforo está en verde. Si sigue la regla del curso, ¿cuánto arriesga en la próxima?",
+    "opciones": [
+      "50 €",
+      "48 €",
+      "100 €",
+      "25 €"
+    ],
+    "correcta": 0,
+    "explicacion": "El 1 % se recalcula el día 1 de cada mes y no se toca hasta el siguiente: siguen siendo 50 €. Desde su máximo ha caído 4R, y la regla del curso baja a la mitad con 10R. Con el doble, buscaría recuperar."
+  },
+  {
+    "clave": "pt2-m6-18",
+    "leccion": "tu-plan-psicologico",
+    "tipo": "aplicar",
+    "enunciado": "Estás corrigiendo tu plan. ¿Cuál de estas reglas está lista para usarse?",
+    "opciones": [
+      "«En las caídas mantendré la calma y confiaré en mi método»",
+      "«Si caigo 5R, no abro nada hasta mi revisión del domingo»",
+      "«Si gano varias seguidas, subiré el riesgo pero con cuidado»",
+      "«Procuraré no operar en los días que me encuentre peor»"
+    ],
+    "correcta": 1,
+    "explicacion": "Dice cuándo se aplica y qué haces. «Mantendré la calma» y «procuraré no operar» son deseos sin ningún gesto, y «subiré el riesgo pero con cuidado» lo sube por una racha."
+  },
+  {
+    "clave": "pt2-m6-19",
+    "leccion": "tu-plan-psicologico",
+    "tipo": "caso",
+    "enunciado": "Al releer su plan, Bruno ve que en una caja pone «con dos pérdidas seguidas, a mitad de riesgo» y en otra «mi riesgo es siempre el 1 %, pase lo que pase». ¿Qué hace?",
+    "opciones": [
+      "Deja las dos y decide cuál usar cuando llegue el momento",
+      "Borra la primera, porque el riesgo no debe cambiar nunca",
+      "Corrige la segunda: el 1 % es su máximo y puede bajar",
+      "Sube la segunda al 2 %, para que la mitad sea el 1 %"
+    ],
+    "correcta": 2,
+    "explicacion": "Dos respuestas para el mismo momento obligan a decidir en caliente. El riesgo sí puede bajar por una regla escrita; lo que no hace es subir por una racha."
+  },
+  {
+    "clave": "pt2-m6-20",
+    "leccion": "tu-plan-psicologico",
+    "tipo": "caso",
+    "enunciado": "Irene terminó su plan hace cuatro meses y no lo ha abierto desde entonces. Ha cambiado de horario y casi nunca cumple su regla de la mañana. ¿Qué le conviene?",
+    "opciones": [
+      "Mantenerlo igual, porque un plan pierde su fuerza si se toca",
+      "Escribir uno nuevo desde cero, sin mirar lo que ya tenía",
+      "Añadir más reglas, para que alguna encaje con su horario",
+      "Releerlo y corregir esa regla, para que diga lo que hará hoy"
+    ],
+    "correcta": 3,
+    "explicacion": "Un plan describe lo que haces ahora. Se relee en la revisión, se corrige lo que ya no es verdad y se conserva lo que sigue sirviendo."
   }
 ]

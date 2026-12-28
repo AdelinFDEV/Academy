@@ -1,197 +1,282 @@
 [
   {
-    "clave": "pt-m3-01",
+    "clave": "pt2-m3-01",
     "leccion": "exceso-de-confianza-e-ilusion-de-control",
-    "enunciado": "En el estudio «Boys will be boys» de Barber y Odean, ¿cuánto más operaron los hombres que las mujeres?",
+    "tipo": "caso",
+    "enunciado": "Marcos dice que «casi siempre» acierta. Cuenta sus 25 últimas operaciones: 11 ganadas, 14 perdidas, +90 € en total. ¿Qué conclusión se sostiene?",
     "opciones": [
-      "Un 5 % más",
-      "Un 45 % más",
-      "El doble",
-      "Lo mismo"
+      "Se cree más acertado de lo que es, aunque haya ganado",
+      "Su método es malo, porque pierde más veces que gana",
+      "Acierta casi siempre, porque el total sale en positivo",
+      "Su memoria no falla: el dinero le da la razón al final"
     ],
-    "correcta": 1,
-    "explicacion": "Un 45 % más, y operar les restó 2,65 puntos de rentabilidad neta al año frente a 1,72 en ellas."
+    "correcta": 0,
+    "explicacion": "Acierta el 44 %, lejos de «casi siempre»: ahí está el exceso de confianza. Que el total sea positivo es otra cosa, porque se puede ganar acertando menos de la mitad."
   },
   {
-    "clave": "pt-m3-02",
+    "clave": "pt2-m3-02",
     "leccion": "exceso-de-confianza-e-ilusion-de-control",
-    "enunciado": "¿Por qué Barber y Odean usaron el sexo de los inversores en su estudio de 2001?",
+    "tipo": "aplicar",
+    "enunciado": "¿Cuál de estas decisiones pone el esfuerzo en algo que de verdad depende de quien opera?",
     "opciones": [
-      "Porque querían demostrar que las mujeres invierten mejor por naturaleza",
-      "Por casualidad",
-      "Porque el broker solo tenía clientes de un sexo",
-      "Como aproximación al exceso de confianza, que la psicología encuentra mayor en los hombres en temas financieros"
+      "Vigilar cada minuto para que no se le escape",
+      "Fijar antes de entrar cuánto dinero arriesga",
+      "Repetir los mismos gestos que en su mejor día",
+      "Concentrarse en que esta vez el precio suba"
+    ],
+    "correcta": 1,
+    "explicacion": "Cuánto se arriesga se decide antes y se cumple. Vigilar, repetir gestos o desear una subida dan sensación de mando, pero no mueven el precio."
+  },
+  {
+    "clave": "pt2-m3-03",
+    "leccion": "exceso-de-confianza-e-ilusion-de-control",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué comparó el estudio de Barber y Odean de 2001 a hombres y mujeres?",
+    "opciones": [
+      "Porque preguntó a cada inversor cuánto confiaba en su propio criterio",
+      "Para comprobar qué sexo elegía las acciones con más rentabilidad",
+      "Como aproximación a la confianza, que el estudio no midió directamente",
+      "Porque los datos del bróker solo permitían separar por sexo y edad"
+    ],
+    "correcta": 2,
+    "explicacion": "Otros estudios encontraban más exceso de confianza en los hombres en asuntos de dinero. El sexo hizo de aproximación: el resultado encaja con la idea, pero no la prueba en cada persona."
+  },
+  {
+    "clave": "pt2-m3-04",
+    "leccion": "exceso-de-confianza-e-ilusion-de-control",
+    "tipo": "aplicar",
+    "enunciado": "«El precio cerrará el mes en 71.500, puedes darlo por hecho». ¿Qué forma de exceso de confianza se ve aquí?",
+    "opciones": [
+      "Ilusión de controlar el resultado",
+      "Creerse mejor que los demás traders",
+      "Seguridad normal en un buen análisis",
+      "Creerse más preciso de lo que se es"
     ],
     "correcta": 3,
-    "explicacion": "El mensaje no es que un sexo invierta mejor: quien más confía en su criterio más opera, y más paga por ello."
+    "explicacion": "Da un número exacto y sin margen para algo que puede acabar en muchos sitios. No dice que él influya en el precio ni se compara con otros."
   },
   {
-    "clave": "pt-m3-03",
+    "clave": "pt2-m3-05",
     "leccion": "exceso-de-confianza-e-ilusion-de-control",
-    "enunciado": "¿Qué encontraron Fenton-O'Creevy y sus colegas en 107 traders profesionales de Londres?",
+    "tipo": "caso",
+    "enunciado": "Una empresa ve que sus traders con más ilusión de control rinden peor, y quiere darles un curso para que ganen más. ¿Qué debería tener en cuenta, según lo visto con los 107 traders?",
     "opciones": [
-      "Que la ilusión de control mejoraba los resultados",
-      "Que ningún profesional tenía ilusión de control",
-      "Que los traders con más ilusión de control rendían peor y gestionaban peor el riesgo",
-      "Que la ilusión de control solo afecta a principiantes"
-    ],
-    "correcta": 2,
-    "explicacion": "Ganaban menos y sus responsables los valoraban peor en gestión del riesgo, análisis y contribución a los beneficios."
-  },
-  {
-    "clave": "pt-m3-04",
-    "leccion": "exceso-de-confianza-e-ilusion-de-control",
-    "enunciado": "Pones el stop pegadísimo al precio porque «seguro que no baja de ahí». ¿Qué forma de exceso de confianza es?",
-    "opciones": [
-      "Ilusión de control",
-      "Exceso de precisión",
-      "Sobrestimación",
-      "Ninguna"
-    ],
-    "correcta": 1,
-    "explicacion": "Estar demasiado seguro de una previsión y no dejar margen para el error es exceso de precisión."
-  },
-  {
-    "clave": "pt-m3-05",
-    "leccion": "exceso-de-confianza-e-ilusion-de-control",
-    "enunciado": "¿Cuál es el antídoto práctico que propone el curso contra el exceso de confianza?",
-    "opciones": [
-      "Registrar todas las operaciones y mirar los números con una muestra grande",
-      "Repetirse frases de humildad cada mañana",
-      "Operar solo con dinero ganado",
-      "Seguir a traders más humildes en redes"
+      "Que las dos cosas van juntas, pero no se sabe cuál causa la otra",
+      "Que la ilusión de control solo se da en los principiantes",
+      "Que en ese estudio quienes más controlaban ganaban más",
+      "Que está probado que quitar la ilusión sube el resultado"
     ],
     "correcta": 0,
-    "explicacion": "La memoria guarda los aciertos y olvida los fallos. El Diario no olvida las perdedoras."
+    "explicacion": "Los autores avisan de que quizá rendir mal empuje a imaginar control. Es una relación entre dos cosas, medida además en una época de subidas."
   },
   {
-    "clave": "pt-m3-06",
+    "clave": "pt2-m3-06",
     "leccion": "el-sesgo-de-confirmacion",
-    "enunciado": "¿Cómo define Nickerson (1998) el sesgo de confirmación?",
+    "tipo": "caso",
+    "enunciado": "Elena cree que su método funciona mejor los lunes. Para comprobarlo repasa solo los lunes en que ganó, y encuentra nueve. ¿Qué le falta mirar?",
     "opciones": [
-      "Confirmar las órdenes dos veces antes de enviarlas",
-      "Esperar a que el mercado confirme una tendencia",
-      "Buscar o interpretar las pruebas de forma parcial a favor de lo que ya creemos",
-      "Pedir confirmación a otros traders"
+      "Más lunes ganados, hasta reunir un número redondo como veinte",
+      "Los lunes que perdió, y también cómo le fue el resto de los días",
+      "Si otros traders han notado también que el lunes se les da bien",
+      "A qué hora ganó esos nueve lunes, para afinar más su método"
+    ],
+    "correcta": 1,
+    "explicacion": "Solo ha buscado casos a favor, que habrían aparecido aunque el lunes fuera un día cualquiera. Los que pueden quitarle la razón son los lunes perdidos y los demás días."
+  },
+  {
+    "clave": "pt2-m3-07",
+    "leccion": "el-sesgo-de-confirmacion",
+    "tipo": "aplicar",
+    "enunciado": "¿Cuál de estas condiciones de invalidez puede comprobar otra persona sin preguntarte nada?",
+    "opciones": [
+      "«Si la subida empieza a perder fuerza»",
+      "«Si deja de convencerme la operación»",
+      "«Si cierra el día por debajo de 58.000»",
+      "«Si salen demasiadas noticias malas»"
     ],
     "correcta": 2,
-    "explicacion": "Es la tendencia a buscar, interpretar y recordar la información que favorece nuestras creencias o la hipótesis que tenemos entre manos."
+    "explicacion": "Tiene un nivel y un momento. «Perder fuerza», «convencer» y «demasiadas» se interpretan, y con dinero dentro se interpretan siempre a favor de quedarse."
   },
   {
-    "clave": "pt-m3-07",
+    "clave": "pt2-m3-08",
     "leccion": "el-sesgo-de-confirmacion",
-    "enunciado": "En el experimento 2-4-6 de Wason, ¿qué serie habría aportado más información para descubrir la regla?",
+    "tipo": "caso",
+    "enunciado": "Iván tiene una operación abierta en contra. Lee ocho análisis: tres dicen que caerá y los llama «miedo», cinco dicen que subirá y los guarda. Aleja el stop. ¿Para qué le ha servido leer?",
     "opciones": [
-      "8-10-12",
-      "20-22-24",
-      "1-7-30",
-      "4-6-8"
-    ],
-    "correcta": 2,
-    "explicacion": "La regla era «números en orden creciente». Solo una serie que rompe tu hipótesis puede decirte que te equivocas."
-  },
-  {
-    "clave": "pt-m3-08",
-    "leccion": "el-sesgo-de-confirmacion",
-    "enunciado": "¿En qué momento hace más daño el sesgo de confirmación al operar?",
-    "opciones": [
-      "Antes de elegir qué mercado seguir",
-      "Al calcular los impuestos",
-      "Al cerrar la plataforma",
-      "Con la operación ya abierta, sobre todo cuando va en contra"
+      "Para decidir con la opinión de la mayoría, que eran cinco de ocho",
+      "Para tener más información y ajustar mejor el lugar de su stop",
+      "Para descubrir que su primer stop estaba demasiado cerca del precio",
+      "Para darse permiso y no cerrar en el precio donde lo había decidido"
     ],
     "correcta": 3,
-    "explicacion": "Con dinero en juego, la búsqueda de información deja de servir para decidir y pasa a justificar no cerrar."
+    "explicacion": "No contó cinco contra tres: descartó los que le estorbaban. La lectura llegó después de querer quedarse, y el stop se movió para no aceptar la pérdida."
   },
   {
-    "clave": "pt-m3-09",
+    "clave": "pt2-m3-09",
     "leccion": "el-sesgo-de-confirmacion",
-    "enunciado": "¿Qué técnica propone el curso contra el sesgo de confirmación?",
+    "tipo": "recordar",
+    "enunciado": "¿En qué consiste el sesgo de confirmación?",
     "opciones": [
-      "Leer más análisis antes de cada operación",
-      "Escribir antes de entrar la condición de invalidez y el mejor argumento en contra",
-      "Seguir solo a analistas que coincidan contigo",
-      "Cerrar todas las operaciones en tablas"
-    ],
-    "correcta": 1,
-    "explicacion": "Si solo lees lo que te da la razón, más información aumenta la seguridad sin mejorar la decisión."
-  },
-  {
-    "clave": "pt-m3-10",
-    "leccion": "el-anclaje",
-    "enunciado": "En el experimento de la rueda de Tversky y Kahneman (1974), ¿qué pasó con las estimaciones de los participantes?",
-    "opciones": [
-      "Quienes vieron un número alto dieron estimaciones más altas, aunque sabían que era aleatorio",
-      "No cambiaron con el número de la rueda",
-      "Todos acertaron la respuesta",
-      "Quienes vieron un número alto dieron estimaciones más bajas"
+      "En buscar y leer las pruebas a favor de lo que ya se cree",
+      "En esperar a que el precio confirme una señal antes de entrar",
+      "En cambiar de opinión cada vez que aparece un dato nuevo",
+      "En pedir a otra persona que revise la idea antes de actuar"
     ],
     "correcta": 0,
-    "explicacion": "Con un 10 en la rueda, la mediana fue 25 %; con un 65, 45 %. Un número aleatorio movió las estimaciones veinte puntos."
+    "explicacion": "Es la definición que se usa en el curso, tomada de la revisión de Nickerson. No es mentir: el fallo está en qué se pregunta y en cómo se lee la respuesta."
   },
   {
-    "clave": "pt-m3-11",
-    "leccion": "el-anclaje",
-    "enunciado": "¿Cuál de estas es el ancla más cara para un trader, según el curso?",
+    "clave": "pt2-m3-10",
+    "leccion": "el-sesgo-de-confirmacion",
+    "tipo": "aplicar",
+    "enunciado": "Crees que una moneda va a subir y dispones de cinco minutos para informarte. ¿Qué búsqueda te enseña más?",
     "opciones": [
-      "El volumen de la sesión",
-      "Su propio precio de entrada",
-      "La hora de apertura",
-      "El número de operaciones del día"
+      "«Previsión de subida de esta moneda para este mes»",
+      "«Razones por las que esta moneda puede caer»",
+      "«Cuánto puede llegar a valer esta moneda en un año»",
+      "«Expertos que están comprando ahora esta moneda»"
     ],
     "correcta": 1,
-    "explicacion": "«Vendo cuando vuelva a lo que pagué.» Al mercado le da igual tu precio de compra: ese número solo existe para ti."
+    "explicacion": "Las otras tres devolverán síes, y tu idea ya los tenía. Solo la contraria puede enseñarte algo que no habías visto."
   },
   {
-    "clave": "pt-m3-12",
+    "clave": "pt2-m3-11",
     "leccion": "el-anclaje",
-    "enunciado": "¿Qué pregunta propone el curso para desmontar el anclaje al precio de entrada?",
+    "tipo": "aplicar",
+    "enunciado": "Una moneda cae de 20 € a 10 €, y Clara la compra «porque ya ha caído la mitad». Después vuelve a caer la mitad. ¿A cuánto está y qué enseña?",
     "opciones": [
-      "Si hoy no tuviera esta posición, ¿la abriría a este precio y con este tamaño?",
-      "¿Qué opina la mayoría?",
-      "¿Cuánto llevo perdido?",
-      "¿Cuándo volverá a mi precio?"
+      "A 0 €: dos caídas de la mitad se llevan todo el precio",
+      "A 5 €: ahora sí está barata, porque valía cuatro veces más",
+      "A 5 €: haber caído ya mucho no impide que siga cayendo",
+      "A 10 €: la segunda caída ya estaba contada en el precio"
+    ],
+    "correcta": 2,
+    "explicacion": "La mitad de 10 es 5. El récord no pone un suelo, y decir que ahora sí está barata es agarrarse otra vez a los 20 €."
+  },
+  {
+    "clave": "pt2-m3-12",
+    "leccion": "el-anclaje",
+    "tipo": "caso",
+    "enunciado": "Raúl escribió en su plan: «Vendo en 3.150 €, que es lo que pagué más las comisiones». El precio está en 2.700 €. ¿Qué le pasa a esa salida?",
+    "opciones": [
+      "Nada: si está escrita en el plan, es un nivel con razón",
+      "Que le falta margen: debería añadir un pequeño beneficio",
+      "Que no es un número redondo, y por eso no se cumplirá",
+      "Que es un ancla: solo tiene sentido para quien pagó eso"
+    ],
+    "correcta": 3,
+    "explicacion": "El plan ayuda a cumplir lo decidido, pero no mejora la razón. Quien hubiera comprado otro día pondría otro número."
+  },
+  {
+    "clave": "pt2-m3-13",
+    "leccion": "el-anclaje",
+    "tipo": "aplicar",
+    "enunciado": "¿Qué frase justifica un nivel de precio sin apoyarse en un ancla?",
+    "opciones": [
+      "«Las tres últimas veces que llegó aquí, rebotó»",
+      "«Desde aquí solo me falta un poco para recuperar»",
+      "«Está a la mitad del precio más alto que ha tenido»",
+      "«El primer analista que leí hablaba de este precio»"
     ],
     "correcta": 0,
-    "explicacion": "Si la respuesta es no, lo único que te mantiene dentro es un coste hundido."
+    "explicacion": "Se apoya en cómo se ha movido el precio ahí, y cualquiera puede comprobarlo. Las otras dependen de tu compra, de un récord o de la primera cifra que oíste."
   },
   {
-    "clave": "pt-m3-13",
+    "clave": "pt2-m3-14",
     "leccion": "el-anclaje",
-    "enunciado": "¿Qué diferencia un soporte de un ancla?",
+    "tipo": "caso",
+    "enunciado": "Sonia tiene una operación con su stop y su objetivo bien decididos. El precio está entre los dos. Cada rato se pregunta si volvería a entrar ahora, y está a punto de cerrar. ¿Qué le conviene?",
     "opciones": [
-      "Ninguna, son lo mismo",
-      "El soporte se justifica por cómo se ha comportado el precio; el ancla, solo por lo que significa para ti",
-      "El ancla siempre está en un número redondo",
-      "El soporte solo existe en cripto"
+      "Cerrar, porque dudar demuestra que ya no la abriría hoy",
+      "Dejar que decida su plan, que para eso lo hizo antes",
+      "Subir el objetivo, para que la espera le salga a cuenta",
+      "Quitar el stop, y así no tendrá que estar decidiendo"
     ],
     "correcta": 1,
-    "explicacion": "La prueba: ¿podrías explicar el nivel a alguien que no sabe a qué precio compraste?"
+    "explicacion": "La pregunta «¿lo compraría hoy?» es para cuando no había plan o te lo has saltado. Con la operación dentro de su plan, repetirla lleva a cerrar antes de tiempo."
   },
   {
-    "clave": "pt-m3-14",
+    "clave": "pt2-m3-15",
+    "leccion": "el-anclaje",
+    "tipo": "recordar",
+    "enunciado": "En el experimento de la ruleta de Tversky y Kahneman, ¿qué hizo el número que salía?",
+    "opciones": [
+      "Ayudó a acertar a quienes les salía un número cercano al real",
+      "Solo influyó en quienes contestaban sin que se les pagara",
+      "Arrastró hacia él las respuestas, aunque no tenía relación",
+      "No influyó, porque todos vieron que lo daba una ruleta"
+    ],
+    "correcta": 2,
+    "explicacion": "Con un 10, la respuesta central fue 25 %; con un 65, 45 %. Pagar por acertar no quitó el efecto."
+  },
+  {
+    "clave": "pt2-m3-16",
     "leccion": "redes-finfluencers-y-copy-trading",
-    "enunciado": "¿Qué advirtieron en 2022 las autoridades europeas de supervisión (EBA, ESMA y EIOPA) sobre los criptoactivos?",
+    "tipo": "aplicar",
+    "enunciado": "Todas las cuentas de una lista operan a cara o cruz. ¿Cuántas hacen falta para que, de media, una haya ganado las 6 primeras operaciones?",
     "opciones": [
-      "Que existe una posibilidad muy real de perder todo lo invertido y que hay que vigilar la publicidad engañosa en redes",
-      "Que son una inversión segura a largo plazo",
-      "Que solo deben comprarse con tarjeta",
-      "Que están garantizados por los bancos centrales"
+      "Unas 12",
+      "Unas 36",
+      "Solo 6",
+      "Unas 64"
     ],
-    "correcta": 0,
-    "explicacion": "La advertencia conjunta hablaba de activos muy arriesgados y especulativos, de la posibilidad de perderlo todo y de la publicidad engañosa, también de influencers."
+    "correcta": 3,
+    "explicacion": "Cada operación deja a la mitad: 64, 32, 16, 8, 4, 2 y 1. Con solo 64 cuentas ya cabe esperar una racha perfecta de seis sin que nadie sepa nada."
   },
   {
-    "clave": "pt-m3-15",
+    "clave": "pt2-m3-17",
     "leccion": "redes-finfluencers-y-copy-trading",
-    "enunciado": "¿Cuál es el problema psicológico de fondo del copy trading, según el curso?",
+    "tipo": "caso",
+    "enunciado": "Un vídeo recomienda una moneda. Quien lo presenta explica bien el proyecto y dice que él ya la tiene. ¿Qué pregunta del filtro abre ese último dato?",
     "opciones": [
-      "Que copias las entradas, pero no el capital, la tolerancia ni la forma de aguantar una caída de quien opera",
-      "Que las comisiones son altas",
-      "Que es ilegal en Europa",
-      "Que siempre pierde"
+      "Qué gana él si la gente compra la moneda después de verlo",
+      "Si la compró a un precio más bajo que el que hay ahora mismo",
+      "Cuántos seguidores tiene y si los ha ganado hace poco",
+      "Si la moneda está todavía lejos de su máximo histórico"
     ],
     "correcta": 0,
-    "explicacion": "Además, los perfiles que ves arriba del ranking son los que han tenido una buena racha. Muchos abandonan en mitad de un drawdown."
+    "explicacion": "Si ya la tiene, le conviene que otros compren. No prueba que mienta: dice que su consejo no es desinteresado, y toca buscar el argumento en contra."
+  },
+  {
+    "clave": "pt2-m3-18",
+    "leccion": "redes-finfluencers-y-copy-trading",
+    "tipo": "caso",
+    "enunciado": "Una idea de tu grupo pasa hoy tu filtro: tiene su salida, conoces la pega principal, sabes de dónde viene y qué gana quien la cuenta. ¿Qué haces?",
+    "opciones": [
+      "Entrar ya, porque una idea que pasa el filtro no suele durar",
+      "Esperar a mañana, pasarle mi lista y arriesgar lo de siempre",
+      "Entrar con más dinero del habitual, porque está muy comprobada",
+      "Dejarla pasar, porque lo que viene de un grupo nunca es bueno"
+    ],
+    "correcta": 1,
+    "explicacion": "El filtro quita las malas ideas; no convierte una en operación tuya. Si viene de un grupo, espera al día siguiente. Después falta la lista, que comprueba si cumple tu método, y el riesgo no sube."
+  },
+  {
+    "clave": "pt2-m3-19",
+    "leccion": "redes-finfluencers-y-copy-trading",
+    "tipo": "recordar",
+    "enunciado": "En el caso de Terra, ¿qué anunciaba el tuit de su fundador que recoge el juez?",
+    "opciones": [
+      "Que UST estaba respaldada por dólares guardados en un banco",
+      "Que LUNA multiplicaría su precio por veinte antes de un año",
+      "Un objetivo de interés fijo del 20 % por depositar UST",
+      "Que la empresa devolvería el dinero si UST perdía el dólar"
+    ],
+    "correcta": 2,
+    "explicacion": "El tuit hablaba de un 20 % fijo en Anchor, el servicio donde se depositaba UST. Un interés fijo y tan alto pedía una pregunta: de dónde sale."
+  },
+  {
+    "clave": "pt2-m3-20",
+    "leccion": "redes-finfluencers-y-copy-trading",
+    "tipo": "aplicar",
+    "enunciado": "Quieres copiar a un trader y solo puedes pedirle una cosa. ¿Cuál dice más sobre si su resultado es algo más que una buena racha?",
+    "opciones": [
+      "Su porcentaje de aciertos en el último mes",
+      "Sus diez mejores operaciones, con hora y precio",
+      "Cuánta gente lleva más de un año copiándole",
+      "Todas sus operaciones, desde la primera"
+    ],
+    "correcta": 3,
+    "explicacion": "El acierto de un mes son pocas operaciones y no dice cuánto pierde cuando falla. Las diez mejores vienen ya elegidas, y que lo copien muchos mide su fama. El historial entero es lo único que incluye lo que salió mal."
   }
 ]

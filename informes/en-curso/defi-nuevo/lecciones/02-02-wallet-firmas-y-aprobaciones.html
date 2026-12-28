@@ -1,0 +1,158 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>En DeFi no hay usuario ni contraseña: hay firmas, y tu wallet te enseña cada una en una ventana antes de aceptarla. Se firman cuatro cosas distintas, y solo una termina en el momento. Las otras pueden dejar una puerta abierta a tu dinero durante años. Aquí aprendes a leer esa ventana línea a línea, a dar permiso solo por lo que vas a usar y a retirarlo sin caer en una página falsa.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "de-la-plataforma-al-contrato",
+  "enunciado": "Damián lee en la documentación de un protocolo: «tres auditorías; contratos actualizables con la clave del fundador, sin plazo de espera». ¿Qué pesa más?",
+  "opciones": [
+    "Las tres auditorías, porque alguien ha revisado el programa entero",
+    "Nada todavía: hasta saber cuánto paga no se puede valorar",
+    "Que sea actualizable, porque así los fallos se arreglan enseguida",
+    "La clave única: quien la tenga puede cambiar el programa auditado"
+  ],
+  "correcta": 3,
+  "explicacion": "Una auditoría revisa el programa de un día concreto. Si una sola clave puede cambiarlo al momento, lo que se auditó puede no ser lo que funciona mañana. En este curso es una señal que para."
+}
+</script></div>
+
+<h2>La ventana que aceptó su compañero</h2>
+
+<p>El compañero de Marina sí depositó en Almenara, el protocolo inventado de este curso. Le enseña la ventana que le abrió su <a href="/glosario/wallet">wallet</a> aquel día. «Le das a confirmar y ya está», le dice. Marina la lee entera, que es lo que él no hizo.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Lo que pone</th><th>Qué es</th><th>Qué comprueba Marina</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>app.almenara.ejemplo</td><td>La página que lo pide</td><td>Que sea la oficial, letra a letra</td></tr>
+    <tr><td>Red: Arbitrum</td><td>Dónde ocurre</td><td>Que sea la red que pensaba usar</td></tr>
+    <tr><td>Permiso de gasto</td><td>El tipo de petición</td><td>No es el depósito: es dejar que otro mueva su dinero</td></tr>
+    <tr><td>Token: USDC</td><td>Sobre qué moneda</td><td>Solo afecta a esa, no a las demás</td></tr>
+    <tr><td>Para: 0x7A3f…91Bc</td><td>El contrato que podrá moverla</td><td>Que coincida, entera, con la que publica la documentación</td></tr>
+    <tr><td>Cantidad: ilimitada</td><td>Hasta cuánto</td><td>Quería depositar una parte y ha abierto la puerta a todos sus USDC</td></tr>
+  </tbody>
+</table>
+
+<p>Es un ejemplo con los rótulos en español. Cada wallet usa los suyos, y en inglés verás «spending cap» o «approve» donde aquí pone permiso. <strong>Las seis líneas son siempre las mismas: quién, dónde, qué tipo, qué moneda, para quién y cuánto.</strong> Si falta alguna o no la entiendes, se cierra la ventana. Cerrarla no cuesta nada.</p>
+
+<h2>Cuatro cosas distintas que se firman</h2>
+
+<p>Antes de firmar hay un paso que no lo es: conectar. Al conectar, la página ve tu dirección pública y su saldo, que ya eran públicos. No puede mover nada. Lo que mueve dinero viene después, y puede ser una de estas cuatro cosas.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Qué firmas</th><th>Qué autorizas</th><th>Cuándo termina</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Transacción</td><td>Una acción: enviar, cambiar, depositar</td><td>Al hacerse</td></tr>
+    <tr><td>Permiso, o <a href="/glosario/aprobacion-de-token">aprobación</a></td><td>Que un contrato mueva una moneda tuya, hasta una cantidad</td><td>Cuando se gasta esa cantidad o lo retiras</td></tr>
+    <tr><td>Firma de mensaje</td><td>A veces, solo demostrar que la wallet es tuya. A veces, un permiso como el anterior</td><td>Si vale como permiso, igual que él</td></tr>
+    <tr><td>Delegación de la cuenta</td><td>Que un programa actúe en nombre de tu cuenta entera</td><td>Cuando la cambias o la quitas</td></tr>
+  </tbody>
+</table>
+
+<p>Las dos primeras pagan comisión a la red. La firma de mensaje es gratis, y por eso parece un trámite. No lo es: hay un tipo, llamado «permit», que concede un permiso con solo firmarlo. El mayor robo con firmas de 2025, de 6,5 millones de dólares, se hizo así, según la firma de seguridad Scam Sniffer.</p>
+
+<p>La cuarta es la más amplia. Existe desde 2025, se conoce como EIP-7702 y algunas wallets la usan para funciones cómodas, como juntar varias operaciones en una. Un permiso alcanza a una moneda; una delegación a un programa malicioso puede alcanzar a todo lo que hay en la cuenta. Si la quieres, se activa desde tu wallet. Si te la propone una página, recházala: la propia norma técnica dice que las páginas no deben pedirla.</p>
+
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "titulo": "¿Qué está firmando Damián?",
+  "instrucciones": "Lleva cada ventana a su tipo.",
+  "grupos": [
+    { "id": "trans", "nombre": "Transacción" },
+    { "id": "permiso", "nombre": "Permiso" },
+    { "id": "mensaje", "nombre": "Mensaje sin más" },
+    { "id": "delega", "nombre": "Delegación" }
+  ],
+  "elementos": [
+    { "texto": "«Enviar 40 USDC a 0x51…c2. Comisión: 0,02 $»", "grupo": "trans", "explicacion": "Salen 40 USDC una vez y no queda nada abierto." },
+    { "texto": "«El contrato 0x9d…07 podrá gastar hasta 300 USDC»", "grupo": "permiso", "explicacion": "Hoy no sale nada, pero ese contrato podrá mover hasta 300 USDC." },
+    { "texto": "«Firma gratuita. Permit: gastador 0xe4…1a, USDC, cantidad máxima»", "grupo": "permiso", "explicacion": "Es una firma de mensaje que vale como permiso. Que sea gratis no la hace inofensiva." },
+    { "texto": "«Firma para demostrar que esta dirección es tuya. No autoriza ningún gasto»", "grupo": "mensaje", "explicacion": "Sirve para identificarte. Se reconoce porque no nombra moneda, cantidad ni gastador." },
+    { "texto": "«Tu cuenta pasará a ejecutar el código de 0x77…b9»", "grupo": "delega", "explicacion": "Pone la cuenta entera en manos de un programa. Si lo pide una página, se rechaza." }
+  ]
+}
+</script></div>
+
+<h2>Lo que cuesta un «ilimitado»</h2>
+
+<p>Damián cambia 300 USDC en un protocolo y da permiso. Un año después guarda 2.500 USDC en esa misma wallet, y ese día alguien encuentra un fallo en aquel contrato. Lo que pierde depende de lo que puso en una línea.</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Puso 300</p>
+    <p class="prose-vs-sub">El importe exacto</p>
+    <ul>
+      <li data-tono="favor">El permiso se gastó con el cambio</li>
+      <li data-tono="favor">Pierde 0 de sus 2.500</li>
+      <li data-tono="contra">Cada operación nueva pide otro permiso y otra comisión</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Dejó «ilimitado»</p>
+    <p class="prose-vs-sub">Lo que venía puesto</p>
+    <ul>
+      <li data-tono="favor">No vuelve a dar permiso</li>
+      <li data-tono="contra">El permiso sigue abierto un año después</li>
+      <li data-tono="contra">Puede perder los 2.500 sin firmar nada más</li>
+    </ul>
+  </div>
+</div>
+
+<p>Ha pasado. El 25 de enero de 2026, alguien aprovechó un fallo en los contratos de SwapNet contra 20 usuarios que les habían dado permiso directo, tras desactivar la opción de permiso de un solo uso. Perdieron 13,43 millones de dólares, y 13,34 eran de una sola, según contó The Block. <strong>El importe exacto limita lo que hay en tu wallet, no lo que ya has depositado dentro:</strong> eso sigue dependiendo del contrato.</p>
+
+<h2>Retirar un permiso sin caer en la trampa</h2>
+
+<p>Quien tiene miedo de un permiso busca «quitar permisos wallet» y pulsa lo primero que sale. Es el momento perfecto para una página falsa: promete retirar un permiso y te hace firmar otro. Por eso el primer paso es cómo llegas.</p>
+
+<ol class="prose-pasos">
+  <li><strong>Escribe tú la dirección.</strong> Para la red Ethereum, etherscan.io/tokenapprovalchecker, la página de su <a href="/glosario/explorador-de-bloques">explorador de bloques</a>. Nunca desde un buscador, un anuncio ni un mensaje. Guárdala en favoritos.</li>
+  <li><strong>Mira sin conectar.</strong> Pega tu dirección pública y lee la lista: qué moneda, a favor de quién y hasta cuánto.</li>
+  <li><strong>Conecta solo para retirar,</strong> y vuelve a leer la ventana. Retirar es dar el mismo permiso con cantidad cero: misma moneda, mismo contrato, un 0. Si pone otra cosa, cierra.</li>
+  <li><strong>Comprueba</strong> que ha desaparecido de la lista. La operación paga comisión.</li>
+</ol>
+
+<p>Tiene límites. Esa página solo mira Ethereum; cada red tiene su explorador. Un permiso firmado como mensaje no aparece hasta que alguien lo usa. Y retirarlo no devuelve lo que ya se han llevado.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> firmar porque es gratis, o creer que «desconectar» anula los permisos. En 2025, las páginas falsas que piden firmas robaron 83,85 millones de dólares a 106.106 víctimas, según Scam Sniffer: unos 790 dólares cada una, de media. Y si algo te pide la <a href="/glosario/seed-phrase">frase semilla</a>, no es una firma: es un robo.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: firma, cambia o cierra</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> la tabla de las seis líneas. No hace falta wallet. Imagina que quieres depositar 50 USDC en Almenara y que la documentación da como contrato 0x7A3f…91Bc.</p>
+<ul>
+  <li><strong>Ventana A.</strong> app.almenara.ejemplo · Arbitrum · Permiso de gasto · USDC · para 0x7A3f…91Bc · cantidad ilimitada.</li>
+  <li><strong>Ventana B.</strong> app.almenara.ejemplo · Arbitrum · Transacción: depositar 50 USDC · en 0x7A3f…91Bc.</li>
+  <li><strong>Ventana C.</strong> almenara-premios.ejemplo · Arbitrum · Firma gratuita, «permit» · USDC · para 0x19bE…44d0 · cantidad máxima.</li>
+</ul>
+<ol class="prose-pasos">
+  <li><strong>Lee cada ventana</strong> línea a línea y decide: firmar, cambiar algo o cerrar.</li>
+  <li><strong>Señala la línea</strong> que te ha hecho decidir.</li>
+  <li><strong>Compara con Marina.</strong> A: cambiar «ilimitada» por 50. B: cuadra con lo que se ha pedido. C: cerrar, porque fallan tres líneas: la página, el contrato y la cantidad.</li>
+  <li><strong>Escribe en tu navegador</strong> la dirección de la página de permisos y guárdala en favoritos. No conectes nada.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> una forma de leer cualquier ventana y un favorito que no depende de un buscador. Ha salido bien si en la C has visto las tres líneas. Que la B cuadre no significa que convenga depositar: Marina no lo hace, porque en Almenara manda una sola clave.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Damián quiere retirar un permiso de USDC. En la herramienta pulsa «retirar» y la wallet le enseña: «Permiso de gasto · USDC · para 0xc8…5f · cantidad 999.999.999». ¿Qué hace?",
+  "opciones": [
+    "Cierra: para retirar, la cantidad tiene que ser cero",
+    "Firma: retirar un permiso también se muestra como un permiso",
+    "Cambia la cantidad por la que tiene hoy en la wallet y firma",
+    "Desconecta la wallet, que anula los permisos que tenga abiertos"
+  ],
+  "correcta": 0,
+  "explicacion": "Es verdad que retirar aparece como un permiso de gasto, y ahí está el engaño: uno de verdad pone un cero. Con otra cantidad está abriendo una puerta nueva. Lo más probable es que haya llegado a una copia."
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> se firman cuatro cosas: una transacción, un permiso, un mensaje que puede valer como permiso y una delegación de la cuenta. Lee seis líneas antes de aceptar, pon la cantidad exacta y cierra si algo no cuadra. A la página para retirar permisos se llega escribiendo su dirección, y retirar siempre es poner un cero.</div>
+</div>

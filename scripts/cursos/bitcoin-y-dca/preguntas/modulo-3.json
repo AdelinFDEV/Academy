@@ -1,197 +1,282 @@
 [
   {
-    "clave": "bd-m3-01",
+    "clave": "bd2-m3-01",
     "leccion": "que-es-el-dca-y-como-funciona",
-    "enunciado": "¿En qué consiste el DCA?",
+    "tipo": "recordar",
+    "enunciado": "En un DCA, ¿qué se mantiene igual de una compra a la siguiente?",
     "opciones": [
-      "En aportar la misma cantidad en euros cada cierto tiempo, sin mirar el precio",
-      "En invertir todo el primer día y esperar",
-      "En comprar la misma cantidad de bitcoin cada mes",
-      "En comprar solo cuando el precio baja un 10 %"
+      "Los euros que pones",
+      "El bitcoin que recibes en cada compra",
+      "El precio al que compras",
+      "Tu precio medio de compra"
     ],
     "correcta": 0,
-    "explicacion": "Lo que se mantiene fijo es el importe en euros, no las unidades."
+    "explicacion": "Lo fijo son los euros y el calendario. El bitcoin recibido cambia con el precio, y el precio medio se mueve con cada compra."
   },
   {
-    "clave": "bd-m3-02",
+    "clave": "bd2-m3-02",
     "leccion": "que-es-el-dca-y-como-funciona",
-    "enunciado": "Aportas siempre 100 €. ¿Qué pasa con las unidades que compras cuando el precio baja?",
+    "tipo": "aplicar",
+    "enunciado": "Pones 120 € con bitcoin a 40.000 € y otros 120 € con bitcoin a 60.000 €. Sin comisiones, ¿cuál es tu precio medio?",
     "opciones": [
-      "Compras siempre las mismas",
-      "Compras más unidades con el mismo dinero",
-      "Compras menos unidades",
-      "No se ejecuta la compra"
-    ],
-    "correcta": 1,
-    "explicacion": "Por eso los meses baratos pesan más en tu precio medio, sin que tengas que decidirlo."
-  },
-  {
-    "clave": "bd-m3-03",
-    "leccion": "que-es-el-dca-y-como-funciona",
-    "enunciado": "Has invertido 600 € en total y tienes 0,02 BTC. ¿Cuál es tu precio medio de compra?",
-    "opciones": [
-      "3.000 €",
-      "12.000 €",
-      "30.000 €",
+      "50.000 €",
+      "40.000 €",
+      "48.000 €",
       "60.000 €"
     ],
     "correcta": 2,
-    "explicacion": "Total invertido entre total de bitcoin: 600 ÷ 0,02 = 30.000 €."
+    "explicacion": "Recibes 0,003 y 0,002 bitcoins: 0,005 en total. 240 ÷ 0,005 = 48.000 €. Los 50.000 € son la media de los precios, que no tiene en cuenta que compraste más en el día barato."
   },
   {
-    "clave": "bd-m3-04",
+    "clave": "bd2-m3-03",
     "leccion": "que-es-el-dca-y-como-funciona",
-    "enunciado": "Con aportaciones fijas en euros y un precio que varía, ¿cómo queda tu precio medio respecto a la media de los precios a los que compraste?",
+    "tipo": "aplicar",
+    "enunciado": "Pagas dos veces 200 €, y de cada pago 2 € son comisión. Compras a 49.500 € y a 39.600 €, y reúnes 0,009 bitcoins. ¿Cuál es tu precio medio con la comisión incluida?",
     "opciones": [
-      "Depende solo del último precio",
-      "Exactamente igual",
-      "Por encima, porque compras más en los meses caros",
-      "Por debajo, porque compras más unidades en los meses baratos"
+      "44.000 €",
+      "44.550 €",
+      "39.600 €",
+      "44.444 €"
     ],
     "correcta": 3,
-    "explicacion": "Los meses baratos pesan más. En el ejemplo de la lección: 30.000 € frente a 33.333 €."
+    "explicacion": "Has pagado 400 € en total: 400 ÷ 0,009 = 44.444 €. Los 44.000 € salen de olvidar los 4 € de comisión, y los 44.550 € son la media de los dos precios."
   },
   {
-    "clave": "bd-m3-05",
+    "clave": "bd2-m3-04",
     "leccion": "que-es-el-dca-y-como-funciona",
-    "enunciado": "¿Cuál es la principal ventaja del DCA según la lección?",
+    "tipo": "aplicar",
+    "enunciado": "Tu precio medio es de 52.000 € y hoy bitcoin está a 45.000 €. ¿Qué te dice eso?",
     "opciones": [
-      "Que elimina la decisión de cuándo entrar, que solemos tomar mal",
-      "Que garantiza una rentabilidad mayor",
-      "Que reduce las comisiones a cero",
-      "Que evita pagar impuestos"
-    ],
-    "correcta": 0,
-    "explicacion": "El instinto empuja a comprar con euforia y a parar con miedo. La regla fija lo impide."
-  },
-  {
-    "clave": "bd-m3-06",
-    "leccion": "dca-o-todo-de-golpe",
-    "enunciado": "Según el estudio de Vanguard de 2023, ¿cuántas veces invertir de golpe superó a repartir la compra en tres meses?",
-    "opciones": [
-      "El 95 % de las veces",
-      "El 68 % de las veces",
-      "Nunca",
-      "El 32 % de las veces"
+      "Que tu próxima compra subirá tu precio medio",
+      "Que lo tuyo vale hoy menos de lo que pagaste",
+      "Que hoy vas ganando, porque compras más barato",
+      "Que has comprado siempre por encima de 45.000 €"
     ],
     "correcta": 1,
-    "explicacion": "Con el índice MSCI World de 1976 a 2022, comparando el resultado a un año."
+    "explicacion": "El precio está por debajo de tu precio medio: vas perdiendo. Comprar a 45.000 € bajaría tu precio medio, y ese promedio no impide que alguna compra se hiciera más barata."
   },
   {
-    "clave": "bd-m3-07",
-    "leccion": "dca-o-todo-de-golpe",
-    "enunciado": "¿Por qué invertir de golpe gana la mayoría de las veces en ese estudio?",
+    "clave": "bd2-m3-05",
+    "leccion": "que-es-el-dca-y-como-funciona",
+    "tipo": "caso",
+    "enunciado": "Elena tiene 0,008 bitcoins, por los que pagó 400 €. Compra otros 100 € con bitcoin a 40.000 €, sin comisión. ¿Cuál es ahora su precio medio?",
     "opciones": [
-      "Porque el efectivo pierde valor cada día",
-      "Porque repartir tiene comisiones más altas",
-      "Porque el mercado sube más tiempo del que baja, y repartir deja dinero esperando fuera",
-      "Porque de golpe se compra siempre en el mínimo"
+      "Unos 47.600 €",
+      "45.000 €, a medio camino de los dos precios",
+      "Sigue en 50.000 €, porque ya estaba fijado",
+      "40.000 €"
+    ],
+    "correcta": 0,
+    "explicacion": "Con los 100 € recibe 0,0025 bitcoins. Ahora ha pagado 500 € y tiene 0,0105: 500 ÷ 0,0105 son unos 47.600 €. Los 45.000 € darían el mismo peso a 400 € que a 100 €."
+  },
+  {
+    "clave": "bd2-m3-06",
+    "leccion": "que-es-el-dca-y-como-funciona",
+    "tipo": "caso",
+    "enunciado": "Marcos pierde un 40 % y quiere meter hoy el doble de lo que lleva puesto «para bajar la media». ¿Qué consigue en realidad?",
+    "opciones": [
+      "Recupera lo perdido en cuanto se ejecuta la compra",
+      "Pierde menos euros si bitcoin sigue bajando",
+      "Baja su precio medio y tiene mucho más dinero en riesgo",
+      "Nada: el precio medio no cambia por comprar más"
     ],
     "correcta": 2,
-    "explicacion": "Estar fuera, aunque sea unos meses, cuesta la rentabilidad que no se obtiene."
+    "explicacion": "El precio medio baja, pero no es una ganancia. Si bitcoin sigue cayendo, perderá más euros que antes, porque tiene más dinero dentro."
   },
   {
-    "clave": "bd-m3-08",
-    "leccion": "dca-o-todo-de-golpe",
-    "enunciado": "En el 5 % de los peores casos del estudio, ¿qué estrategia perdió menos?",
+    "clave": "bd2-m3-07",
+    "leccion": "que-es-el-dca-y-como-funciona",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué, antes de comisiones, el precio medio de un DCA queda por debajo de la media de los precios?",
     "opciones": [
-      "Las dos perdieron exactamente lo mismo",
-      "Invertir de golpe",
-      "Ninguna tuvo pérdidas",
-      "Repartir la compra"
+      "Porque la plataforma mejora el precio a quien compra cada mes",
+      "Porque en los días baratos se recibe más bitcoin",
+      "Porque a la larga el precio de bitcoin acaba bajando",
+      "Porque se deja de comprar en los días más caros"
+    ],
+    "correcta": 1,
+    "explicacion": "Con los mismos euros se recibe más cuando está barato, y esas compras pesan más. Se compra también en los días caros: solo se recibe menos."
+  },
+  {
+    "clave": "bd2-m3-08",
+    "leccion": "dca-o-todo-de-golpe",
+    "tipo": "recordar",
+    "enunciado": "¿Qué comparó el estudio de Vanguard en el que de golpe ganó el 68 % de las veces?",
+    "opciones": [
+      "Una compra única de bitcoin frente a doce compras mensuales",
+      "Ahorrar de la nómina frente a no invertir nunca, en varios países",
+      "Comprar tras una caída frente a comprar en un máximo, en bolsa",
+      "Todo el primer día frente a tres partes mensuales, en la bolsa mundial"
     ],
     "correcta": 3,
-    "explicacion": "100.000 dólares acabaron en 82.947 de golpe y en 85.906 repartiendo. Promediar recorta los dos extremos."
+    "explicacion": "Era bolsa mundial, de 1976 a 2022, con el resultado al cabo de un año. Por eso sus cifras no se pueden copiar tal cual a bitcoin."
   },
   {
-    "clave": "bd-m3-09",
+    "clave": "bd2-m3-09",
     "leccion": "dca-o-todo-de-golpe",
-    "enunciado": "Ahorras 150 € al mes de tu nómina y los inviertes según los cobras. ¿Estás renunciando a rentabilidad por no invertir de golpe?",
+    "tipo": "aplicar",
+    "enunciado": "Un informe dice: «En el 5 % peor de los casos, 10.000 € se quedaron en 7.000 € o menos». ¿Cómo se lee?",
     "opciones": [
-      "No: no tienes una suma que repartir; inviertes cada cantidad en cuanto la tienes",
-      "Solo si el precio sube ese mes",
-      "Sí: deberías esperar a juntar un año entero",
-      "Sí: el estudio demuestra que es peor"
+      "Uno de cada veinte acabó con 7.000 € o con menos",
+      "Lo máximo que se podía perder eran 3.000 €",
+      "Uno de cada veinte acabó justo con 7.000 €",
+      "La pérdida media de todos los casos fue de 3.000 €"
     ],
     "correcta": 0,
-    "explicacion": "El estudio compara qué hacer con una suma ya disponible. Aportar de la nómina es lo más parecido a invertir de golpe."
+    "explicacion": "Los 7.000 € son la frontera de los peores resultados, no el fondo: dentro de ese 5 % hubo quien acabó con bastante menos."
   },
   {
-    "clave": "bd-m3-10",
+    "clave": "bd2-m3-10",
     "leccion": "dca-o-todo-de-golpe",
-    "enunciado": "¿Qué opción resultó peor en el estudio, frente a las otras dos?",
+    "tipo": "aplicar",
+    "enunciado": "Tienes 800 € y no hay comisiones. Bitcoin está a 32.000 € el primer mes, y después a 40.000, 50.000 y 40.000. Al final vale 48.000 €. ¿Qué habría dado más?",
     "opciones": [
-      "Las tres dieron lo mismo",
-      "Quedarse en efectivo sin invertir",
-      "Invertir de golpe",
-      "Repartir en tres meses"
+      "En cuatro partes: unos 970 €, frente a 800 € de golpe",
+      "De golpe: 1.200 €, frente a unos 970 € en cuatro partes",
+      "En cuatro partes: 1.200 €, frente a unos 970 € de golpe",
+      "Lo mismo de las dos formas: unos 1.200 €"
     ],
     "correcta": 1,
-    "explicacion": "Repartir superó al efectivo el 69 % de las veces e invertir de golpe, el 70 %."
+    "explicacion": "De golpe se compran 0,025 bitcoins, que valen 1.200 €. En partes de 200 € se reúnen 0,02025, unos 970 €. El precio no volvió a bajar de 32.000 €, y eso favorece a quien entró el primer día."
   },
   {
-    "clave": "bd-m3-11",
-    "leccion": "lo-que-el-dca-no-hace",
-    "enunciado": "Aportas cada mes mientras el precio cae un 80 % y no se recupera. ¿Qué ocurre?",
+    "clave": "bd2-m3-11",
+    "leccion": "dca-o-todo-de-golpe",
+    "tipo": "aplicar",
+    "enunciado": "Repartes 600 € en tres compras iguales, sin comisión, a 50.000, 40.000 y 25.000 €. Al final bitcoin vale 30.000 €. ¿Cuánto tienes?",
     "opciones": [
-      "No pierdes, porque el DCA protege de las caídas",
-      "Ganas, porque compraste barato",
-      "Pierdes dinero, aunque menos que si hubieras comprado todo al principio",
-      "Recuperas lo invertido automáticamente"
+      "360 €",
+      "470 €",
+      "510 €",
+      "600 €"
     ],
     "correcta": 2,
-    "explicacion": "En el ejemplo, 600 € quedaban en 295 € con DCA y en 120 € de golpe. Suaviza la caída; no la anula."
+    "explicacion": "Reúnes 0,004 + 0,005 + 0,008 = 0,017 bitcoins, que a 30.000 € son 510 €. Los 360 € son lo que tendrías comprando de golpe, y los 470 € salen de usar la media de los precios."
   },
   {
-    "clave": "bd-m3-12",
-    "leccion": "lo-que-el-dca-no-hace",
-    "enunciado": "¿Qué decide el DCA y qué no?",
+    "clave": "bd2-m3-12",
+    "leccion": "dca-o-todo-de-golpe",
+    "tipo": "caso",
+    "enunciado": "Marcos ahorra 60 € al mes y no tiene nada guardado para invertir. Lee que de golpe gana más veces. ¿Qué cambia eso para él?",
     "opciones": [
-      "Decide cuándo hay que vender",
-      "Decide qué parte de tu ahorro invertir",
-      "Decide qué activo es bueno",
-      "Decide el cuándo; no decide qué comprar ni cuánto de tu ahorro"
+      "Le conviene pedir un préstamo y comprar todo de una vez",
+      "Le conviene juntar durante dos años y comprar de golpe al final",
+      "Debería dejar de comprar, porque su método pierde más veces",
+      "Nada: él ya está comprando en cuanto tiene el dinero ahorrado"
     ],
     "correcta": 3,
-    "explicacion": "Es una forma de comprar, no un criterio para elegir. Aplicado a algo que acaba en cero, da cero."
+    "explicacion": "La comparación es para quien tiene ya la suma entera. Juntar dos años para comprar de golpe es tener el dinero esperando fuera, justo lo que restaba en el estudio."
   },
   {
-    "clave": "bd-m3-13",
-    "leccion": "lo-que-el-dca-no-hace",
-    "enunciado": "Una plataforma cobra 1 € fijo por operación. ¿Qué parte de una compra de 10 € se lleva?",
+    "clave": "bd2-m3-13",
+    "leccion": "dca-o-todo-de-golpe",
+    "tipo": "caso",
+    "enunciado": "Elena hereda 6.000 €. Sabe que de golpe ha ganado más veces, pero prefiere repartir. ¿Qué está haciendo?",
     "opciones": [
-      "Un 10 %",
-      "Un 0,1 %",
-      "Un 100 %",
-      "Un 1 %"
+      "Acepta ganar algo menos en un caso normal para no entrar entera el peor día",
+      "Comete un error, porque los datos demuestran que de golpe siempre gana",
+      "Se asegura de no perder dinero durante los meses que dure el reparto",
+      "Consigue un resultado medio mejor a cambio de más comisiones"
     ],
     "correcta": 0,
-    "explicacion": "Las comisiones fijas castigan las compras pequeñas. Sobre 100 € sería un 1 %."
+    "explicacion": "Repartir es pagar por no ponerlo todo en un mal día. Es una elección razonable si se conoce el precio, y la contraria también lo es. No asegura nada."
   },
   {
-    "clave": "bd-m3-14",
-    "leccion": "disena-tu-dca",
-    "enunciado": "¿Qué es lo más importante al decidir la cantidad de tu DCA?",
+    "clave": "bd2-m3-14",
+    "leccion": "dca-o-todo-de-golpe",
+    "tipo": "caso",
+    "enunciado": "En un foro enseñan el caso de alguien que compró de golpe en enero de 2023 y ganó mucho más que repartiendo. Concluyen que repartir es un error. ¿Qué les contestas?",
     "opciones": [
-      "Que sea la más alta que puedas un buen mes",
-      "Que puedas mantenerla también en tu peor mes",
-      "Que cambie según el precio del día",
-      "Que coincida con la de otras personas"
+      "Que tienen razón: con el dinero en la mano, de golpe siempre gana",
+      "Que es un caso, y que en otra fecha habría salido al revés",
+      "Que repartir habría ganado si hubiera hecho más compras",
+      "Que no vale como ejemplo, porque aquel año el precio bajó"
     ],
     "correcta": 1,
-    "explicacion": "Un DCA pequeño y sostenido durante años vale más que uno grande que se abandona."
+    "explicacion": "De golpe ha ganado más veces, no siempre. En 2023 el precio subió desde el principio; en octubre de 2025 empezó a caer, y ahí salió mejor repartir. El día que decides no sabes qué caso te toca."
   },
   {
-    "clave": "bd-m3-15",
-    "leccion": "disena-tu-dca",
-    "enunciado": "Después de un año de DCA, piensas: «este mes está caro, me lo salto». ¿Qué problema tiene?",
+    "clave": "bd2-m3-15",
+    "leccion": "lo-que-el-dca-no-hace",
+    "tipo": "recordar",
+    "enunciado": "¿Qué riesgo reduce de verdad el DCA?",
     "opciones": [
-      "Ninguno: es una mejora del método",
-      "Que aumenta las comisiones",
-      "Devuelve al plan la decisión de adivinar el momento, que el DCA había quitado",
-      "Que obliga a pagar más impuestos"
+      "El de que bitcoin caiga cuando ya has terminado de comprar",
+      "El de haber elegido algo que acabe sin valor",
+      "El de ponerlo todo en un mal día",
+      "El de que falle la plataforma donde compras"
     ],
     "correcta": 2,
-    "explicacion": "Cualquier ajuste que dependa de tu opinión del precio deshace el método. Si quieres una variante, que sea una regla escrita y mecánica."
+    "explicacion": "Reparte la entrada, y así ningún día pesa demasiado. Lo que pasa después con lo que ya tienes, o con quien lo guarda, no cambia."
+  },
+  {
+    "clave": "bd2-m3-16",
+    "leccion": "lo-que-el-dca-no-hace",
+    "tipo": "aplicar",
+    "enunciado": "Has comprado durante cuatro años y tienes 5.000 € en bitcoin. El precio cae un 60 %. ¿Cuánto te queda?",
+    "opciones": [
+      "3.000 €, porque las compras antiguas eran más baratas",
+      "Unos 4.900 €: solo cae la compra del último mes",
+      "5.000 €, porque el reparto ya absorbió la caída",
+      "2.000 €"
+    ],
+    "correcta": 3,
+    "explicacion": "Lo acumulado cae entero: 5.000 × 0,40 = 2.000 €. Que las compras antiguas fueran baratas cambia cuánto ganas o pierdes, no cuánto baja lo que tienes."
+  },
+  {
+    "clave": "bd2-m3-17",
+    "leccion": "lo-que-el-dca-no-hace",
+    "tipo": "aplicar",
+    "enunciado": "Has puesto 1.500 € en compras mensuales y tienes 0,03 bitcoins. Hoy bitcoin está a 35.000 €. ¿Cómo vas?",
+    "opciones": [
+      "Pierdes un 30 %",
+      "Pierdes un 43 %",
+      "Ganas un 5 %",
+      "No pierdes nada mientras no vendas"
+    ],
+    "correcta": 0,
+    "explicacion": "Tienes 0,03 × 35.000 = 1.050 €, 450 € menos de lo que pusiste: 450 ÷ 1.500 = 30 %. No haber vendido no cambia lo que vale hoy. El 43 % es lo que tendría que subir para volver a cero."
+  },
+  {
+    "clave": "bd2-m3-18",
+    "leccion": "lo-que-el-dca-no-hace",
+    "tipo": "caso",
+    "enunciado": "Un vídeo dice: «Con tres años de compras mensuales, nadie ha perdido nunca con bitcoin». ¿Qué respondes?",
+    "opciones": [
+      "Que es cierto, y por eso conviene llegar a los tres años",
+      "Que es falso: la mayoría acabó perdiendo a los tres años",
+      "Que ha pasado pocas veces, pero ha pasado",
+      "Que es cierto en euros, aunque en dólares no lo sea"
+    ],
+    "correcta": 2,
+    "explicacion": "Con 36 compras hubo menos series con pérdidas que con 12 o con 24, pero las hubo, y alguna perdió más de un tercio. Además es historia: no dice qué hará la siguiente."
+  },
+  {
+    "clave": "bd2-m3-19",
+    "leccion": "lo-que-el-dca-no-hace",
+    "tipo": "caso",
+    "enunciado": "A Elena le proponen comprar cada mes una moneda recién creada: «Haciendo DCA da igual cuál elijas». ¿Qué falla?",
+    "opciones": [
+      "El DCA solo se puede hacer con bitcoin, no con otras monedas",
+      "La regla dice cuándo comprar, no si lo que compras vale la pena",
+      "Con monedas nuevas hay que comprar cada semana, no cada mes",
+      "Nada, siempre que aguante comprando al menos tres años"
+    ],
+    "correcta": 1,
+    "explicacion": "Repartir las compras no mejora lo que compras. Si la moneda acaba sin valor, tendrá muchas unidades de algo que no vale nada."
+  },
+  {
+    "clave": "bd2-m3-20",
+    "leccion": "lo-que-el-dca-no-hace",
+    "tipo": "caso",
+    "enunciado": "Elena programa una compra automática cada mes y dice que ya tiene un plan completo. ¿Qué le falta por decidir?",
+    "opciones": [
+      "En qué meses saltarse la compra por estar caro",
+      "Qué día de cada mes está más barato",
+      "Cuánto subirá el precio en los próximos años",
+      "Cuánto como máximo y cuándo vender"
+    ],
+    "correcta": 3,
+    "explicacion": "La compra automática resuelve el cuándo. El límite de dinero, dónde guardarlo y la salida siguen siendo decisiones suyas. Lo que hará el precio no se puede decidir ni saber."
   }
 ]

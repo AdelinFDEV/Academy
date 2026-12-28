@@ -1,197 +1,282 @@
 [
   {
-    "clave": "cm-m3-01",
+    "clave": "cm2-m3-01",
     "leccion": "el-volumen-y-su-relacion-con-la-capitalizacion",
-    "enunciado": "¿Qué mide el volumen de 24 horas de una moneda?",
+    "tipo": "recordar",
+    "enunciado": "¿De dónde sale la cifra de volumen que enseña una web de datos?",
     "opciones": [
-      "El valor de todas sus compraventas al contado en el último día",
-      "El dinero nuevo que ha entrado en la moneda",
-      "La cantidad de monedas creadas en un día",
-      "El número de personas que la han comprado"
+      "De lo que declara cada plataforma, sumado",
+      "De las operaciones que la propia web revisa",
+      "De lo que comunica el equipo de la moneda",
+      "De multiplicar el precio por la oferta"
     ],
     "correcta": 0,
-    "explicacion": "Es lo que ha cambiado de manos. Por cada euro que entró, otro salió."
+    "explicacion": "La web suma lo que le comunican las plataformas. El equipo de la moneda declara la oferta, no el volumen, y precio por oferta es la capitalización."
   },
   {
-    "clave": "cm-m3-02",
+    "clave": "cm2-m3-02",
     "leccion": "el-volumen-y-su-relacion-con-la-capitalizacion",
-    "enunciado": "Una moneda tiene 50 millones de euros de capitalización y 5 millones de volumen diario. ¿Cuál es su cociente volumen ÷ capitalización?",
+    "tipo": "aplicar",
+    "enunciado": "Una moneda vale 2.000 millones de euros. ¿Por debajo de qué volumen diario, repetido varios días, salta la señal de este curso?",
     "opciones": [
-      "100 %",
-      "10 %",
-      "1 %",
-      "0,1 %"
+      "De 20 millones",
+      "De 2 millones",
+      "De 200 millones",
+      "De 200.000 euros"
     ],
     "correcta": 1,
-    "explicacion": "5 ÷ 50 = 0,10. Cada día cambia de manos el equivalente a una décima parte de la moneda."
+    "explicacion": "El límite es el 0,1 % de la capitalización: 2.000 × 0,001 = 2 millones. Los 20 millones son el 1 %, y 200.000 euros, el 0,01 %."
   },
   {
-    "clave": "cm-m3-03",
+    "clave": "cm2-m3-03",
     "leccion": "el-volumen-y-su-relacion-con-la-capitalizacion",
-    "enunciado": "Una moneda vale 2.000 millones de euros y mueve 1 millón al día. ¿Qué indica?",
+    "tipo": "aplicar",
+    "enunciado": "Dos monedas negocian 8 millones de euros al día. La primera vale 160 millones; la segunda, 16.000 millones. ¿Qué se deduce?",
     "opciones": [
-      "Que su precio es muy estable y fiable",
-      "Que su volumen está inflado",
-      "Que su capitalización es más teórica que real y será difícil vender",
-      "Que es muy segura porque nadie quiere venderla"
+      "Las dos son igual de fáciles de vender",
+      "La primera está dormida y la segunda es activa",
+      "La segunda casi no se negocia para su tamaño",
+      "La segunda recibe más dinero nuevo cada día"
     ],
     "correcta": 2,
-    "explicacion": "Con un cociente del 0,05 %, pocas operaciones pequeñas fijan el precio. Vender una cantidad seria lo hundiría."
+    "explicacion": "La primera negocia un 5 % de su tamaño y la segunda, un 0,05 %. El mismo volumen significa cosas distintas según lo grande que sea la moneda."
   },
   {
-    "clave": "cm-m3-04",
+    "clave": "cm2-m3-04",
     "leccion": "el-volumen-y-su-relacion-con-la-capitalizacion",
-    "enunciado": "Un token negocia cada día el triple de su capitalización, y lleva así dos meses. ¿Qué es lo razonable?",
+    "tipo": "caso",
+    "enunciado": "Nuria ve que un token negoció ayer cuatro veces su capitalización. El gráfico de tres meses enseña barras muy bajas y solo una enorme, la de ayer. ¿Qué lectura es la más prudente?",
     "opciones": [
-      "Concluir que entra el triple de dinero del que vale",
-      "Darlo por bueno: mucho volumen siempre es buena señal",
-      "Concluir que es la moneda más líquida del mercado",
-      "Averiguar por qué: puede ser especulación de muy corto plazo o volumen fabricado"
+      "Es el ritmo habitual del token, y se mantendrá",
+      "Entró en el token cuatro veces el dinero que vale",
+      "El volumen de ayer demuestra que está manipulado",
+      "Fue un pico de un día, y hay que ver qué lo causó"
     ],
     "correcta": 3,
-    "explicacion": "Un pico de un día puede ser una noticia. Meses negociando varias veces su tamaño pide una explicación."
+    "explicacion": "La historia separa el pico de la costumbre. Una sola barra puede deberse a una noticia. No es dinero que entra, y por sí sola tampoco prueba una manipulación."
   },
   {
-    "clave": "cm-m3-05",
-    "leccion": "volumen-falso-y-wash-trading",
-    "enunciado": "¿En qué consiste el wash trading?",
+    "clave": "cm2-m3-05",
+    "leccion": "el-volumen-y-su-relacion-con-la-capitalizacion",
+    "tipo": "aplicar",
+    "enunciado": "En CoinMarketCap, un token tiene «1,5 B $» de volumen y «600 M $» de capitalización. ¿Cómo se lee?",
     "opciones": [
-      "En comprar y venderse a uno mismo para aparentar actividad",
-      "En comprar en una plataforma y vender en otra más cara",
-      "En vender una moneda justo antes de una mala noticia",
-      "En repartir una orden grande en varias pequeñas"
+      "Se negocia dos veces y media lo que vale entero",
+      "Se negocia un 0,25 % de lo que vale, casi nada",
+      "Se negocia un 40 % de lo que vale, algo alto",
+      "Se negocia un 2,5 % de lo que vale, lo corriente"
     ],
     "correcta": 0,
-    "explicacion": "No cambia nada de dueño, pero suma operaciones a las estadísticas."
+    "explicacion": "Ahí «B» son miles de millones: 1.500 millones ÷ 600 millones = 2,5, un 250 %. El 40 % sale de dividir al revés, y el 0,25 %, de leer la «B» como si fueran millones."
   },
   {
-    "clave": "cm-m3-06",
+    "clave": "cm2-m3-06",
     "leccion": "volumen-falso-y-wash-trading",
-    "enunciado": "¿Qué concluyó el informe de Bitwise presentado a la SEC en marzo de 2019?",
+    "tipo": "caso",
+    "enunciado": "El 60 % del volumen de un token está en una plataforma que Nuria ha visto anunciada muchas veces. Su ficha dice «Seychelles», y ella no encuentra quién la autoriza. ¿La conoce, según este curso?",
     "opciones": [
-      "Que los exchanges regulados inflaban más que los demás",
-      "Que alrededor del 95 % del volumen de bitcoin declarado era falso",
-      "Que bitcoin no tenía ningún mercado real",
-      "Que el 95 % de los inversores perdía dinero"
+      "Sí: la ha visto anunciada en muchos sitios",
+      "No: le falta saber en qué país está autorizada",
+      "Sí: la ficha ya dice en qué país está",
+      "No: solo se conoce aquella donde se tiene cuenta"
     ],
     "correcta": 1,
-    "explicacion": "Analizó 81 plataformas. Añadía que el 5 % restante, el mercado real, funcionaba de forma ordenada."
+    "explicacion": "Conocerla es saber decir qué empresa la lleva y en qué país está autorizada. El país que pone una ficha no es una autorización. Como tiene más de la mitad del volumen, salta la señal."
   },
   {
-    "clave": "cm-m3-07",
+    "clave": "cm2-m3-07",
     "leccion": "volumen-falso-y-wash-trading",
-    "enunciado": "Según el estudio «Crypto Wash Trading» (Management Science, 2023), ¿dónde aparecía el volumen falso?",
+    "tipo": "recordar",
+    "enunciado": "El fundador de Gotbit explicó en 2019 para qué inflaba el volumen de las monedas. ¿Para qué era?",
     "opciones": [
-      "Solo en los exchanges descentralizados",
-      "Por igual en todos los exchanges",
-      "Sobre todo en los exchanges no regulados, con más del 70 % de media",
-      "Únicamente en los regulados"
+      "Para que pagaran menos comisiones en las plataformas pequeñas",
+      "Para que el equipo del token pudiera desbloquear sus unidades",
+      "Para que salieran en CoinMarketCap y en plataformas mayores",
+      "Para que las redes confirmaran antes sus operaciones"
     ],
     "correcta": 2,
-    "explicacion": "En los regulados los patrones eran los normales de un mercado financiero."
+    "explicacion": "Lo recoge la fiscalía de Massachusetts. El volumen era la forma de ganar visibilidad, y por eso un puesto en una lista no es una garantía."
   },
   {
-    "clave": "cm-m3-08",
+    "clave": "cm2-m3-08",
     "leccion": "volumen-falso-y-wash-trading",
-    "enunciado": "¿Por qué las medidas modernas de las dos webs miran la liquidez en vez de fiarse del volumen?",
+    "tipo": "aplicar",
+    "enunciado": "Una web da a un token 12 millones de volumen diario, y otra, 4 millones a la misma hora. ¿Qué explicación hay que mirar primero?",
     "opciones": [
-      "Porque la liquidez es más fácil de calcular",
-      "Porque el volumen ya no se publica",
-      "Porque los reguladores lo exigen así",
-      "Porque la liquidez obliga a poner dinero real en el libro de órdenes y es más difícil de fingir"
+      "Que la segunda convierte los dólares a euros con otro cambio",
+      "Que la primera suma la oferta bloqueada y la segunda, no",
+      "Que en la segunda el token ha dejado de negociarse hoy",
+      "Que una cuenta plataformas que la otra ha dejado fuera"
     ],
     "correcta": 3,
-    "explicacion": "El volumen se fabrica cruzando órdenes con uno mismo; para aparentar profundidad hay que arriesgar dinero de verdad."
+    "explicacion": "Cada web decide de qué plataformas se fía. Ver cuál falta en la segunda lleva derecho al volumen dudoso. Un cambio de divisa no triplica una cifra, y la oferta no entra en el volumen."
   },
   {
-    "clave": "cm-m3-09",
+    "clave": "cm2-m3-09",
     "leccion": "volumen-falso-y-wash-trading",
-    "enunciado": "En la pestaña de mercados ves un par con muchísimo volumen y el indicador de confianza en «baja». ¿Qué te dice?",
+    "tipo": "caso",
+    "enunciado": "«El volumen falso se acabó: en la Unión Europea está prohibido desde finales de 2024», dice Raúl. ¿Qué le contestas?",
     "opciones": [
-      "Que el volumen declarado supera con mucho el que la web considera creíble",
-      "Que la plataforma cobra comisiones altas",
-      "Que es el mejor par para comprar",
-      "Que el precio de ese par es el más actualizado"
+      "Que prohibirlo no lo hace desaparecer",
+      "Que la norma solo protege a quien compra bitcoin",
+      "Que acierta: las webs ya no enseñan ese volumen",
+      "Que la norma obliga solo a las webs de datos"
     ],
     "correcta": 0,
-    "explicacion": "El indicador compara el volumen declarado con el que estima un modelo. Confianza baja, por debajo del 50 %, es una señal de volumen inflado."
+    "explicacion": "El reglamento europeo, MiCA, prohíbe manipular el mercado. Pero muchas plataformas están fuera, y una prohibición no revisa las cifras por ti: se sigue mirando dónde se negocia."
   },
   {
-    "clave": "cm-m3-10",
-    "leccion": "mercados-pares-y-profundidad",
-    "enunciado": "¿Qué es el spread de un par?",
+    "clave": "cm2-m3-10",
+    "leccion": "volumen-falso-y-wash-trading",
+    "tipo": "caso",
+    "enunciado": "Un token de 20 millones de capitalización lleva dos meses negociando 70 millones al día, casi todo en dos plataformas que Teresa no conoce. ¿Qué hace?",
     "opciones": [
-      "La diferencia de precio entre dos plataformas",
-      "La diferencia entre el mejor precio de compra y el mejor de venta",
-      "La variación del precio en 24 horas",
-      "La comisión que cobra la plataforma"
+      "Compra pronto, porque tanto interés acabará en el precio",
+      "No cuenta con ese volumen mientras no sepa explicarlo",
+      "Lo da por bueno, porque dos meses descartan un error",
+      "Lo denuncia, porque ya tiene la prueba de un fraude"
     ],
     "correcta": 1,
-    "explicacion": "Es lo que pierdes nada más entrar: compras al precio de venta y venderías al de compra."
+    "explicacion": "Son dos señales juntas: 3,5 veces su tamaño cada día y concentrado en dos sitios que no conoce. No prueban un fraude, pero ese volumen deja de servir para decidir."
   },
   {
-    "clave": "cm-m3-11",
+    "clave": "cm2-m3-11",
     "leccion": "mercados-pares-y-profundidad",
-    "enunciado": "¿Qué indica la columna de profundidad a −2 %?",
+    "tipo": "recordar",
+    "enunciado": "¿Qué dice la profundidad a −2 % de un mercado?",
     "opciones": [
-      "El dinero en órdenes de venta hasta un 2 % por encima",
-      "La comisión máxima al vender",
-      "El dinero en órdenes de compra hasta un 2 % por debajo del precio",
-      "Cuánto ha caído el precio en las últimas dos horas"
+      "Cuánto ha caído el precio de la moneda en las últimas 24 horas",
+      "Cuánto cobra la plataforma por cada venta hecha en ese mercado",
+      "Cuánto dinero espera para comprar antes de que el precio baje un 2 %",
+      "Cuánto dinero espera para vender antes de que el precio suba un 2 %"
     ],
     "correcta": 2,
-    "explicacion": "Es la columna de la salida: lo que hay esperando a comprarte antes de que el precio caiga un 2 %."
+    "explicacion": "Es la puerta de salida: el dinero de quienes esperan para comprarte. La del otro lado, a +2 %, habla de lo que tú puedes comprar."
   },
   {
-    "clave": "cm-m3-12",
+    "clave": "cm2-m3-12",
     "leccion": "mercados-pares-y-profundidad",
-    "enunciado": "Un token solo se negocia en un DEX. Tiene 50 millones de capitalización y 40.000 € en su pool de liquidez. ¿De qué tamaño es su mercado real?",
+    "tipo": "aplicar",
+    "enunciado": "En un libro de órdenes, el mejor comprador ofrece 1,98 € y el mejor vendedor pide 2,02 €. ¿Cuánto es el spread, sobre un precio de 2 €?",
     "opciones": [
-      "De 50 millones de euros",
-      "No se puede saber sin el volumen",
-      "De 25 millones, la mitad de la capitalización",
-      "Del orden de los 40.000 € que hay en el pool"
+      "Un 4 %",
+      "Un 1 %",
+      "Un 0,2 %",
+      "Un 2 %"
     ],
     "correcta": 3,
-    "explicacion": "En un DEX la profundidad la da el tamaño del pool. Y si quien puso esa liquidez la retira, mañana puede no haber ninguno."
+    "explicacion": "2,02 − 1,98 = 0,04 €, y 0,04 ÷ 2 = 2 %. El 4 % sale de tomar los 4 céntimos como si fueran un porcentaje; el 1 % es solo la mitad que pagas al entrar."
   },
   {
-    "clave": "cm-m3-13",
-    "leccion": "slippage-cuanto-puedes-comprar-de-verdad",
-    "enunciado": "¿Qué es el slippage?",
+    "clave": "cm2-m3-13",
+    "leccion": "mercados-pares-y-profundidad",
+    "tipo": "caso",
+    "enunciado": "Víctor mira un token en su plataforma: 12.000 € de profundidad a +2 % y 700 € a −2 %. ¿Qué le espera?",
     "opciones": [
-      "La diferencia entre el precio que esperabas y el precio medio al que se ejecuta tu orden",
-      "La caída del precio después de un desbloqueo",
-      "La comisión de retirada de una plataforma",
-      "El tiempo que tarda en confirmarse una operación"
+      "Entrar será fácil, y salir puede costarle mucho",
+      "Salir será fácil, y entrar puede costarle mucho",
+      "Entrar y salir le costará lo mismo, un 2 % cada vez",
+      "El precio subirá, porque hay más dinero arriba"
     ],
     "correcta": 0,
-    "explicacion": "Tu orden consume varias líneas del libro, cada una a peor precio, y pagas la media."
+    "explicacion": "A +2 % se mide cuánto puede comprar, y a −2 %, cuánto puede vender. La puerta de salida es diecisiete veces más estrecha que la de entrada."
   },
   {
-    "clave": "cm-m3-14",
-    "leccion": "slippage-cuanto-puedes-comprar-de-verdad",
-    "enunciado": "Compras 20.000 unidades a mercado. En el libro hay 8.000 a 1,01 € y 25.000 a 1,02 €. ¿Cuánto pagas en total?",
+    "clave": "cm2-m3-14",
+    "leccion": "mercados-pares-y-profundidad",
+    "tipo": "caso",
+    "enunciado": "Elena tiene un token que solo se negocia en un pool. Quien puso casi todo el dinero de ese pool lo retira. ¿Qué le pasa a Elena?",
     "opciones": [
-      "20.000 €",
-      "20.320 €",
-      "20.400 €",
-      "20.200 €"
+      "Recibe en euros la parte del pool que le corresponde",
+      "Conserva sus tokens, pero casi no hay quien se los pague",
+      "Pierde los tokens, porque estaban guardados en el pool",
+      "Nada: la capitalización respalda el precio que ella ve"
     ],
     "correcta": 1,
-    "explicacion": "8.000 × 1,01 = 8.080 €, más 12.000 × 1,02 = 12.240 €. Total 20.320 €, un precio medio de 1,016 €."
+    "explicacion": "Sus tokens siguen en su poder, pero el dinero para comprárselos era el del pool. La capitalización es una multiplicación, no un fondo que responda."
   },
   {
-    "clave": "cm-m3-15",
-    "leccion": "slippage-cuanto-puedes-comprar-de-verdad",
-    "enunciado": "Un tenedor tiene monedas que «valen» 10 millones de euros según la capitalización, pero el libro solo tiene compradores para una parte mínima. ¿Qué describe mejor la situación?",
+    "clave": "cm2-m3-15",
+    "leccion": "mercados-pares-y-profundidad",
+    "tipo": "caso",
+    "enunciado": "Una web que usaba Lola tenía un color para cada mercado, y lo ha retirado. ¿Con qué puede juzgar igual si podrá vender?",
     "opciones": [
-      "Su posición vale más de 10 millones, porque hay poca oferta",
-      "Puede venderlas todas al precio de pantalla si lo hace rápido",
-      "Sus 10 millones son una valoración sobre el papel: no podría venderlas a ese precio",
-      "La capitalización está mal calculada"
+      "Con el puesto de la moneda en la clasificación",
+      "Con el volumen total que suman las plataformas",
+      "Con el spread y la profundidad de cada mercado",
+      "Con la subida de la moneda en los últimos 7 días"
     ],
     "correcta": 2,
-    "explicacion": "La capitalización aplica el último precio a todas las unidades. Al intentar venderlas, el precio se desploma mucho antes de haber vendido una pequeña parte."
+    "explicacion": "Las notas son atajos que las webs cambian o quitan. El spread y la profundidad son los datos que había detrás, y se pueden mirar siempre."
+  },
+  {
+    "clave": "cm2-m3-16",
+    "leccion": "slippage-cuanto-puedes-comprar-de-verdad",
+    "tipo": "aplicar",
+    "enunciado": "El precio de una moneda es 2,00 € y el mejor vendedor pide 2,01 €. Compras muchas unidades y pagas 2,04 € de media. ¿Cuánto es slippage?",
+    "opciones": [
+      "0,04 € por unidad",
+      "0,01 € por unidad",
+      "0,05 € por unidad",
+      "0,03 € por unidad"
+    ],
+    "correcta": 3,
+    "explicacion": "El primer céntimo es medio spread, y lo paga también quien compra una sola unidad. Los otros tres los causa el tamaño de tu orden."
+  },
+  {
+    "clave": "cm2-m3-17",
+    "leccion": "slippage-cuanto-puedes-comprar-de-verdad",
+    "tipo": "aplicar",
+    "enunciado": "Una compra pequeña, sin slippage, en un mercado con un spread del 1,2 %. Si el precio no se mueve, ¿cuánto cuesta entrar y salir, sin comisiones?",
+    "opciones": [
+      "Un 1,2 %, porque el spread se paga una vez entre las dos",
+      "Un 2,4 %, porque el spread se paga al entrar y al salir",
+      "Un 0,6 %, porque el spread solo se paga en la compra",
+      "Nada, porque el precio al salir es el mismo que al entrar"
+    ],
+    "correcta": 0,
+    "explicacion": "Medio spread al comprar y el otro medio al vender: uno en total. Con una orden grande habría que sumar el slippage de cada lado."
+  },
+  {
+    "clave": "cm2-m3-18",
+    "leccion": "slippage-cuanto-puedes-comprar-de-verdad",
+    "tipo": "aplicar",
+    "enunciado": "Quieres comprar 400 € de un token en un exchange. Según la regla de las cinco veces, ¿cuánto tiene que haber a −2 %, como mínimo?",
+    "opciones": [
+      "400 €",
+      "2.000 €",
+      "800 €",
+      "80 €"
+    ],
+    "correcta": 1,
+    "explicacion": "400 × 5 = 2.000 €. Con 400 bastaría si todo el mundo dejara puestas sus órdenes, y en una caída muchos las retiran. Es una regla de este curso."
+  },
+  {
+    "clave": "cm2-m3-19",
+    "leccion": "slippage-cuanto-puedes-comprar-de-verdad",
+    "tipo": "caso",
+    "enunciado": "Hugo quiere comprar 900 € de un token cuyo único mercado es un pool corriente de 50.000 €. ¿Qué dice la regla del curso?",
+    "opciones": [
+      "Que cabe: 900 € son menos de 25.000 €",
+      "Que cabe: 900 € no llegan al 2 % del pool",
+      "Que no cabe: su máximo ahí son 500 €",
+      "Que no cabe: su máximo ahí son 100 €"
+    ],
+    "correcta": 2,
+    "explicacion": "En un DEX no se pasa del 1 % del pool: 500 €. Compararse con los 25.000 € que pagan parece prudente, pero cada venta cobra peor que la anterior."
+  },
+  {
+    "clave": "cm2-m3-20",
+    "leccion": "slippage-cuanto-puedes-comprar-de-verdad",
+    "tipo": "caso",
+    "enunciado": "Irene ha puesto en un DEX una tolerancia del 12 %. «Es solo un tope: siempre me darán el mejor precio», dice. ¿Qué se le escapa?",
+    "opciones": [
+      "Que el 12 % se le cobrará siempre, como si fuera una comisión",
+      "Que con esa tolerancia la compra se cancela más a menudo",
+      "Que la tolerancia protege al vender, y al comprar no cuenta",
+      "Que puede recibir hasta un 12 % menos y la compra pasará igual"
+    ],
+    "correcta": 3,
+    "explicacion": "La tolerancia es lo peor que aceptas. No se cobra siempre, pero autoriza ese resultado. Que haga falta subirla para que la compra pase indica poca liquidez."
   }
 ]

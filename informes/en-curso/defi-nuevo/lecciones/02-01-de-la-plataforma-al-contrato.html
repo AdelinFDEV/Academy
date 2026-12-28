@@ -1,0 +1,145 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>En DeFi no dejas tu dinero a una empresa, sino a un programa publicado en una blockchain. Ninguna compañía tiene tu saldo en sus cuentas, y a cambio no hay a quién reclamar. Eso no quiere decir que no mande nadie: a menudo hay una clave que puede cambiar el programa. Al acabar sabrás averiguar quién la tiene, y qué respuesta basta para no depositar.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "cuando-se-pierde-la-paridad",
+  "enunciado": "Rocío vive en España y tiene USDC. Un domingo cotiza a 0,94 $ y ella cree que solo puede vender perdiendo o aguantar. ¿Qué otra salida tiene?",
+  "opciones": [
+    "Reclamar los seis céntimos que faltan al fondo de garantía de depósitos de su banco",
+    "Exigir a la plataforma donde la compró que se la cambie a un dólar exacto",
+    "Pedir a su emisor en Europa el canje a la par, con registro y plazos",
+    "Cambiarla por USDT, porque su emisor sí atiende a cualquier particular"
+  ],
+  "correcta": 2,
+  "explicacion": "Quien reside en el Espacio Económico Europeo puede pedir a Circle que le canjee USDC por su valor nominal. No es inmediato: hay que registrarse y esperar. El fondo de garantía cubre depósitos en bancos, no stablecoins, y el canje de USDT exige un mínimo de 100.000 dólares."
+}
+</script></div>
+
+<h2>Marina busca a quién llamar</h2>
+
+<p>A Marina, un compañero de trabajo le ha enseñado Almenara, un protocolo inventado para este curso. Anuncia «un 12 % en dólares digitales». Ella hace lo mismo que haría con un banco: busca el nombre de la empresa, un teléfono y una dirección.</p>
+
+<p>Encuentra otra cosa: una página, una documentación en inglés y un botón que dice «conectar». No hay contrato que firmar ni ventanilla. <strong>Antes de mirar el 12 %, Marina quiere saber quién tendría su dinero y quién podría tocarlo.</strong> Hoy no deposita nada: solo mira.</p>
+
+<h2>Un programa en lugar de una empresa</h2>
+
+<p>Cuando compras en un <a href="/glosario/exchange">exchange</a>, tratas con una empresa que apunta tu saldo en sus libros. En <a href="/glosario/defi">DeFi</a>, las siglas en inglés de finanzas descentralizadas, tratas con un <a href="/glosario/smart-contract">smart contract</a>, o contrato inteligente. Es un programa guardado en una <a href="/glosario/blockchain">blockchain</a> que hace lo que tiene escrito cada vez que alguien le envía una operación.</p>
+
+<p>Si dice «quien me entregue USDC recibirá intereses», lo hará con cualquiera y a cualquier hora. Un conjunto de contratos que da un servicio se llama protocolo. Casi todos hacen una de estas tres cosas: cambiar una moneda por otra, juntar el dinero de muchos en un fondo o prestar.</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Plataforma con dueño</p>
+    <p class="prose-vs-sub">Confías en una empresa</p>
+    <ul>
+      <li data-tono="favor">Hay a quién reclamar</li>
+      <li data-tono="favor">Si olvidas la contraseña, se recupera</li>
+      <li data-tono="contra">Ella guarda tus fondos, y puede quebrar</li>
+      <li data-tono="contra">Puede bloquear tu cuenta</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Protocolo</p>
+    <p class="prose-vs-sub">Confías en un programa</p>
+    <ul>
+      <li data-tono="favor">Ninguna empresa tiene tu saldo en sus cuentas</li>
+      <li data-tono="favor">El programa y sus fondos están a la vista</li>
+      <li data-tono="contra">No hay atención al cliente ni reclamación</li>
+      <li data-tono="contra">También pueden bloquearte: el emisor de la stablecoin o quien mande en el contrato</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Las piezas se apilan</h2>
+
+<p>Un contrato puede usar a otro. Esa es la gracia de DeFi, y también su punto débil. Mira lo que hay debajo de un depósito de 1.000 dólares que parece una sola cosa:</p>
+
+<ol class="prose-pasos">
+  <li><strong>La stablecoin.</strong> Depende de su emisor y de sus reservas.</li>
+  <li><strong>El protocolo</strong> donde la depositas. Depende de que su programa no tenga fallos y de quien pueda cambiarlo.</li>
+  <li><strong>El recibo.</strong> El protocolo te da un token, una ficha digital que dice cuánto tienes dentro, y lo llevas a un segundo protocolo para ganar algo más.</li>
+  <li><strong>El gestor automático</strong> que mueve todo eso por ti. Es otro programa, con otra clave.</li>
+</ol>
+
+<p>Pon un número inventado: que cada pieza tenga un 2 % de probabilidad de fallar en un año, cada una por su cuenta. Con una pieza, el riesgo es del 2 %. Con las cuatro, la probabilidad de que falle al menos una sube al 7,8 %. Y basta con una para perder los 1.000 dólares.</p>
+
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "titulo": "Algo ha salido mal: ¿qué pieza ha fallado?",
+  "instrucciones": "Lleva cada noticia a la pieza que ha fallado.",
+  "grupos": [
+    { "id": "moneda", "nombre": "La stablecoin" },
+    { "id": "programa", "nombre": "El programa" },
+    { "id": "mando", "nombre": "Quien manda en él" }
+  ],
+  "elementos": [
+    { "texto": "El emisor descubre que faltan reservas y el token baja a 0,80 $", "grupo": "moneda", "explicacion": "El protocolo puede funcionar perfectamente y devolverte la misma cantidad de tokens, que ahora valen menos." },
+    { "texto": "Alguien encuentra un error en una función y retira más de lo que había puesto", "grupo": "programa", "explicacion": "El programa hace lo que tiene escrito, también cuando está mal escrito." },
+    { "texto": "Roban la clave de administración y cambian el contrato para vaciarlo", "grupo": "mando", "explicacion": "El programa no tenía fallos. El fallo era que una clave bastaba para cambiarlo." },
+    { "texto": "El emisor congela la dirección donde el protocolo guarda sus USDC", "grupo": "moneda", "explicacion": "El emisor de USDC o de USDT puede bloquear una dirección, también la de un contrato." },
+    { "texto": "El equipo sube una versión nueva sin avisar y las retiradas dejan de funcionar", "grupo": "mando", "explicacion": "Un plazo de espera obligatorio habría dado tiempo a sacar el dinero antes del cambio." }
+  ]
+}
+</script></div>
+
+<h2>Quién manda de verdad</h2>
+
+<p>«Descentralizado» suena a que no manda nadie. En la práctica tiene grados, y se averiguan con cuatro preguntas. Las respuestas suelen estar en la documentación, en los apartados de seguridad o de gobierno.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Pregunta</th><th>Tranquiliza</th><th>Preocupa</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>¿Se puede cambiar el contrato?</td><td>No, o solo en partes concretas</td><td>Sí, entero: es un <a href="/glosario/contrato-actualizable">contrato actualizable</a></td></tr>
+    <tr><td>¿Cuántas claves hacen falta?</td><td>Varias personas a la vez, una <a href="/glosario/multifirma">multifirma</a></td><td>Una sola</td></tr>
+    <tr><td>¿Cuánto espera un cambio?</td><td>Días, y se anuncia</td><td>Nada: se aplica al momento</td></tr>
+    <tr><td>¿Desde cuándo funciona con dinero de verdad?</td><td>Años</td><td>Meses</td></tr>
+  </tbody>
+</table>
+
+<p>La cuarta no va de mando, pero se contesta en el mismo sitio. El tiempo ayuda, sin garantizar nada: hay fallos que han tardado años en aparecer.</p>
+
+<p>Otra pista es el dinero que hay dentro, el <a href="/glosario/tvl">TVL</a>: la suma, en dólares, de lo que han dejado los usuarios. Sirve para comparar tamaños, con cuidado. Entre el 29 de noviembre y el 28 de diciembre de 2026, el de todo DeFi bajó de 66.900 a 60.600 millones, según DefiLlama. Parte de esa caída es solo precio: con el ether a la baja, el total baja aunque no salga una moneda.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> ver «auditado» o «descentralizado» y no preguntar por las claves. Resolv, el emisor de USR que viste en la lección 1.4, había pasado hasta 18 auditorías, según Chainalysis. Bastó con robar la clave que autorizaba las emisiones para crear 80 millones sin respaldo. Quien tenía 1.000 dólares en esa moneda los vio valer unos 200 en pocas horas.</div>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Rocío compara dos protocolos. En el primero, una persona puede cambiar el contrato al momento. En el segundo hacen falta cuatro firmas de siete y cada cambio espera cinco días. ¿Qué le aporta el segundo?",
+  "opciones": [
+    "La seguridad de que nadie podrá cambiar nunca las condiciones de su depósito",
+    "Tiempo para enterarse de un cambio y retirar su dinero antes",
+    "Una garantía de que el programa no tiene errores sin descubrir",
+    "El derecho a que las siete personas le devuelvan lo que pierda"
+  ],
+  "correcta": 1,
+  "explicacion": "Las firmas y la espera limitan lo que puede hacer una clave robada, y dan días para salir. El contrato se sigue pudiendo cambiar, y un error del programa afectaría igual a los dos."
+}
+</script></div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: averigua quién manda en Almenara</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> este extracto de la documentación de Almenara, el protocolo inventado. No hace falta wallet.</p>
+<ul>
+  <li>«Protocolo de préstamos en la red Arbitrum, en funcionamiento desde hace 5 meses.»</li>
+  <li>«9 millones de dólares depositados. Dos auditorías.»</li>
+  <li>«Los contratos se pueden actualizar. La actualización la firma la clave de administración (1 de 1) y se aplica de inmediato.»</li>
+</ul>
+<ol class="prose-pasos">
+  <li><strong>Contesta las cuatro preguntas</strong> de la tabla con esas tres frases, y marca cada respuesta como «tranquiliza» o «preocupa».</li>
+  <li><strong>Busca lo que intenta tranquilizarte</strong> sin contestar a ninguna de las cuatro.</li>
+  <li><strong>Compara con lo que sacó Marina:</strong> se puede cambiar, con una sola clave, sin espera y con 5 meses de vida. Cuatro de cuatro preocupan. Los 9 millones y las dos auditorías no contestan a ninguna.</li>
+  <li><strong>Si miras un protocolo de verdad,</strong> repítelo en su documentación. Busca «upgradeable» (actualizable), «admin», «multisig» (multifirma) y «timelock» (plazo de espera).</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> cuatro respuestas que dicen quién manda en un protocolo. Ha salido bien si coinciden con las de Marina. En este curso, una sola clave sin espera, o menos de un año de vida, es una señal que para: no se deposita. Si no encuentras la respuesta en la documentación, cuenta como «preocupa».</p>
+</div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> en DeFi confías en un programa y en quien puede cambiarlo. Antes de mirar el rendimiento, averigua cuántas claves hacen falta, cuánto espera un cambio y desde cuándo funciona. Una sola clave sin espera basta para decir que no, por muchas auditorías que enseñe.</div>
+</div>

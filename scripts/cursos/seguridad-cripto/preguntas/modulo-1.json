@@ -1,197 +1,282 @@
 [
   {
-    "clave": "sc-m1-01",
+    "clave": "sc2-m1-01",
     "leccion": "hackeos-estafas-y-errores",
-    "enunciado": "Según Chainalysis, ¿cuánto se robó en hackeos de criptomonedas en 2024, aproximadamente?",
+    "tipo": "recordar",
+    "enunciado": "Según Chainalysis, ¿cuánto se robó en criptomonedas entre enero y principios de diciembre de 2025?",
     "opciones": [
-      "Unos 22 millones de dólares",
-      "Unos 2.200 millones de dólares",
-      "Unos 220.000 millones de dólares",
-      "Nada: los hackeos desaparecieron en 2024"
+      "Más de 340 millones de dólares",
+      "Más de 3.400 millones de dólares",
+      "Más de 11.300 millones de dólares",
+      "Más de 34.000 millones de dólares"
     ],
     "correcta": 1,
-    "explicacion": "El informe de Chainalysis de 2025 lo situó en unos 2.200 millones, un 21 % más que en 2023."
+    "explicacion": "Chainalysis contó más de 3.400 millones de dólares robados en 2025, de los que unos 1.500 fueron el robo a Bybit. Los 11.366 millones son otra cifra: los fraudes denunciados al FBI."
   },
   {
-    "clave": "sc-m1-02",
+    "clave": "sc2-m1-02",
     "leccion": "hackeos-estafas-y-errores",
-    "enunciado": "¿Cuál fue la causa más frecuente de los robos en hackeos de 2024, según Chainalysis?",
+    "tipo": "recordar",
+    "enunciado": "¿Qué miden los 11.366 millones de dólares del informe del FBI sobre 2025?",
     "opciones": [
-      "Las claves privadas comprometidas",
-      "Romper el cifrado de la blockchain",
-      "Los fallos en la luz eléctrica",
-      "Adivinar las contraseñas de las wallets"
+      "Lo robado a plataformas de criptomonedas en todo el mundo",
+      "Lo robado a carteras de particulares en todo el mundo",
+      "Lo perdido por los clientes de Bybit tras el robo de febrero",
+      "Los fraudes con criptomonedas denunciados en Estados Unidos"
+    ],
+    "correcta": 3,
+    "explicacion": "Son las pérdidas de las 181.565 denuncias por fraudes con criptomonedas que recibió el FBI: un solo país y solo lo denunciado. Los robos a plataformas y a carteras los cuenta Chainalysis."
+  },
+  {
+    "clave": "sc2-m1-03",
+    "leccion": "hackeos-estafas-y-errores",
+    "tipo": "caso",
+    "enunciado": "Pedro tenía 5.000 euros en una plataforma que un lunes suspende las retiradas y entra en quiebra. No había hecho nada mal. ¿Qué parte de ese riesgo dependía de él?",
+    "opciones": [
+      "Cuánto dinero dejaba allí",
+      "La seguridad de la empresa",
+      "Que la empresa no quebrara",
+      "Detectar un mensaje falso"
     ],
     "correcta": 0,
-    "explicacion": "Las claves privadas comprometidas supusieron un 43,8 % de lo robado."
+    "explicacion": "Cuando falla la plataforma, el cliente no controla ni sus sistemas ni sus cuentas. Lo único que decide es cuánto deja allí. Aquí no hubo ningún mensaje falso: no fue un engaño."
   },
   {
-    "clave": "sc-m1-03",
+    "clave": "sc2-m1-04",
     "leccion": "hackeos-estafas-y-errores",
-    "enunciado": "¿Qué ocurrió con el exchange Bybit en febrero de 2025?",
+    "tipo": "caso",
+    "enunciado": "Una desconocida de una aplicación de citas le enseña a Raúl capturas de sus ganancias y le anima a ingresar 1.000 euros en una web de inversión. Raúl los ingresa y la web desaparece. ¿En qué grupo cae su pérdida?",
     "opciones": [
-      "Cerró sin haber sufrido ningún incidente",
-      "Regaló bitcoins a todos sus clientes",
-      "Fue el primer exchange autorizado por MiCA",
-      "Sufrió el mayor robo de la historia de las criptomonedas, unos 1.500 millones de dólares"
-    ],
-    "correcta": 3,
-    "explicacion": "El FBI lo atribuyó a hackers vinculados a Corea del Norte."
-  },
-  {
-    "clave": "sc-m1-04",
-    "leccion": "hackeos-estafas-y-errores",
-    "enunciado": "Según el FBI, ¿cuánto se perdió en Estados Unidos en 2024 por fraudes relacionados con criptomonedas?",
-    "opciones": [
-      "Unos 93 millones de dólares",
-      "Unos 9.300 millones de dólares",
-      "Unos 930.000 millones de dólares",
-      "Ninguna cantidad, porque no se denunciaron"
-    ],
-    "correcta": 1,
-    "explicacion": "El informe IC3 de 2024 recoge unos 9.300 millones, un 66 % más que el año anterior."
-  },
-  {
-    "clave": "sc-m1-05",
-    "leccion": "hackeos-estafas-y-errores",
-    "enunciado": "De los fraudes con cripto que recogió el FBI en 2024, ¿qué tipo concentró más pérdidas?",
-    "opciones": [
-      "Los errores de envío",
-      "Las estafas de inversión",
-      "Las comisiones de los exchanges",
-      "Los fallos de las cold wallets"
-    ],
-    "correcta": 1,
-    "explicacion": "Unos 5.800 millones de los 9.300 fueron estafas de inversión."
-  },
-  {
-    "clave": "sc-m1-06",
-    "leccion": "hackeos-estafas-y-errores",
-    "enunciado": "Tiras sin querer el papel con tu seed phrase y pierdes el acceso. ¿Qué tipo de pérdida es?",
-    "opciones": [
-      "Un hackeo a la blockchain",
-      "Un fallo de la plataforma",
-      "Un engaño",
-      "Un error propio"
-    ],
-    "correcta": 3,
-    "explicacion": "Es un error propio: se evita con hábitos, como tener una segunda copia."
-  },
-  {
-    "clave": "sc-m1-07",
-    "leccion": "lo-que-no-se-puede-deshacer",
-    "enunciado": "¿Se puede anular una transacción de cripto confirmada en la blockchain?",
-    "opciones": [
-      "Sí, llamando al soporte de la blockchain",
-      "No: queda escrita para siempre y nadie puede anularla",
-      "Sí, si se pide en las primeras 48 horas",
-      "Sí, pagando una comisión extra"
-    ],
-    "correcta": 1,
-    "explicacion": "La blockchain no tiene a nadie al mando que pueda deshacer una transacción."
-  },
-  {
-    "clave": "sc-m1-08",
-    "leccion": "lo-que-no-se-puede-deshacer",
-    "enunciado": "¿Qué advirtieron en 2022 las autoridades europeas de supervisión (EBA, ESMA y EIOPA) sobre los criptoactivos?",
-    "opciones": [
-      "Que están garantizados por los bancos centrales",
-      "Que existe la posibilidad real de perder todo lo invertido",
-      "Que son tan seguros como un depósito bancario",
-      "Que solo pueden subir de precio"
-    ],
-    "correcta": 1,
-    "explicacion": "Su advertencia conjunta hablaba de activos muy arriesgados y de la posibilidad de perderlo todo."
-  },
-  {
-    "clave": "sc-m1-09",
-    "leccion": "lo-que-no-se-puede-deshacer",
-    "enunciado": "Un estafador te convence de enviarle tus criptomonedas. ¿Te las devuelve MiCA?",
-    "opciones": [
-      "No: MiCA regula a las plataformas autorizadas, pero no devuelve lo que envías a un estafador",
-      "Sí, siempre",
-      "Sí, si lo denuncias antes de un mes",
-      "Sí, pero solo la mitad"
-    ],
-    "correcta": 0,
-    "explicacion": "MiCA protege frente a ciertos fallos de las plataformas, no frente a tus envíos voluntarios."
-  },
-  {
-    "clave": "sc-m1-10",
-    "leccion": "lo-que-no-se-puede-deshacer",
-    "enunciado": "Alguien tiene tu clave privada. ¿Qué puede hacer?",
-    "opciones": [
-      "Mover tus fondos sin tu permiso",
-      "Solo ver tu saldo",
-      "Nada, porque la blockchain le pide tu DNI",
-      "Solo enviarte dinero a ti"
-    ],
-    "correcta": 0,
-    "explicacion": "La blockchain obedece a quien firma con la clave, sea quien sea."
-  },
-  {
-    "clave": "sc-m1-11",
-    "leccion": "lo-que-no-se-puede-deshacer",
-    "enunciado": "Te escribe una empresa que promete recuperar tus criptomonedas robadas si pagas una comisión por adelantado. ¿Qué es lo más probable?",
-    "opciones": [
-      "Que sea tu exchange",
-      "Que sea la policía",
-      "Que sea un servicio oficial gratuito",
-      "Que sea otra estafa"
-    ],
-    "correcta": 3,
-    "explicacion": "Los falsos «recuperadores» son una estafa muy común contra quien ya ha perdido dinero."
-  },
-  {
-    "clave": "sc-m1-12",
-    "leccion": "tu-mapa-de-riesgos",
-    "enunciado": "¿Cuáles son los tres frentes por los que te pueden quitar tus criptomonedas?",
-    "opciones": [
-      "El banco, el notario y Hacienda",
-      "La blockchain, la luz y el clima",
-      "El precio, la inflación y los impuestos",
-      "La plataforma, tus dispositivos y cuentas, y tú"
-    ],
-    "correcta": 3,
-    "explicacion": "Plataforma, dispositivos y cuentas, y tú mismo, que es el frente más atacado."
-  },
-  {
-    "clave": "sc-m1-13",
-    "leccion": "tu-mapa-de-riesgos",
-    "enunciado": "¿Qué es la ingeniería social?",
-    "opciones": [
-      "Una forma de minar bitcoin",
-      "Un tipo de cold wallet",
-      "Manipular a una persona para que revele datos o haga algo que la perjudica",
-      "Un sistema de verificación de los exchanges"
+      "Falló la plataforma",
+      "Se equivocó él solo",
+      "Le engañaron",
+      "Le atacó un hacker"
     ],
     "correcta": 2,
-    "explicacion": "Es la base del phishing y de casi todas las estafas: atacar a la persona, no al sistema."
+    "explicacion": "Es una inversión falsa: le convencieron de enviar el dinero. No es un fallo de plataforma, porque la web nunca fue una plataforma de verdad, ni un error suyo sin nadie detrás, ni un ataque a ningún sistema."
   },
   {
-    "clave": "sc-m1-14",
-    "leccion": "tu-mapa-de-riesgos",
-    "enunciado": "¿Cómo debe crecer tu esfuerzo de seguridad?",
+    "clave": "sc2-m1-05",
+    "leccion": "hackeos-estafas-y-errores",
+    "tipo": "aplicar",
+    "enunciado": "En 2025, Chainalysis contó 713 millones de dólares robados a carteras de particulares, el 20 % de todo lo robado. ¿Qué le dice ese dato a alguien como Marta?",
     "opciones": [
-      "Siempre igual, tengas lo que tengas",
-      "Con la cantidad que tienes",
-      "Solo cuando el precio baja",
-      "Solo si compras en un exchange extranjero"
+      "Que una cartera propia ya es más peligrosa que una plataforma",
+      "Que a la gente corriente también le roban, aunque sea poco cada vez",
+      "Que una de cada cinco personas con cartera sufre un robo al año",
+      "Que perderá el 20 % de lo que guarde en su cartera del móvil"
     ],
     "correcta": 1,
-    "explicacion": "Para poca cantidad basta lo básico; para tus ahorros, merece más protección."
+    "explicacion": "El 20 % es la parte de lo robado que salió de carteras de particulares, en unos 158.000 robos. No dice cuánta gente sufre un robo ni compara el peligro de cada sitio."
   },
   {
-    "clave": "sc-m1-15",
-    "leccion": "tu-mapa-de-riesgos",
-    "enunciado": "Empiezas con poca cantidad. ¿Qué es lo más urgente?",
+    "clave": "sc2-m1-06",
+    "leccion": "hackeos-estafas-y-errores",
+    "tipo": "aplicar",
+    "enunciado": "Un titular dice: «En el mundo se perdieron 11.366 millones de dólares en estafas con criptomonedas en 2025, según el FBI». ¿Qué hay que corregir?",
     "opciones": [
-      "Comprar la cold wallet más cara",
-      "Aprender a reconocer las estafas y no dar nunca tus palabras a nadie",
-      "Repartir tus fondos en diez exchanges",
-      "Activar una passphrase"
+      "Es de un solo país y solo lo denunciado",
+      "Es una cifra de robos a plataformas",
+      "Es una cifra de Chainalysis, no del FBI",
+      "Es una cifra de 2024, no de 2025"
+    ],
+    "correcta": 0,
+    "explicacion": "El FBI reúne las denuncias presentadas en Estados Unidos. La cifra no cubre otros países ni a quien no denunció, así que la realidad es mayor."
+  },
+  {
+    "clave": "sc2-m1-07",
+    "leccion": "hackeos-estafas-y-errores",
+    "tipo": "caso",
+    "enunciado": "Sofía se compra un aparato caro para guardar sus monedas. A la semana le escribe con prisa un «técnico» que le pide sus claves para activar la garantía. ¿Qué enseña el módulo sobre esta situación?",
+    "opciones": [
+      "Con el aparato ya no pierde nada aunque dé las claves",
+      "El técnico necesita las claves para activar el aparato",
+      "Puede darlas si el técnico demuestra antes quién es",
+      "El aparato no protege si las claves las entrega ella"
+    ],
+    "correcta": 3,
+    "explicacion": "Es el error habitual de la lección: cuidar lo lejano y descuidar lo cercano. Las pérdidas de la gente corriente empiezan casi siempre con una conversación, y ningún aparato impide que entregues tú las claves."
+  },
+  {
+    "clave": "sc2-m1-08",
+    "leccion": "hackeos-estafas-y-errores",
+    "tipo": "recordar",
+    "enunciado": "¿Qué es la clave privada?",
+    "opciones": [
+      "El código que das para recibir monedas",
+      "La contraseña con la que entras en la plataforma",
+      "El secreto que autoriza a mover tus monedas",
+      "El número del bloque donde quedó tu envío"
+    ],
+    "correcta": 2,
+    "explicacion": "Quien tiene la clave privada, manda sobre las monedas. El código que se da para recibir es la dirección, y la contraseña de la plataforma solo abre tu cuenta allí: las claves las guarda ella."
+  },
+  {
+    "clave": "sc2-m1-09",
+    "leccion": "lo-que-no-se-puede-deshacer",
+    "tipo": "aplicar",
+    "enunciado": "El último bloque de bitcoin es el 912.410 y el envío de Carlos entró en el 912.405. ¿Cuántas confirmaciones tiene?",
+    "opciones": [
+      "Cuatro",
+      "Cinco",
+      "Diez",
+      "Seis"
+    ],
+    "correcta": 3,
+    "explicacion": "912.410 − 912.405 + 1 = 6. El bloque donde entró el envío cuenta como la primera confirmación."
+  },
+  {
+    "clave": "sc2-m1-10",
+    "leccion": "lo-que-no-se-puede-deshacer",
+    "tipo": "recordar",
+    "enunciado": "¿Qué hace la cartera cuando «firma» un envío?",
+    "opciones": [
+      "Sella la orden con la clave privada",
+      "Pide permiso a la plataforma de compra",
+      "Manda la clave privada a la red",
+      "Guarda una copia para poder anularlo"
+    ],
+    "correcta": 0,
+    "explicacion": "Firmar es usar la clave privada para demostrar que la orden la da la dueña de las monedas. La clave no sale de la cartera, y nadie tiene que dar permiso."
+  },
+  {
+    "clave": "sc2-m1-11",
+    "leccion": "lo-que-no-se-puede-deshacer",
+    "tipo": "recordar",
+    "enunciado": "En el viaje de un envío de bitcoin, ¿cuándo llega la primera confirmación?",
+    "opciones": [
+      "Cuando la cartera termina de firmarlo",
+      "Cuando un minero lo incluye en un bloque",
+      "Cuando llega a la sala de espera de la red",
+      "Cuando quien cobra abre su cartera y lo ve"
     ],
     "correcta": 1,
-    "explicacion": "Lo primero siempre es no caer en engaños, que es lo que más pérdidas causa."
+    "explicacion": "Hasta que no entra en un bloque, el envío está pendiente en la sala de espera. El bloque que lo incluye es la primera confirmación, y cada bloque posterior suma otra."
+  },
+  {
+    "clave": "sc2-m1-12",
+    "leccion": "lo-que-no-se-puede-deshacer",
+    "tipo": "caso",
+    "enunciado": "Elena quería pagar 800 euros a un proveedor, pero pegó la dirección de un desconocido que tenía copiada. El envío ya lleva tres confirmaciones. ¿Qué puede esperar?",
+    "opciones": [
+      "Que la red lo devuelva al ver que fue un error",
+      "Que su cartera lo anule antes de la sexta confirmación",
+      "Recuperarlo solo si el desconocido se lo devuelve",
+      "Que un fondo de garantía le cubra esos 800 euros"
+    ],
+    "correcta": 2,
+    "explicacion": "Una dirección válida de otra persona se confirma igual: la firma es buena. Solo quien recibe puede hacer un envío de vuelta. No hay fondo de garantía para lo que mueves tú, ni plazo para anular."
+  },
+  {
+    "clave": "sc2-m1-13",
+    "leccion": "lo-que-no-se-puede-deshacer",
+    "tipo": "caso",
+    "enunciado": "A Jorge le vacían la cartera. Una hora después ve en el registro público que sus monedas han entrado en una dirección de un exchange. ¿Qué tiene más sentido?",
+    "opciones": [
+      "Esperar: en un exchange el envío se anula solo",
+      "Pagar a quien promete recuperarlo por adelantado",
+      "Pedir a los mineros que retiren el envío",
+      "Denunciar ya: allí se puede bloquear la cuenta"
+    ],
+    "correcta": 3,
+    "explicacion": "Es la excepción de la lección: el envío no se anula, pero un exchange puede bloquear la cuenta donde entró si se lo piden la policía o un juez. Funciona pocas veces y solo si se llega antes de que el dinero salga."
+  },
+  {
+    "clave": "sc2-m1-14",
+    "leccion": "lo-que-no-se-puede-deshacer",
+    "tipo": "aplicar",
+    "enunciado": "La plataforma donde compra Marta está autorizada conforme a MiCA. Un estafador la convence de enviarle 500 euros desde su cuenta. ¿Qué cambia MiCA en ese envío?",
+    "opciones": [
+      "La plataforma tiene que devolverle los 500 euros",
+      "Nada: regula a la plataforma, no deshace envíos",
+      "El supervisor puede anular el envío en unos días",
+      "El estafador no puede cobrar dentro de Europa"
+    ],
+    "correcta": 1,
+    "explicacion": "MiCA obliga a las plataformas autorizadas a separar las monedas de sus clientes de las suyas y a responder de sus propios fallos. Un envío que ordena la clienta no es un fallo de la plataforma."
+  },
+  {
+    "clave": "sc2-m1-15",
+    "leccion": "lo-que-no-se-puede-deshacer",
+    "tipo": "aplicar",
+    "enunciado": "Iván escribe a mano una dirección de bitcoin y se deja un carácter sin teclear. ¿Qué es lo normal que ocurra?",
+    "opciones": [
+      "La cartera la rechaza y no llega a salir",
+      "El envío llega a una dirección parecida",
+      "El dinero se queda en la sala de espera",
+      "La red lo devuelve pasados diez minutos"
+    ],
+    "correcta": 0,
+    "explicacion": "Una dirección de bitcoin lleva dentro una comprobación, y la cartera suele rechazar la que está mal escrita. El peligro de verdad es pegar una dirección válida que no era la que querías."
+  },
+  {
+    "clave": "sc2-m1-16",
+    "leccion": "lo-que-no-se-puede-deshacer",
+    "tipo": "recordar",
+    "enunciado": "¿Qué avisaron a los consumidores, en marzo de 2022, las tres autoridades europeas de supervisión financiera?",
+    "opciones": [
+      "Que los criptoactivos quedaban prohibidos",
+      "Que un fondo cubriría hasta 100.000 euros",
+      "Que se puede perder todo, y con poca protección",
+      "Que los envíos se podrían anular durante 14 días"
+    ],
+    "correcta": 2,
+    "explicacion": "La EBA, la ESMA y la EIOPA avisaron de la posibilidad muy real de perder todo lo invertido y de que el consumidor no tiene la protección ni las vías de reclamación de otros productos financieros."
+  },
+  {
+    "clave": "sc2-m1-17",
+    "leccion": "lo-que-no-se-puede-deshacer",
+    "tipo": "caso",
+    "enunciado": "Nuria perdió 3.000 euros en una estafa. Días después le escribe una «agencia de recuperación» que asegura poder rescatarlos si paga antes 300 euros. ¿Qué es lo más probable?",
+    "opciones": [
+      "Que sea un servicio normal con su tarifa",
+      "Que sea otra estafa a quien ya perdió",
+      "Que sea de fiar si tiene web y teléfono",
+      "Que sea su única vía para recuperarlos"
+    ],
+    "correcta": 1,
+    "explicacion": "Un envío confirmado solo lo devuelve quien lo recibió. Quien promete recuperarlo a cambio de un pago por adelantado está robando por segunda vez."
+  },
+  {
+    "clave": "sc2-m1-18",
+    "leccion": "tu-mapa-de-riesgos",
+    "tipo": "caso",
+    "enunciado": "A Dani le entran en el correo electrónico. Desde ahí, el intruso pide cambiar la contraseña de su exchange y le vacía la cuenta. ¿Por qué frente ha entrado el problema?",
+    "opciones": [
+      "Por la plataforma",
+      "Por él mismo, al dejarse engañar",
+      "Por sus aparatos y cuentas",
+      "Por la blockchain"
+    ],
+    "correcta": 2,
+    "explicacion": "La plataforma funcionó como debía y a Dani nadie le convenció de nada. La puerta fue una cuenta suya, el correo, que abría todo lo demás."
+  },
+  {
+    "clave": "sc2-m1-19",
+    "leccion": "tu-mapa-de-riesgos",
+    "tipo": "aplicar",
+    "enunciado": "Laura tiene 150 euros en una aplicación para aprender. Hugo guarda en criptomonedas 30.000 euros de ahorros. Según la regla de que el esfuerzo crece con la cantidad, ¿qué le toca a Laura?",
+    "opciones": [
+      "Aplicar desde hoy las mismas medidas que Hugo",
+      "Esperar a tener más para pensar en seguridad",
+      "Comprar antes de nada un aparato para guardarlas",
+      "Cerrar bien su cuenta y no caer en engaños"
+    ],
+    "correcta": 3,
+    "explicacion": "Con poca cantidad basta una cuenta bien protegida y saber reconocer un engaño. Lo que no vale es no hacer nada: esas dos medidas son gratis y sirven con cualquier cantidad."
+  },
+  {
+    "clave": "sc2-m1-20",
+    "leccion": "tu-mapa-de-riesgos",
+    "tipo": "caso",
+    "enunciado": "Óscar ha terminado su mapa de riesgos: cada sitio donde tiene criptomonedas, cuánto hay y cómo se entra. ¿Dónde lo guarda?",
+    "opciones": [
+      "En papel, en su casa",
+      "En una nota del móvil",
+      "En un correo a sí mismo",
+      "En una foto en la nube"
+    ],
+    "correcta": 0,
+    "explicacion": "El mapa dice dónde está el dinero y cuánto hay: es lo primero que busca quien entra en un correo o en un móvil. Se queda en papel, y en la web solo se escribe la conclusión."
   }
 ]

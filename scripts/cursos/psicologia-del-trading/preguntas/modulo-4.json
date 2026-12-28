@@ -1,197 +1,282 @@
 [
   {
-    "clave": "pt-m4-01",
+    "clave": "pt2-m4-01",
     "leccion": "una-operacion-no-significa-nada",
-    "enunciado": "Según Mark Douglas, ¿qué es una ventaja en trading?",
+    "tipo": "recordar",
+    "enunciado": "Un método tiene ventaja y lo sigues bien. ¿Qué te dice eso sobre tu próxima operación?",
     "opciones": [
-      "La certeza de que una operación saldrá bien",
-      "Operar más rápido que los demás",
-      "Información privilegiada",
-      "Una probabilidad algo mayor de que pase una cosa que otra"
+      "Que lo más probable es que acabe ganando dinero",
+      "Que ganará, si la anterior también ganó",
+      "Nada seguro: solo habla de la media de muchas",
+      "Que, si pierde, la ventaja ha desaparecido"
     ],
-    "correcta": 3,
-    "explicacion": "Una ventaja no es una predicción ni una certeza: solo una probabilidad algo mayor a favor."
+    "correcta": 2,
+    "explicacion": "La ventaja es una media sobre muchas operaciones. Se puede tener fallando más de la mitad, así que de la próxima no promete nada."
   },
   {
-    "clave": "pt-m4-02",
+    "clave": "pt2-m4-02",
     "leccion": "una-operacion-no-significa-nada",
-    "enunciado": "¿Qué dice la tercera verdad de Douglas sobre el orden de las ganancias y las pérdidas?",
+    "tipo": "caso",
+    "enunciado": "Lucía se salta su plan por aburrimiento, entra en una moneda que no cumple sus condiciones y gana 150 €. ¿Qué es lo más peligroso de esa operación?",
     "opciones": [
-      "Que primero llegan las pérdidas y luego las ganancias",
-      "Que tras tres pérdidas llega una ganancia",
-      "Que se alternan siempre",
-      "Que se reparten al azar dentro de una ventaja"
+      "Que la ganancia la anime a volver a saltarse el plan",
+      "Que haya ganado menos de lo que podía haber ganado",
+      "Que una ganancia así suele venir seguida de una pérdida",
+      "Que ahora su porcentaje de acierto deja de ser válido"
     ],
-    "correcta": 3,
-    "explicacion": "Sabes que en cien operaciones ganarás más de lo que pierdes, pero no en qué orden llegarán."
+    "correcta": 0,
+    "explicacion": "Es la mala decisión con buen resultado. El dinero premia el error, y por eso cuesta tanto verlo como tal."
   },
   {
-    "clave": "pt-m4-03",
+    "clave": "pt2-m4-03",
     "leccion": "una-operacion-no-significa-nada",
-    "enunciado": "¿Cuál es la casilla más peligrosa de la tabla decisión-resultado?",
+    "tipo": "aplicar",
+    "enunciado": "Un juego paga 5 € una de cada cuatro veces y cuesta 1 € las otras tres. ¿Tiene ventaja quien juega?",
     "opciones": [
-      "Decisión buena, resultado bueno",
-      "Decisión mala, resultado bueno",
-      "Decisión buena, resultado malo",
-      "Decisión mala, resultado malo"
+      "No: falla tres de cada cuatro, y así no se puede ganar",
+      "Sí: de cada cuatro jugadas gana 5 € y pierde 3 €, de media",
+      "No: al perder más veces de las que gana, queda en tablas",
+      "Sí, pero solo si consigue acertar la primera jugada"
     ],
     "correcta": 1,
-    "explicacion": "Saltarte el plan y ganar te enseña que saltarte el plan funciona. Alimenta el exceso de confianza."
+    "explicacion": "De cada cuatro jugadas quedan, de media, 2 €. Fallar a menudo no quita la ventaja si lo que se gana compensa lo que se pierde."
   },
   {
-    "clave": "pt-m4-04",
+    "clave": "pt2-m4-04",
     "leccion": "una-operacion-no-significa-nada",
-    "enunciado": "Llevas cinco pérdidas seguidas habiendo seguido tus reglas. ¿Qué es cierto?",
+    "tipo": "caso",
+    "enunciado": "Raúl quiere saber si la operación de ayer fue una buena decisión. ¿Qué mira?",
     "opciones": [
-      "La siguiente operación tiene más probabilidad de ganar",
-      "Tu método ha dejado de funcionar",
-      "Debes doblar el tamaño",
-      "La siguiente tiene la misma probabilidad que cualquier otra; creer que «toca» ganar es la falacia del jugador"
+      "Si el precio siguió subiendo después de que él cerrara",
+      "Si ganó más dinero que en la operación del día anterior",
+      "Si otros operadores que conoce entraron al mismo precio",
+      "Si la entrada, el riesgo y la salida siguieron su plan"
     ],
     "correcta": 3,
-    "explicacion": "Cada operación es independiente. Las rachas no se compensan solas; solo se diluyen en una muestra grande."
+    "explicacion": "La decisión se juzga con lo que sabía entonces. El dinero que dejó y lo que hizo el precio después son el resultado."
   },
   {
-    "clave": "pt-m4-05",
-    "leccion": "piensa-en-r",
-    "enunciado": "Arriesgabas 50 € (1R) y la operación termina en +100 €. ¿Cuánto es en R?",
+    "clave": "pt2-m4-05",
+    "leccion": "una-operacion-no-significa-nada",
+    "tipo": "caso",
+    "enunciado": "Un método ganó, de media, en 200 operaciones de hace tres años. Carla quiere usarlo hoy. ¿Qué le dicen esas 200?",
     "opciones": [
+      "Que es buena señal, aunque la ventaja puede haber cambiado",
+      "Que ganará seguro, porque 200 operaciones ya son muchas",
+      "Que no valen nada, porque el pasado no sirve para el trading",
+      "Que ganará en las próximas 20, si respeta todas sus reglas"
+    ],
+    "correcta": 0,
+    "explicacion": "Muchas operaciones dicen más que unas pocas, pero hablan de aquel mercado. En un dado las probabilidades no se mueven; en el mercado, sí. Por eso se sigue midiendo."
+  },
+  {
+    "clave": "pt2-m4-06",
+    "leccion": "piensa-en-r",
+    "tipo": "aplicar",
+    "enunciado": "Arriesgabas 60 € y cierras con una ganancia de 90 €. ¿Cuánto es en R?",
+    "opciones": [
+      "+0,67R",
+      "+30R",
       "+0,5R",
-      "+1R",
-      "+2R",
-      "+100R"
+      "+1,5R"
     ],
-    "correcta": 2,
-    "explicacion": "100 / 50 = 2. Has ganado el doble de lo que arriesgabas."
+    "correcta": 3,
+    "explicacion": "90 ÷ 60 = 1,5. Si te sale 0,67 has dividido al revés, y 0,5 es lo que sobra después de restar lo arriesgado."
   },
   {
-    "clave": "pt-m4-06",
+    "clave": "pt2-m4-07",
     "leccion": "piensa-en-r",
-    "enunciado": "Arriesgabas 50 € y pierdes 80 € porque moviste el stop. ¿Cuánto es en R?",
+    "tipo": "aplicar",
+    "enunciado": "Un método acierta el 30 % de las veces. Gana 4R cuando acierta y pierde 1R cuando falla. ¿Cuál es su esperanza?",
     "opciones": [
-      "−1R",
-      "−1,6R",
-      "−0,6R",
-      "−80R"
+      "+1,2R por operación",
+      "−0,4R por operación",
+      "+0,5R por operación",
+      "+3R por operación"
+    ],
+    "correcta": 2,
+    "explicacion": "0,30 × 4 − 0,70 × 1 = 1,2 − 0,7 = +0,5R. Quien responde +1,2R se olvida de restar lo que cuestan los fallos."
+  },
+  {
+    "clave": "pt2-m4-08",
+    "leccion": "piensa-en-r",
+    "tipo": "caso",
+    "enunciado": "Pablo presume de acertar el 80 %. Gana 0,3R de media y, cuando falla, pierde 1,6R. ¿Qué le dirías?",
+    "opciones": [
+      "Que pierde 0,08R de media en cada operación",
+      "Que gana 0,24R de media en cada operación",
+      "Que con ese acierto es muy difícil que pierda",
+      "Que queda en tablas: una cosa compensa la otra"
+    ],
+    "correcta": 0,
+    "explicacion": "0,80 × 0,3 − 0,20 × 1,6 = 0,24 − 0,32 = −0,08R. El acierto alto esconde que cada fallo se lleva más de cinco ganancias."
+  },
+  {
+    "clave": "pt2-m4-09",
+    "leccion": "piensa-en-r",
+    "tipo": "caso",
+    "enunciado": "Nerea arriesga 50 € por operación. Sus últimas cuatro pérdidas son −52 €, −51 €, −53 € y −110 €. ¿Cuál tiene que investigar?",
+    "opciones": [
+      "Las cuatro, porque ninguna es de −1R exacto",
+      "Solo la de −110 €, que es de −2,2R",
+      "Ninguna, porque todas acabaron en pérdida",
+      "Las de −51, −52 y −53 €, porque se repiten"
     ],
     "correcta": 1,
-    "explicacion": "80 / 50 = 1,6. Perder más de 1R delata que algo pasó entre la entrada y la salida, a menudo la aversión a la pérdida."
+    "explicacion": "Las de 51, 52 y 53 € van de −1,02R a −1,06R: comisiones y algo de precio. La de 110 € perdió más del doble de lo aceptado: algo falló."
   },
   {
-    "clave": "pt-m4-07",
+    "clave": "pt2-m4-10",
     "leccion": "piensa-en-r",
-    "enunciado": "Un trader acierta el 35 %, gana 3R cuando acierta y pierde 1R cuando falla. ¿Cuál es su esperanza por operación?",
+    "tipo": "caso",
+    "enunciado": "Iván cierra a menudo antes de su objetivo. Nunca rellena «P&L real», y su Diario le enseña una esperanza de +0,4R. ¿Cómo la lee?",
     "opciones": [
-      "−0,3R",
-      "0R",
-      "+0,4R",
-      "+1,05R"
+      "Como buena: el Diario ya sabe dónde cerró cada una",
+      "Como corta: sus cierres pronto suben la media de verdad",
+      "Como inflada: cuenta que cobró cada objetivo entero",
+      "Como prueba de que cerrar antes le está funcionando"
     ],
     "correcta": 2,
-    "explicacion": "0,35 × 3 − 0,65 × 1 = 1,05 − 0,65 = +0,4R por operación, aunque falle casi dos de cada tres."
+    "explicacion": "Sin «P&L real», el Diario da por hecho que cada ganada cobró todo el objetivo. Sus cierres antes de tiempo desaparecen de la cuenta, y la media sale mejor de lo que fue."
   },
   {
-    "clave": "pt-m4-08",
-    "leccion": "piensa-en-r",
-    "enunciado": "¿Por qué perseguir un porcentaje de acierto alto es una trampa psicológica?",
-    "opciones": [
-      "Porque es ilegal",
-      "Porque el acierto no se puede medir",
-      "Porque los métodos que aciertan mucho siempre ganan",
-      "Porque empuja a cerrar pronto para apuntarse el acierto, que es el efecto disposición"
-    ],
-    "correcta": 3,
-    "explicacion": "Un método que acierta el 70 % puede perder dinero si cobra poco cuando acierta y paga mucho cuando falla."
-  },
-  {
-    "clave": "pt-m4-09",
-    "leccion": "piensa-en-r",
-    "enunciado": "¿Qué ventaja psicológica tiene medir los resultados en R en vez de en euros?",
-    "opciones": [
-      "Que se ganan más euros",
-      "Que evita las rachas de pérdidas",
-      "Que se pagan menos impuestos",
-      "Que separa la calidad de la decisión del tamaño de la cuenta"
-    ],
-    "correcta": 3,
-    "explicacion": "Un +2R vale lo mismo con 500 € que con 50.000 €. Deja de importar si hoy has ganado «mucho» o «poco»."
-  },
-  {
-    "clave": "pt-m4-10",
+    "clave": "pt2-m4-11",
     "leccion": "el-tamano-de-posicion-te-protege",
-    "enunciado": "¿En qué orden se decide el tamaño de una posición?",
+    "tipo": "recordar",
+    "enunciado": "¿En qué orden se calcula el tamaño de una posición?",
     "opciones": [
-      "Primero el tamaño, luego el stop",
-      "Según el apalancamiento máximo que permita el broker",
-      "Primero el objetivo, luego el tamaño",
-      "Primero lo que arriesgas, luego el stop; el tamaño sale de ahí"
-    ],
-    "correcta": 3,
-    "explicacion": "Decides tu 1R, fijas el stop donde tu idea queda invalidada y divides: el tamaño sale solo."
-  },
-  {
-    "clave": "pt-m4-11",
-    "leccion": "el-tamano-de-posicion-te-protege",
-    "enunciado": "Tienes 4.000 € y arriesgas el 1 %. Entras en 20 con el stop en 19. ¿Cuántas unidades compras?",
-    "opciones": [
-      "4",
-      "40",
-      "200",
-      "400"
+      "Las unidades, el stop y, al final, lo que aceptas perder",
+      "Lo que aceptas perder, el stop y, al final, las unidades",
+      "El objetivo de ganancia, las unidades y, al final, el stop",
+      "El saldo disponible, las unidades y, al final, el objetivo"
     ],
     "correcta": 1,
-    "explicacion": "1R = 40 €. Distancia al stop = 1. 40 / 1 = 40 unidades, que valen 800 €."
+    "explicacion": "Las unidades son el resultado de la cuenta. Si se empieza por ellas, el stop acaba donde conviene al bolsillo y no donde la idea deja de valer."
   },
   {
-    "clave": "pt-m4-12",
+    "clave": "pt2-m4-12",
     "leccion": "el-tamano-de-posicion-te-protege",
-    "enunciado": "Con diez pérdidas seguidas, ¿cuánto pierde aproximadamente una cuenta que arriesga el 5 % por operación?",
+    "tipo": "aplicar",
+    "enunciado": "Una moneda está a 40 € y tu stop va en 37,50. Quieres comprar 12 unidades y arriesgar solo el 0,5 % de tu cuenta. ¿Qué cuenta necesitas?",
     "opciones": [
-      "Un 5 %",
-      "Un 10 %",
-      "Un 40 %",
-      "Un 90 %"
-    ],
-    "correcta": 2,
-    "explicacion": "0,95 elevado a 10 ≈ 0,60: la cuenta cae un 40 %. Con el 1 % por operación, la caída sería de menos del 10 %."
-  },
-  {
-    "clave": "pt-m4-13",
-    "leccion": "el-tamano-de-posicion-te-protege",
-    "enunciado": "¿A partir de qué riesgo por operación marca tu Diario de Trading una operación como agresiva?",
-    "opciones": [
-      "Del 0,5 %",
-      "Del 1 %",
-      "Del 2 %",
-      "Del 10 %"
-    ],
-    "correcta": 2,
-    "explicacion": "Del 2 % de la cuenta. El hito «Disciplina de riesgo» cuenta las operaciones seguidas sin pasar ese límite."
-  },
-  {
-    "clave": "pt-m4-14",
-    "leccion": "muestra-ruido-y-rachas",
-    "enunciado": "Un método que acierta el 55 % y gana lo mismo que pierde, ¿con qué frecuencia va en negativo tras 20 operaciones, según la simulación del curso?",
-    "opciones": [
-      "Nunca",
-      "Una de cada mil veces",
-      "Siempre",
-      "En torno a una de cada cuatro veces"
+      "3.000 €",
+      "480 €",
+      "60.000 €",
+      "6.000 €"
     ],
     "correcta": 3,
-    "explicacion": "En torno a una de cada cuatro. Por eso 20 operaciones no bastan para juzgar un método."
+    "explicacion": "Pierdes 2,50 € por unidad: 12 × 2,50 = 30 €. Si 30 € son el 0,5 %, la cuenta es de 6.000 €. Los 480 € son lo que cuesta la compra, no lo que arriesgas."
   },
   {
-    "clave": "pt-m4-15",
-    "leccion": "muestra-ruido-y-rachas",
-    "enunciado": "¿A partir de cuántas operaciones empiezan a sostenerse tus estadísticas, según tu Diario de Trading?",
+    "clave": "pt2-m4-13",
+    "leccion": "el-tamano-de-posicion-te-protege",
+    "tipo": "caso",
+    "enunciado": "Hugo compra 100 unidades a 30 €, con el stop en 29,70, para arriesgar 30 €. Una noticia hunde el precio y su orden se ejecuta a 27 €. ¿Cuánto pierde?",
     "opciones": [
-      "5",
-      "10",
-      "30",
-      "1.000"
+      "300 €: 3 € en cada una de sus 100 unidades",
+      "270 €: la distancia desde el stop hasta los 27 €",
+      "30 €: lo que había calculado al poner el stop",
+      "150 €: el stop frena la mitad de la caída"
+    ],
+    "correcta": 0,
+    "explicacion": "Pierde 3 € en cada una de las 100 unidades. El stop da la orden de vender, pero no garantiza el precio, y con una posición grande se nota más."
+  },
+  {
+    "clave": "pt2-m4-14",
+    "leccion": "el-tamano-de-posicion-te-protege",
+    "tipo": "caso",
+    "enunciado": "Alba arriesga siempre el 1 %. Lleva seis ganancias seguidas y quiere pasar al 3 % «mientras dure». ¿Qué dice la regla del curso?",
+    "opciones": [
+      "Puede subir al 3 % si vuelve al 1 % tras fallar",
+      "Puede subir al 2 %, que queda a medio camino",
+      "Sigue en el 1 %: el riesgo no sube por una racha",
+      "Baja a cero: después de seis toca una pérdida"
     ],
     "correcta": 2,
-    "explicacion": "Es el primer nivel del hito «Muestra fiable». Por debajo, el Diario te avisa de que hay mucho ruido."
+    "explicacion": "El riesgo solo puede bajar, y por una regla escrita de antemano. Pensar que «toca» perder es tan equivocado como pensar que la racha seguirá."
+  },
+  {
+    "clave": "pt2-m4-15",
+    "leccion": "el-tamano-de-posicion-te-protege",
+    "tipo": "aplicar",
+    "enunciado": "Dos cuentas de 10.000 € pierden diez operaciones seguidas. La cuenta A arriesga el 1 % de lo que le queda en cada una; la B, el 5 %. ¿Cómo quedan, más o menos?",
+    "opciones": [
+      "A, en 9.900 €; B, en 9.500 €",
+      "A, en 9.040 €; B, en 5.990 €",
+      "A, en 9.040 €; B, en 9.500 €",
+      "A, en 5.990 €; B, en 1.000 €"
+    ],
+    "correcta": 1,
+    "explicacion": "Caen un 9,6 % y un 40,1 %, porque el riesgo se recalcula tras cada pérdida. Y volver al principio pide un 10,6 % a la A y un 67 % a la B."
+  },
+  {
+    "clave": "pt2-m4-16",
+    "leccion": "muestra-ruido-y-rachas",
+    "tipo": "recordar",
+    "enunciado": "¿Qué cambia al pasar de 20 a 30 operaciones para saber si un método tiene ventaja?",
+    "opciones": [
+      "Mucho: con 30 el resultado ya se puede dar por bueno",
+      "Todo: por debajo de 30 no se puede calcular la media",
+      "Nada: el número de operaciones no influye en el azar",
+      "Muy poco: el azar sigue pesando casi lo mismo"
+    ],
+    "correcta": 3,
+    "explicacion": "El método del 55 % va perdiendo el 25 % de las veces con 20 operaciones y el 23 % con 30. Con 100 baja al 13 %, y ahí empieza a verse algo."
+  },
+  {
+    "clave": "pt2-m4-17",
+    "leccion": "muestra-ruido-y-rachas",
+    "tipo": "aplicar",
+    "enunciado": "Un método acierta la mitad de las veces. ¿Qué probabilidad hay de que falle las tres próximas operaciones?",
+    "opciones": [
+      "El 12,5 %",
+      "El 50 %",
+      "El 17 %",
+      "El 37,5 %"
+    ],
+    "correcta": 0,
+    "explicacion": "0,5 × 0,5 × 0,5 = 0,125: una de cada ocho veces. Y da igual si viene de ganar o de perder: las anteriores no cambian la cuenta."
+  },
+  {
+    "clave": "pt2-m4-18",
+    "leccion": "muestra-ruido-y-rachas",
+    "tipo": "caso",
+    "enunciado": "Olga lleva 15 operaciones siguiendo su plan y pierde 2R. Quiere cambiar de método esta noche. ¿Qué es lo más razonable?",
+    "opciones": [
+      "Cambiarlo ya: un método con ventaja no pierde en quince",
+      "Seguir y doblar el riesgo, porque la racha está al acabar",
+      "Seguir con su riesgo de siempre y reunir más operaciones",
+      "Dejar el plan unos días y volver cuando el mercado mejore"
+    ],
+    "correcta": 2,
+    "explicacion": "Con 15 operaciones, −2R entra de sobra en lo que hace el azar. No prueba que el método sea malo, y tampoco que vaya a mejorar."
+  },
+  {
+    "clave": "pt2-m4-19",
+    "leccion": "muestra-ruido-y-rachas",
+    "tipo": "caso",
+    "enunciado": "Bruno presume de método: un 60 % de acierto en 20 operaciones, ganando y perdiendo siempre 1R. ¿Qué le falta para poder decirlo?",
+    "opciones": [
+      "Nada: un 60 % está claramente por encima de la mitad",
+      "Muchas más operaciones: a cara o cruz también pasa",
+      "Diez operaciones más, para llegar a una muestra de 30",
+      "Comprobar que sus aciertos no llegaron todos seguidos"
+    ],
+    "correcta": 1,
+    "explicacion": "Son 12 aciertos de 20. Lanzando una moneda, sacar 12 o más ocurre una de cada cuatro veces."
+  },
+  {
+    "clave": "pt2-m4-20",
+    "leccion": "muestra-ruido-y-rachas",
+    "tipo": "caso",
+    "enunciado": "Con 1R de ganancia y 1R de pérdida, Sara acierta el 60 % en 15 operaciones y Leo, el 54 % en 250. ¿Quién tiene mejores motivos para pensar que su método tiene ventaja?",
+    "opciones": [
+      "Sara, porque acierta más y eso es lo que cuenta",
+      "Los dos igual, porque ambos pasan del 50 %",
+      "Ninguno: con menos de 500 no se ve absolutamente nada",
+      "Leo: su acierto es menor, pero a 250 llega menos la suerte"
+    ],
+    "correcta": 3,
+    "explicacion": "A cara o cruz, un 60 % o más en 15 operaciones sale tres de cada diez veces; un 54 % o más en 250, una de cada diez. Tampoco lo de Leo es una prueba, pero dice más."
   }
 ]

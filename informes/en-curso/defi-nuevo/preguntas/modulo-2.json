@@ -1,0 +1,282 @@
+[
+  {
+    "clave": "df2-m2-01",
+    "leccion": "de-la-plataforma-al-contrato",
+    "tipo": "recordar",
+    "enunciado": "¿Qué es un contrato inteligente?",
+    "opciones": [
+      "Un acuerdo legal firmado con certificado digital y guardado por una notaría",
+      "La cuenta que una empresa abre a cada cliente dentro de su propia base de datos de saldos",
+      "Un programa guardado en una blockchain que se ejecuta al recibir una operación",
+      "Un sistema de inteligencia artificial que decide dónde conviene invertir"
+    ],
+    "correcta": 2,
+    "explicacion": "Es un programa: hace lo que tiene escrito, con cualquiera y a cualquier hora. No interpreta, no decide y no es un documento legal."
+  },
+  {
+    "clave": "df2-m2-02",
+    "leccion": "de-la-plataforma-al-contrato",
+    "tipo": "aplicar",
+    "enunciado": "Irene deposita 700 USDC en un protocolo. Un mes después, el emisor de USDC bloquea la dirección del contrato donde están. ¿Qué ha fallado?",
+    "opciones": [
+      "La pieza de la stablecoin, porque su emisor puede bloquear direcciones concretas",
+      "El programa del protocolo, que tenía un error en la función de retirar",
+      "La wallet de Irene, que debía haber retirado antes el permiso de gasto",
+      "Nada: en DeFi ninguna empresa puede impedir que se mueva un token"
+    ],
+    "correcta": 0,
+    "explicacion": "Los USDC siguen en el contrato, pero el emisor ha impedido que se muevan. Depositar en un protocolo no elimina el riesgo de la moneda que usas."
+  },
+  {
+    "clave": "df2-m2-03",
+    "leccion": "de-la-plataforma-al-contrato",
+    "tipo": "caso",
+    "enunciado": "Tomás lee que un protocolo es «100 % descentralizado». En la documentación encuentra: «actualizable, clave de administración 1 de 1, cambios inmediatos». ¿Qué debe concluir?",
+    "opciones": [
+      "Que nadie manda en él, porque el programa es público y se puede leer entero",
+      "Que hace falta la votación de los usuarios antes de aplicar un cambio",
+      "Que solo pueden tocar la página web, no el contrato",
+      "Que una sola persona puede cambiar el programa hoy mismo"
+    ],
+    "correcta": 3,
+    "explicacion": "«1 de 1» significa que basta una clave, e «inmediatos», que no hay espera para salir. La palabra descentralizado no cambia ninguna de las dos cosas."
+  },
+  {
+    "clave": "df2-m2-04",
+    "leccion": "de-la-plataforma-al-contrato",
+    "tipo": "aplicar",
+    "enunciado": "Dos protocolos hacen lo mismo. En uno, los cambios esperan cuatro días y necesitan tres firmas de cinco. En el otro, una firma y ninguna espera. Roban una clave en cada uno. ¿Qué pasa?",
+    "opciones": [
+      "En los dos se puede vaciar el contrato, porque una clave robada vale por todas",
+      "En el primero no basta para cambiar nada; en el segundo, sí",
+      "En ninguno pasa nada: un contrato no se puede cambiar",
+      "En el primero se pierde todo al cuarto día, y en el segundo se tarda más"
+    ],
+    "correcta": 1,
+    "explicacion": "Con tres firmas de cinco, una sola clave robada no alcanza. Donde una clave basta y no hay espera, quien la roba cambia el contrato en ese momento."
+  },
+  {
+    "clave": "df2-m2-05",
+    "leccion": "de-la-plataforma-al-contrato",
+    "tipo": "aplicar",
+    "enunciado": "El dinero depositado en un protocolo que guarda ether pasa de 50 a 40 millones de dólares en una semana en que el ether baja un 20 %. ¿Qué indica?",
+    "opciones": [
+      "Que una quinta parte de los usuarios ha retirado su depósito esa semana",
+      "Que han robado diez millones y el equipo todavía no lo ha comunicado",
+      "Que la bajada puede ser solo de precio, sin que haya salido nadie",
+      "Que el protocolo ha devuelto diez millones a los que prestan"
+    ],
+    "correcta": 2,
+    "explicacion": "50 × 0,8 = 40. El valor depositado se mide en dólares: si la moneda baja un 20 %, la suma baja lo mismo aunque la cantidad de ether sea idéntica."
+  },
+  {
+    "clave": "df2-m2-06",
+    "leccion": "de-la-plataforma-al-contrato",
+    "tipo": "caso",
+    "enunciado": "Olga deposita en un protocolo, lleva el recibo a otro para ganar más y deja que un gestor automático lo mueva. Solo ha investigado el primero. ¿Qué se le escapa?",
+    "opciones": [
+      "Que basta con que falle una de las piezas para perder el depósito",
+      "Que al repartir entre varios programas el riesgo de cada uno se divide",
+      "Que el primer protocolo responde de lo que ocurra en los que vienen después",
+      "Que un recibo no se puede llevar a otro sitio"
+    ],
+    "correcta": 0,
+    "explicacion": "No ha repartido su dinero: lo ha apilado. El mismo depósito depende ahora de todos los programas a la vez, y cada uno añade su propia forma de fallar."
+  },
+  {
+    "clave": "df2-m2-07",
+    "leccion": "de-la-plataforma-al-contrato",
+    "tipo": "recordar",
+    "enunciado": "¿Qué demuestra que un protocolo haya pasado una auditoría?",
+    "opciones": [
+      "Que un supervisor europeo ha autorizado al equipo a captar depósitos",
+      "Que una aseguradora devolverá el dinero si aparece un error en el contrato",
+      "Que las claves de administración ya no pueden usarse para cambiar nada del contrato",
+      "Que alguien revisó el programa en una fecha, sin garantizar que no falle"
+    ],
+    "correcta": 3,
+    "explicacion": "Una auditoría busca fallos en un programa concreto y puede no verlos. No es una autorización ni un seguro, y no dice nada de quién tiene las claves."
+  },
+  {
+    "clave": "df2-m2-08",
+    "leccion": "wallet-firmas-y-aprobaciones",
+    "tipo": "aplicar",
+    "enunciado": "Bruno va a cambiar 120 USDC. Su wallet le muestra: «Permiso de gasto · USDC · cantidad: ilimitada». ¿Qué hace?",
+    "opciones": [
+      "Firma tal cual y desconecta la wallet de la página en cuanto termine el cambio",
+      "Cambia la cantidad por 120 y firma si lo demás cuadra",
+      "Firma tal cual, porque solo tiene 120 USDC en ese momento",
+      "Rechaza: ningún protocolo serio pide permisos"
+    ],
+    "correcta": 1,
+    "explicacion": "El permiso es un paso normal; lo que sobra es «ilimitada». También alcanzaría a los USDC que guarde ahí más adelante, y desconectar no lo anula."
+  },
+  {
+    "clave": "df2-m2-09",
+    "leccion": "wallet-firmas-y-aprobaciones",
+    "tipo": "recordar",
+    "enunciado": "¿Qué consigue una página cuando conectas tu wallet y todavía no has firmado nada?",
+    "opciones": [
+      "Mover los tokens que tengas, pero solo hasta que cierres la pestaña",
+      "Guardar tu clave privada para no volver a pedírtela en cada visita que hagas",
+      "Un permiso de gasto por el saldo de ese día",
+      "Ver tu dirección pública y el saldo que hay en ella"
+    ],
+    "correcta": 3,
+    "explicacion": "Conectar enseña datos que ya eran públicos. Para mover algo hace falta que firmes después, y ahí es donde hay que leer."
+  },
+  {
+    "clave": "df2-m2-10",
+    "leccion": "wallet-firmas-y-aprobaciones",
+    "tipo": "aplicar",
+    "enunciado": "Clara dio en marzo un permiso ilimitado de USDC a un protocolo y dejó de usarlo. En octubre ingresa 900 USDC en esa wallet. ¿Qué puede hacer hoy aquel contrato?",
+    "opciones": [
+      "Mover los 900, porque el permiso ilimitado sigue en vigor y alcanza al saldo nuevo",
+      "Nada, porque un permiso caduca a los seis meses de no usarse",
+      "Mover solo lo que Clara tenía en marzo, cuando firmó el permiso de gasto",
+      "Pedirle otra firma, porque el saldo ha cambiado desde entonces"
+    ],
+    "correcta": 0,
+    "explicacion": "Un permiso ilimitado no mira la fecha ni el saldo de aquel día: alcanza a lo que haya de esa moneda hasta que se retira."
+  },
+  {
+    "clave": "df2-m2-11",
+    "leccion": "wallet-firmas-y-aprobaciones",
+    "tipo": "caso",
+    "enunciado": "Hugo quiere revisar sus permisos. Busca «quitar permisos» y el primer resultado es un anuncio con el nombre de una herramienta conocida. ¿Qué es lo más prudente?",
+    "opciones": [
+      "Entrar en el anuncio, ya que los buscadores comprueban quién se anuncia en ellos",
+      "Entrar y firmar solo si la página se ve igual que la original",
+      "Escribir a mano la dirección de la página que ya conoce",
+      "Pedir en un foro que alguien le mande el enlace correcto"
+    ],
+    "correcta": 2,
+    "explicacion": "Una copia puede ser idéntica y un anuncio lo paga cualquiera. Escribir la dirección, y guardarla en favoritos, evita depender del buscador o de un desconocido."
+  },
+  {
+    "clave": "df2-m2-12",
+    "leccion": "wallet-firmas-y-aprobaciones",
+    "tipo": "caso",
+    "enunciado": "Una página ofrece a Irene un regalo. La wallet muestra: «Firma sin coste · Permit · USDC · gastador 0x3c…e1 · cantidad máxima». ¿Qué ocurre si firma?",
+    "opciones": [
+      "Nada: una firma sin coste no tiene efecto",
+      "Da permiso a esa dirección para llevarse sus USDC",
+      "Recibe el regalo, y la cantidad máxima es lo que le van a ingresar",
+      "Solo demuestra que la wallet es suya, como quien inicia sesión en una página"
+    ],
+    "correcta": 1,
+    "explicacion": "«Permit» es un mensaje que vale como permiso de gasto. Que nombre una moneda, un gastador y una cantidad es lo que lo distingue de una firma para identificarse."
+  },
+  {
+    "clave": "df2-m2-13",
+    "leccion": "wallet-firmas-y-aprobaciones",
+    "tipo": "aplicar",
+    "enunciado": "Tomás tiene ether y tres tokens distintos en su cuenta. ¿Cuál de estas firmas, hecha en una página maliciosa, puede poner en peligro las cuatro cosas a la vez?",
+    "opciones": [
+      "Una delegación de la cuenta a un programa del atacante",
+      "Un permiso ilimitado sobre el token que más valor tiene de los tres",
+      "Una transacción que envía 0,1 ether a la dirección del atacante",
+      "Un mensaje de identificación sin moneda ni cantidad"
+    ],
+    "correcta": 0,
+    "explicacion": "El permiso alcanza a una moneda y la transacción a lo que dice. La delegación deja que un programa actúe en nombre de la cuenta entera."
+  },
+  {
+    "clave": "df2-m2-14",
+    "leccion": "wallet-firmas-y-aprobaciones",
+    "tipo": "aplicar",
+    "enunciado": "Olga retira un permiso de USDC que dio a un contrato. ¿Qué debería leer en la ventana de su wallet?",
+    "opciones": [
+      "La misma moneda, su propia dirección y la cantidad que le quedaba por gastar",
+      "Una firma gratuita, sin moneda ni cantidad",
+      "Una petición de su frase semilla para confirmar que es la dueña",
+      "La misma moneda, el mismo contrato y la cantidad cero"
+    ],
+    "correcta": 3,
+    "explicacion": "Retirar es dar el mismo permiso por cero, y paga comisión. Si aparece otra cantidad está dando un permiso nuevo, y la frase semilla no se da nunca."
+  },
+  {
+    "clave": "df2-m2-15",
+    "leccion": "gas-redes-y-puentes",
+    "tipo": "aplicar",
+    "enunciado": "Entrar y salir de un protocolo cuesta 9 $ en comisiones de red. Bruno quiere probar con 150 $ y su hermana con 3.000 $. ¿Qué parte se lleva la comisión?",
+    "opciones": [
+      "El 6 % a los dos, porque hacen las mismas operaciones",
+      "El 6 % a Bruno y el 0,3 % a su hermana",
+      "El 0,6 % a Bruno y el 0,03 % a su hermana, al ser la misma red",
+      "El 6 % a Bruno y el 12 % a su hermana, que mueve veinte veces más dinero"
+    ],
+    "correcta": 1,
+    "explicacion": "9 ÷ 150 = 6 % y 9 ÷ 3.000 = 0,3 %. La comisión depende del trabajo y de la demanda, no del importe, y por eso pesa más en cantidades pequeñas."
+  },
+  {
+    "clave": "df2-m2-16",
+    "leccion": "gas-redes-y-puentes",
+    "tipo": "recordar",
+    "enunciado": "Un puente guarda los originales en una red y crea copias en otra. ¿Qué da valor a esas copias?",
+    "opciones": [
+      "Que la red de destino cobre comisiones más bajas que la de origen",
+      "Que el emisor de la moneda original se haya comprometido a canjear las copias",
+      "Que los originales sigan guardados en la caja del puente",
+      "Que las copias lleven el mismo nombre que la moneda original"
+    ],
+    "correcta": 2,
+    "explicacion": "La copia es un resguardo. Si los originales salen de la caja, el resguardo sigue circulando con el mismo nombre y ya no hay nada detrás."
+  },
+  {
+    "clave": "df2-m2-17",
+    "leccion": "gas-redes-y-puentes",
+    "tipo": "aplicar",
+    "enunciado": "La caja de un puente guardaba 80.000 tokens, con 80.000 copias en circulación. Un atacante saca 60.000. ¿Qué respaldo le queda a cada copia, si nadie repone nada?",
+    "opciones": [
+      "Una cuarta parte del original",
+      "Tres cuartas partes del original",
+      "El original entero",
+      "Nada, porque un puente atacado pierde siempre todo lo que tenía"
+    ],
+    "correcta": 0,
+    "explicacion": "Quedan 20.000 originales para 80.000 copias: 20.000 ÷ 80.000 = 25 %. Las tres cuartas partes son lo que se llevaron, no lo que queda."
+  },
+  {
+    "clave": "df2-m2-18",
+    "leccion": "gas-redes-y-puentes",
+    "tipo": "caso",
+    "enunciado": "Clara deposita una stablecoin nativa en un protocolo que admite como garantía copias creadas por un puente. Ella no tiene ninguna. ¿Le afecta que roben en el puente?",
+    "opciones": [
+      "No, porque su moneda es nativa y no ha pasado por ese puente",
+      "No, porque el protocolo separa el dinero de cada persona en su propia cuenta",
+      "Sí, porque su stablecoin se convierte en copia al depositarla",
+      "Sí, porque pueden quedar préstamos sin cubrir y pararse las retiradas de todos"
+    ],
+    "correcta": 3,
+    "explicacion": "Si alguien pidió prestado dejando copias que ya no valen, el protocolo se queda con el agujero. Quien depositó comparte ese riesgo aunque su moneda sea nativa."
+  },
+  {
+    "clave": "df2-m2-19",
+    "leccion": "gas-redes-y-puentes",
+    "tipo": "recordar",
+    "enunciado": "¿Cómo pudo el atacante de Kelp sacar los originales de la caja en abril de 2026?",
+    "opciones": [
+      "Con permisos ilimitados que los usuarios habían firmado en una web copiada",
+      "Con un fallo en el programa de préstamos de Aave",
+      "Con un mensaje falso que dio por bueno el único verificador",
+      "Con la frase semilla de un empleado que cayó en una oferta de trabajo falsa"
+    ],
+    "correcta": 2,
+    "explicacion": "El mensaje decía que en otra red se habían destruido copias, y no era verdad. Bastaba con un verificador. El programa de Aave funcionó como estaba escrito."
+  },
+  {
+    "clave": "df2-m2-20",
+    "leccion": "gas-redes-y-puentes",
+    "tipo": "caso",
+    "enunciado": "Hugo tiene 400 USDC en una red de segunda capa y nada más en esa wallet. Quiere enviarlos y la wallet no le deja. ¿Qué es lo más probable?",
+    "opciones": [
+      "Que las copias no se puedan enviar a otra dirección",
+      "Que le falte la moneda de esa red para pagar la comisión",
+      "Que tenga que dar antes un permiso de gasto ilimitado a la red",
+      "Que en esas redes haya que enviar un mínimo de 1.000 dólares"
+    ],
+    "correcta": 1,
+    "explicacion": "Por norma general, el gas se paga en la moneda propia de la red y no en el token que envías. Conviene tener siempre un poco."
+  }
+]

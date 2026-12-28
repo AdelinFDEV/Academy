@@ -1,21 +1,36 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>La pestaña de mercados es la más útil de la ficha y la que menos se abre. Enseña en qué plataformas se negocia la moneda, contra qué, a qué precio en cada sitio, con qué diferencia entre compra y venta y con cuánto dinero esperando a un 2 % del precio. Con esas columnas se mide la liquidez real, que es lo que decide si podrás vender cuando quieras. Aquí las lees una a una.</p>
+  <p>Liquidez es poder vender sin hundir el precio. Se mide en la lista de mercados de la ficha, con dos datos. El spread es lo que cuesta comprar y vender al momento. La profundidad a −2 % es el dinero que espera para comprarte antes de que el precio baje un 2 %. En las plataformas descentralizadas se mira el tamaño del pool, el fondo común con el que se negocia.</p>
 </div>
 
-<h2>Liquidez: la pregunta que el precio no responde</h2>
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "volumen-falso-y-wash-trading",
+  "enunciado": "Un token negocia 2 millones de euros al día. El 75 % viene de una plataforma que Dolores no conoce ni consigue identificar. ¿Con qué volumen se queda para decidir?",
+  "opciones": [
+    "Con 500.000 €, lo que se negocia fuera de esa plataforma",
+    "Con 1,5 millones, lo que declara la plataforma mayor",
+    "Con 2 millones, porque la web ya ha filtrado lo falso",
+    "Con cero, porque una señal así prueba que todo es inventado"
+  ],
+  "correcta": 0,
+  "explicacion": "Quita la parte que no sabe explicar: 2 × 0,25 = 0,5 millones. No necesita demostrar que el resto sea falso, y tampoco puede darlo por comprobado: las webs filtran, pero no revisan cada operación."
+}
+</script></div>
 
-<p>La <a href="/glosario/liquidez">liquidez</a> es la facilidad con la que puedes cambiar una moneda por dinero sin mover su precio. Una moneda líquida se compra y se vende en segundos, en cantidades grandes, casi al precio que marca la pantalla. Una poco líquida te obliga a aceptar un precio peor cuanto más quieras comprar o vender.</p>
+<h2>¿Quién le va a comprar sus 600 €?</h2>
 
-<p>Es la propiedad más infravalorada por quien empieza, porque no se nota al entrar. Al comprar 100 € de casi cualquier cosa no hay problema. Se nota al salir, sobre todo cuando todo el mundo quiere salir a la vez. Por eso conviene medirla antes.</p>
+<p>Aurora ha descontado el volumen que no sabe explicar. Le queda la pregunta que de verdad le importa. Si pone 600 € en Brisa, el token inventado del curso, y un día quiere salir, ¿habrá alguien al otro lado?</p>
+
+<p>Al entrar no se nota: siempre hay quien te venda 50 €. Se nota al salir, y más cuando muchos quieren salir a la vez. Por eso se mira antes.</p>
 
 <h2>El libro de órdenes, en dos minutos</h2>
 
-<p>Para entender las columnas hay que saber de dónde salen. En un exchange centralizado, cada par tiene un <a href="/glosario/libro-de-ordenes">libro de órdenes</a>: la lista de todas las órdenes de compra y de venta que esperan a ejecutarse, ordenadas por precio.</p>
+<p>La <a href="/glosario/liquidez">liquidez</a> es la facilidad para cambiar una moneda por dinero sin mover su precio. En una plataforma con empresa detrás, un <a href="/glosario/exchange">exchange</a>, sale del <a href="/glosario/libro-de-ordenes">libro de órdenes</a>: la lista de quienes esperan para comprar y para vender, ordenada por precio. Este es inventado, de una moneda que cotiza en torno a 1 €:</p>
 
 <table class="prose-table">
   <thead>
-    <tr><th>Quieren comprar (bids)</th><th>Precio</th><th>Quieren vender (asks)</th></tr>
+    <tr><th>Esperan para comprar</th><th>Precio</th><th>Esperan para vender</th></tr>
   </thead>
   <tbody>
     <tr><td></td><td>1,03 €</td><td>40.000 unidades</td></tr>
@@ -27,102 +42,107 @@
   </tbody>
 </table>
 
-<p>En este libro inventado, el mejor precio al que alguien vende es 1,01 € y el mejor al que alguien compra es 0,99 €. La diferencia entre los dos es el <a href="/glosario/spread">spread</a>. Si compras ahora mismo pagas 1,01 €; si vendes, recibes 0,99 €. <strong>Nada más comprar ya vas un 2 % por detrás</strong>, sin que el precio se haya movido.</p>
+<p>Si compras ahora, pagas 1,01 €, el mejor precio de quien vende. Si vendes, recibes 0,99 €, el mejor de quien compra. Esa distancia es el <a href="/glosario/spread">spread</a>. <strong>Comprar y vender al momento te cuesta casi un 2 %</strong> sin que nada se haya movido. Se paga una vez en el viaje entero: la mitad al entrar y la otra mitad al salir.</p>
 
-<h2>Las columnas de la pestaña de mercados</h2>
+<h2>Las cinco cosas que miras en cada mercado</h2>
 
-<p>Con el libro en la cabeza, la tabla se lee sola. Cada fila es un par en una plataforma.</p>
+<p>En la lista de mercados, cada fila es un par: la moneda y aquello por lo que se cambia, en una plataforma concreta. Con el libro en la cabeza, se lee sola.</p>
 
 <table class="prose-table">
   <thead>
-    <tr><th>Columna</th><th>Qué dice</th><th>Qué buscar</th></tr>
+    <tr><th>Dato</th><th>Qué dice</th><th>Brisa, en la plataforma conocida</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Exchange y par</strong></td><td>Dónde se negocia y contra qué</td><td>Plataformas conocidas y varios pares</td></tr>
-    <tr><td><strong>Precio</strong></td><td>El último precio en ese par</td><td>Que no se aleje del de las demás filas</td></tr>
-    <tr><td><strong>Spread</strong></td><td>Distancia entre el mejor precio de compra y el de venta</td><td>Cuanto más estrecho, mejor</td></tr>
-    <tr><td><strong>Profundidad +2 %</strong></td><td>Dinero en órdenes de venta hasta un 2 % por encima del precio</td><td>Cuánto puedes comprar sin subirlo más de un 2 %</td></tr>
-    <tr><td><strong>Profundidad −2 %</strong></td><td>Dinero en órdenes de compra hasta un 2 % por debajo</td><td>Cuánto puedes vender sin bajarlo más de un 2 %</td></tr>
-    <tr><td><strong>Volumen 24 h</strong></td><td>Lo negociado en ese par</td><td>Que no esté todo en una sola fila</td></tr>
-    <tr><td><strong>Confianza o Trust Score</strong></td><td>La valoración de la web sobre ese par</td><td>Alta, o verde</td></tr>
+    <tr><td><strong>Plataforma y par</strong></td><td>Dónde se negocia y contra qué</td><td>Aurora la conoce y podría comprar ahí</td></tr>
+    <tr><td><strong>Spread</strong></td><td>Lo que cuesta comprar y vender al momento</td><td>0,6 %</td></tr>
+    <tr><td><strong>Profundidad a +2 %</strong></td><td>Cuánto puedes comprar sin subir el precio más de un 2 %</td><td>1.100 €</td></tr>
+    <tr><td><strong>Profundidad a −2 %</strong></td><td>Cuánto puedes vender sin bajarlo más de un 2 %</td><td>900 €</td></tr>
+    <tr><td><strong>Volumen de 24 horas</strong></td><td>Lo que ese mercado declara haber negociado</td><td>Una parte pequeña del total</td></tr>
   </tbody>
 </table>
 
-<p>La columna que casi nadie mira y más vale es la de <strong>profundidad −2 %</strong>. Responde a la pregunta concreta: si mañana quiero vender, ¿cuánto dinero hay esperando a comprarme antes de que el precio caiga un 2 %?</p>
+<p>La que más te interesa es la <strong>profundidad a −2 %: es la puerta de salida</strong>. A diciembre de 2026, CoinMarketCap la da junto a la otra («Profundidad de +2 % / −2 %»). Si no encuentras el spread, abre ese mercado en la propia plataforma: su libro de órdenes suele verse sin tener cuenta.</p>
 
-<div class="prose-dato">
-  <span class="prose-dato-cifra">−2 %</span>
-  <span class="prose-dato-texto">La columna de la salida. Si vas a poner 5.000 € en una moneda y ahí solo hay 800 €, ya sabes lo que va a pasar el día que vendas.</span>
+<p>Las webs lo resumen en notas propias, y las notas cambian: CoinGecko daba a cada par un color, verde, amarillo o rojo, y lo retiró en marzo de 2026. El spread y la profundidad siguen ahí cuando el atajo desaparece.</p>
+
+<h2>Más volumen no es más salida</h2>
+
+<p>Lo normal sería elegir el mercado con más volumen. Mira lo que pasaba con UNI, el token de Uniswap, el 27 de diciembre de 2026, según los datos públicos de CoinGecko. En Websea se declaraban 32,8 millones de dólares en 24 horas. En Binance, 16,7 millones: la mitad. La profundidad contaba otra historia.</p>
+
+<div class="prose-chart">
+  <div class="prose-chart-title">UNI contra USDT: dinero esperando a −2 %, en dólares</div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">Binance</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:100%"></div></div>
+    <span class="prose-chart-value">640.900 $</span>
+  </div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">Websea</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:9.8%"></div></div>
+    <span class="prose-chart-value">62.500 $</span>
+  </div>
 </div>
 
-<h2>Las dos notas de las webs</h2>
+<p>El mercado con el doble de volumen tenía diez veces menos dinero esperando. Eso no demuestra que su volumen sea falso. Demuestra que, para saber si puedes salir, <strong>el volumen es la columna equivocada</strong>. La profundidad tampoco es una garantía, porque las órdenes se pueden retirar, pero exige poner dinero en el libro.</p>
 
-<p>Las dos webs resumen todo lo anterior en una valoración propia. Miden lo mismo con escalas distintas.</p>
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> comparar tu compra con la profundidad de todos los mercados sumados, o con la del mejor, aunque nunca vayas a usarlo. Tú vendes en tu plataforma. Si allí esperan 900 €, da igual que en otra haya 50.000: para llegar tendrías que abrir una cuenta y mover las monedas, justo el día en que tienes prisa.</div>
+</div>
+
+<h2>En un DEX no hay libro: hay un pool</h2>
+
+<p>Muchos tokens pequeños solo se negocian en un <a href="/glosario/dex">DEX</a>, una plataforma descentralizada que funciona con programas y sin empresa que guarde tu dinero. Ahí no suele haber libro, sino un fondo común, un <a href="/glosario/liquidity-pool">liquidity pool</a>. El más sencillo guarda el mismo valor de dos monedas, y el precio sale de la proporción entre ellas.</p>
+
+<p>Un pool «de 40.000 €» tiene, por tanto, unos 20.000 € en tokens y otros 20.000 € en la moneda con la que te pagan. <strong>Solo la segunda mitad te sirve para salir</strong>, y no puedes vaciarla: cuanto más vendes, peor te paga.</p>
 
 <div class="prose-vs">
   <div class="prose-vs-lado prose-vs-lado--a">
-    <p class="prose-vs-title">Liquidity Score</p>
-    <p class="prose-vs-sub">CoinMarketCap · de 0 a 1.200</p>
+    <p class="prose-vs-title">Lo que parece</p>
+    <p class="prose-vs-sub">«Hay 40.000 €, y yo solo tengo 5.000»</p>
     <ul>
-      <li data-tono="favor">Mide el slippage de órdenes de distinto tamaño</li>
-      <li data-tono="favor">Da más peso a órdenes de 100 a 10.000 dólares</li>
-      <li data-tono="favor">1.200: slippage mínimo hasta 200.000 dólares</li>
-      <li data-tono="contra">0: menos de 100 dólares en algún lado del libro</li>
+      <li data-tono="contra">Cuenta también los tokens, que no te pagan nada</li>
+      <li data-tono="contra">Supone que cobras todo al precio de la pantalla</li>
     </ul>
   </div>
   <div class="prose-vs-lado prose-vs-lado--b">
-    <p class="prose-vs-title">Trust Score</p>
-    <p class="prose-vs-sub">CoinGecko · verde, amarillo o rojo</p>
+    <p class="prose-vs-title">Lo que pasa</p>
+    <p class="prose-vs-sub">Tokens por valor de 5.000 €, vendidos de golpe</p>
     <ul>
-      <li data-tono="favor">Mira el spread y la profundidad a ±2 %</li>
-      <li data-tono="favor">Tiene en cuenta volumen y frecuencia de operaciones</li>
-      <li data-tono="favor">Los exchanges, además, reciben una nota de 1 a 10</li>
-      <li data-tono="contra">Cambia en tiempo real con el mercado</li>
+      <li data-tono="contra">Cobras 4.000 €: un 20 % menos</li>
+      <li data-tono="contra">Vender solo 200 € ya deja el precio un 2 % más abajo</li>
     </ul>
   </div>
 </div>
 
-<p>CoinMarketCap explica el criterio de su nota con una frase que resume la lección: lo que importa a la mayoría de los usuarios no es si se puede ejecutar una orden de 50 bitcoins, sino cuánto pierden por el camino en una orden de entre 100 y 10.000 dólares. Por eso pondera sobre todo ese tramo.</p>
-
-<div class="prose-callout prose-callout--info">
-  <div class="prose-callout-body">CoinGecko define su Trust Score de pares como la liquidez de un par, es decir, lo probable que es que puedas comprar o vender al precio que ves. Rehízo el sistema en mayo de 2026, y para los exchanges mide liquidez, regulación, ciberseguridad, incidentes pasados y prueba de reservas. Los pesos cambian; lo que mide, no.</div>
-</div>
-
-<h2>Exchange centralizado o DEX</h2>
-
-<p>En la tabla aparecen mezcladas dos clases de mercado, y la profundidad significa cosas algo distintas en cada una.</p>
-
-<p>En un exchange centralizado hay un libro de órdenes como el de arriba. En un <a href="/glosario/dex">DEX</a> normalmente no lo hay: se negocia contra un fondo común de monedas, un <a href="/glosario/liquidity-pool">liquidity pool</a>, y el precio lo fija una fórmula según cuánto hay de cada moneda en el fondo. Ahí la cifra que importa es el tamaño del pool: cuanto mayor es, menos se mueve el precio con cada operación.</p>
-
-<p>Para una moneda que solo se negocia en un DEX, la pregunta equivalente a la profundidad es: <strong>¿cuánto dinero hay en el pool?</strong> Un token con una capitalización de 50 millones y un pool de 40.000 € tiene un mercado de 40.000 €, diga lo que diga la portada. Y si quien puso esa liquidez puede retirarla cuando quiera, puede no tener ninguno mañana.</p>
-
-<h2>Cuatro comprobaciones en un minuto</h2>
-
-<ol class="prose-pasos">
-  <li><strong>¿En cuántas plataformas conocidas se negocia?</strong> Una sola, y pequeña, es una dependencia: si esa plataforma cierra o la retira, te quedas sin mercado.</li>
-  <li><strong>¿Cómo se reparte el volumen?</strong> Repartido entre varias filas es buena señal. Más del 80 % en una sola pide una explicación.</li>
-  <li><strong>¿Cuánto hay a −2 %?</strong> Compáralo con lo que piensas invertir. Si tu posición es mayor que esa cifra, tú solo moverías el mercado.</li>
-  <li><strong>¿Qué nota tiene el par principal?</strong> Confianza alta o Trust Score en verde. Un par rojo con mucho volumen es justo el caso de la lección anterior.</li>
-</ol>
+<p>La cuenta vale para el pool corriente, a partes iguales y sin comisiones. Hay otros, de <a href="/glosario/liquidez-concentrada">liquidez concentrada</a>, que se comportan distinto. En todos queda una pregunta más: quién puso ese dinero y si puede retirarlo. Si lo retira, te quedas sin salida.</p>
 
 <div data-bloque="pregunta"><script type="application/json">
 {
-  "enunciado": "Vas a invertir 3.000 € en una moneda. En su pestaña de mercados, el par con más volumen tiene 600 € de profundidad a −2 % y 700 € a +2 %. ¿Qué significa para ti?",
+  "enunciado": "Marcial tiene cuenta solo en la plataforma A y quiere poner 2.000 € en un token. ¿Qué dato mira primero para saber si podrá salir?",
   "opciones": [
-    "Que es un buen momento, porque hay equilibrio entre compras y ventas",
-    "Que tu orden por sí sola movería el precio mucho más de un 2 %, al entrar y al salir",
-    "Que la moneda tiene un spread del 2 %",
-    "Que el volumen de la moneda es de 1.300 € al día"
+    "Los 9 millones de volumen que declara la plataforma B, la que más negocia",
+    "Los 45.000 € que esperan a −2 % sumando las seis plataformas",
+    "Los 1.500 € que esperan a −2 % en la plataforma A",
+    "Los 7.000 € que hay a +2 % en la plataforma A"
   ],
-  "correcta": 1,
-  "explicacion": "Tu posición es cuatro o cinco veces mayor que todo lo que hay esperando a un 2 % del precio. Comprarías encareciendo el precio y venderías hundiéndolo."
+  "correcta": 2,
+  "explicacion": "Vende donde tiene la cuenta, así que manda la profundidad a −2 % de su plataforma. Con 1.500 € esperando, vender 2.000 bajaría el precio más de un 2 %. La cifra a +2 % le habla de comprar, no de salir."
 }
 </script></div>
 
-<h2>Ejercicio: la ficha de liquidez</h2>
-
-<p>Para cada una de tus tres monedas, abre la pestaña de mercados y rellena una línea con cinco datos: número de plataformas donde se negocia, porcentaje del volumen que se lleva la primera, spread del par principal, profundidad a −2 % en ese par y nota de confianza o Trust Score. Lo normal es que la moneda grande y la pequeña parezcan de planetas distintos. Guarda la línea: en la lección siguiente la conviertes en euros.</p>
+<div class="prose-ejercicio">
+<h2>Ejercicio: la línea de liquidez</h2>
+<p><strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> la lista de mercados de tus tres monedas. O los datos de Aurora: UNI en Binance, 640.900 $ a −2 % y un spread del 0,02 %; LEO en Bitfinex, 9.560 $ y 0,02 %; Brisa en la plataforma conocida, 900 € y 0,6 %.</p>
+<ol class="prose-pasos">
+  <li><strong>Elige un mercado por moneda:</strong> el de la plataforma donde tú comprarías y venderías. Si no tienes cuenta en ninguna, el de una que conozcas.</li>
+  <li><strong>Apunta la profundidad a −2 %.</strong> Mira si está en dólares o en euros.</li>
+  <li><strong>Apunta el spread</strong>, si aparece. Si no, resta los dos mejores precios de su libro de órdenes y divide entre el precio.</li>
+  <li><strong>Si solo está en un DEX,</strong> apunta el tamaño del pool entero, tal como sale. En la lección siguiente harás la cuenta con él.</li>
+  <li><strong>Ordénalas</strong> de más a menos salida.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> una línea por moneda con el dinero que espera de verdad. A Aurora le sale UNI, LEO y Brisa, en ese orden. LEO es la duodécima moneda por tamaño y en ese mercado tiene menos de 10.000 $ esperando: ser grande no es ser fácil de vender. Su spread era mínimo, y eso tampoco lo arregla. Ese día, en GroveX, una de las que Aurora no conoce, esperaban 56.800 $. La cifra que cuenta es la del sitio donde vendes tú. En la lección siguiente las escribes en tu revisión.</p>
+</div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> la liquidez es poder vender sin hundir el precio, y se mide en la pestaña de mercados. El spread es lo que pierdes nada más entrar. La profundidad a −2 % es lo que hay esperando a comprarte. Si tu posición es mayor que esa cifra, el mercado eres tú.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> antes de comprar, mira la puerta de salida: la profundidad a −2 % en la plataforma donde vas a vender. El volumen dice lo que pasó; la profundidad, quién espera ahora. En un DEX, apunta el tamaño del pool, y recuerda que la mitad son los propios tokens.</div>
 </div>

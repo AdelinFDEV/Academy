@@ -1,117 +1,119 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>Seguimos a Nerea, una inversora inventada, durante todo 2025: una compra, un traspaso, dos ventas y tres permutas, una de ellas a una stablecoin. Calculamos cada operación con las reglas del módulo. El resultado: 11.661,70 € en la base del ahorro y una cuota de 2.328,96 €. Al final lo repites con tus propios datos.</p>
+  <p>El 2025 de Nerea tiene siete movimientos y solo cinco cuentan. Con las tres reglas del módulo sale un número: 11.789,42 € de ganancia neta, por los que pagaría 2.355,78 €. Lo ves hecho operación a operación, rehaces una parte para comprobar que sabes y empiezas tu propia hoja de ganancias.</p>
 </div>
 
-<h2>El punto de partida: los lotes que Nerea ya tenía</h2>
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "el-metodo-fifo",
+  "enunciado": "Compraste 2 SOL en 2023 en una plataforma y 3 SOL en 2024 en otra. Hoy vendes 3 SOL desde la segunda. ¿Qué monedas salen para Hacienda?",
+  "opciones": [
+    "Las 3 de 2024, porque son las que están en la plataforma desde la que vendes",
+    "Las 2 de 2023 y 1 de 2024",
+    "Las 3 más caras, elijas la plataforma que elijas",
+    "Una mezcla de las 5, a su precio medio"
+  ],
+  "correcta": 1,
+  "explicacion": "Hay una sola fila de SOL, con todas las plataformas juntas, y sale primero lo más antiguo: las 2 de 2023 y, para completar, 1 de 2024."
+}
+</script></div>
 
-<p>Nerea vive en Madrid y tributa en territorio común. Los precios del caso están redondeados para que las cuentas se sigan. Llega al 1 de enero de 2025 con tres compras de años anteriores. Como viste en la lección 2.2, la comisión de cada compra se suma a su <a href="/glosario/valor-de-adquisicion">valor de adquisición</a>.</p>
+<h2>Con qué empieza Nerea el año</h2>
+
+<p>Nerea, a la que conoces desde la primera lección, vive en Madrid y usa dos plataformas, A y B, además de un <a href="/glosario/cold-wallet">cold wallet</a>, un monedero sin conexión a internet. Se sienta a calcular su 2025 y se encuentra tres compras de años anteriores. Sin ellas no puede empezar: son las primeras que salen.</p>
 
 <table class="prose-table">
   <thead>
-    <tr><th>Lote</th><th>Dónde</th><th>Cantidad</th><th>Pagó</th><th>Comisión</th><th>Coste por unidad</th></tr>
+    <tr><th>Compra</th><th>Cantidad</th><th>Pagó, con comisión</th><th>Coste por unidad</th></tr>
   </thead>
   <tbody>
-    <tr><td>15-03-2023</td><td>Exchange A</td><td>0,20 BTC</td><td>4.800 €</td><td>12 €</td><td>24.060 €</td></tr>
-    <tr><td>05-06-2024</td><td>Exchange A</td><td>2 ETH</td><td>6.800 €</td><td>13,60 €</td><td>3.406,80 €</td></tr>
-    <tr><td>10-11-2024</td><td>Exchange B</td><td>0,10 BTC</td><td>7.000 €</td><td>14 €</td><td>70.140 €</td></tr>
+    <tr><td>15-3-2023, en A</td><td>0,20 BTC</td><td>4.812,00 €</td><td>24.060,00 €</td></tr>
+    <tr><td>8-4-2024, en A</td><td>2 ETH</td><td>6.813,60 €</td><td>3.406,80 €</td></tr>
+    <tr><td>10-11-2024, en B</td><td>0,10 BTC</td><td>7.014,00 €</td><td>70.140,00 €</td></tr>
   </tbody>
 </table>
 
-<p>Dos colas, por tanto: una de <a href="/glosario/bitcoin">bitcoin</a> y otra de ether. Da igual que los bitcoin estén en dos <a href="/glosario/exchange">exchanges</a>: el <a href="/glosario/fifo">FIFO</a> los ordena por fecha, no por plataforma.</p>
-
-<h2>El año, operación a operación</h2>
+<h2>Sus siete movimientos</h2>
 
 <div class="prose-hitos">
   <div class="prose-hito">
-    <span class="prose-hito-fecha">20 de enero</span>
-    <p><strong>Compra 0,05 BTC</strong> por 4.900 €, más 9,80 € de comisión. No tributa. Añade un lote al final de la cola, con un coste de 4.909,80 €.</p>
+    <span class="prose-hito-fecha">20 de enero, en B</span>
+    <p>Compra 0,05 <a href="/glosario/bitcoin">bitcoin</a> por 4.900 € más 9,80 €. No cuenta: abre un lote de 4.909,80 €.</p>
   </div>
   <div class="prose-hito">
-    <span class="prose-hito-fecha">12 de febrero</span>
-    <p><strong>Traspasa 0,05 BTC del exchange B a su <a href="/glosario/cold-wallet">cold wallet</a>.</strong> El traspaso no tributa. La red le cobra 0,0002 BTC, con el bitcoin a 92.000 €.</p>
+    <span class="prose-hito-fecha">12 de febrero, de B a su cold wallet</span>
+    <p>Pasa 0,05 BTC. B le cobra 3 € de su saldo en euros. No cuentan ni el envío ni los 3 €.</p>
   </div>
   <div class="prose-hito">
-    <span class="prose-hito-fecha">3 de marzo</span>
-    <p><strong>Vende 0,15 BTC por euros</strong> en el exchange A, a 80.000 €: 12.000 €, menos 24 € de comisión.</p>
+    <span class="prose-hito-fecha">3 de marzo, en A</span>
+    <p>Vende 0,15 BTC por 12.000 €. Comisión: 24 €.</p>
   </div>
   <div class="prose-hito">
-    <span class="prose-hito-fecha">15 de mayo</span>
-    <p><strong>Permuta 1 ETH por 15 SOL.</strong> Tanto el ether entregado como los SOL recibidos valen 2.300 €. La plataforma le cobra aparte 4,60 € de su saldo en euros.</p>
+    <span class="prose-hito-fecha">15 de mayo, en A</span>
+    <p>Cambia 1 ETH por 15 SOL. Cada parte vale 2.300 €. Comisión: 4,60 €, en euros.</p>
   </div>
   <div class="prose-hito">
-    <span class="prose-hito-fecha">10 de agosto</span>
-    <p><strong>Pasa 0,10 BTC a USDC</strong> en el exchange B, para asegurar la subida. Recibe 11.600 USDC, que ese día valen 10.000 €. Comisión: 10 €.</p>
+    <span class="prose-hito-fecha">10 de agosto, en B</span>
+    <p>Cambia los 0,10 BTC que tiene allí por 11.600 USDC, una <a href="/glosario/stablecoin">stablecoin</a>. Valen 10.000 €. Comisión: 10 €.</p>
   </div>
   <div class="prose-hito">
-    <span class="prose-hito-fecha">20 de octubre</span>
-    <p><strong>Cambia 5.800 USDC por 1,45 ETH.</strong> Ese día, unos y otros valen 4.988 €. Comisión: 4,99 €.</p>
+    <span class="prose-hito-fecha">20 de octubre, en B</span>
+    <p>Vende los 11.600 USDC por 9.976 €. Comisión: 9,98 €.</p>
   </div>
   <div class="prose-hito">
-    <span class="prose-hito-fecha">5 de diciembre</span>
-    <p><strong>Vende 1,2 ETH por euros</strong> en el exchange B, a 2.700 €: 3.240 €, menos 6,48 € de comisión.</p>
+    <span class="prose-hito-fecha">5 de diciembre, en A</span>
+    <p>Vende 1 ETH por 2.700 €. Comisión: 5,40 €.</p>
   </div>
 </div>
 
-<h2>Las cuentas, una a una</h2>
+<h2>Las cinco cuentas, una a una</h2>
 
-<p><strong>La compra de enero</strong> no genera resultado. Solo alarga la cola de bitcoin.</p>
+<ol class="prose-pasos">
+  <li><strong>Marzo, bitcoin.</strong> Obtiene 12.000 − 24 = 11.976 €. Salen 0,15 BTC de 2023: 0,15 × 24.060 = 3.609 €. Gana 8.367 €. Del lote quedan 0,05.</li>
+  <li><strong>Mayo, ether.</strong> Obtiene 2.300 − 4,60 = 2.295,40 €. Sale 1 ETH, que costó 3.406,80 €. Pierde 1.111,40 €. Los 15 SOL entran por 2.300 €.</li>
+  <li><strong>Agosto, bitcoin.</strong> Obtiene 10.000 − 10 = 9.990 €. Salen los 0,05 que quedaban de 2023 (1.203 €) y 0,05 de 2024 (3.507 €): 4.710 €. Gana 5.280 €. Los USDC entran por 10.000 €.</li>
+  <li><strong>Octubre, USDC.</strong> Obtiene 9.976 − 9,98 = 9.966,02 €. Le costaron 10.000 €. Pierde 33,98 €: el USDC sigue al dólar, y el dólar vale ahora algo menos en euros.</li>
+  <li><strong>Diciembre, ether.</strong> Obtiene 2.700 − 5,40 = 2.694,60 €. Sale el otro ETH de 2024, 3.406,80 €. Pierde 712,20 €.</li>
+</ol>
 
-<p><strong>El traspaso de febrero.</strong> Mover monedas a una wallet propia no tributa. Queda la comisión de red, pagada en bitcoin. Hacienda no ha publicado criterio sobre ella. Aplicamos la lectura prudente de la lección 2.1: tratarla como una transmisión de 0,0002 BTC. Valen 18,40 € y, por FIFO, costaron 4,81 €. Ganancia: 13,59 €. Es poco dinero, pero mueve la cola: del lote de 2023 quedan 0,1998 BTC.</p>
+<p>Agosto es la que más engaña. Los bitcoin que entrega estaban en B, pero la fila manda y sale antes lo que quedaba de la compra hecha en A. Y Nerea no vio un euro ese día, pero la ganancia ya es de 2025.</p>
 
-<p><strong>La venta de marzo.</strong> El valor de transmisión es 12.000 − 24 = 11.976 €. Los 0,15 BTC salen del lote de 2023: 0,15 × 24.060 = 3.609 €. Ganancia: 8.367 €. Quedan 0,0498 BTC de ese lote.</p>
-
-<p><strong>La <a href="/glosario/permuta">permuta</a> de mayo.</strong> El mayor de los dos valores de mercado es 2.300 €; menos la comisión, 2.295,40 €. El ether que sale es el más antiguo, y costó 3.406,80 €. Pérdida: 1.111,40 €. Los 15 SOL entran en su cartera con un valor de adquisición de 2.300 €.</p>
-
-<p><strong>El paso a <a href="/glosario/stablecoin">stablecoin</a> de agosto.</strong> Nerea lo hace en el exchange B, donde tiene los bitcoin de 2024. Al FIFO le da igual: primero sale lo que queda del lote de 2023, comprado en el exchange A.</p>
-
-<table class="prose-table">
-  <thead>
-    <tr><th>Sale del lote</th><th>Cantidad</th><th>Coste por unidad</th><th>Coste</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>15-03-2023</td><td>0,0498 BTC</td><td>24.060 €</td><td>1.198,19 €</td></tr>
-    <tr><td>10-11-2024</td><td>0,0502 BTC</td><td>70.140 €</td><td>3.521,03 €</td></tr>
-    <tr><td colspan="3"><strong>Valor de adquisición de lo entregado</strong></td><td><strong>4.719,22 €</strong></td></tr>
-  </tbody>
-</table>
-
-<p>El valor de transmisión es 10.000 − 10 = 9.990 €. Ganancia: 5.270,78 €. Nerea no ha visto un euro, pero la ganancia ya es de 2025. Sus 11.600 USDC quedan con un coste de 10.000 €.</p>
-
-<p><strong>La permuta de octubre.</strong> Entrega la mitad de sus USDC, que le costaron 5.000 €. Ahora valen 4.988 €, porque el dólar ha bajado un poco frente al euro. Menos la comisión, 4.983,01 €. Pérdida: 16,99 €. Una stablecoin también da resultados, aunque sean pequeños. Los 1,45 ETH entran con un coste de 4.988 €, es decir, 3.440 € por unidad.</p>
-
-<p><strong>La venta de diciembre.</strong> Valor de transmisión: 3.240 − 6,48 = 3.233,52 €. Por FIFO sale el ether que quedaba de 2024 (3.406,80 €) y 0,2 ETH del lote de octubre (688 €). Coste: 4.094,80 €. Pérdida: 861,28 €.</p>
+<div data-bloque="ordenar"><script type="application/json">
+{
+  "titulo": "El método, en orden",
+  "instrucciones": "Ordena los pasos para calcular un año entero, el tuyo o el de cualquiera.",
+  "pasos": [
+    "Reunir el historial de todas las plataformas y monederos, desde la primera compra",
+    "Marcar los envíos entre cuentas propias, para que no parezcan ventas",
+    "Con los envíos ya marcados, poner en fila las compras de cada moneda por fecha",
+    "Calcular cada venta y cada cambio, sacando primero el lote más antiguo",
+    "Sumar ganancias y restar pérdidas del año"
+  ]
+}
+</script></div>
 
 <h2>El número que va a la Renta</h2>
 
 <table class="prose-table">
   <thead>
-    <tr><th>Operación</th><th>Valor de transmisión</th><th>Valor de adquisición</th><th>Resultado</th></tr>
+    <tr><th>Operación</th><th>Transmisión</th><th>Adquisición</th><th>Resultado</th></tr>
   </thead>
   <tbody>
-    <tr><td>Comisión de red en BTC (febrero)</td><td>18,40 €</td><td>4,81 €</td><td>+13,59 €</td></tr>
-    <tr><td>Venta de 0,15 BTC (marzo)</td><td>11.976,00 €</td><td>3.609,00 €</td><td>+8.367,00 €</td></tr>
-    <tr><td>Permuta de 1 ETH por SOL (mayo)</td><td>2.295,40 €</td><td>3.406,80 €</td><td>−1.111,40 €</td></tr>
-    <tr><td>Permuta de 0,10 BTC por USDC (agosto)</td><td>9.990,00 €</td><td>4.719,22 €</td><td>+5.270,78 €</td></tr>
-    <tr><td>Permuta de 5.800 USDC por ETH (octubre)</td><td>4.983,01 €</td><td>5.000,00 €</td><td>−16,99 €</td></tr>
-    <tr><td>Venta de 1,2 ETH (diciembre)</td><td>3.233,52 €</td><td>4.094,80 €</td><td>−861,28 €</td></tr>
-    <tr><td colspan="3"><strong>Saldo de ganancias y pérdidas de 2025</strong></td><td><strong>+11.661,70 €</strong></td></tr>
+    <tr><td>Marzo: 0,15 BTC</td><td>11.976,00 €</td><td>3.609,00 €</td><td>+8.367,00 €</td></tr>
+    <tr><td>Mayo: 1 ETH por SOL</td><td>2.295,40 €</td><td>3.406,80 €</td><td>−1.111,40 €</td></tr>
+    <tr><td>Agosto: 0,10 BTC por USDC</td><td>9.990,00 €</td><td>4.710,00 €</td><td>+5.280,00 €</td></tr>
+    <tr><td>Octubre: 11.600 USDC</td><td>9.966,02 €</td><td>10.000,00 €</td><td>−33,98 €</td></tr>
+    <tr><td>Diciembre: 1 ETH</td><td>2.694,60 €</td><td>3.406,80 €</td><td>−712,20 €</td></tr>
+    <tr><td colspan="3"><strong>Saldo de 2025</strong></td><td><strong>+11.789,42 €</strong></td></tr>
   </tbody>
 </table>
 
-<p>Las ganancias suman 13.651,37 € y las pérdidas, 1.989,67 €. Las dos nacen de transmisiones, así que se restan entre sí dentro del mismo año. El saldo, 11.661,70 €, va a la <a href="/glosario/base-del-ahorro">base del ahorro</a>. Suponemos que Nerea no tiene nada más en esa caja: ni intereses, ni dividendos, ni pérdidas pendientes de otros años.</p>
-
-<p>Ahora la escala del módulo 1. Los primeros 6.000 € pagan el 19 %: 1.140 €. Los 5.661,70 € restantes pagan el 21 %: 1.188,96 €.</p>
-
-<div class="prose-dato">
-  <span class="prose-dato-cifra">2.328,96 €</span>
-  <span class="prose-dato-texto">La cuota de Nerea por sus criptomonedas en 2025, con la escala del ahorro del territorio común. Es un 19,97 % de su ganancia neta.</span>
-</div>
+<p>Gana 13.647 € y pierde 1.857,58 €. Se restan entre sí y el saldo va a la <a href="/glosario/base-del-ahorro">base del ahorro</a>. Los primeros 6.000 € pagan el 19 %, 1.140 €; los 5.789,42 € restantes, el 21 %, 1.215,78 €. La cuota, que es lo que sale a pagar, suma <strong>2.355,78 €</strong>.</p>
 
 <div data-bloque="tramos"><script type="application/json">
 {
-  "titulo": "La cuota de Nerea, tramo a tramo",
-  "etiqueta": "Saldo de ganancias y pérdidas en la base del ahorro (€)",
+  "titulo": "Lo que paga Nerea, tramo a tramo",
+  "etiqueta": "Saldo de ganancias y pérdidas (€)",
   "tramos": [
     { "hasta": 6000, "tipo": 19 },
     { "hasta": 50000, "tipo": 21 },
@@ -119,50 +121,64 @@
     { "hasta": 300000, "tipo": 27 },
     { "hasta": null, "tipo": 30 }
   ],
-  "valorInicial": 11661.7,
+  "valorInicial": 11789.42,
   "max": 100000,
   "paso": 100,
-  "nota": "Escala del ahorro del territorio común, vigente desde 2025. Prueba con 13.651,37 €: es lo que tributaría si no hubiera declarado sus pérdidas."
+  "nota": "Escala del ahorro en territorio común, la misma en 2025 y en 2026 (a diciembre de 2026). Supone que no hay nada más en la base del ahorro."
 }
 </script></div>
 
-<p>Tres cosas que el caso enseña mejor que cualquier definición:</p>
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> apuntar las ventas buenas y olvidar las malas. Con 13.647 €, Nerea pagaría 2.745,87 €: 390,09 € de más, por no restar sus tres pérdidas.</div>
+</div>
 
-<ul>
-  <li><strong>El orden manda.</strong> Cada salida cambia lo que queda en la cola. Si te saltas la operación de febrero, todas las de bitcoin posteriores salen mal.</li>
-  <li><strong>Lo que no vendes no cuenta.</strong> A 31 de diciembre le quedan 0,0998 BTC, 1,25 ETH, 15 SOL y 5.800 USDC, con sus costes apuntados. Su <a href="/glosario/plusvalia-latente">plusvalía latente</a> no tributa.</li>
-  <li><strong>Las pérdidas trabajan.</strong> Las tres operaciones en negativo le rebajan la base en 1.989,67 €. En el módulo 5 verás qué pasa cuando las pérdidas superan a las ganancias.</li>
-</ul>
+<p>El 31 de diciembre le quedan 0,10 BTC, la mitad en A y la mitad en su cold wallet. Para Hacienda son 0,05 de la compra de 2024 y 0,05 de la de enero: 8.416,80 € de coste. También tiene los 15 SOL. Ese será el punto de partida de 2026. Además recibió un poco de <a href="/glosario/staking">staking</a> y un <a href="/glosario/airdrop">airdrop</a>, monedas que llegaron sin comprarlas. Los calcularás en el módulo 3.</p>
 
-<div data-bloque="ordenar"><script type="application/json">
+<div class="prose-ejercicio">
+<h2>Ejercicio: rehaz una parte y empieza tu hoja</h2>
+<p><strong>Tu expediente fiscal, parte 2 de 7.</strong> <strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> una hoja de cálculo en tu ordenador y los movimientos de Nerea. Si no tienes criptomonedas, haz los tres primeros pasos.</p>
+<ol class="prose-pasos">
+  <li><strong>Crea seis columnas:</strong> fecha, plataforma, qué sale, valor de transmisión, valor de adquisición y resultado.</li>
+  <li><strong>Rellena octubre y diciembre</strong> de Nerea sin mirar las cuentas, solo con la lista de movimientos y la tabla de compras.</li>
+  <li><strong>Compruébalo:</strong> las dos suman −746,18 €. Añade las otras tres operaciones y el total tiene que darte 11.789,42 €. Si te sale 11.804,80 €, olvidaste las comisiones de octubre y diciembre.</li>
+  <li><strong>Empieza la tuya.</strong> En otra pestaña, escribe el nombre de cada plataforma y monedero que has usado, y pide el historial de una, desde tu primera compra.</li>
+  <li><strong>Copia tu compra más antigua</strong> como primer lote: fecha, cantidad y coste con comisión. El resto lo irás completando.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> una hoja que ya da el resultado correcto con Nerea, lista para tus datos. Si más adelante te sobran o te faltan monedas, busca la plataforma o el envío que falta; no lo tapes con una cifra inventada.</p>
+</div>
+
+<div data-bloque="cuaderno"><script type="application/json">
 {
-  "titulo": "El método, en orden",
-  "instrucciones": "Ordena los pasos para calcular un año de operaciones con criptomonedas.",
-  "pasos": [
-    "Reunir el historial completo de todas las plataformas y wallets, también el de años anteriores",
-    "Ordenar todas las operaciones por fecha y separarlas por criptomoneda",
-    "Anotar cada compra como un lote, con su comisión sumada al coste",
-    "En cada venta o permuta, calcular el valor de transmisión y consumir lotes por FIFO",
-    "Sumar ganancias y pérdidas del año y llevar el saldo a la base del ahorro"
+  "clave": "mi-hoja-de-ganancias",
+  "titulo": "¿Qué tiene ya tu hoja de ganancias, qué falta por reunir y qué harás primero?",
+  "uso": "Es la parte 2 de tu expediente fiscal. La releerás en la última lección.",
+  "ayuda": "Tres líneas: lo que ya está, lo que falta y el primer paso, con su fecha. Sin importes ni claves: eso se queda en tu hoja, en tu ordenador.",
+  "ejemplo": "Tiene: una pestaña de bitcoin y otra de ether, con las compras de la plataforma A. Falta: el historial completo de la plataforma B y la prueba del envío a mi cold wallet. Primero: el sábado descargo el historial de B desde la primera compra y lo copio en la hoja."
+}
+</script></div>
+
+<h2>Antes del examen</h2>
+
+<ol class="prose-pasos">
+  <li><strong>Qué cuenta.</strong> Toda criptomoneda que sale a cambio de otra cosa: vender, cambiar, pasar a una stablecoin o pagar. Comprar con euros y mover entre tus cuentas, no.</li>
+  <li><strong>Los dos números.</strong> Lo que obtienes menos lo que costó, con las comisiones de cada lado. En un cambio, el mayor de los dos valores.</li>
+  <li><strong>La fila.</strong> Sale primero lo más antiguo, con una fila por moneda y todas tus plataformas juntas.</li>
+  <li><strong>El año.</strong> Se suman las ganancias, se restan las pérdidas y el saldo va a la base del ahorro.</li>
+</ol>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "titulo": "Repaso del módulo",
+  "afirmaciones": [
+    { "texto": "Si paso bitcoin a USDC y no retiro euros, la ganancia es del año del cambio.", "verdadero": true, "explicacion": "Es un cambio de una criptomoneda por otra. Cuenta ese día, haya euros o no. Lección 2.1." },
+    { "texto": "La comisión de enviar monedas a mi propio monedero se suma a lo que me costaron.", "verdadero": false, "explicacion": "Es irrelevante para el IRPF: ni suma al coste ni es una pérdida. Lección 2.2." },
+    { "texto": "En un cambio, lo que recibo entra en mi cartera con el valor que usé para calcular la operación.", "verdadero": true, "explicacion": "El mayor de los dos valores de mercado pasa a ser el coste de lo nuevo. Lección 2.2." },
+    { "texto": "Si vendo desde una plataforma, solo miro las compras que hice en ella.", "verdadero": false, "explicacion": "La fila es una por moneda y junta todas las plataformas. Lección 2.3." },
+    { "texto": "Las pérdidas del año se restan de las ganancias antes de calcular lo que se paga.", "verdadero": true, "explicacion": "A Nerea, sus tres pérdidas le rebajan el saldo de 13.647 € a 11.789,42 €. Esta lección." }
   ]
 }
 </script></div>
 
-<h2>Ejercicio: tu propio año</h2>
-
-<p>Ahora hazlo con tus datos. Necesitas una hoja de cálculo y un par de horas.</p>
-
-<ol class="prose-pasos">
-  <li><strong>Descarga el historial completo</strong> de cada plataforma que hayas usado, desde tu primera compra. No solo el del último año: los lotes antiguos son los primeros que salen.</li>
-  <li><strong>Júntalo todo en una hoja</strong>, una fila por movimiento: fecha, plataforma, tipo de operación, moneda entregada y cantidad, moneda recibida y cantidad, valor en euros y comisión.</li>
-  <li><strong>Marca los traspasos entre tus cuentas</strong> y empareja cada salida con su entrada. Guarda el identificador de cada uno.</li>
-  <li><strong>Crea una pestaña por criptomoneda</strong> con sus lotes en orden de fecha: cantidad, coste total y cantidad que queda.</li>
-  <li><strong>Recorre el último año</strong> operación a operación, como con Nerea: valor de transmisión, lotes consumidos, resultado.</li>
-  <li><strong>Suma los resultados y aplica la escala.</strong> Guarda la hoja: los lotes que quedan son el punto de partida del año que viene.</li>
-</ol>
-
-<p>Si al emparejar te sobran monedas sin compra conocida, o te faltan, no lo tapes con una estimación. Es la señal de que falta una plataforma, un traspaso o una recompensa por anotar. En el módulo 6 verás qué documentación guardar y cómo llevar este resultado a Renta Web.</p>
-
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> el cálculo de un año es siempre el mismo bucle: ordenar por fecha, separar por moneda, consumir lotes por FIFO y restar. Las permutas y el paso a stablecoin cuentan igual que una venta, y lo recibido en ellas abre un lote nuevo.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> un año se calcula siempre igual: reunir, marcar lo que no cuenta, ordenar por fecha, sacar el lote más antiguo y sumar. A Nerea, siete movimientos le dejan un saldo de 11.789,42 € y 2.355,78 € a pagar. Guarda la hoja: los lotes que quedan abren el año siguiente.</div>
 </div>

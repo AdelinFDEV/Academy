@@ -1,0 +1,66 @@
+  "defi-y-stablecoins": {
+    title: "Curso de DeFi y stablecoins en español",
+    description:
+      "Curso de DeFi y stablecoins: qué respalda un dólar digital, qué firmas, quién paga el rendimiento, los riesgos, los impuestos y tu lista antes de depositar.",
+    h1: "Curso de DeFi y stablecoins: qué mirar antes de depositar",
+    terminos: {
+      stablecoin: "stablecoin",
+      wallet: "wallet",
+      colateral: "colateral",
+      MiCA: "mica",
+    },
+    // Todo sale del temario (scripts/cursos/defi-y-stablecoins/curso.json).
+    para: {
+      si: [
+        "Te han hablado de ganar un porcentaje con dólares digitales y quieres saber de dónde sale.",
+        "Tienes alguna stablecoin y no sabes qué la respalda ni quién te la cambiaría por euros.",
+        "Has conectado tu wallet a alguna página y no tienes claro qué firmaste.",
+        "Quieres decidir con una cuenta hecha, y que «no me compensa» sea una respuesta válida.",
+      ],
+      no: [
+        "Buscas qué protocolo da más: el curso no recomienda ninguno.",
+        "Empiezas desde cero con las criptomonedas. Antes conviene el curso de Bitcoin o el de seguridad.",
+        "Buscas programar contratos inteligentes. Aquí se aprende a leerlos por fuera, no a escribirlos.",
+      ],
+    },
+    // Fuentes en informes/revision-curso-defi-y-stablecoins.md.
+    alDia: {
+      fecha: "diciembre de 2026",
+      puntos: [
+        "Las stablecoins en la Unión Europea después de la opinión de la ESMA de octubre de 2026, y qué cambia el 8 de enero de 2027.",
+        "El puente de Kelp, en abril de 2026: cómo se perdieron unos 292 millones de dólares y qué recuperó la gente.",
+        "Lo que paga hoy un depósito en DeFi al lado de la deuda pública, con la cuenta hecha hasta después de impuestos.",
+      ],
+    },
+    faq: [
+      {
+        q: "¿Es seguro ganar intereses con stablecoins?",
+        a: "Tiene riesgos que una cuenta de banco no tiene: puede fallar el código, la moneda puede dejar de valer un dólar y no hay un fondo de garantía que te devuelva el dinero. El curso enseña a ver esos riesgos y a decidir si te compensa. Puedes perder todo lo que deposites.",
+      },
+      {
+        q: "¿Necesito experiencia previa?",
+        a: "Es de nivel intermedio: conviene saber qué es bitcoin y qué es una wallet. No hace falta haber usado DeFi, ni gastar dinero ni conectar una wallet para hacer los ejercicios.",
+      },
+      {
+        q: "¿Qué me llevo hecho al terminar?",
+        a: "Tu lista antes de depositar: siete preguntas en orden, cómo decides tu máximo, cuándo saldrías y las señales que te obligan a parar. La escribes por partes a lo largo del curso y la puedes descargar en PDF.",
+      },
+      {
+        q: "¿El curso recomienda algún protocolo?",
+        a: "No. Los protocolos reales salen como ejemplo para aprender a leerlos. El caso que recorre el curso es inventado, y su protagonista acaba decidiendo no entrar.",
+      },
+      {
+        q: "¿Explica los impuestos en España?",
+        a: "Sí, tiene una lección: qué se declara al cobrar un rendimiento, qué al vender lo cobrado y qué no ha aclarado todavía Hacienda. No sustituye a un asesor fiscal.",
+      },
+      {
+        q: "¿El certificado es un título oficial?",
+        a: "No. Es un certificado de aprovechamiento de AdelinBTC Academy, con tu nombre, tu nota y un código que cualquiera puede comprobar en su página pública. No es un título homologado.",
+      },
+      {
+        q: "¿Cuánto cuesta el curso?",
+        a: "Está incluido en la suscripción Premium, junto con el resto de cursos y las herramientas de la academia. No se paga aparte.",
+        enlace: { href: "/premium", texto: "Ver qué incluye Premium" },
+      },
+    ],
+  },

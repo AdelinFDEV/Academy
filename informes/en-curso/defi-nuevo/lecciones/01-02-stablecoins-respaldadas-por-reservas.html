@@ -1,0 +1,144 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>USDT y USDC valen un dólar porque hay quien puede devolverlas al emisor y cobrar un dólar. Si esa puerta funciona, el precio no se aleja. Aquí aprendes a mirar cuatro cosas: qué hay en las reservas, quién lo comprueba, quién puede canjear y qué puede hacer el emisor con tu saldo. Y verás que, si vives en la Unión Europea, tus derechos no son los mismos con una que con otra.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "que-es-una-stablecoin",
+  "enunciado": "Un amigo te dice: «Tengo 2.000 USDC en mi wallet y Circle me paga por ellos los intereses de sus reservas». ¿Qué le contestas?",
+  "opciones": [
+    "Que es verdad, pero solo si los guarda más de un año",
+    "Que los cobra quien creó la wallet, y por eso es gratis",
+    "Que esos intereses se los queda el emisor, y tener USDC no paga nada",
+    "Que se los pagan en dólares, así que dependen del cambio con el euro"
+  ],
+  "correcta": 2,
+  "explicacion": "El emisor invierte los dólares y se queda lo que rinden. En la Unión Europea, además, tiene prohibido pagar intereses por tener la moneda. Si tu amigo cobra algo, lo paga otro, y conviene saber quién."
+}
+</script></div>
+
+<h2>Marina mira qué hay detrás de USDC</h2>
+
+<p>En Almenara, el protocolo inventado que le enseñó su compañero, se depositan USDC. Así que, antes de mirar Almenara, Marina mira la moneda. Su compañero le dice que no hay nada que mirar: «Es un dólar. Lo pone en la pantalla».</p>
+
+<p>La pantalla enseña el precio de este momento. Lo que Marina quiere saber es otra cosa: <strong>quién tiene la obligación de darle un dólar por ese token, y si podría hacerlo un mal día.</strong></p>
+
+<h2>Por qué el precio vuelve a un dólar</h2>
+
+<p>Quien entrega un dólar al emisor recibe un token nuevo. Quien devuelve el token recibe el dólar, y el token se destruye. A esa vuelta se le llama <strong>canje</strong>. Mira qué ocurre si el precio se separa:</p>
+
+<ol class="prose-pasos">
+  <li><strong>USDC baja a 0,98 $ en el mercado.</strong> Mucha gente vende con prisa.</li>
+  <li><strong>Una empresa que canjea con el emisor compra 100.000.</strong> Paga 98.000 $.</li>
+  <li><strong>Los devuelve al emisor.</strong> Recibe 100.000 $ y gana 2.000, menos sus gastos.</li>
+  <li><strong>Otras hacen lo mismo.</strong> Con tantas compras, el precio sube hacia un dólar.</li>
+</ol>
+
+<p>Comprar barato en un sitio para vender más caro en otro se llama <a href="/glosario/arbitraje">arbitraje</a>. Nadie lo hace por ayudarte, pero es lo que sostiene el precio. Tiene una condición: que el canje funcione. Si se cierra, aunque sea un fin de semana, nadie quiere comprar a 0,98 algo que no sabe si podrá devolver. En la lección 1.4 verás un caso.</p>
+
+<h2>Qué hay en las reservas y quién lo comprueba</h2>
+
+<p>Las reservas son lo que el emisor guarda para poder pagar los canjes. No basta con que valgan lo suficiente: tienen que poder venderse deprisa, justo cuando todo el mundo quiere salir.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Qué guarda</th><th>¿Se vende con prisa?</th><th>Qué puede fallar</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Deuda pública a pocas semanas</td><td>Muy bien</td><td>Poco: casi no pierde valor al venderla</td></tr>
+    <tr><td>Dinero en bancos</td><td>Bien, si el banco está sano</td><td>Que cierre el banco</td></tr>
+    <tr><td>Préstamos a empresas</td><td>Mal en una crisis</td><td>Que no paguen o nadie los compre</td></tr>
+    <tr><td>Oro o bitcoin</td><td>Sí, al precio del día</td><td>Que ese precio haya caído</td></tr>
+  </tbody>
+</table>
+
+<p>La segunda pregunta es quién confirma que eso está ahí. Se confunden mucho dos documentos:</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Atestación</p>
+    <p class="prose-vs-sub">La foto de un día</p>
+    <ul>
+      <li data-tono="favor">Una firma externa confirma las cifras de una fecha</li>
+      <li data-tono="favor">Puede salir cada mes</li>
+      <li data-tono="contra">No dice qué pasó el día antes ni el de después</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Auditoría de cuentas</p>
+    <p class="prose-vs-sub">El examen de un año</p>
+    <ul>
+      <li data-tono="favor">Revisa las cuentas enteras de la empresa</li>
+      <li data-tono="favor">Mira también cómo se controla el dinero</li>
+      <li data-tono="contra">Llega meses después de cerrar el año</li>
+    </ul>
+  </div>
+</div>
+
+<p>Una atestación mensual es útil. Pero si lees «reservas auditadas», mira cuál de las dos es. Ninguna promete que mañana siga todo igual.</p>
+
+<h2>Quién te la cambia por dinero</h2>
+
+<p>Aquí las dos grandes se separan, y es lo que más te afecta. Vender en una plataforma lo puede hacer cualquiera, al precio que haya en ese momento. Cobrar un dólar entero del emisor es otra cosa. La ley europea de criptomonedas, <a href="/glosario/mica">MiCA</a>, obliga al emisor autorizado a devolver el valor completo a cualquiera que la tenga.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Si vives en España, a finales de diciembre de 2026</th><th>USDC</th><th>USDT</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>¿Tiene un emisor autorizado en la UE?</td><td>Sí, una filial francesa de Circle</td><td>No está en el registro europeo</td></tr>
+    <tr><td>¿Puedes pedirle un dólar por token?</td><td>Sí, por ley</td><td>No tienes ese derecho europeo</td></tr>
+    <tr><td>Qué piden</td><td>Identificarte y una cuenta bancaria europea que acepte dólares</td><td>Cuenta en Tether y 100.000 $ como mínimo</td></tr>
+    <tr><td>Cuánto tarda o cuesta</td><td>No más de 5 días laborables, según Circle; en tensión puede retrasarse</td><td>1.000 $ o el 0,1 %, lo que sea mayor</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Tener derecho al canje no es cobrar en el acto.</strong> Un sábado por la noche, lo único inmediato es vender al precio del mercado. El derecho sirve para otra cosa: no tener que malvender si puedes esperar.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> creer que cualquier particular puede llamar a la puerta del emisor. Ignacio tiene 3.000 USDT y piensa que Tether siempre le dará 3.000 $. No llega al mínimo. Si un mal día cotizan a 0,95 y necesita el dinero, cobra 2.850 $: pierde 150 $, unos 140 €.</div>
+</div>
+
+<h2>Lo que el emisor puede hacer con tu saldo</h2>
+
+<p>USDC y USDT son contratos inteligentes que controla una empresa. Ese contrato le permite bloquear una dirección, y lo que haya en ella deja de poder moverse. Se usa contra robos y por orden de las autoridades. Circle lo dice en sus condiciones: se reserva el derecho a hacerlo.</p>
+
+<p>Llevarla a tu propia wallet, la <a href="/glosario/autocustodia">autocustodia</a>, te protege si quiebra la plataforma donde la compraste. <strong>No te protege del emisor</strong>: ni de un bloqueo ni de que sus reservas fallen.</p>
+
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "titulo": "¿Qué pregunta contesta cada dato?",
+  "instrucciones": "Lees la web de un emisor. Lleva cada frase a la pregunta que responde.",
+  "grupos": [
+    { "id": "hay", "nombre": "Qué hay en las reservas" },
+    { "id": "comprueba", "nombre": "Quién lo comprueba" },
+    { "id": "canjea", "nombre": "Quién puede canjear" },
+    { "id": "bloquea", "nombre": "Qué puede hacer con tu saldo" }
+  ],
+  "elementos": [
+    { "texto": "«Una firma externa confirma las cifras el último día de cada mes»", "grupo": "comprueba", "explicacion": "Es una atestación: la foto de un día." },
+    { "texto": "«El 80 % está en deuda pública a menos de tres meses»", "grupo": "hay", "explicacion": "Se vende deprisa y casi sin descuento, que es lo que hace falta en un mal día." },
+    { "texto": "«Importe mínimo por operación: 50.000 dólares»", "grupo": "canjea", "explicacion": "Con ese mínimo, a un particular solo le queda vender en el mercado." },
+    { "texto": "«Podemos impedir los envíos desde una dirección»", "grupo": "bloquea", "explicacion": "Vale también si la tienes en tu propia wallet." },
+    { "texto": "«Atendemos a particulares con cuenta bancaria europea»", "grupo": "canjea", "explicacion": "Dice quién puede cobrar el dólar directamente del emisor." }
+  ]
+}
+</script></div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: hazle las cuatro preguntas a USDC</h2>
+<p><strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> internet. No hay que registrarse, comprar ni conectar nada.</p>
+<ol class="prose-pasos">
+  <li><strong>Escribe tú la dirección</strong> circle.com/transparency, sin buscarla en un anuncio. Está en inglés; el navegador la traduce.</li>
+  <li><strong>Busca «Reserves composition».</strong> Apunta qué guardan. «Treasuries» es deuda pública de Estados Unidos, «repo» son préstamos muy cortos garantizados con ella y «deposits», dinero en bancos.</li>
+  <li><strong>Busca quién lo comprueba</strong> y cada cuánto. La palabra es «attestation» o «assurance».</li>
+  <li><strong>Contesta las otras dos</strong> con esta lección: quién puede canjear y qué puede hacer el emisor.</li>
+</ol>
+<p>Compara con lo que apuntó Marina: «Deuda pública a menos de tres meses, préstamos de un día garantizados con ella y dinero en bancos. Informe mensual de una firma grande: es una atestación. Puedo pedir el canje porque vivo en España, con mis datos y sin prisa. Pueden bloquear mi dirección». Si una de tus cuatro respuestas es «no lo he encontrado», también vale: en otra moneda, eso ya sería una señal.</p>
+<p><strong>Lo que te llevas:</strong> cuatro preguntas que sirven para cualquier stablecoin con reservas. Las usarás al cerrar el módulo.</p>
+</div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> una stablecoin con reservas vale un dólar mientras el canje funcione. Pregunta qué guarda, quién lo comprueba, quién puede canjear y qué puede hacer el emisor. Si vives en la UE, puedes pedir a Circle un dólar por cada USDC, con papeleo y espera. Con USDT, no tienes ese derecho.</div>
+</div>

@@ -1,197 +1,282 @@
 [
   {
-    "clave": "pt-m5-01",
+    "clave": "pt2-m5-01",
     "leccion": "antes-durante-y-despues",
-    "enunciado": "¿Cuántos momentos para regular una emoción describe el modelo de Gross (1998)?",
+    "tipo": "recordar",
+    "enunciado": "Según el modelo de Gross, ¿qué tienen en común los cuatro primeros momentos para regular una emoción?",
     "opciones": [
-      "Dos",
-      "Cinco",
-      "Tres",
-      "Diez"
+      "Se usan solo después de perder",
+      "Actúan antes de que esté formada del todo",
+      "Sirven solo para las emociones desagradables",
+      "Consisten en disimular lo que ya se siente"
     ],
     "correcta": 1,
-    "explicacion": "Elegir la situación, modificarla, dirigir la atención, cambiar la interpretación y modular la respuesta."
+    "explicacion": "Elegir la situación, cambiarla, dirigir la atención y cambiar la lectura llegan antes. El quinto, frenar la reacción, llega cuando la emoción ya está en marcha."
   },
   {
-    "clave": "pt-m5-02",
+    "clave": "pt2-m5-02",
     "leccion": "antes-durante-y-despues",
-    "enunciado": "Los días que apuntas «muy mal» en tu Diario, no operas. ¿En qué momento del modelo de Gross actúa esta regla?",
+    "tipo": "aplicar",
+    "enunciado": "Nuria deja puestos el stop y el objetivo, cierra la aplicación y se va a cocinar. ¿Qué momento del modelo está usando?",
     "opciones": [
-      "Elegir la situación",
-      "Cambiar la interpretación",
-      "Modular la respuesta",
-      "En ninguno"
-    ],
-    "correcta": 0,
-    "explicacion": "Decides no ponerte en la situación. Es el primer momento, el más fácil de aplicar."
-  },
-  {
-    "clave": "pt-m5-03",
-    "leccion": "antes-durante-y-despues",
-    "enunciado": "Según Gross (2002), ¿qué pasa cuando reprimes una emoción?",
-    "opciones": [
-      "Desaparece por dentro y por fuera",
-      "Mejora tu memoria",
-      "Se convierte en la emoción contraria",
-      "Se nota menos por fuera, pero sigues sintiéndola y recuerdas peor lo que pasó"
-    ],
-    "correcta": 3,
-    "explicacion": "Reprimir reduce la expresión, no la experiencia, y empeora la memoria. Reinterpretar reduce las dos sin ese coste."
-  },
-  {
-    "clave": "pt-m5-04",
-    "leccion": "antes-durante-y-despues",
-    "enunciado": "¿Cuál de estas frases es una reinterpretación útil tras una pérdida dentro del plan?",
-    "opciones": [
-      "«Soy un desastre, nunca aprenderé»",
-      "«No pasa nada, no me importa»",
-      "«El mercado está manipulado contra mí»",
-      "«He perdido 1R, como estaba previsto en un método con ventaja»"
-    ],
-    "correcta": 3,
-    "explicacion": "Reinterpretar no es engañarse: es elegir una lectura que también es verdad y te deja pensar."
-  },
-  {
-    "clave": "pt-m5-05",
-    "leccion": "antes-durante-y-despues",
-    "enunciado": "¿Cuándo hay que apuntar el ánimo en el Diario para que el semáforo funcione?",
-    "opciones": [
-      "Antes de abrir la primera operación",
-      "Al final del día",
-      "Solo los días en que se pierde",
-      "Una vez a la semana"
-    ],
-    "correcta": 0,
-    "explicacion": "Si lo apuntas después de operar, el resultado del día te cambia la respuesta."
-  },
-  {
-    "clave": "pt-m5-06",
-    "leccion": "reglas-si-pasa-esto-hago-esto",
-    "enunciado": "¿Cuál de estas es una intención de implementación?",
-    "opciones": [
-      "«Si pierdo dos operaciones seguidas, cierro la plataforma hasta mañana»",
-      "«Quiero ser más disciplinado»",
-      "«Voy a operar mejor este mes»",
-      "«Tengo que controlar el FOMO»"
-    ],
-    "correcta": 0,
-    "explicacion": "Tiene la forma «si pasa X, hago Y», con un disparador reconocible y una acción concreta."
-  },
-  {
-    "clave": "pt-m5-07",
-    "leccion": "reglas-si-pasa-esto-hago-esto",
-    "enunciado": "¿Qué significa el valor d = 0,65 del metaanálisis de Gollwitzer y Sheeran (2006)?",
-    "opciones": [
-      "Que las reglas funcionan el 65 % de las veces",
-      "Que reducen las pérdidas un 65 %",
-      "Que el 65 % de la gente las usa",
-      "Un efecto de tamaño medio a grande sobre conseguir los objetivos"
-    ],
-    "correcta": 3,
-    "explicacion": "Es una medida estadística del tamaño del efecto, no un porcentaje de éxito."
-  },
-  {
-    "clave": "pt-m5-08",
-    "leccion": "reglas-si-pasa-esto-hago-esto",
-    "enunciado": "¿Qué encontró la revisión de 2024 sobre las intenciones de implementación?",
-    "opciones": [
-      "Que no tienen ningún efecto",
-      "Que solo funcionan en deportistas",
-      "Que el efecto es el doble de lo que se creía",
-      "Que, al corregir sesgos de publicación, el efecto es bastante más pequeño pero sigue siendo positivo"
-    ],
-    "correcta": 3,
-    "explicacion": "Una herramienta con un efecto real y modesto, barata y fácil de aplicar."
-  },
-  {
-    "clave": "pt-m5-09",
-    "leccion": "reglas-si-pasa-esto-hago-esto",
-    "enunciado": "¿Por qué funcionan las reglas «si-entonces», según Gollwitzer?",
-    "opciones": [
-      "Porque obligan a operar más",
-      "Porque eliminan las emociones",
-      "Porque trasladan la decisión al momento en que estás tranquilo",
-      "Porque las exige la ley"
-    ],
-    "correcta": 2,
-    "explicacion": "Cuando la situación aparece, la respuesta ya está decidida y asociada a ella."
-  },
-  {
-    "clave": "pt-m5-10",
-    "leccion": "la-lista-previa-a-operar",
-    "enunciado": "En el estudio de Haynes y otros (2009), ¿qué pasó tras introducir la lista de control de la OMS en los quirófanos?",
-    "opciones": [
-      "No cambió nada",
-      "Subieron las complicaciones",
-      "Bajaron las complicaciones y las muertes",
-      "Se dejó de operar"
-    ],
-    "correcta": 2,
-    "explicacion": "Las complicaciones pasaron del 11 % al 7 % y las muertes del 1,5 % al 0,8 % en ocho hospitales."
-  },
-  {
-    "clave": "pt-m5-11",
-    "leccion": "la-lista-previa-a-operar",
-    "enunciado": "¿Cómo usa el curso el estudio de la lista quirúrgica?",
-    "opciones": [
-      "Como prueba de que las listas hacen rentable a un trader",
-      "Como analogía: bajo presión, los expertos se saltan lo básico y una lista corta lo evita",
-      "Como estudio sobre traders",
-      "No lo usa"
+      "Frenar una reacción que ya ha empezado",
+      "Cambiar la situación en la que está",
+      "Cambiar la interpretación de lo que pasa",
+      "Elegir no operar durante ese día"
     ],
     "correcta": 1,
-    "explicacion": "Es un estudio de cirugía, no de trading. Se usa para una idea concreta, no como prueba."
+    "explicacion": "Sigue dentro de la operación, pero ya no tiene el gráfico delante. No ha elegido no operar: ha cambiado las condiciones."
   },
   {
-    "clave": "pt-m5-12",
+    "clave": "pt2-m5-03",
+    "leccion": "antes-durante-y-despues",
+    "tipo": "caso",
+    "enunciado": "A Tomás le salta el stop. Se queda quieto, con cara de que no pasa nada, y por dentro sigue furioso. Según los experimentos de Gross, ¿qué cabe esperar?",
+    "opciones": [
+      "Que el enfado baje poco a poco al no mostrarlo",
+      "Que su cuerpo se calme antes que el de los demás",
+      "Que el enfado siga igual, aunque no se le note",
+      "Que recuerde mejor lo ocurrido por estar atento"
+    ],
+    "correcta": 2,
+    "explicacion": "Eso es reprimir: reduce lo que se ve, no lo que se siente. Además empeora la memoria y activa más el cuerpo."
+  },
+  {
+    "clave": "pt2-m5-04",
+    "leccion": "antes-durante-y-despues",
+    "tipo": "aplicar",
+    "enunciado": "Irene arriesga 60 € en verde. El lunes está en verde y pierde 1R. El martes está en ámbar y gana el doble de lo que ha arriesgado ese día. ¿Cómo van los dos días?",
+    "opciones": [
+      "Gana 60 €",
+      "Queda a cero",
+      "Gana 30 €",
+      "Pierde 30 €"
+    ],
+    "correcta": 1,
+    "explicacion": "El lunes pierde 60 €. El martes, en ámbar, arriesga 30 € y gana 60. Queda a cero: a mitad de riesgo también se gana la mitad."
+  },
+  {
+    "clave": "pt2-m5-05",
+    "leccion": "antes-durante-y-despues",
+    "tipo": "caso",
+    "enunciado": "Rubén apunta su ánimo cada noche y ve que los días en que pone «bien» son los que gana. Concluye que su semáforo funciona. ¿Qué falla?",
+    "opciones": [
+      "Debería usar más colores para afinar",
+      "Lo apunta pocas veces al día",
+      "El ánimo no tiene relación con operar",
+      "Lo apunta cuando ya conoce el resultado"
+    ],
+    "correcta": 3,
+    "explicacion": "Haber ganado hace que el día parezca bueno. El ánimo se mira antes de la primera operación, cuando todavía puede decidir algo."
+  },
+  {
+    "clave": "pt2-m5-06",
+    "leccion": "antes-durante-y-despues",
+    "tipo": "caso",
+    "enunciado": "Los viernes, Clara sale del turno de noche y casi siempre opera mal. ¿Qué medida actúa en el primero de los cinco momentos?",
+    "opciones": [
+      "Repetirse, tras perder, que esa pérdida estaba prevista",
+      "Apretar los dientes y no pulsar el botón cuando dude",
+      "Decidir que los viernes no se sienta a operar",
+      "Mirar otro gráfico cuando note que se pone nerviosa"
+    ],
+    "correcta": 2,
+    "explicacion": "Elegir la situación es lo primero que se puede hacer, antes de que la emoción exista. Cambiar la lectura, mirar a otro lado o aguantarse llegan después."
+  },
+  {
+    "clave": "pt2-m5-07",
+    "leccion": "reglas-si-pasa-esto-hago-esto",
+    "tipo": "aplicar",
+    "enunciado": "¿Cuál de estas frases es una regla que Óscar podrá cumplir un día de nervios?",
+    "opciones": [
+      "«Si me agobio, procuraré ir más despacio»",
+      "«Este mes cuidaré mucho más mis entradas»",
+      "«Si salta mi stop, veo si merece la pena seguir»",
+      "«Si salta mi stop, no abro nada en una hora»"
+    ],
+    "correcta": 3,
+    "explicacion": "Tiene un disparador que se ve y dice qué hacer, y durante cuánto. «Procuraré» y «veo si merece la pena» dejan la decisión para el peor momento."
+  },
+  {
+    "clave": "pt2-m5-08",
+    "leccion": "reglas-si-pasa-esto-hago-esto",
+    "tipo": "recordar",
+    "enunciado": "El recuento de 2024 sobre las reglas «si pasa esto, hago esto» dio un 0,27 en cambios de conducta. ¿Cómo se lee?",
+    "opciones": [
+      "Ayudan un poco: es un efecto pequeño",
+      "Mejoran la conducta un 27 % de media",
+      "No sirven, porque no llega a la mitad",
+      "Sirven al 27 % de la gente"
+    ],
+    "correcta": 0,
+    "explicacion": "Es un tamaño del efecto, no un porcentaje. Un cero sería que no cambian nada, y 0,27 es pequeño."
+  },
+  {
+    "clave": "pt2-m5-09",
+    "leccion": "reglas-si-pasa-esto-hago-esto",
+    "tipo": "caso",
+    "enunciado": "Marcos ha perdido 30 € tres veces por entrar tarde, 150 € en una sola operación por alejar el stop y 20 € por un despiste. ¿Para qué error escribe su primera regla?",
+    "opciones": [
+      "Para los tres a la vez, con una regla general",
+      "Para el despiste, el más sencillo de evitar",
+      "Para el de entrar tarde, el que más repite",
+      "Para el de alejar el stop, el que más le costó"
+    ],
+    "correcta": 3,
+    "explicacion": "Entrar tarde suma 90 € y alejar el stop, 150. Se empieza por lo que más cuesta. Una regla para todo acaba siendo un deseo."
+  },
+  {
+    "clave": "pt2-m5-10",
+    "leccion": "reglas-si-pasa-esto-hago-esto",
+    "tipo": "caso",
+    "enunciado": "Una operación de Lucía va perdiendo y el precio se acerca a su stop. Piensa en alejarlo «solo un poco, que se va a dar la vuelta». ¿Qué hace si sigue el curso?",
+    "opciones": [
+      "Dejarlo donde está, aunque acabe saltando",
+      "Alejarlo solo si ha cambiado el motivo por el que entró",
+      "Esperar diez minutos y decidirlo con más calma",
+      "Cerrar la mitad y alejarlo para la otra mitad"
+    ],
+    "correcta": 0,
+    "explicacion": "El stop no se mueve para perder más, ni una vez ni con media posición. Si ha cambiado el motivo por el que entró, eso es una razón para salir, no para darle más espacio. Y esperar para decidir es una puerta de atrás."
+  },
+  {
+    "clave": "pt2-m5-11",
     "leccion": "la-lista-previa-a-operar",
-    "enunciado": "Ves una entrada «clarísima» y el precio se escapa. ¿Qué haces con tu lista?",
+    "tipo": "recordar",
+    "enunciado": "Un estudio en 8 hospitales vio menos muertes tras usar una lista de control, y otro en 101 apenas vio cambio. ¿Qué conclusión es razonable?",
     "opciones": [
-      "La pasas entera: esas son las operaciones en las que más importa",
-      "Te la saltas para no perder la entrada",
-      "La pasas después de entrar",
-      "Solo compruebas el objetivo"
+      "Una lista puede ayudar, pero no es un milagro",
+      "Las listas no sirven, porque el segundo es mayor",
+      "Los dos se anulan y no se puede aprender nada",
+      "Vale el primero, porque su mejora fue mayor"
     ],
     "correcta": 0,
-    "explicacion": "La prisa y la confianza son justo las condiciones en las que se saltan pasos."
+    "explicacion": "Los dos comparan un antes y un después, y no coinciden. Quedarse solo con el que gusta es sesgo de confirmación."
   },
   {
-    "clave": "pt-m5-13",
-    "leccion": "despues-de-una-perdida",
-    "enunciado": "¿Cuánto tiempo hay que esperar tras una pérdida para que cuente en el hito «Sin revancha» de tu Diario?",
+    "clave": "pt2-m5-12",
+    "leccion": "la-lista-previa-a-operar",
+    "tipo": "aplicar",
+    "enunciado": "Sara arriesga 50 € por operación. Hoy está en ámbar y el resto de la lista sale bien. Su stop queda un 5 % por debajo de su entrada. ¿De cuánto es su posición?",
     "opciones": [
-      "5 minutos",
-      "15 minutos",
-      "60 minutos",
-      "Un día entero"
+      "De 2.500 €",
+      "De 250 €",
+      "De 500 €",
+      "De 1.000 €"
     ],
     "correcta": 2,
-    "explicacion": "60 minutos antes de volver a entrar. El primer nivel del hito son 5 esperas."
+    "explicacion": "En ámbar arriesga 25 €. Si el stop está al 5 %, 25 ÷ 0,05 = 500 €. Con 1.000 € perdería 50, que es su riesgo de los días verdes."
   },
   {
-    "clave": "pt-m5-14",
-    "leccion": "despues-de-una-perdida",
-    "enunciado": "¿Por qué el momento después de una pérdida es el más peligroso del día?",
+    "clave": "pt2-m5-13",
+    "leccion": "la-lista-previa-a-operar",
+    "tipo": "caso",
+    "enunciado": "Iván pasa su lista: todo que sí, salvo que la entrada cumple «casi todas» las reglas de su método. El objetivo es muy bueno. ¿Qué hace?",
     "opciones": [
-      "Porque el mercado es más volátil",
-      "Porque las comisiones son mayores",
-      "Porque coinciden el impulso de empatar, la emoción más alta y el peor juicio sobre las entradas",
-      "Porque el broker cambia las condiciones"
+      "Entra y vigila de cerca la que falta",
+      "Entra a mitad de riesgo por esa duda",
+      "No entra: «casi todas» es un no",
+      "Entra: el objetivo compensa"
     ],
     "correcta": 2,
-    "explicacion": "Es cuando peor estás para decidir y más ganas tienes de entrar: la combinación del revenge trading."
+    "explicacion": "Un solo no en las cinco primeras basta. La mitad de riesgo es para el ámbar, no para entradas que no cumplen el método."
   },
   {
-    "clave": "pt-m5-15",
-    "leccion": "despues-de-una-perdida",
-    "enunciado": "En las reglas de racha que pone de ejemplo la lección, ¿con cuántas pérdidas seguidas das el día por terminado?",
+    "clave": "pt2-m5-14",
+    "leccion": "la-lista-previa-a-operar",
+    "tipo": "caso",
+    "enunciado": "Elena ve una entrada a las 10:00, pasa la lista y todo sale bien, pero no llega a entrar. A las 16:00 el precio vuelve al mismo sitio. ¿Qué hace?",
     "opciones": [
-      "Tres",
-      "Dos",
-      "Una",
-      "Diez"
+      "Pasar la lista otra vez, entera, antes de entrar",
+      "Entrar: la lista de las 10:00 vale para todo el día",
+      "Repasar solo el stop y el objetivo, que son los precios",
+      "Entrar a mitad de riesgo, porque la lista es antigua"
     ],
     "correcta": 0,
-    "explicacion": "En el ejemplo, con dos seguidas bajas a medio tamaño y con tres das el día por terminado. Tu protocolo puede ser más exigente."
+    "explicacion": "En seis horas pueden haber cambiado su ánimo, su límite del día y la propia señal. La lista se contesta con lo que pasa justo antes de entrar."
+  },
+  {
+    "clave": "pt2-m5-15",
+    "leccion": "despues-de-una-perdida",
+    "tipo": "recordar",
+    "enunciado": "¿De dónde salen los 60 minutos de espera después de una pérdida?",
+    "opciones": [
+      "Son lo que tarda el cuerpo en calmarse del todo",
+      "Son el resultado de un estudio sobre inversores",
+      "Son la media que usan los traders profesionales",
+      "Son una elección del curso, y puedes alargarla"
+    ],
+    "correcta": 3,
+    "explicacion": "Ningún estudio citado en el curso fija ese tiempo. Es un plazo para levantarse de verdad y poder cumplirlo."
+  },
+  {
+    "clave": "pt2-m5-16",
+    "leccion": "despues-de-una-perdida",
+    "tipo": "aplicar",
+    "enunciado": "Pablo entró a las 9:30 y su operación se cerró en pérdida a las 12:10. ¿Desde qué hora puede volver a entrar, si su límite del día le deja?",
+    "opciones": [
+      "Desde las 13:10",
+      "Desde las 12:40",
+      "Desde las 12:10",
+      "Desde las 10:30"
+    ],
+    "correcta": 0,
+    "explicacion": "La hora cuenta desde el cierre, no desde la entrada. A las 10:30 la operación seguía abierta."
+  },
+  {
+    "clave": "pt2-m5-17",
+    "leccion": "despues-de-una-perdida",
+    "tipo": "caso",
+    "enunciado": "Carla arriesga 40 € en verde. Hoy está en ámbar, ha hecho dos operaciones y ha perdido 20 € en cada una. Ha pasado su hora y la lista sale bien. ¿Qué puede hacer?",
+    "opciones": [
+      "Una tercera operación, arriesgando ya 40 €",
+      "Una tercera operación, arriesgando otra vez 20 €",
+      "Ninguna más, porque dos pérdidas cierran el día",
+      "Una tercera operación, arriesgando solo 10 €"
+    ],
+    "correcta": 1,
+    "explicacion": "Sería la tercera, y 40 € perdidos más 20 en juego son 60: no pasan de su límite de 2R, 80 €. El ámbar y las dos pérdidas piden lo mismo, la mitad, y no se suman."
+  },
+  {
+    "clave": "pt2-m5-18",
+    "leccion": "despues-de-una-perdida",
+    "tipo": "aplicar",
+    "enunciado": "Andrés arriesga 80 € por operación. Perdió la última del martes y la única del miércoles. El jueves está en verde y su lista sale bien. ¿Cuánto arriesga?",
+    "opciones": [
+      "20 €",
+      "40 €",
+      "80 €",
+      "160 €"
+    ],
+    "correcta": 1,
+    "explicacion": "Sus dos últimas operaciones son pérdidas, así que la siguiente va a mitad de riesgo, aunque esté en verde. Doblar para recuperar es lo contrario."
+  },
+  {
+    "clave": "pt2-m5-19",
+    "leccion": "despues-de-una-perdida",
+    "tipo": "caso",
+    "enunciado": "A Laura le salta el stop. Cierra la plataforma y pasa la hora leyendo en el móvil el grupo donde se habla de esa moneda. ¿Qué debió hacer distinto?",
+    "opciones": [
+      "Acortar la pausa, porque ya estaba informada",
+      "Leer un grupo que hable de otras monedas",
+      "Volver a la plataforma para ver ella el precio",
+      "Dejar también el grupo, y hacer otra cosa"
+    ],
+    "correcta": 3,
+    "explicacion": "La pausa sirve para salir de la situación, y el grupo la mantiene dentro. Sin gráficos, sin precio y sin grupos: andar, comer o una tarea de casa."
+  },
+  {
+    "clave": "pt2-m5-20",
+    "leccion": "despues-de-una-perdida",
+    "tipo": "caso",
+    "enunciado": "Una operación de Hugo cumplía su plan y ha perdido 1R. Ha cerrado la pantalla y puesto la alarma. ¿Qué apunta?",
+    "opciones": [
+      "Que debe cambiar de método",
+      "Que el mercado ha ido hoy a por su stop",
+      "Que era una pérdida prevista en su plan",
+      "Que la próxima tiene que recuperar ese 1R"
+    ],
+    "correcta": 2,
+    "explicacion": "Si cumplía el plan, perder 1R era una de las posibilidades. Es una lectura cierta que deja pensar. Una sola pérdida no juzga un método."
   }
 ]

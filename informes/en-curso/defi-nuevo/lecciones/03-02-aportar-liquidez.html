@@ -1,0 +1,129 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>Las monedas de un fondo las pone gente que cobra una parte de cada cambio. Lo que ganas depende de tres cosas: cuánto se negocia, qué parte de la comisión llega a quienes aportan y qué trozo del fondo es tuyo. Aquí haces esa cuenta y ves por qué el porcentaje de la página suele ser la foto de un día. Falta una resta importante, que es la lección siguiente.</p>
+</div>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "repasa": "como-funciona-un-amm",
+  "titulo": "Lo que decide el precio de un fondo",
+  "afirmaciones": [
+    { "texto": "Sacar 5 ether de un fondo que tiene 500 encarece el precio mucho menos que sacarlos de uno que tiene 50.", "verdadero": true, "explicacion": "Cuenta la proporción: en el primero te llevas el 1 % de los ether y en el segundo, el 10 %." },
+    { "texto": "Si compras y pagas de media un 11,1 % más, el fondo se queda marcando también un 11,1 % más.", "verdadero": false, "explicacion": "La media mezcla los primeros trocitos, baratos, con los últimos, caros. El fondo se queda en el último: un 23,5 % más arriba." },
+    { "texto": "El contrato consulta el precio de las grandes plataformas para no quedarse desfasado.", "verdadero": false, "explicacion": "Solo aplica su multiplicación. Quien lo alinea con el resto es el arbitraje." }
+  ]
+}
+</script></div>
+
+<h2>Paula tiene las dos monedas paradas</h2>
+
+<p>Paula guarda 1 ether y 2.000 dólares digitales. Le han dicho que, en lugar de tenerlos quietos, puede ponerlos en un fondo y cobrar comisiones. Suena a cuenta de ahorro. Marina ha visto la misma propuesta en Almenara, el protocolo inventado del curso, y también se pregunta de dónde sale ese dinero.</p>
+
+<p>La respuesta corta es que lo pagan personas como Teo, el de la lección anterior. Cada vez que alguien cambia una moneda por otra, deja una comisión. <strong>Sin gente cambiando, no hay nada que repartir.</strong></p>
+
+<h2>Qué pones y qué te devuelven</h2>
+
+<p>En el diseño clásico se ponen las dos monedas, por el mismo valor. Paula mete su ether y sus 2.000 dólares: 4.000 en total. A cambio recibe un token de participación, que es un resguardo de qué trozo del fondo es suyo.</p>
+
+<p>Con lo de Paula dentro, el <a href="/glosario/liquidity-pool">fondo</a> tiene 10 ether y 20.000 dólares. Es el mismo fondo de la lección 3.1, y ella tiene la décima parte. Al salir entrega el resguardo y recibe la décima parte de lo que haya <strong>ese día</strong>.</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Lo que Paula cree</p>
+    <p class="prose-vs-sub">«Es como un depósito»</p>
+    <ul>
+      <li data-tono="contra">Recuperaré mi ether y mis 2.000 dólares</li>
+      <li data-tono="contra">Las comisiones van encima</li>
+      <li data-tono="contra">El porcentaje de la página es lo que cobraré</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Lo que firma</p>
+    <p class="prose-vs-sub">Un trozo de un fondo que cambia</p>
+    <ul>
+      <li data-tono="favor">Recupera un 10 % de lo que haya, en otra proporción</li>
+      <li data-tono="favor">Las comisiones suben y bajan con la actividad</li>
+      <li data-tono="favor">El porcentaje es un cálculo sobre días pasados</li>
+    </ul>
+  </div>
+</div>
+
+<h2>La cuenta de Paula, paso a paso</h2>
+
+<p>Supón que en ese fondo se cambian 4.000 dólares al día, con una comisión del 0,3 %. Como ocurre en la versión 2 de Uniswap, una sexta parte de la comisión se la queda el protocolo.</p>
+
+<ol class="prose-pasos">
+  <li><strong>Comisiones del día:</strong> 4.000 × 0,3 % = 12 dólares.</li>
+  <li><strong>Quita la parte del protocolo:</strong> una sexta parte de 12 son 2. Quedan 10 dólares para quienes aportan.</li>
+  <li><strong>Calcula lo de Paula:</strong> tiene el 10 % del fondo, así que le toca 1 dólar al día.</li>
+  <li><strong>Pásalo a un año:</strong> 365 dólares sobre 4.000 son un 9,1 %, si todos los días fueran iguales.</li>
+</ol>
+
+<blockquote><strong>Rendimiento anual = lo negociado en un día × comisión que te llega × 365 ÷ dinero del fondo</strong></blockquote>
+
+<p>Ahora cambia un dato. Ese 9,1 % atrae a más gente y el dinero del fondo se dobla, hasta 80.000 dólares, pero se negocia lo mismo. Paula pasa a tener el 5 % y cobra 50 céntimos al día. Su rendimiento cae al 4,6 % sin que nadie haya hecho nada mal.</p>
+
+<div class="prose-dato">
+  <span class="prose-dato-cifra">9,1 % → 4,6 %</span>
+  <span class="prose-dato-texto">Lo que le pasa al rendimiento de Paula cuando el dinero del fondo se dobla y los cambios no. No importa solo cuánto se negocia, sino cuánto se negocia por cada dólar puesto.</span>
+</div>
+
+<h2>Un fondo real, dos porcentajes el mismo día</h2>
+
+<p>Este es uno de los fondos grandes de ether y USDC de Uniswap, leído en DefiLlama, una web gratuita que reúne datos de muchos protocolos. Sale como ejemplo de lectura y no como recomendación.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Fondo de ether y USDC al 0,3 %, versión 3</th><th>A 28-12-2026</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Dinero depositado</td><td>73,4 millones de $</td></tr>
+    <tr><td>Negociado en un día</td><td>12,5 millones de $</td></tr>
+    <tr><td>Rendimiento anual, calculado con ese día</td><td>15,5 %</td></tr>
+    <tr><td>Rendimiento anual, calculado con siete días</td><td>26,3 %</td></tr>
+  </tbody>
+</table>
+
+<p>Haz la cuenta de Paula: 12,5 millones × 0,3 % × 365 ÷ 73,4 millones da un 18,6 %. Sin la sexta parte, queda el 15,5 % que marca la web. La cifra no es falsa. Es la de un día, y la de la semana anterior es muy distinta.</p>
+
+<p>Un aviso sobre esa versión: cada persona elige en qué tramo de precios pone su dinero, lo que se llama <a href="/glosario/liquidez-concentrada">liquidez concentrada</a>. Ese porcentaje es la media de todos. Quien se sale del tramo deja de cobrar.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> multiplicar tu dinero por el porcentaje más alto que veas. Con 4.000 dólares, contar con el 26,3 % es esperar 1.052 al año; con el 15,5 %, 620. Son 432 dólares de diferencia, unos 404 euros, por mirar el mismo fondo con otra ventana. Ninguna de las dos cifras descuenta lo que verás en la lección 3.3.</div>
+</div>
+
+<h2>Lo que el porcentaje no cuenta</h2>
+
+<p>A esa cifra le faltan dos restas. La primera es el coste de entrar y salir: en este curso usamos 6 dólares, contando la plataforma. Sobre 4.000 dólares casi no se nota, pero sobre 100 es un 6 %. La segunda es la pérdida impermanente, y suele pesar mucho más.</p>
+
+<p>También puede sobrarle algo. Algunas páginas suman a las comisiones un premio que el protocolo paga en su propio token. Son dos cosas distintas, y conviene buscar el desglose antes de comparar. De dónde sale ese premio lo verás en la lección 4.3.</p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: cuánto cobrarías tú</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> una calculadora y este fondo inventado. Con lo tuyo dentro hay 500.000 dólares, se negocian 40.000 al día y la comisión es del 0,3 %. Una sexta parte va al protocolo y tú has puesto 1.000 dólares.</p>
+<ol class="prose-pasos">
+  <li><strong>Calcula las comisiones de un día</strong> y quita la sexta parte del protocolo.</li>
+  <li><strong>Busca tu trozo:</strong> 1.000 entre 500.000. Aplícalo a lo que queda.</li>
+  <li><strong>Multiplica por 365</strong> y resta los 6 dólares de entrar y salir.</li>
+  <li><strong>Repite con la mitad de actividad:</strong> 20.000 dólares al día.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> la cuenta que puedes hacer con cualquier fondo antes de creerte su porcentaje. A Marina le salen 73 dólares al año, 67 después de entrar y salir. Con la mitad de actividad, 36,50 y 30,50. Guarda el 67: lo usarás al cerrar el módulo.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Un fondo tiene 2 millones de dólares, negocia 100.000 al día y cobra un 0,3 %. Una sexta parte de la comisión va al protocolo. ¿Qué rendimiento anual llega a quienes aportan, si nada cambia?",
+  "opciones": [
+    "Un 5,5 %, porque la comisión entera es suya",
+    "Un 0,9 %, la sexta parte de todo lo cobrado",
+    "Un 0,3 %, lo que cobra el fondo",
+    "Un 4,6 %, sin la parte del protocolo"
+  ],
+  "correcta": 3,
+  "explicacion": "100.000 × 0,3 % = 300 dólares al día. Quitando la sexta parte quedan 250, que en un año son 91.250. Sobre 2 millones es un 4,6 %. El 5,5 % es lo que saldría si el protocolo no se quedara nada."
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> quien aporta a un fondo cobra una parte de los cambios de otros. El rendimiento baja si se negocia menos, si entra más dinero o si el protocolo se queda un trozo. Haz tú la cuenta con la actividad de varias semanas, y no la des por buena hasta restar lo de la lección 3.3.</div>
+</div>

@@ -92,32 +92,54 @@ function leerBorrador(valor: unknown): Borrador | null {
   return { t, r: limpio };
 }
 
-/** Un intento abierto: sus preguntas, en su orden y SIN la solución, y lo que lleva contestado. */
+/**
+ * Un intento abierto: sus preguntas, en su orden y SIN la solución, y lo que lleva contestado.
+ *
+ * Si el curso se ha rehecho mientras el examen estaba a medias, sus preguntas ya
+ * no existen y se abriría vacío. Cuando queda menos de la mitad, el mismo intento
+ * se vuelve a sortear con el banco nuevo y empieza en blanco.
+ */
 export async function intentoAbierto(
   intentoId: string,
   userId: string,
+  curso: CursoCompleto,
 ): Promise<{ intentoId: string; preguntas: PreguntaVisible[]; borrador: Borrador | null } | null> {
   const db = createAdminClient();
   const { data: intento } = await db
     .from("curso_intentos")
-    .select("preguntas, user_id, estado, respuestas")
+    .select("preguntas, user_id, estado, respuestas, modulo_id")
     .eq("id", intentoId)
     .single();
   if (!intento || intento.user_id !== userId) return null;
 
   const ids = intento.preguntas as string[];
-  const { data } = await db.from("curso_preguntas").select("id, enunciado, opciones").in("id", ids);
+  const { data, error } = await db.from("curso_preguntas").select("id, enunciado, opciones").in("id", ids);
+  // Un fallo de lectura no es un examen vacío: sin esto, se le borraría lo contestado.
+  if (error) {
+    console.error("[cursos] No se pudieron leer las preguntas del intento:", error.message);
+    return null;
+  }
   const porId = new Map((data ?? []).map((p) => [p.id as string, p]));
   const preguntas = ids
     .map((id) => porId.get(id))
     .filter((p): p is NonNullable<typeof p> => !!p)
     .map((p) => ({ id: p.id as string, enunciado: p.enunciado as string, opciones: p.opciones as string[] }));
-  return { intentoId, preguntas, borrador: intento.estado === "abierto" ? leerBorrador(intento.respuestas) : null };
-}
 
-/** Las preguntas de un intento, en su orden y SIN la solución. */
-export async function preguntasDeIntento(intentoId: string, userId: string): Promise<PreguntaVisible[] | null> {
-  return (await intentoAbierto(intentoId, userId))?.preguntas ?? null;
+  if (intento.estado === "abierto" && preguntas.length * 2 < ids.length) {
+    const modulo = curso.modulos.find((m) => m.id === intento.modulo_id) ?? null;
+    const nuevas = await sortearExamen(userId, curso, modulo);
+    if (nuevas.length === 0) return null;
+    const { data: renovado } = await db
+      .from("curso_intentos")
+      .update({ preguntas: nuevas.map((p) => p.id), respuestas: null })
+      .eq("id", intentoId)
+      .eq("estado", "abierto")
+      .select("id")
+      .maybeSingle();
+    if (!renovado) return null;
+    return { intentoId, preguntas: nuevas.map((p) => ({ id: p.id, enunciado: p.enunciado, opciones: p.opciones })), borrador: null };
+  }
+  return { intentoId, preguntas, borrador: intento.estado === "abierto" ? leerBorrador(intento.respuestas) : null };
 }
 
 /**
@@ -136,6 +158,38 @@ export async function guardarBorrador(userId: string, intentoId: string, respues
     .select("id")
     .maybeSingle();
   return !!data;
+}
+
+/** Sortea las preguntas de un examen para un alumno. Vacío si el banco no tiene ninguna. */
+async function sortearExamen(userId: string, curso: CursoCompleto, modulo: CursoCompleto["modulos"][number] | null) {
+  const db = createAdminClient();
+  const moduloId = modulo?.id ?? null;
+  const banco = await bancoDe(curso.curso.id, moduloId);
+  const cuantas = modulo ? modulo.preguntas_examen : curso.curso.preguntas_final;
+  if (banco.length === 0) return [];
+
+  // Lo que le salió en su último intento entregado de este examen: al repetir,
+  // primero lo que no vio.
+  let previo = db
+    .from("curso_intentos")
+    .select("preguntas")
+    .eq("user_id", userId)
+    .eq("curso_id", curso.curso.id)
+    .eq("estado", "entregado");
+  previo = moduloId ? previo.eq("modulo_id", moduloId) : previo.is("modulo_id", null);
+  const { data: anterior } = await previo.order("entregado_at", { ascending: false }).limit(1).maybeSingle();
+  const vistas = new Set(Array.isArray(anterior?.preguntas) ? (anterior.preguntas as string[]) : []);
+
+  // El reparto (cursos-sorteo.ts): en un módulo, algo de cada lección; en el
+  // final, cada módulo según las lecciones que tiene.
+  const moduloDe = new Map(curso.modulos.flatMap((m) => m.lecciones.map((l) => [l.id, m.id] as const)));
+  const leccionesDe = new Map(curso.modulos.map((m) => [m.id, m.lecciones.length] as const));
+  return sortear(banco, cuantas, {
+    grupoDe: (p) => (modulo ? p.leccion_id : moduloDe.get(p.leccion_id ?? "")) ?? "sin lección",
+    peso: (grupo) => (modulo ? 1 : leccionesDe.get(grupo) ?? 1),
+    vistas,
+    barajar,
+  });
 }
 
 /**
@@ -164,35 +218,12 @@ export async function abrirIntento(
   const { data: yaAbierto } = await abierto.maybeSingle();
 
   if (yaAbierto) {
-    return (await intentoAbierto(yaAbierto.id, sesion.userId)) ?? { error: "No se pudo recuperar el examen." };
+    return (await intentoAbierto(yaAbierto.id, sesion.userId, curso)) ?? { error: "No se pudo recuperar el examen." };
   }
 
-  const banco = await bancoDe(curso.curso.id, moduloId);
-  const cuantas = modulo ? modulo.preguntas_examen : curso.curso.preguntas_final;
-  if (banco.length === 0) return { error: "Este examen todavía no tiene preguntas." };
+  const elegidas = await sortearExamen(sesion.userId, curso, modulo);
+  if (elegidas.length === 0) return { error: "Este examen todavía no tiene preguntas." };
 
-  // Lo que le salió en su último intento entregado de este examen: al repetir,
-  // primero lo que no vio.
-  let previo = db
-    .from("curso_intentos")
-    .select("preguntas")
-    .eq("user_id", sesion.userId)
-    .eq("curso_id", curso.curso.id)
-    .eq("estado", "entregado");
-  previo = moduloId ? previo.eq("modulo_id", moduloId) : previo.is("modulo_id", null);
-  const { data: anterior } = await previo.order("entregado_at", { ascending: false }).limit(1).maybeSingle();
-  const vistas = new Set(Array.isArray(anterior?.preguntas) ? (anterior.preguntas as string[]) : []);
-
-  // El reparto (cursos-sorteo.ts): en un módulo, algo de cada lección; en el
-  // final, cada módulo según las lecciones que tiene.
-  const moduloDe = new Map(curso.modulos.flatMap((m) => m.lecciones.map((l) => [l.id, m.id] as const)));
-  const leccionesDe = new Map(curso.modulos.map((m) => [m.id, m.lecciones.length] as const));
-  const elegidas = sortear(banco, cuantas, {
-    grupoDe: (p) => (modulo ? p.leccion_id : moduloDe.get(p.leccion_id ?? "")) ?? "sin lección",
-    peso: (grupo) => (modulo ? 1 : leccionesDe.get(grupo) ?? 1),
-    vistas,
-    barajar,
-  });
   const { data: nuevo, error } = await db
     .from("curso_intentos")
     .insert({
@@ -209,7 +240,7 @@ export async function abrirIntento(
   if (error || !nuevo) {
     const { data: ganador } = await abierto.maybeSingle();
     if (!ganador) return { error: "No se pudo abrir el examen." };
-    return (await intentoAbierto(ganador.id, sesion.userId)) ?? { error: "No se pudo recuperar el examen." };
+    return (await intentoAbierto(ganador.id, sesion.userId, curso)) ?? { error: "No se pudo recuperar el examen." };
   }
 
   return {
@@ -276,7 +307,7 @@ export async function entregarIntento(
   const preguntas = sorteadas.map((id) => porId.get(id)).filter((p): p is NonNullable<typeof p> => !!p);
 
   // Se exigen y se corrigen las preguntas que SIGUEN en el banco, que son las
-  // que el alumno ve (`preguntasDeIntento`). Si `subir-curso.mjs` retira una
+  // que el alumno ve (`intentoAbierto`). Si `subir-curso.mjs` retira una
   // con un intento abierto, exigirla dejaba ese examen sin poder entregarse
   // nunca: el navegador no la enseña y el servidor la seguía pidiendo.
   const ids = preguntas.map((p) => p.id);

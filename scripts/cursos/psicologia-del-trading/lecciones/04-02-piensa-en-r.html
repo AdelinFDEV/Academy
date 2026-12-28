@@ -1,90 +1,174 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>Medir cada operación en euros mezcla dos cosas: la calidad de la decisión y el tamaño de la cuenta. Medirla en R —unidades de lo que arriesgaste— las separa. Con tus resultados en R puedes calcular la esperanza de tu método: lo que deja de media cada operación. Y descubrirás que el porcentaje de acierto, solo, no dice casi nada. Tu Diario de Trading ya hace estas cuentas.</p>
+  <p>Una R es lo que decides arriesgar en una operación antes de entrar. Para Sergio, 40 euros. Si gana 80, ha ganado 2R; si pierde 40, ha perdido 1R. Al medir así puedes comparar operaciones y sacar la media, que se llama esperanza. Con ella verás por qué un método que acierta cuatro de cada diez puede ganar, y por qué Sergio, con ese mismo acierto, pierde.</p>
 </div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "una-operacion-no-significa-nada",
+  "enunciado": "Tomás entra porque se cumplen sus condiciones, arriesga lo de siempre y el precio toca su stop. Dos horas después, el precio sube hasta donde él esperaba. ¿Cómo juzga la operación?",
+  "opciones": [
+    "Fue una buena decisión que perdió: no hay nada que corregir",
+    "Fue una mala decisión: tenía que haber apartado el stop",
+    "Fue mala suerte, y ahora le toca que la siguiente salga bien",
+    "No se puede juzgar hasta que tenga cien operaciones cerradas"
+  ],
+  "correcta": 0,
+  "explicacion": "Entrada, riesgo y salida cumplieron el plan. Lo que hizo el precio después no cambia la decisión. Las cien operaciones hacen falta para juzgar el método, no para juzgar esta."
+}
+</script></div>
+
+<h2>¿Quién lo ha hecho mejor?</h2>
+
+<p>Tomás ha ganado 200 euros esta mañana. Sergio, 80. Parece que ha ganado Tomás, hasta que preguntas cuánto podía perder cada uno. Tomás arriesgaba 400 euros para ganar 200. Sergio arriesgaba 40 para ganar 80.</p>
+
+<p>En euros se mezclan dos cosas: lo buena que era la operación y el dinero que había puesto encima. Para compararlas hace falta otra medida.</p>
 
 <h2>Qué es una R</h2>
 
-<p>La idea la popularizó Van Tharp, psicólogo y formador de traders, en su libro <em>Trade Your Way to Financial Freedom</em>. Antes de entrar en una operación decides cuánto estás dispuesto a perder si sale mal: la distancia entre tu entrada y tu <a href="/glosario/stop-loss">stop-loss</a>, multiplicada por el tamaño. <strong>Esa cantidad es tu 1R.</strong> Todo resultado se expresa después como un múltiplo de ella.</p>
+<p><strong>1R es el dinero que aceptas perder en una operación si sale mal, decidido antes de entrar.</strong> Después, cualquier resultado se cuenta en veces esa cantidad. Es lo que en el diccionario verás como <a href="/glosario/r-multiplo">R-múltiplo</a>.</p>
+
+<blockquote><strong>Resultado en R = resultado en euros ÷ euros que arriesgabas</strong></blockquote>
+
+<p>Tomás ganó 200 ÷ 400 = +0,5R. Sergio, 80 ÷ 40 = +2R. Ahora sí se ve quién sacó más de lo que arriesgó. Estas son cinco operaciones del mes de Sergio, con 1R = 40 euros:</p>
 
 <table class="prose-table">
   <thead>
-    <tr><th>Arriesgabas (1R)</th><th>Resultado en euros</th><th>Resultado en R</th></tr>
+    <tr><th>Operación</th><th>En euros</th><th>En R</th><th>Qué cuenta</th></tr>
   </thead>
   <tbody>
-    <tr><td>50 €</td><td>+100 €</td><td>+2R</td></tr>
-    <tr><td>50 €</td><td>−50 €</td><td>−1R</td></tr>
-    <tr><td>50 €</td><td>+25 €</td><td>+0,5R</td></tr>
-    <tr><td>50 €</td><td>−80 €</td><td>−1,6R (perdiste más de lo planeado)</td></tr>
+    <tr><td>Nº 1</td><td>+80 €</td><td>+2R</td><td>Llegó a su objetivo</td></tr>
+    <tr><td>Nº 5</td><td>−40 €</td><td>−1R</td><td>Tocó el stop: lo previsto</td></tr>
+    <tr><td>Nº 8</td><td>+20 €</td><td>+0,5R</td><td>Cerró antes de tiempo</td></tr>
+    <tr><td>Nº 15</td><td>0 €</td><td>0R</td><td>La cerró al acabar su jornada: su plan lo dice</td></tr>
+    <tr><td>Nº 7</td><td>−80 €</td><td>−2R</td><td>Movió el stop</td></tr>
   </tbody>
 </table>
 
-<p>Un <a href="/glosario/r-multiplo">R-múltiplo</a> tiene una ventaja enorme para tu cabeza: un +2R vale lo mismo con una cuenta de 500 € que con una de 50.000 €. Deja de importar si hoy has ganado «mucho» o «poco» dinero; importa si tu decisión fue buena en relación con lo que arriesgabas.</p>
+<p>La última fila es una alarma: perdió más de lo que había aceptado. Pero no exijas un −1R exacto. En una cuenta real se suman las comisiones y, a veces, un precio algo peor del esperado, que se llama <a href="/glosario/slippage">slippage</a>. Deja un margen: en este curso, perder hasta 1,1 veces lo que arriesgabas es una pérdida normal. Con el riesgo de siempre, −1,1R. Los números de Sergio van sin esos costes para que las cuentas salgan redondas.</p>
 
-<div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">La última fila de la tabla es la importante. Si tu pérdida real supera 1R, algo pasó entre la entrada y la salida: moviste el stop, no lo pusiste o el precio saltó. Si te pasa a menudo, es la aversión a la pérdida del módulo 2 hablando en números.</div>
-</div>
+<h2>La cuenta de sus veinte operaciones</h2>
 
-<h2>La esperanza: lo que deja de media cada operación</h2>
+<p>La media de todos tus resultados en R es la <a href="/glosario/esperanza-matematica">esperanza</a>: lo que deja, de media, cada operación. Sergio la calcula así:</p>
 
-<p>Cuando tienes tus resultados en R, puedes responder la pregunta más importante de un trader: ¿mi método gana dinero a la larga? La respuesta es la <a href="/glosario/esperanza-matematica">esperanza matemática</a>, la media de tus R. Se puede calcular así:</p>
-
-<blockquote><strong>Esperanza = (% de acierto × ganancia media en R) − (% de fallo × pérdida media en R)</strong></blockquote>
-
-<p>Mira tres traders con perfiles muy distintos:</p>
+<ol class="prose-pasos">
+  <li><strong>Suma lo ganado.</strong> Cinco operaciones de +2R son +10R. Tres cerradas antes, de +0,5R, son +1,5R. Total: +11,5R.</li>
+  <li><strong>Suma lo perdido.</strong> Diez de −1R y una de −2R: −12R. La 15, a cero, no cambia nada. La cerró una regla escrita, así que cuenta como según su plan: «si a la hora de cerrar mi jornada no ha llegado ni al stop ni al objetivo, cierro».</li>
+  <li><strong>Resta y divide.</strong> 11,5 − 12 = −0,5R. Entre veinte operaciones, −0,025R cada una: un euro perdido, de media, por operación.</li>
+  <li><strong>Separa por plan.</strong> Las doce que siguieron su plan suman +4R: +0,33R de media. Las ocho de fuera suman −4,5R: −0,56R de media.</li>
+</ol>
 
 <div data-bloque="grafico"><script type="application/json">
 {
   "tipo": "barras",
-  "titulo": "Esperanza por operación, en R",
-  "subtitulo": "El que más acierta no es el que más gana.",
+  "titulo": "Lo que dejó cada operación de Sergio, de media",
+  "subtitulo": "En R, según si siguió su plan",
   "formato": "num",
   "datos": [
-    { "etiqueta": "Acierta 70 %, gana 0,5R, pierde 1,5R", "esperanza": -0.1 },
-    { "etiqueta": "Acierta 50 %, gana 1R, pierde 1R", "esperanza": 0 },
-    { "etiqueta": "Acierta 35 %, gana 3R, pierde 1R", "esperanza": 0.4 }
+    { "etiqueta": "Según su plan (12)", "media": 0.33 },
+    { "etiqueta": "Las veinte", "media": -0.025 },
+    { "etiqueta": "Fuera del plan (8)", "media": -0.56 }
   ],
-  "series": [{ "clave": "esperanza", "nombre": "R por operación", "color": "#5ec8c4" }],
-  "nota": "70 % × 0,5 − 30 % × 1,5 = −0,10 · 50 % × 1 − 50 % × 1 = 0 · 35 % × 3 − 65 % × 1 = +0,40"
+  "series": [{ "clave": "media", "nombre": "R por operación", "color": "#5ec8c4" }],
+  "nota": "+4R ÷ 12 = +0,33R. −0,5R ÷ 20 = −0,025R. −4,5R ÷ 8 = −0,56R."
 }
 </script></div>
 
-<p>El trader que acierta el 70 % pierde dinero. El que acierta solo el 35 % es el único rentable: <strong>deja 0,4R de media por operación</strong>. Por eso perseguir un porcentaje de acierto alto es una trampa psicológica: te empuja a cerrar pronto para «apuntarte» el acierto, que es justo el efecto disposición.</p>
+<p>En euros son +160 y −180. No demuestra que su plan funcione, porque doce operaciones son muy pocas. Sí dice dónde se le fue el dinero este mes.</p>
 
-<h2>Lo que tu Diario ya calcula</h2>
+<h2>Por qué se puede ganar acertando cuatro de diez</h2>
 
-<p>Cuando registras una operación en tu Diario de Trading con su riesgo y su beneficio esperado, ya estás definiendo su R. Con eso, el Diario te enseña:</p>
+<p>La misma media se puede sacar por otro camino, útil para probar qué pasaría si cambiara un dato. Hace falta saber cuántas veces ganas, el <a href="/glosario/win-rate">porcentaje de acierto</a>, y cuánto ganas y pierdes cada vez:</p>
 
-<ol class="prose-pasos">
-  <li><strong>Tu esperanza por operación</strong>, en R y en dinero: es la cifra «Esperanza». Si es positiva, tu método tiene ventaja; si es negativa, cada operación resta de media.</li>
-  <li><strong>Tu relación entre ganancia y pérdida media.</strong> Es la cifra «Ganancia / pérdida», y se lee junto al acierto. Si aciertas menos de la mitad pero cada ganancia vale varias pérdidas, puede ser un perfil rentable. Si aciertas mucho pero una pérdida borra varias ganancias, lo verás en un ratio por debajo de 1.</li>
-  <li><strong>Si tus pérdidas superan lo planeado</strong>: la última fila de la tabla de arriba.</li>
-</ol>
+<blockquote><strong>Esperanza = (% de ganadas × ganancia media) − (% de perdidas × pérdida media)</strong></blockquote>
+
+<p>Sergio ganó ocho de veinte: un 40 %, contando la que quedó a cero. Sin ella sale el 42 % de la lección 2.2. Compara su mes con el de alguien que acierta lo mismo, pero deja llegar sus ganancias a 2R y corta todas sus pérdidas en 1R:</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Acierta el 40 % y cumple</p>
+    <p class="prose-vs-sub">Gana 2R, pierde 1R</p>
+    <ul>
+      <li data-tono="favor">0,40 × 2 = 0,80R que entran</li>
+      <li data-tono="contra">0,60 × 1 = 0,60R que salen</li>
+      <li data-tono="favor">Esperanza: +0,20R por operación</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">El mes de Sergio</p>
+    <p class="prose-vs-sub">También acierta el 40 %</p>
+    <ul>
+      <li data-tono="contra">Gana 1,44R de media: cierra tres antes</li>
+      <li data-tono="contra">Pierde el 55 %; el 5 % que falta es la que quedó a cero</li>
+      <li data-tono="contra">Pierde 1,09R de media: movió un stop</li>
+      <li data-tono="contra">Esperanza: −0,025R por operación</li>
+    </ul>
+  </div>
+</div>
+
+<p>El acierto es idéntico y uno gana mientras el otro pierde. <strong>El porcentaje de acierto, solo, no dice si un método gana.</strong> Con ganancias de 2R y pérdidas de 1R basta con acertar algo más de una de cada tres. Al revés también pasa: quien acierta el 70 %, pero gana 0,5R y pierde 1,5R, deja −0,1R en cada operación.</p>
+
+<p>Por eso querer acertar mucho es una trampa. Empuja a cerrar pronto para apuntarse la ganada: el <a href="/glosario/efecto-disposicion">efecto disposición</a> del módulo 2.</p>
 
 <div data-bloque="pregunta"><script type="application/json">
 {
-  "enunciado": "Un trader acierta el 40 % de sus operaciones. Cuando gana, gana de media 2R; cuando pierde, pierde 1R. ¿Cuál es su esperanza por operación?",
+  "enunciado": "Tomás acierta la mitad de sus operaciones. Cuando gana, gana 1,5R; cuando pierde, pierde 1R. ¿Qué pasa si, por miedo, empieza a cerrar sus ganancias en 0,8R y sigue acertando lo mismo?",
   "opciones": [
-    "−0,2R: pierde dinero porque acierta menos de la mitad",
-    "+0,2R: 0,4 × 2 − 0,6 × 1",
-    "+0,8R: 0,4 × 2",
-    "0R: está exactamente en tablas"
+    "Nada: mientras acierte la mitad, su método no gana ni pierde",
+    "Sigue ganando, aunque menos: baja de +0,25R a +0,10R",
+    "Pasa de ganar 0,25R por operación a perder 0,10R",
+    "Gana más: cobra antes y evita que las ganancias se le escapen"
   ],
-  "correcta": 1,
-  "explicacion": "0,4 × 2 = 0,8 de lo que ganan los aciertos, menos 0,6 × 1 = 0,6 de lo que pierden los fallos. Deja +0,2R de media por operación aunque falle seis de cada diez."
+  "correcta": 2,
+  "explicacion": "Antes: 0,5 × 1,5 − 0,5 × 1 = +0,25R. Después: 0,5 × 0,8 − 0,5 × 1 = −0,10R. En la práctica, cerrar antes puede subir algo el acierto; aquí se deja fijo para ver el efecto de una sola cosa."
 }
 </script></div>
 
-<h2>Dos avisos antes de sacar conclusiones</h2>
+<h2>Lo que hace el Diario, y su trampa</h2>
 
-<p>El primero: la esperanza de diez operaciones no significa casi nada. Con muestras pequeñas, el azar domina. Lo verás en la lección 4.4, con un simulador.</p>
+<p>Tu Diario de Trading calcula la «Esperanza» en R con el riesgo y el resultado de cada operación. Rellena siempre «P&amp;L real»: sin ese dato, da por hecho que ganaste todo el objetivo o perdiste justo lo previsto, y tus cierres antes de tiempo desaparecen de la cuenta.</p>
 
-<p>El segundo, y es la tesis del módulo 1: <strong>si tu esperanza es negativa con una muestra grande, la psicología no la arregla</strong>. Ejecutar mejor un método perdedor solo hace que pierdas de forma más ordenada. En ese caso, lo que toca es revisar el método.</p>
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> creerse una esperanza de pocas operaciones. El Diario pone el sello «Con ventaja» en cuanto la media es positiva, aunque solo haya una operación apuntada. Subir el riesgo por ese sello es apostar más por una casualidad. Es una descripción de lo que ha pasado, no una prueba de lo que pasará.</div>
+</div>
 
-<h2>Ejercicio del módulo, primera parte: 20 operaciones en R</h2>
+<p>Y lo contrario también cuenta. Si sigues tu plan durante muchas operaciones y la esperanza es negativa, la psicología no lo arregla: toca revisar el método.</p>
 
-<p>Durante las próximas 20 operaciones, regístralas todas en tu Diario con su riesgo y su beneficio esperado <strong>antes de entrar</strong>. Al revisarlas, mira solo la columna de R, no los euros. ¿Cuántas acabaron en −1R exacto y cuántas por debajo? Esa diferencia es lo primero que vas a corregir.</p>
+<div class="prose-ejercicio">
+<h2>Ejercicio: pasa diez operaciones a R</h2>
+<p><strong>Tiempo:</strong> 12 minutos. <strong>Necesitas:</strong> tus diez últimas operaciones, con lo que arriesgabas en cada una. Si no tienes, usa las diez primeras de Sergio, con 40 euros de riesgo.</p>
+<table class="prose-table">
+  <thead>
+    <tr><th>Semana</th><th>Según su plan</th><th>Fuera del plan</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Primera</td><td>+80 €, −40 €, −40 €</td><td>−40 €, +20 €</td></tr>
+    <tr><td>Segunda</td><td>+80 €, −40 €, +80 €</td><td>−80 €, +20 €</td></tr>
+  </tbody>
+</table>
+<ol class="prose-pasos">
+  <li><strong>Divide</strong> cada resultado entre lo que arriesgabas en esa operación.</li>
+  <li><strong>Suma las R y divide</strong> entre el número de operaciones: es tu esperanza.</li>
+  <li><strong>Repite la media</strong> solo con las que siguieron el plan.</li>
+  <li><strong>Cuenta</strong> cuántas pérdidas pasaron de −1,1R y apunta qué ocurrió en cada una.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> tu esperanza en R y la lista de pérdidas que se te fueron de las manos. Con los datos de Sergio está bien si te sale +1R en total, +0,1R de media, +0,5R en las seis del plan y una sola pérdida por debajo de −1,1R.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Comprueba la cuenta con otros datos. Cinco operaciones, arriesgando 30 € en cada una: +60 €, −30 €, −30 €, +90 € y −45 €. ¿Cuál es la esperanza?",
+  "opciones": [
+    "+1,5R por operación",
+    "+0,3R por operación",
+    "+0,4R por operación",
+    "−0,2R por operación"
+  ],
+  "correcta": 1,
+  "explicacion": "En R son +2, −1, −1, +3 y −1,5. Suman +1,5R, que entre cinco son +0,3R. Si te ha salido +1,5R, te falta dividir. Si te ha salido +0,4R, has contado la última como −1R."
+}
+</script></div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> 1R es lo que estás dispuesto a perder en una operación. Medir en R separa la decisión del tamaño de la cuenta. La esperanza —la media de tus R— dice si tu método gana; el porcentaje de acierto, solo, no.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> 1R es lo que aceptas perder, decidido antes de entrar. La media de tus R es tu esperanza, y depende tanto de cuánto ganas y pierdes como de cuántas veces aciertas. Con el mismo 40 % de acierto se puede ganar o perder. Mira primero las pérdidas que pasan de −1,1R.</div>
 </div>

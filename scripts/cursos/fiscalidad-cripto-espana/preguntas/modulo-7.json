@@ -1,204 +1,282 @@
 [
   {
-    "clave": "fc-m7-01",
-    "leccion": "declaracion-complementaria-y-recargos",
-    "enunciado": "Descubres un error en una declaración ya presentada y lo corriges tú, antes de recibir ninguna notificación de Hacienda. ¿Qué consecuencia tiene, según los artículos 27 y 179.3 de la Ley General Tributaria?",
+    "clave": "fc2-m7-01",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "aplicar",
+    "enunciado": "Abel compró 800 XRP en una plataforma y 500 en otra. Pasó 300 de la primera a su monedero y vendió 450 desde la segunda. ¿Cuántos tienen que quedarle entre todos sus sitios?",
     "opciones": [
-      "Pagas la sanción mínima del 50 %",
-      "Pagas un recargo, pero no hay sanción",
-      "No pagas nada más que la cuota, sea cual sea el retraso",
-      "Pagas una sanción reducida al 42 %"
+      "550 XRP",
+      "1.150 XRP",
+      "1.300 XRP",
+      "850 XRP"
     ],
-    "correcta": 1,
-    "explicacion": "El artículo 179.3 de la LGT excluye la sanción para quien regulariza voluntariamente, y remite al artículo 27: el recargo por declaración extemporánea."
+    "correcta": 3,
+    "explicacion": "Compró 1.300 y salieron 450: quedan 850. El envío a su monedero no saca nada de su cartera. Con 550 se resta como si fuera una venta, y con 1.150 se suma como si fuera una compra."
   },
   {
-    "clave": "fc-m7-02",
-    "leccion": "declaracion-complementaria-y-recargos",
-    "enunciado": "En 2026 quieres corregir tu Renta 2024 porque olvidaste una permuta y sale más a ingresar. ¿Qué presentas?",
+    "clave": "fc2-m7-02",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "caso",
+    "enunciado": "En la hoja de Benita quedan 2,4 ETH. Suma sus saldos reales y tiene 1,9. Ha repasado las compras y están bien. ¿Qué busca?",
     "opciones": [
-      "Nada: se incluye la permuta en la Renta 2025",
-      "Una solicitud de rectificación",
-      "Una autoliquidación rectificativa",
-      "Un escrito de alegaciones"
+      "Una compra que hizo en otro sitio",
+      "Una venta o un pago que no apuntó",
+      "Un airdrop que llegó a su monedero",
+      "Una recompensa que cobró y no apuntó"
+    ],
+    "correcta": 1,
+    "explicacion": "La hoja tiene más monedas que la realidad, así que falta una salida. Las compras, las recompensas y los airdrops son entradas: olvidarlos dejaría la hoja corta."
+  },
+  {
+    "clave": "fc2-m7-03",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "recordar",
+    "enunciado": "Restas en la Renta lo que te costaron tus monedas. ¿A quién le toca probar ese coste?",
+    "opciones": [
+      "A ti, porque te sirve para pagar menos",
+      "A nadie: basta con haberlo declarado",
+      "A la plataforma en la que las compraste",
+      "A Hacienda, si no está de acuerdo con él"
+    ],
+    "correcta": 0,
+    "explicacion": "Quien resta un gasto o un coste a su favor tiene que poder probarlo. La plataforma te da el historial, pero presentarlo es cosa tuya."
+  },
+  {
+    "clave": "fc2-m7-04",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "aplicar",
+    "enunciado": "Daniela declaró una pérdida en su Renta 2023, cuyo plazo acabó el 1 de julio de 2024, y todavía la arrastra. ¿Hasta cuándo guarda los papeles de esa venta?",
+    "opciones": [
+      "Hasta el 1 de julio de 2028",
+      "Hasta el 31 de diciembre de 2027",
+      "Hasta el 1 de julio de 2034",
+      "Hasta el 31 de diciembre de 2033"
     ],
     "correcta": 2,
-    "explicacion": "Desde la Renta 2024 (Orden HAC/242/2025 y artículo 67 bis del Reglamento del IRPF) la vía única es la autoliquidación rectificativa, tanto si sale más a ingresar como a devolver. Meter la renta en otro ejercicio no regulariza."
+    "explicacion": "Para las pérdidas que se arrastran son diez años desde que acaba el plazo de declarar el año en que nacieron. Los cuatro años, que darían julio de 2028, son la regla de las demás operaciones."
   },
   {
-    "clave": "fc-m7-03",
-    "leccion": "declaracion-complementaria-y-recargos",
-    "enunciado": "Revisando tu Renta 2022 ves que pagaste de más: no restaste las comisiones de tus ventas. ¿Qué vía corresponde a ese ejercicio?",
+    "clave": "fc2-m7-05",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "caso",
+    "enunciado": "La plataforma de Efrén cierra dentro de un mes. Compra en ella desde 2020 y este año ha vendido una parte. ¿Qué descarga?",
     "opciones": [
-      "La autoliquidación complementaria",
-      "La autoliquidación rectificativa",
-      "Un recurso de reposición",
-      "La solicitud de rectificación de la autoliquidación"
-    ],
-    "correcta": 3,
-    "explicacion": "Para 2023 y anteriores sigue el sistema doble: complementaria si pagaste de menos (artículo 122 de la LGT) y solicitud de rectificación si pagaste de más (artículo 120.3). La rectificativa empieza en la Renta 2024."
-  },
-  {
-    "clave": "fc-m7-04",
-    "leccion": "declaracion-complementaria-y-recargos",
-    "enunciado": "Una declaración sin requerimiento previo se presenta con 5 meses completos de retraso y una cuota a ingresar de 2.000 €. ¿Cuál es el recargo, antes de cualquier reducción?",
-    "opciones": [
-      "100 €",
-      "120 €",
-      "300 €",
-      "1.000 €"
+      "El informe fiscal del año, que ya trae el resultado hecho",
+      "El historial entero, desde la primera compra",
+      "El saldo final, con su valor en euros",
+      "El de este año, que es el que va a declarar"
     ],
     "correcta": 1,
-    "fijo": true,
-    "explicacion": "Artículo 27.2 de la LGT: un 1 % más otro 1 % por cada mes completo de retraso. 1 + 5 = 6 %, y el 6 % de 2.000 € son 120 €."
+    "explicacion": "Las ventas gastan primero las compras más antiguas, y esas están en 2020. El informe del año y el saldo final no permiten rehacer la cuenta cuando la plataforma ya no exista."
   },
   {
-    "clave": "fc-m7-05",
-    "leccion": "declaracion-complementaria-y-recargos",
-    "enunciado": "Un recargo de 120 € tiene derecho a la reducción del artículo 27.5 de la Ley General Tributaria. ¿En cuánto se queda?",
+    "clave": "fc2-m7-06",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "caso",
+    "enunciado": "Gregorio mete en un programa solo el historial de la plataforma donde vendió 3 SOL. Los había comprado en otra. El programa les pone un coste de cero. ¿Qué hace?",
     "opciones": [
-      "60 €",
-      "84 €",
-      "90 €",
-      "108 €"
+      "Quita la venta, porque no aparece ninguna compra",
+      "Acepta el coste de cero, que es lo que el programa ha calculado",
+      "Añade el historial de la plataforma donde los compró",
+      "Pone el precio que tenían el día en que llegaron"
     ],
     "correcta": 2,
-    "fijo": true,
-    "explicacion": "La reducción es del 25 %: 120 − 30 = 90 €. Exige ingresar toda la cuota al presentar la declaración y pagar el recargo en el plazo que abre su notificación."
+    "explicacion": "El programa no sabe lo que le falta. Con el historial de la compra, el envío se empareja y aparece el coste verdadero. Poner cero le haría pagar de más, y el precio del día de llegada no es lo que pagó."
   },
   {
-    "clave": "fc-m7-06",
-    "leccion": "declaracion-complementaria-y-recargos",
-    "enunciado": "Regularizas una cuota de 2.000 € con 14 meses de retraso, sin requerimiento previo. ¿Qué se añade a la cuota?",
+    "clave": "fc2-m7-07",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "recordar",
+    "enunciado": "Usas un programa para calcular tus ganancias. ¿Qué sigue siendo trabajo tuyo?",
     "opciones": [
-      "Un recargo del 15 % (300 €) e intereses de demora de los catorce meses",
-      "Un recargo del 14 % (280 €), sin intereses",
-      "Un recargo del 15 % (300 €) e intereses de demora solo desde que se cumplen los doce meses",
-      "Una sanción del 50 % (1.000 €)"
-    ],
-    "correcta": 2,
-    "explicacion": "Pasados doce meses el recargo es del 15 % y sigue sin haber sanción. Los intereses de demora se cuentan desde el día siguiente al término de esos doce meses hasta la presentación (artículo 27.2 de la LGT)."
-  },
-  {
-    "clave": "fc-m7-07",
-    "leccion": "requerimientos-de-hacienda",
-    "enunciado": "Al descargar tus datos fiscales aparece un aviso sobre operaciones con monedas virtuales. ¿Cómo hay que entenderlo?",
-    "opciones": [
-      "Como una propuesta de liquidación",
-      "Como un requerimiento con diez días para contestar",
-      "Como el inicio de una comprobación limitada",
-      "Como un recordatorio general: no abre ningún procedimiento ni plazo de respuesta"
+      "Ordenar las operaciones por fecha y hora",
+      "Aplicar el FIFO a cada una de las ventas",
+      "Sumar las ganancias y pérdidas del año",
+      "Comprobar que están todas las operaciones"
     ],
     "correcta": 3,
-    "explicacion": "Es un texto insertado en los datos fiscales, no una carta individual. Las Directrices del Plan de Control de 2026 lo describen como medida preventiva. Que no equivale a un requerimiento previo es una interpretación razonada, no una frase de la ley."
+    "explicacion": "Ordenar, aplicar el FIFO y sumar es justo lo que hace bien. Lo que no puede saber es qué historial te has dejado fuera."
   },
   {
-    "clave": "fc-m7-08",
-    "leccion": "requerimientos-de-hacienda",
-    "enunciado": "¿Cuántos avisos sobre monedas virtuales comunicó la Agencia Tributaria en la campaña de la Renta 2025, presentada en 2026?",
+    "clave": "fc2-m7-08",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "caso",
+    "enunciado": "Un programa de impuestos le pide a Hilda las doce palabras de su monedero «para leer sus movimientos». ¿Qué hace?",
     "opciones": [
-      "233.000",
-      "328.000",
-      "948.000",
-      "1.243.000"
+      "Lo cierra: nadie las necesita para eso",
+      "Escribe solo las seis primeras",
+      "Las envía por correo a su soporte",
+      "Las escribe: sin ellas no puede calcular nada"
     ],
-    "correcta": 3,
-    "fijo": true,
-    "explicacion": "1.243.000, según la presentación oficial de la campaña. Las anteriores: 233.000 (Renta 2021), 328.000 (2022), 948.000 (2023) y 889.000 (2024)."
+    "correcta": 0,
+    "explicacion": "Los movimientos se leen con un archivo descargado o con un acceso de solo lectura. Quien tiene las palabras puede llevarse las monedas, y también vale para una parte de ellas."
   },
   {
-    "clave": "fc-m7-09",
-    "leccion": "requerimientos-de-hacienda",
-    "enunciado": "Recibes un requerimiento con 10 días hábiles para contestar. ¿Cuántos días más puedes conseguir pidiendo la ampliación del artículo 91 del Real Decreto 1065/2007?",
+    "clave": "fc2-m7-09",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "caso",
+    "enunciado": "Iván compró ether en una plataforma que cerró en 2022 y no guardó el historial. Ahora lo ha vendido. ¿Con qué defiende lo que le costó?",
     "opciones": [
-      "3 días",
-      "5 días",
-      "10 días",
-      "15 días"
+      "Con nada: nadie ha resuelto si esa venta se declara",
+      "Con extractos del banco, correos y registros de envíos",
+      "Con nada: sin el historial, la ley fija siempre un coste de cero",
+      "Con el precio medio que tuvo el ether ese año"
     ],
     "correcta": 1,
-    "fijo": true,
-    "explicacion": "Hasta la mitad del plazo: 5 días sobre 10. Se concede una sola vez y hay que pedirla antes de los tres días previos al vencimiento; así se entiende concedida salvo denegación expresa."
+    "explicacion": "La ley admite cualquier prueba válida, no solo el historial. Un precio medio no demuestra lo que pagó. Y la venta se declara igual: lo que está en el aire es si le aceptarán el coste."
   },
   {
-    "clave": "fc-m7-10",
-    "leccion": "requerimientos-de-hacienda",
-    "enunciado": "Te notifican el inicio de una comprobación limitada. ¿Cuánto tiempo tiene Hacienda para notificarte la resolución antes de que el procedimiento caduque?",
+    "clave": "fc2-m7-10",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "caso",
+    "enunciado": "Hacienda descubre que Josefa tiene 30.000 € en criptomonedas. Solo ha declarado un sueldo bajo y no sabe explicar de dónde salieron. ¿Qué puede ocurrir?",
     "opciones": [
-      "3 meses",
-      "6 meses",
-      "18 meses",
-      "4 años"
+      "Que cuenten como una ganancia, en la base general",
+      "Que paguen el 19 %, como cualquier venta",
+      "Que no pase nada hasta el día en que las venda por euros",
+      "Que se las retiren hasta que lo explique"
     ],
-    "correcta": 1,
-    "fijo": true,
-    "explicacion": "Seis meses desde la notificación del inicio (artículo 104 de la LGT), sin contar los retrasos que provoque el contribuyente. Los 18 meses son el plazo general de una inspección, y la caducidad no impide abrir otro procedimiento si el ejercicio no ha prescrito."
+    "correcta": 0,
+    "explicacion": "La ley llama ganancia no justificada a tener bienes que no encajan con lo declarado, y la lleva a la base general. Tener papeles de la compra y del origen del dinero es lo que lo evita."
   },
   {
-    "clave": "fc-m7-11",
-    "leccion": "requerimientos-de-hacienda",
-    "enunciado": "Pablo recibe una notificación electrónica de Hacienda y decide no abrirla para ganar tiempo. ¿Qué ocurre?",
+    "clave": "fc2-m7-11",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "aplicar",
+    "enunciado": "Lidia compró un token en dos veces, por 1.200 € y por 1.900 €. Según su hoja, lo que ha vendido le había costado 2.150 €. ¿Qué coste tiene que tener lo que le queda?",
     "opciones": [
-      "Hacienda está obligada a enviarla después en papel",
-      "La notificación caduca al mes y hay que repetirla",
-      "El plazo queda en suspenso hasta que la abra",
-      "A los diez días naturales se da por rechazada y el procedimiento continúa"
-    ],
-    "correcta": 3,
-    "explicacion": "Artículo 43.2 de la Ley 39/2015: sin acceso en diez días naturales, la notificación electrónica se entiende rechazada y el trámite sigue adelante."
-  },
-  {
-    "clave": "fc-m7-12",
-    "leccion": "sanciones-y-prescripcion",
-    "enunciado": "Tras una comprobación, Hacienda sanciona una cuota no ingresada de 2.000 € como infracción leve. El contribuyente da su conformidad, paga en plazo y no recurre. ¿Cuánto paga de sanción?",
-    "opciones": [
-      "300 €",
-      "420 €",
+      "2.150 €",
+      "3.100 €",
       "700 €",
-      "1.000 €"
-    ],
-    "correcta": 1,
-    "fijo": true,
-    "explicacion": "Leve: 50 % de 2.000 = 1.000 €. Menos un 30 % por conformidad: 700 €. Menos un 40 % por pago en plazo sin recurso: 420 € (artículos 191 y 188 de la LGT)."
-  },
-  {
-    "clave": "fc-m7-13",
-    "leccion": "sanciones-y-prescripcion",
-    "enunciado": "El plazo para presentar la Renta 2022 terminó el 30 de junio de 2023. Si nada interrumpe la prescripción, ¿cuál es el último día en que Hacienda puede notificar una actuación sobre ese ejercicio?",
-    "opciones": [
-      "El 31 de diciembre de 2026",
-      "El 30 de junio de 2027",
-      "El 31 de diciembre de 2027",
-      "El 30 de junio de 2028"
-    ],
-    "correcta": 1,
-    "fijo": true,
-    "explicacion": "Cuatro años (artículo 66 de la LGT) contados desde el día siguiente al fin del plazo de declaración (artículo 67): del 1 de julio de 2023 al 30 de junio de 2027."
-  },
-  {
-    "clave": "fc-m7-14",
-    "leccion": "sanciones-y-prescripcion",
-    "enunciado": "¿Cuál de estos hechos interrumpe la prescripción de un ejercicio y hace que los cuatro años empiecen de cero?",
-    "opciones": [
-      "Vender las criptomonedas compradas aquel año",
-      "Cambiar de exchange",
-      "Presentar tú una declaración complementaria de ese ejercicio",
-      "Que aparezca un aviso general en tus datos fiscales de otro año"
-    ],
-    "correcta": 2,
-    "explicacion": "El artículo 68 de la LGT incluye las actuaciones del propio contribuyente dirigidas a liquidar la deuda, además de las actuaciones notificadas de la Administración y los recursos."
-  },
-  {
-    "clave": "fc-m7-15",
-    "leccion": "sanciones-y-prescripcion",
-    "enunciado": "En una inspección aparecen criptomonedas cuya tenencia no encaja con lo declarado, y el contribuyente no puede probar cuándo las adquirió. Según el artículo 39 de la Ley del IRPF, ¿cómo tributan?",
-    "opciones": [
-      "No tributan si han pasado cuatro años desde la compra",
-      "Como ganancia patrimonial, en la base del ahorro del año de la compra",
-      "Como rendimiento del capital mobiliario del año en que se descubren",
-      "Como ganancia no justificada, en la base general del año en que se descubren"
+      "950 €"
     ],
     "correcta": 3,
-    "explicacion": "El artículo 39 las integra en la base general del período en que se descubren, salvo que el contribuyente pruebe que era titular desde una fecha anterior al período de prescripción. Por eso la prueba de compra se guarda hasta que prescriba el año de la venta."
+    "explicacion": "Los euros también se cuadran: 1.200 + 1.900 = 3.100 €, y 3.100 − 2.150 = 950 €. Si su hoja dice otra cosa, algún lote está mal repartido."
+  },
+  {
+    "clave": "fc2-m7-12",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "caso",
+    "enunciado": "Moisés guarda su expediente en una carpeta sin contraseña que comparte con su familia. Dentro está su seed phrase, «por si la pide Hacienda». ¿Qué cambia?",
+    "opciones": [
+      "Nada: Hacienda puede llegar a pedírsela",
+      "Quita los extractos y deja lo demás",
+      "Saca la seed phrase y cifra la carpeta",
+      "Pone la contraseña en otro archivo dentro"
+    ],
+    "correcta": 2,
+    "explicacion": "Para declarar no hace falta ninguna clave, y esa carpeta enseña cuánto tiene y dónde. Si alguien ha podido ver las palabras, además le conviene pasar las monedas a un monedero nuevo."
+  },
+  {
+    "clave": "fc2-m7-13",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "caso",
+    "enunciado": "En la hoja de Natalia el saldo de bitcoin es negativo durante unas horas de abril. A final de año coincide con el real. ¿Qué es lo más probable?",
+    "opciones": [
+      "Una compra que se le olvidó apuntar",
+      "Una venta que ha apuntado dos veces",
+      "Una comisión que le cobraron en bitcoin",
+      "Dos historiales con la hora en zonas distintas"
+    ],
+    "correcta": 3,
+    "explicacion": "Si faltara o sobrara una fila, el saldo final tampoco cuadraría. Como solo falla unas horas, lo que está mal es el orden: una venta aparece antes que su compra."
+  },
+  {
+    "clave": "fc2-m7-14",
+    "leccion": "documentacion-y-herramientas",
+    "tipo": "recordar",
+    "enunciado": "¿Qué puedes probar con el registro de un envío en un explorador de bloques?",
+    "opciones": [
+      "Que pagaste por ellas una cantidad concreta de euros",
+      "Que el envío fue una venta y no un traspaso",
+      "Que las monedas pasaron de una dirección a otra",
+      "Que las dos direcciones están a tu nombre"
+    ],
+    "correcta": 2,
+    "explicacion": "El registro enseña direcciones, cantidad y fecha, sin nombres ni euros. Que las dos sean tuyas lo apuntas tú, y lo que pagaste lo dicen el historial y el banco."
+  },
+  {
+    "clave": "fc2-m7-15",
+    "leccion": "tu-expediente-fiscal",
+    "tipo": "caso",
+    "enunciado": "Omar repasa lo que va a dejar escrito en «Tu plan». ¿Qué línea puede quedarse?",
+    "opciones": [
+      "«En enero descargo el historial de mis dos plataformas»",
+      "«La contraseña de la carpeta es la de mi correo»",
+      "«Este año he ganado 4.320 € y he perdido 610 €»",
+      "«La carta que me llegó en mayo tiene esta referencia»"
+    ],
+    "correcta": 0,
+    "explicacion": "Es una decisión con su fecha, y no dice nada que otro pueda aprovechar. Los importes y las referencias van en la carpeta cifrada, y una contraseña no va en ninguna de las dos."
+  },
+  {
+    "clave": "fc2-m7-16",
+    "leccion": "tu-expediente-fiscal",
+    "tipo": "aplicar",
+    "enunciado": "Es 20 de enero y Pilar abre su calendario fiscal. ¿Qué le toca?",
+    "opciones": [
+      "Vender lo que pierde para restarlo del año pasado",
+      "Descargar sus historiales y mirar el modelo 721",
+      "Presentar la Renta del año que acaba de terminar",
+      "Pagar el segundo plazo de la última Renta"
+    ],
+    "correcta": 1,
+    "explicacion": "El año ya está cerrado: se reúne lo que pasó y se mira el 721, que acaba el 31 de marzo. La Renta suele abrirse en abril, el segundo plazo es en noviembre y una venta de enero ya cuenta en el año nuevo."
+  },
+  {
+    "clave": "fc2-m7-17",
+    "leccion": "tu-expediente-fiscal",
+    "tipo": "caso",
+    "enunciado": "Rufino relee su expediente. En la primera parte pone que le falta un historial, pero lo descargó hace un mes. ¿Qué hace?",
+    "opciones": [
+      "Borra la parte entera, porque ya está hecha",
+      "Espera a la campaña para ponerlo al día",
+      "Añade una línea que diga cómo está hoy",
+      "Lo deja: lo escrito refleja aquel día"
+    ],
+    "correcta": 2,
+    "explicacion": "Un expediente sirve si dice la verdad hoy. La parte sigue haciendo falta, porque recoge todos sus sitios: solo hay que actualizarla."
+  },
+  {
+    "clave": "fc2-m7-18",
+    "leccion": "tu-expediente-fiscal",
+    "tipo": "caso",
+    "enunciado": "Es 1 de diciembre. Susana lleva ganancias y tiene una moneda en pérdidas. ¿Por dónde empieza su revisión?",
+    "opciones": [
+      "Por su hoja: qué lleva ganado y qué pagaría",
+      "Por los datos fiscales: ya están publicados",
+      "Por la venta: cuanto antes, menos paga",
+      "Por la Renta: ya puede ir rellenándola"
+    ],
+    "correcta": 0,
+    "explicacion": "Sin la foto del año no sabe si vender le sirve de algo. Después decide si quiere conservar la moneda. La Renta y los datos fiscales llegan en primavera."
+  },
+  {
+    "clave": "fc2-m7-19",
+    "leccion": "tu-expediente-fiscal",
+    "tipo": "caso",
+    "enunciado": "Es febrero. Vidal descubre que en su última Renta olvidó una venta con ganancia. Su calendario dice «Renta, en abril». ¿Qué hace?",
+    "opciones": [
+      "Espera a abril y la suma a la Renta nueva, con su fecha",
+      "Corrige ya aquella declaración, sin esperar",
+      "Espera a abril, porque antes no se puede",
+      "Escribe a Hacienda y espera a que conteste"
+    ],
+    "correcta": 1,
+    "explicacion": "Cada año se arregla en su propia declaración, y cada mes completo de retraso sube el recargo. Las fechas del calendario son para lo que toca cada año, no para los errores."
+  },
+  {
+    "clave": "fc2-m7-20",
+    "leccion": "tu-expediente-fiscal",
+    "tipo": "recordar",
+    "enunciado": "¿Qué va en tu carpeta cifrada, y no en «Tu plan»?",
+    "opciones": [
+      "Tu regla sobre volver a comprar",
+      "La lista de los sitios que usas",
+      "Las cinco fechas de tu calendario",
+      "Los importes y los justificantes"
+    ],
+    "correcta": 3,
+    "explicacion": "«Tu plan» guarda decisiones, y por eso se puede releer en cualquier sitio. Los números y los papeles dicen cuánto tienes: se quedan en tu ordenador."
   }
 ]

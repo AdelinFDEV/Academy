@@ -1,0 +1,152 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>Cuando el factor de salud baja de 1, nadie te llama: un programa paga tu deuda, entera o en parte, y se queda con garantía tuya por algo más de ese valor. En un préstamo grande suele empezar por la mitad; en uno pequeño, va todo de una vez. Aquí calculas lo que cuesta, y ves de dónde sale el precio que decide cuándo ocurre y qué pasa si ese precio está mal.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "prestamos-con-garantia",
+  "enunciado": "Nuria pidió un préstamo en dólares digitales y su factor de salud era de 1,08. Un año después, el ether de su garantía vale lo mismo y ella no ha tocado nada, pero el factor marca 1,03. ¿Qué ha pasado?",
+  "opciones": [
+    "El interés acumulado ha hecho crecer su deuda",
+    "La tolerancia de su orden era demasiado alta",
+    "El protocolo le ha cobrado gas por cada día",
+    "Alguien ha retirado una parte de su garantía"
+  ],
+  "correcta": 0,
+  "explicacion": "La deuda está en la parte de abajo de la división: si crece, el factor baja. Con un interés del 5 % anual, pasar de 1,08 a 1,03 en un año es lo esperable."
+}
+</script></div>
+
+<h2>A Sara le faltan 3.150 dólares en ether</h2>
+
+<p>Sara dejó 10.000 dólares en ether y pidió 6.000. Una noche el ether cae un 26 %. Por la mañana abre la página y ve dos cosas raras: su deuda se ha reducido a la mitad sin que ella pagara, y le faltan 3.150 dólares de garantía.</p>
+
+<p>No es un robo. Es una <a href="/glosario/liquidacion">liquidación</a>, y estaba en las reglas que aceptó. Nadie la avisó porque el contrato no tiene a quién llamar.</p>
+
+<h2>Quién liquida, y qué gana con ello</h2>
+
+<p>Un contrato no hace nada por sí solo: alguien tiene que darle la orden. Aquí la dan los liquidadores, dueños de programas que vigilan todos los préstamos a la vez. En cuanto uno baja de 1, compiten por llegar primero.</p>
+
+<p>Lo hacen por dinero. Pagan deuda de otro y reciben garantía por ese valor más un premio, la bonificación. <strong>Ese premio sale de tu garantía: es tu penalización.</strong> En Aave V3 era del 5 % para el ether a 28-12-2026, y cambia con cada moneda.</p>
+
+<h2>La cuenta de Sara, paso a paso</h2>
+
+<ol class="prose-pasos">
+  <li><strong>Lo que vale la garantía.</strong> 10.000 menos un 26 % son 7.400 dólares.</li>
+  <li><strong>El factor de salud.</strong> 7.400 × 80 % ÷ 6.000 = 0,99. Ya se puede liquidar.</li>
+  <li><strong>Lo que paga el liquidador.</strong> La mitad de la deuda: 3.000 dólares.</li>
+  <li><strong>Lo que se lleva.</strong> 3.000 más un 5 % son 3.150 dólares de ether.</li>
+  <li><strong>Lo que queda.</strong> 4.250 de garantía, 3.000 de deuda y un factor de 1,13. La penalización ha sido de 150 dólares, aparte de lo que ya había perdido por la caída.</li>
+</ol>
+
+<p>Sara conserva parte de su posición. Pero mira lo que ocurre si el ether cae un 29 % en vez de un 26 %:</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th></th><th>Cae un 26 %</th><th>Cae un 29 %</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Garantía antes de liquidar</td><td>7.400 $</td><td>7.100 $</td></tr>
+    <tr><td>Factor de salud</td><td>0,99</td><td>0,947</td></tr>
+    <tr><td>Deuda que se puede liquidar</td><td>La mitad: 3.000 $</td><td>Toda: 6.000 $</td></tr>
+    <tr><td>Garantía que pierde</td><td>3.150 $</td><td>6.300 $</td></tr>
+    <tr><td>Penalización</td><td>150 $</td><td>300 $</td></tr>
+  </tbody>
+</table>
+
+<h2>Cuándo se liquida todo, y no la mitad</h2>
+
+<p>La ayuda de Aave V3 lo dice así: hasta la mitad de la deuda, si el factor sigue por encima de 0,95 <strong>y</strong> tanto la garantía como la deuda valen al menos 2.000 dólares. Si falla una de las dos condiciones, se puede liquidar entera.</p>
+
+<p>Eso cambia mucho para quien empieza con poco. Emilio deja 2.000 dólares y pide 1.200, las mismas proporciones que Sara. Con la misma caída del 26 %, su factor también es 0,99. Pero el liquidador puede pagar los 1.200 enteros y llevarse 1.260. A Emilio le quedan 220 dólares, y 60 se han ido en la penalización. <strong>En un préstamo pequeño no hay segunda oportunidad.</strong></p>
+
+<p>Son las reglas de un protocolo y una versión. Aave V4, por ejemplo, usa una bonificación que varía con el factor. Se leen en su documentación antes de pedir.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> dejar el factor en 1,1 o 1,2 y confiar en que devolverás a tiempo. En una caída brusca llegas tarde: los programas actúan en segundos. A Sara le habría costado 150 o 300 dólares. Un factor de 2 aguanta una caída del 50 %, no más. Limita el riesgo, no lo quita.</div>
+</div>
+
+<div data-bloque="ordenar"><script type="application/json">
+{
+  "titulo": "El recorrido de una liquidación",
+  "instrucciones": "Ordena lo que ocurre, de lo primero a lo último.",
+  "pasos": [
+    "El ether cae en los mercados",
+    "El precio nuevo se escribe dentro de la red",
+    "El factor de salud baja de 1",
+    "Un liquidador paga deuda que no es suya",
+    "El contrato le entrega garantía por ese valor y su premio"
+  ]
+}
+</script></div>
+
+<h2>De dónde sale el precio que decide</h2>
+
+<p>Para saber cuánto vale el ether, el contrato necesita un dato de fuera, y una <a href="/glosario/blockchain">blockchain</a> no puede consultar internet. Alguien tiene que escribírselo dentro. Ese servicio es el <a href="/glosario/oraculo">oráculo</a>. Los más usados juntan precios de muchos mercados y los publican cada cierto tiempo, o antes si el precio se mueve bastante.</p>
+
+<p>El protocolo obedece a ese número, sea cierto o no. Puede estar mal de cuatro maneras:</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Fallo</th><th>Cómo ocurre</th><th>Quién lo paga</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Manipulación</td><td>El precio sale de un solo fondo pequeño y alguien lo mueve un instante</td><td>Los depositantes: el atacante pide contra una garantía inflada y no devuelve</td></tr>
+    <tr><td>Retraso</td><td>El mercado corre más que el oráculo</td><td>Los depositantes, si se liquida tarde</td></tr>
+    <tr><td>Precio local</td><td>Una moneda cae en un solo mercado sin compradores</td><td>Quien pidió, aunque su garantía fuera buena</td></tr>
+    <tr><td>Error de configuración</td><td>Alguien ajusta mal un parámetro</td><td>Quien pidió con poco margen</td></tr>
+  </tbody>
+</table>
+
+<p>La manipulación es barata cuando el fondo es pequeño. Con la fórmula de la lección 3.1, en uno de 100.000 dólares por lado bastan unos 41.000 para doblar el precio. Y pueden ser prestados: un <a href="/glosario/prestamo-flash">préstamo flash</a> se pide y se devuelve dentro de la misma operación. Por eso conviene desconfiar de un protocolo que acepta tokens pequeños como garantía.</p>
+
+<h2>Dos días reales en Aave</h2>
+
+<div class="prose-hitos">
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">10 de marzo de 2026</span>
+    <p>Un ajuste mal hecho valora el wstETH, un token que representa ether, un 2,85 % por debajo de su valor. Se liquidan unos 10.938 en 34 cuentas, todas con un factor inferior a 1,03. Pierden unos 512 ether.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Marzo y abril de 2026</span>
+    <p>La organización que gobierna Aave aprueba devolverlo y reparte los fondos. En el foro, un usuario señala que en uno de los pagos faltan unos 20 ether.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">4 y 5 de diciembre de 2026</span>
+    <p>El ether cae cerca de un 17 %. En dos días hay más de 3.200 liquidaciones, que saldan más de 370 millones de dólares de deuda. Según la propuesta que lo cuenta, esta vez el protocolo funcionó como estaba previsto.</p>
+  </div>
+</div>
+
+<p>Las cifras son del foro de gobierno de Aave. En marzo hubo un fallo y una devolución, que fue una decisión y no un derecho. En diciembre solo hubo una caída, y nadie devuelve eso. Contra las dos cosas sirve lo mismo: haber dejado margen.</p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: liquida un préstamo sobre el papel</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> una calculadora y las reglas de Aave V3 de esta lección.</p>
+<p>Un préstamo tiene 8.000 dólares de garantía, un umbral del 75 % y 4.800 de deuda. La garantía cae un 22 % y la bonificación es del 5 %.</p>
+<ol class="prose-pasos">
+  <li><strong>Calcula</strong> cuánto vale la garantía tras la caída y su factor de salud.</li>
+  <li><strong>Decide</strong> si se puede liquidar la mitad o todo. Mira las dos condiciones.</li>
+  <li><strong>Calcula</strong> la garantía que se lleva el liquidador y la penalización.</li>
+  <li><strong>Repítelo</strong> con un préstamo diez veces menor: 800 dólares de garantía y 480 de deuda.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> lo que cuesta de verdad una liquidación, y por qué el tamaño importa. Está bien si en el grande el factor es 0,975, se liquida la mitad y la penalización son 120 dólares. En el pequeño se liquida todo: se van 504 de los 624 que quedaban.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Tras una caída, un préstamo tiene 6.200 dólares de garantía, 5.000 de deuda y un factor de 0,93. La bonificación es del 5 %. Con las reglas de Aave V3, ¿cuánta garantía puede llegar a perder en una sola liquidación?",
+  "opciones": [
+    "2.500 dólares",
+    "2.625 dólares",
+    "5.000 dólares",
+    "5.250 dólares"
+  ],
+  "correcta": 3,
+  "explicacion": "Con un factor de 0,95 o menos se puede liquidar toda la deuda, aunque el préstamo sea grande: 5.000 × 1,05 = 5.250. Los 2.625 dólares serían la respuesta si solo se pudiera liquidar la mitad."
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> por debajo de 1, un liquidador paga tu deuda y se lleva garantía por ese valor más un premio que sale de ti. En Aave V3, con menos de 2.000 dólares o un factor de 0,95 o menos, puede ir todo de una vez. Y decide un precio que trae un oráculo, que también puede equivocarse. El margen que dejas es tu única defensa contra las dos cosas.</div>
+</div>

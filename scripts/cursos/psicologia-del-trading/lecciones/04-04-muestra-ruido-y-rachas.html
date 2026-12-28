@@ -1,22 +1,67 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>Con pocas operaciones, el azar lo explica casi todo: un método rentable puede pasar semanas en pérdidas y uno perdedor puede encadenar aciertos. Por eso tu Diario no saca conclusiones firmes por debajo de 30 operaciones. Hoy vas a simular cientos de operaciones de un método ganador y ver lo largas que salen sus rachas de pérdidas, sin que el método haya cambiado.</p>
+  <p>Con pocas operaciones manda el azar. Un método que gana a la larga va perdiendo tras veinte operaciones una de cada cuatro veces, y tras treinta casi igual. También encadena cinco pérdidas o más con facilidad. Aquí simulas esas rachas, ves cuántas operaciones hacen falta para empezar a saber algo y escribes tu riesgo: la parte 4 de tu plan psicológico.</p>
 </div>
 
-<h2>El ruido que parece señal</h2>
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "el-tamano-de-posicion-te-protege",
+  "enunciado": "Damián arriesga siempre 30 €. Hoy el stop de su operación tiene que ir el doble de lejos que ayer. ¿Qué hace con el tamaño?",
+  "opciones": [
+    "Lo deja igual, porque su riesgo por operación es fijo",
+    "Compra la mitad de unidades que ayer",
+    "Compra el doble, para compensar un stop tan lejano",
+    "Acerca el stop hasta la distancia de ayer y compra lo mismo"
+  ],
+  "correcta": 1,
+  "explicacion": "Lo fijo son los 30 €, no las unidades. Con el doble de distancia, la mitad de unidades. Y el stop va donde la idea deja de valer, no donde conviene para comprar más."
+}
+</script></div>
 
-<p>Imagina un método que acierta el 55 % de las veces y gana lo mismo que pierde: 1R por acierto, −1R por fallo. Tiene <a href="/glosario/esperanza-matematica">esperanza</a> positiva, +0,1R por operación. A la larga gana. Ahora una pregunta: si alguien lo usa durante 20 operaciones, ¿qué probabilidad hay de que vaya perdiendo?</p>
+<h2>Dos conclusiones, y las dos con prisa</h2>
+
+<p>Sergio mira su mes y tiene dos tentaciones. Sus veinte operaciones suman −0,5R: «mi método no funciona». Las doce que siguieron el plan suman +4R: «mi método funciona». Las dos frases dicen más de lo que saben los datos.</p>
+
+<p>Veinte operaciones son pocas, y doce, menos. <strong>Lo que ves en una muestra pequeña puede ser tu método o puede ser suerte, y no hay forma de distinguirlos.</strong> A esa parte que pone el azar se la llama ruido.</p>
+
+<h2>Un método que gana, y va perdiendo</h2>
+
+<p>Para medir el ruido hace falta un método del que lo sepamos todo. Este es inventado: acierta el 55 %, gana 1R cuando acierta y pierde 1R cuando falla. Su <a href="/glosario/esperanza-matematica">esperanza</a> es de +0,1R por operación, así que a la larga gana.</p>
 
 <div class="prose-dato">
-  <span class="prose-dato-cifra">≈ 1 de cada 4</span>
-  <span class="prose-dato-texto">Veces que un método con un 55 % de acierto y ganancias iguales a las pérdidas va en negativo tras 20 operaciones. Simulado 100.000 veces. Tras 100 operaciones, todavía pasa en torno a 1 de cada 7.</span>
+  <span class="prose-dato-cifra">1 de cada 4</span>
+  <span class="prose-dato-texto">Veces que ese método, aun teniendo ventaja, va perdiendo tras 20 operaciones. La probabilidad exacta es del 24,9 %.</span>
 </div>
 
-<p>Una de cada cuatro personas con un método ganador concluiría, tras 20 operaciones, que no funciona. Y lo cambiaría justo antes de que empezara a rendir. Al revés también pasa: métodos sin ventaja que, por suerte, empiezan con una buena racha y convencen a su dueño de que tiene un don. Es el <a href="/glosario/exceso-de-confianza">exceso de confianza</a> del módulo 3, alimentado por el ruido.</p>
+<p>Al revés también engaña. Quien opera a cara o cruz, sin ninguna ventaja, acierta el 55 % o más en veinte operaciones cuatro de cada diez veces. Por fuera, los dos se parecen mucho. Esto es lo que pasa cuando se alarga la muestra:</p>
 
-<h2>Lo largas que salen las rachas</h2>
+<table class="prose-table">
+  <thead>
+    <tr><th>Operaciones</th><th>El método con ventaja va perdiendo</th><th>Uno sin ventaja parece tenerla</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>20</td><td>25 %</td><td>41 %</td></tr>
+    <tr><td>30</td><td>23 %</td><td>29 %</td></tr>
+    <tr><td>100</td><td>13 %</td><td>18 %</td></tr>
+    <tr><td>250</td><td>5 %</td><td>6 %</td></tr>
+    <tr><td>500</td><td>1 %</td><td>1 %</td></tr>
+  </tbody>
+</table>
 
-<p>La tercera verdad de Mark Douglas decía que, dentro de una ventaja, las ganancias y las pérdidas llegan en orden aleatorio. Pruébalo: este simulador lanza 100 operaciones de ese método del 55 %. Pulsa varias veces y mira la peor racha de pérdidas de cada serie.</p>
+<p>Fíjate en el paso de 20 a 30: casi nada cambia. En tu Diario verás un hito que da por «fiable» una muestra de 30; tómalo como el momento de empezar a mirar, no de concluir. <strong>Con 100 empieza a verse algo, y todavía te puedes equivocar.</strong> No hay un número mágico: cuanto más pequeña es la ventaja, más operaciones pide.</p>
+
+<h2>Cuánto dura una mala racha</h2>
+
+<p>El ruido no llega repartido, sino a rachas. ¿Es raro que ese método falle cinco veces seguidas? Se calcula así:</p>
+
+<ol class="prose-pasos">
+  <li><strong>Una pérdida.</strong> Falla el 45 % de las veces.</li>
+  <li><strong>Dos seguidas.</strong> 0,45 × 0,45 = 0,20: una de cada cinco.</li>
+  <li><strong>Cinco seguidas.</strong> 0,45 multiplicado por sí mismo cinco veces da un 1,8 %. Parece rarísimo.</li>
+  <li><strong>Cinco seguidas en algún momento de cien operaciones.</strong> La racha puede empezar en 96 sitios distintos. Con tantas oportunidades, aparece en el 65 % de las series.</li>
+</ol>
+
+<p>Es decir, casi dos de cada tres. Y siete o más seguidas salen en el 18 %. Compruébalo tú: pulsa varias veces y mira la peor racha de cada serie.</p>
 
 <div data-bloque="rachas"><script type="application/json">
 {
@@ -25,56 +70,106 @@
   "acierto": 55,
   "ganancia_r": 1,
   "perdida_r": 1,
-  "nota": "Cada casilla es una operación: verde si gana, roja si pierde. Todas las series salen del mismo método con la misma ventaja."
+  "nota": "Cada casilla es una operación: verde si gana, roja si pierde. Todas las series salen del mismo método, con la misma ventaja."
 }
 </script></div>
 
-<p>En nuestras simulaciones, la peor racha de pérdidas en 100 operaciones fue de <strong>cinco o más seguidas en casi dos de cada tres series</strong>, y en casi una de cada cinco llegó a siete o más. Con un método que acierta más de la mitad. Si no esperas esas rachas, cuando lleguen pensarás que algo se ha roto, y ahí empiezan los errores del módulo 2: subir el tamaño para recuperar, saltarte el plan, abandonar.</p>
+<p>Cambia un dato. Si el método acierta el 40 %, como Sergio este mes, las rachas se alargan: cinco pérdidas seguidas o más aparecen en 98 de cada 100 series, y ocho o más, en la mitad. Puede ganar dinero igual, si sus aciertos son de 2R. Pero quien no espera ocho pérdidas seguidas las vivirá como una avería.</p>
+
+<p>La cuenta supone que cada operación va por libre. En la realidad no siempre es así: tres monedas compradas el mismo día suelen caer juntas. Toma estas rachas como un mínimo razonable, no como un techo.</p>
+
+<h2>Ni «ya toca» ni «ya no funciona»</h2>
 
 <div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">La otra cara es la falacia del jugador: creer que tras cinco pérdidas «toca» ganar. No toca. Cada operación tiene la misma probabilidad que la anterior. Las rachas no se compensan solas; solo se diluyen en una muestra grande.</div>
+  <div class="prose-callout-body"><strong>El error habitual:</strong> creer que, tras cinco pérdidas, «ya toca ganar» y doblar el riesgo. Se llama falacia del jugador. Si el método acierta el 55 %, la sexta operación acierta el 55 %, igual que la primera. El azar no lleva la cuenta ni debe nada. Con el doble de riesgo, si la sexta también falla pierdes 2R de golpe.</div>
 </div>
 
-<h2>¿Cuántas operaciones hacen falta?</h2>
+<p>Una racha tampoco te dice que aguantes porque «está a punto de cambiar»: es el mismo error, vestido de paciencia. Solo dice que has perdido cinco veces. Entonces, ¿qué puedes hacer? Lo que no depende del azar: mirar si las cinco seguían tu plan.</p>
 
-<p>No hay un número mágico: depende de lo grande que sea tu ventaja y de lo variables que sean tus resultados. Cuanto más pequeña la ventaja, más operaciones necesitas para distinguirla del azar. Pero hay referencias prácticas, y tu Diario de Trading las usa:</p>
+<p>La <a href="/glosario/drawdown">caída</a> de una racha se puede prever. La ejecución se puede juzgar desde el primer día. Para el método hay que esperar.</p>
 
-<table class="prose-table">
-  <thead>
-    <tr><th>Operaciones</th><th>Lo que puedes decir</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Menos de 30</td><td>Casi nada. El Diario te avisa de que las conclusiones aún no se sostienen.</td></tr>
-    <tr><td>30</td><td>Primer nivel del hito «Muestra fiable»: tus estadísticas empiezan a sostenerse.</td></tr>
-    <tr><td>100</td><td>Tu porcentaje de acierto ya dice algo de ti.</td></tr>
-    <tr><td>250 o más</td><td>Tus rachas y tus caídas tienen historia detrás.</td></tr>
-  </tbody>
-</table>
-
-<p>El estudio de Taiwán de la lección 1.3 lo ilustra a lo grande: en un año cualquiera, una parte de los day traders obtenía rentabilidades por encima de lo normal, pero los que lo repetían de forma predecible eran muchísimos menos. <strong>Un buen año puede ser suerte; varios años seguidos, mucho menos probable.</strong></p>
-
-<div data-bloque="verdadero-falso"><script type="application/json">
+<div data-bloque="clasificar"><script type="application/json">
 {
-  "titulo": "Muestra y rachas",
-  "afirmaciones": [
-    { "texto": "Si un método pierde en sus primeras 20 operaciones, está demostrado que no tiene ventaja.", "verdadero": false, "explicacion": "Un método con un 55 % de acierto va en negativo tras 20 operaciones en torno a una de cada cuatro veces." },
-    { "texto": "En 100 operaciones de un método que acierta el 55 %, es normal encontrar rachas de cinco pérdidas seguidas.", "verdadero": true, "explicacion": "En nuestras simulaciones, la peor racha fue de cinco o más en más de la mitad de las series." },
-    { "texto": "Después de cinco pérdidas seguidas, la siguiente operación tiene más probabilidad de salir ganadora.", "verdadero": false, "explicacion": "Es la falacia del jugador. Cada operación tiene la misma probabilidad que las demás." },
-    { "texto": "Una racha de aciertos al empezar puede convencerte de que tienes ventaja aunque no la tengas.", "verdadero": true, "explicacion": "El ruido de las muestras pequeñas alimenta el exceso de confianza." }
+  "titulo": "¿Se puede saber ya?",
+  "instrucciones": "Damián lleva 20 operaciones. Separa lo que puede contestar hoy de lo que necesita muchas más.",
+  "grupos": [
+    { "id": "hoy", "nombre": "Lo sabe hoy" },
+    { "id": "mas", "nombre": "Necesita muchas más" }
+  ],
+  "elementos": [
+    { "texto": "Cuántas veces ha movido el stop", "grupo": "hoy", "explicacion": "Es un hecho sobre su ejecución. No hace falta estadística para contarlo." },
+    { "texto": "Si su método gana a la larga", "grupo": "mas", "explicacion": "Con 20, el azar todavía puede dar la vuelta al resultado." },
+    { "texto": "Si los martes se le dan peor que los jueves", "grupo": "mas", "explicacion": "Son 20 operaciones partidas en cinco días: unas cuatro por día." },
+    { "texto": "Si alguna pérdida pasó de −1,1R, y por qué", "grupo": "hoy", "explicacion": "Se ve en cada operación, una a una." },
+    { "texto": "Cuál de sus dos estrategias es mejor", "grupo": "mas", "explicacion": "Al partir la muestra en dos, a cada mitad le queda aún menos." }
   ]
 }
 </script></div>
 
-<h2>Cierre del ejercicio del módulo</h2>
+<h2>Cuánto vale tu R, y cuánta cabe en un día</h2>
 
-<p>Sigue con tus 20 operaciones en R y con tu riesgo fijo. Cuando las termines, no saques todavía conclusiones sobre tu método: 20 son pocas. Lo que sí puedes juzgar ya es tu ejecución. Responde en la nota del día, en tu Diario:</p>
+<p>El 1 % son otros euros cada vez que cambia tu cuenta. Para no rehacer la cuenta a diario, Sergio tiene una regla: <strong>recalcula su 1 % el día 1 de cada mes y no lo toca hasta el siguiente.</strong> Este mes, 1R son 40 €, gane o pierda.</p>
+
+<p>Su límite del día se mide con esa misma R: <strong>como mucho tres operaciones, y lo perdido hoy más lo que arriesga en lo que tiene abierto no pasa de 2R, si los stops se cumplen.</strong> ¿Por qué contar lo abierto? Con tres a la vez y ninguna cerrada aún no has perdido nada, y ya puedes perder 3R. Se comprueba antes de entrar, contando la que vas a abrir. Lo que hayas ganado ese día no descuenta.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>El día de Sergio</th><th>Perdido hoy</th><th>En juego, con la nueva</th><th>¿Cabe en 80 €?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Va a abrir la primera</td><td>0 €</td><td>40 €</td><td>Sí: 40</td></tr>
+    <tr><td>Perdió la primera; va a por la segunda</td><td>42 €: cuenta como 40</td><td>40 €</td><td>Sí: 80</td></tr>
+    <tr><td>Tiene dos abiertas; ve una tercera</td><td>0 €</td><td>120 €</td><td>No: 120</td></tr>
+  </tbody>
+</table>
+
+<p>Mira la segunda fila. Con la comisión y un precio algo peor, una pérdida normal pasa un poco de lo previsto. Para este límite, <strong>cuenta por lo que arriesgabas, sin esos costes: 40 € en verde, 20 € en ámbar. Si pasa de 1,1 veces lo arriesgado, cuenta entera.</strong> Con 40 €, eso es más de 44. Los topes de este plan son una elección del curso, no el resultado de un estudio.</p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: escribe tu riesgo</h2>
+<p><strong>Tu plan psicológico, parte 4 de 6.</strong> <strong>Tiempo:</strong> 12 minutos. <strong>Necesitas:</strong> el porcentaje de la lección 4.3. Si aún no operas, decide con la cuenta de Sergio: 4.000 euros y unas veinte operaciones al mes.</p>
+<ol class="prose-pasos">
+  <li><strong>Tu porcentaje por operación</strong>, y cuántos euros son este mes. Escribe también que no sube por una racha.</li>
+  <li><strong>Ponlo a prueba.</strong> Multiplica esos euros por ocho: es, más o menos, una racha de ocho pérdidas. Repite con ella la moneda de la lección 2.1: si sale cruz pierdes esa cantidad; ¿cuánto tendrías que poder ganar para aceptar? Si pides mucho más que el doble, o la cifra te quita el sueño, baja el porcentaje.</li>
+  <li><strong>Tu límite del día.</strong> El del curso: tres operaciones como mucho, y 2R entre lo perdido hoy y lo que arriesgas en lo abierto. En euros, para Sergio, 80.</li>
+  <li><strong>Tu tope de posición.</strong> El de la lección 4.3: lo que tienes abierto, sumado, no pasa del dinero de tu cuenta.</li>
+  <li><strong>Cuántas operaciones esperarás</strong> antes de juzgar tu método: 100 como mínimo, y hechas siguiendo tu plan. Calcula cuántos meses son a tu ritmo.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> tu riesgo decidido en frío. Está bien si tiene cuatro cifras (porcentaje, euros, límite y número de operaciones) y el tope de posición, si aguantas ocho pérdidas seguidas y si no lleva ningún «salvo que lo vea muy claro».</p>
+</div>
+
+<div data-bloque="cuaderno"><script type="application/json">
+{
+  "clave": "mi-riesgo",
+  "titulo": "¿Cuánto arriesgo por operación, cuál es mi límite del día y cuántas operaciones esperaré antes de juzgar mi método?",
+  "uso": "Es la parte 4 de tu plan psicológico. La releerás en la última lección, al montar el plan entero, y te servirá cada vez que quieras subir el riesgo.",
+  "ayuda": "Cuatro cifras: el porcentaje, lo que es en euros este mes, tu límite del día y el número de operaciones. Añade el tope de posición y qué día recalculas.",
+  "ejemplo": "Arriesgo el 1 % por operación: este mes, 40 €. Lo recalculo el día 1 de cada mes y no lo toco hasta el siguiente. Nunca sube por una racha ni por un presentimiento; solo puede bajar, y solo por una regla que haya escrito antes. Ocho pérdidas seguidas me costarían unos 320 €, y mi cuenta lo aguantaría. Mi límite del día: como mucho tres operaciones, y lo perdido hoy más lo que arriesgo en lo que tengo abierto no pasa de 80 € (2R). Una pérdida normal cuenta por lo que arriesgaba, sin la comisión: 40 € en verde, 20 € en ámbar. Si pasa de 1,1 veces lo arriesgado, cuenta entera. Lo que tengo abierto, sumado, no pasa de los 4.000 € de mi cuenta: si el cálculo da más, compro menos. No juzgaré mi método hasta tener 100 operaciones hechas según mi plan: a unas doce al mes, son más de ocho meses. Hasta entonces solo reviso si cumplo."
+}
+</script></div>
+
+<h2>Antes del examen</h2>
 
 <ol class="prose-pasos">
-  <li><strong>¿Cuántas de las 20 acabaron por debajo de −1R?</strong> Tu objetivo es cero.</li>
-  <li><strong>¿Alguna pasó del 2 % de riesgo?</strong> Tu objetivo es cero.</li>
-  <li><strong>¿Cuál fue tu peor racha de pérdidas, y qué hiciste justo después?</strong> Lo usarás en el módulo 5.</li>
+  <li><strong>Decisión y resultado.</strong> Se juzgan por separado. La combinación más engañosa es decidir mal y ganar.</li>
+  <li><strong>R y esperanza.</strong> 1R es lo que aceptas perder. La esperanza es la media de tus R, y el acierto solo no la dice.</li>
+  <li><strong>El tamaño.</strong> Lo que aceptas perder, dividido entre la distancia al stop. Un salto del precio puede costar más.</li>
+  <li><strong>La muestra.</strong> Ni 20 ni 30 operaciones demuestran nada. Tras una racha, la siguiente tiene la misma probabilidad de siempre.</li>
 </ol>
 
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "titulo": "Repaso del módulo",
+  "afirmaciones": [
+    { "texto": "Si una operación que se saltó el plan acaba en ganancia, fue una buena decisión.", "verdadero": false, "explicacion": "El resultado no cambia la decisión. Es la combinación más engañosa, porque invita a repetirla. Lección 4.1." },
+    { "texto": "Un método que acierta el 40 % de las veces puede ganar dinero.", "verdadero": true, "explicacion": "Si gana 2R y pierde 1R, deja +0,2R por operación. Lección 4.2." },
+    { "texto": "Arriesgar el 1 % con un stop puesto garantiza que no perderás más del 1 %.", "verdadero": false, "explicacion": "El stop puede ejecutarse a un precio peor si el mercado salta. Cuanto mayor es la posición, más se nota. Lección 4.3." },
+    { "texto": "Con 30 operaciones, un método con ventaja todavía puede ir perdiendo con facilidad.", "verdadero": true, "explicacion": "El del 55 % va en negativo el 23 % de las veces, casi igual que con 20. Esta lección." },
+    { "texto": "Después de seis pérdidas seguidas, la séptima operación tiene más probabilidad de ganar.", "verdadero": false, "explicacion": "Es la falacia del jugador. La séptima tiene la misma probabilidad que cualquier otra. Esta lección." }
+  ]
+}
+</script></div>
+
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> con pocas operaciones manda el azar. Un método ganador puede ir perdiendo tras 20 operaciones y encadenar cinco o siete pérdidas seguidas. Juzga tu método con una muestra grande y tu ejecución desde el primer día.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> un método con ventaja puede ir perdiendo tras 20 o 30 operaciones, y encadenar cinco pérdidas es lo normal. Juzga tu ejecución desde hoy y tu método a partir de cien. Mientras tanto, lo que te mantiene en pie es un riesgo pequeño, fijo y escrito.</div>
 </div>

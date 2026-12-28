@@ -1,15 +1,15 @@
 {
   "slug": "seguridad-cripto",
   "titulo": "Seguridad cripto",
-  "subtitulo": "Protege tu dinero desde el primer día.",
-  "descripcion": "Un curso para principiantes que quieren guardar sus criptomonedas sin sustos: dónde tenerlas (exchange, hot wallet o cold wallet), cómo cuidar tu seed phrase, cómo blindar tus cuentas y cómo reconocer las estafas que más dinero roban, del phishing al falso soporte, las inversiones falsas, los permisos de tokens o el robo de tu número de teléfono. Cada lección se apoya en datos de Chainalysis, el FBI, la CNMV, INCIBE o la Autoridad Bancaria Europea, y termina con algo que hacer en tu propia configuración. No recomienda ninguna plataforma ni promete seguridad total: te da criterio y hábitos para no perder tu dinero por un error evitable.",
+  "subtitulo": "Guarda tus criptomonedas, reconoce las estafas y escribe tu plan de seguridad.",
+  "descripcion": "Quien empieza con criptomonedas rara vez las pierde por un hacker: las pierde por un mensaje con prisa, una inversión que no existía o unas claves mal guardadas. Este curso para principiantes recorre dónde guardarlas (exchange, hot wallet o cold wallet), cómo cuidar tu seed phrase, cómo reconocer el phishing, el falso soporte y las inversiones falsas, y cómo proteger tus cuentas y tus envíos, con datos de Chainalysis, el FBI y la CNMV. Al terminar tendrás escrito tu plan de seguridad, hecho por partes a lo largo del curso. No recomienda ninguna plataforma ni promete que nunca te roben: te da criterio y costumbres para no perder tu dinero por un error evitable.",
   "objetivos": [
-    "Entender cómo se pierde el dinero en cripto y por qué una transacción no se puede deshacer.",
-    "Elegir con criterio dónde guardar tus criptomonedas: exchange, hot wallet, cold wallet o una combinación.",
-    "Guardar tu seed phrase de forma segura y saber qué es una passphrase y cómo dejar un plan de herencia.",
-    "Reconocer el phishing, el falso soporte, las inversiones falsas, los chiringuitos y el pig butchering.",
-    "Protegerte de los permisos de tokens maliciosos, el envenenamiento de direcciones y el SIM swapping.",
-    "Montar tu propio plan de seguridad y saber qué hacer si algo sale mal."
+    "Distinguir un fallo de la plataforma, un engaño y un error propio, y localizar tu punto más débil.",
+    "Decidir cuánto guardas en la plataforma, en el móvil y en frío, y recuperar una cartera sin ayuda.",
+    "Guardar tu seed phrase para que nadie la encuentre y tú no la pierdas, y dejar un plan de herencia.",
+    "Reconocer el phishing, el falso soporte, las inversiones falsas y las firmas que vacían una cartera.",
+    "Proteger tus cuentas con un segundo factor de verdad y enviar con una rutina que evita los errores.",
+    "Escribir tu plan de seguridad, con lo que harás en la primera hora si algo sale mal."
   ],
   "nivel": "básico",
   "portada": null,
@@ -17,71 +17,224 @@
   "aviso": "formacion",
   "logro": "Caja Fuerte",
   "preguntas_final": 25,
-  "revisado": "2026-11-08",
+  "revisado": "2026-12-27",
   "orden": 2,
   "published": true,
   "modulos": [
     {
       "orden": 1,
       "titulo": "Cómo se pierde el dinero en cripto",
-      "descripcion": "Hackeos, estafas y errores propios, con cifras de verdad. Por qué en cripto no hay botón de deshacer y por dónde te pueden atacar.",
+      "descripcion": "Al aprobarlo sabrás distinguir un fallo de la plataforma, un engaño y un error propio, y cuál de los tres es tu punto débil.",
       "nota_minima": 5,
       "preguntas_examen": 10,
       "lecciones": [
-        { "slug": "hackeos-estafas-y-errores", "titulo": "Hackeos, estafas y errores: lo que dicen los datos", "resumen": "Cuánto se roba cada año, quién lo roba y por qué la mayoría de las pérdidas de particulares empieza con un engaño.", "minutos": 12, "archivo": "01-01-hackeos-estafas-y-errores.html" },
-        { "slug": "lo-que-no-se-puede-deshacer", "titulo": "Lo que no se puede deshacer", "resumen": "En cripto no hay banco que anule un pago. Qué significa eso para ti y por qué la seguridad es tu responsabilidad.", "minutos": 11, "archivo": "01-02-lo-que-no-se-puede-deshacer.html" },
-        { "slug": "tu-mapa-de-riesgos", "titulo": "Tu mapa de riesgos", "resumen": "La plataforma, tus dispositivos y tú: los tres frentes por los que te pueden quitar tus criptomonedas.", "minutos": 11, "archivo": "01-03-tu-mapa-de-riesgos.html" }
+        {
+          "slug": "hackeos-estafas-y-errores",
+          "tipo": "idea",
+          "titulo": "Hackeos, estafas y errores: lo que dicen los datos",
+          "resumen": "Cuánto se roba cada año, a quién, y por qué a una persona corriente rara vez la vacía un hacker.",
+          "minutos": 12,
+          "archivo": "01-01-hackeos-estafas-y-errores.html"
+        },
+        {
+          "slug": "lo-que-no-se-puede-deshacer",
+          "tipo": "cuenta",
+          "titulo": "Lo que no se puede deshacer",
+          "resumen": "Qué le pasa a un envío desde que pulsas «enviar», y por qué después nadie puede anularlo.",
+          "minutos": 18,
+          "archivo": "01-02-lo-que-no-se-puede-deshacer.html"
+        },
+        {
+          "slug": "tu-mapa-de-riesgos",
+          "tipo": "taller",
+          "titulo": "Tu mapa de riesgos",
+          "resumen": "La plataforma, tus aparatos y tú: por cuál de los tres frentes te pueden quitar hoy tus criptomonedas.",
+          "minutos": 19,
+          "archivo": "01-03-tu-mapa-de-riesgos.html"
+        }
       ]
     },
     {
       "orden": 2,
       "titulo": "Dónde guardar tus criptomonedas",
-      "descripcion": "Exchange, hot wallet y cold wallet: qué significa cada una, qué riesgos tiene y cómo repartir según el uso.",
+      "descripcion": "Al aprobarlo sabrás decidir cuánto dejas en la plataforma, cuánto en el móvil y cuánto en frío, y recuperar una cartera tú solo.",
       "nota_minima": 5,
       "preguntas_examen": 10,
       "lecciones": [
-        { "slug": "el-exchange-y-la-custodia", "titulo": "El exchange y la custodia", "resumen": "Qué pasa con tus monedas cuando las dejas en una plataforma, y lo que enseñaron Mt. Gox y FTX.", "minutos": 13, "archivo": "02-01-el-exchange-y-la-custodia.html" },
-        { "slug": "hot-wallet-y-cold-wallet", "titulo": "Hot wallet y cold wallet", "resumen": "La wallet del móvil y la de un dispositivo desconectado: para qué sirve cada una.", "minutos": 12, "archivo": "02-02-hot-wallet-y-cold-wallet.html" },
-        { "slug": "la-autocustodia", "titulo": "La autocustodia, sin mitos", "resumen": "Más control y más responsabilidad: cuándo tiene sentido guardar tú tus claves.", "minutos": 11, "archivo": "02-03-la-autocustodia.html" },
-        { "slug": "como-repartir-tus-criptomonedas", "titulo": "Cómo repartir tus criptomonedas", "resumen": "Un reparto sencillo según cuánto tengas y para qué lo uses.", "minutos": 11, "archivo": "02-04-como-repartir-tus-criptomonedas.html" }
+        {
+          "slug": "el-exchange-y-la-custodia",
+          "tipo": "caso",
+          "titulo": "El exchange y la custodia",
+          "resumen": "Qué pasa con tus monedas cuando las dejas en una plataforma, y lo que enseñaron Mt. Gox, FTX y Bybit.",
+          "minutos": 17,
+          "archivo": "02-01-el-exchange-y-la-custodia.html"
+        },
+        {
+          "slug": "hot-wallet-y-cold-wallet",
+          "tipo": "idea",
+          "titulo": "Hot wallet y cold wallet",
+          "resumen": "La cartera del móvil y la de un aparato desconectado: qué guarda cada una y para qué sirve.",
+          "minutos": 15,
+          "archivo": "02-02-hot-wallet-y-cold-wallet.html"
+        },
+        {
+          "slug": "la-autocustodia",
+          "tipo": "cuenta",
+          "titulo": "La autocustodia, sin mitos",
+          "resumen": "Guardar tú tus claves: qué ganas, qué pasas a cargar y el ensayo que hay que hacer antes.",
+          "minutos": 14,
+          "archivo": "02-03-la-autocustodia.html"
+        },
+        {
+          "slug": "como-repartir-tus-criptomonedas",
+          "tipo": "taller",
+          "titulo": "Cómo repartir tus criptomonedas",
+          "resumen": "Cuánto en cada sitio y cuándo retirar de la plataforma, con un reparto de ejemplo en euros.",
+          "minutos": 19,
+          "archivo": "02-04-como-repartir-tus-criptomonedas.html"
+        }
       ]
     },
     {
       "orden": 3,
       "titulo": "Tu seed phrase y tus claves",
-      "descripcion": "Las palabras que valen tanto como tu dinero: qué son, cómo guardarlas y qué pasa con ellas si a ti te pasa algo.",
+      "descripcion": "Al aprobarlo sabrás guardar las palabras de tu cartera para que nadie las encuentre y tú no las pierdas.",
       "nota_minima": 5,
       "preguntas_examen": 10,
       "lecciones": [
-        { "slug": "que-es-una-seed-phrase", "titulo": "Qué es una seed phrase", "resumen": "Doce o veinticuatro palabras que son la llave maestra de tu wallet.", "minutos": 11, "archivo": "03-01-que-es-una-seed-phrase.html" },
-        { "slug": "como-guardar-tu-seed-phrase", "titulo": "Cómo guardar tu seed phrase", "resumen": "Papel, metal, copias y escondites: lo que funciona y los errores que más dinero cuestan.", "minutos": 12, "archivo": "03-02-como-guardar-tu-seed-phrase.html" },
-        { "slug": "passphrase-y-herencia", "titulo": "Passphrase y herencia", "resumen": "Una capa extra de protección, y un plan para que tus criptomonedas no desaparezcan contigo.", "minutos": 12, "archivo": "03-03-passphrase-y-herencia.html" }
+        {
+          "slug": "que-es-una-seed-phrase",
+          "tipo": "idea",
+          "titulo": "Qué es una seed phrase",
+          "resumen": "Doce o veinticuatro palabras de las que salen todas tus claves, y por qué nadie debe pedírtelas.",
+          "minutos": 15,
+          "archivo": "03-01-que-es-una-seed-phrase.html"
+        },
+        {
+          "slug": "como-guardar-tu-seed-phrase",
+          "tipo": "cuenta",
+          "titulo": "Cómo guardar tu seed phrase",
+          "resumen": "Papel, metal, copias y escondites: el proceso entero, y los errores que más dinero cuestan.",
+          "minutos": 16,
+          "archivo": "03-02-como-guardar-tu-seed-phrase.html"
+        },
+        {
+          "slug": "passphrase-y-herencia",
+          "tipo": "taller",
+          "titulo": "Passphrase y herencia",
+          "resumen": "Una contraseña extra para tus palabras, y un plan para que tus monedas no desaparezcan contigo.",
+          "minutos": 18,
+          "archivo": "03-03-passphrase-y-herencia.html"
+        }
       ]
     },
     {
       "orden": 4,
       "titulo": "Las estafas, una a una",
-      "descripcion": "Las trampas que más dinero roban a particulares y cómo reconocerlas antes de caer.",
+      "descripcion": "Al aprobarlo sabrás reconocer las estafas que más dinero roban antes de enviar un euro o firmar nada.",
       "nota_minima": 5,
       "preguntas_examen": 10,
       "lecciones": [
-        { "slug": "phishing-y-falso-soporte", "titulo": "Phishing y falso soporte", "resumen": "Webs clonadas, correos urgentes y «asistentes» que solo quieren tus palabras.", "minutos": 12, "archivo": "04-01-phishing-y-falso-soporte.html" },
-        { "slug": "inversiones-falsas-y-chiringuitos", "titulo": "Inversiones falsas y chiringuitos", "resumen": "Rentabilidades imposibles, plataformas sin autorización y el engaño que empieza con una amistad.", "minutos": 13, "archivo": "04-02-inversiones-falsas-y-chiringuitos.html" },
-        { "slug": "permisos-de-tokens", "titulo": "Permisos de tokens: la firma que te vacía", "resumen": "Cómo te roban sin conocer tu clave, y cómo revisar y revocar lo que firmaste.", "minutos": 12, "archivo": "04-03-permisos-de-tokens.html" },
-        { "slug": "direcciones-falsas-y-sim-swapping", "titulo": "Direcciones falsas y robo de tu número", "resumen": "El copia y pega envenenado y el duplicado de SIM: dos ataques silenciosos.", "minutos": 12, "archivo": "04-04-direcciones-falsas-y-sim-swapping.html" }
+        {
+          "slug": "phishing-y-falso-soporte",
+          "tipo": "caso",
+          "titulo": "Phishing y falso soporte",
+          "resumen": "Webs clonadas, mensajes urgentes y «ayudantes» que solo quieren tus palabras: cómo se reconocen.",
+          "minutos": 17,
+          "archivo": "04-01-phishing-y-falso-soporte.html"
+        },
+        {
+          "slug": "inversiones-falsas-y-chiringuitos",
+          "tipo": "caso",
+          "titulo": "Inversiones falsas y chiringuitos",
+          "resumen": "Rentabilidades imposibles, empresas sin autorizar y el engaño que empieza con una amistad.",
+          "minutos": 17,
+          "archivo": "04-02-inversiones-falsas-y-chiringuitos.html"
+        },
+        {
+          "slug": "permisos-de-tokens",
+          "tipo": "caso",
+          "titulo": "Permisos de tokens: la firma que te vacía",
+          "resumen": "Cómo te roban sin conocer tus claves, con una sola firma, y cómo mirar lo que has autorizado.",
+          "minutos": 16,
+          "archivo": "04-03-permisos-de-tokens.html"
+        },
+        {
+          "slug": "direcciones-falsas-y-sim-swapping",
+          "tipo": "caso",
+          "titulo": "El robo de tu número de teléfono",
+          "resumen": "Cómo un desconocido se queda con tu línea, qué consigue con ella y cómo se lo impides.",
+          "minutos": 14,
+          "archivo": "04-04-direcciones-falsas-y-sim-swapping.html"
+        },
+        {
+          "slug": "tus-reglas-contra-las-estafas",
+          "tipo": "taller",
+          "titulo": "Tus reglas contra las estafas",
+          "resumen": "Todas las estafas del módulo se cortan con unas pocas reglas. Aquí las escribes con tus palabras.",
+          "minutos": 18,
+          "archivo": "04-05-tus-reglas-contra-las-estafas.html"
+        }
       ]
     },
     {
       "orden": 5,
-      "titulo": "Tu plan de seguridad",
-      "descripcion": "Los hábitos que te protegen cada día y qué hacer si algo sale mal.",
+      "titulo": "Tus cuentas y tus envíos",
+      "descripcion": "Al aprobarlo sabrás proteger tus cuentas con un segundo factor de verdad y enviar sin perder el dinero por un despiste.",
       "nota_minima": 5,
       "preguntas_examen": 10,
       "lecciones": [
-        { "slug": "cuentas-blindadas", "titulo": "Cuentas blindadas", "resumen": "Contraseñas, segundo factor y correo: la configuración que frena la mayoría de los ataques.", "minutos": 12, "archivo": "05-01-cuentas-blindadas.html" },
-        { "slug": "enviar-y-firmar-sin-errores", "titulo": "Enviar y firmar sin errores", "resumen": "Dirección, red y cantidad de prueba: la rutina que evita perder un envío.", "minutos": 11, "archivo": "05-02-enviar-y-firmar-sin-errores.html" },
-        { "slug": "si-algo-sale-mal", "titulo": "Si algo sale mal, y tu plan", "resumen": "Qué hacer en la primera hora, a quién denunciar, de qué «recuperadores» huir, y tu plan escrito.", "minutos": 13, "archivo": "05-03-si-algo-sale-mal.html" }
+        {
+          "slug": "cuentas-blindadas",
+          "tipo": "cuenta",
+          "titulo": "Cuentas blindadas",
+          "resumen": "Contraseñas, segundo factor y correo: en qué orden se protegen y cómo se hace.",
+          "minutos": 16,
+          "archivo": "05-01-cuentas-blindadas.html"
+        },
+        {
+          "slug": "enviar-y-firmar-sin-errores",
+          "tipo": "cuenta",
+          "titulo": "Enviar y firmar sin errores",
+          "resumen": "Dirección, red y envío de prueba: la rutina de cinco pasos que evita perder un envío.",
+          "minutos": 16,
+          "archivo": "05-02-enviar-y-firmar-sin-errores.html"
+        },
+        {
+          "slug": "direcciones-envenenadas",
+          "tipo": "caso",
+          "titulo": "Direcciones envenenadas",
+          "resumen": "La dirección falsa que aparece en tu historial para que la copies, y cómo no caer.",
+          "minutos": 19,
+          "archivo": "05-03-direcciones-envenenadas.html"
+        }
+      ]
+    },
+    {
+      "orden": 6,
+      "titulo": "Tu plan de seguridad",
+      "descripcion": "Al aprobarlo tendrás tu plan de seguridad escrito y sabrás qué hacer en la primera hora si algo sale mal.",
+      "nota_minima": 5,
+      "preguntas_examen": 10,
+      "lecciones": [
+        {
+          "slug": "si-algo-sale-mal",
+          "tipo": "cuenta",
+          "titulo": "Si algo sale mal: la primera hora",
+          "resumen": "Qué hacer, en qué orden y a quién acudir en España si te roban o te estafan.",
+          "minutos": 20,
+          "archivo": "06-01-si-algo-sale-mal.html"
+        },
+        {
+          "slug": "tu-plan-de-seguridad",
+          "tipo": "taller",
+          "titulo": "Tu plan de seguridad",
+          "resumen": "Todo el curso en una hoja con tus propias reglas, y lo que creías el primer día.",
+          "minutos": 21,
+          "archivo": "06-02-tu-plan-de-seguridad.html"
+        }
       ]
     }
-  ]
+  ],
+  "patron": 2
 }

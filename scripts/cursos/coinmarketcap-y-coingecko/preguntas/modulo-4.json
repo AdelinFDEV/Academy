@@ -1,197 +1,282 @@
 [
   {
-    "clave": "cm-m4-01",
+    "clave": "cm2-m4-01",
     "leccion": "la-ficha-de-arriba-abajo",
-    "enunciado": "En la ficha de una moneda, ¿cuál de estos es un dato calculado por la web y no declarado por el proyecto?",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué la capitalización que enseña una ficha no es un dato seguro?",
     "opciones": [
-      "La descripción del proyecto",
-      "El enlace a su web oficial",
-      "El volumen de 24 horas",
-      "El reparto inicial de tokens"
+      "Porque la escribe el proyecto en su descripción y la web la copia sin tocarla",
+      "Porque la vota la comunidad y cambia según quién pase por la página ese día",
+      "Porque hereda las dudas del precio y de la oferta con los que se calcula",
+      "Porque es la opinión de una empresa de seguridad que cobra del proyecto"
     ],
     "correcta": 2,
-    "explicacion": "El volumen lo calcula la web a partir de las plataformas. Lo demás lo suele mandar el propio proyecto."
+    "explicacion": "Es precio por oferta. El precio sale de lo que declaran las plataformas y la oferta, de lo que declara el proyecto. La cuenta puede ser correcta y el resultado, inflado."
   },
   {
-    "clave": "cm-m4-02",
-    "leccion": "la-ficha-de-arriba-abajo",
-    "enunciado": "¿Qué es la valoración con estrellas que muestra CoinMarketCap en algunas fichas?",
+    "clave": "cm2-m4-02",
+    "leccion": "monedas-muertas-y-sesgo-de-supervivencia",
+    "tipo": "caso",
+    "enunciado": "En la web de un token, el proyecto ofrece «un 1,5 % diario garantizado» a quien lo guarde. Su ficha no lleva avisos y el volumen es alto. ¿Qué escribe Ramiro en la primera casilla?",
     "opciones": [
-      "El resultado de una auditoría del código",
-      "La nota que le ponen los usuarios registrados",
-      "La opinión del equipo de CoinMarketCap sobre el proyecto",
-      "La media simple de las notas de varias empresas externas"
-    ],
-    "correcta": 3,
-    "explicacion": "Lo dice su metodología: es un promedio de valoraciones de terceros y no representa la opinión de la web."
-  },
-  {
-    "clave": "cm-m4-03",
-    "leccion": "la-ficha-de-arriba-abajo",
-    "enunciado": "Un token muestra en su ficha que ha pasado una auditoría. ¿Qué puedes concluir?",
-    "opciones": [
-      "Que una empresa revisó ese código en una fecha y no halló ciertos fallos",
-      "Que el código no ha cambiado desde entonces",
-      "Que el proyecto es honrado y no puede ser una estafa",
-      "Que no puede sufrir un ataque"
+      "Para: una ganancia garantizada basta para no comprar",
+      "Sigue: la ficha no tiene ningún aviso que lo impida",
+      "Explicar: con tanto volumen podrá vender a tiempo",
+      "Sigue: un 1,5 % es muy poco para tratarse de un engaño"
     ],
     "correcta": 0,
-    "explicacion": "Una auditoría revisa un código en un momento concreto, normalmente pagada por el proyecto. Proyectos auditados han sido vaciados."
+    "explicacion": "Nadie puede garantizar una ganancia así, y es lo que anunciaba BitConnect. Que la web de datos no avise no quiere decir que lo haya comprobado."
   },
   {
-    "clave": "cm-m4-04",
+    "clave": "cm2-m4-03",
     "leccion": "la-ficha-de-arriba-abajo",
-    "enunciado": "Abres una ficha y hay un aviso en la parte superior sobre una migración de contrato. ¿Cuándo lo lees?",
+    "tipo": "aplicar",
+    "enunciado": "Una ficha marca el suministro circulante como «auto reportado». Dice 40 millones de unidades a 0,50 €. ¿Cómo lees la capitalización de 20 M€?",
     "opciones": [
-      "Después de mirar el precio y el gráfico",
-      "Antes que cualquier cifra",
-      "Solo si piensas comprar más de 1.000 €",
-      "No hace falta: los avisos son publicidad"
+      "Como un dato comprobado, porque la multiplicación la ha hecho la web",
+      "Como un error de la web, porque 40 millones a 0,50 € no suman 20 M€",
+      "Como la capitalización con todas las unidades fuera, no solo las que circulan",
+      "Como una cuenta bien hecha con una oferta que solo afirma el proyecto"
+    ],
+    "correcta": 3,
+    "explicacion": "40 × 0,50 = 20: la cuenta sale. Lo que falta por comprobar es la oferta, que solo consta por la palabra del proyecto. Que la web multiplique no la comprueba."
+  },
+  {
+    "clave": "cm2-m4-04",
+    "leccion": "la-ficha-de-arriba-abajo",
+    "tipo": "caso",
+    "enunciado": "Olga se salta la pregunta de la liquidez: «El código lo ha auditado una empresa seria, así que podré vender cuando quiera». ¿Qué falla?",
+    "opciones": [
+      "Que una auditoría solo vale durante el primer mes",
+      "Que una auditoría revisa un código, no si hay compradores",
+      "Que la auditoría tenía que hacerla la propia web de datos",
+      "Que una auditoría solo sirve para las monedas más grandes"
     ],
     "correcta": 1,
-    "explicacion": "Un aviso puede invalidar todo lo demás. Es lo primero del orden de lectura."
+    "explicacion": "Una auditoría busca fallos en un programa, en una fecha. Si habrá alguien para comprarle lo dice la profundidad a −2 %, que es otra casilla."
   },
   {
-    "clave": "cm-m4-05",
-    "leccion": "graficos-maximos-y-escalas",
-    "enunciado": "El gráfico de precio de un token cae a la mitad en dos años mientras el de capitalización se dobla. ¿Qué ha pasado?",
+    "clave": "cm2-m4-05",
+    "leccion": "la-ficha-de-arriba-abajo",
+    "tipo": "aplicar",
+    "enunciado": "Tienes que ordenar cuatro datos de una ficha según las siete preguntas del curso: el máximo histórico, el volumen, la dirección del contrato y el FDV. ¿Qué orden sigues?",
     "opciones": [
-      "El volumen se ha multiplicado por cuatro",
-      "La web ha cometido un error de cálculo",
-      "La oferta en circulación se ha multiplicado por cuatro",
-      "Se ha quemado la mitad de la oferta"
+      "FDV, volumen, contrato, máximo histórico",
+      "Máximo histórico, FDV, volumen, contrato",
+      "Contrato, FDV, volumen, máximo histórico",
+      "Contrato, máximo histórico, volumen, FDV"
     ],
     "correcta": 2,
-    "explicacion": "Capitalización = precio × oferta. Si el precio es la mitad y la capitalización el doble, hay cuatro veces más unidades."
+    "explicacion": "Identidad (contrato), oferta (FDV), volumen e historia (máximo). Empezar por el FDV o por el máximo es estudiar un token sin saber si es el auténtico."
   },
   {
-    "clave": "cm-m4-06",
+    "clave": "cm2-m4-06",
     "leccion": "graficos-maximos-y-escalas",
-    "enunciado": "¿Para qué sirve la escala logarítmica en un gráfico?",
+    "tipo": "aplicar",
+    "enunciado": "Un token vale 0,40 € y su máximo fue de 2,80 €. ¿Por cuánto tendría que multiplicarse para volver?",
     "opciones": [
-      "Para convertir los precios a euros",
-      "Para ocultar las caídas del precio",
-      "Para que el precio parezca más alto",
-      "Para que cada tramo del eje represente el mismo porcentaje y se vea bien un periodo largo"
-    ],
-    "correcta": 3,
-    "explicacion": "Subir de 1 a 2 se ve igual que de 100 a 200. En lineal, los primeros años de una moneda quedan aplastados."
-  },
-  {
-    "clave": "cm-m4-07",
-    "leccion": "graficos-maximos-y-escalas",
-    "enunciado": "Una moneda ha caído un 90 % desde su máximo histórico. ¿Cuánto tiene que multiplicarse para volver a él?",
-    "opciones": [
-      "Por 10",
-      "Por 1,9",
-      "Por 9",
-      "Por 90"
-    ],
-    "correcta": 0,
-    "explicacion": "1 ÷ (1 − 0,90) = 10. Si valía 100 y vale 10, tiene que multiplicarse por diez: una subida del 900 %."
-  },
-  {
-    "clave": "cm-m4-08",
-    "leccion": "graficos-maximos-y-escalas",
-    "enunciado": "Un token hizo su máximo en 2 € con 100 millones de unidades. Hoy vale 1 € y tiene 400 millones. ¿Qué capitalización necesita para volver a 2 €?",
-    "opciones": [
-      "100 millones de euros",
-      "800 millones de euros",
-      "200 millones de euros",
-      "400 millones de euros"
+      "Por 6",
+      "Por 7",
+      "Por 2,4",
+      "Por 8,6"
     ],
     "correcta": 1,
-    "explicacion": "2 € × 400 millones = 800 M€, cuatro veces la capitalización que tenía en su máximo. El máximo es de precio, no de tamaño."
+    "explicacion": "2,80 ÷ 0,40 = 7. El 6 confunde el múltiplo con la subida: multiplicarse por 7 es subir un 600 %. El 2,4 es la resta de los dos precios."
   },
   {
-    "clave": "cm-m4-09",
-    "leccion": "contratos-redes-y-monedas-falsas",
-    "enunciado": "¿Qué identifica de forma única a un token?",
+    "clave": "cm2-m4-07",
+    "leccion": "graficos-maximos-y-escalas",
+    "tipo": "aplicar",
+    "enunciado": "Una moneda está un 60 % por debajo de su máximo. ¿Cuánto tiene que subir para volver a él?",
     "opciones": [
-      "Su nombre",
-      "Su logotipo",
-      "Su dirección de contrato en una red concreta",
-      "Su símbolo de tres o cuatro letras"
-    ],
-    "correcta": 2,
-    "explicacion": "Nombre, símbolo y logotipo se pueden copiar. La dirección la asigna la red y no se repite."
-  },
-  {
-    "clave": "cm-m4-10",
-    "leccion": "contratos-redes-y-monedas-falsas",
-    "enunciado": "Vas a comprar un token en un DEX. ¿Cuál es la forma más segura de encontrarlo?",
-    "opciones": [
-      "Escribir su nombre en el buscador y elegir el primero",
-      "Seguir el enlace que alguien ha puesto en redes sociales",
-      "Elegir el que tenga el precio más bajo",
-      "Pegar la dirección de contrato copiada de su ficha"
+      "Un 60 %",
+      "Un 250 %",
+      "Un 40 %",
+      "Un 150 %"
     ],
     "correcta": 3,
-    "explicacion": "El buscador muestra todos los tokens con ese nombre, incluidos los falsos."
+    "explicacion": "De 100 queda 40, y 100 ÷ 40 = 2,5 veces: una subida del 150 %. El 60 % es lo que ha caído, no lo que tiene que subir. El 250 % confunde multiplicarse por 2,5 con subir 2,5 veces."
   },
   {
-    "clave": "cm-m4-11",
-    "leccion": "contratos-redes-y-monedas-falsas",
-    "enunciado": "En el explorador ves que una dirección tiene el 45 % de la oferta de un token. ¿Qué haces antes de asustarte?",
+    "clave": "cm2-m4-08",
+    "leccion": "graficos-maximos-y-escalas",
+    "tipo": "caso",
+    "enunciado": "A Tadeo le dicen que un token «solo tiene que volver a los 5 € de hace dos años». Entonces circulaban 10 millones de unidades; hoy, 70 millones. ¿Qué responde?",
     "opciones": [
-      "Mirar si es un exchange o un contrato de bloqueo, o una wallet sin etiqueta",
-      "Dar por hecho que es un solo dueño que va a vender",
-      "Comprar, porque indica confianza en el proyecto",
-      "Ignorarlo: la concentración no importa"
+      "Que a 5 € valdría 350 M€, siete veces lo de entonces",
+      "Que a 5 € valdría 50 M€, lo mismo que ya valió entonces",
+      "Que es imposible, porque una moneda no repite su máximo",
+      "Que es probable, porque el mercado ya pagó ese precio antes"
     ],
     "correcta": 0,
-    "explicacion": "Las direcciones mayores suelen ser plataformas o contratos. Lo preocupante es una wallet corriente, sin etiqueta, con esa parte de la oferta."
+    "explicacion": "5 × 70 = 350 M€, frente a 5 × 10 = 50 M€. El precio sería el mismo; el tamaño, no. La cuenta no dice que sea imposible: dice cuánto haría falta."
   },
   {
-    "clave": "cm-m4-12",
-    "leccion": "contratos-redes-y-monedas-falsas",
-    "enunciado": "¿Qué es un token «envuelto» (wrapped)?",
+    "clave": "cm2-m4-09",
+    "leccion": "graficos-maximos-y-escalas",
+    "tipo": "caso",
+    "enunciado": "Olga ve dos líneas de la misma moneda en un año: la capitalización ha subido un 80 % y el precio ha bajado un 10 %. ¿Qué ha pasado?",
     "opciones": [
-      "Una copia fraudulenta de una moneda conocida",
-      "Una representación de una moneda en una red que no es la suya",
-      "Un token bloqueado por el equipo",
-      "Un token que no se puede vender"
+      "Que la web se equivoca, porque las dos líneas van siempre juntas",
+      "Que quien compró hace un año ha ganado un 80 % con ella",
+      "Que hoy circulan el doble de unidades que hace un año",
+      "Que la mitad de las unidades se ha retirado del mercado para siempre"
+    ],
+    "correcta": 2,
+    "explicacion": "Capitalización = precio × oferta: 1,80 ÷ 0,90 = 2, el doble de unidades. A quien compró le ha ido como al precio: pierde un 10 %."
+  },
+  {
+    "clave": "cm2-m4-10",
+    "leccion": "graficos-maximos-y-escalas",
+    "tipo": "recordar",
+    "enunciado": "¿Para qué va mejor un gráfico en escala logarítmica que uno lineal?",
+    "opciones": [
+      "Para saber si la oferta ha crecido desde el día en que marcó su máximo",
+      "Para ver muchos años de una moneda que se ha multiplicado varias veces",
+      "Para medir cuántos euros exactos ha ganado o perdido en una semana",
+      "Para calcular a qué precio llegará si mantiene el ritmo de los últimos meses"
     ],
     "correcta": 1,
-    "explicacion": "Su valor depende de que alguien guarde las monedas reales que lo respaldan. Las webs los tratan aparte para no contar dos veces la misma capitalización."
+    "explicacion": "Da el mismo espacio al mismo porcentaje, así que se ven también los primeros años. No dice nada de la oferta ni del futuro: para la oferta se compara con la capitalización."
   },
   {
-    "clave": "cm-m4-13",
-    "leccion": "monedas-muertas-y-sesgo-de-supervivencia",
-    "enunciado": "¿Qué es el sesgo de supervivencia aplicado a un ranking de criptomonedas?",
+    "clave": "cm2-m4-11",
+    "leccion": "contratos-redes-y-monedas-falsas",
+    "tipo": "caso",
+    "enunciado": "Ramiro recibe por un chat la dirección de un token. Quiere comprarlo en un DEX. ¿Qué dirección pega?",
     "opciones": [
-      "Vender demasiado pronto las que suben",
-      "Preferir las monedas más antiguas",
-      "Sacar conclusiones mirando solo las monedas que siguen activas",
-      "Creer que las monedas baratas subirán más"
-    ],
-    "correcta": 2,
-    "explicacion": "La lista no incluye a las que desaparecieron, así que da una imagen mucho más favorable de la real."
-  },
-  {
-    "clave": "cm-m4-14",
-    "leccion": "monedas-muertas-y-sesgo-de-supervivencia",
-    "enunciado": "Según el estudio de CoinGecko con datos hasta el 31 de diciembre de 2025, ¿qué parte de las criptomonedas listadas en GeckoTerminal había dejado de negociarse?",
-    "opciones": [
-      "Una cuarta parte, el 25 %",
-      "Alrededor del 10 %",
-      "Casi todas, el 98 %",
-      "Algo más de la mitad, el 53,2 %"
+      "La del chat, si sus seis primeros y seis últimos caracteres coinciden",
+      "La del primer resultado al buscar el nombre en el DEX",
+      "La del chat, si el token tiene el mismo logotipo que la ficha",
+      "La que copia de la ficha, tras ver que es la de la web oficial"
     ],
     "correcta": 3,
-    "explicacion": "13,4 de 25,2 millones. Son tokens de DEX, la mayoría efímeros, no las monedas del ranking principal."
+    "explicacion": "La recibida no se usa. Los extremos se pueden imitar a propósito, y el nombre y el logotipo los copia cualquiera, también el primer resultado del buscador."
   },
   {
-    "clave": "cm-m4-15",
-    "leccion": "monedas-muertas-y-sesgo-de-supervivencia",
-    "enunciado": "Te presentan un token nuevo diciendo «es como aquella moneda en sus inicios, que luego se multiplicó por mil». ¿Qué pregunta corrige el sesgo?",
+    "clave": "cm2-m4-12",
+    "leccion": "contratos-redes-y-monedas-falsas",
+    "tipo": "aplicar",
+    "enunciado": "De un token circulan 60 millones de unidades y existen 500. Una dirección sin etiqueta guarda 9 millones. ¿Cómo lo lees con la regla del curso?",
     "opciones": [
-      "De las que se lanzaron a la vez que aquella, ¿cuántas siguen negociándose?",
-      "¿Cuánto cuesta cada unidad del token nuevo?",
-      "¿Cuántos seguidores tiene en redes sociales?",
-      "¿En qué puesto está hoy aquella moneda?"
+      "Pide explicación: es el 15 % de lo que circula",
+      "Es corriente: no llega al 2 % de lo que existe",
+      "Para: una sola dirección no puede tener tantas",
+      "Es corriente: solo preocupa a partir de la mitad"
     ],
     "correcta": 0,
-    "explicacion": "Comparar con la que triunfó ignora a todas las de su hornada que desaparecieron."
+    "explicacion": "9 ÷ 60 = 15 %, y el curso pide explicación a partir del 10 % de lo que circula. Comparar con lo que existe (1,8 %) esconde el peso que tiene hoy. No para por sí sola: hay que averiguar de quién es."
+  },
+  {
+    "clave": "cm2-m4-13",
+    "leccion": "contratos-redes-y-monedas-falsas",
+    "tipo": "caso",
+    "enunciado": "Tadeo ha comprobado que un token pequeño es el auténtico. Al simular una venta, la página le da error y no encuentra otra forma de comprobarlo. ¿Qué hace?",
+    "opciones": [
+      "Compra poco: si es el auténtico, se podrá vender",
+      "Compra: un error de la página no dice nada del token",
+      "No compra: no ha podido ver que se pueda vender",
+      "Espera a que suba el volumen, que prueba que hay salida"
+    ],
+    "correcta": 2,
+    "explicacion": "En un token pequeño, no haber podido comprobar la venta ya para. Ser el auténtico y poder venderse son dos preguntas distintas, y el volumen lo declara la plataforma."
+  },
+  {
+    "clave": "cm2-m4-14",
+    "leccion": "contratos-redes-y-monedas-falsas",
+    "tipo": "aplicar",
+    "enunciado": "La mayor dirección de un token guarda el 45 % del total y lleva la etiqueta de un contrato de bloqueo. ¿Qué miras?",
+    "opciones": [
+      "Quién es el particular que ha comprado tanto",
+      "Cuándo se desbloquea y cuánto sale en cada fecha",
+      "Si el contrato puede cambiar el nombre del token",
+      "Si el volumen del día supera a ese 45 %"
+    ],
+    "correcta": 1,
+    "explicacion": "Con esa etiqueta, no es un comprador: son unidades que aún no pueden venderse. Lo que importa es el calendario, y se compara con lo que circula, no con el volumen."
+  },
+  {
+    "clave": "cm2-m4-15",
+    "leccion": "contratos-redes-y-monedas-falsas",
+    "tipo": "caso",
+    "enunciado": "Olga tiene un token en Polygon y quiere pasarlo a una plataforma. En la pantalla de depósito solo aparece Ethereum. ¿Qué hace?",
+    "opciones": [
+      "No lo envía: antes, las dos redes tienen que coincidir",
+      "Lo envía: el token se llama igual en las dos redes",
+      "Lo envía entero, porque dividirlo cuesta más comisión",
+      "Envía la mitad, y el resto si el saldo no llega en un día"
+    ],
+    "correcta": 0,
+    "explicacion": "Cada versión vive en su red, aunque comparta nombre. Primero coinciden origen y destino, y después se envía una cantidad pequeña, no la mitad."
+  },
+  {
+    "clave": "cm2-m4-16",
+    "leccion": "monedas-muertas-y-sesgo-de-supervivencia",
+    "tipo": "caso",
+    "enunciado": "Un anuncio dice: «Las 30 mayores monedas de hoy han subido, de media, un 900 % desde que nacieron». ¿Qué le falta a esa cuenta?",
+    "opciones": [
+      "La media de las 100 mayores, que da un dato más fiable",
+      "Lo que han subido este año, que es lo que importa ahora",
+      "El precio de cada una en euros, para poder compararlas entre sí",
+      "Las que también nacieron entonces y ya no están arriba"
+    ],
+    "correcta": 3,
+    "explicacion": "Están en esa lista porque subieron: es sesgo de supervivencia. Ampliar a 100 repite el fallo, porque también son las que han llegado hasta hoy."
+  },
+  {
+    "clave": "cm2-m4-17",
+    "leccion": "monedas-muertas-y-sesgo-de-supervivencia",
+    "tipo": "aplicar",
+    "enunciado": "De un token circulaban 50 millones de unidades hace dos meses, y hoy circulan 58. No hay ningún desbloqueo anunciado. ¿Qué dice la regla del curso?",
+    "opciones": [
+      "Ha crecido un 16 %: basta para no comprar",
+      "Ha crecido un 16 %: pide explicación",
+      "Ha crecido un 8 % al mes: no llega al límite",
+      "No cuenta: solo importa lo que falta por salir"
+    ],
+    "correcta": 1,
+    "explicacion": "58 ÷ 50 − 1 = 16 % en dos meses. La señal salta si lo que circula ha crecido o va a crecer más de un 10 % en tres meses. Pide explicación; por sí sola no para."
+  },
+  {
+    "clave": "cm2-m4-18",
+    "leccion": "monedas-muertas-y-sesgo-de-supervivencia",
+    "tipo": "caso",
+    "enunciado": "Ramiro mira una moneda del puesto 18. El 88 % de su volumen está en la plataforma de la propia empresa que la creó, y lo que circula ha crecido un 60 % en un mes. No hay nada más que llame la atención. ¿Qué concluye?",
+    "opciones": [
+      "Que el puesto 18 pesa más que esas dos señales",
+      "Que caerá en las próximas semanas, como BitConnect",
+      "Que hay dos señales por explicar, y hoy no compra",
+      "Que hay una sola señal, porque esa plataforma es conocida"
+    ],
+    "correcta": 2,
+    "explicacion": "Las dos están en la lista. La plataforma del propio proyecto cuenta aunque se la conozca, y la oferta ha crecido más de un 10 % en tres meses. Con dos sin explicar, hoy no se compra. El puesto mide el tamaño, y nada de esto predice una caída."
+  },
+  {
+    "clave": "cm2-m4-19",
+    "leccion": "monedas-muertas-y-sesgo-de-supervivencia",
+    "tipo": "recordar",
+    "enunciado": "El estudio de CoinGecko sobre los tokens de GeckoTerminal cuenta cuántas criptomonedas han «fracasado». ¿Qué quiere decir ahí esa palabra?",
+    "opciones": [
+      "Que dejó de negociarse",
+      "Que perdió más de un 90 %",
+      "Que fue una estafa probada",
+      "Que salió de las 100 mayores"
+    ],
+    "correcta": 0,
+    "explicacion": "El estudio cuenta las que ya no se negocian. No mide cuánto perdió nadie ni si hubo engaño. Y son tokens de DEX, no las monedas del ranking principal."
+  },
+  {
+    "clave": "cm2-m4-20",
+    "leccion": "monedas-muertas-y-sesgo-de-supervivencia",
+    "tipo": "recordar",
+    "enunciado": "¿Qué fue lo que hundió el precio de la moneda de BitConnect en enero de 2018?",
+    "opciones": [
+      "Un ataque informático que vació las carteras de sus clientes",
+      "La decisión de CoinMarketCap de retirarla de su ranking",
+      "Un fallo en su contrato que creó unidades sin ningún límite",
+      "El cierre de su programa de préstamos, del que dependía la moneda"
+    ],
+    "correcta": 3,
+    "explicacion": "La moneda servía para prestar en ese programa. Al cerrarlo, la empresa devolvió los préstamos en BCC, todos a la vez, y el precio se desplomó. Salir del ranking vino después."
   }
 ]

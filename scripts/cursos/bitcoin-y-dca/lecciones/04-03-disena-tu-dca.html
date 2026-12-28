@@ -1,0 +1,175 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>Tu <a href="/glosario/dca">DCA</a> son tres números: el tope, la compra y los meses. Eliges dos y el tercero sale solo. Con dos límites: repartirlo en 36 meses o más, y que cada compra cueste menos del 2 %, todo incluido. Después, la misma cantidad el mismo día, sin mirar el precio. Aquí cierras tus números, que son la parte 4 de tu plan.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "cuanto-de-tu-ahorro-en-bitcoin",
+  "enunciado": "Tu tope es de 1.500 € y ya has puesto 900. El precio ha caído y lo que tienes vale 500 €. ¿Cuánto puedes poner todavía?",
+  "opciones": [
+    "1.000 €, lo que falta desde su valor de hoy",
+    "600 €, lo que falta desde lo que has puesto",
+    "1.500 €, porque con la caída se empieza otra vez",
+    "Nada, porque ya has perdido 400 €"
+  ],
+  "correcta": 1,
+  "explicacion": "El tope cuenta los euros puestos: 1.500 − 900 = 600 €. Si se midiera por el valor, cada caída abriría sitio nuevo y acabarías poniendo mucho más de lo que decidiste."
+}
+</script></div>
+
+<h2>Candela hace su primera cuenta hacia delante</h2>
+
+<p>Candela ya tiene tope: 3.000 €. Sigue sin saber si sus 75 € al mes son muchos o pocos, porque los eligió al azar. Puede comprobarlo ahora mismo, sin cambiar nada.</p>
+
+<ol class="prose-pasos">
+  <li><strong>Cuántas compras caben.</strong> 3.000 ÷ 75 = 40 compras. Con una al mes, 40 meses.</li>
+  <li><strong>Cuántas le quedan.</strong> Lleva 15, así que 40 − 15 = 25.</li>
+  <li><strong>Cuándo es la última.</strong> La próxima es el 2 de enero de 2027. La número 25, el 2 de enero de 2029.</li>
+  <li><strong>Si respeta su plazo.</strong> Tenía que terminar antes de 2030, cinco años antes de 2035. Termina con un año de sobra.</li>
+</ol>
+
+<p>Sus 75 € le valen. <strong>De los tres números se eligen dos, y el tercero sale de una división.</strong></p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Ya sabes…</th><th>Te falta</th><th>La cuenta</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Tope y compra</td><td>Los meses</td><td>3.000 ÷ 75 = 40</td></tr>
+    <tr><td>Tope y meses</td><td>La compra</td><td>3.000 ÷ 40 = 75 €</td></tr>
+    <tr><td>Compra y meses</td><td>El total que pondrás</td><td>75 × 40 = 3.000 €</td></tr>
+  </tbody>
+</table>
+
+<p>La última fila sirve para vigilar: si el total pasa de tu tope, el plan no vale. Y la compra tiene que ser una que puedas mantener en tu peor mes, no en el mejor.</p>
+
+<h2>Por qué 36 meses o más</h2>
+
+<p>Las grandes caídas tardaron entre veinte meses y algo más de tres años en recuperarse. Un plan de seis meses puede comprarlo todo dentro de la misma caída. Son las cuentas que viste en la lección 3.3, ahora en un gráfico:</p>
+
+<div data-bloque="grafico"><script type="application/json">
+{
+  "tipo": "barras",
+  "titulo": "Periodos que acabaron perdiendo, según cuánto duró el plan",
+  "subtitulo": "Compra mensual de bitcoin en euros, de abril de 2016 a diciembre de 2026.",
+  "formato": "pct",
+  "datos": [
+    { "etiqueta": "12 compras", "pierden": 29.6 },
+    { "etiqueta": "24 compras", "pierden": 23.6 },
+    { "etiqueta": "36 compras", "pierden": 3.8 }
+  ],
+  "series": [{ "clave": "pierden", "nombre": "Acabaron perdiendo", "color": "#fbbf24" }],
+  "nota": "Cálculo propio con los precios de cierre de Bitstamp, sin comisiones. El resultado se mide un mes después de la última compra."
+}
+</script></div>
+
+<p>Es historia, no una garantía: el peor plan de 36 compras, de diciembre de 2023 a diciembre de 2026, perdía un 38,7 %.</p>
+
+<div class="prose-callout prose-callout--info">
+  <div class="prose-callout-body"><strong>Si te salen menos de 36 meses, baja la compra.</strong> Con un tope de 2.000 € y 100 € al mes, terminas en 20. Con 55 €, haces 36 compras y pones 1.980 €.</div>
+</div>
+
+<p>Los plazos son los de la lección 4.1: <strong>ocho años para empezar, y cinco o más por delante para seguir comprando.</strong> Si no te salen, no aceleres las compras para llegar.</p>
+
+<p>¿Y si ya tienes el dinero, por ejemplo de una herencia? Valen el mismo tope y los mismos 36 meses: 3.000 € serían 36 compras de 83 €.</p>
+
+<h2>Cuánto te cuesta cada compra</h2>
+
+<p>Una compra puede tener tres costes: una comisión fija, un porcentaje y el <a href="/glosario/spread">spread</a>, que es la diferencia entre el precio que te cobran y el de mercado. Se pasan a euros y se suman. <strong>El total tiene que quedar por debajo del 2 % de la compra.</strong></p>
+
+<p>Candela paga 0,75 € por cada 75: un 1 %. Nadia lo tiene peor. Su tope es de 2.250 € y quiere poner 50 € al mes, que son 45 meses. Su plataforma cobra 1,50 € fijos, un 0,5 % de comisión y un 0,4 % en el precio. Son tarifas inventadas para la cuenta.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Nadia compra</th><th>Fijo + comisión + precio</th><th>Total</th><th>Sobre la compra</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>50 € cada mes</td><td>1,50 + 0,25 + 0,20</td><td>1,95 €</td><td>3,9 %</td></tr>
+    <tr><td>100 € cada dos meses</td><td>1,50 + 0,50 + 0,40</td><td>2,40 €</td><td>2,4 %</td></tr>
+    <tr><td>150 € cada tres meses</td><td>1,50 + 0,75 + 0,60</td><td>2,85 €</td><td>1,9 %</td></tr>
+  </tbody>
+</table>
+
+<p>Nadia aparta 50 € cada mes y compra cada tres. Cumple el 2 %, tarda lo mismo en llegar a su tope y paga la mitad. ¿Y los 36? <strong>Se cuentan los meses que dura el plan, no las compras.</strong> Las suyas son 15 de 150 €, repartidas en 45 meses: cumple. Si juntar compras no basta, toca buscar otra plataforma.</p>
+
+<h2>El mismo día y la misma cantidad</h2>
+
+<p>Elige un día poco después de cobrar y prográmalo. No hay un día mejor que se mantenga con los años. Lo que rompe un plan son las excepciones: doblar cuando cae, parar cuando sube.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> doblar la compra porque «ahora está barato». Si Candela pasa a 150 €, los 1.875 € que le quedan se acaban en 13 meses, no en 25. Su plan duraría 28 meses en total. Si la caída sigue, ya no le queda nada por poner. Y barato respecto a ayer no quiere decir barato respecto a mañana.</div>
+</div>
+
+<h2>Y si ya has puesto más que tu tope</h2>
+
+<p>Le pasa a mucha gente que hace la cuenta tarde. Imagina un tope de 2.000 € y 3.500 ya puestos. No compras más, y te haces una pregunta: ¿podrías perder todo lo que has puesto sin que cambie tu vida?</p>
+
+<ul>
+  <li><strong>Si puedes,</strong> dejas de comprar y no hace falta vender hoy.</li>
+  <li><strong>Si no puedes,</strong> empiezas a vender lo que sobra, sin esperar. Pasa, por ejemplo, si ahí dentro está tu fondo de emergencia.</li>
+</ul>
+
+<p>Cómo se vende lo que sobra lo verás en la lección 6.2.</p>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Tu tope es de 1.800 € y quieres comprar 60 € al mes. Cada compra cuesta 0,90 €, todo incluido. ¿Qué cambias?",
+  "opciones": [
+    "La plataforma: el coste pasa del 2 %",
+    "El tope: lo subo a 2.160 € para llegar a 36 meses",
+    "Nada: el coste y los meses cumplen",
+    "La compra: la bajo a 50 € para llegar a 36 meses"
+  ],
+  "correcta": 3,
+  "explicacion": "1.800 ÷ 60 = 30 meses, menos de 36. Con 50 € salen justo 36. El coste está bien: 0,90 ÷ 60 = 1,5 %. Subir el tope para que cuadre la cuenta es lo que no se hace: el tope sale de lo que puedes perder."
+}
+</script></div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: cierra tus números</h2>
+<p><strong>Tu plan de DCA, parte 4 de 8.</strong> <strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> tu plazo, tu tope y tu hoja. Si no tienes ahorros o no quieres comprar, hazlo con los números de Candela: tope de 3.000 €, 75 € al mes, 15 compras hechas, 0,75 € de coste.</p>
+<ol class="prose-pasos">
+  <li><strong>Resta lo que ya has puesto</strong> a tu tope. Si no queda nada, no compras más, y eso es lo que escribes.</li>
+  <li><strong>Divide el tope entre tu compra.</strong> Son los meses. Si salen menos de 36, baja la compra. Si vas a juntar compras, usa lo que apartas cada mes: 2.250 ÷ 50 = 45 meses.</li>
+  <li><strong>Busca la fecha de la última</strong> y compárala con tu plazo. Desde esa última compra tienen que quedar cinco años o más. Y si aún no has empezado, ocho desde la primera. Si no te salen, escribe «no compro con este dinero».</li>
+  <li><strong>Suma los costes</strong> de una compra en euros y divídelos entre su importe. Si pasa del 2 %, junta dos o tres.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> tus números cerrados. Están bien si cumplen cuatro cosas: el total no pasa del tope, dura 36 meses o más, termina cinco años antes de tu objetivo y cuesta menos del 2 %. Candela: 40 meses, última compra el 2 de enero de 2029 y un 1 %.</p>
+</div>
+
+<div data-bloque="cuaderno"><script type="application/json">
+{
+  "clave": "mis-numeros-del-dca",
+  "titulo": "¿Cuáles son los números de tu DCA: plazo, parte de tu ahorro, cada cuánto, qué día y cuántos meses?",
+  "uso": "Es la parte 4 de tu plan de DCA. La releerás en la última lección.",
+  "ayuda": "Sin euros ni el nombre de tu plataforma: eso se queda en tu hoja. Aquí, porcentajes, meses y fechas. Si aún no te toca comprar, escribe qué paso te falta.",
+  "ejemplo": "Me gustaría usarlo a partir de 2035, y si hace falta puedo esperar, así que termino de comprar antes de 2030. Mi tope es el 10 % de mi ahorro a largo plazo, contando lo que pongo y no lo que vale. Compro una vez al mes, el día 2, siempre la misma cantidad. Son 40 compras: llevo 15 y la última es el 2 de enero de 2029. Cada una me cuesta un 1 %. Al llegar al tope, paro."
+}
+</script></div>
+
+<h2>Antes del examen</h2>
+
+<ol class="prose-pasos">
+  <li><strong>El orden.</strong> Un mes de gastos, deudas caras, fondo de tres a seis meses, dinero con una fecha que no se mueve y lo que queda.</li>
+  <li><strong>El plazo.</strong> Un objetivo que puede esperar. Para empezar, ocho años; para seguir comprando, que queden cinco o más.</li>
+  <li><strong>El tope.</strong> Euros puestos: lo que aguantarías ver perdido ÷ 0,8, y solo si puedes perderlo entero.</li>
+  <li><strong>Los tres números.</strong> Tope, compra y meses: eliges dos. Con 36 meses o más y menos del 2 % de coste.</li>
+</ol>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "titulo": "Repaso del módulo",
+  "afirmaciones": [
+    { "texto": "Con una tarjeta al 20 % pendiente, conviene llenar antes el fondo de seis meses.", "verdadero": false, "explicacion": "Primero un mes de gastos, luego la tarjeta y después el fondo entero. Al revés se pagan más intereses. Lección 4.1." },
+    { "texto": "Si mi objetivo es de 2036 y puede esperar, mi última compra debería ser antes de 2031.", "verdadero": true, "explicacion": "Tres años de margen, por si hay una gran caída, y dos para vender poco a poco. Si 2036 fuera una fecha que no se mueve, ese dinero no iría a bitcoin. Lección 4.1." },
+    { "texto": "Con un tope de 1.000 €, lo máximo que puedes perder son 800 €.", "verdadero": false, "explicacion": "800 € es lo que perderías con una caída del 80 %. Lo máximo son los 1.000. Lección 4.2." },
+    { "texto": "El tope puede cambiar en la revisión de enero, contestando otra vez a las dos preguntas.", "verdadero": true, "explicacion": "Es el único momento en que cambia. Ni una subida, ni una caída, ni una venta lo mueven. Lección 4.2." },
+    { "texto": "Juntar tres compras pequeñas en una puede bajar el coste sin alargar el plan.", "verdadero": true, "explicacion": "La comisión fija se paga una vez en lugar de tres, y el total puesto cada trimestre es el mismo. Esta lección." }
+  ]
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> divide tu tope entre tu compra y tendrás los meses. Si salen menos de 36, baja la compra; si no llegas a los plazos, ese dinero no es para bitcoin; si cuesta más del 2 %, junta compras. Luego, la misma cantidad el mismo día. Cuando llegues al tope, paras, aunque ese día el precio te tiente.</div>
+</div>

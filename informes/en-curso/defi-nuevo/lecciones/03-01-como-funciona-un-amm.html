@@ -1,0 +1,127 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>En un intercambio descentralizado compras contra un fondo con dos monedas, y el precio sale de una multiplicación. Cuanto más grande es tu compra frente al fondo, más cara te sale. Llevarte el 1 % de una de las monedas te cuesta de media un 1 % más; llevarte el 10 %, un 11,1 % más. Aquí haces esa cuenta y sabrás cuándo un fondo se te queda pequeño.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "gas-redes-y-puentes",
+  "enunciado": "Lorenzo tiene 300 USDC y 300 USDC.e en su wallet de Arbitrum. Hoy las dos valen un dólar. ¿Qué riesgo tiene la segunda que no tiene la primera?",
+  "opciones": [
+    "El de Circle, que puede bloquear una dirección",
+    "El de que el dólar pierda valor frente al euro",
+    "El del puente que guarda los originales",
+    "El de pagar más gas, porque es una moneda de otra red"
+  ],
+  "correcta": 2,
+  "explicacion": "USDC.e es una copia creada por un puente: vale mientras los originales sigan guardados. El riesgo de Circle y el del dólar los tienen las dos, y el gas depende del trabajo de la operación."
+}
+</script></div>
+
+<h2>Teo quiere comprar un ether</h2>
+
+<p>Teo ve en una página que el ether, la moneda de la red Ethereum, está a 2.000 dólares. Quiere uno. Tiene 2.000 USDC preparados, pulsa «cambiar» y la página le pide 2.222. No hay ningún error ni ninguna estafa, y la comisión todavía no está incluida. Esos 222 dólares de más, unos 208 euros, son el coste de comprar en un sitio pequeño.</p>
+
+<p>Marina se ha encontrado con algo parecido. Almenara, el protocolo inventado de este curso, también ofrece un fondo de ether y USDC. Antes de mirar cuánto paga, quiere entender qué es. (En todas las cuentas usamos el ether a 2.000 dólares, un número redondo: el 28 de diciembre de 2026 valía 1.548.)</p>
+
+<h2>Un fondo en lugar de una lista de ofertas</h2>
+
+<p>En una plataforma con dueño, las ofertas de compradores y vendedores se apuntan en un <a href="/glosario/libro-de-ordenes">libro de órdenes</a>. Para que compres, alguien tiene que querer vender a ese precio.</p>
+
+<p>Un intercambio descentralizado, o <a href="/glosario/dex">DEX</a>, suele funcionar de otra manera. Un contrato guarda un montón de cada moneda, el <a href="/glosario/liquidity-pool">fondo de liquidez</a> o <em>pool</em>. Tú metes de una y sacas de la otra. A ese contrato se le llama <a href="/glosario/amm">AMM</a>, creador de mercado automático.</p>
+
+<p>¿Y a qué precio? El diseño clásico, que popularizó Uniswap, sigue una sola regla:</p>
+
+<blockquote><strong>Cantidad de una moneda × cantidad de la otra = siempre lo mismo</strong><br>Quien saca de un montón tiene que meter en el otro lo necesario para que la multiplicación no cambie.</blockquote>
+
+<h2>La cuenta de Teo, paso a paso</h2>
+
+<p>El fondo tiene 10 ether y 20.000 dólares digitales. El precio que enseña la página sale de dividir: 20.000 ÷ 10 = 2.000 dólares por ether. Guarda este fondo en la memoria, porque vuelve en todo el módulo.</p>
+
+<ol class="prose-pasos">
+  <li><strong>Multiplica los dos montones:</strong> 10 × 20.000 = 200.000. Es el número que no puede cambiar.</li>
+  <li><strong>Resta lo que te llevas:</strong> si Teo saca 1 ether, quedan 9.</li>
+  <li><strong>Calcula los dólares que tiene que haber:</strong> 200.000 ÷ 9 = 22.222,22.</li>
+  <li><strong>Resta los que ya había:</strong> 22.222,22 − 20.000 = 2.222,22 dólares. Eso paga Teo, un 11,1 % más de lo que marcaba la pantalla.</li>
+</ol>
+
+<p>Ahora cambia un solo dato: Teo compra 0,1 ether. Quedan 9,9, tiene que haber 20.202,02 dólares y paga 202,02. Sale a 2.020 dólares por ether, solo un 1 % más. <strong>El sobrecoste depende de lo grande que sea tu compra frente al fondo.</strong> Se llama <a href="/glosario/impacto-en-el-precio">impacto en el precio</a>, y la página lo muestra antes de confirmar.</p>
+
+<h2>Lo que pagas y lo que mueves son dos cifras</h2>
+
+<p>Aquí se confunde casi todo el mundo. Después de la compra de Teo, el fondo tiene 9 ether y 22.222,22 dólares. Si divides, el siguiente comprador ve un precio de 2.469 dólares. Teo ha pagado de media un 11,1 % más, pero ha movido el precio un 23,5 %.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Compra</th><th>Paga</th><th>De media, de más</th><th>El precio del fondo sube</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0,1 ether (1 %)</td><td>202 $</td><td>1,0 %</td><td>2,0 %</td></tr>
+    <tr><td>0,5 ether (5 %)</td><td>1.053 $</td><td>5,3 %</td><td>10,8 %</td></tr>
+    <tr><td>1 ether (10 %)</td><td>2.222 $</td><td>11,1 %</td><td>23,5 %</td></tr>
+    <tr><td>2 ether (20 %)</td><td>5.000 $</td><td>25,0 %</td><td>56,3 %</td></tr>
+  </tbody>
+</table>
+
+<p>La diferencia tiene su lógica: los primeros trocitos de ether salen casi a 2.000 y los últimos, cerca de 2.469. Tú pagas la media de todos, y el fondo se queda en el último. El porcentaje del paréntesis es la parte de los ether del fondo que te llevas.</p>
+
+<h2>Quién devuelve el precio a su sitio</h2>
+
+<p>Tras la compra, este fondo marca 2.469 dólares, y en el resto del mundo el ether sigue a 2.000. El contrato no lo sabe, porque no consulta ningún precio de fuera. Lo arregla gente que busca su beneficio: compra donde está barato y vende donde está caro. Eso es el <a href="/glosario/arbitraje">arbitraje</a>.</p>
+
+<div data-bloque="ordenar"><script type="application/json">
+{
+  "titulo": "De la compra de Teo al precio de siempre",
+  "instrucciones": "Ordena lo que ocurre, de lo primero a lo último.",
+  "pasos": [
+    "Teo saca 1 ether del fondo y mete 2.222 dólares",
+    "El fondo queda marcando 2.469 dólares, y fuera sigue a 2.000",
+    "Un arbitrajista compra ether fuera, a 2.000",
+    "Se lo vende al fondo, que lo paga más caro",
+    "Con cada venta entra ether y el precio del fondo baja",
+    "El fondo vuelve a marcar 2.000 y ya no queda negocio"
+  ]
+}
+</script></div>
+
+<p>Para Teo hay una consecuencia que no se ve en la pantalla. Si el fondo ya ha vuelto a su sitio y él quiere vender su ether ahí mismo, recibirá 1.818 dólares. Pagó 2.222: ha perdido 404 en la ida y la vuelta sin que el ether cambie de precio.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> elegir un fondo por su comisión y no mirar el impacto. Teo se fijó en que la comisión era del 0,3 %, unos 7 dólares, y no vio los 222 que tenía al lado. En los tokens nuevos es peor. Cualquiera puede abrir un fondo diminuto, donde se entra con facilidad y al salir el impacto se lleva buena parte.</div>
+</div>
+
+<h2>La comisión, y quién se la queda</h2>
+
+<p>Además del impacto, cada cambio paga una comisión. En la versión 2 de Uniswap, que aquí es solo un ejemplo para leer, es del 0,3 %. La cobran sobre todo quienes han puesto las monedas en el fondo. Pero, según su documentación, desde diciembre de 2025 una parte va ya al propio protocolo: en esa versión, una sexta parte. En la lección siguiente verás cuánto les quita a los que aportan.</p>
+
+<p>Hay otros diseños, con curvas más planas para dos stablecoins o con el dinero concentrado en un tramo de precios. Los números cambian, pero la pregunta es la misma: cuánto representa tu orden en ese fondo.</p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: la misma compra en dos fondos</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> una calculadora. No hace falta wallet ni dinero.</p>
+<ol class="prose-pasos">
+  <li><strong>El fondo pequeño</strong> tiene 40 ether y 80.000 dólares digitales. Calcula cuánto pagas por 2 ether, con los cuatro pasos de Teo.</li>
+  <li><strong>Divide lo que pagas entre 2</strong> y compáralo con los 2.000 dólares que marcaba el fondo.</li>
+  <li><strong>Repite con un fondo diez veces mayor:</strong> 400 ether y 800.000 dólares. También compras 2 ether.</li>
+  <li><strong>Compara los dos sobrecostes.</strong> ¿En cuál comprarías?</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> la cuenta que dice si un fondo es grande para ti. A Marina le sale 4.210,53 dólares en el pequeño, un 5,3 % de más, y 4.020,10 en el grande, un 0,5 %. Si te sale lo mismo, está bien.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Otro fondo tiene 100 tokens y 5.000 dólares digitales. Quieres 20 tokens. ¿Cuánto pagas, sin contar la comisión?",
+  "opciones": [
+    "1.000 $, a los 50 $ por token que marca",
+    "1.250 $, a 62,50 $ de media",
+    "1.200 $, un 20 % más de lo que marca",
+    "6.250 $, los que debe haber al final"
+  ],
+  "correcta": 1,
+  "explicacion": "100 × 5.000 = 500.000. Quedan 80 tokens, así que debe haber 500.000 ÷ 80 = 6.250 dólares. Ya había 5.000: pones 1.250, un 25 % más de lo que marcaba la pantalla. Los 6.250 son el total del fondo, no lo que pagas."
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> el precio de un fondo sale de dividir un montón entre el otro, y tu propia compra lo empeora. Llevarte el 10 % de los ether cuesta de media un 11,1 % más y deja el precio un 23,5 % más alto. Antes de confirmar, mira el impacto y no solo la comisión.</div>
+</div>

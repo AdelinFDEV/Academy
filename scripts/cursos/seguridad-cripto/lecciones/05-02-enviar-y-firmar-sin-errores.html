@@ -1,67 +1,133 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>Muchas pérdidas no son robos: son envíos mal hechos. Una dirección equivocada, una red que no corresponde o una firma que no se leyó. Como en cripto no hay botón de deshacer, la defensa es una rutina de cinco pasos que, repetida, se vuelve automática. El paso más importante: enviar primero una cantidad pequeña de prueba.</p>
+  <p>Muchas pérdidas no son robos: son envíos mal hechos. Una dirección mal copiada, una red que el destino no admite o un código que faltaba. Como un envío confirmado no se deshace, la defensa es una rutina de cinco pasos, siempre la misma. Aquí la ves con Marta, que manda 20 euros de prueba antes de mover el resto, y la ensayas sin enviar nada.</p>
 </div>
 
-<h2>Los tres errores de envío más comunes</h2>
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "repasa": "cuentas-blindadas",
+  "titulo": "¿Verdadero o falso?",
+  "afirmaciones": [
+    { "texto": "Si la plataforma ya tiene contraseña única y aplicación de códigos, da igual cómo esté el correo.", "verdadero": false, "explicacion": "Desde el correo se pide una contraseña nueva para la plataforma. Por eso se protege el primero." },
+    { "texto": "Frente a alguien que va a por ti en concreto, un código por SMS protege menos que una llave física.", "verdadero": true, "explicacion": "En el estudio de Google de 2019, el SMS frenó el 76 % de los ataques dirigidos, y nadie que usara solo llave cayó." },
+    { "texto": "Los códigos de recuperación se guardan en una nota del móvil, para tenerlos siempre a mano.", "verdadero": false, "explicacion": "Sirven para el día en que pierdes el móvil. Si están dentro, los pierdes con él: van en papel." }
+  ]
+}
+</script></div>
+
+<h2>Marta va a mover sus ahorros</h2>
+
+<p>En el módulo 2, Marta ensayó cómo recuperar una cartera y decidió cuánto dinero dejar en cada sitio. Hoy toca hacerlo: sacar de la plataforma 1.760 de sus 2.000 euros en bitcoin y llevarlos a su cartera en frío. La compró al fabricante después del módulo 3, apuntó sus palabras en dos hojas y ya ha hecho con ella el ensayo de recuperación, releyendo antes sus reglas de la parte 3 del plan. Abre la pantalla de retirada y ve tres casillas y un botón.</p>
+
+<p>Desde la lección 1.2 sabe lo que pasa al pulsarlo. Un envío confirmado no se anula, y no hay nadie a quien reclamar. <strong>Todo lo que puede salir mal está en esas tres casillas, y se comprueba antes de pulsar, no después.</strong></p>
+
+<h2>Tres casillas, tres errores</h2>
+
+<p>La primera casilla es la dirección: el código largo que identifica la cartera de destino, como un número de cuenta. La segunda es la red, que es la <a href="/glosario/blockchain">blockchain</a> por la que viaja el envío. La tercera no sale siempre. Es el <a href="/glosario/memo">memo</a>, un número que algunas plataformas piden para saber de cuál de sus clientes es el ingreso.</p>
 
 <table class="prose-table">
   <thead>
     <tr><th>Error</th><th>Qué pasa</th><th>Cómo se evita</th></tr>
   </thead>
   <tbody>
-    <tr><td>Dirección equivocada</td><td>Un carácter mal copiado o una dirección envenenada</td><td>Copiar de una fuente de confianza y comprobarla entera</td></tr>
-    <tr><td>Red equivocada</td><td>Envías por una red que el destino no admite y los fondos pueden quedar inaccesibles</td><td>Comprobar que el destino admite esa moneda en esa red</td></tr>
-    <tr><td>Falta la etiqueta (memo)</td><td>Algunas plataformas piden un código extra para saber de quién es el ingreso</td><td>Copiar el memo si la plataforma lo pide</td></tr>
+    <tr><td>Dirección equivocada</td><td>El dinero llega a la cartera de otro, y es suyo</td><td>Copiarla de su origen y compararla</td></tr>
+    <tr><td>Red equivocada</td><td>El destino no lo ve llegar, y puede quedar inaccesible</td><td>Elegir una red que el destino admita</td></tr>
+    <tr><td>Falta el memo</td><td>Llega a la plataforma, pero no se abona en tu cuenta</td><td>Copiarlo cuando el destino lo muestre</td></tr>
   </tbody>
 </table>
 
-<p>Lo de la red confunde mucho al principio: una misma moneda, como una <a href="/glosario/stablecoin">stablecoin</a>, puede existir en varias blockchains a la vez. Si envías desde una red a una dirección que solo funciona en otra, los fondos pueden perderse o requerir un trámite largo para recuperarlos.</p>
+<p>La red es lo que más confunde al principio. Una misma moneda puede existir en varias redes a la vez, y la plataforma te deja elegir. A Marta le ofrece tres para retirar su bitcoin, y una es más barata que las otras. Pero su cartera solo recibe por la red de Bitcoin. Si elige otra, el envío sale bien y acaba en un sitio donde su cartera no mira.</p>
+
+<p>El memo no le afecta hoy, porque envía a una cartera suya. Le afectaría con otras monedas: bitcoin no lo usa, y XRP, por ejemplo, sí. Muchas plataformas reciben los ingresos de todos sus clientes en una misma dirección, y el memo es lo único que dice cuál es de cada uno.</p>
 
 <h2>La rutina de los cinco pasos</h2>
 
+<p>Marta no improvisa. Sigue siempre los mismos cinco pasos, tarde lo que tarde.</p>
+
 <ol class="prose-pasos">
-  <li><strong>Copia la dirección de una fuente de confianza:</strong> la libreta de tu wallet o la propia plataforma de destino, nunca del historial ni de un mensaje.</li>
-  <li><strong>Comprueba la dirección completa</strong>, carácter a carácter, o al menos bloques del principio, del medio y del final.</li>
-  <li><strong>Comprueba la red y el memo:</strong> que el destino admite esa moneda en esa red, y si pide etiqueta.</li>
-  <li><strong>Envía una cantidad pequeña de prueba</strong> y espera a que llegue.</li>
-  <li><strong>Envía el resto</strong>, revisando otra vez la dirección antes de confirmar.</li>
+  <li><strong>Copia la dirección de su origen:</strong> la pantalla «recibir» de su cartera, comprobada en la pantalla del propio aparato si es en frío, o la libreta de direcciones donde la guardó. Nunca del historial ni de un mensaje antiguo.</li>
+  <li><strong>Compara lo que ha pegado con el original.</strong> Entera si puede; como mínimo, el principio, el medio y el final.</li>
+  <li><strong>Comprueba la red y el memo:</strong> que el destino admite esa moneda por esa red, y si pide memo.</li>
+  <li><strong>Envía una cantidad pequeña de prueba</strong>, 20 euros, y espera a verla en su cartera.</li>
+  <li><strong>Envía el resto a esa misma dirección</strong>, sin volver a copiarla de otro sitio, y la compara otra vez antes de confirmar.</li>
 </ol>
 
 <div class="prose-dato">
   <span class="prose-dato-cifra">1 envío de prueba</span>
-  <span class="prose-dato-texto">Cuesta una pequeña comisión extra. Te protege de perder el envío entero por una dirección o una red equivocadas.</span>
+  <span class="prose-dato-texto">Cuesta una comisión más, que es lo que se paga a la red por cada envío. A cambio, un fallo en la dirección o en la red le cuesta a Marta 20 euros y no 1.760.</span>
 </div>
 
-<h2>Firmar: lee antes de aceptar</h2>
+<p>La prueba tarda unos minutos en aparecer. Marta espera a verla dentro de su cartera, no solo en la pantalla de la plataforma. Cuando los 20 euros están ahí, sabe dos cosas: que la dirección es la suya y que la red era la buena. Entonces envía los 1.740 restantes. Otro día hará lo mismo con los 160 que le sobran en el móvil.</p>
 
-<p>Con una wallet propia no solo envías: también firmas mensajes y permisos al usar aplicaciones. Viste en la lección 4.3 que una firma puede vaciarte la wallet. La regla es sencilla: <strong>si tu wallet te pide firmar algo que no esperabas o que no entiendes, rechaza</strong>. Nada legítimo se rompe por decir que no y comprobarlo con calma.</p>
+<p>Sobre cómo comparar una dirección hay una sola norma en todo el curso:</p>
 
-<div data-bloque="pregunta"><script type="application/json">
+<blockquote><strong>La dirección se compara entera. Si no puedes, como mínimo el principio, el medio y el final. Mirar solo el principio y el final no basta.</strong></blockquote>
+
+<p>El motivo lo verás en la lección siguiente. Hay estafadores que fabrican direcciones que empiezan y terminan igual que la tuya, y lo único que no consiguen copiar es el medio.</p>
+
+<h2>Y si cambia un dato</h2>
+
+<p>Otro día, Marta le debe otros 50 euros a Lucía. Esta vez Lucía le pide que se los mande en una <a href="/glosario/stablecoin">stablecoin</a>, una criptomoneda que sigue el precio del dólar, y le pasa su dirección por mensaje. La rutina es la misma, pero cambian dos de sus pasos.</p>
+
+<p>Cambia el paso 1, el origen de la dirección. Un mensaje no es un origen fiable: la cuenta de Lucía puede estar en manos de otro. Marta la llama y le pide que le lea el principio, el medio y el final. Y cambia el paso 3, la red. Esa stablecoin existe en varias, así que le pregunta por cuál recibe y si su destino pide memo.</p>
+
+<p>La rutina también tiene un límite. La prueba demuestra que esa dirección y esa red funcionan, y nada más. Si para el segundo envío Marta copia la dirección de otro sitio, la prueba ya no la protege. Por eso el paso 5 dice «a esa misma dirección».</p>
+
+<div data-bloque="clasificar"><script type="application/json">
 {
-  "enunciado": "Vas a enviar una cantidad importante a tu cold wallet. ¿Qué haces primero?",
-  "opciones": [
-    "Copiar la dirección de la última transacción del historial para ir más rápido",
-    "Enviarlo todo de golpe para pagar una sola comisión",
-    "Enviar una cantidad pequeña de prueba y comprobar que llega a la dirección correcta",
-    "Pedir a alguien en un grupo que te confirme la dirección"
+  "titulo": "¿Sigue o se para?",
+  "instrucciones": "Marta está a punto de confirmar un envío. Lleva cada situación a su grupo.",
+  "grupos": [
+    { "id": "para", "nombre": "Se para y comprueba" },
+    { "id": "sigue", "nombre": "Puede seguir" }
   ],
-  "correcta": 2,
-  "explicacion": "La cantidad de prueba es el seguro más barato contra una dirección o una red equivocadas."
-}
-</script></div>
-
-<div data-bloque="verdadero-falso"><script type="application/json">
-{
-  "titulo": "Envíos sin sustos",
-  "afirmaciones": [
-    { "texto": "Una misma stablecoin puede existir en varias redes a la vez.", "verdadero": true, "explicacion": "Por eso hay que comprobar que el destino admite esa moneda en esa red concreta." },
-    { "texto": "Si la dirección empieza y acaba igual que la mía, ya está comprobada.", "verdadero": false, "explicacion": "Es justo lo que aprovecha el envenenamiento de direcciones. Compruébala entera." },
-    { "texto": "Si mi wallet me pide firmar algo que no esperaba, lo mejor es rechazarlo y comprobar.", "verdadero": true, "explicacion": "Una firma maliciosa puede vaciarte la wallet. Decir que no no rompe nada." }
+  "elementos": [
+    { "texto": "El destino muestra un memo y la casilla del memo está vacía", "grupo": "para", "explicacion": "Sin él, el dinero llega a la plataforma pero no a su cuenta." },
+    { "texto": "La dirección pegada coincide entera con la de la pantalla «recibir»", "grupo": "sigue", "explicacion": "Sale de su origen y está comparada entera." },
+    { "texto": "Ha copiado la dirección de un envío antiguo de su historial", "grupo": "para", "explicacion": "El historial no es un origen fiable. Lo ves en la lección siguiente." },
+    { "texto": "Los 20 euros de prueba ya aparecen en la cartera de destino", "grupo": "sigue", "explicacion": "Dirección y red están comprobadas: el resto va a esa misma dirección." },
+    { "texto": "La red que ha elegido es la más barata, y no sabe si su cartera la admite", "grupo": "para", "explicacion": "La red la decide el destino, no el precio." },
+    { "texto": "Su cartera le pide aprobar un permiso que ella no ha buscado", "grupo": "para", "explicacion": "Lo que no esperabas o no entiendes, se rechaza y se mira con calma." }
   ]
 }
 </script></div>
 
+<h2>Firmar: leer antes de aceptar</h2>
+
+<p>Con una cartera propia no solo envías. Al usar aplicaciones, la cartera te pide firmar, que es aprobar con tus claves una orden o un permiso. En la lección 4.3 viste que una sola firma puede dejar que otro mueva tus monedas.</p>
+
+<p>La regla es corta. <strong>Si tu cartera te pide firmar algo que no esperabas o que no entiendes, lo rechazas.</strong> Rechazar no rompe nada: si era legítimo, te lo volverá a pedir cuando lo hayas comprobado con calma.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> enviarlo todo de una vez para ahorrarse una comisión, y elegir la red más barata sin mirar si el destino la admite. Son dos ahorros de unos pocos euros. Si sale mal, lo que se pierde es el envío entero, y no hay ventanilla donde reclamarlo.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: ensaya un envío sin enviarlo</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> solo esta página. No hace falta tener criptomonedas ni cuenta en ningún sitio.</p>
+<ol class="prose-pasos">
+  <li><strong>Compara estas dos direcciones</strong>, inventadas para el ejercicio. La primera es la de la cartera de Marta y la segunda, la que ha quedado pegada en la casilla.<br>Original: <strong>bc1q 7k2m 9xw4 tn8p 5hva 3jd6 r0ye 4c8z</strong><br>Pegada: <strong>bc1q 7k2m 9xw4 tn8p 5hua 3jd6 r0ye 4c8z</strong></li>
+  <li><strong>Mira primero solo el principio y el final</strong>, como hace casi todo el mundo, y decide si son iguales.</li>
+  <li><strong>Compáralas ahora grupo a grupo</strong>, de izquierda a derecha, y apunta en qué grupo cambia algo.</li>
+  <li><strong>Si tienes cuenta en una plataforma</strong>, abre la pantalla de retirada, mira qué redes te ofrece y ciérrala sin enviar nada.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> haber visto que dos direcciones pueden coincidir en el principio y en el final y no ser la misma. Ha salido bien si encuentras la única letra que cambia. La pregunta de abajo te lo confirma.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "En las dos direcciones del ejercicio cambia un solo carácter. ¿Dónde está?",
+  "opciones": [
+    "En el segundo grupo: una m se ha cambiado por una n",
+    "En el último grupo: un 8 se ha cambiado por un 3",
+    "En ninguno: es la misma dirección escrita dos veces",
+    "En el quinto grupo: una v se ha cambiado por una u"
+  ],
+  "correcta": 3,
+  "explicacion": "«5hva» frente a «5hua». Está en el medio, justo donde no se mira. Una errata suelta así la rechazaría la cartera; la dirección gemela que fabrica un estafador es válida, y con ella el dinero se va."
+}
+</script></div>
+
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> copia la dirección de una fuente de confianza, compruébala entera, verifica la red y el memo, envía primero una cantidad de prueba y después el resto. Y no firmes nada que no esperabas o no entiendes: rechazar siempre es seguro.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> copia la dirección de su origen, compárala entera o al menos en el principio, el medio y el final, y comprueba la red y el memo. Envía primero una cantidad pequeña y, cuando llegue, el resto a esa misma dirección. Y lo que no esperabas firmar, se rechaza.</div>
 </div>

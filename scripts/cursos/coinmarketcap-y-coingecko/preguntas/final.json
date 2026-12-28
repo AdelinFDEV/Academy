@@ -1,522 +1,702 @@
 [
   {
-    "clave": "cm-f-01",
+    "clave": "cm2-f-01",
     "leccion": "que-son-los-agregadores-de-datos",
-    "enunciado": "¿De dónde sacan sus datos CoinMarketCap y CoinGecko?",
+    "tipo": "recordar",
+    "enunciado": "¿Qué hace un agregador como CoinGecko?",
     "opciones": [
-      "De sus propias operaciones de compraventa",
-      "De encuestas a inversores",
-      "De las plataformas donde se negocian las monedas, que consultan cada pocos minutos",
-      "De los bancos centrales"
-    ],
-    "correcta": 2,
-    "explicacion": "Son agregadores: recogen lo que declara cada plataforma y lo juntan."
-  },
-  {
-    "clave": "cm-f-02",
-    "leccion": "que-son-los-agregadores-de-datos",
-    "enunciado": "Un amigo te dice: «esta moneda es fiable, sale en CoinMarketCap». ¿Qué le respondes?",
-    "opciones": [
-      "Que solo es fiable si sale también en CoinGecko",
-      "Que las monedas listadas no pueden bajar de precio",
-      "Que tiene razón: solo listan proyectos verificados",
-      "Que estar listada significa cumplir requisitos de datos, no que alguien la haya avalado"
-    ],
-    "correcta": 3,
-    "explicacion": "Aparecer en un agregador no es un sello de calidad. Muchas monedas listadas acaban desapareciendo."
-  },
-  {
-    "clave": "cm-f-03",
-    "leccion": "que-son-los-agregadores-de-datos",
-    "enunciado": "¿Por qué conviene contrastar un dato importante en las dos webs?",
-    "opciones": [
-      "Porque usan plataformas y criterios distintos, y la diferencia entre ambas es información",
-      "Porque lo exige la ley",
-      "Porque así se obtiene el precio exacto de compra",
-      "Porque una de las dos siempre se equivoca"
+      "Junta datos que declaran otros y los ordena en fichas",
+      "Guarda las monedas de sus usuarios mientras las vigilan",
+      "Fija el precio oficial al que se negocia cada moneda",
+      "Comprueba cada proyecto antes de dejarle tener una ficha"
     ],
     "correcta": 0,
-    "explicacion": "Además, una pertenece a un exchange. Si un dato no coincide, hay que entender por qué."
+    "explicacion": "Recoge lo que declaran plataformas y proyectos. No avala a nadie, no fija precios y no guarda tus monedas."
   },
   {
-    "clave": "cm-f-04",
-    "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
-    "enunciado": "¿Por qué una misma criptomoneda tiene precios ligeramente distintos según dónde mires?",
+    "clave": "cm2-f-02",
+    "leccion": "que-son-los-agregadores-de-datos",
+    "tipo": "caso",
+    "enunciado": "Mateo lee en la descripción de una ficha que un token «es líder en pagos en África». ¿Qué peso le da?",
     "opciones": [
-      "Porque cada web redondea de forma distinta",
-      "Porque se negocia en muchos mercados separados, cada uno con sus compradores y vendedores",
-      "Porque algunas webs muestran el precio de ayer",
-      "Porque el precio lo fija cada país"
-    ],
-    "correcta": 1,
-    "explicacion": "No hay un precio único: hay uno por cada par en cada plataforma. El arbitraje los acerca, pero no los iguala."
-  },
-  {
-    "clave": "cm-f-05",
-    "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
-    "enunciado": "Una plataforma tiene las retiradas de una moneda desactivadas y allí cotiza un 20 % más cara que en el resto. ¿Qué hace CoinMarketCap con ese precio?",
-    "opciones": [
-      "Elimina la moneda del ranking",
-      "Sube el precio de referencia un 20 %",
-      "Lo excluye de la media, porque no es un precio de libre mercado",
-      "Lo toma como el precio correcto"
+      "El de una noticia, porque las fichas citan siempre sus fuentes",
+      "Ninguno, porque lo que dice una descripción siempre es mentira",
+      "El de un texto que puede venir del proyecto: lo comprueba fuera",
+      "El de un dato, porque la web no publica nada que sea falso"
     ],
     "correcta": 2,
-    "explicacion": "Sin poder mover monedas hacia dentro o hacia fuera, nadie puede igualar ese precio con el del resto. Lo marca con un asterisco."
+    "explicacion": "A menudo la descripción la aporta el propio proyecto, y la web revisa solo parte de los cambios. Puede ser verdad o no: se busca en otra fuente."
   },
   {
-    "clave": "cm-f-06",
-    "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
-    "enunciado": "Ves una moneda a 1,00 € en el agregador y vas a comprarla en tu plataforma. ¿Qué describe mejor ese 1,00 €?",
+    "clave": "cm2-f-03",
+    "leccion": "que-son-los-agregadores-de-datos",
+    "tipo": "caso",
+    "enunciado": "Julia encuentra un token en CoinMarketCap y también en CoinGecko. «Si está en las dos, lo han comprobado dos veces», dice. ¿Qué le contestas?",
     "opciones": [
-      "El precio máximo que puedes llegar a pagar",
-      "El precio de la plataforma con menos comisiones",
-      "El precio garantizado durante 24 horas",
-      "Una referencia media de muchos mercados, no el precio de tu plataforma"
+      "Que le basta con la que no es de un exchange",
+      "Que dos listas siguen sin ser un aval",
+      "Que solo cuenta si las dos dan el mismo precio",
+      "Que dos fichas valen lo que una auditoría"
+    ],
+    "correcta": 1,
+    "explicacion": "Estar en una lista quiere decir que hay ficha. Sumar dos listas no convierte eso en una comprobación del proyecto."
+  },
+  {
+    "clave": "cm2-f-04",
+    "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
+    "tipo": "aplicar",
+    "enunciado": "Un token está a 2,10 € en una plataforma con el 90 % del volumen y a 1,90 € en otra con el 10 %. ¿Qué precio esperas ver en la ficha?",
+    "opciones": [
+      "Justo 2,00 €, a mitad de camino entre los dos precios",
+      "Uno cercano a 1,90 €, porque se toma siempre el más bajo",
+      "Justo 1,90 €, porque la grande se aparta de la cuenta",
+      "Uno cercano a 2,10 €, donde está casi todo el volumen"
     ],
     "correcta": 3,
-    "explicacion": "El precio real lo pone tu plataforma, en tu par y en ese instante, con sus comisiones."
+    "explicacion": "La media pesa cada precio por su volumen: 2,10 × 0,9 + 1,90 × 0,1 = 2,08 €. No es la mitad ni el más bajo."
   },
   {
-    "clave": "cm-f-07",
+    "clave": "cm2-f-05",
+    "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
+    "tipo": "caso",
+    "enunciado": "Gonzalo quiere vender un token. En el grupo cuelgan una captura de su ficha, hecha por la mañana, con un precio muy bueno. ¿Qué precio cuenta para él?",
+    "opciones": [
+      "El más alto que encuentre entre las dos webs",
+      "El que haya en su plataforma cuando venda",
+      "El de la ficha ahora, que es la media de todas",
+      "El de la captura, porque sale de una web de datos"
+    ],
+    "correcta": 1,
+    "explicacion": "El de la ficha es una referencia, y el de una captura ya ha pasado. Se cobra lo que ofrezcan los compradores de su plataforma en ese momento."
+  },
+  {
+    "clave": "cm2-f-06",
+    "leccion": "como-se-calcula-el-precio-de-una-criptomoneda",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué las webs apartan algunos precios antes de calcular el de una moneda?",
+    "opciones": [
+      "Porque uno atípico o poco fiable movería el resultado",
+      "Porque los precios en euros no se pueden mezclar",
+      "Porque las plataformas pequeñas pagan por no aparecer",
+      "Porque solo pueden sumar un número fijo de plataformas"
+    ],
+    "correcta": 0,
+    "explicacion": "La media vale lo que valen los datos que entran. Un precio raro con mucho volumen declarado la desplazaría."
+  },
+  {
+    "clave": "cm2-f-07",
     "leccion": "la-portada-columna-a-columna",
-    "enunciado": "Una moneda cae de 1,00 € a 0,10 € y al día siguiente sube a 0,20 €. ¿Qué marca su variación de 24 horas, y qué ha pasado en realidad?",
+    "tipo": "aplicar",
+    "enunciado": "Hace 7 días pusiste 200 € en una moneda. Hoy la portada marca +5 % en 24 horas y −30 % en 7 días. ¿Cuánto tienes?",
     "opciones": [
-      "Marca +100 %, y sigue un 80 % por debajo de donde estaba",
-      "Marca +100 %, y ha recuperado todo lo perdido",
-      "Marca −80 %, y sigue cayendo",
-      "Marca +10 %, y ha recuperado la mitad"
+      "140 €: el +5 % ya está contado dentro del −30 %",
+      "150 €: al −30 % hay que sumarle el +5 % de hoy",
+      "147 €: el +5 % se aplica sobre los 140 € que quedan",
+      "210 €: manda siempre la variación más reciente"
     ],
     "correcta": 0,
-    "explicacion": "El porcentaje se calcula sobre el punto de partida de la ventana. Un verde enorme puede esconder una pérdida enorme."
+    "explicacion": "El −30 % compara el precio de ahora con el de hace 7 días, así que ya incluye lo que ha hecho hoy. 200 × 0,70 = 140 €."
   },
   {
-    "clave": "cm-f-08",
+    "clave": "cm2-f-08",
     "leccion": "la-portada-columna-a-columna",
-    "enunciado": "En CoinMarketCap, una moneda aparece sin puesto en el ranking. ¿Qué indica?",
+    "tipo": "aplicar",
+    "enunciado": "Toni quiere saber, sin salir de la portada, qué moneda vale más entera y cuál se ha negociado más. ¿Qué columnas mira?",
     "opciones": [
-      "Que es demasiado nueva para tener precio",
-      "Que no tiene una capitalización verificada",
-      "Que ha sido denunciada por fraude",
-      "Que su precio es inferior a un céntimo"
+      "Precio para la primera y variación de 7 días para la segunda",
+      "Capitalización para la primera y volumen para la segunda",
+      "Puesto para las dos, porque resume las demás columnas",
+      "Volumen para la primera y suministro para la segunda"
     ],
     "correcta": 1,
-    "explicacion": "Las monedas sin capitalización verificada no se clasifican por tamaño: se ordenan por volumen."
+    "explicacion": "La capitalización mide el tamaño, y el volumen, lo negociado en 24 horas. El puesto ordena por tamaño y no dice nada de la actividad."
   },
   {
-    "clave": "cm-f-09",
+    "clave": "cm2-f-09",
     "leccion": "el-precio-por-moneda-no-dice-nada",
-    "enunciado": "Tienes 100 € y dudas entre una moneda de 0,0005 € y otra de 300 €. Alguien te dice que con la primera «tienes muchas más monedas». ¿Qué importa de verdad?",
+    "tipo": "aplicar",
+    "enunciado": "Dos tokens valen 90 millones de euros cada uno. De Alfa circulan 30 millones de unidades; de Delta, 900 millones. ¿Qué es verdad?",
     "opciones": [
-      "Elegir la que tenga el precio más bajo",
-      "Tener el mayor número posible de unidades",
-      "Qué le pase a la capitalización de cada una, no cuántas unidades tengas",
-      "Comprar siempre unidades enteras"
+      "Alfa está a 3 € y Delta a 0,10 €, así que Delta es más barata",
+      "Alfa está a 0,33 € y Delta a 10 €, y Delta es más grande",
+      "Alfa está a 3 € y Delta a 0,10 €, y son igual de grandes",
+      "Las dos están al mismo precio, porque son igual de grandes"
     ],
     "correcta": 2,
-    "explicacion": "Si la capitalización se dobla sin que cambie la oferta, tus 100 € pasan a 200 € tengas media unidad o medio millón."
+    "explicacion": "90 ÷ 30 = 3 € y 90 ÷ 900 = 0,10 €. El precio cambia porque hay más o menos unidades; el tamaño es el mismo."
   },
   {
-    "clave": "cm-f-10",
+    "clave": "cm2-f-10",
     "leccion": "el-precio-por-moneda-no-dice-nada",
-    "enunciado": "Una moneda cuesta 0,50 € y tiene 2.000 millones de unidades en circulación. ¿Cuál es su capitalización?",
+    "tipo": "aplicar",
+    "enunciado": "Un token está a 0,02 € y vale 50 millones. ¿A qué precio estaría si llegara a valer lo mismo que otra moneda de 400 millones, con las mismas unidades?",
     "opciones": [
-      "4.000 millones de euros",
-      "500 millones de euros",
-      "2.000 millones de euros",
-      "1.000 millones de euros"
-    ],
-    "correcta": 3,
-    "explicacion": "0,50 € × 2.000 millones = 1.000 millones de euros."
-  },
-  {
-    "clave": "cm-f-11",
-    "leccion": "el-precio-por-moneda-no-dice-nada",
-    "enunciado": "Un canal asegura que un token de 0,00002 € «llegará a 0,01 €». Tiene 500 billones de unidades (500.000.000.000.000). ¿Qué capitalización exigiría?",
-    "opciones": [
-      "5 billones de euros, del orden de todo el mercado cripto junto",
-      "5.000 millones de euros, algo razonable",
-      "500 millones de euros",
-      "10 millones de euros"
-    ],
-    "correcta": 0,
-    "explicacion": "0,01 € × 500 billones = 5 billones de euros. La multiplicación desmonta la promesa en diez segundos."
-  },
-  {
-    "clave": "cm-f-12",
-    "leccion": "oferta-circulante-total-y-maxima",
-    "enunciado": "¿Qué relación guardan siempre las tres cifras de oferta?",
-    "opciones": [
-      "Total ≤ circulante ≤ máxima",
-      "Circulante ≤ total ≤ máxima",
-      "Máxima ≤ total ≤ circulante",
-      "Las tres son siempre iguales"
+      "A 1,60 €",
+      "A 0,16 €",
+      "A 0,40 €",
+      "A 0,08 €"
     ],
     "correcta": 1,
-    "explicacion": "Lo que circula es parte de lo que existe, y lo que existe no puede superar lo que podrá existir."
+    "explicacion": "400 ÷ 50 = 8 veces más grande. Con las mismas unidades, el precio también se multiplica por 8: 0,02 × 8 = 0,16 €."
   },
   {
-    "clave": "cm-f-13",
-    "leccion": "oferta-circulante-total-y-maxima",
-    "enunciado": "Un proyecto «quema» el 10 % de sus tokens. ¿Qué cambia con seguridad?",
+    "clave": "cm2-f-11",
+    "leccion": "el-precio-por-moneda-no-dice-nada",
+    "tipo": "caso",
+    "enunciado": "Pablo tiene 10 millones de unidades de un token que está a 0,00001 €. «Ya soy millonario en algo», dice. ¿Qué tiene de verdad?",
     "opciones": [
-      "La oferta máxima aumenta",
-      "La capitalización sube un 10 %",
-      "La oferta total baja; que el precio suba depende de la demanda",
-      "El precio sube un 10 %"
+      "Una parte grande del proyecto, por tener tantas",
+      "100 €, porque lo que cuenta es unidades por precio",
+      "Más que quien tiene una sola unidad de 500 €",
+      "10 millones de euros en cuanto el token se conozca"
+    ],
+    "correcta": 1,
+    "explicacion": "10.000.000 × 0,00001 = 100 €. El número de unidades no dice cuánto dinero es, ni qué parte del total: para eso hay que saber cuántas circulan."
+  },
+  {
+    "clave": "cm2-f-12",
+    "leccion": "oferta-circulante-total-y-maxima",
+    "tipo": "recordar",
+    "enunciado": "¿Qué oferta se multiplica por el precio para calcular la capitalización que ordena el ranking?",
+    "opciones": [
+      "La circulante: la que está en manos del público",
+      "La máxima: la que podrá llegar a existir algún día",
+      "La desbloqueada: la que ya no tiene fecha pendiente",
+      "La total: la que existe hoy, aunque no se pueda vender"
+    ],
+    "correcta": 0,
+    "explicacion": "El tamaño se calcula con lo que está en el mercado. La máxima, o la total, sirven para el FDV. Y desbloqueada no siempre quiere decir circulante."
+  },
+  {
+    "clave": "cm2-f-13",
+    "leccion": "oferta-circulante-total-y-maxima",
+    "tipo": "aplicar",
+    "enunciado": "De un token existen 500 millones de unidades y circulan 200. El proyecto quema 50 millones de su reserva, que no circulaban, y el precio no se mueve. ¿Qué cambia en la ficha?",
+    "opciones": [
+      "La circulante baja a 150 y la capitalización cae",
+      "La capitalización sube, porque quedan menos unidades",
+      "La total sigue en 500, porque ya estaban creadas",
+      "La total baja a 450 y la capitalización sigue igual"
+    ],
+    "correcta": 3,
+    "explicacion": "Lo quemado sale de la oferta total: 500 − 50 = 450. Como no estaba en circulación, la circulante y la capitalización no cambian."
+  },
+  {
+    "clave": "cm2-f-14",
+    "leccion": "oferta-circulante-total-y-maxima",
+    "tipo": "caso",
+    "enunciado": "Sara ve vacío el campo de la oferta máxima de un token y lo descarta: «Seguro que crearán unidades sin fin». ¿Qué le propones?",
+    "opciones": [
+      "Usar la circulante como máxima y seguir con las cuentas",
+      "No mirarlo, porque la máxima solo importa en bitcoin",
+      "Buscar en la documentación si hay techo o cuál es",
+      "Descartarlo ya, porque sin máxima crece cada día"
     ],
     "correcta": 2,
-    "explicacion": "Una quema reduce unidades. Nada garantiza que la demanda se mantenga."
+    "explicacion": "Vacío quiere decir que la web no da el dato. Puede no haber techo o puede no estar declarado, y la otra web o la documentación suelen aclararlo."
   },
   {
-    "clave": "cm-f-14",
-    "leccion": "oferta-circulante-total-y-maxima",
-    "enunciado": "En una ficha lees que la oferta circulante es «declarada por el proyecto». ¿Cómo tratas la capitalización de esa moneda?",
-    "opciones": [
-      "Como una capitalización calculada con la oferta máxima",
-      "Como una prueba de transparencia",
-      "Como un dato tan fiable como cualquier otro",
-      "Como una cifra que depende de la palabra del equipo y nadie ha confirmado"
-    ],
-    "correcta": 3,
-    "explicacion": "El equipo tiene incentivos para que la moneda parezca más grande. Es una señal de alerta, no una condena."
-  },
-  {
-    "clave": "cm-f-15",
+    "clave": "cm2-f-15",
     "leccion": "fdv-y-su-relacion-con-la-capitalizacion",
-    "enunciado": "Roble y Brote cuestan 10 € y tienen 100 millones de oferta máxima. De Roble circulan 90 millones y de Brote, 10 millones. ¿En qué se parecen y en qué no?",
+    "tipo": "aplicar",
+    "enunciado": "Una moneda vale 30 millones y su cociente entre capitalización y FDV es 0,25. ¿Cuánto es el FDV y cuánta oferta falta por salir?",
     "opciones": [
-      "Tienen el mismo FDV, pero en Brote falta por salir el 90 % de la oferta",
-      "Brote es más pequeña y por eso tiene más recorrido",
-      "Tienen la misma capitalización y distinto FDV",
-      "Roble tiene más dilución por delante"
-    ],
-    "correcta": 0,
-    "explicacion": "FDV: 1.000 M€ en las dos. Capitalización: 900 M€ frente a 100 M€. Brote parece pequeña porque solo se ve lo que circula."
-  },
-  {
-    "clave": "cm-f-16",
-    "leccion": "fdv-y-su-relacion-con-la-capitalizacion",
-    "enunciado": "¿Qué supuesto poco realista hace el FDV?",
-    "opciones": [
-      "Que nadie vende nunca",
-      "Que el precio no cambia cuando llega al mercado el resto de la oferta",
-      "Que el volumen es constante",
-      "Que la oferta máxima puede aumentar"
-    ],
-    "correcta": 1,
-    "explicacion": "Por eso no es una predicción ni un precio justo: mide el tamaño implícito del proyecto entero al precio de hoy."
-  },
-  {
-    "clave": "cm-f-17",
-    "leccion": "fdv-y-su-relacion-con-la-capitalizacion",
-    "enunciado": "Las dos webs dan un FDV muy distinto para la misma moneda, que no tiene oferta máxima definida. ¿Cuál es la explicación más probable?",
-    "opciones": [
-      "Que una de las dos tiene el precio mal",
-      "Que el FDV no se puede calcular sin oferta máxima en ninguna web",
-      "Que no usan la misma cifra de oferta en la multiplicación",
-      "Que una de ellas cuenta el volumen"
+      "7,5 millones, y falta por salir el 75 %",
+      "37,5 millones, y falta por salir el 25 %",
+      "120 millones, y falta por salir el 75 %",
+      "120 millones, y falta por salir el 25 %"
     ],
     "correcta": 2,
-    "explicacion": "CoinMarketCap define el FDV con la oferta máxima y CoinGecko con la total. Sin máximo, las cifras se separan."
+    "explicacion": "30 ÷ 0,25 = 120 millones. El cociente es la parte que ya circula, un 25 %; lo que falta es el resto."
   },
   {
-    "clave": "cm-f-18",
-    "leccion": "desbloqueos-y-dilucion",
-    "enunciado": "Tienes 1.000 unidades de una moneda. La oferta se dobla por desbloqueos y la capitalización se queda igual. ¿Qué te ha pasado?",
+    "clave": "cm2-f-16",
+    "leccion": "fdv-y-su-relacion-con-la-capitalizacion",
+    "tipo": "caso",
+    "enunciado": "Emilio lee que un token tiene 500 millones de FDV y dice: «Eso es lo que valdrá cuando salgan todas las unidades». ¿Qué se le escapa?",
     "opciones": [
-      "Tienes el doble de unidades",
-      "Tienes la mitad de unidades",
-      "No te afecta: la capitalización no ha cambiado",
-      "Tienes las mismas unidades, pero valen la mitad"
-    ],
-    "correcta": 3,
-    "explicacion": "Eso es la dilución: tu fracción del total se reduce aunque no pierdas ninguna moneda."
-  },
-  {
-    "clave": "cm-f-19",
-    "leccion": "desbloqueos-y-dilucion",
-    "enunciado": "Dentro de dos semanas se desbloquean tokens de una moneda. ¿Qué dato te dice mejor cuánto puede pesar?",
-    "opciones": [
-      "Cuánto supone frente al volumen que se negocia cada día, y quién lo recibe",
-      "El número de unidades en términos absolutos",
-      "El número de seguidores del proyecto",
-      "El precio actual por unidad"
-    ],
-    "correcta": 0,
-    "explicacion": "Mil millones de unidades son muchas o pocas según lo que mueva la moneda. Y pesan más si las recibe quien compró muy barato."
-  },
-  {
-    "clave": "cm-f-20",
-    "leccion": "desbloqueos-y-dilucion",
-    "enunciado": "Buscas el calendario de desbloqueos de un token y no lo encuentras ni en su ficha ni en su documentación. ¿Cómo lo interpretas?",
-    "opciones": [
-      "Como prueba de que no habrá desbloqueos",
-      "Como una señal de alerta: te piden comprar sin saber cuánta oferta llegará",
-      "Como algo normal: ningún proyecto lo publica",
-      "Como una ventaja, porque nadie más lo sabe"
+      "Que valdrá más, porque habrá más gente con unidades",
+      "Que supone el precio de hoy, y ese precio puede cambiar",
+      "Que el FDV es lo que vale hoy, sin contar lo bloqueado",
+      "Que el precio sube en la misma medida que la oferta"
     ],
     "correcta": 1,
-    "explicacion": "Los calendarios deberían ser públicos. Su ausencia es en sí misma un dato."
+    "explicacion": "El FDV multiplica el precio de ahora por todas las unidades. Es una cuenta, no una previsión: con más unidades en venta, el precio puede ser muy distinto."
   },
   {
-    "clave": "cm-f-21",
+    "clave": "cm2-f-17",
+    "leccion": "desbloqueos-y-dilucion",
+    "tipo": "aplicar",
+    "enunciado": "De un token circulan 90 millones de unidades. Salen 5 millones cada mes durante un año. ¿Qué escribes en tu revisión, según la regla de los tres meses?",
+    "opciones": [
+      "Un 14,3 % del nuevo total: no pide explicación",
+      "Un 5,6 % al mes: no llega al límite y sigue",
+      "Un 16,7 % en tres meses: pide explicación",
+      "Un 66,7 % en un año: basta para no comprar"
+    ],
+    "correcta": 2,
+    "explicacion": "En tres meses salen 15 millones: 15 ÷ 90 = 16,7 %, más del 10 %. Se suma todo lo de esos meses y se divide entre lo que circula hoy."
+  },
+  {
+    "clave": "cm2-f-18",
+    "leccion": "desbloqueos-y-dilucion",
+    "tipo": "caso",
+    "enunciado": "Mañana salen 3 millones de unidades de un token del que circulan 12. Ainhoa está tranquila: «Se negocian 6 millones al día, el mercado se las come en una mañana». ¿Qué le dices?",
+    "opciones": [
+      "Que lo compare con la oferta total, donde ya estaban",
+      "Que espere un día, y mañana ya no podrá afectarle",
+      "Que acierta, porque el volumen es el doble de lo que sale",
+      "Que lo compare con lo que circula: es un 25 % más"
+    ],
+    "correcta": 3,
+    "explicacion": "3 ÷ 12 = 25 %. El volumen puede estar inflado, y que se negocie mucho no quiere decir que haya compradores para unidades nuevas."
+  },
+  {
+    "clave": "cm2-f-19",
+    "leccion": "desbloqueos-y-dilucion",
+    "tipo": "caso",
+    "enunciado": "Una moneda vuelve a tener la misma capitalización que en su máximo histórico, pero su precio está un 40 % por debajo del de aquel día. Diego no lo entiende. ¿Qué ha pasado?",
+    "opciones": [
+      "La web ha calculado mal, porque las dos cifras van siempre juntas",
+      "El volumen ha bajado, y eso solo se nota en el precio",
+      "El máximo salía de una plataforma con el precio hinchado",
+      "Hay más unidades, y el mismo tamaño se reparte entre más"
+    ],
+    "correcta": 3,
+    "explicacion": "Capitalización = precio × unidades. Si el tamaño es el mismo y el precio es menor, las unidades han crecido: quien compró entonces sigue perdiendo un 40 %."
+  },
+  {
+    "clave": "cm2-f-20",
     "leccion": "el-volumen-y-su-relacion-con-la-capitalizacion",
-    "enunciado": "Una moneda tiene 10 millones de euros de volumen en 24 horas. ¿Significa que han entrado 10 millones en ella?",
+    "tipo": "aplicar",
+    "enunciado": "Las cuatro llevan una semana con el mismo volumen diario. ¿En cuál salta la señal del curso?",
     "opciones": [
-      "Sí, pero solo si el precio ha subido",
-      "Sí: el volumen es el dinero nuevo que entra",
-      "No: son monedas que han cambiado de dueño; por cada comprador hubo un vendedor",
-      "No: el volumen cuenta solo las ventas"
+      "Vale 900 millones y negocia 45 millones",
+      "Vale 900 millones y negocia 0,05 millones",
+      "Vale 50 millones y negocia 4 millones",
+      "Vale 200 millones y negocia 6 millones"
     ],
-    "correcta": 2,
-    "explicacion": "Cada operación tiene dos partes y se cuenta una vez. El volumen mide actividad, no entrada neta de dinero."
+    "correcta": 1,
+    "explicacion": "0,05 ÷ 900 es menos de un 0,01 %: casi nadie la compra ni la vende para lo que dice valer. Las otras negocian entre un 3 y un 8 % de su tamaño."
   },
   {
-    "clave": "cm-f-22",
+    "clave": "cm2-f-21",
     "leccion": "el-volumen-y-su-relacion-con-la-capitalizacion",
-    "enunciado": "Miras el gráfico de volumen de una moneda en tres meses: un pico enorme hace diez semanas y casi nada desde entonces. ¿Qué te dice?",
+    "tipo": "caso",
+    "enunciado": "El volumen de una moneda se ha doblado en un día en el que su precio ha caído un 20 %. Clara lo celebra: «Hay más interés que nunca». ¿Qué le falta?",
     "opciones": [
-      "Que el dato de volumen es erróneo",
-      "Que la moneda está acumulando para subir",
-      "Que el mercado es estable y funciona con regularidad",
-      "Que hubo un momento de atención y se acabó; el volumen que permitía entrar ya no está"
+      "Que el volumen se adelanta al precio, y la subida llegará después",
+      "Que acierta, porque más volumen quiere decir más compradores",
+      "Que la web se equivoca, porque con más volumen no puede bajar",
+      "Que el volumen no dice hacia dónde: también crece en una huida"
     ],
     "correcta": 3,
-    "explicacion": "Importa la historia, no un día. Quien entró en el pico tiene ahora mucha menos liquidez para salir."
+    "explicacion": "Cada operación tiene un comprador y un vendedor. El volumen cuenta cuánto se ha negociado, no si la gente entraba o salía."
   },
   {
-    "clave": "cm-f-23",
+    "clave": "cm2-f-22",
     "leccion": "volumen-falso-y-wash-trading",
-    "enunciado": "¿Por qué a una plataforma le interesaba inflar su volumen?",
+    "tipo": "recordar",
+    "enunciado": "¿Cuál de estas cosas te hace dudar del volumen de un token?",
     "opciones": [
-      "Para subir en las listas de exchanges, atraer usuarios y cobrar más por listar tokens",
-      "Para pagar menos impuestos",
-      "Para cumplir con el regulador",
-      "Para reducir el precio de las monedas"
-    ],
-    "correcta": 0,
-    "explicacion": "Las listas ordenadas por volumen premiaban a quien más declaraba, fuera cierto o no."
-  },
-  {
-    "clave": "cm-f-24",
-    "leccion": "volumen-falso-y-wash-trading",
-    "enunciado": "Una moneda da 40 millones de volumen diario en una web y 9 millones en la otra. ¿Qué es lo más probable?",
-    "opciones": [
-      "Que una de las dos use otra moneda de referencia",
-      "Que una cuente plataformas o pares que la otra ha descartado",
-      "Que el volumen real sea la suma de las dos cifras",
-      "Que la moneda tenga dos contratos"
+      "Que el precio de una unidad tenga muchos decimales",
+      "Que casi todo esté en dos plataformas que no conoces",
+      "Que la cifra cambie de una hora a la siguiente",
+      "Que sea menor que el de bitcoin el mismo día"
     ],
     "correcta": 1,
-    "explicacion": "Una diferencia así suele deberse a volumen que una web filtra y la otra no. Conviene localizar qué plataforma lo explica."
+    "explicacion": "El volumen lo declara cada plataforma. Si casi todo sale de dos que no conoces, depende de su palabra. Lo demás es corriente."
   },
   {
-    "clave": "cm-f-25",
+    "clave": "cm2-f-23",
     "leccion": "volumen-falso-y-wash-trading",
-    "enunciado": "¿Cómo conviene tratar hoy la cifra de volumen de una moneda?",
+    "tipo": "aplicar",
+    "enunciado": "Un token vale 25 millones y declara 10 millones de volumen al día. El 90 % sale de una plataforma que no conoces. ¿Qué parte de su tamaño negocia sin ella?",
     "opciones": [
-      "Como un dato falso en todos los casos",
-      "Como una medida exacta, auditada por las webs",
-      "Como un dato declarado y mejor filtrado que antes, pero no auditado ni exacto",
-      "Como un dato fiable solo en las monedas pequeñas"
-    ],
-    "correcta": 2,
-    "explicacion": "Fue masivamente inventado en el pasado; hoy hay filtros, pero sigue sin auditarse operación a operación."
-  },
-  {
-    "clave": "cm-f-26",
-    "leccion": "mercados-pares-y-profundidad",
-    "enunciado": "En un libro de órdenes, el mejor precio de venta es 1,01 € y el mejor de compra 0,99 €. Compras y vendes al instante. ¿Qué pasa?",
-    "opciones": [
-      "Pierdes solo la comisión de la plataforma",
-      "Ganas un 2 %",
-      "No pierdes nada, porque el precio no ha cambiado",
-      "Pierdes alrededor de un 2 %, el spread, sin que el precio se mueva"
-    ],
-    "correcta": 3,
-    "explicacion": "Compras al precio de venta y vendes al de compra. El spread es un coste que se paga al entrar."
-  },
-  {
-    "clave": "cm-f-27",
-    "leccion": "mercados-pares-y-profundidad",
-    "enunciado": "¿Qué mide el Liquidity Score de CoinMarketCap?",
-    "opciones": [
-      "El slippage de órdenes de distinto tamaño, en una escala de 0 a 1.200",
-      "El número de usuarios de una plataforma",
-      "La solvencia financiera de un exchange",
-      "La rapidez con la que se confirman las operaciones"
+      "Un 4 %, en vez de un 40 %",
+      "Un 40 %, porque no cambia",
+      "Un 10 %, en vez de un 90 %",
+      "Un 36 %, en vez de un 40 %"
     ],
     "correcta": 0,
-    "explicacion": "Da más peso a las órdenes de 100 a 10.000 dólares, que son las de la mayoría de los usuarios."
+    "explicacion": "Fuera de esa plataforma queda 1 millón, y 1 ÷ 25 = 4 %. No prueba que el resto sea falso, pero es la cifra en la que puedes apoyarte."
   },
   {
-    "clave": "cm-f-28",
-    "leccion": "mercados-pares-y-profundidad",
-    "enunciado": "Una moneda solo se negocia en una plataforma pequeña. ¿Cuál es el riesgo principal?",
+    "clave": "cm2-f-24",
+    "leccion": "volumen-falso-y-wash-trading",
+    "tipo": "caso",
+    "enunciado": "Al proyecto de una conocida de Andrés le ofrecen «un millón de volumen diario garantizado para salir en las listas». ¿A qué se parece, por lo que viste de Gotbit?",
     "opciones": [
-      "Que el agregador deja de mostrar su precio",
-      "Que si esa plataforma cierra o la retira, te quedas sin mercado para vender",
-      "Que el precio no puede subir",
-      "Que las comisiones son siempre más altas"
-    ],
-    "correcta": 1,
-    "explicacion": "Es una dependencia. Varias plataformas conocidas reparten ese riesgo."
-  },
-  {
-    "clave": "cm-f-29",
-    "leccion": "slippage-cuanto-puedes-comprar-de-verdad",
-    "enunciado": "¿Por qué el slippage real al vender en una caída suele ser mayor que el que calculaste en un día tranquilo?",
-    "opciones": [
-      "Porque el volumen baja a cero",
-      "Porque el spread desaparece",
-      "Porque las órdenes de compra se retiran del libro justo cuando el mercado se pone feo",
-      "Porque las plataformas suben las comisiones"
+      "A liquidez: dinero esperando en el libro para quien vende",
+      "A un listado: abrir la moneda en una plataforma mayor",
+      "A volumen fabricado: comprar y vender para aparentar",
+      "A publicidad: anuncios para que lleguen compradores"
     ],
     "correcta": 2,
-    "explicacion": "La profundidad de la pestaña de mercados es una foto del momento, el mejor caso, no una garantía."
+    "explicacion": "Nadie puede garantizar cuánto negociarán otros. Lo que sí se puede es hacer las operaciones uno mismo, y eso es lo que Gotbit cobraba por hacer."
   },
   {
-    "clave": "cm-f-30",
-    "leccion": "slippage-cuanto-puedes-comprar-de-verdad",
-    "enunciado": "Para comprar un token en un DEX tienes que subir la tolerancia al slippage al 15 % o la operación falla. ¿Qué te está diciendo eso?",
+    "clave": "cm2-f-25",
+    "leccion": "mercados-pares-y-profundidad",
+    "tipo": "aplicar",
+    "enunciado": "Rocío tiene cuenta en dos plataformas. En la primera, un token negocia 5 millones al día y esperan 8.000 € a −2 %. En la segunda negocia 1 millón y esperan 30.000 €. ¿Dónde podrá salir mejor?",
     "opciones": [
-      "Que la red está congestionada",
-      "Que el token está a punto de subir",
-      "Que el DEX cobra un 15 % de comisión",
-      "Que el token tiene muy poca liquidez y vas a pagar mucho más que el precio que ves"
-    ],
-    "correcta": 3,
-    "explicacion": "La tolerancia es lo que aceptas que se desvíe el precio. Si hace falta tanta, el mercado es mínimo, y salir costará lo mismo o más."
-  },
-  {
-    "clave": "cm-f-31",
-    "leccion": "slippage-cuanto-puedes-comprar-de-verdad",
-    "enunciado": "¿Qué reduce mejor el slippage al comprar una moneda poco líquida?",
-    "opciones": [
-      "Usar órdenes limitadas y partir la compra en varias",
-      "Comprar a primera hora de la mañana",
-      "Comprar todo de golpe a mercado",
-      "Elegir la plataforma con menos volumen"
+      "En la segunda, porque hay más dinero esperando",
+      "En la primera, porque negocia cinco veces más",
+      "En las dos igual, porque el token es el mismo",
+      "En la primera, porque el volumen llena el libro"
     ],
     "correcta": 0,
-    "explicacion": "Con una orden limitada fijas tu precio; al partirla dejas que el libro se rellene entre compras."
+    "explicacion": "Para vender importa quién espera a comprar cerca del precio: 30.000 € frente a 8.000. El volumen cuenta lo que ya pasó."
   },
   {
-    "clave": "cm-f-32",
+    "clave": "cm2-f-26",
+    "leccion": "mercados-pares-y-profundidad",
+    "tipo": "aplicar",
+    "enunciado": "Una plataforma compra un token a 0,95 € y lo vende a 1,05 €. En otra, el mejor comprador ofrece 0,99 € y el mejor vendedor pide 1,01 €. ¿Dónde sale más caro entrar y salir?",
+    "opciones": [
+      "En la primera: un 10 % de spread, frente a un 2 %",
+      "En la segunda: se compra a 0,99 € y no a 0,95",
+      "En las dos igual: el precio de en medio es 1 €",
+      "En la segunda: su precio de venta está más cerca de 1 €"
+    ],
+    "correcta": 0,
+    "explicacion": "0,10 ÷ 1 = 10 % y 0,02 ÷ 1 = 2 %. Quien entra paga el precio del vendedor y quien sale cobra el del comprador: la distancia entre los dos es lo que pierde."
+  },
+  {
+    "clave": "cm2-f-27",
+    "leccion": "mercados-pares-y-profundidad",
+    "tipo": "caso",
+    "enunciado": "Por la mañana, Luis ve 20.000 € esperando a −2 %. Por la tarde el precio se desploma y quedan 3.000. ¿Qué explica la diferencia?",
+    "opciones": [
+      "Que el dato de la mañana era falso, igual que el volumen",
+      "Que la web solo actualiza la profundidad una vez al día",
+      "Que alguien ha comprado todas las unidades que había",
+      "Que las órdenes se retiran: la profundidad es una foto"
+    ],
+    "correcta": 3,
+    "explicacion": "Quien tenía una orden puesta puede quitarla cuando quiera, y en una caída muchos lo hacen. Otras se habrán gastado comprando. Por eso la regla deja margen."
+  },
+  {
+    "clave": "cm2-f-28",
+    "leccion": "slippage-cuanto-puedes-comprar-de-verdad",
+    "tipo": "aplicar",
+    "enunciado": "Pones 1.000 € en un token. El spread es del 1 %; el slippage, del 0,8 % al comprar y del 1,2 % al vender; y las comisiones suman un 0,2 %. Si el precio no se mueve, ¿cuánto te cuesta entrar y salir?",
+    "opciones": [
+      "Unos 42 €",
+      "Unos 22 €",
+      "Unos 32 €",
+      "Unos 12 €"
+    ],
+    "correcta": 2,
+    "explicacion": "1 + 0,8 + 1,2 + 0,2 = 3,2 %, unos 32 €. El spread se cuenta una vez, no dos: con dos saldrían 42."
+  },
+  {
+    "clave": "cm2-f-29",
+    "leccion": "slippage-cuanto-puedes-comprar-de-verdad",
+    "tipo": "caso",
+    "enunciado": "A Eva le cabe una compra de 300 € en un token. Quiere poner 1.500, así que compra 300 cada día durante cinco días. ¿Resuelve el problema?",
+    "opciones": [
+      "No: el día que quiera salir tendrá que vender 1.500 €",
+      "Sí: en cinco días la profundidad será cinco veces mayor",
+      "No: pagará cinco veces la misma comisión, y no compensa",
+      "Sí: cada compra cumple por separado la regla del curso"
+    ],
+    "correcta": 0,
+    "explicacion": "La regla mide si podrás salir con todo. Partir la compra ayuda a entrar, pero la posición entera sigue siendo cinco veces mayor de lo que cabe."
+  },
+  {
+    "clave": "cm2-f-30",
+    "leccion": "slippage-cuanto-puedes-comprar-de-verdad",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué la regla del curso pide cinco veces tu compra, y no una?",
+    "opciones": [
+      "Porque es lo que exigen las plataformas para vender",
+      "Porque la ficha solo enseña una quinta parte de las órdenes",
+      "Porque deja margen para una caída en la que se vacíe el libro",
+      "Porque las comisiones y el spread se pagan cinco veces"
+    ],
+    "correcta": 2,
+    "explicacion": "Cuando el precio cae, quien tenía órdenes puestas las retira. El curso hace la cuenta como si quedara la quinta parte: es una regla propia, no de la industria."
+  },
+  {
+    "clave": "cm2-f-31",
     "leccion": "la-ficha-de-arriba-abajo",
-    "enunciado": "Un token aparece en la categoría «inteligencia artificial» de un agregador. ¿Qué demuestra?",
+    "tipo": "aplicar",
+    "enunciado": "¿Cuál de estos datos de una ficha es la opinión de un tercero?",
     "opciones": [
-      "Que el proyecto usa inteligencia artificial de forma demostrada",
-      "Solo que la web lo ha clasificado así, a menudo a propuesta del proyecto",
-      "Que es una inversión del sector tecnológico regulado",
-      "Que ha pasado una auditoría técnica"
-    ],
-    "correcta": 1,
-    "explicacion": "Las categorías sirven para comparar, pero se asignan con criterios amplios."
-  },
-  {
-    "clave": "cm-f-33",
-    "leccion": "la-ficha-de-arriba-abajo",
-    "enunciado": "¿En qué orden conviene leer una ficha?",
-    "opciones": [
-      "Precio, redes sociales y botón de compra",
-      "Valoraciones, noticias y precio",
-      "Avisos, números, mercados, contrato, web oficial y, al final, opiniones",
-      "Descripción, opiniones, gráfico y, si hay tiempo, los números"
-    ],
-    "correcta": 2,
-    "explicacion": "Primero lo que puede invalidarlo todo, después lo que no depende de la palabra de nadie."
-  },
-  {
-    "clave": "cm-f-34",
-    "leccion": "graficos-maximos-y-escalas",
-    "enunciado": "Una moneda está un 75 % por debajo de su máximo. Alguien dice que «tiene un 75 % de recorrido hasta recuperarlo». ¿Cuál es la cifra correcta?",
-    "opciones": [
-      "Tiene que subir un 75 %",
-      "Tiene que subir un 150 %",
-      "Tiene que subir un 25 %",
-      "Tiene que subir un 300 %, es decir, multiplicarse por cuatro"
-    ],
-    "correcta": 3,
-    "explicacion": "1 ÷ (1 − 0,75) = 4. Si valía 100 y vale 25, volver a 100 es multiplicar por cuatro."
-  },
-  {
-    "clave": "cm-f-35",
-    "leccion": "graficos-maximos-y-escalas",
-    "enunciado": "Quieres saber cómo le ha ido a quien compró un token hace tres años. ¿Qué gráfico miras?",
-    "opciones": [
-      "El de precio",
-      "El de capitalización",
-      "El de dominancia",
-      "El de volumen"
+      "La nota de seguridad que da una empresa externa",
+      "El volumen de las plataformas donde se negocia",
+      "La capitalización que calcula la propia web",
+      "El suministro que declara el proyecto"
     ],
     "correcta": 0,
-    "explicacion": "El precio refleja lo que vale cada unidad que alguien compró. La capitalización puede crecer mientras el precio cae, si se emite oferta."
+    "explicacion": "La web enseña la nota, pero la pone otra empresa con su criterio. Los demás son datos declarados o cuentas hechas con ellos."
   },
   {
-    "clave": "cm-f-36",
-    "leccion": "contratos-redes-y-monedas-falsas",
-    "enunciado": "Un token muy esperado todavía no tiene ficha verificada, pero en un DEX aparecen veinte con su nombre. ¿Qué haces?",
+    "clave": "cm2-f-32",
+    "leccion": "la-ficha-de-arriba-abajo",
+    "tipo": "caso",
+    "enunciado": "Nacho compra un token porque la ficha lleva la etiqueta «Inteligencia artificial». ¿Qué le decía esa etiqueta?",
     "opciones": [
-      "Comprar el más barato",
-      "No comprar ninguno: no hay forma fiable de saber cuál es el auténtico",
-      "Comprar el que tenga más volumen",
-      "Comprar un poco de cada uno"
+      "Que su código lo ha revisado una empresa externa",
+      "Que alguien lo ha puesto en ese tema, y nada más",
+      "Que subirá cuando suban los demás de su grupo",
+      "Que la web ha probado que usa esa tecnología"
     ],
     "correcta": 1,
-    "explicacion": "Sin una dirección de contrato confirmada por una fuente fiable, todos menos uno son falsos y no puedes distinguirlos."
+    "explicacion": "Las etiquetas agrupan por tema, y algunas se las pone el propio proyecto. No prueban que haga nada de eso."
   },
   {
-    "clave": "cm-f-37",
-    "leccion": "contratos-redes-y-monedas-falsas",
-    "enunciado": "Vas a retirar un token de un exchange a tu wallet y te pide elegir la red. ¿Qué compruebas antes?",
+    "clave": "cm2-f-33",
+    "leccion": "graficos-maximos-y-escalas",
+    "tipo": "aplicar",
+    "enunciado": "Héctor tiene dos tokens: el primero ha perdido la mitad desde su máximo; el segundo, el 95 %. «El segundo está casi el doble de lejos», calcula. ¿Cuánto les falta de verdad para volver?",
     "opciones": [
-      "Que el nombre del token coincide",
-      "Nada: los tokens llegan igual por cualquier red",
-      "Que la red de envío es la misma en la que tu wallet espera recibir ese token",
-      "Que la red elegida tenga la comisión más baja, sin más"
+      "Por 2 el primero y por 20 el segundo",
+      "Por 5 el primero y por 95 el segundo",
+      "Por 1,5 el primero y por 1,95 el segundo",
+      "Por 2 el primero y por 9,5 el segundo"
+    ],
+    "correcta": 0,
+    "explicacion": "1 ÷ (1 − 0,50) = 2 y 1 ÷ (1 − 0,95) = 20. El segundo tiene que multiplicarse diez veces más que el primero, no el doble."
+  },
+  {
+    "clave": "cm2-f-34",
+    "leccion": "graficos-maximos-y-escalas",
+    "tipo": "caso",
+    "enunciado": "En un gráfico lineal de ocho años, los tres primeros salen como una línea plana pegada al suelo. Silvia dice que entonces el precio no se movió. ¿Qué le enseñas?",
+    "opciones": [
+      "Que acierta, porque una línea plana es un precio que no cambia",
+      "Que mire el volumen, porque con precios tan bajos el gráfico no sirve",
+      "Que la escala aplasta los precios bajos: hay que verlo en logarítmica",
+      "Que ahí faltan los datos, porque las webs no guardan años tan antiguos"
     ],
     "correcta": 2,
-    "explicacion": "Cada versión de un token solo funciona en su red. Enviarlo por una red a una dirección de otra suele acabar en pérdida."
+    "explicacion": "Pasar de 0,01 a 0,10 € es multiplicar por 10, y en un gráfico lineal que llega a 50 € no se ve. La escala logarítmica da la misma altura a cada multiplicación."
   },
   {
-    "clave": "cm-f-38",
+    "clave": "cm2-f-35",
+    "leccion": "graficos-maximos-y-escalas",
+    "tipo": "aplicar",
+    "enunciado": "Un token vale 0,90 €. Cae un 70 % y después sube un 70 %. ¿A cuánto queda?",
+    "opciones": [
+      "A 1,53 €, porque sube un 70 % desde 0,90",
+      "A 0,90 €, porque sube lo mismo que ha bajado",
+      "A 0,27 €, porque la subida apenas se nota",
+      "A 0,46 €, cerca de la mitad de lo que valía"
+    ],
+    "correcta": 3,
+    "explicacion": "0,90 × 0,30 = 0,27 €, y 0,27 × 1,70 = 0,46 €. La subida se calcula sobre un precio mucho menor que la caída."
+  },
+  {
+    "clave": "cm2-f-36",
+    "leccion": "contratos-redes-y-monedas-falsas",
+    "tipo": "recordar",
+    "enunciado": "¿Qué distingue de verdad a un token de otro con el mismo nombre?",
+    "opciones": [
+      "El logotipo, que la web comprueba al publicarlo",
+      "La dirección de su contrato, en una red concreta",
+      "El puesto, porque dos iguales no pueden compartirlo",
+      "El símbolo, que cada red registra una sola vez"
+    ],
+    "correcta": 1,
+    "explicacion": "Nombre, símbolo y logotipo los elige quien crea el token, y se pueden copiar. La dirección no se repite dentro de una red."
+  },
+  {
+    "clave": "cm2-f-37",
+    "leccion": "contratos-redes-y-monedas-falsas",
+    "tipo": "aplicar",
+    "enunciado": "«La mayor cartera anónima solo tiene el 1 % de todo», responde un proyecto. Son 20 millones de tokens, y en el mercado hay 250 millones. ¿Cómo queda con la regla del curso?",
+    "opciones": [
+      "Tiene un 1 % sin etiqueta: eso ya basta para parar",
+      "Tiene un 12,5 % de lo que circula: pide explicación",
+      "Tiene un 8 % de lo que circula: no llega al 10 %",
+      "Tiene un 1 % del total: no hace falta más cuenta"
+    ],
+    "correcta": 2,
+    "explicacion": "20 ÷ 250 = 8 %. Se mide contra lo que circula, y la señal empieza por encima del 10 %."
+  },
+  {
+    "clave": "cm2-f-38",
+    "leccion": "contratos-redes-y-monedas-falsas",
+    "tipo": "caso",
+    "enunciado": "Javi mira un token de 60 millones de euros de capitalización que se negocia en un exchange conocido. ¿Le pide este curso simular la venta?",
+    "opciones": [
+      "No: solo hace falta si se negocia en un DEX",
+      "No: el exchange ya lo ha comprobado por él",
+      "Sí: se simula siempre, también con las grandes",
+      "Sí: vale menos de 100 millones, es pequeño"
+    ],
+    "correcta": 3,
+    "explicacion": "Para este curso es pequeño el que vale menos de 100 millones de euros o solo se negocia en un DEX. Basta con una de las dos cosas. Y si no lo puede comprobar, para."
+  },
+  {
+    "clave": "cm2-f-39",
     "leccion": "monedas-muertas-y-sesgo-de-supervivencia",
-    "enunciado": "Una moneda sigue listada con 300 millones de capitalización, pero su volumen se apaga desde hace un año, está en dos plataformas pequeñas y un 97 % bajo su máximo. ¿Qué es lo más probable?",
+    "tipo": "aplicar",
+    "enunciado": "Salieron 1.000 tokens. Hoy se negocian 400, y un anuncio presume: «El 60 % de los que se negocian gana dinero». ¿Qué parte de los 1.000 sigue viva y gana?",
     "opciones": [
-      "Que tenga una liquidez excelente",
-      "Que sea muy estable",
-      "Que esté muy infravalorada y a punto de recuperarse",
-      "Que su capitalización sea una cifra sobre el papel: casi nadie vende porque no hay a quién"
+      "El 36 %",
+      "El 60 %",
+      "El 40 %",
+      "El 24 %"
     ],
     "correcta": 3,
-    "explicacion": "Son las señales de una moneda que sigue en la lista pero ha perdido casi todo su mercado."
+    "explicacion": "El 60 % de 400 son 240, y 240 ÷ 1.000 = 24 %. El anuncio deja fuera a los 600 que ya no se negocian."
   },
   {
-    "clave": "cm-f-39",
-    "leccion": "capitalizacion-total-y-dominancia",
-    "enunciado": "La dominancia de bitcoin baja cinco puntos en una semana. ¿Puedes afirmar que las altcoins han subido?",
+    "clave": "cm2-f-40",
+    "leccion": "monedas-muertas-y-sesgo-de-supervivencia",
+    "tipo": "caso",
+    "enunciado": "Alfonso busca en la portada una moneda que compró en 2019 y no aparece en ninguna página. ¿Qué es lo primero que hace?",
     "opciones": [
-      "No: también baja si se emiten más stablecoins o si bitcoin cae más que el resto",
-      "No: la dominancia no tiene relación con las altcoins",
-      "Sí: es la única explicación posible",
-      "Sí, y han subido exactamente un 5 %"
+      "Cambiar la divisa a dólares, porque en euros salen menos monedas",
+      "Darla por inventada, porque las webs no quitan nunca una moneda",
+      "Buscarla por su nombre: puede seguir la ficha, sin puesto ni precio",
+      "Esperar unos días, porque la portada cambia de orden cada semana"
+    ],
+    "correcta": 2,
+    "explicacion": "El ranking solo enseña a las que quedan. La de BitConnect, por ejemplo, conserva su ficha, pero hay que saber su nombre para encontrarla."
+  },
+  {
+    "clave": "cm2-f-41",
+    "leccion": "capitalizacion-total-y-dominancia",
+    "tipo": "recordar",
+    "enunciado": "En el paso del contexto, ¿por qué se compara tu moneda con bitcoin?",
+    "opciones": [
+      "Porque es más de la mitad del mercado entero",
+      "Porque es la única moneda con la oferta limitada",
+      "Porque las demás hacen siempre lo mismo después",
+      "Porque cuesta igual en todas las plataformas"
     ],
     "correcta": 0,
-    "explicacion": "Es un cociente con stablecoins incluidas en el total. La cifra sola no dice cuál de las partes se ha movido."
+    "explicacion": "A finales de 2026 pesaba en torno al 55 % del total. Por eso su variación sirve de referencia aproximada del mercado, sin que eso quiera decir que las demás la copien."
   },
   {
-    "clave": "cm-f-40",
-    "leccion": "tu-revision-en-diez-minutos",
-    "enunciado": "Una moneda pasa tu revisión de diez minutos sin ninguna señal de alerta. ¿Qué has demostrado?",
+    "clave": "cm2-f-42",
+    "leccion": "capitalizacion-total-y-dominancia",
+    "tipo": "aplicar",
+    "enunciado": "El mercado entero vale hoy un 10 % menos que hace un mes, y la dominancia de bitcoin es la misma. ¿Qué ha hecho bitcoin?",
     "opciones": [
-      "Que va a subir en los próximos meses",
-      "Que sabes qué estás mirando; no que el precio vaya a subir ni cuánto deberías invertir",
-      "Que es una compra segura",
-      "Que puedes invertir en ella todo tu ahorro"
+      "Ha subido, porque aguanta en un mercado que cae",
+      "No se ha movido, porque su parte es la misma",
+      "No se puede saber sin ver antes el volumen",
+      "Ha bajado un 10 %, igual que el resto en conjunto"
+    ],
+    "correcta": 3,
+    "explicacion": "Si su parte del total no cambia y el total baja un 10 %, bitcoin baja un 10 %. Una dominancia quieta no quiere decir un precio quieto."
+  },
+  {
+    "clave": "cm2-f-43",
+    "leccion": "capitalizacion-total-y-dominancia",
+    "tipo": "caso",
+    "enunciado": "La moneda de Rubén ha subido un 2 % en 30 días, y bitcoin, un 25 % en los mismos 30. «Voy bien, estoy en verde», dice. ¿Qué añadirías?",
+    "opciones": [
+      "Que su moneda es más segura, porque se mueve mucho menos",
+      "Que gana un 2 %, pero se ha quedado muy por detrás del mercado",
+      "Que subirá pronto, porque le toca alcanzar a bitcoin",
+      "Que en realidad pierde un 23 %, la diferencia entre las dos"
     ],
     "correcta": 1,
-    "explicacion": "La revisión es una radiografía y un filtro. El pronóstico no lo da nadie, y cuánto arriesgar depende de tu situación."
+    "explicacion": "Las dos cosas son verdad a la vez: gana un poco, y bitcoin ha subido mucho más. Quedarse atrás no es perder, ni anuncia que vaya a recuperar."
+  },
+  {
+    "clave": "cm2-f-44",
+    "leccion": "miedo-codicia-y-listas-de-moda",
+    "tipo": "recordar",
+    "enunciado": "¿Qué te dice la lista de mayores subidas?",
+    "opciones": [
+      "Cuáles tienen más posibilidades de subir mañana",
+      "Cuánto han subido en 24 horas, y nada de lo anterior",
+      "Cuáles se han buscado más en la web durante el día",
+      "Cuánto han subido desde que la web les abrió ficha"
+    ],
+    "correcta": 1,
+    "explicacion": "Mira solo el último día. Una moneda puede encabezarla y seguir muy por debajo de lo que valía el mes pasado."
+  },
+  {
+    "clave": "cm2-f-45",
+    "leccion": "miedo-codicia-y-listas-de-moda",
+    "tipo": "caso",
+    "enunciado": "En la lista de añadidas hace poco, Beatriz ve una moneda con 9.000 millones de euros de FDV y 0,3 millones de volumen diario. ¿Qué piensa?",
+    "opciones": [
+      "Que ya es una de las grandes, aunque sea muy nueva",
+      "Que el volumen crecerá hasta ponerse a su altura",
+      "Que ese tamaño sale de un precio que casi nadie paga",
+      "Que la web ha comprobado ese tamaño antes de añadirla"
+    ],
+    "correcta": 2,
+    "explicacion": "El FDV multiplica el último precio por todas las unidades. Si apenas se negocia, unas pocas operaciones fijan ese precio, y la cifra gigante no dice cuánto se podría cobrar."
+  },
+  {
+    "clave": "cm2-f-46",
+    "leccion": "miedo-codicia-y-listas-de-moda",
+    "tipo": "caso",
+    "enunciado": "El índice de miedo y codicia marca 10 e Iker quiere aprovechar para comprar un token. Su cociente es 0,1, y una dirección sin nombre guarda el 30 % de lo que circula. No tiene explicación para ninguna de las dos cosas. ¿Qué le dices?",
+    "opciones": [
+      "Que el índice no habla de ese token, y tiene dos señales abiertas",
+      "Que el índice ya tiene en cuenta esas dos señales cuando se calcula",
+      "Que espere a que el índice llegue a 5, porque aún puede haber más miedo",
+      "Que con miedo extremo las señales de la ficha pesan bastante menos"
+    ],
+    "correcta": 0,
+    "explicacion": "El índice describe el ánimo del mercado entero. Con dos señales sin explicar, el token se deja para otro día, marque lo que marque."
+  },
+  {
+    "clave": "cm2-f-47",
+    "leccion": "senales-que-obligan-a-parar",
+    "tipo": "aplicar",
+    "enunciado": "Pondrías 120 € en un token. Contrato, avisos y venta están bien, y nadie promete ganancias. Esperan 700 € a −2 %, el cociente es 0,18, en tres meses se desbloquea un 3 % y las plataformas que no conoces suman un 35 % del volumen. ¿Qué resultado da?",
+    "opciones": [
+      "Para, porque con 700 € esperando no cabe la compra",
+      "No para, y no hay ninguna señal que haya que explicar",
+      "No para, pero quedan dos señales: cociente y desbloqueo",
+      "No para, y queda una señal por explicar: el cociente"
+    ],
+    "correcta": 3,
+    "explicacion": "120 × 5 = 600 €, y hay 700: cabe. El cociente está por debajo de 0,2. El desbloqueo no llega al 10 % ni el volumen a la mitad."
+  },
+  {
+    "clave": "cm2-f-48",
+    "leccion": "senales-que-obligan-a-parar",
+    "tipo": "caso",
+    "enunciado": "Un token pequeño tiene el contrato correcto y una auditoría con un 4,7. Lorena simula una venta y falla. ¿Qué escribe?",
+    "opciones": [
+      "Sigue: si es el auténtico, más adelante se podrá vender",
+      "Explicar: con una sola señal todavía se puede comprar",
+      "Sigue: la auditoría la hace un experto, y pesa más",
+      "Para: sin salida, ni la nota ni la auditoría lo compensan"
+    ],
+    "correcta": 3,
+    "explicacion": "No poder vender es una de las cinco que bastan por sí solas. La auditoría revisa un código en una fecha y no compensa esa señal."
+  },
+  {
+    "clave": "cm2-f-49",
+    "leccion": "senales-que-obligan-a-parar",
+    "tipo": "recordar",
+    "enunciado": "Una revisión no tiene nada que pare. ¿Cuándo se deja igualmente la compra para otro día?",
+    "opciones": [
+      "Cuando el índice de miedo está en un extremo",
+      "Cuando quedan dos señales sin explicar",
+      "Cuando queda una señal, ya explicada",
+      "Cuando la moneda ha bajado esa misma semana"
+    ],
+    "correcta": 1,
+    "explicacion": "Es la regla del curso: una señal explicada no cuenta, y con dos sin explicar se espera. El ánimo del mercado y la última semana no deciden."
+  },
+  {
+    "clave": "cm2-f-50",
+    "leccion": "tu-revision-en-diez-minutos",
+    "tipo": "caso",
+    "enunciado": "Jaime pasa una moneda por los siete pasos: nada para y no queda nada por explicar. Su amiga le dice: «Entonces sube seguro». ¿Qué ha averiguado?",
+    "opciones": [
+      "Que no ha encontrado motivos para parar, y nada más",
+      "Que es una buena compra si también lo dice la otra web",
+      "Que subirá, aunque no se puede saber en qué momento",
+      "Que su compra seguirá cabiendo dentro de un año"
+    ],
+    "correcta": 0,
+    "explicacion": "La revisión descarta problemas que se pueden ver hoy. No predice el precio, y tampoco dice cuánto dinero puede permitirse perder."
   }
 ]

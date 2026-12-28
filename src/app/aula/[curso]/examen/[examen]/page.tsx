@@ -114,7 +114,7 @@ export default async function ExamenPage({ params }: Props) {
   }
 
   const notaMinima = modulo ? modulo.nota_minima : NOTA_MINIMA_FINAL;
-  const abierto = examen.tipo === "abierto" ? await intentoAbierto(examen.intentoId, sesion.userId) : null;
+  const abierto = examen.tipo === "abierto" ? await intentoAbierto(examen.intentoId, sesion.userId, curso) : null;
 
   // El examen ya entregado: aprobado, o suspendido y todavía en espera.
   let entregado: Awaited<ReturnType<typeof correccionGuardada>> = null;

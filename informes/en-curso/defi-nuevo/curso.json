@@ -1,0 +1,232 @@
+{
+  "slug": "defi-y-stablecoins",
+  "titulo": "DeFi y stablecoins",
+  "subtitulo": "Qué respalda un dólar digital, cómo funciona un protocolo por dentro y de dónde sale un rendimiento.",
+  "descripcion": "Un curso para entender las finanzas descentralizadas antes de depositar nada en ellas. Empieza por las stablecoins: qué las respalda y por qué algunas han dejado de valer un dólar. Sigue con lo que es un protocolo por dentro: qué autorizas cuando firmas, cómo fija el precio un fondo sin libro de órdenes, qué gana y qué pierde quien aporta dinero y cuándo se liquida un préstamo. Dedica una lección a quién paga el rendimiento y un módulo a los robos, la ley europea y los impuestos en España, con casos reales y cifras de 2026. Al terminar tendrás tu lista antes de depositar: siete preguntas en orden, las señales que te obligan a parar y cuánto pondrías como máximo. No recomienda ningún protocolo ni promete rentabilidades.",
+  "objetivos": [
+    "Comprobar qué respalda a una stablecoin, quién te la cambia por euros y qué puede hacerle perder su valor.",
+    "Reconocer qué autorizas en cada firma, y dar y retirar un permiso sin exponer toda tu wallet.",
+    "Calcular lo que cuesta una compra en un fondo de liquidez y lo que pierde quien aporta a él cuando cambia el precio.",
+    "Calcular a qué precio se liquida un préstamo con garantía y cuánto te costaría.",
+    "Averiguar quién paga un rendimiento y cuánto queda después de costes e impuestos.",
+    "Escribir tu lista antes de depositar, con tu máximo y las señales que te obligan a parar."
+  ],
+  "nivel": "intermedio",
+  "portada": null,
+  "color": "#22d3ee",
+  "aviso": "formacion",
+  "logro": "Rendimiento Real",
+  "preguntas_final": 25,
+  "revisado": "2026-12-28",
+  "orden": 7,
+  "published": true,
+  "modulos": [
+    {
+      "orden": 1,
+      "titulo": "Stablecoins",
+      "descripcion": "Al aprobarlo sabrás qué respalda a cada tipo de dólar digital, quién te lo cambia y qué hacer si deja de valer un dólar.",
+      "nota_minima": 5,
+      "preguntas_examen": 10,
+      "lecciones": [
+        {
+          "slug": "que-es-una-stablecoin",
+          "titulo": "Qué es una stablecoin y para qué sirve",
+          "resumen": "Un dólar que se mueve como una criptomoneda. Para qué se usa, quién gana con ella y por qué «estable» es un objetivo, no una garantía.",
+          "minutos": 15,
+          "archivo": "01-01-que-es-una-stablecoin.html",
+          "tipo": "idea"
+        },
+        {
+          "slug": "stablecoins-respaldadas-por-reservas",
+          "titulo": "Las respaldadas por reservas",
+          "resumen": "USDT, USDC y las demás: quién guarda el dinero, en qué lo tiene invertido, quién puede canjearlas y qué significa que el emisor pueda congelar tu saldo.",
+          "minutos": 15,
+          "archivo": "01-02-stablecoins-respaldadas-por-reservas.html",
+          "tipo": "idea"
+        },
+        {
+          "slug": "stablecoins-cripto-y-algoritmicas",
+          "titulo": "Las respaldadas por criptomonedas y las algorítmicas",
+          "resumen": "Dos formas de prescindir de un banco: poner más garantía de la que se emite, o confiar en un mecanismo. Y lo que pasó con TerraUSD.",
+          "minutos": 15,
+          "archivo": "01-03-stablecoins-cripto-y-algoritmicas.html",
+          "tipo": "caso"
+        },
+        {
+          "slug": "cuando-se-pierde-la-paridad",
+          "titulo": "Cuando se pierde la paridad",
+          "resumen": "El fin de semana en que USDC valió 88 céntimos, cómo leer un desvío mientras ocurre y qué ha cambiado en Europa con MiCA.",
+          "minutos": 15,
+          "archivo": "01-04-cuando-se-pierde-la-paridad.html",
+          "tipo": "caso"
+        }
+      ]
+    },
+    {
+      "orden": 2,
+      "titulo": "Qué es DeFi",
+      "descripcion": "Al aprobarlo sabrás qué autorizas en cada firma, cómo retirar un permiso y qué riesgo añade mover tu dinero entre redes.",
+      "nota_minima": 5,
+      "preguntas_examen": 10,
+      "lecciones": [
+        {
+          "slug": "de-la-plataforma-al-contrato",
+          "titulo": "De la plataforma al contrato",
+          "resumen": "Qué hace un contrato inteligente, en qué se diferencia de una plataforma con dueño y qué significa de verdad «descentralizado».",
+          "minutos": 15,
+          "archivo": "02-01-de-la-plataforma-al-contrato.html",
+          "tipo": "idea"
+        },
+        {
+          "slug": "wallet-firmas-y-aprobaciones",
+          "titulo": "Wallet, firmas y aprobaciones",
+          "resumen": "En DeFi no hay usuario ni contraseña: hay firmas. Qué autoriza cada una y por qué un permiso antiguo puede vaciarte la cuenta.",
+          "minutos": 15,
+          "archivo": "02-02-wallet-firmas-y-aprobaciones.html",
+          "tipo": "idea"
+        },
+        {
+          "slug": "gas-redes-y-puentes",
+          "titulo": "Gas, redes y puentes",
+          "resumen": "Por qué cada operación cuesta dinero, qué son las redes de segunda capa y por qué pasar fondos de una a otra es uno de los puntos más frágiles.",
+          "minutos": 15,
+          "archivo": "02-03-gas-redes-y-puentes.html",
+          "tipo": "caso"
+        }
+      ]
+    },
+    {
+      "orden": 3,
+      "titulo": "Intercambios y pools",
+      "descripcion": "Al aprobarlo sabrás calcular lo que cuesta una compra en un fondo y lo que pierde quien aporta a él cuando cambia el precio.",
+      "nota_minima": 5,
+      "preguntas_examen": 10,
+      "lecciones": [
+        {
+          "slug": "como-funciona-un-amm",
+          "titulo": "Cómo fija el precio un fondo, sin libro de órdenes",
+          "resumen": "Dos montones de monedas y una multiplicación. La fórmula que fija el precio, con las cuentas de una compra pequeña y una grande.",
+          "minutos": 15,
+          "archivo": "03-01-como-funciona-un-amm.html",
+          "tipo": "cuenta"
+        },
+        {
+          "slug": "aportar-liquidez",
+          "titulo": "Aportar liquidez: de dónde salen las comisiones",
+          "resumen": "Qué depositas, qué recibes a cambio y cuánto cobra un pool según lo que se negocia en él. La cuenta que hay que hacer antes de entrar.",
+          "minutos": 15,
+          "archivo": "03-02-aportar-liquidez.html",
+          "tipo": "cuenta"
+        },
+        {
+          "slug": "la-perdida-impermanente",
+          "titulo": "La pérdida impermanente",
+          "resumen": "Lo que dejas de ganar por estar en un pool en lugar de guardar las monedas. La cuenta, la tabla y por qué casi nunca es impermanente.",
+          "minutos": 15,
+          "archivo": "03-03-la-perdida-impermanente.html",
+          "tipo": "cuenta"
+        },
+        {
+          "slug": "deslizamiento-y-ordenes-adelantadas",
+          "titulo": "Deslizamiento y órdenes que se adelantan",
+          "resumen": "Por qué recibes menos de lo que marcaba la pantalla, cómo se cuela alguien delante de ti y qué ajuste limita lo que puede quitarte.",
+          "minutos": 15,
+          "archivo": "03-04-deslizamiento-y-ordenes-adelantadas.html",
+          "tipo": "idea"
+        }
+      ]
+    },
+    {
+      "orden": 4,
+      "titulo": "Préstamos y rendimientos",
+      "descripcion": "Al aprobarlo sabrás a qué precio se liquida un préstamo y quién paga el rendimiento que te ofrecen.",
+      "nota_minima": 5,
+      "preguntas_examen": 10,
+      "lecciones": [
+        {
+          "slug": "prestamos-con-garantia",
+          "titulo": "Préstamos con garantía",
+          "resumen": "Por qué en DeFi hay que depositar más de lo que se pide, para qué sirve entonces un préstamo y cómo se calcula el factor de salud.",
+          "minutos": 15,
+          "archivo": "04-01-prestamos-con-garantia.html",
+          "tipo": "cuenta"
+        },
+        {
+          "slug": "liquidaciones-y-oraculos",
+          "titulo": "Liquidaciones y oráculos",
+          "resumen": "A qué precio pierdes la garantía, cuánto te cuesta y de dónde saca el protocolo el precio con el que decide.",
+          "minutos": 15,
+          "archivo": "04-02-liquidaciones-y-oraculos.html",
+          "tipo": "cuenta"
+        },
+        {
+          "slug": "de-donde-sale-el-rendimiento",
+          "titulo": "De dónde sale el rendimiento",
+          "resumen": "La pregunta que lo ordena todo. Quién paga cada rendimiento, la diferencia entre APR y APY y cómo reconocer el que se paga a sí mismo.",
+          "minutos": 15,
+          "archivo": "04-03-de-donde-sale-el-rendimiento.html",
+          "tipo": "idea"
+        }
+      ]
+    },
+    {
+      "orden": 5,
+      "titulo": "Lo que falla, la ley y los impuestos",
+      "descripcion": "Al aprobarlo sabrás cómo se han perdido fondos de verdad, qué te protege la ley y qué hay que declarar.",
+      "nota_minima": 5,
+      "preguntas_examen": 10,
+      "lecciones": [
+        {
+          "slug": "lo-que-puede-salir-mal",
+          "titulo": "Lo que puede salir mal",
+          "resumen": "Fallos de código, claves de administrador, proyectos que desaparecen y carteras vaciadas. Los datos de robos y lo que una auditoría no garantiza.",
+          "minutos": 15,
+          "archivo": "05-01-lo-que-puede-salir-mal.html",
+          "tipo": "caso"
+        },
+        {
+          "slug": "regulacion-e-impuestos",
+          "titulo": "Lo que dice la ley europea",
+          "resumen": "Qué te protege MiCA, qué deja fuera y cómo comprobar en el registro oficial quién está autorizado.",
+          "minutos": 15,
+          "archivo": "05-02-regulacion-e-impuestos.html",
+          "tipo": "idea"
+        },
+        {
+          "slug": "como-tributa-defi-en-espana",
+          "tipo": "cuenta",
+          "titulo": "Cómo tributa DeFi en España",
+          "resumen": "Qué se declara al cobrar un rendimiento, qué al vender, y qué no ha aclarado todavía Hacienda.",
+          "minutos": 15,
+          "archivo": "05-03-como-tributa-defi-en-espana.html"
+        }
+      ]
+    },
+    {
+      "orden": 6,
+      "titulo": "Tu lista antes de depositar",
+      "descripcion": "Al aprobarlo tendrás tu lista: siete preguntas en orden, tu máximo y las señales que te obligan a parar.",
+      "nota_minima": 5,
+      "preguntas_examen": 10,
+      "lecciones": [
+        {
+          "slug": "cuanto-poner-y-cuando-salir",
+          "tipo": "cuenta",
+          "titulo": "Cuánto poner y cuándo salir",
+          "resumen": "Tu máximo, la cuenta completa de un depósito con todo lo que resta, y la salida decidida antes de entrar.",
+          "minutos": 15,
+          "archivo": "06-01-cuanto-poner-y-cuando-salir.html"
+        },
+        {
+          "slug": "tu-lista-antes-de-depositar",
+          "titulo": "Tu lista antes de depositar",
+          "resumen": "La lista completa aplicada a un depósito, la tuya terminada y lo que creías el primer día.",
+          "minutos": 15,
+          "archivo": "06-02-tu-lista-antes-de-depositar.html",
+          "tipo": "taller"
+        }
+      ]
+    }
+  ],
+  "patron": 2
+}

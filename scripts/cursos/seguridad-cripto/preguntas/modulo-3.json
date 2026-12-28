@@ -1,197 +1,282 @@
 [
   {
-    "clave": "sc-m3-01",
+    "clave": "sc2-m3-01",
     "leccion": "que-es-una-seed-phrase",
-    "enunciado": "¿Qué es una seed phrase?",
+    "tipo": "recordar",
+    "enunciado": "¿De dónde salen la clave privada y las direcciones de una cartera propia?",
     "opciones": [
-      "La contraseña de tu exchange",
-      "Una lista de 12 o 24 palabras de la que salen todas tus claves",
-      "El nombre de tu wallet",
-      "Un código que te manda tu banco"
+      "Del PIN que eliges al instalar la aplicación",
+      "De la seed phrase que la cartera crea una sola vez",
+      "De la plataforma donde compraste las monedas",
+      "Del número de serie del teléfono o del aparato"
     ],
     "correcta": 1,
-    "explicacion": "Es la llave maestra de tu wallet."
+    "explicacion": "La cartera elige un número enorme al crearse, lo enseña como palabras y de él calcula todas las claves. El PIN solo abre la aplicación en ese aparato."
   },
   {
-    "clave": "sc-m3-02",
+    "clave": "sc2-m3-02",
     "leccion": "que-es-una-seed-phrase",
-    "enunciado": "¿Qué estándar siguen casi todas las wallets para la seed phrase?",
+    "tipo": "recordar",
+    "enunciado": "¿Qué longitudes de seed phrase admite la norma BIP39?",
     "opciones": [
-      "BIP39",
-      "MiCA",
-      "IC3",
-      "SMS"
+      "Solo 12 o 24 palabras",
+      "Cualquier número entre 12 y 24",
+      "12, 16, 20 o 24 palabras",
+      "12, 15, 18, 21 o 24 palabras"
+    ],
+    "correcta": 3,
+    "explicacion": "La norma, de 2013, admite cinco tamaños, de tres en tres palabras. En la práctica casi todas las carteras dan 12 o 24, y por eso se suele creer que no hay más."
+  },
+  {
+    "clave": "sc2-m3-03",
+    "leccion": "que-es-una-seed-phrase",
+    "tipo": "aplicar",
+    "enunciado": "Irene cambia de móvil y descubre que la aplicación de su cartera ya no está en la tienda. Conserva sus doce palabras en papel. ¿Qué puede hacer?",
+    "opciones": [
+      "Recuperar su cartera en otra aplicación que siga la norma BIP39",
+      "Esperar a que la aplicación vuelva a publicarse, porque las palabras solo valen en ella",
+      "Escribir a los antiguos responsables para que le traspasen el saldo",
+      "Dar el dinero por perdido: sin la aplicación original no hay cartera"
     ],
     "correcta": 0,
-    "explicacion": "BIP39 define frases de 12 a 24 palabras de una lista de 2.048."
+    "explicacion": "Las palabras no pertenecen a una marca. Cualquier cartera que siga BIP39 calcula con ellas las mismas claves. Nadie tiene su saldo para traspasárselo: está en la blockchain."
   },
   {
-    "clave": "sc-m3-03",
+    "clave": "sc2-m3-04",
     "leccion": "que-es-una-seed-phrase",
-    "enunciado": "¿De cuántas palabras es la lista de la que salen las palabras de BIP39?",
+    "tipo": "caso",
+    "enunciado": "A Sergio le roban el móvil donde tiene su cartera, protegida con PIN. Sus palabras están en papel, en casa. ¿Qué hace para no perder su dinero?",
     "opciones": [
-      "2.048",
-      "12",
-      "100",
-      "1.000.000"
-    ],
-    "correcta": 0,
-    "explicacion": "Una lista fija de 2.048 palabras."
-  },
-  {
-    "clave": "sc-m3-04",
-    "leccion": "que-es-una-seed-phrase",
-    "enunciado": "¿Quién puede pedirte legítimamente tu seed phrase?",
-    "opciones": [
-      "Nadie",
-      "El soporte de tu exchange",
-      "El fabricante de tu wallet",
-      "Una web de airdrops"
-    ],
-    "correcta": 0,
-    "explicacion": "Nadie legítimo te la pedirá jamás. Si alguien lo hace, es una estafa."
-  },
-  {
-    "clave": "sc-m3-05",
-    "leccion": "que-es-una-seed-phrase",
-    "enunciado": "¿Qué puede hacer alguien que tenga tu seed phrase?",
-    "opciones": [
-      "Nada sin tu DNI",
-      "Solo consultar tu saldo",
-      "Mover todos tus fondos, desde cualquier lugar",
-      "Solo enviarte dinero"
+      "Nada: sin ese teléfono ya no puede mover sus monedas",
+      "Pide a la tienda de aplicaciones que bloquee su cartera",
+      "Recupera la cartera en otro aparato con sus doce palabras",
+      "Espera a recuperar el móvil, porque las claves están dentro"
     ],
     "correcta": 2,
-    "explicacion": "Con tus palabras puede regenerar tus claves y vaciar tu wallet."
+    "explicacion": "Las monedas no estaban en el teléfono, y de las palabras salen las mismas claves en cualquier aparato. Nadie puede bloquear una cartera propia: ni una tienda ni un fabricante."
   },
   {
-    "clave": "sc-m3-06",
+    "clave": "sc2-m3-05",
     "leccion": "que-es-una-seed-phrase",
-    "enunciado": "Olvidas el PIN de tu wallet, pero tienes tu seed phrase. ¿Qué haces?",
+    "tipo": "caso",
+    "enunciado": "Llaman a Carmen de parte de «su plataforma». Saben su nombre y su correo, hablan de un movimiento sospechoso y le piden las palabras de su cartera para protegerla. ¿Qué hace?",
     "opciones": [
-      "Dar por perdidos los fondos",
-      "Restaurar la wallet con tus palabras",
-      "Pedir el PIN al exchange",
-      "Escribir las palabras en una web de recuperación"
-    ],
-    "correcta": 1,
-    "explicacion": "El PIN solo abre la app en ese dispositivo; con la seed phrase restauras todo."
-  },
-  {
-    "clave": "sc-m3-07",
-    "leccion": "como-guardar-tu-seed-phrase",
-    "enunciado": "¿Cuáles son los dos peligros de los que hay que proteger la seed phrase a la vez?",
-    "opciones": [
-      "Que se moje y que se queme",
-      "Que te la roben y que la pierdas",
-      "Que caduque y que cambie",
-      "Que la vea el exchange y que la vea Hacienda"
-    ],
-    "correcta": 1,
-    "explicacion": "Más copias reducen un peligro pero aumentan el otro: se busca el equilibrio."
-  },
-  {
-    "clave": "sc-m3-08",
-    "leccion": "como-guardar-tu-seed-phrase",
-    "enunciado": "¿Por qué es un error grave hacer una foto de tu seed phrase?",
-    "opciones": [
-      "No es un error: es lo recomendado",
-      "Porque las fotos pesan mucho",
-      "Porque la cámara cambia las palabras",
-      "Porque las fotos se sincronizan con la nube y pueden filtrarse"
+      "Las da, porque conocer sus datos prueba que llaman de la plataforma",
+      "Pide el número de empleado y, si se lo dan, las dicta",
+      "Da solo la mitad, para que puedan comprobar la cuenta sin riesgo",
+      "Cuelga sin darlas: ningún soporte las necesita"
     ],
     "correcta": 3,
-    "explicacion": "Una copia digital puede acabar en servidores ajenos o al alcance de un malware."
+    "explicacion": "Nadie legítimo pide una seed phrase, y conocer un nombre y un correo no demuestra nada: son datos fáciles de conseguir. Media frase le ahorra al estafador casi todo el trabajo."
   },
   {
-    "clave": "sc-m3-09",
-    "leccion": "como-guardar-tu-seed-phrase",
-    "enunciado": "¿Para qué sirve guardar la seed phrase en una placa de metal?",
+    "clave": "sc2-m3-06",
+    "leccion": "que-es-una-seed-phrase",
+    "tipo": "aplicar",
+    "enunciado": "En una misma cartera, Pilar tiene bitcoin y algunas monedas en otras dos redes. Alguien copia sus doce palabras. ¿Qué está en peligro?",
     "opciones": [
-      "Para que se pueda escanear",
-      "Para que resista el fuego y el agua",
-      "Para que el exchange la lea",
-      "Para que se vea mejor"
-    ],
-    "correcta": 1,
-    "explicacion": "El papel se destruye con un incendio o una inundación; el metal no."
-  },
-  {
-    "clave": "sc-m3-10",
-    "leccion": "como-guardar-tu-seed-phrase",
-    "enunciado": "¿Cuál es la regla de oro con tus palabras?",
-    "opciones": [
-      "Se guardan en el gestor de contraseñas",
-      "Nunca se escriben en un teclado conectado a internet, salvo para restaurar en la app oficial",
-      "Se envían por correo a uno mismo",
-      "Se escriben en webs que comprueban si son válidas"
-    ],
-    "correcta": 1,
-    "explicacion": "Una web, un chat o un documento son las formas típicas en que se roban."
-  },
-  {
-    "clave": "sc-m3-11",
-    "leccion": "como-guardar-tu-seed-phrase",
-    "enunciado": "Descubres que tuviste tu seed phrase guardada en una nota del móvil. ¿Qué es lo más seguro?",
-    "opciones": [
-      "Crear una wallet nueva, guardar bien sus palabras y mover allí los fondos",
-      "Borrar la nota y seguir igual",
-      "Cambiar el PIN de la wallet",
-      "Hacer una foto para tener otra copia"
+      "Todo lo que tenga en cualquiera de las tres redes",
+      "Solo el bitcoin, que es la red principal de la cartera",
+      "Solo lo de la primera dirección que creó",
+      "Nada, mientras no averigüen también su PIN"
     ],
     "correcta": 0,
-    "explicacion": "Si estuvo en digital, considérala comprometida."
+    "explicacion": "De la misma frase salen las claves de todas las redes. Y el PIN no protege de esto: quien tiene las palabras monta la cartera en su propio aparato, con un PIN suyo."
   },
   {
-    "clave": "sc-m3-12",
-    "leccion": "passphrase-y-herencia",
-    "enunciado": "¿Qué es una passphrase?",
+    "clave": "sc2-m3-07",
+    "leccion": "que-es-una-seed-phrase",
+    "tipo": "aplicar",
+    "enunciado": "Hugo apuntó sus doce palabras sin numerar, en trozos de papel sueltos, y ahora no sabe en qué orden iban. ¿Por qué es un problema serio?",
     "opciones": [
-      "Un código del exchange",
-      "Otra forma de llamar al PIN",
-      "La primera palabra de la seed phrase",
-      "Una contraseña opcional que se añade a la seed phrase y crea una wallet distinta"
+      "No lo es: la aplicación las coloca sola al escribirlas",
+      "Porque el orden forma parte del secreto",
+      "No lo es: las mismas palabras abren la misma cartera",
+      "Porque la aplicación solo acepta la hoja original"
     ],
-    "correcta": 3,
-    "explicacion": "También llamada «palabra 25»."
+    "correcta": 1,
+    "explicacion": "Las mismas palabras en otro orden no abren su cartera: la aplicación las rechaza o abre otra distinta, vacía. Por eso se apuntan numeradas."
   },
   {
-    "clave": "sc-m3-13",
-    "leccion": "passphrase-y-herencia",
-    "enunciado": "¿Qué pasa si olvidas tu passphrase?",
+    "clave": "sc2-m3-08",
+    "leccion": "que-es-una-seed-phrase",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué casi nadie intenta adivinar una seed phrase de doce palabras probando combinaciones?",
     "opciones": [
-      "El fabricante te la recuerda",
-      "Nada: con las palabras basta",
-      "Pierdes el acceso a esos fondos aunque tengas las palabras",
-      "La recuperas en el exchange"
+      "Porque la cartera se bloquea al tercer intento fallido",
+      "Porque la blockchain avisa al dueño de cada intento",
+      "Porque son tantas que sale más fácil engañar al dueño",
+      "Porque cada intento paga una comisión a la red"
     ],
     "correcta": 2,
-    "explicacion": "No se puede recuperar: es un nuevo punto de fallo."
+    "explicacion": "Las combinaciones válidas son un número de 39 cifras: ningún ordenador las recorre. No hay bloqueos ni avisos; sencillamente es mucho más fácil conseguir que el dueño la entregue o la deje a la vista."
   },
   {
-    "clave": "sc-m3-14",
-    "leccion": "passphrase-y-herencia",
-    "enunciado": "¿Por qué necesita un plan de herencia quien guarda sus propias claves?",
+    "clave": "sc2-m3-09",
+    "leccion": "como-guardar-tu-seed-phrase",
+    "tipo": "caso",
+    "enunciado": "Nuria guarda sus palabras en una sola hoja, sin rótulo, dentro de una caja fuerte en su casa. No hay ninguna otra copia. ¿Cuál es su punto débil?",
     "opciones": [
-      "Porque si nadie sabe que existen o cómo llegar a ellas, se pierden para siempre",
-      "Porque la ley obliga a entregar la seed phrase al banco",
-      "Porque las criptomonedas caducan",
-      "No lo necesita"
+      "Ninguno: una caja fuerte es la mejor opción posible",
+      "Un incendio o una inundación la dejan sin copia",
+      "Que la hoja no lleva escrito a qué cartera pertenece",
+      "Que le falta una foto de respaldo guardada en la nube"
+    ],
+    "correcta": 1,
+    "explicacion": "Está bien protegida contra un robo y nada contra perderla. Falta la segunda copia, en otro sitio. El rótulo y la foto la expondrían a quien la encuentre."
+  },
+  {
+    "clave": "sc2-m3-10",
+    "leccion": "como-guardar-tu-seed-phrase",
+    "tipo": "caso",
+    "enunciado": "Óscar tiene miedo de perder sus palabras y ha hecho ocho copias: en casa, en el trabajo, en el coche y en casa de varios amigos. ¿Qué le conviene?",
+    "opciones": [
+      "Quedarse con dos, bien guardadas, y destruir todas las demás",
+      "Dejarlas: cuantas más copias, más seguras están las palabras",
+      "Ponerles un rótulo para no confundirlas con otros papeles",
+      "Cambiarlas todas por una foto en un álbum oculto del móvil"
     ],
     "correcta": 0,
-    "explicacion": "Nadie más puede acceder a tus fondos, tampoco tu familia, sin las instrucciones."
+    "explicacion": "Cada copia de más es una ocasión de que alguien la encuentre. Contra perderlas basta una segunda copia en otro sitio; el equilibrio son pocas copias, bien guardadas."
   },
   {
-    "clave": "sc-m3-15",
-    "leccion": "passphrase-y-herencia",
-    "enunciado": "¿Qué NO debe incluir el inventario de tu plan de herencia?",
+    "clave": "sc2-m3-11",
+    "leccion": "como-guardar-tu-seed-phrase",
+    "tipo": "aplicar",
+    "enunciado": "Elena acaba de copiar a mano las 24 palabras de su cartera nueva. ¿Cómo sabe que la copia sirve antes de enviarle dinero?",
     "opciones": [
-      "Instrucciones sencillas de recuperación",
-      "La lista de plataformas y wallets",
-      "Dónde están las copias",
-      "Las palabras de tu seed phrase escritas"
+      "Haciéndole una foto para compararla más adelante",
+      "Pegándola en una web que valida frases",
+      "Preguntando al soporte si las palabras son correctas",
+      "Recuperando la cartera con esa copia"
     ],
     "correcta": 3,
-    "explicacion": "El inventario dice qué hay y dónde, sin escribir las palabras."
+    "explicacion": "El ensayo de recuperación es la única prueba real: si con la hoja vuelve a ver la misma dirección, la copia está bien. Las otras tres opciones sacan las palabras del papel."
+  },
+  {
+    "clave": "sc2-m3-12",
+    "leccion": "como-guardar-tu-seed-phrase",
+    "tipo": "caso",
+    "enunciado": "Hace tres años, Javier se envió sus palabras a su propio correo. Después borró el mensaje. Hoy esa cartera guarda 3.000 euros. ¿Qué es lo seguro?",
+    "opciones": [
+      "Cambiar la contraseña del correo y vaciar su papelera",
+      "Cambiar el PIN de la aplicación de la cartera",
+      "Crear una cartera nueva y pasarle los 3.000 euros",
+      "Hacer una segunda copia en papel de esas palabras"
+    ],
+    "correcta": 2,
+    "explicacion": "Unas palabras que han pasado por un correo se dan por perdidas: no se puede saber dónde quedaron copiadas. Ni la contraseña del correo ni el PIN cambian las palabras, que son la llave."
+  },
+  {
+    "clave": "sc2-m3-13",
+    "leccion": "como-guardar-tu-seed-phrase",
+    "tipo": "aplicar",
+    "enunciado": "Marta va a pasar sus 400 euros de la cartera vieja a la nueva. Ya ha pegado la dirección y la ha comparado. ¿Cuál es el paso siguiente?",
+    "opciones": [
+      "Enviar los 400 de una vez, para pagar una sola comisión",
+      "Enviar primero unos 10 euros y esperar a verlos llegar",
+      "Borrar la cartera vieja, para no confundirse de aplicación",
+      "Escribir las palabras viejas en la cartera nueva"
+    ],
+    "correcta": 1,
+    "explicacion": "El envío de prueba cuesta una comisión pequeña y descubre un error antes de que cueste 400 euros. Escribir las palabras viejas en otra aplicación abre la misma cartera de antes, no una nueva."
+  },
+  {
+    "clave": "sc2-m3-14",
+    "leccion": "como-guardar-tu-seed-phrase",
+    "tipo": "aplicar",
+    "enunciado": "Al preparar un envío a su cartera nueva, Diego pega la dirección que ha copiado. ¿Qué comprueba antes de confirmar?",
+    "opciones": [
+      "Que coincide entera con la de la cartera nueva",
+      "Que empieza por la misma letra que la original",
+      "Que tiene el mismo número de caracteres",
+      "Nada: una dirección copiada y pegada no cambia"
+    ],
+    "correcta": 0,
+    "explicacion": "Compararla entera con la de la cartera nueva detecta que se ha pegado otra cosa. La primera letra y la longitud coinciden en muchísimas direcciones distintas."
+  },
+  {
+    "clave": "sc2-m3-15",
+    "leccion": "como-guardar-tu-seed-phrase",
+    "tipo": "recordar",
+    "enunciado": "¿Cuál es el único sitio donde se teclean las palabras de una cartera?",
+    "opciones": [
+      "El formulario de soporte de quien fabrica la cartera",
+      "Un gestor de contraseñas con contraseña maestra",
+      "Una nota del móvil protegida con huella",
+      "La pantalla de recuperación de tu propia cartera"
+    ],
+    "correcta": 3,
+    "explicacion": "Las palabras no se escriben en un teclado conectado, con esa única excepción, el día que tú decides recuperarla. Un programa malicioso puede leer lo que se teclea y se guarda en un aparato conectado."
+  },
+  {
+    "clave": "sc2-m3-16",
+    "leccion": "como-guardar-tu-seed-phrase",
+    "tipo": "aplicar",
+    "enunciado": "Lucía guarda una cantidad importante y decide pasar sus palabras de papel a una placa de acero. ¿Qué cambia en la forma de guardarlas?",
+    "opciones": [
+      "Con acero basta una copia, porque ya no se puede destruir",
+      "En acero ya se puede grabar también a qué cartera pertenece",
+      "Solo el material: el resto del proceso es el mismo",
+      "Puede hacer una foto de la placa, que es más difícil de leer"
+    ],
+    "correcta": 2,
+    "explicacion": "El acero aguanta el fuego y el agua, pero no evita que alguien lo encuentre ni que se pierda. Siguen haciendo falta dos copias, dos sitios, ningún rótulo y ninguna foto."
+  },
+  {
+    "clave": "sc2-m3-17",
+    "leccion": "passphrase-y-herencia",
+    "tipo": "aplicar",
+    "enunciado": "Andrés activa una passphrase en su cartera. Tiene sus palabras en dos hojas, en dos sitios. ¿Dónde guarda la passphrase?",
+    "opciones": [
+      "En el mismo sobre que las palabras, para no separarlas",
+      "En papel, y lejos de cualquier copia de las palabras",
+      "Solo en la memoria, que es donde nadie puede robarla",
+      "En el gestor de contraseñas del móvil, que va cifrado"
+    ],
+    "correcta": 1,
+    "explicacion": "Si va con las palabras, quien encuentre el sobre lo tiene todo y la passphrase no protege nada. Y fiarla a la memoria es la forma más común de perderla."
+  },
+  {
+    "clave": "sc2-m3-18",
+    "leccion": "passphrase-y-herencia",
+    "tipo": "caso",
+    "enunciado": "Un ladrón encuentra la hoja con las 24 palabras de Rosa, que usa passphrase, y las escribe en una cartera. ¿Qué ve?",
+    "opciones": [
+      "Un aviso de que falta la passphrase",
+      "El saldo de Rosa, aunque sin poder moverlo",
+      "Un error: la aplicación rechaza las palabras",
+      "Una cartera válida, pero sin nada dentro"
+    ],
+    "correcta": 3,
+    "explicacion": "Las palabras sin passphrase abren otra cartera, sin nada dentro y sin ningún aviso. Por la misma razón, si Rosa escribe mal su passphrase tampoco verá un error."
+  },
+  {
+    "clave": "sc2-m3-19",
+    "leccion": "passphrase-y-herencia",
+    "tipo": "caso",
+    "enunciado": "Tomás quiere que su pareja pueda llegar a sus criptomonedas si a él le pasa algo. ¿Qué deja preparado?",
+    "opciones": [
+      "Una hoja en papel con qué hay y dónde buscar, sin las palabras",
+      "Un documento en la nube, compartido con ella, con todo apuntado",
+      "Sus palabras en un correo programado para enviarse más adelante",
+      "Nada por escrito: se lo explica un día de palabra, con calma"
+    ],
+    "correcta": 0,
+    "explicacion": "La hoja dice qué existe, da pistas de dónde están las copias y qué hacer, y alguien sabe que existe. Nada de eso se teclea: un documento o un correo ponen las palabras en un aparato conectado."
+  },
+  {
+    "clave": "sc2-m3-20",
+    "leccion": "passphrase-y-herencia",
+    "tipo": "caso",
+    "enunciado": "En su hoja de herencia, Marta escribe: «Una copia, donde escondíamos los regalos de Reyes». ¿Por qué lo dice así y no con el sitio exacto?",
+    "opciones": [
+      "Porque no recuerda en qué sitio exacto está la copia",
+      "Para poder cambiar la copia de sitio sin rehacer la hoja",
+      "Para que lo entienda su hermano y no un desconocido",
+      "Porque una hoja de herencia no admite direcciones"
+    ],
+    "correcta": 2,
+    "explicacion": "Una pista que solo entiende la persona de confianza hace que perder la hoja no sea perder el dinero. A quien la encuentre le sigue faltando saber dónde buscar."
   }
 ]

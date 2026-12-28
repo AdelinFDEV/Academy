@@ -1,136 +1,149 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>El volumen de 24 horas es el dinero que se ha negociado de una moneda en el último día, sumando todas las plataformas. Solo no dice mucho; dividido entre la capitalización, dice bastante: qué parte de la moneda cambia de manos cada día. Un cociente muy bajo avisa de que será difícil entrar y salir. Uno muy alto avisa de otra cosa. Aquí aprendes a calcularlo y a leer los dos extremos.</p>
+  <p>El volumen de 24 horas es el dinero que ha cambiado de manos en un día. Suelto dice poco. Dividido entre la capitalización, te dice qué parte de la moneda se negocia cada día. Por debajo del 0,1 %, salir puede ser difícil. Si se negocia más de lo que vale entera, hay que averiguar por qué. Y un detalle que no conviene olvidar: la cifra la declaran las plataformas.</p>
 </div>
-
-<h2>Qué mide el volumen</h2>
-
-<p>El <a href="/glosario/volumen">volumen</a> es el valor de todas las compraventas de una moneda en un periodo. En las dos webs, la cifra que ves en la portada es la de las últimas 24 horas y cuenta el mercado al contado, el <a href="/glosario/spot">spot</a>: las operaciones en las que se compra y se vende la moneda de verdad, sin derivados.</p>
-
-<p>Se calcula sumando. Cada plataforma declara cuánto se ha negociado en cada uno de sus pares, la web lo convierte todo a dólares y lo suma. CoinMarketCap lo define como el volumen total al contado que declaran todos los exchanges en las últimas 24 horas; CoinGecko, como el volumen total en todos los exchanges activos que sigue.</p>
-
-<p>Dos cosas se deducen de esa definición, y las dos importan:</p>
-
-<ol class="prose-pasos">
-  <li><strong>Es una ventana móvil</strong>, igual que la variación de 24 horas. Compara siempre con el volumen de otros días, no con el de un momento suelto.</li>
-  <li><strong>Es un dato declarado.</strong> Lo dice la plataforma, no lo mide la web. La lección siguiente va entera de lo que eso implica.</li>
-</ol>
-
-<div class="prose-callout prose-callout--info">
-  <div class="prose-callout-body">Cada compraventa tiene un comprador y un vendedor, y el volumen la cuenta una vez. Un volumen de 10 millones no quiere decir que hayan «entrado» 10 millones en la moneda: quiere decir que 10 millones de euros en monedas han cambiado de dueño. Por cada euro que entró, otro salió.</div>
-</div>
-
-<h2>Por qué el volumen suelto no sirve para comparar</h2>
-
-<p>Un volumen de 5 millones de euros al día, ¿es mucho o poco? Depende de para qué moneda. En una que vale 20 millones es una barbaridad: la cuarta parte de la moneda cambia de manos cada día. En una que vale 20.000 millones es casi nada. Por eso, igual que con el precio, hace falta ponerlo en relación con el tamaño.</p>
-
-<blockquote><strong>Volumen ÷ capitalización = parte de la moneda que se negocia en un día</strong></blockquote>
-
-<p>CoinMarketCap lo muestra en la ficha como «Vol/Mkt Cap (24h)». Si tu web no lo enseña, es una división que haces en cinco segundos.</p>
-
-<table class="prose-table">
-  <thead>
-    <tr><th>Moneda inventada</th><th>Capitalización</th><th>Volumen 24 h</th><th>Cociente</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Grande y activa</td><td>20.000 M€</td><td>1.000 M€</td><td>5 %</td></tr>
-    <tr><td>Mediana y tranquila</td><td>500 M€</td><td>10 M€</td><td>2 %</td></tr>
-    <tr><td>Grande y dormida</td><td>2.000 M€</td><td>1 M€</td><td>0,05 %</td></tr>
-    <tr><td>Pequeña y frenética</td><td>10 M€</td><td>30 M€</td><td>300 %</td></tr>
-  </tbody>
-</table>
-
-<div data-bloque="grafico"><script type="application/json">
-{
-  "tipo": "barras",
-  "titulo": "Volumen sobre capitalización, en cuatro monedas inventadas",
-  "subtitulo": "Las dos últimas son las que piden una segunda mirada, cada una por un motivo.",
-  "formato": "pct",
-  "datos": [
-    { "etiqueta": "Grande y activa", "cociente": 5 },
-    { "etiqueta": "Mediana y tranquila", "cociente": 2 },
-    { "etiqueta": "Grande y dormida", "cociente": 0.05 },
-    { "etiqueta": "Pequeña y frenética", "cociente": 300 }
-  ],
-  "series": [{ "clave": "cociente", "nombre": "Volumen ÷ capitalización", "color": "#ff8a7a" }],
-  "nota": "Ejemplo inventado. La barra de la «grande y dormida» apenas se ve: ese es justo el problema."
-}
-</script></div>
-
-<h2>Cuando el cociente es muy bajo</h2>
-
-<p>La «grande y dormida» de la tabla vale 2.000 millones y mueve 1 millón al día. Eso significa que <strong>su capitalización es una cifra sobre el papel</strong>. El precio lo fijan unas pocas operaciones pequeñas, y cualquiera que quisiera vender una cantidad seria se encontraría con que no hay compradores suficientes.</p>
-
-<p>Es una señal clásica en monedas con casi toda la oferta en manos de unos pocos tenedores, lo que en el sector se llama una <a href="/glosario/whale">whale</a>, o en monedas que viven de un pasado mejor. El número de la portada dice «2.000 millones»; la realidad es que con vender unos cientos de miles de euros el precio se hundiría. Lo verás con números en la lección 3.4.</p>
-
-<div class="prose-dato">
-  <span class="prose-dato-cifra">0,05 %</span>
-  <span class="prose-dato-texto">A ese ritmo, haría falta que se negociara sin parar durante más de cinco años para que cambiara de manos el equivalente a toda la moneda.</span>
-</div>
-
-<h2>Cuando el cociente es muy alto</h2>
-
-<p>El caso contrario parece una buena noticia y pide la misma cautela. Una moneda que negocia cada día tres veces su tamaño puede estar viviendo una de estas situaciones:</p>
-
-<ul>
-  <li><strong>Un momento de atención real:</strong> una noticia, un listado nuevo en una plataforma grande, un movimiento fuerte del precio. El volumen sube unos días y vuelve a su nivel.</li>
-  <li><strong>Especulación pura a muy corto plazo:</strong> las mismas monedas pasando de mano en mano muchas veces al día. Es habitual en los tokens de moda.</li>
-  <li><strong>Volumen fabricado:</strong> operaciones en las que comprador y vendedor son la misma persona, para aparentar actividad. Es el tema de la lección siguiente.</li>
-</ul>
-
-<div class="prose-vs">
-  <div class="prose-vs-lado prose-vs-lado--a">
-    <p class="prose-vs-title">Cociente muy bajo</p>
-    <p class="prose-vs-sub">Se negocia muy poco para su tamaño</p>
-    <ul>
-      <li data-tono="contra">Difícil entrar y, sobre todo, salir</li>
-      <li data-tono="contra">El precio lo marcan pocas operaciones</li>
-      <li data-tono="contra">La capitalización es más teórica que real</li>
-    </ul>
-  </div>
-  <div class="prose-vs-lado prose-vs-lado--b">
-    <p class="prose-vs-title">Cociente muy alto</p>
-    <p class="prose-vs-sub">Se negocia varias veces su tamaño</p>
-    <ul>
-      <li data-tono="favor">Puede ser interés genuino por una noticia</li>
-      <li data-tono="contra">Puede ser especulación de muy corto plazo</li>
-      <li data-tono="contra">Puede ser volumen fabricado</li>
-    </ul>
-  </div>
-</div>
-
-<div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">No hay un cociente «correcto» que valga para todo. Las monedas grandes y consolidadas suelen moverse en pocos puntos porcentuales al día, y las stablecoins más usadas pueden superar con mucho esa cifra porque se emplean como medio de pago entre plataformas. Lo útil es comparar una moneda consigo misma a lo largo del tiempo y con otras de su tamaño, y preguntarse por los extremos.</div>
-</div>
-
-<h2>El volumen también tiene historia</h2>
-
-<p>Una cifra de un solo día engaña. El gráfico de la ficha suele llevar el volumen debajo del precio, en forma de barras, y ahí se ve lo que la portada no enseña: si el volumen de hoy es el normal o es un pico aislado. Tres patrones que conviene saber reconocer:</p>
-
-<ol class="prose-pasos">
-  <li><strong>Volumen estable durante meses.</strong> Hay un mercado que funciona con regularidad.</li>
-  <li><strong>Un pico enorme y después nada.</strong> Hubo un momento de atención y se acabó. Si compraste en el pico, mira cuánto queda del volumen que te permitió entrar.</li>
-  <li><strong>Volumen que se apaga poco a poco.</strong> Cada mes se negocia menos. Es lo que les pasa a muchas monedas antes de dejar de negociarse del todo.</li>
-</ol>
 
 <div data-bloque="pregunta"><script type="application/json">
 {
-  "enunciado": "Una moneda tiene 800 millones de euros de capitalización y 400.000 € de volumen diario. ¿Qué es lo más prudente pensar?",
+  "repasa": "desbloqueos-y-dilucion",
+  "enunciado": "Dolores mira un token con 80 millones de unidades en circulación y 400 millones en total. El mes que viene se desbloquean 20 millones. ¿Cuánto crece lo que circula?",
   "opciones": [
-    "Que es muy estable, porque casi nadie la vende",
-    "Que su capitalización es poco fiable: con tan poco volumen, pocas operaciones fijan el precio",
-    "Que está a punto de subir, porque queda poca oferta a la venta",
-    "Que su volumen está inflado artificialmente"
+    "Un 5 %, porque son 20 de 400 millones",
+    "Un 20 %, porque son 20 de cada 100",
+    "Un 25 %, porque son 20 sobre 80",
+    "No crece: esas unidades ya estaban contadas"
   ],
-  "correcta": 1,
-  "explicacion": "400.000 ÷ 800 millones = 0,05 %. Se negocia una parte mínima de la moneda: el precio lo marcan pocas operaciones y vender una cantidad seria lo hundiría."
+  "correcta": 2,
+  "explicacion": "Se compara con lo que circula hoy: (80 + 20) ÷ 80 − 1 = 25 %. Compararlo con la oferta total da un 5 % y esconde el golpe, porque el precio lo fijan las unidades que ya se negocian."
 }
 </script></div>
 
-<h2>Ejercicio: el cociente de tus tres monedas</h2>
+<h2>3,6 millones de euros al día, ¿es mucho?</h2>
 
-<p>Calcula volumen ÷ capitalización de tus tres monedas y multiplícalo por cien. Después abre el gráfico de cada una, pon un periodo de tres meses y mira las barras de volumen: ¿el de hoy es el habitual, un pico o un valle? Apunta el cociente y una palabra —estable, pico o apagándose— junto a cada moneda.</p>
+<p>Aurora vuelve a la ficha de Brisa, el token inventado de este curso. La promesa de 1 € ya no le cuadra, pero hay un número que la tranquiliza: se negocian 3,6 millones de euros al día. «Si se mueve tanto dinero, podré vender cuando quiera», piensa.</p>
+
+<p>Es una deducción muy natural, y tiene dos fallos. El primero es que no sabe si 3,6 millones es mucho o poco para una moneda como esa. El segundo es que no sabe quién ha contado ese dinero. Esta lección resuelve el primero y deja preparado el segundo.</p>
+
+<h2>Qué cuenta el volumen, y quién lo cuenta</h2>
+
+<p>El <a href="/glosario/volumen">volumen</a> es el valor de todas las compraventas de una moneda en un periodo. En la portada verás el de las últimas 24 horas, y solo el del mercado al contado, o <a href="/glosario/spot">spot</a>: operaciones en las que la moneda cambia de dueño de verdad.</p>
+
+<p><strong>La web no ve esas operaciones: suma lo que le declara cada plataforma.</strong> CoinMarketCap lo escribe así en su metodología: es el volumen al contado que comunican los exchanges. Por eso el volumen es un dato declarado, igual que la oferta lo es del proyecto. La capitalización hereda las dudas de los dos lados.</p>
+
+<div class="prose-callout prose-callout--info">
+  <div class="prose-callout-body"><strong>Volumen no es dinero que entra.</strong> Si Dolores vende 100 € de una moneda y Marcial se los compra, el volumen sube 100 €. Marcial ha puesto 100 € y Dolores se los ha llevado: en la moneda no ha «entrado» nada.</div>
+</div>
+
+<h2>La cuenta, paso a paso</h2>
+
+<p>Para saber si un volumen es grande hay que compararlo con el tamaño de la moneda. Es una división.</p>
+
+<blockquote><strong>Volumen de 24 horas ÷ capitalización = parte de la moneda que se negocia en un día</strong></blockquote>
+
+<ol class="prose-pasos">
+  <li><strong>Busca los dos datos.</strong> Brisa: 3,6 millones de euros de volumen y 12 millones de capitalización. Los dos en la misma moneda, euros con euros.</li>
+  <li><strong>Divide.</strong> 3,6 ÷ 12 = 0,30.</li>
+  <li><strong>Pásalo a porcentaje.</strong> 0,30 × 100 = 30 %.</li>
+  <li><strong>Léelo en voz alta.</strong> «Cada día se negocia el equivalente a casi un tercio de todo lo que circula.»</li>
+</ol>
+
+<p>CoinMarketCap te da la división hecha en la ficha (a diciembre de 2026 se llama «Vol./Cap. de mercado (24 h)»). Aun así, conviene saber hacerla: sirve en cualquier web y descubre una coma mal puesta.</p>
+
+<p>Cambia ahora un solo dato. Dolores mira otra moneda inventada, con esos mismos 3,6 millones de volumen y 7.200 millones de capitalización. La cuenta da 0,0005, un 0,05 %. <strong>El mismo volumen, y la conclusión contraria.</strong> A ese ritmo harían falta 2.000 días, más de cinco años, para negociar el equivalente a la moneda entera.</p>
+
+<h2>Con qué se compara el resultado</h2>
+
+<p>No existe un porcentaje correcto. Existen referencias, y conviene verlas con monedas reales. Estas salen de los datos públicos de CoinGecko del 27 de diciembre de 2026:</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Moneda</th><th>Volumen ÷ capitalización</th><th>Cómo leerlo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="/glosario/bitcoin">Bitcoin</a></td><td>1,7 %</td><td>La mayor de todas, y no llega al 2 %</td></tr>
+    <tr><td>La que queda en medio de las 250 mayores</td><td>1,7 %</td><td>La mitad negocia más, y la otra mitad, menos</td></tr>
+    <tr><td>Ether, la moneda de Ethereum</td><td>2,9 %</td><td>Dentro de lo corriente</td></tr>
+    <tr><td>USDT, una <a href="/glosario/stablecoin">stablecoin</a></td><td>13,6 %</td><td>Imita al dólar y se usa para pagar otras compras: pasa de mano en mano</td></tr>
+  </tbody>
+</table>
+
+<p>El 30 % de Brisa está muy por encima de todas. No es una prueba de nada malo. Es una pregunta: ¿quién negocia tanto una moneda tan pequeña, y dónde?</p>
+
+<p>Para no decidir a ojo, este curso pone dos números. <strong>Es señal un volumen por debajo del 0,1 % de la capitalización, o mayor que la capitalización entera, varios días seguidos.</strong> Son reglas nuestras, no de la industria. Entre los dos límites no hay señal por la cantidad: si te llama la atención, como el 30 % de Brisa, se mira dónde se negocia, que es la lección siguiente.</p>
+
+<h2>Los dos extremos piden explicación</h2>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Menos del 0,1 %</p>
+    <p class="prose-vs-sub">Grande sobre el papel, dormida en la práctica</p>
+    <ul>
+      <li data-tono="contra">Unas pocas operaciones fijan el precio de todas las unidades</li>
+      <li data-tono="contra">Puede que no haya quien te compre una cantidad seria</li>
+      <li data-tono="contra">A veces, casi todo está en pocas manos</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Más del 100 %</p>
+    <p class="prose-vs-sub">Se negocia más de lo que vale entera</p>
+    <ul>
+      <li data-tono="favor">Una noticia o una plataforma nueva, unos días</li>
+      <li data-tono="contra">Compras y ventas de minutos, en una moneda de moda</li>
+      <li data-tono="contra">Volumen fabricado, si se repite día tras día</li>
+    </ul>
+  </div>
+</div>
+
+<p>Para distinguir un pico de una costumbre, mira la historia. El gráfico de la ficha suele llevar el volumen debajo del precio, en barras. Ponlo a tres meses. Una barra enorme entre muchas pequeñas es un día de atención. Barras que encogen mes a mes son una moneda que se apaga. Este curso le pone número: <strong>el volumen de una semana de ahora es la mitad, o menos, que el de una semana de hace tres meses</strong>. Lo usarás en la lección 4.2.</p>
+
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "titulo": "¿Qué te dice su volumen?",
+  "instrucciones": "Haz la división de cabeza y lleva cada moneda inventada a su grupo.",
+  "grupos": [
+    { "id": "bajo", "nombre": "Casi no se negocia" },
+    { "id": "medio", "nombre": "Dentro de lo corriente" },
+    { "id": "alto", "nombre": "Se negocia más de lo que vale" }
+  ],
+  "elementos": [
+    { "texto": "Capitalización de 500 millones y volumen de 10 millones", "grupo": "medio", "explicacion": "10 ÷ 500 = 2 %, cerca de lo que hacen las grandes." },
+    { "texto": "Capitalización de 900 millones y volumen de 180.000 euros", "grupo": "bajo", "explicacion": "0,18 ÷ 900 = 0,02 %. Pocas operaciones fijan su precio." },
+    { "texto": "Capitalización de 10 millones y volumen de 30 millones", "grupo": "alto", "explicacion": "30 ÷ 10 = 300 %. Si es un día, puede ser una noticia. Si es cada día, hay que saber por qué." },
+    { "texto": "Capitalización de 20.000 millones y volumen de 600 millones", "grupo": "medio", "explicacion": "600 ÷ 20.000 = 3 %." }
+  ]
+}
+</script></div>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> leer «mucho volumen» como «podré vender». El volumen cuenta lo que ya se negoció, no el dinero que espera para comprarte a ti. Quien pone 600 € por una cifra de volumen puede encontrarse con que hoy nadie le da 600 €, y tener que aceptar 500. Lo que espera se mira en otra columna, la de la lección 3.3.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: el cociente de tus tres monedas</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> una calculadora y la ficha de tus tres monedas, o los datos de Aurora: UNI, 198 millones de euros de volumen y 2.561 de capitalización; LEO, 0,69 y 7.691; y Brisa. Durante los 30 días anteriores, el cociente fue del 4,9 al 31,6 % en UNI, del 0,005 al 0,025 % en LEO y del 25 al 35 % en Brisa.</p>
+<ol class="prose-pasos">
+  <li><strong>Apunta</strong> el volumen de 24 horas y la capitalización de cada una. Cuidado con las letras: en CoinMarketCap, «M» son millones y «B», miles de millones.</li>
+  <li><strong>Divide</strong> el volumen entre la capitalización y multiplica por cien.</li>
+  <li><strong>Mira el gráfico a tres meses</strong> y decide si el volumen de hoy es el de siempre, un pico o el final de una caída lenta. Sin gráfico, salta este paso.</li>
+  <li><strong>Pon una marca</strong> a la que baje del 0,1 % o pase del 100 % varios días seguidos. Lo escribirás en la parte 3, en la lección 3.4.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> tres porcentajes y una o dos preguntas. Con los datos de Aurora tienen que salir un 7,7 % para UNI, un 0,009 % para LEO y un 30 % para Brisa. LEO es la duodécima moneda por tamaño y lleva todo el mes por debajo del 0,1 %: esa es su marca. UNI y Brisa, no: han estado siempre entre los dos límites. De Brisa queda pendiente ver dónde se negocia tanto.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Marcial hace la cuenta con otra moneda: 640 millones de euros de capitalización y 160.000 € de volumen. ¿Qué le sale y qué anota?",
+  "opciones": [
+    "Un 25 %: se negocia muchísimo, y anota que busque el motivo",
+    "Un 0,025 %: casi no se negocia, y la marca",
+    "Un 2,5 %: es lo corriente en una moneda grande, y no anota nada",
+    "Un 0,25 %: es poco, pero suficiente para vender sin problemas"
+  ],
+  "correcta": 1,
+  "explicacion": "160.000 € son 0,16 millones, y 0,16 ÷ 640 = 0,00025, un 0,025 %. El tropiezo está en las unidades: dividir 160 entre 640, como si los dos fueran millones, da un 25 %, mil veces más."
+}
+</script></div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> el volumen es lo que cambia de manos en 24 horas, y lo declaran las plataformas. Divídelo entre la capitalización para saber qué parte de la moneda se negocia. Muy bajo: será difícil salir. Muy alto: averigua por qué. Y mira siempre la historia, no un día.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> divide el volumen entre la capitalización y sabrás qué parte de la moneda se negocia en un día. Menos del 0,1 %, o más de lo que vale entera, varios días seguidos: dos motivos para preguntar. Y recuerda que esa cifra la declaran las plataformas: en la lección siguiente verás a quien cobraba por inventarla.</div>
 </div>

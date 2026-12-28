@@ -1,197 +1,282 @@
 [
   {
-    "clave": "fc-m3-01",
+    "clave": "fc2-m3-01",
     "leccion": "staking-y-lending",
-    "enunciado": "¿Cómo califica la Dirección General de Tributos las recompensas de staking en el IRPF?",
+    "tipo": "aplicar",
+    "enunciado": "Aurora cobra recompensas de staking que valían 640 € el día en que pudo disponer de ellas. A 31 de diciembre valen 910 € y no ha vendido. ¿Qué declara ese año?",
     "opciones": [
-      "Rendimiento del capital mobiliario, en la base del ahorro",
-      "Rendimiento de actividad económica, en la base general",
-      "Ganancia patrimonial por transmisión, en la base del ahorro",
-      "Ganancia patrimonial que no deriva de una transmisión, en la base general"
-    ],
-    "correcta": 0,
-    "explicacion": "Las seis consultas sobre staking (de la V1766-22 a la V5017-26) las tratan como rendimientos del capital mobiliario por ceder a terceros capitales propios, cobrados en especie (artículo 25.2 de la Ley del IRPF). Van a la base del ahorro."
-  },
-  {
-    "clave": "fc-m3-02",
-    "leccion": "staking-y-lending",
-    "enunciado": "Ana cobra en el año recompensas de staking valoradas en 1.500 € el día de cada cobro. En diciembre vende esas monedas por 800 €. No tiene nada más en la base del ahorro. ¿Qué parte de su pérdida de 700 € puede restar este año de su rendimiento?",
-    "opciones": [
-      "175 €",
-      "375 €",
-      "700 €",
-      "Nada"
+      "910 € en la base del ahorro",
+      "640 € en la base del ahorro",
+      "640 € en la base general",
+      "Nada hasta que las venda"
     ],
     "correcta": 1,
-    "explicacion": "El saldo negativo de ganancias y pérdidas solo se compensa con rendimientos del capital mobiliario hasta el 25 % de su saldo positivo (artículo 49.1 de la Ley del IRPF): 25 % de 1.500 € = 375 €. Los 325 € restantes se guardan para los cuatro años siguientes."
+    "explicacion": "Cuenta el valor del día en que pudo disponer de ellas, y es un rendimiento de la base del ahorro. La subida posterior solo aparecerá, como ganancia, si vende."
   },
   {
-    "clave": "fc-m3-03",
+    "clave": "fc2-m3-02",
     "leccion": "staking-y-lending",
-    "enunciado": "Compraste 2 ETH por 3.000 € en total. Los cambias por rETH, un token de staking líquido, un día en que esos 2 ETH valen 4.800 €. ¿Qué ocurre fiscalmente ese día?",
+    "tipo": "aplicar",
+    "enunciado": "Delfín recibe recompensas por 350 € y paga aparte 30 € a su validador por conseguirlas. ¿Qué declara y con qué coste entran las monedas?",
     "opciones": [
-      "Una ganancia de 1.800 € en la base general",
-      "Nada: sigues teniendo ETH con otro nombre",
-      "Una permuta con 1.800 € de ganancia en la base del ahorro",
-      "Un rendimiento del capital mobiliario de 4.800 €"
-    ],
-    "correcta": 2,
-    "explicacion": "La consulta V0612-26 considera que ETH y rETH son criptoactivos de distinto tipo, y que el cambio de entrada y el de vuelta son permutas. Ganancia: 4.800 − 3.000 = 1.800 €, en la base del ahorro. Los rETH quedan con un valor de adquisición de 4.800 €."
-  },
-  {
-    "clave": "fc-m3-04",
-    "leccion": "staking-y-lending",
-    "enunciado": "Según la consulta V0612-26, ¿en qué momento se imputa una recompensa de staking nativo?",
-    "opciones": [
-      "El 31 de diciembre, por el saldo acumulado",
-      "Cuando vendes la recompensa por euros",
-      "En cuanto el contrato inteligente la calcula, aunque no puedas reclamarla",
-      "Cuando queda disponible en una wallet de la que puedes disponer"
+      "Declara 320 € y su coste es de 320 €",
+      "Declara 350 € y su coste es de 350 €",
+      "Declara 320 € y su coste es de 350 €",
+      "Declara 350 € y su coste es de 380 €"
     ],
     "correcta": 3,
-    "explicacion": "La V0612-26 aplica la regla de la exigibilidad (artículo 14.1.a de la Ley del IRPF). Mientras la recompensa es una magnitud interna del contrato de la que no se puede disponer, no es exigible; se entiende obtenida cuando se acredita en un monedero disponible para el contribuyente."
+    "explicacion": "La comisión no se resta de lo cobrado. Se suma al coste de las monedas nuevas, 350 + 30 = 380 €, y así se aprovecha el día que las venda."
   },
   {
-    "clave": "fc-m3-05",
+    "clave": "fc2-m3-03",
     "leccion": "staking-y-lending",
-    "enunciado": "Raúl valida en una red con sus propias monedas bloqueadas: el protocolo lo elige al azar y la validación es automática. ¿Cómo trató la DGT un caso así en la consulta V1766-22?",
+    "tipo": "caso",
+    "enunciado": "Frida mira su aplicación el 30 de diciembre: el protocolo ha calculado una recompensa de 75 €, pero no podrá retirarla ni moverla hasta el 8 de enero. ¿Qué hace?",
     "opciones": [
-      "Como rendimiento del capital mobiliario, igual que para quien delega",
-      "Como renta exenta mientras no retire las monedas",
-      "Como ganancia patrimonial en la base general",
-      "Como actividad económica, por ser validador"
+      "La apunta en enero, con el precio del día en que pueda usarla",
+      "La apunta en diciembre, con el precio del día en que la vio",
+      "La reparte entre los dos años, según los días de cada uno",
+      "La deja sin apuntar hasta que la cambie por euros"
     ],
     "correcta": 0,
-    "explicacion": "En la V1766-22 el consultante era validador y la DGT descartó la actividad económica: mantenía bloqueadas sus monedas y validaba automáticamente con recursos mínimos. La V2388-24 lo confirma. La DGT recuerda que cada caso se valora por separado."
+    "explicacion": "Hacienda ha contestado que una recompensa cuenta cuando se puede disponer de ella. Hasta entonces es solo un número dentro del protocolo."
   },
   {
-    "clave": "fc-m3-06",
+    "clave": "fc2-m3-04",
+    "leccion": "staking-y-lending",
+    "tipo": "aplicar",
+    "enunciado": "Kike compró 4 ETH por 6.000 €. Los entrega en un protocolo de staking líquido y recibe un token que los representa, cuando valen 10.400 €. ¿Qué resultado tiene ese día?",
+    "opciones": [
+      "Un rendimiento de 10.400 €",
+      "Ninguno, porque aún no ha vendido",
+      "Una ganancia de 4.400 €",
+      "Una ganancia de 10.400 €"
+    ],
+    "correcta": 2,
+    "explicacion": "Para Hacienda son dos criptoactivos distintos, así que entrar es una permuta: 10.400 − 6.000 = 4.400 €, en la base del ahorro."
+  },
+  {
+    "clave": "fc2-m3-05",
     "leccion": "airdrops-y-recompensas",
+    "tipo": "recordar",
     "enunciado": "¿Por qué un airdrop va a la base general y no a la del ahorro?",
     "opciones": [
-      "Porque las criptomonedas gratuitas tienen una escala propia",
-      "Porque es una ganancia patrimonial que no deriva de una transmisión",
-      "Porque es un rendimiento del capital mobiliario en especie",
-      "Porque Hacienda lo considera siempre una actividad económica"
+      "Porque los tokens nuevos cambian mucho de precio",
+      "Porque quien lo recibe no ha transmitido nada",
+      "Porque quien los reparte suele estar fuera de España",
+      "Porque se ha recibido hace menos de un año"
     ],
     "correcta": 1,
-    "explicacion": "La consulta V0648-24 lo encaja en el artículo 37.1.l) de la Ley del IRPF: incorporación de bienes que no deriva de una transmisión. La base del ahorro solo recoge las ganancias que nacen de una transmisión, así que esta va a la base general."
+    "explicacion": "A la base del ahorro van las ganancias que nacen de transmitir algo, como una venta o un cambio. En un airdrop solo entra algo. La antigüedad y el lugar del proyecto no influyen."
   },
   {
-    "clave": "fc-m3-07",
+    "clave": "fc2-m3-06",
     "leccion": "airdrops-y-recompensas",
-    "enunciado": "Sara recibe un airdrop de 1.000 tokens que cotizan a 3 € el día de la entrega. Su tipo marginal en la base general es del 37 %. ¿Cuánto le cuesta el airdrop en impuestos?",
+    "tipo": "aplicar",
+    "enunciado": "Rosaura recibe un airdrop de 800 € y no lo vende. Su último euro de la base general paga un 37 %. ¿Cuánto le cuesta en su Renta?",
     "opciones": [
-      "3.000 €",
+      "152 €",
+      "168 €",
+      "296 €",
+      "0 €"
+    ],
+    "correcta": 2,
+    "explicacion": "Va a la base general: 800 × 0,37 = 296 €. Los 152 € y los 168 € salen de aplicar el 19 % y el 21 % de la base del ahorro, que no es la suya."
+  },
+  {
+    "clave": "fc2-m3-07",
+    "leccion": "airdrops-y-recompensas",
+    "tipo": "caso",
+    "enunciado": "Norberto recibió un airdrop de 1.500 € en abril. En diciembre lo vende todo por 200 € para «compensar» y no pagar por él. ¿Qué consigue?",
+    "opciones": [
+      "Una pérdida de 1.300 € en la base del ahorro; el airdrop tributa igual",
+      "Que el airdrop quede en 200 €, porque ha vendido el mismo año",
+      "Una pérdida de 1.300 € que se resta del airdrop, en la base general",
+      "Que no haya nada que declarar, porque no ha llegado a ganar dinero"
+    ],
+    "correcta": 0,
+    "explicacion": "Son dos cajas. El airdrop queda en la general por 1.500 €, y la pérdida, que nace de una venta, va a la del ahorro. Vender el mismo año no las une."
+  },
+  {
+    "clave": "fc2-m3-08",
+    "leccion": "airdrops-y-recompensas",
+    "tipo": "caso",
+    "enunciado": "Paloma pudo reclamar un airdrop en noviembre de 2025 y lo reclamó en febrero de 2026, con el precio muy cambiado. ¿Qué es lo más sensato?",
+    "opciones": [
+      "Declararlo en 2025, porque la ley dice que cuenta el primer día en que se ofrece",
+      "Elegir el precio más bajo de los dos, porque la ley lo permite cuando hay varias fechas",
+      "Esperar a venderlo, porque un airdrop que se reclama no tributa hasta ese momento",
+      "Contar el día en que lo reclamó, guardar los dos precios y consultar si es mucho dinero"
+    ],
+    "correcta": 3,
+    "explicacion": "Hacienda no ha aclarado qué pasa cuando el airdrop estaba disponible antes. El día de la reclamación es la lectura que más se parece a lo que contestó sobre el staking, y conviene poder explicar las dos fechas."
+  },
+  {
+    "clave": "fc2-m3-09",
+    "leccion": "defi-pools-y-tokens-envueltos",
+    "tipo": "aplicar",
+    "enunciado": "Quique pide prestados 8.000 USDC en un protocolo y los guarda. ¿Qué declara por haberlos recibido?",
+    "opciones": [
+      "Nada, porque tiene que devolverlos",
+      "Una ganancia de 8.000 USDC en la base general",
+      "Un rendimiento de 8.000 USDC en la base del ahorro",
+      "Nada, siempre que los devuelva antes de fin de año"
+    ],
+    "correcta": 0,
+    "explicacion": "Un préstamo no te hace más rico: entra dinero y nace una deuda igual. Eso no depende de que se devuelva antes o después del 31 de diciembre."
+  },
+  {
+    "clave": "fc2-m3-10",
+    "leccion": "defi-pools-y-tokens-envueltos",
+    "tipo": "aplicar",
+    "enunciado": "Mercedes compró un token por 300 €. El proyecto lo sustituye por otro, sin preguntarle, y el nuevo vale 1.050 € ese día. ¿Qué resultado apunta?",
+    "opciones": [
+      "Ninguno, porque no pidió el cambio",
+      "Una ganancia de 1.050 €",
+      "No se sabe: nadie lo ha resuelto",
+      "Una ganancia de 750 €"
+    ],
+    "correcta": 3,
+    "explicacion": "Cambiar un token por otro es una permuta, también cuando lo decide el proyecto: 1.050 − 300 = 750 €. Sí está resuelto: Hacienda lo ha contestado para un caso así."
+  },
+  {
+    "clave": "fc2-m3-11",
+    "leccion": "defi-pools-y-tokens-envueltos",
+    "tipo": "caso",
+    "enunciado": "Baltasar no declaró nada al entrar en una pool, porque decidió que entrar no era un cambio. Aportó monedas que le costaron 2.000 € y valían 3.500. Ahora retira 4.100 €. ¿Qué ganancia declara al salir?",
+    "opciones": [
+      "600 €, con el valor que tenían al entrar",
+      "2.100 €, con el coste de lo que compró",
+      "4.100 €, porque es todo lo que retira",
+      "1.500 €, la subida que tuvo antes de entrar"
+    ],
+    "correcta": 1,
+    "explicacion": "Si la entrada no fue un cambio, el coste sigue siendo el de compra: 4.100 − 2.000 = 2.100 €. Usar los 3.500 € al salir, sin haberlos declarado al entrar, borraría 1.500 € de ganancia."
+  },
+  {
+    "clave": "fc2-m3-12",
+    "leccion": "defi-pools-y-tokens-envueltos",
+    "tipo": "recordar",
+    "enunciado": "¿Cuál de estas cuestiones sobre DeFi ha contestado Hacienda?",
+    "opciones": [
+      "Que envolver una moneda para llevarla a otra red es un cambio",
+      "Que la pérdida impermanente se resta cada año que sigues dentro",
+      "Que los intereses que pagas no se restan de lo que cobras",
+      "Que entrar en una pool con dos monedas no cuenta como un cambio"
+    ],
+    "correcta": 2,
+    "explicacion": "Lo respondió al hablar de quien pide prestado y cobra por su garantía. Sobre envolver monedas, entrar en una pool o la pérdida impermanente no se ha pronunciado."
+  },
+  {
+    "clave": "fc2-m3-13",
+    "leccion": "mineria-y-actividad-economica",
+    "tipo": "aplicar",
+    "enunciado": "Maite paga un NFT con ether que compró por 450 € y que hoy vale 1.200 €. No se dedica a esto. ¿Qué pasa en su Renta?",
+    "opciones": [
+      "No pasa nada hasta que venda el NFT, y su coste será de 450 €",
+      "Gana 750 € por el ether, y el NFT entra con un coste de 1.200 €",
+      "Gana 1.200 € por el NFT, que va a la base general como un regalo",
+      "Gana 750 € por el NFT, que entra con un coste de 450 € en su hoja"
+    ],
+    "correcta": 1,
+    "explicacion": "Pagar con cripto es una permuta del ether: 1.200 − 450 = 750 €, en la base del ahorro. El NFT empieza con lo que valía lo entregado."
+  },
+  {
+    "clave": "fc2-m3-14",
+    "leccion": "mineria-y-actividad-economica",
+    "tipo": "caso",
+    "enunciado": "Noa dibuja personajes, los convierte en NFT y los vende cada semana. Este año ha ingresado 5.200 € y ha pagado 700 € por crearlos. ¿Cómo lo declara?",
+    "opciones": [
+      "Como una ganancia: 4.500 €, en la base del ahorro",
+      "Como una ganancia: 5.200 €, en la base del ahorro",
+      "Como una actividad: 5.200 €, en la base general",
+      "Como una actividad: 4.500 €, en la base general"
+    ],
+    "correcta": 3,
+    "explicacion": "Crea lo que vende y lo hace de forma habitual, así que es una actividad. Se declaran ingresos menos gastos necesarios: 5.200 − 700 = 4.500 €."
+  },
+  {
+    "clave": "fc2-m3-15",
+    "leccion": "mineria-y-actividad-economica",
+    "tipo": "caso",
+    "enunciado": "Un vecino que va a montar cinco máquinas de minado te dice que «la minería va a la base general, está escrito». ¿Qué le respondes?",
+    "opciones": [
+      "Que es lo habitual, pero en la Renta nadie lo ha confirmado por escrito",
+      "Que se equivoca: Hacienda la ha enviado a la base del ahorro, como el staking",
+      "Que tiene razón, y que además podrá recuperar el IVA de las máquinas",
+      "Que no tributa hasta que venda, porque así lo ha dicho Hacienda para todos"
+    ],
+    "correcta": 0,
+    "explicacion": "Se suele tratar como actividad, pero no hay consulta de IRPF que lo diga. La que habla de declarar al vender es de una empresa, y según Hacienda el IVA de las máquinas no se recupera."
+  },
+  {
+    "clave": "fc2-m3-16",
+    "leccion": "mineria-y-actividad-economica",
+    "tipo": "recordar",
+    "enunciado": "¿Qué convierte a alguien en titular de una actividad económica?",
+    "opciones": [
+      "Superar un número de operaciones al año",
+      "Ganar con las criptomonedas más que con su sueldo",
+      "Organizar medios para producir o vender algo",
+      "Dedicar a operar varias horas cada día"
+    ],
+    "correcta": 2,
+    "explicacion": "La ley mira si se organizan medios para producir o vender bienes o servicios. Ni el dinero ganado, ni las horas, ni el número de operaciones bastan."
+  },
+  {
+    "clave": "fc2-m3-17",
+    "leccion": "donaciones-y-herencias",
+    "tipo": "aplicar",
+    "enunciado": "Eladio compró ether por 2.000 € y se lo regala a su hijo cuando vale 5.000 €. No tiene más ganancias ese año. ¿Cuánto paga Eladio en su Renta?",
+    "opciones": [
+      "Nada",
+      "950 €",
       "570 €",
-      "1.110 €",
-      "Nada hasta que venda los tokens"
+      "380 €"
     ],
     "correcta": 2,
-    "explicacion": "El airdrop se valora a precio de mercado el día en que se recibe: 1.000 × 3 € = 3.000 € de ganancia en la base general (V0648-24). Al 37 % son 1.110 €. Los 570 € serían el 19 % de la base del ahorro, que no es su caja."
+    "explicacion": "Donar cuenta como transmitir: 5.000 − 2.000 = 3.000 €, y el 19 % son 570 €. Los 950 € salen de no restar lo que pagó. Su hijo presenta aparte el impuesto de donaciones."
   },
   {
-    "clave": "fc-m3-08",
-    "leccion": "airdrops-y-recompensas",
-    "enunciado": "Sara tributó por su airdrop con un valor de 3.000 €. Meses después vende todos los tokens por 1.200 €. ¿Qué resultado tiene esa venta?",
+    "clave": "fc2-m3-18",
+    "leccion": "donaciones-y-herencias",
+    "tipo": "caso",
+    "enunciado": "Estela tiene un token que compró por 9.000 € y vale 2.500 €. Quiere ayudar a su sobrino con ese dinero. ¿Qué cambia si vende el token y le da los euros, en lugar de regalarle el token?",
     "opciones": [
-      "Una pérdida de 1.800 € que rebaja lo que tributó por el airdrop",
-      "Una ganancia de 1.200 €, porque los tokens le salieron gratis",
-      "Ninguno: ya tributó al recibirlos",
-      "Una pérdida de 1.800 € en la base del ahorro"
-    ],
-    "correcta": 3,
-    "explicacion": "El valor de adquisición de los tokens es el que se integró en la base general (V5017-26): 3.000 €. Al vender por 1.200 € hay una pérdida de 1.800 €, que nace de una transmisión y va a la base del ahorro. No reduce lo ya pagado en la base general."
-  },
-  {
-    "clave": "fc-m3-09",
-    "leccion": "airdrops-y-recompensas",
-    "enunciado": "¿Sobre cuál de estas rentas NO hay consulta publicada de la Dirección General de Tributos?",
-    "opciones": [
-      "Las monedas recibidas tras un hard fork",
-      "Las monedas de una app por ver un anuncio diario",
-      "Las recompensas de «aprende y gana» de un exchange",
-      "Los airdrops"
-    ],
-    "correcta": 0,
-    "explicacion": "Los hard forks no tienen criterio publicado: el texto de la V0648-24 no habla de ellos. Los airdrops están en la V0648-24, las recompensas promocionales en la V1948-21 y las monedas de apps en la V5017-26."
-  },
-  {
-    "clave": "fc-m3-10",
-    "leccion": "mineria-y-actividad-economica",
-    "enunciado": "¿Qué ha dicho la Dirección General de Tributos sobre la calificación en el IRPF de las monedas que obtiene un minero?",
-    "opciones": [
-      "Que son rendimiento de actividad económica, en la consulta V3625-16",
-      "No se ha localizado ninguna consulta; tratarlo como actividad económica es una deducción",
-      "Que están exentas mientras no se vendan",
-      "Que son rendimiento del capital mobiliario, como el staking"
+      "Que al vender perderá el derecho a contar la pérdida",
+      "Que al vender podrá contar la pérdida, y al regalarlo no",
+      "Que su sobrino no tendrá que presentar ningún impuesto",
+      "Nada, porque la pérdida es la misma en los dos casos"
     ],
     "correcta": 1,
-    "explicacion": "Las consultas sobre minería tratan del IVA y del IAE. La calificación como actividad económica en el IRPF (artículo 27.1) se deduce de ellas y de la definición legal, pero no hay criterio publicado que lo diga."
+    "explicacion": "La ley no deja contar las pérdidas de una donación. Si vende, los 6.500 € van a su base del ahorro. Su sobrino recibe un regalo en los dos casos, así que tendrá que mirar su impuesto."
   },
   {
-    "clave": "fc-m3-11",
-    "leccion": "mineria-y-actividad-economica",
-    "enunciado": "Según las consultas V3625-16, V1748-18 y V1274-20, ¿cómo trata el IVA la minería de criptomonedas?",
-    "opciones": [
-      "No está sujeta, pero el IVA de los equipos sí se deduce",
-      "Está sujeta al tipo general",
-      "No está sujeta, y el IVA soportado no se puede deducir",
-      "Está sujeta y exenta, con derecho a deducir el IVA soportado"
-    ],
-    "correcta": 2,
-    "explicacion": "La DGT considera que no hay relación directa entre el servicio del minero y la contraprestación que recibe, así que la minería no está sujeta al IVA. Por eso mismo, el IVA pagado por equipos o electricidad no es deducible."
-  },
-  {
-    "clave": "fc-m3-12",
-    "leccion": "mineria-y-actividad-economica",
-    "enunciado": "Inés hace 800 operaciones al año con su propio dinero y gana 12.000 € netos entre ventas y permutas. No presta servicios a nadie. Según lo publicado, ¿cómo declara ese resultado?",
-    "opciones": [
-      "Como actividad económica, por superar el umbral de operaciones",
-      "Como ganancia en la base general, por ser habitual",
-      "Como rendimiento del capital mobiliario",
-      "Como ganancias patrimoniales en la base del ahorro"
-    ],
-    "correcta": 3,
-    "explicacion": "La DGT ha repetido que comprar y vender para uno mismo no es actividad económica en el IAE (V2012-21, V2843-21, V0213-23, V1543-25), y ninguna consulta fija un umbral de volumen o frecuencia en el IRPF. Sus 12.000 € son ganancias patrimoniales por transmisión: base del ahorro."
-  },
-  {
-    "clave": "fc-m3-13",
+    "clave": "fc2-m3-19",
     "leccion": "donaciones-y-herencias",
-    "enunciado": "Julián compró 1 BTC por 10.000 € y se lo regala a su hija cuando vale 60.000 €. ¿Qué declara Julián en su IRPF?",
+    "tipo": "aplicar",
+    "enunciado": "Gerardo compró bitcoin por 3.000 €. Al morir valía 28.000 €, y su hija lo hereda y lo vende por 31.000 €. ¿Qué ganancia declara ella en su Renta?",
     "opciones": [
-      "Una ganancia de 50.000 € en la base del ahorro",
-      "Una ganancia de 60.000 € en la base general",
-      "Nada, porque no ha cobrado ningún precio",
-      "Nada: en una donación solo tributa quien recibe"
-    ],
-    "correcta": 0,
-    "explicacion": "La donación es una transmisión lucrativa (artículo 34.1.a de la Ley del IRPF). El valor de transmisión es el del Impuesto sobre Sucesiones y Donaciones, sin exceder del de mercado (artículo 36): 60.000 − 10.000 = 50.000 € en la base del ahorro. Su hija paga aparte el impuesto de donaciones."
-  },
-  {
-    "clave": "fc-m3-14",
-    "leccion": "donaciones-y-herencias",
-    "enunciado": "Marta compró ETH por 40.000 € y los regala a su hermano cuando valen 25.000 €. ¿Qué puede hacer Marta con esos 15.000 € de pérdida?",
-    "opciones": [
-      "Compensarla con sus ganancias de la base del ahorro",
-      "Nada: no se computa",
-      "Compensarla solo hasta el 25 % de sus rendimientos",
-      "Trasladarla a su hermano, que la aprovechará al vender"
-    ],
-    "correcta": 1,
-    "explicacion": "El artículo 33.5.c) de la Ley del IRPF excluye las pérdidas debidas a transmisiones lucrativas entre vivos o a liberalidades. La pérdida no se computa, y su hermano adquiere por el valor del día de la donación, no por los 40.000 €."
-  },
-  {
-    "clave": "fc-m3-15",
-    "leccion": "donaciones-y-herencias",
-    "enunciado": "Nora hereda un bitcoin que su padre compró por 5.000 €. Lo declara en el Impuesto sobre Sucesiones y Donaciones por su valor de mercado, 30.000 €, y más tarde lo vende por 34.000 €. ¿Qué ganancia declara Nora en su IRPF?",
-    "opciones": [
+      "28.000 €",
       "25.000 €",
-      "34.000 €",
-      "4.000 €",
-      "29.000 €"
+      "31.000 €",
+      "3.000 €"
     ],
-    "correcta": 2,
-    "explicacion": "El valor de adquisición del heredero es el que resulta del Impuesto sobre Sucesiones y Donaciones, sin exceder del de mercado (artículo 36 de la Ley del IRPF): 30.000 €. Ganancia: 34.000 − 30.000 = 4.000 €. Los 25.000 € que acumuló su padre no tributan en el IRPF (artículo 33.3.b)."
+    "correcta": 3,
+    "explicacion": "Hereda con el valor del día del fallecimiento: 31.000 − 28.000 = 3.000 €. Los 25.000 € que subió en vida de Gerardo no tributan en la Renta de nadie."
+  },
+  {
+    "clave": "fc2-m3-20",
+    "leccion": "donaciones-y-herencias",
+    "tipo": "recordar",
+    "enunciado": "Recibes criptomonedas como regalo de un familiar. ¿Cuánto tiempo tienes, en general, para presentar tu impuesto?",
+    "opciones": [
+      "30 días hábiles desde el día siguiente",
+      "Seis meses desde que las recibes",
+      "Hasta que acabe la campaña de la Renta",
+      "Un mes desde el día en que las vendas"
+    ],
+    "correcta": 0,
+    "explicacion": "En una donación son 30 días hábiles. Los seis meses son el plazo de una herencia. Este impuesto no espera ni a la Renta ni a la venta."
   }
 ]

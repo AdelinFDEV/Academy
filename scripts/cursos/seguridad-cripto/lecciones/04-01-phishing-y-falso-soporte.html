@@ -1,13 +1,62 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>El phishing es la trampa más vieja de internet: un correo, un mensaje o una web que imita a una empresa de confianza para que entregues tus datos. En cripto tiene una versión especialmente dañina, el falso soporte, que se ofrece a «ayudarte» y acaba pidiéndote tus palabras. Todas se apoyan en la misma técnica, la ingeniería social, y se reconocen por las mismas señales.</p>
+  <p>El phishing es una copia de una web o de un mensaje de confianza, hecha para que entregues tus datos. El falso soporte es lo mismo con una persona al otro lado: alguien que se ofrece a ayudarte y acaba pidiéndote un código o tus palabras. Con una sola web clonada y un teléfono falso se robaron más de 20 millones de dólares. Aquí aprendes a leer una dirección web y un remitente antes de escribir nada.</p>
 </div>
 
-<h2>Cómo funciona el phishing</h2>
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "passphrase-y-herencia",
+  "enunciado": "Marta quiere que su hermano Dani pueda recuperar sus criptomonedas si a ella le pasa algo. ¿Qué deja preparado?",
+  "opciones": [
+    "Le manda hoy sus palabras por mensaje, para que las tenga él también",
+    "Sube una foto de sus palabras al álbum compartido de la familia",
+    "Deja unas instrucciones en papel y le dice a Dani dónde están",
+    "Nada: si a ella le pasa algo, la plataforma y la cartera avisan a la familia"
+  ],
+  "correcta": 2,
+  "explicacion": "Un plan de herencia no entrega las palabras hoy: deja escrito cómo llegar a ellas y avisa a una persona de confianza de que ese papel existe. Nadie avisa a la familia, y un mensaje o una foto son justo donde no deben estar."
+}
+</script></div>
 
-<p>El <a href="/glosario/phishing">phishing</a> te lleva a una copia casi perfecta de una web que conoces: tu exchange, tu wallet, una plataforma conocida. Llegas por un correo, un SMS, un anuncio en el buscador o un enlace en redes. Allí te piden que inicies sesión, que «verifiques» tu wallet o que conectes tu cartera. Lo que escribas, se lo quedan.</p>
+<h2>Marta recibe un correo de «su plataforma»</h2>
 
-<p>Funciona porque usa los resortes de la <a href="/glosario/ingenieria-social">ingeniería social</a>:</p>
+<p>Un martes por la tarde, Marta recibe un correo con el logotipo de la plataforma donde tiene sus 2.000 euros. Dice que han detectado un acceso extraño y que su cuenta se bloqueará en 24 horas si no la verifica. Debajo hay un botón azul: «Verificar ahora».</p>
+
+<p>El correo no tiene faltas, el logotipo es el bueno y el miedo es real. Eso es el <a href="/glosario/phishing">phishing</a>: un mensaje o una web que imitan a alguien de confianza para que escribas tus datos donde no debes. <strong>No ataca a la plataforma ni a tu cartera: te ataca a ti, y solo funciona si tú haces algo.</strong></p>
+
+<h2>Una web casi igual y un teléfono falso</h2>
+
+<p>Lo que sigue pasó de verdad. Lo cuenta la fiscalía federal de Carolina del Norte, en Estados Unidos, en la nota que publicó el día de la condena. La web imitada era la de Coinbase, una plataforma de ese país, cuya versión avanzada estaba en pro.coinbase.com. Los estafadores registraron coinbasepro.com: las mismas palabras, en otro orden.</p>
+
+<div class="prose-hitos">
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Junio de 2021</span>
+    <p>Chirag Tomar y sus cómplices ponen en marcha la web falsa, una copia de la auténtica. Quien escribe allí su usuario y su contraseña se los entrega a ellos.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Febrero de 2022</span>
+    <p>Un cliente de Carolina del Norte intenta entrar por la web falsa. La página le dice que su cuenta está bloqueada y le da un teléfono de «atención al cliente». Llama, y el falso empleado le saca su código de verificación. Le vacían más de 240.000 dólares.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">20 de diciembre de 2023</span>
+    <p>Tomar es detenido en el aeropuerto de Atlanta al entrar en Estados Unidos. En mayo de 2024 se declara culpable.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">17 de octubre de 2024</span>
+    <p>Un juez lo condena a 60 meses de prisión. La fiscalía cifra lo robado en más de 20 millones de dólares, a cientos de víctimas de varios países.</p>
+  </div>
+</div>
+
+<p>Fíjate en que la contraseña no bastó. La plataforma pedía además un código de un solo uso que llega al teléfono del cliente. Ese segundo paso se llama segundo factor, o <a href="/glosario/2fa">2FA</a>. Por eso hacía falta la llamada: a otras víctimas, según la misma nota, las convencieron de instalar un programa para manejar su ordenador a distancia.</p>
+
+<div class="prose-dato">
+  <span class="prose-dato-cifra">+1.400 %</span>
+  <span class="prose-dato-texto">Es lo que crecieron en 2025, frente a 2024, las estafas en las que alguien se hace pasar por una empresa o un organismo, según el informe de Chainalysis de enero de 2026. Es una estimación a partir de lo que se ve en la blockchain.</span>
+</div>
+
+<h2>Por qué funciona: cuatro resortes</h2>
+
+<p>Ni la web falsa ni la llamada necesitan saber informática. Usan <a href="/glosario/ingenieria-social">ingeniería social</a>, que es el arte de convencer a una persona para que haga algo contra su propio interés. Sus mensajes aprietan siempre alguno de estos cuatro botones.</p>
 
 <table class="prose-table">
   <thead>
@@ -15,50 +64,96 @@
   </thead>
   <tbody>
     <tr><td>Urgencia</td><td>«Tu cuenta se bloqueará en 24 horas si no verificas tus datos»</td></tr>
-    <tr><td>Autoridad</td><td>«Le escribe el equipo de seguridad de su exchange»</td></tr>
-    <tr><td>Miedo</td><td>«Hemos detectado un acceso sospechoso a tu wallet»</td></tr>
-    <tr><td>Codicia</td><td>«Reclama tu <a href="/glosario/airdrop">airdrop</a> antes de que se agote»</td></tr>
+    <tr><td>Autoridad</td><td>«Le escribe el equipo de seguridad de su plataforma»</td></tr>
+    <tr><td>Miedo</td><td>«Hemos detectado un acceso sospechoso a tu cartera»</td></tr>
+    <tr><td>Codicia</td><td>«Reclama tus monedas gratis antes de que se agoten»</td></tr>
   </tbody>
 </table>
 
-<h2>El falso soporte</h2>
+<p>El correo de Marta usa tres a la vez. La víctima de febrero de 2022 recibió dos seguidos: primero el miedo, con la cuenta «bloqueada», y después la autoridad, con un empleado amable que lo iba a arreglar.</p>
 
-<p>Es una de las trampas más dañinas para quien empieza. Tienes un problema, preguntas en un grupo, en una red social o en los comentarios de la cuenta oficial de una empresa, y enseguida alguien te escribe por privado ofreciéndose a ayudarte, con un nombre y una foto que parecen oficiales. Tarde o temprano te pide tus palabras, que instales un programa de «acceso remoto» o que conectes tu wallet a una web para «sincronizarla».</p>
+<h2>El falso soporte: el que te escribe primero</h2>
 
-<blockquote><strong>El soporte de verdad nunca te escribe primero por privado ni te pide tu seed phrase.</strong> Si necesitas ayuda, entra tú en la web oficial escribiendo la dirección o desde tus favoritos, y abre una consulta desde allí.</blockquote>
+<p>La otra versión no espera a que te equivoques de web. Preguntas una duda en un grupo, en una red social o en los comentarios de la cuenta oficial de una empresa. A los pocos minutos alguien te escribe por privado, con un nombre y una foto que parecen oficiales, y se ofrece a ayudarte.</p>
+
+<p>Tarde o temprano pide una de tres cosas: tus palabras de recuperación, que instales un programa o que «conectes tu cartera» a una web para «sincronizarla». Conectar la cartera es enseñarle a una web cuál es la tuya y dejar que te proponga operaciones, que tú apruebas o rechazas. Conectar no mueve nada; lo que apruebes después, sí. Lo verás despacio en la lección 4.3.</p>
+
+<blockquote><strong>El soporte de verdad no te escribe primero por privado, y no te pide ni tus palabras ni tus códigos.</strong></blockquote>
 
 <div data-bloque="clasificar"><script type="application/json">
 {
-  "titulo": "¿Estafa o legítimo?",
-  "instrucciones": "Clasifica cada mensaje.",
+  "titulo": "¿Estafa o puede ser legítimo?",
+  "instrucciones": "Lleva cada situación a su grupo.",
   "grupos": [
     { "id": "estafa", "nombre": "Estafa" },
     { "id": "legitimo", "nombre": "Puede ser legítimo" }
   ],
   "elementos": [
-    { "texto": "«Soy del soporte. Para recuperar tu cuenta, envíame tus 12 palabras»", "grupo": "estafa" },
-    { "texto": "Un correo con un enlace para «verificar tu wallet» antes de 24 horas", "grupo": "estafa" },
-    { "texto": "Abres tú la app oficial y ves un aviso de nuevas condiciones", "grupo": "legitimo" },
-    { "texto": "Alguien te escribe por privado tras preguntar en un grupo: «te ayudo, instala este programa»", "grupo": "estafa" },
-    { "texto": "Un anuncio en el buscador que lleva a una web con un nombre casi igual al de tu exchange", "grupo": "estafa" },
-    { "texto": "El exchange te pide confirmar en su app un inicio de sesión que acabas de hacer tú", "grupo": "legitimo" }
+    { "texto": "Preguntas una duda en un grupo y alguien te escribe por privado: «soy del soporte, instala este programa y te lo arreglo»", "grupo": "estafa", "explicacion": "Te escribe él primero y pide manejar tu aparato. El soporte real no hace ninguna de las dos cosas." },
+    { "texto": "Abres tú la aplicación de tu plataforma y ves un aviso de que han cambiado sus condiciones", "grupo": "legitimo", "explicacion": "Has entrado tú, por tu camino de siempre, y no te pide ningún dato." },
+    { "texto": "Una web te dice que tu cuenta está bloqueada y te da un teléfono al que llamar", "grupo": "estafa", "explicacion": "Es lo que le pasó a la víctima de 2022. El teléfono bueno se busca en la web a la que entras tú, no en la que te avisa." },
+    { "texto": "Acabas de entrar en tu cuenta y la plataforma te pide confirmarlo en su aplicación", "grupo": "legitimo", "explicacion": "Confirma algo que has hecho tú, en ese momento. Si no hubieras entrado tú, sería una alarma." },
+    { "texto": "Un empleado te llama y te pide que le leas el código que te acaba de llegar por SMS", "grupo": "estafa", "explicacion": "Ese código es tu segundo factor. Quien lo pide está intentando entrar en tu cuenta en ese mismo instante." }
   ]
 }
 </script></div>
 
-<h2>Las defensas que funcionan</h2>
+<h2>Qué mirar en una dirección y en un remitente</h2>
+
+<p>Una dirección web se lee al revés de como se escribe. Sin contar las dos de «https://», busca la primera barra inclinada y mira lo que hay justo antes: el nombre y su terminación, como «ejemplo.com». Eso es el dominio, y dice de quién es la página. Lo que va delante, separado por puntos, lo pone el dueño a su gusto.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Lo que ves</th><th>El dominio</th><th>¿Es de ejemplo.com?</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>pro.ejemplo.com/entrar</td><td>ejemplo.com</td><td>Sí: «pro» es una sección suya</td></tr>
+    <tr><td>ejemplopro.com/entrar</td><td>ejemplopro.com</td><td>No: es otro dominio</td></tr>
+    <tr><td>ejemplo.com.cuenta-segura.net/entrar</td><td>cuenta-segura.net</td><td>No: «ejemplo.com» va de adorno</td></tr>
+    <tr><td>ejernplo.com/entrar</td><td>ejernplo.com</td><td>No: «rn» imita a la «m»</td></tr>
+  </tbody>
+</table>
+
+<p>La segunda fila es el truco del caso real. Con un correo se hace lo mismo: no mires el nombre que aparece, que cualquiera puede escribir, sino lo que va detrás de la arroba. Y el candado junto a la dirección solo dice que la conexión va cifrada, no de quién es la web: las páginas falsas también lo llevan.</p>
 
 <ol class="prose-pasos">
-  <li><strong>Guarda en favoritos las webs de tu exchange y tu wallet</strong> y entra siempre desde ahí. No desde enlaces de correos, mensajes ni anuncios.</li>
-  <li><strong>Comprueba la dirección de la web</strong> letra a letra antes de escribir nada: los estafadores usan nombres casi iguales.</li>
-  <li><strong>Activa el código antiphishing</strong> si tu exchange lo ofrece: una palabra tuya que aparece en sus correos reales. Si un correo no la lleva, es falso.</li>
-  <li><strong>Ante cualquier urgencia, para.</strong> Nada legítimo se pierde por esperar diez minutos y comprobar por otro canal.</li>
+  <li><strong>Guarda en favoritos</strong> la web de tu plataforma y entra siempre desde ahí, nunca desde el enlace de un correo, un mensaje o un anuncio.</li>
+  <li><strong>Lee el dominio</strong> antes de escribir un solo dato.</li>
+  <li><strong>Activa el código antiphishing</strong> si tu plataforma lo ofrece: una palabra elegida por ti que aparece en sus correos de verdad.</li>
+  <li><strong>Ante una urgencia, para diez minutos</strong> y entra tú por tu camino de siempre. Si el problema existe, lo verás allí.</li>
 </ol>
 
-<div class="prose-callout prose-callout--info">
-  <div class="prose-callout-body">Si tienes dudas sobre un mensaje, en España puedes llamar gratis a la Línea de Ayuda en Ciberseguridad de INCIBE, el 017.</div>
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> pedir ayuda por el canal que te da el propio mensaje. El teléfono, el botón y el «chat de soporte» de un aviso falso llevan al estafador. A la víctima de 2022 esa llamada le costó más de 240.000 dólares. Si dudas de un mensaje, en España puedes llamar gratis al 017, la línea de ayuda del Instituto Nacional de Ciberseguridad.</div>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "El botón del correo de Marta lleva a «seguridad.ejemplo.com.verificar-acceso.net/login». Su plataforma es ejemplo.com. ¿De quién es esa página?",
+  "opciones": [
+    "De quien haya registrado verificar-acceso.net",
+    "De su plataforma, porque la dirección contiene ejemplo.com",
+    "De su plataforma, en su sección de seguridad",
+    "No se puede saber hasta abrirla y ver si lleva candado"
+  ],
+  "correcta": 0,
+  "explicacion": "Manda lo que hay justo antes de la primera barra: verificar-acceso.net. Todo lo que va delante lo escribe el dueño de ese dominio como quiere, y el candado no dice de quién es una web."
+}
+</script></div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: lee el dominio antes que el mensaje</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> tu correo. No hace falta tener criptomonedas: sirve un mensaje de tu banco, de una tienda o de tu compañía de la luz.</p>
+<ol class="prose-pasos">
+  <li><strong>Abre un mensaje reciente</strong> de una empresa de la que seas cliente. No pulses nada.</li>
+  <li><strong>Mira el remitente completo.</strong> Toca el nombre para ver la dirección entera y di en voz alta lo que va detrás de la arroba.</li>
+  <li><strong>Descubre adónde lleva el botón</strong> sin pulsarlo: en el ordenador, deja el ratón encima; en el móvil, mantén el dedo hasta que aparezca la dirección.</li>
+  <li><strong>Busca la primera barra</strong> de esa dirección y lee el dominio que hay justo antes.</li>
+  <li><strong>Compáralo</strong> con el dominio de la web que tú usas para entrar en esa empresa.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> la costumbre de mirar de dónde viene un mensaje y adónde lleva antes de leer lo que dice. Ha salido bien si puedes decir los dos dominios, el del remitente y el del botón. A veces el del botón es el de una empresa de envío de correos y no coincide: razón de más para entrar siempre desde tus favoritos.</p>
 </div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> el phishing imita webs y mensajes de confianza, y el falso soporte se ofrece a ayudarte para pedirte tus palabras. Se reconocen por la urgencia, la autoridad, el miedo o la codicia. Entra siempre desde tus favoritos, y recuerda: el soporte real nunca te escribe primero ni te pide tu seed phrase.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> el phishing copia webs y mensajes, y el falso soporte se ofrece a ayudarte para pedirte un código o tus palabras. Una web con las mismas palabras en otro orden robó más de 20 millones de dólares. Lee el dominio, entra desde tus favoritos y no pidas ayuda por el canal que te da el propio aviso.</div>
 </div>

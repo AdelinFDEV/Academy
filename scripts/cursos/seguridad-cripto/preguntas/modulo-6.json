@@ -1,0 +1,282 @@
+[
+  {
+    "clave": "sc2-m6-01",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "caso",
+    "enunciado": "Sergio ve en su cartera del móvil una salida de 80 euros que no ha hecho. Le quedan 600. Tiene una tableta que nunca ha usado para criptomonedas. ¿Qué hace primero?",
+    "opciones": [
+      "Crea en la tableta una cartera nueva y envía allí los 600 euros",
+      "Cuenta lo ocurrido en sus redes para que alguien le diga qué hacer",
+      "Va a la comisaría a denunciar antes de tocar nada en su cartera",
+      "Borra la aplicación del móvil y la instala otra vez desde cero"
+    ],
+    "correcta": 0,
+    "explicacion": "Lo que ha salido no vuelve; lo que queda, sí se puede salvar. En la tableta crea la nueva, recupera la antigua solo para vaciarla y pasa los 600 euros. La denuncia es necesaria, pero mientras tanto siguen al alcance del ladrón."
+  },
+  {
+    "clave": "sc2-m6-02",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "recordar",
+    "enunciado": "¿Qué es un «dispositivo limpio» cuando te han robado o crees que han visto tus claves?",
+    "opciones": [
+      "El aparato afectado, después de reiniciarlo y actualizarlo",
+      "Cualquier ordenador que tenga contraseña de acceso",
+      "Un aparato que no ha tenido relación con lo ocurrido",
+      "Un móvil en el que la cartera está cerrada con huella"
+    ],
+    "correcta": 2,
+    "explicacion": "Es un aparato en el que no abriste el enlace, no instalaste la aplicación sospechosa ni escribiste tus palabras. Reiniciar o actualizar el aparato afectado no demuestra que haya dejado de estar vigilado."
+  },
+  {
+    "clave": "sc2-m6-03",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "aplicar",
+    "enunciado": "Nuria solo tiene un móvil, y es donde instaló la aplicación que le ha vaciado parte de la cartera. Piensa crear ahí mismo la cartera nueva. ¿Qué riesgo corre?",
+    "opciones": [
+      "La cartera nueva tendría la misma dirección que la antigua",
+      "Quien vigila ese móvil vería también las palabras nuevas",
+      "La aplicación no deja tener dos carteras en un mismo aparato",
+      "El envío entre sus dos carteras se quedaría sin confirmar"
+    ],
+    "correcta": 1,
+    "explicacion": "Si el problema está en el aparato, todo lo que se escriba en él queda a la vista. Una cartera nueva creada ahí nace ya comprometida. Hace falta un aparato que no haya tenido que ver con lo ocurrido."
+  },
+  {
+    "clave": "sc2-m6-04",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "aplicar",
+    "enunciado": "Iván escribió sus palabras en una web falsa. Para protegerse, recupera su cartera en otro teléfono con esas mismas palabras y borra la del primero. ¿Cómo queda?",
+    "opciones": [
+      "Protegido, porque el segundo teléfono está limpio",
+      "Protegido, porque la cartera ya no está en el primero",
+      "Expuesto solo hasta que pasen las primeras 24 horas",
+      "Igual de expuesto: el ladrón conserva esas palabras"
+    ],
+    "correcta": 3,
+    "explicacion": "Las palabras son la cartera. Quien las tiene puede moverla desde cualquier aparato, esté donde esté la aplicación. La única salida es una cartera con palabras nuevas, y pasar a ella lo que quede."
+  },
+  {
+    "clave": "sc2-m6-05",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "recordar",
+    "enunciado": "¿Dónde encuentras el identificador de una transacción que quieres aportar como prueba?",
+    "opciones": [
+      "En los ajustes de seguridad de la aplicación, junto al segundo factor",
+      "Al tocar ese movimiento en el historial de la cartera o la plataforma",
+      "En la pantalla de recibir, justo debajo de tu propia dirección",
+      "En el correo de bienvenida que te envió la plataforma al registrarte"
+    ],
+    "correcta": 1,
+    "explicacion": "Cada envío tiene su propio código, largo y distinto de los demás. Aparece en el detalle del movimiento, con nombres como «ID de transacción», «hash» o «TxID»."
+  },
+  {
+    "clave": "sc2-m6-06",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "recordar",
+    "enunciado": "¿Para qué sirve el identificador de una transacción cuando denuncias un robo?",
+    "opciones": [
+      "Para que cualquiera compruebe ese envío en un explorador de bloques",
+      "Para que la plataforma anule el envío si lo reclamas a tiempo",
+      "Para recuperar la cartera aunque hayas perdido las palabras",
+      "Para entrar en la cartera de la persona que recibió el dinero"
+    ],
+    "correcta": 0,
+    "explicacion": "El identificador señala un envío concreto en el registro público: cuánto, cuándo, desde dónde y hacia dónde. Es una prueba que se puede comprobar. No anula nada ni da acceso a ninguna cartera."
+  },
+  {
+    "clave": "sc2-m6-07",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "caso",
+    "enunciado": "Clara recibe un correo de su plataforma: «Has cambiado tu contraseña». Ella no ha cambiado nada. Tiene a mano un portátil que no usa para esto. ¿Qué hace, y en qué orden?",
+    "opciones": [
+      "Pulsa el enlace de ese correo, entra en su cuenta y comprueba desde allí qué ha pasado",
+      "Responde a ese mismo correo explicando que no ha sido ella y pide que anulen el cambio",
+      "Cambia la contraseña del correo, luego la de la cuenta, y pide el bloqueo al soporte oficial",
+      "Crea una cartera nueva en el portátil y espera a ver si sale dinero de la plataforma"
+    ],
+    "correcta": 2,
+    "explicacion": "Alguien ha entrado en su cuenta. Primero se cierra el correo, porque con él se cambian las demás contraseñas; después la cuenta, y el bloqueo se pide por la aplicación o la web oficial. Ni el enlace ni la respuesta al correo son un canal seguro."
+  },
+  {
+    "clave": "sc2-m6-08",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "aplicar",
+    "enunciado": "Tras un robo, Rita cambia la contraseña de su plataforma y deja la del correo para mañana. ¿Qué riesgo corre esta noche?",
+    "opciones": [
+      "Que el ladrón lea en el correo sus palabras",
+      "Que la plataforma tarde un día en aplicar el cambio",
+      "Que la policía no admita la denuncia",
+      "Que el ladrón vuelva a cambiarla desde el correo"
+    ],
+    "correcta": 3,
+    "explicacion": "Casi todas las cuentas dejan restablecer la contraseña con un mensaje al correo. Si el ladrón sigue dentro de tu correo, volverá a entrar en la plataforma aunque le cambies la clave."
+  },
+  {
+    "clave": "sc2-m6-09",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "caso",
+    "enunciado": "Tu móvil se queda sin línea y tu operadora confirma que alguien ha pedido un duplicado de tu SIM. Ya lo ha bloqueado. ¿Qué haces a continuación?",
+    "opciones": [
+      "Cambiar la contraseña de tu correo",
+      "Esperar una semana, por si lo intentan otra vez",
+      "Pedir un SMS para comprobar que funciona",
+      "Cambiar de operadora y dejar las cuentas igual"
+    ],
+    "correcta": 0,
+    "explicacion": "Mientras tuvo tu número pudo entrar en cuentas que se recuperan por SMS. Se empieza por el correo, que abre las demás, y después la plataforma."
+  },
+  {
+    "clave": "sc2-m6-10",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "caso",
+    "enunciado": "Elena envió 1.200 euros por transferencia bancaria a una «plataforma de inversión» que ha dejado de contestar. No tiene cartera propia. Según la lección, ¿qué va primero en su caso?",
+    "opciones": [
+      "Crear una cartera nueva en un aparato que no haya usado nunca",
+      "Enviar el pago que le piden para desbloquear la retirada",
+      "Llamar a su banco para intentar anular el pago",
+      "Retirar los permisos que haya firmado en su cartera"
+    ],
+    "correcta": 2,
+    "explicacion": "El dinero salió de su banco, así que la primera llamada es al banco, por si aún puede anular o reclamar el pago. Su justificante es además lo que pide la Policía Nacional. Un pago más para «desbloquear» solo aumenta la pérdida."
+  },
+  {
+    "clave": "sc2-m6-11",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "aplicar",
+    "enunciado": "Dani conectó su cartera a una web que no conocía y firmó un permiso. Aún no ha salido nada y dentro tiene 300 euros en un token. ¿Qué va primero?",
+    "opciones": [
+      "Cambiar la contraseña de su correo y esperar un día",
+      "Retirar ese permiso, o sacar de ahí lo que queda",
+      "Borrar del móvil la aplicación de la cartera",
+      "Apagar los datos del móvil hasta el día siguiente"
+    ],
+    "correcta": 1,
+    "explicacion": "El permiso sigue vivo en la blockchain aunque borres la aplicación o apagues el móvil: quien lo tiene puede usarlo cuando quiera. Hay que retirarlo, como se vio en el módulo 4, o dejar la cartera vacía antes de que lo use."
+  },
+  {
+    "clave": "sc2-m6-12",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "recordar",
+    "enunciado": "En España, ¿ante quién se presenta la denuncia por un robo o una estafa con criptomonedas?",
+    "opciones": [
+      "Ante el INCIBE, llamando al 017, que la tramita por ti",
+      "Ante la CNMV, que se encarga de devolver lo perdido",
+      "Ante el soporte de tu plataforma, que avisa al juzgado",
+      "Ante la Policía Nacional o ante la Guardia Civil"
+    ],
+    "correcta": 3,
+    "explicacion": "La denuncia se pone ante la policía, en persona o por internet. El 017 orienta, la CNMV recibe avisos sobre empresas sin autorizar y la plataforma puede bloquear tu cuenta, pero ninguna de las tres recoge tu denuncia."
+  },
+  {
+    "clave": "sc2-m6-13",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "recordar",
+    "enunciado": "¿Qué es el 017?",
+    "opciones": [
+      "La línea del INCIBE que orienta gratis en ciberseguridad",
+      "El teléfono de la Policía Nacional para denunciar una estafa",
+      "Un servicio de pago que rastrea envíos de criptomonedas",
+      "El número de la CNMV para reclamar una inversión perdida"
+    ],
+    "correcta": 0,
+    "explicacion": "Es la Línea de Ayuda en Ciberseguridad del Instituto Nacional de Ciberseguridad: gratuita, confidencial y abierta de 8 de la mañana a 11 de la noche todos los días del año. Orienta; la denuncia se pone ante la policía."
+  },
+  {
+    "clave": "sc2-m6-14",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "aplicar",
+    "enunciado": "Marcos quiere denunciar por internet, ante la Guardia Civil, una estafa cometida por medios informáticos. Según explica su web oficial, ¿qué necesita?",
+    "opciones": [
+      "Solo su nombre y un correo; la firma se pide más adelante",
+      "Un informe del INCIBE que confirme que ha habido una estafa",
+      "Una firma electrónica; después no tiene que ratificarla en persona",
+      "Un abogado, que es quien puede presentar ese formulario"
+    ],
+    "correcta": 2,
+    "explicacion": "La Guardia Civil indica que el trámite se hace entero por internet, con firma electrónica, y que no hay que ratificarlo después en sus dependencias. Quien no tiene firma electrónica puede ir a cualquier puesto."
+  },
+  {
+    "clave": "sc2-m6-15",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "aplicar",
+    "enunciado": "Elena va a denunciar ante la Policía Nacional una estafa por internet que pagó desde su cuenta bancaria. ¿Qué documento le piden, además de identificarse?",
+    "opciones": [
+      "Un informe de un experto en rastreo de criptomonedas",
+      "El certificado del banco, o un papel con los cargos",
+      "Las palabras de la cartera a la que envió el dinero",
+      "Una carta de la CNMV que confirme que hubo fraude"
+    ],
+    "correcta": 1,
+    "explicacion": "La Policía Nacional indica que, en las estafas por medios telemáticos, hay que aportar el certificado de la entidad bancaria o un documento donde consten los cargos. Las palabras de una cartera no se entregan a nadie."
+  },
+  {
+    "clave": "sc2-m6-16",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "caso",
+    "enunciado": "Julia perdió 500 euros en una estafa. Un «abogado» que la ha encontrado en un foro le ofrece cobrar solo si los recupera, pero necesita que le mande antes las palabras de su cartera. ¿Qué hace?",
+    "opciones": [
+      "Se las manda: no le cobra nada por adelantado",
+      "Le pide antes una copia de su título de abogado",
+      "Le manda solo la mitad de las palabras",
+      "No se las manda ni le contesta: es otra estafa"
+    ],
+    "correcta": 3,
+    "explicacion": "Esta vez no pide dinero, pero pide algo peor. Para rastrear un envío basta su identificador, que es público; las palabras no se dan nunca."
+  },
+  {
+    "clave": "sc2-m6-17",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "recordar",
+    "enunciado": "Según su guía sobre estafas y fraudes, ¿qué hace la CNMV con quienes han perdido dinero en una inversión falsa?",
+    "opciones": [
+      "Nunca les contacta para recuperar pérdidas",
+      "Les llama cuando consigue localizar el dinero",
+      "Cobra una tasa solo si llega a recuperar algo",
+      "Les escribe un correo con el logotipo oficial"
+    ],
+    "correcta": 0,
+    "explicacion": "La CNMV avisa de que nunca contacta directamente con los afectados ni autoriza que se use su nombre para recuperar pérdidas. Un mensaje así, por muy oficial que parezca, es de un estafador."
+  },
+  {
+    "clave": "sc2-m6-18",
+    "leccion": "si-algo-sale-mal",
+    "tipo": "aplicar",
+    "enunciado": "Andrés ha denunciado el robo de 700 euros de su cartera. ¿Qué puede esperar de esa denuncia?",
+    "opciones": [
+      "Que su plataforma le devuelva el importe en unas semanas",
+      "Que el envío se anule en la blockchain al identificarlo",
+      "Que conste y se pueda investigar, sin garantía de recuperarlo",
+      "Que su banco le adelante la cantidad mientras se resuelve"
+    ],
+    "correcta": 2,
+    "explicacion": "Un envío confirmado no se anula, con denuncia o sin ella. Denunciar sirve para que quede constancia, para que se pueda investigar y para avisar a otros. Recuperar el dinero es posible a veces, pero nadie lo garantiza."
+  },
+  {
+    "clave": "sc2-m6-19",
+    "leccion": "tu-plan-de-seguridad",
+    "tipo": "caso",
+    "enunciado": "Pablo relee su plan de seguridad y encuentra esta línea: «La copia de mis palabras está en la caja del armario». ¿Qué hace con ella?",
+    "opciones": [
+      "La deja, porque no ha escrito las palabras mismas",
+      "La borra: el escondite es un secreto y va en papel",
+      "La cambia por las dos primeras palabras, como pista",
+      "La deja, y le pone una contraseña al PDF del plan"
+    ],
+    "correcta": 1,
+    "explicacion": "El plan lleva decisiones y reglas, nunca secretos. Dónde está guardada una copia es un secreto, igual que las palabras o una parte de ellas. Eso se queda en papel, en su hoja de herencia y solo como pista."
+  },
+  {
+    "clave": "sc2-m6-20",
+    "leccion": "tu-plan-de-seguridad",
+    "tipo": "aplicar",
+    "enunciado": "Sara escribió su plan hace un año. Desde entonces ha cambiado de móvil y de plataforma, y ha pasado parte de sus monedas a una cartera en frío. ¿Qué hace con el plan?",
+    "opciones": [
+      "Lo deja igual: un plan sirve porque no se cambia",
+      "Lo borra y escribe solo la parte de la primera hora",
+      "Le añade sus contraseñas nuevas para no perderlas",
+      "Lo relee y corrige las partes que ya no son verdad"
+    ],
+    "correcta": 3,
+    "explicacion": "Un plan que no se relee describe a alguien que ya no eres. Se revisa cada pocos meses y cada vez que cambias de aparato o de plataforma. Y nunca lleva contraseñas: eso es un secreto."
+  }
+]

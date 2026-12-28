@@ -1,0 +1,184 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>El 18 de abril de 2026, un solo mensaje falso sacó de un puente unos 290 millones de dólares. Dos días después no podía retirar su ether gente que nunca había usado ese puente. Aquí ves qué es una red, por qué dos monedas con el mismo nombre pueden no ser la misma y cómo viajó aquel fallo de un sitio a otro. Con eso escribes la parte 2 de tu lista: tus reglas al firmar.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "wallet-firmas-y-aprobaciones",
+  "enunciado": "Elsa cambió 400 USDC con un permiso por el importe exacto. Hoy guarda 1.000 USDC en la wallet y aquel contrato acaba de ser atacado. ¿Cuánto puede llevarse el atacante con ese permiso?",
+  "opciones": [
+    "Los 1.000, porque un permiso alcanza a todo lo que haya de esa moneda",
+    "Nada, porque el cambio ya gastó los 400 autorizados",
+    "Otros 400, porque el tope se renueva después de cada operación",
+    "Los 1.000, salvo que haya desconectado antes la wallet"
+  ],
+  "correcta": 1,
+  "explicacion": "Un permiso por el importe exacto se agota al usarse. Con uno ilimitado, los 1.000 sí estarían en peligro. Desconectar no cambia nada: los permisos siguen en vigor."
+}
+</script></div>
+
+<h2>Elsa no ha usado un puente en su vida</h2>
+
+<p>Elsa es inventada; lo que le pasa, no. El 20 de abril de 2026 quiere retirar el ether que tenía depositado en Aave, un protocolo de préstamos que aquí sale como ejemplo, no como consejo. No ha pedido nada prestado y no ha firmado nada raro. La página le dice que ahora mismo no queda ether disponible.</p>
+
+<p><strong>El fallo no está en Aave ni en su wallet: está en un puente que Elsa no sabe ni que existe.</strong> Para entender cómo le ha llegado hacen falta dos piezas: qué es una red y qué es una copia.</p>
+
+<h2>Cada red, su peaje</h2>
+
+<p>Una <a href="/glosario/blockchain">blockchain</a> es una red con su propio registro, y apuntar algo en él cuesta una comisión, el <a href="/glosario/gas">gas</a>. Depende del trabajo que da la operación y de cuánta gente quiere pasar a la vez, no del dinero que mueves.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>En la red Ethereum</th><th>Trabajo</th><th>Coste a 28-12-2026</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Enviar ether</td><td>21.000 unidades</td><td>Menos de un céntimo de dólar</td></tr>
+    <tr><td>Cambiar una moneda por otra</td><td>Unas 150.000 unidades</td><td>Unos 2 céntimos</td></tr>
+  </tbody>
+</table>
+
+<p>En momentos de tensión, la misma operación ha llegado a costar decenas de dólares, y suele ser justo cuando quieres salir. En este curso contamos 6 dólares por entrar y salir, con lo que cobra la plataforma: son el 6 % de 100 dólares y el 0,6 % de 1.000.</p>
+
+<p>Por eso existen redes más baratas que se apoyan en Ethereum, las de <a href="/glosario/capa-2">segunda capa</a>. Arbitrum es una, y es donde está Almenara. A cambio dependen de un operador que ordena las operaciones. Dos cosas prácticas: por norma general, la comisión se paga en la moneda propia de la red, así que hace falta tener un poco. Y si envías a una red equivocada, puedes perder el envío entero: prueba antes con una cantidad pequeña.</p>
+
+<h2>El mismo nombre, dos monedas</h2>
+
+<p>Una moneda vive en una red. Para tenerla en otra hay dos caminos, y en Arbitrum conviven los dos con el dólar digital USDC:</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">USDC</p>
+    <p class="prose-vs-sub">Nativa: la emite Circle allí</p>
+    <ul>
+      <li data-tono="favor">Detrás está su emisor, sin puente de por medio</li>
+      <li data-tono="favor">Para cambiar de red se destruye en una y se crea en la otra</li>
+      <li data-tono="contra">Sigue teniendo el riesgo de Circle</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">USDC.e</p>
+    <p class="prose-vs-sub">Copia: la crea un puente</p>
+    <ul>
+      <li data-tono="favor">Vale lo mismo mientras el original siga guardado</li>
+      <li data-tono="contra">Suma el riesgo del puente al de Circle</li>
+      <li data-tono="contra">Circle no la emite</li>
+    </ul>
+  </div>
+</div>
+
+<p>Un puente, o <a href="/glosario/bridge">bridge</a>, del segundo tipo funciona como un guardarropa. Dejas el abrigo, que queda en una caja en la red de origen, y te dan un resguardo en la de destino. El resguardo vale porque el abrigo está. Todos los abrigos de todo el mundo están en la misma caja, y alguien decide cuándo se abre.</p>
+
+<h2>Kelp, abril de 2026: la caja se abre sola</h2>
+
+<p>Kelp es un servicio que recibe ether, lo pone a trabajar y da a cambio un recibo, el rsETH. Los originales estaban en Ethereum. En otras redes circulaban copias, respaldadas por una caja. Esto es lo que cuentan los informes publicados en el foro de Aave:</p>
+
+<div class="prose-hitos">
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">18 de abril, 17:35 UTC</span>
+    <p>A la caja llega un mensaje: en otra red se han destruido 116.500 copias, libera los originales. Es falso. Un único verificador lo da por bueno y la caja pasa de 116.723 a 223 rsETH.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Después del robo</span>
+    <p>El atacante deja 89.567 de esos rsETH en Aave como garantía y se lleva prestados más de 82.000 ether. Un segundo mensaje falso, por 40.000 más, no llega a cobrarse: Kelp ya había bloqueado la dirección.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">18 de abril, 19:00 UTC</span>
+    <p>Aave empieza a congelar el rsETH en todas sus redes. El préstamo ya está hecho, y nadie va a devolverlo.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">20 de abril</span>
+    <p>Todo el ether depositado en Aave en Ethereum y en otras cuatro redes está prestado. Quien quiera retirarlo tiene que esperar. Es el día de Elsa.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">26 de mayo</span>
+    <p>El respaldo del rsETH queda repuesto del todo, con aportaciones de Aave y de otros protocolos.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">17 de diciembre</span>
+    <p>Aave propone tapar con su propio dinero la mayor parte del agujero que le quedó en Ethereum: 52.964 ether. El de Arbitrum espera a un juzgado de Nueva York.</p>
+  </div>
+</div>
+
+<div class="prose-dato">
+  <span class="prose-dato-cifra">26 de cada 100</span>
+  <span class="prose-dato-texto">Las copias de rsETH que seguían respaldadas el 20 de abril: 40.373 originales para 152.577 copias. Si la pérdida se hubiera quedado solo en las copias, 1.000 euros en ellas habrían valido unos 265.</span>
+</div>
+
+<p>Esta vez el respaldo volvió. El informe de diciembre avisa de que fue una decisión voluntaria y que nadie debe contar con que se repita. Y aquella caja se abría con un solo verificador: <strong>el programa de Aave no falló en ningún momento, y aun así le dejaron la deuda.</strong></p>
+
+<h2>Lo que se podía haber mirado</h2>
+
+<ol class="prose-pasos">
+  <li><strong>Qué garantías acepta el protocolo.</strong> Sale en su propia página, en la lista de monedas. Aave aceptaba rsETH, y quien solo depositaba ether cargaba también con ese riesgo.</li>
+  <li><strong>Si tu moneda es nativa o copia.</strong> Lo dice la documentación de la red o del emisor. Una terminación como «.e» es una pista.</li>
+  <li><strong>Cuántos deciden que la caja se abra.</strong> Aquí, uno. Es un dato técnico, y a un particular le cuesta encontrarlo.</li>
+</ol>
+
+<p>Casi nadie habría visto lo del verificador a tiempo. Lo que sí estaba en su mano era no tener en un solo protocolo más de lo que podía perder o dejar parado. En este curso, depender de un puente es una señal que pide explicación.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> pensar «yo no uso puentes, a mí no me afecta». Si el protocolo donde depositas acepta copias como garantía, el puente también es tuyo. A quien tenía ether en Aave le costó no poder sacarlo cuando quiso. El informe de aquel día calculaba dos escenarios de pérdidas y no podía decirle cuál le tocaría.</div>
+</div>
+
+<div data-bloque="ordenar"><script type="application/json">
+{
+  "titulo": "Cómo llegó el fallo hasta Elsa",
+  "instrucciones": "Ordena la cadena, de la causa a la consecuencia.",
+  "pasos": [
+    "El único verificador acepta un mensaje falso",
+    "La caja del puente libera rsETH que no debía salir",
+    "El atacante deja ese rsETH en Aave como garantía",
+    "Pide prestado ether y no piensa devolverlo",
+    "No queda ether libre para quien quiere retirar el suyo"
+  ]
+}
+</script></div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: escribe tus reglas al firmar</h2>
+<p><strong>Tu lista, parte 2 de 7.</strong> <strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> lo que has visto en las tres lecciones. Vale igual si no tienes wallet.</p>
+<ol class="prose-pasos">
+  <li><strong>Cómo llegas a la página.</strong> Marina no se fía del enlace de su compañero. Busca la dirección en la documentación del protocolo y en otra fuente a la que llega por su cuenta, como una web de datos. Coinciden: el enlace era bueno. Escribe qué harás tú, siempre.</li>
+  <li><strong>Qué permiso das.</strong> Decide qué cantidad pones y qué dos ventanas no firmarás nunca.</li>
+  <li><strong>Cuándo lo retiras.</strong> Ponle un momento concreto: al salir del protocolo y un día fijo al mes, por ejemplo.</li>
+  <li><strong>Pásales la prueba.</strong> Cada regla nombra un gesto, se puede cumplir con prisa y no lleva ningún «salvo que».</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> tres reglas que valen para cualquier protocolo. Están bien si otra persona, leyéndolas, haría lo mismo que tú. No escribas en ellas claves, palabras ni direcciones de tu wallet. Y tienen un límite: te protegen de una página falsa o de un permiso de más, no de un fallo como el de Kelp.</p>
+</div>
+
+<div data-bloque="cuaderno"><script type="application/json">
+{
+  "clave": "mis-reglas-al-firmar",
+  "titulo": "¿Cómo llego a la página de un protocolo, qué permiso doy y cuándo lo retiro?",
+  "uso": "Es la parte 2 de tu lista. La releerás en la lección 5.1 y en la última lección.",
+  "ayuda": "Tres reglas cortas, una por pregunta, que empiecen por «Siempre» o «Nunca». Sin claves ni direcciones.",
+  "ejemplo": "1. Siempre compruebo la dirección en la documentación oficial y en otra fuente, la escribo yo y la guardo en favoritos. Nunca entro desde un enlace, un anuncio ni un mensaje, aunque me lo pase un compañero. 2. Siempre doy permiso por la cantidad que voy a usar ese día. Nunca firmo un permiso ilimitado ni una delegación de mi cuenta que me pida una página. 3. Siempre retiro el permiso el día que salgo, y el día 1 de cada mes repaso la lista desde mi favorito."
+}
+</script></div>
+
+<h2>Antes del examen</h2>
+
+<ol class="prose-pasos">
+  <li><strong>Quién manda.</strong> Un protocolo es un programa. Se pregunta si se puede cambiar, con cuántas claves, con qué espera y desde cuándo funciona.</li>
+  <li><strong>Qué firmas.</strong> Transacción, permiso, mensaje que puede valer como permiso y delegación de la cuenta. Se leen seis líneas y se pone la cantidad exacta.</li>
+  <li><strong>Cómo se retira.</strong> Se llega escribiendo la dirección, y retirar es dar permiso por cero.</li>
+  <li><strong>De qué depende.</strong> Una copia vale lo que haya en la caja del puente, y ese riesgo alcanza a quien comparte protocolo con ella.</li>
+</ol>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "titulo": "Repaso del módulo",
+  "afirmaciones": [
+    { "texto": "Si un protocolo tiene varias auditorías, ya no importa cuántas claves pueden cambiarlo.", "verdadero": false, "explicacion": "La auditoría revisa un programa; quien tiene la clave puede poner otro. Lección 2.1." },
+    { "texto": "Una firma gratuita puede dejar que otro se lleve tus tokens.", "verdadero": true, "explicacion": "Algunas firmas de mensaje valen como permiso, aunque no cuesten nada. Lección 2.2." },
+    { "texto": "Para retirar un permiso hay que dar la frase semilla a la herramienta.", "verdadero": false, "explicacion": "Se retira con una firma normal, por cantidad cero. Quien pide la frase semilla quiere robarte. Lección 2.2." },
+    { "texto": "Cambiar 50 dólares y cambiar 5.000 da el mismo trabajo a la red.", "verdadero": true, "explicacion": "El gas depende del trabajo y de la demanda, no del importe. Por eso pesa más en las cantidades pequeñas. Esta lección." },
+    { "texto": "Quien no usa puentes no puede salir perjudicado si roban en uno.", "verdadero": false, "explicacion": "En abril de 2026 no pudo retirar su ether de Aave gente que solo lo había depositado. Esta lección." }
+  ]
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> una moneda copiada en otra red vale lo que haya guardado en la caja del puente. En abril de 2026, un mensaje falso vació una y dejó sin ether disponible a quien nunca la había usado. Mira si lo tuyo es nativo o copia y qué garantías acepta el protocolo, y no dejes en uno solo más de lo que puedas perder.</div>
+</div>

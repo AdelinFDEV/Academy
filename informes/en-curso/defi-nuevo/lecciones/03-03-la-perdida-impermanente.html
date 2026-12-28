@@ -1,0 +1,139 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>Cuando el precio se mueve, quien aporta a un fondo acaba con menos valor que si hubiera guardado sus dos monedas. Esa diferencia se llama pérdida impermanente. Es del 5,7 % si una moneda se dobla o cae a la mitad, y del 42,5 % si cae un 90 %. Se suma a lo que baje la propia moneda. Aportar solo compensa si las comisiones la superan.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "aportar-liquidez",
+  "enunciado": "Un fondo rinde un 12 % al año por comisiones. En una semana entra tanta gente que el dinero depositado se triplica, y se sigue negociando lo mismo. ¿Qué rendimiento queda?",
+  "opciones": [
+    "Un 4 %",
+    "Un 36 %",
+    "Un 12 %, porque la comisión no ha cambiado",
+    "Un 9 %, tras quitar la parte del protocolo"
+  ],
+  "correcta": 0,
+  "explicacion": "Las mismas comisiones se reparten entre el triple de dinero: 12 ÷ 3 = 4 %. Lo que manda es cuánto se negocia por cada dólar depositado."
+}
+</script></div>
+
+<h2>El ether se dobla y Paula tiene menos</h2>
+
+<p>Paula puso 1 ether y 2.000 dólares en el <a href="/glosario/liquidity-pool">fondo de liquidez</a> de 10 ether y 20.000 dólares: la décima parte. Meses después, el ether ha pasado de 2.000 a 4.000 dólares. Si no hubiera hecho nada, tendría 6.000 dólares. Mira su trozo del fondo, sin contar las comisiones, y vale 5.657.</p>
+
+<p>Ha ganado, pero 343 dólares menos que quedándose quieta, unos 321 euros. No es una comisión ni un robo. <strong>Es lo que cuesta ser el otro lado de todos los cambios del fondo.</strong></p>
+
+<h2>La cuenta de Paula, paso a paso</h2>
+
+<p>Recuerda la lección 3.1. Cuando el ether vale 4.000 fuera y el fondo todavía marca 2.000, el <a href="/glosario/arbitraje">arbitraje</a> le compra ether barato hasta que marca 4.000. Al terminar, el fondo tiene 7,07 ether y 28.284 dólares.</p>
+
+<ol class="prose-pasos">
+  <li><strong>Comprueba la multiplicación:</strong> 7,07 × 28.284 da unos 200.000, igual que al principio.</li>
+  <li><strong>Comprueba el precio:</strong> 28.284 ÷ 7,07 da unos 4.000 dólares por ether. Es la única pareja que cumple las dos cosas.</li>
+  <li><strong>Saca la décima parte de Paula:</strong> 0,707 ether y 2.828 dólares.</li>
+  <li><strong>Ponle precio:</strong> 0,707 × 4.000 son 2.828, más los otros 2.828. En total, unos 5.657 dólares al contar los decimales.</li>
+  <li><strong>Compara con guardar:</strong> 1 ether a 4.000 y 2.000 dólares son 6.000. La diferencia es de 343, un 5,7 %.</li>
+</ol>
+
+<p>El fondo fue vendiendo ether de Paula mientras subía, y por eso le queda menos de lo que más ha ganado. No tienes que saber sacar esa pareja de números: para eso está la tabla de abajo.</p>
+
+<h2>La tabla: lo que cuesta cada movimiento</h2>
+
+<p>Cambia ahora el dato del precio. Paula empieza siempre con 4.000 dólares, mitad y mitad, y no contamos comisiones. La <a href="/glosario/perdida-impermanente">pérdida impermanente</a> es la última columna.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>El ether…</th><th>Si guarda</th><th>En el fondo</th><th>Diferencia</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>cae un 90 %</td><td>2.200 $</td><td>1.265 $</td><td>−935 $ (42,5 %)</td></tr>
+    <tr><td>cae un 50 %</td><td>3.000 $</td><td>2.828 $</td><td>−172 $ (5,7 %)</td></tr>
+    <tr><td>cae un 25 %</td><td>3.500 $</td><td>3.464 $</td><td>−36 $ (1,0 %)</td></tr>
+    <tr><td>sube un 50 %</td><td>5.000 $</td><td>4.899 $</td><td>−101 $ (2,0 %)</td></tr>
+    <tr><td>se dobla</td><td>6.000 $</td><td>5.657 $</td><td>−343 $ (5,7 %)</td></tr>
+    <tr><td>se multiplica por 4</td><td>10.000 $</td><td>8.000 $</td><td>−2.000 $ (20 %)</td></tr>
+  </tbody>
+</table>
+
+<p>Fíjate en dos filas que parecen iguales y no lo son. Subir un 50 % cuesta un 2 %; caer un 50 %, un 5,7 %. El gemelo de caer a la mitad es doblarse. Quien lea «50 %» en la fila equivocada calculará poco más de un tercio de lo que pierde.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> creer que ese porcentaje es todo lo que puedes perder. Si el ether cae a la mitad, el fondo te quita un 5,7 % frente a guardar, pero tus 4.000 dólares ya son 2.828. Has perdido 1.172, casi un 30 %: 1.000 por la caída del ether y 172 por estar en el fondo.</div>
+</div>
+
+<h2>Por qué «impermanente» confunde</h2>
+
+<p>Se llama así porque la diferencia desaparece si el precio vuelve justo a donde estaba cuando entraste. Si sales antes, es tan definitiva como cualquier otra. La documentación de Uniswap usa también un nombre más claro: «pérdida por divergencia», lo que cuesta que los dos precios se separen.</p>
+
+<p>El caso más duro es el de una moneda que se hunde. El fondo la compra con tus dólares durante todo el descenso, y al final tienes mucho de lo que no vale. También pasa con dos <a href="/glosario/stablecoin">stablecoins</a>: parecen no moverse, hasta que una deja de valer un dólar y el fondo te llena de ella.</p>
+
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "titulo": "¿Cuánto le quita el fondo?",
+  "instrucciones": "Piensa en la diferencia frente a guardar las dos monedas, no en si se gana o se pierde.",
+  "grupos": [
+    { "id": "poco", "nombre": "Un 2 % o menos" },
+    { "id": "medio", "nombre": "Un 5,7 %" },
+    { "id": "mucho", "nombre": "Un 20 % o más" }
+  ],
+  "elementos": [
+    { "texto": "Entras con el ether a 2.000 dólares y sales con el ether a 1.000", "grupo": "medio", "explicacion": "Ha caído a la mitad: el mismo 5,7 % que si se dobla." },
+    { "texto": "Entras con un token a 1 dólar y sales con él a 1,50", "grupo": "poco", "explicacion": "Subir un 50 % cuesta un 2 %." },
+    { "texto": "Entras con un token a 1 dólar y sales con él a 0,10", "grupo": "mucho", "explicacion": "Es una caída del 90 %: el 42,5 %, además de lo que cae el token." },
+    { "texto": "El token subió, cayó y sales con el precio exacto de entrada", "grupo": "poco", "explicacion": "Si el precio vuelve al mismo punto, la diferencia es cero. Las comisiones cobradas son tuyas." },
+    { "texto": "Entras con un token a 1 dólar y sales con él a 4", "grupo": "mucho", "explicacion": "Multiplicarse por 4 cuesta un 20 % frente a guardar. Has ganado, y habrías ganado bastante más sin el fondo." }
+  ]
+}
+</script></div>
+
+<h2>Un año de verdad: compensó y se perdió dinero</h2>
+
+<blockquote><strong>Frente a guardar = comisiones cobradas − pérdida impermanente − entrar y salir</strong></blockquote>
+
+<p>El 28 de diciembre de 2025 el ether valía unos 2.948 dólares. Un año después, 1.548: había caído un 47,5 % en dólares. Supón 4.000 dólares puestos ese día en el fondo de ether y USDC de Uniswap versión 2, que rindió de media un 5,8 % anual en comisiones, según los datos diarios de DefiLlama.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Del 28-12-2025 al 28-12-2026</th><th>Resultado aproximado</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Guardando las dos monedas</td><td>3.050 $</td></tr>
+    <tr><td>En el fondo, sin comisiones</td><td>2.898 $</td></tr>
+    <tr><td>Comisiones del año</td><td>+193 $</td></tr>
+    <tr><td>Entrar y salir</td><td>−6 $</td></tr>
+    <tr><td><strong>En el fondo, con todo</strong></td><td><strong>3.085 $</strong></td></tr>
+  </tbody>
+</table>
+
+<p>Las dos frases son ciertas: quien entró acabó 35 dólares mejor que guardando, y perdió 915. <strong>Las comisiones pueden pagar la pérdida impermanente; no te protegen de la caída de la moneda.</strong> Es la foto de un fondo y de un año, con las comisiones estimadas día a día. Otro año puede salir al revés.</p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: ¿compensa si cae a la mitad?</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> la tabla de esta lección y una calculadora. Marina lo hace en papel, sin poner dinero: 500 dólares en ether y 500 en USDC, con 60 dólares de comisiones en el año y 6 por entrar y salir.</p>
+<ol class="prose-pasos">
+  <li><strong>Calcula lo que tendría guardando</strong> si el ether cae a la mitad.</li>
+  <li><strong>Busca la fila correcta</strong> y aplica su porcentaje a esa cantidad: es la pérdida impermanente.</li>
+  <li><strong>Resta:</strong> comisiones, menos esa pérdida, menos los 6 dólares.</li>
+  <li><strong>Mira el total:</strong> ¿cuánto queda de los 1.000 que puso?</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> las dos respuestas que hacen falta siempre, si vas mejor que guardando y si ganas dinero. A Marina le salen 750 guardando, unos 43 de pérdida impermanente y 11 a favor del fondo. Pero de sus 1.000 dólares quedan 761.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Otra cuenta igual: pones 1.000 dólares en un token y 1.000 en una stablecoin. El token se multiplica por 4. Cobras 300 de comisiones y pagas 6 por entrar y salir. Frente a haber guardado, ¿cómo quedas?",
+  "opciones": [
+    "Mejor, con 294 dólares más",
+    "Peor, con 106 dólares menos",
+    "Peor, con 706 dólares menos",
+    "Peor, con 1.006 dólares menos"
+  ],
+  "correcta": 2,
+  "explicacion": "Guardando tendrías 4.000 + 1.000 = 5.000 dólares. El 20 % de 5.000 son 1.000 de pérdida impermanente. 300 − 1.000 − 6 = −706. Si te sale −106, has aplicado el 20 % a los 2.000 del principio: el porcentaje va sobre lo que tendrías guardando."
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> estar en un fondo cuesta un 5,7 % frente a guardar si una moneda se dobla o cae a la mitad, y un 42,5 % si cae un 90 %. Eso va aparte de lo que baje la moneda. Hazte siempre las dos preguntas: si las comisiones cubren esa diferencia, y cuánto te quedaría en el peor caso.</div>
+</div>

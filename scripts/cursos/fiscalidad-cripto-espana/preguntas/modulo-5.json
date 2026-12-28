@@ -1,198 +1,282 @@
 [
   {
-    "clave": "fc-m5-01",
-    "leccion": "como-se-compensan-las-perdidas",
-    "enunciado": "Tienes una pérdida por vender una criptomoneda. Según el artículo 49 de la Ley del IRPF, ¿de qué se resta en primer lugar?",
+    "clave": "fc2-m5-01",
+    "leccion": "obligacion-de-declarar-y-calendario",
+    "tipo": "caso",
+    "enunciado": "Delfina cobra 19.500 € de una empresa. En 2026 pagó un viaje con bitcoin que habían subido 60 € desde que los compró. ¿Tiene que presentar la Renta?",
     "opciones": [
-      "De las ganancias por ventas y permutas del mismo año",
-      "De las recompensas de staking del mismo año",
-      "De las ganancias de los cuatro años anteriores",
-      "Del sueldo, hasta el 25 %"
-    ],
-    "correcta": 0,
-    "explicacion": "Primero se compensan entre sí las ganancias y pérdidas derivadas de transmisiones. Solo el saldo negativo que quede se cruza con los rendimientos del capital mobiliario, con el tope del 25 %."
-  },
-  {
-    "clave": "fc-m5-02",
-    "leccion": "como-se-compensan-las-perdidas",
-    "enunciado": "Carla cierra el año con un saldo de −10.000 € por ventas de criptomonedas y 6.000 € entre staking e intereses. No tiene nada más en la base del ahorro. ¿Por cuánto tributa en la base del ahorro ese año?",
-    "opciones": [
-      "6.000 €",
-      "4.500 €",
-      "3.500 €",
-      "0 €"
+      "No: su nómina no llega a los 22.000 €",
+      "Sí: pagar le dio una ganancia sin retención",
+      "No: no ha recibido euros a cambio del bitcoin",
+      "Sí, pero solo si el viaje costó más de 1.000 €"
     ],
     "correcta": 1,
-    "explicacion": "El saldo negativo se cruza con los rendimientos hasta el 25 % de su saldo positivo: 25 % de 6.000 = 1.500 €. Tributa por 6.000 − 1.500 = 4.500 € y le quedan 8.500 € pendientes (artículo 49 de la Ley del IRPF)."
+    "explicacion": "Pagar con bitcoin es entregarlo, y deja una ganancia de 60 € que no lleva retención. No cabe en la primera puerta, y con la nómina se pasa de los 1.000 € de la segunda."
   },
   {
-    "clave": "fc-m5-03",
-    "leccion": "como-se-compensan-las-perdidas",
-    "enunciado": "Una pérdida patrimonial generada en 2026 que no ha podido compensarse, ¿hasta la declaración de qué ejercicio puede usarse?",
+    "clave": "fc2-m5-02",
+    "leccion": "obligacion-de-declarar-y-calendario",
+    "tipo": "aplicar",
+    "enunciado": "Zacarías ha tenido tres empresas en el año: le pagaron 12.500 €, 2.100 € y 900 €. No ha tenido nada más. ¿Está obligado a declarar?",
     "opciones": [
-      "2027",
-      "2028",
-      "2030",
-      "2031"
-    ],
-    "correcta": 2,
-    "fijo": true,
-    "explicacion": "El saldo negativo se compensa en los cuatro años siguientes: 2027, 2028, 2029 y 2030. Lo que no se haya usado al acabar 2030 se pierde."
-  },
-  {
-    "clave": "fc-m5-04",
-    "leccion": "como-se-compensan-las-perdidas",
-    "enunciado": "Hugo arrastra 4.000 € de pérdidas pendientes de un año anterior. Este año tiene 2.500 € de ganancias por ventas y 2.000 € de staking, y ninguna pérdida nueva. ¿Cuánta pérdida le queda pendiente al acabar el año?",
-    "opciones": [
-      "2.000 €",
-      "1.500 €",
-      "0 €",
-      "1.000 €"
+      "Sí: con tres pagadores siempre hay que declarar",
+      "Sí: del segundo y el tercero cobra más de 1.500 €",
+      "No: el límite es de 22.000 €, sean los que sean",
+      "No: suma 15.500 €, menos de 15.876 €"
     ],
     "correcta": 3,
-    "explicacion": "La pendiente va primero contra las ganancias de su misma clase: 2.500 €. Quedan 1.500 €, que se cruzan con el staking hasta el 25 % de 2.000 = 500 €. Pendiente: 4.000 − 2.500 − 500 = 1.000 €."
+    "explicacion": "Del segundo y el tercero cobra 3.000 €, más de 1.500 €, así que su límite baja a 15.876 €. Pero en total suma 15.500 € y no lo alcanza."
   },
   {
-    "clave": "fc-m5-05",
-    "leccion": "como-se-compensan-las-perdidas",
-    "enunciado": "Tienes pérdidas pendientes y este año has obtenido ganancias pequeñas. Prefieres guardar las pérdidas para el año que viene, en el que esperas ganar mucho más. ¿Puedes?",
+    "clave": "fc2-m5-03",
+    "leccion": "obligacion-de-declarar-y-calendario",
+    "tipo": "caso",
+    "enunciado": "Basilio cobra una pensión de 16.000 €. En marzo compró bitcoin por primera vez y no ha vendido nada. El 31 de diciembre vale 2.400 € más. ¿Le obliga eso a presentar la Renta?",
     "opciones": [
-      "No: la compensación se hace cada año en la cuantía máxima posible",
-      "Sí, pero solo la mitad de las pérdidas",
-      "Sí, si las pérdidas tienen menos de dos años",
-      "Sí, siempre que lo indiques en la declaración"
+      "No: sin vender no hay ganancia que declarar",
+      "Sí: su bitcoin ha subido más de 1.000 €",
+      "Sí: haber comprado criptomonedas ya obliga",
+      "No, salvo que la plataforma informe de la compra"
     ],
     "correcta": 0,
-    "explicacion": "El artículo 49.2 de la Ley del IRPF obliga a compensar en la cuantía máxima que permita cada ejercicio. No se puede elegir el año ni rescatar las pérdidas fuera del plazo de cuatro años."
+    "explicacion": "La subida de una moneda que sigues teniendo no cuenta en la Renta. Le queda solo la pensión, de un pagador y por debajo de 22.000 €."
   },
   {
-    "clave": "fc-m5-06",
-    "leccion": "la-regla-de-la-recompra",
-    "enunciado": "¿Por qué la regla de recompra de dos meses de las acciones cotizadas no se aplica a las criptomonedas en territorio común?",
+    "clave": "fc2-m5-04",
+    "leccion": "obligacion-de-declarar-y-calendario",
+    "tipo": "aplicar",
+    "enunciado": "Fabiola no trabaja. En el año ganó 550 € vendiendo criptomonedas y cobró 380 € de intereses. No tuvo pérdidas. ¿Está obligada a declarar?",
     "opciones": [
-      "Porque las criptomonedas no generan pérdidas patrimoniales",
-      "Porque esa regla es para «valores», y las criptomonedas no lo son",
-      "Porque solo se aplica a ventas superiores a 6.000 €",
-      "Porque una orden ministerial las excluyó en 2022"
-    ],
-    "correcta": 1,
-    "explicacion": "Las letras f) y g) del artículo 33.5 exigen valores o participaciones. La consulta V0525-25 de la Dirección General de Tributos dice que las criptomonedas no son valores homogéneos, aunque sí bienes homogéneos."
-  },
-  {
-    "clave": "fc-m5-07",
-    "leccion": "la-regla-de-la-recompra",
-    "enunciado": "¿Qué ha dicho la Dirección General de Tributos sobre qué regla de recompra se aplica a las criptomonedas?",
-    "opciones": [
-      "Que se aplica la de dos meses",
-      "Que las criptomonedas quedan exentas de la regla",
-      "No se conoce ninguna consulta que lo resuelva",
-      "Que se aplica la de un año"
+      "Sí: la venta no lleva retención",
+      "Sí: ha ganado más de 500 €",
+      "No: todo junto suma 930 €",
+      "No: los intereses no se cuentan"
     ],
     "correcta": 2,
-    "explicacion": "No se ha localizado ninguna consulta que aplique la regla de la recompra a criptomonedas, y el Manual de Renta 2025 tampoco lo trata. Que se aplique la letra e), de un año, es la lectura prudente y mayoritaria, pero discutida."
+    "explicacion": "No cabe en la primera puerta, por la venta sin retención, pero sí en la segunda: todas sus rentas suman 930 €, no pasan de 1.000 €. Los 500 € son el límite de las pérdidas, no de las ganancias."
   },
   {
-    "clave": "fc-m5-08",
-    "leccion": "la-regla-de-la-recompra",
-    "enunciado": "Nora, residente en Valencia, vende ADA con 1.500 € de pérdida el 10 de febrero de 2026 y recompra la misma cantidad el 15 de septiembre de 2026. Según la lectura prudente, ¿qué pasa con esa pérdida?",
+    "clave": "fc2-m5-05",
+    "leccion": "obligacion-de-declarar-y-calendario",
+    "tipo": "caso",
+    "enunciado": "Gael cobra 20.500 € de una empresa y perdió 450 € con criptomonedas. No presentó la Renta, «porque la pérdida era pequeña», y el plazo acabó hace seis meses. ¿Qué le conviene hacer?",
     "opciones": [
-      "Se pierde definitivamente",
-      "Cuenta en 2026, porque pasaron más de dos meses",
-      "Cuenta en 2026, pero solo el 25 %",
-      "Queda aplazada hasta que venda el ADA recomprado"
+      "Nada: con menos de 500 € no tenía que declarar",
+      "Presentarla ahora: la pérdida todavía le sirve",
+      "Apuntar los 450 € en la Renta del año que viene",
+      "Darla por perdida: fuera de plazo ya no se admite"
+    ],
+    "correcta": 1,
+    "explicacion": "Estaba obligado: con esa nómina, el límite de 500 € no le vale. La pérdida no se tira: se recupera presentando la Renta de su año, dentro del plazo de cuatro años. Al 19 % le ahorraría 85,50 €. Llegar tarde puede costarle una multa de 100 €, o de 60 € con la reducción, y 200 € si espera a que se la pidan."
+  },
+  {
+    "clave": "fc2-m5-06",
+    "leccion": "obligacion-de-declarar-y-calendario",
+    "tipo": "recordar",
+    "enunciado": "¿Quién tiene que presentar la Renta siempre, gane lo que gane?",
+    "opciones": [
+      "Quien tiene cuenta en una plataforma extranjera",
+      "Quien cobra de más de un pagador en el año",
+      "Quien guarda sus criptomonedas en autocustodia",
+      "Quien ha estado de alta como autónomo"
     ],
     "correcta": 3,
-    "explicacion": "La lectura prudente aplica la letra e) del artículo 33.5: si se vuelve a adquirir el elemento dentro del año siguiente a la venta, la pérdida no se integra hasta la transmisión posterior. Se aplaza, no se pierde."
+    "explicacion": "Quien ha estado de alta como autónomo en algún momento del año declara siempre. También quien cobra el ingreso mínimo vital. Tener una cuenta o un monedero no obliga por sí solo."
   },
   {
-    "clave": "fc-m5-09",
-    "leccion": "la-regla-de-la-recompra",
-    "enunciado": "Óscar compra más ETH en octubre y en noviembre vende con pérdida unas unidades antiguas. Después no vuelve a comprar ETH. ¿Activa esa compra de octubre la letra e) del artículo 33.5?",
+    "clave": "fc2-m5-07",
+    "leccion": "obligacion-de-declarar-y-calendario",
+    "tipo": "aplicar",
+    "enunciado": "Es 10 de enero. Justina tenía 80.000 € en criptomonedas en una plataforma de fuera de España el 31 de diciembre, y nunca lo ha declarado. Además, el año pasado vendió con ganancia. ¿Qué plazo le vence primero?",
     "opciones": [
-      "No: la letra e) solo mira las adquisiciones posteriores a la venta",
-      "Sí: cuenta cualquier compra en el año anterior",
-      "Sí: cuenta cualquier compra en los dos meses anteriores",
-      "Sí, pero solo por la mitad de la pérdida"
+      "El del modelo 721, el 31 de marzo",
+      "El de la Renta, a finales de junio",
+      "El del modelo 718, durante el mes de julio",
+      "El del segundo pago, en noviembre"
     ],
     "correcta": 0,
-    "explicacion": "La letra e) habla de volver a adquirir dentro del año siguiente a la transmisión. Las compras anteriores solo cuentan en las reglas de valores, las letras f) y g), que no alcanzan a las criptomonedas."
+    "explicacion": "El 721 se presenta del 1 de enero al 31 de marzo. La Renta suele abrirse en abril, cuando ese plazo ya ha terminado."
   },
   {
-    "clave": "fc-m5-10",
-    "leccion": "la-regla-de-la-recompra",
-    "enunciado": "¿Qué diferencia hay en Bizkaia respecto al territorio común en la recompra de criptoactivos?",
+    "clave": "fc2-m5-08",
+    "leccion": "renta-web-monedas-virtuales",
+    "tipo": "aplicar",
+    "enunciado": "Urbano vendió SOL por 7.400 € y pagó 14,80 € de comisión. Con su comisión de compra incluida, le habían costado 5.120 €. ¿Qué ganancia tiene que salir en su fila?",
     "opciones": [
-      "Prohíbe compensar pérdidas de criptoactivos",
-      "Tiene una regla expresa de dos meses anteriores o posteriores desde 2025",
-      "Aplica un plazo expreso de un año",
-      "No tiene ninguna regla de recompra"
-    ],
-    "correcta": 1,
-    "explicacion": "La Norma Foral 6/2025 de Bizkaia introdujo, con efectos desde el 1 de enero de 2025, una regla expresa: la pérdida no se computa si se adquieren criptoactivos del mismo tipo en los dos meses anteriores o posteriores. En territorio común no hay regla expresa."
-  },
-  {
-    "clave": "fc-m5-11",
-    "leccion": "planificar-antes-del-31-de-diciembre",
-    "enunciado": "Irene tiene una posición con 20.000 € de ganancia y nada más en la base del ahorro. Compara venderla entera en diciembre con vender la mitad en diciembre y la mitad en enero. ¿Cuánta cuota de menos paga repartiéndola, con la escala 19 % hasta 6.000 € y 21 % hasta 50.000 €?",
-    "opciones": [
-      "400 €",
-      "Nada: paga lo mismo",
-      "120 €",
-      "840 €"
+      "2.280,00 €",
+      "2.250,40 €",
+      "2.265,20 €",
+      "2.294,80 €"
     ],
     "correcta": 2,
-    "explicacion": "En un año: 6.000 al 19 % (1.140) más 14.000 al 21 % (2.940) = 4.080 €. En dos años de 10.000: 1.140 + 840 = 1.980 € cada uno, 3.960 € en total. La diferencia es de 120 €: los 6.000 € que pasan del 21 % al 19 %."
+    "explicacion": "Transmisión: 7.400 − 14,80 = 7.385,20 €. Menos 5.120 € son 2.265,20 €. Con 2.250,40 € la comisión se resta dos veces, y con 2.294,80 € se suma en vez de restarse."
   },
   {
-    "clave": "fc-m5-12",
-    "leccion": "planificar-antes-del-31-de-diciembre",
-    "enunciado": "Tomás lleva 10.000 € de ganancias realizadas este año y nada más en la base del ahorro. Antes del 31 de diciembre vende una moneda con 3.000 € de pérdida y no la recompra. ¿Cuánta cuota de menos paga?",
+    "clave": "fc2-m5-09",
+    "leccion": "renta-web-monedas-virtuales",
+    "tipo": "caso",
+    "enunciado": "Ximena cobró 210 € de staking. Los ha escrito en el bloque de monedas virtuales, como una venta con adquisición cero. ¿Qué ha hecho mal?",
     "opciones": [
-      "750 €",
-      "570 €",
-      "3.000 €",
-      "630 €"
+      "El apartado: es un rendimiento, no una venta",
+      "La base: el staking tributa siempre en la general",
+      "Nada: el resultado en euros es el mismo",
+      "Escribirlo: nadie ha resuelto si el staking tributa"
+    ],
+    "correcta": 0,
+    "explicacion": "El bloque de monedas virtuales es para lo que sale de tu cartera. El staking es algo que recibes por tener las monedas: va a los rendimientos del capital mobiliario, dentro de la base del ahorro."
+  },
+  {
+    "clave": "fc2-m5-10",
+    "leccion": "renta-web-monedas-virtuales",
+    "tipo": "aplicar",
+    "enunciado": "Isidro tiene 4.300 € de ganancias y 1.900 € de pérdidas en ventas y permutas del año, y cobró 150 € de staking. ¿Cuál es su base del ahorro?",
+    "opciones": [
+      "2.400 €",
+      "4.450 €",
+      "2.250 €",
+      "2.550 €"
     ],
     "correcta": 3,
-    "explicacion": "Sin la venta: 6.000 al 19 % (1.140) más 4.000 al 21 % (840) = 1.980 €. Con la venta, el saldo es de 7.000: 1.140 + 210 = 1.350 €. Diferencia: 630 €, porque los 3.000 € de pérdida restan de euros que tributaban al 21 %."
+    "explicacion": "Ganancias menos pérdidas: 4.300 − 1.900 = 2.400 €. Se suma el staking: 2.550 €. Con 2.400 € se olvida el staking, y con 4.450 € se olvidan las pérdidas."
   },
   {
-    "clave": "fc-m5-13",
-    "leccion": "planificar-antes-del-31-de-diciembre",
-    "enunciado": "Tienes pérdidas pendientes generadas en 2022. ¿Cuál es la última declaración en la que puedes compensarlas?",
+    "clave": "fc2-m5-11",
+    "leccion": "renta-web-monedas-virtuales",
+    "tipo": "aplicar",
+    "enunciado": "La base del ahorro de Yolanda es de 9.200 €. Los primeros 6.000 € pagan el 19 % y el resto, el 21 %. ¿Cuánto le sale?",
     "opciones": [
-      "La del ejercicio 2026",
-      "La del ejercicio 2025",
-      "No caducan",
-      "La del ejercicio 2027"
-    ],
-    "correcta": 0,
-    "explicacion": "Las pérdidas se compensan en los cuatro años siguientes: las de 2022, en 2023, 2024, 2025 y 2026. Por eso conviene revisar antes del 31 de diciembre de 2026 si hay ganancias contra las que usarlas."
-  },
-  {
-    "clave": "fc-m5-14",
-    "leccion": "planificar-antes-del-31-de-diciembre",
-    "enunciado": "Vendes una criptomoneda el 30 de diciembre de 2026 y el exchange te ingresa los euros en el banco el 4 de enero de 2027. ¿A qué ejercicio corresponde la ganancia o la pérdida?",
-    "opciones": [
-      "A 2027, el año en que cobraste",
-      "A 2026, el año en que entregaste las monedas",
-      "Al que elijas en la declaración",
-      "Se reparte a medias entre los dos"
+      "1.748 €",
+      "1.812 €",
+      "1.932 €",
+      "2.760 €"
     ],
     "correcta": 1,
-    "explicacion": "El artículo 14.1.c) de la Ley del IRPF imputa las ganancias y pérdidas al período en que tiene lugar la alteración patrimonial, es decir, cuando se entregan las monedas, con independencia de cuándo se cobre."
+    "explicacion": "6.000 al 19 % son 1.140 €. Los otros 3.200 al 21 %, 672 €. En total, 1.812 €. Con 1.932 € se aplica el 21 % a todo, y solo lo pagan los euros que pasan de 6.000."
   },
   {
-    "clave": "fc-m5-15",
-    "leccion": "planificar-antes-del-31-de-diciembre",
-    "enunciado": "¿Qué permite a Hacienda el artículo 15 de la Ley General Tributaria, el conflicto en la aplicación de la norma?",
+    "clave": "fc2-m5-12",
+    "leccion": "renta-web-monedas-virtuales",
+    "tipo": "caso",
+    "enunciado": "Antes de presentar, Leocadia ve que en su hoja las ganancias suman 3.150 € y en el programa, 2.480 €. ¿Qué hace?",
     "opciones": [
-      "Prohibir la compensación de pérdidas de criptomonedas",
-      "Aplicar la regla de dos meses a las criptomonedas",
-      "Corregir actos notoriamente artificiosos cuyo único efecto relevante es el ahorro fiscal",
-      "Anular cualquier venta hecha en diciembre"
+      "Se fía del programa, que ya conoce sus operaciones",
+      "Corrige la hoja para que coincida con el programa",
+      "Repasa fila a fila: algo falta o está mal escrito",
+      "Presenta y espera a que Hacienda ajuste la diferencia"
     ],
     "correcta": 2,
-    "explicacion": "El artículo 15 alcanza a los actos notoriamente artificiosos o impropios sin efectos relevantes distintos del ahorro fiscal, y exige un informe previo de una comisión consultiva. Una venta real, a precio de mercado, no entra ahí."
+    "explicacion": "El programa solo suma lo que ella ha escrito. Si las sumas no coinciden, falta una operación o hay un número mal copiado, y se arregla antes de presentar."
+  },
+  {
+    "clave": "fc2-m5-13",
+    "leccion": "renta-web-monedas-virtuales",
+    "tipo": "recordar",
+    "enunciado": "En el bloque de monedas virtuales, ¿qué se indica en el tipo de contraprestación?",
+    "opciones": [
+      "La moneda que has entregado",
+      "La plataforma en la que operaste",
+      "Si la operación dio ganancia o pérdida",
+      "Lo que has recibido a cambio"
+    ],
+    "correcta": 3,
+    "explicacion": "Es lo recibido: moneda de curso legal, otra moneda virtual, otro activo virtual, o bienes o servicios. La moneda entregada va en la denominación."
+  },
+  {
+    "clave": "fc2-m5-14",
+    "leccion": "renta-web-monedas-virtuales",
+    "tipo": "caso",
+    "enunciado": "Hernán hizo 40 ventas en el año. Para acabar antes, quiere escribir una sola fila con el total. ¿Qué es lo prudente?",
+    "opciones": [
+      "Una fila por venta, con su propio resultado",
+      "Una sola fila: a Hacienda le basta el saldo",
+      "Una fila por plataforma, con el resumen que le da",
+      "Una fila por mes, usando el precio medio"
+    ],
+    "correcta": 0,
+    "explicacion": "La ayuda de Renta Web dice que el resultado se calcula por separado en cada venta de cada moneda, y no aclara si se pueden agrupar. Lo prudente es no agruparlas."
+  },
+  {
+    "clave": "fc2-m5-15",
+    "leccion": "modelo-721-y-patrimonio",
+    "tipo": "aplicar",
+    "enunciado": "El 31 de diciembre, Greta tiene 28.000 € en ether en una plataforma de fuera de España y 26.000 € en bitcoin en otra, también de fuera. Es su primer año. ¿Presenta el 721?",
+    "opciones": [
+      "No: en ninguna pasa de 50.000 €",
+      "Sí, pero solo por los 4.000 € de exceso",
+      "Sí: le guardan 54.000 € fuera",
+      "No, si no ha vendido nada en el año"
+    ],
+    "correcta": 2,
+    "explicacion": "El límite es conjunto: 28.000 + 26.000 = 54.000 €. Al pasar de 50.000 € se informa de todas las monedas, no solo del exceso, y da igual que no haya vendido."
+  },
+  {
+    "clave": "fc2-m5-16",
+    "leccion": "modelo-721-y-patrimonio",
+    "tipo": "caso",
+    "enunciado": "Simón declaró 90.000 € en su último 721. Este año ha vendido por euros un tercio del XRP que había declarado y acaba con 88.000 €. ¿Tiene que presentarlo otra vez?",
+    "opciones": [
+      "No: su saldo no ha subido más de 20.000 €",
+      "Sí: ha vendido parte de una moneda ya declarada",
+      "No: el 721 se presenta una sola vez por persona",
+      "Sí: quien pasa de 50.000 € lo presenta todos los años"
+    ],
+    "correcta": 1,
+    "explicacion": "Se repite por dos motivos: que el saldo suba más de 20.000 € o que vendas, aunque sea en parte, una moneda ya declarada. Pasar de 50.000 € obliga la primera vez, no todos los años."
+  },
+  {
+    "clave": "fc2-m5-17",
+    "leccion": "modelo-721-y-patrimonio",
+    "tipo": "aplicar",
+    "enunciado": "Joana presenta el 721 dos meses tarde, sin que Hacienda se lo haya pedido. Contiene 40 datos. Si le aplican la regla general, ¿qué multa le sale?",
+    "opciones": [
+      "800 €",
+      "300 €",
+      "150 €",
+      "400 €"
+    ],
+    "correcta": 3,
+    "explicacion": "La regla general son 20 € por dato, y la mitad si lo presentas tarde por tu cuenta: 40 × 10 = 400 €. Los 150 € son el mínimo, y aquí se supera. Con 800 € no se aplica la mitad."
+  },
+  {
+    "clave": "fc2-m5-18",
+    "leccion": "modelo-721-y-patrimonio",
+    "tipo": "recordar",
+    "enunciado": "¿Qué dijo el Tribunal de Justicia de la Unión Europea en enero de 2022 sobre el modelo 720?",
+    "opciones": [
+      "Que sus multas eran desproporcionadas",
+      "Que España no podía pedir esos datos",
+      "Que el modelo no valía para criptomonedas",
+      "Que había que perdonar a quien no declaró"
+    ],
+    "correcta": 0,
+    "explicacion": "La sentencia tumbó las consecuencias de no declarar: multas sin proporción y sin tope. La obligación de informar siguió en pie, y dos meses después una ley quitó aquellas multas."
+  },
+  {
+    "clave": "fc2-m5-19",
+    "leccion": "modelo-721-y-patrimonio",
+    "tipo": "caso",
+    "enunciado": "Severino tiene bienes por 2.300.000 € y deudas por 1.900.000 €. ¿Qué le toca en el Impuesto sobre el Patrimonio?",
+    "opciones": [
+      "Nada: descontando deudas tiene 400.000 €",
+      "Declarar y pagar por los 2.300.000 €",
+      "Declarar, aunque no le salga a pagar",
+      "Nada, si parte de esos bienes son criptomonedas"
+    ],
+    "correcta": 2,
+    "explicacion": "Son dos límites distintos. Descontadas las deudas le quedan 400.000 €, por debajo de la parte libre: no paga. Pero sin descontarlas pasa de 2.000.000 €, y eso obliga a declarar."
+  },
+  {
+    "clave": "fc2-m5-20",
+    "leccion": "modelo-721-y-patrimonio",
+    "tipo": "caso",
+    "enunciado": "Tania guarda 800.000 € en criptomonedas en su cold wallet. No tiene deudas ni otros bienes, y en su comunidad la parte libre es de 700.000 €, sin rebajas. ¿Qué presenta por lo que tiene?",
+    "opciones": [
+      "El 721, pero no Patrimonio",
+      "Patrimonio, pero no el 721",
+      "Tanto el 721 como Patrimonio",
+      "Ninguno: las claves son suyas"
+    ],
+    "correcta": 1,
+    "explicacion": "El 721 solo mira lo que te custodia otro fuera de España, así que su cold wallet no cuenta. Patrimonio suma todo lo que es tuyo, y pasa de la parte libre."
   }
 ]

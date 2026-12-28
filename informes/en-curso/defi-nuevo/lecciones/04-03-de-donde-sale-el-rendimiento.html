@@ -1,0 +1,198 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>Todo rendimiento lo paga alguien. En DeFi hay cinco fuentes en las que alguien paga por un servicio, y dos cosas que lo parecen y no lo son: los tokens que un protocolo fabrica y el dinero de quienes entran después. Aquí aprendes a distinguirlas, a leer si una cifra es APR o APY y a partir en dos el 12 % que le ofrecen a Marina. Al final escribes la parte 4 de tu lista.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "liquidaciones-y-oraculos",
+  "enunciado": "Dos préstamos en Aave V3 tienen el mismo factor de salud, 0,98. Uno debe 40.000 dólares; el otro, 900. ¿En qué se diferencia su liquidación?",
+  "opciones": [
+    "En nada, porque el factor de salud es el mismo",
+    "El de 40.000 se cierra entero y el de 900 se perdona",
+    "El de 900 puede cerrarse entero de una sola vez",
+    "El de 900 no interesa a nadie y sigue abierto"
+  ],
+  "correcta": 2,
+  "explicacion": "Por debajo de 2.000 dólares de garantía o de deuda se puede liquidar todo. En el grande, con un factor por encima de 0,95, solo hasta la mitad."
+}
+</script></div>
+
+<h2>A Marina le ofrecen un 12 %</h2>
+
+<p>Su compañero de trabajo insiste: Almenara paga «un 12 % en dólares digitales». Almenara es un protocolo inventado para este curso, pero la frase se oye a diario. Marina ya sabe qué es una <a href="/glosario/stablecoin">stablecoin</a>, y sabe que por sí sola no da nada: un USDC guardado un año sigue siendo un USDC.</p>
+
+<p>Así que ese 12 % tiene que salir de algún sitio. Marina deja de preguntar «¿cuánto da?» y hace la pregunta que ordena todo lo demás: <strong>¿quién me paga, y por qué?</strong></p>
+
+<h2>Cinco fuentes, y dos cosas que lo parecen</h2>
+
+<p>Hay cinco fuentes en las que alguien paga por un servicio. Los ejemplos son para leerlos, no para usarlos:</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Fuente</th><th>Quién paga, y por qué</th><th>Un ejemplo, a 28-12-2026</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1 · Préstamos</td><td>Quien pide prestado, por usar tu dinero</td><td>Aave V3, USDC: 3,51 %</td></tr>
+    <tr><td>2 · Intercambios</td><td>Quien cambia una moneda por otra, por usar el fondo</td><td>Uniswap v3, USDC y ether: 15,5 % con el volumen de un día y sin restar la pérdida impermanente</td></tr>
+    <tr><td>3 · <a href="/glosario/staking">Staking</a></td><td>La red, por ayudar a mantenerla: comisiones de sus usuarios y monedas nuevas</td><td>Lido, ether: 2,18 %</td></tr>
+    <tr><td>4 · Deuda pública</td><td>Un Estado, por el dinero que le prestas a unas semanas</td><td>EE. UU., 13 semanas: 4,45 % (24-12-2026)</td></tr>
+    <tr><td>5 · Apuestas con dinero prestado</td><td>Normalmente, quienes apuestan a que el precio sube, por mantener su posición</td><td>Ethena, sUSDe: 4,76 %</td></tr>
+  </tbody>
+</table>
+
+<p>Y hay dos cosas que se anuncian igual:</p>
+
+<ul>
+  <li><strong>Tokens del propio protocolo.</strong> Los fabrica él para atraer depósitos. Valen lo que alguien pague el día que los vendas, y casi todos los que los reciben quieren vender.</li>
+  <li><strong>El dinero de los que entran después.</strong> Aguanta mientras llegue gente nueva. Es la estructura de un <a href="/glosario/esquema-ponzi">esquema Ponzi</a>, haya o no intención de engañar.</li>
+</ul>
+
+<p>Para separarlas basta una prueba: <strong>si mañana no entrara nadie nuevo, ¿seguiría pagando alguien?</strong> En las cinco primeras, sí. Anchor, en la lección 1.3, no la pasaba: su casi 20 % se completaba con una reserva que se iba agotando.</p>
+
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "titulo": "¿Hay alguien que paga por un servicio?",
+  "instrucciones": "Lleva cada rendimiento a su sitio.",
+  "grupos": [
+    { "id": "servicio", "nombre": "Alguien paga por un servicio" },
+    { "id": "parece", "nombre": "Solo lo parece" }
+  ],
+  "elementos": [
+    { "texto": "El 0,3 % que deja cada persona que cambia ether por USDC en un fondo", "grupo": "servicio", "explicacion": "Lo paga quien usa el fondo. Después hay que restar la pérdida impermanente." },
+    { "texto": "Un «bonus de lanzamiento» en la moneda que acaba de crear el protocolo", "grupo": "parece", "explicacion": "La ha fabricado él. Vale lo que alguien quiera pagar por ella cuando la vendas." },
+    { "texto": "Los intereses de quien deja ether en garantía y pide dólares", "grupo": "servicio", "explicacion": "Paga por usar tu dinero, como Sara en la lección 4.1." },
+    { "texto": "Un 1 % extra por cada amigo que deposite", "grupo": "parece", "explicacion": "Si el premio depende de traer gente, el dinero nuevo es el negocio." },
+    { "texto": "Los intereses de la deuda pública que respalda un token", "grupo": "servicio", "explicacion": "Los paga un Estado. Queda por mirar quién guarda esa deuda y qué te llega de ella." }
+  ]
+}
+</script></div>
+
+<h2>APR y APY: el mismo interés, dos cifras</h2>
+
+<p>Antes de comparar hay que saber qué cifra te enseñan. La diferencia está en qué haces con lo que cobras.</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">APR</p>
+    <p class="prose-vs-sub">Sin reinvertir</p>
+    <ul>
+      <li data-tono="favor">Lo que rinde tu depósito si no vuelves a meter lo cobrado</li>
+      <li data-tono="contra">También supone que el tipo no cambia en un año</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">APY</p>
+    <p class="prose-vs-sub">Reinvirtiendo cada cobro</p>
+    <ul>
+      <li data-tono="favor">Sirve si el protocolo reinvierte solo</li>
+      <li data-tono="contra">Si lo haces tú, falta restar el <a href="/glosario/gas">gas</a> de cada vez</li>
+    </ul>
+  </div>
+</div>
+
+<p>Con cobros diarios, un 12 % APR y un 12,7 % <a href="/glosario/apy">APY</a> son el mismo interés. Con cifras bajas da casi igual; con un 100 % APR, el APY sube a 171,5 %. Compara siempre APR con APR, o APY con APY.</p>
+
+<h2>El 12 % de Almenara, partido en dos</h2>
+
+<p>Marina busca el desglose. Las páginas serias, y las webs que reúnen datos de muchos protocolos, separan la parte «base» de las «recompensas». En Almenara sale esto:</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Parte</th><th>Quién la paga</th><th>En qué moneda</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>4 %, la base</td><td>Quienes piden prestado en Almenara</td><td>USDC</td></tr>
+    <tr><td>8 %, las recompensas</td><td>Nadie por un servicio: Almenara crea los tokens</td><td>ALMENARA, que vale un 60 % menos que al salir</td></tr>
+  </tbody>
+</table>
+
+<div class="prose-dato">
+  <span class="prose-dato-cifra">8 de cada 12</span>
+  <span class="prose-dato-texto">Dos tercios de lo que anuncia Almenara no son dólares digitales, sino su propio token. La frase «un 12 % en dólares digitales» era falsa, aunque el compañero de Marina la dijera de buena fe.</span>
+</div>
+
+<p>Este curso pone aquí una regla: <strong>si más de la mitad se paga en el token del propio protocolo, no se deposita.</strong> Es una regla nuestra, no de la industria. Cuánto dinero le quedaría a Marina, con costes e impuestos, lo calcula en el módulo 6.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> comparar cifras anunciadas como si fueran la misma moneda. Nuria puso 2.000 dólares seis meses en un protocolo al 30 %: 3 % de base y 27 % en su token. Esperaba 300. Cobró 30 de base y 270 en tokens, que vendió de media un 70 % más baratos: 81. En total, 111 dólares.</div>
+</div>
+
+<h2>¿Comparado con qué?</h2>
+
+<p>Falta una vara de medir. La más útil es la deuda pública de EE. UU. a pocas semanas: está en la misma moneda y se considera de las inversiones con menos riesgo. Lo que un protocolo paga de más es lo que cobras por arriesgarte.</p>
+
+<div class="prose-chart">
+  <div class="prose-chart-title">Rendimiento anual en dólares, a 28-12-2026</div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">Ethena, sUSDe</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:100%"></div></div>
+    <span class="prose-chart-value">4,76 %</span>
+  </div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">Deuda pública (24-12)</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:93%"></div></div>
+    <span class="prose-chart-value">4,45 %</span>
+  </div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">Sky, sUSDS</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:80%"></div></div>
+    <span class="prose-chart-value">3,80 %</span>
+  </div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">Aave V3, USDC</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:74%"></div></div>
+    <span class="prose-chart-value">3,51 %</span>
+  </div>
+</div>
+
+<p>Ese día, dos de los tres pagaban menos que la deuda pública, con más riesgo. Es una foto, no una regla. Y ninguna cifra incluye lo que pierdes si el protocolo falla: con un 8 % anual sin reinvertir, recuperar un depósito perdido entero lleva doce años y medio.</p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: ponle nombre a quien te paga</h2>
+<p><strong>Tu lista, parte 4 de 7.</strong> <strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> los datos de Almenara de esta lección, o el desglose de un protocolo que te hayan ofrecido.</p>
+<ol class="prose-pasos">
+  <li><strong>Abre «Tu plan» y relee tu regla de los fondos,</strong> la que escribiste en la lección 3.4. Un fondo es la fuente 2: ¿tu regla dice quién paga y qué hay que restar? Si no, complétala.</li>
+  <li><strong>Parte el rendimiento</strong> en base y recompensas. Si la página no lo separa, apúntalo: ya es una respuesta.</li>
+  <li><strong>Busca el sujeto de la base</strong> entre las cinco fuentes, y hazle la prueba de si seguiría pagando sin nadie nuevo.</li>
+  <li><strong>Escríbelo en una frase</strong> que empiece por quien paga: «Me pagan…».</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> la respuesta a la pregunta 2 de tu lista. Está bien si nombra a alguien, dice en qué moneda y aclara si más de la mitad llega en el token del protocolo. Con Almenara: 4 en USDC y 8 en ALMENARA, que es una señal para parar.</p>
+</div>
+
+<div data-bloque="cuaderno"><script type="application/json">
+{
+  "clave": "quien-me-paga",
+  "titulo": "¿Quién paga el rendimiento que estoy mirando, y en qué moneda?",
+  "uso": "Es la parte 4 de tu lista. La releerás en la lección 6.1 y en la última lección.",
+  "ayuda": "Una frase con sujeto. Si no te sale el sujeto, escribe eso: «no sé quién paga».",
+  "ejemplo": "Miro Almenara. Me pagan quienes piden prestado allí, un 4 % en USDC. El otro 8 % no lo paga nadie por un servicio: son tokens ALMENARA que crea el protocolo, y valen un 60 % menos que al salir. Más de la mitad llega en su propio token, así que es una señal para parar. La cuenta completa la haré al final."
+}
+</script></div>
+
+<h2>Antes del examen</h2>
+
+<ol class="prose-pasos">
+  <li><strong>El factor de salud</strong> es garantía × umbral ÷ deuda. Baja si cae la garantía, y también si crece la deuda.</li>
+  <li><strong>Quien deposita</strong> cobra lo que pagan quienes piden, y responde de las garantías que acepta el protocolo.</li>
+  <li><strong>Una liquidación</strong> cuesta la bonificación. En Aave V3 puede ser entera con menos de 2.000 dólares o un factor de 0,95 o menos.</li>
+  <li><strong>El oráculo</strong> trae el precio que decide. Si está mal, el protocolo le obedece igual.</li>
+  <li><strong>El rendimiento</strong> sale de cinco fuentes. Los tokens propios y el dinero de los nuevos no lo son.</li>
+</ol>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "titulo": "Repaso del módulo",
+  "afirmaciones": [
+    { "texto": "Con 6.000 dólares de garantía, un umbral del 80 % y 2.400 de deuda, el factor de salud es 2.", "verdadero": true, "explicacion": "6.000 × 0,8 = 4.800, y 4.800 ÷ 2.400 = 2. Aguanta una caída del 50 %, no más. Lección 4.1." },
+    { "texto": "Quien solo deposita en un protocolo de préstamos no puede perder dinero, porque no debe nada.", "verdadero": false, "explicacion": "No le liquidan, pero le afectan un fallo del código o una garantía que deja de valer. Lección 4.1." },
+    { "texto": "En Aave V3, un préstamo con 1.500 dólares de garantía se liquida como mucho a la mitad.", "verdadero": false, "explicacion": "Por debajo de 2.000 dólares se puede liquidar entero. Lección 4.2." },
+    { "texto": "Te pueden liquidar por un precio equivocado aunque el mercado no se haya movido.", "verdadero": true, "explicacion": "Les pasó a 34 cuentas de Aave el 10 de marzo de 2026, por un error de configuración. Lección 4.2." },
+    { "texto": "Un 10 % en USDC y un 10 % en el token del protocolo valen lo mismo.", "verdadero": false, "explicacion": "El segundo depende de a cuánto puedas vender ese token el día que lo cobres. Esta lección." }
+  ]
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> hay cinco fuentes en las que alguien paga por un servicio, y dos cosas que solo lo parecen. Antes de mirar cuánto te ofrecen, escribe quién lo paga y en qué moneda. De los 12 puntos de Almenara, 4 los pagan quienes piden prestado y 8 son un token que crea el propio Almenara. Si no te sale el sujeto de la frase, no deposites.</div>
+</div>

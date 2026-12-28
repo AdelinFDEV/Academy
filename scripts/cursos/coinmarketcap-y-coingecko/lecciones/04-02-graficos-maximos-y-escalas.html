@@ -1,11 +1,32 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>El gráfico de la ficha se puede ver de varias formas, y cada una cuenta una historia distinta: por precio o por capitalización, en escala lineal o logarítmica. Junto a él están el máximo y el mínimo históricos, que casi todo el mundo lee mal. Aquí aprendes a elegir la vista correcta y a hacer la cuenta que más disgustos evita: cuánto tiene que subir una moneda para volver a donde estaba.</p>
+  <p>Una moneda que ha caído un 90 % no tiene «un 90 % de recorrido»: tiene que multiplicarse por diez para volver a su máximo. Y si desde entonces han salido unidades nuevas, ese precio exige una capitalización mayor que la de aquel día. Aquí haces las dos cuentas, y aprendes por qué el mismo gráfico cuenta historias distintas según enseñe el precio o la capitalización.</p>
 </div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "la-ficha-de-arriba-abajo",
+  "enunciado": "Tadeo abre la ficha de un token que no conoce. ¿Por dónde empieza, y por qué?",
+  "opciones": [
+    "Por los avisos y la dirección del contrato: si no es el auténtico, sobra lo demás",
+    "Por la capitalización, porque es un dato que la web calcula y no depende de nadie",
+    "Por la descripción, para entender qué hace el proyecto antes de ver sus números",
+    "Por la nota de seguridad, que resume en una cifra lo que tardaría en comprobar"
+  ],
+  "correcta": 0,
+  "explicacion": "La identidad va primero. La capitalización hereda las dudas del precio y de la oferta, y puede ser la de otro token. La descripción la escribe el proyecto, y la nota es la opinión de una empresa."
+}
+</script></div>
+
+<h2>«Valía 0,64 €, así que volverá»</h2>
+
+<p>El conocido de Aurora insiste con Brisa, el token inventado del curso: «El 3 de marzo valía 0,64 € y ahora está a 0,08. Solo tiene que volver a donde ya estuvo». Suena a rebaja: el precio ya existió, no hay que imaginarlo.</p>
+
+<p>Aurora mira el gráfico y ve una montaña y una caída. Le faltan dos cuentas: cuánto tendría que subir de verdad, y si la Brisa de hoy es del mismo tamaño que la de marzo.</p>
 
 <h2>Precio o capitalización: dos gráficos distintos</h2>
 
-<p>Encima del gráfico hay un selector que casi nadie toca. Permite ver la evolución del <strong>precio</strong> o la de la <strong>capitalización</strong>. En una moneda cuya oferta no cambia, las dos líneas tienen la misma forma. En una que emite unidades nuevas, se separan, y la diferencia entre ellas es justo la dilución del módulo 2.</p>
+<p>La historia de una moneda se puede dibujar con su precio o con su capitalización. Si la oferta no cambia, las dos líneas tienen la misma forma. Si salen unidades nuevas, se separan, y esa distancia es la <a href="/glosario/dilucion">dilución</a> del módulo 2.</p>
 
 <p>Imagina un token que hace dos años tenía 100 millones de unidades a 2 €, y hoy tiene 400 millones a 1 €. Su precio ha caído a la mitad. Su capitalización ha pasado de 200 a 400 millones: se ha doblado.</p>
 
@@ -23,18 +44,18 @@
     { "etiqueta": "Hoy", "precio": 50, "capitalizacion": 200 }
   ],
   "series": [
-    { "clave": "precio", "nombre": "Precio (base 100)", "color": "#ff8a7a" },
-    { "clave": "capitalizacion", "nombre": "Capitalización (base 100)", "color": "#8fb0ff" }
+    { "clave": "precio", "nombre": "Precio", "color": "#ff8a7a" },
+    { "clave": "capitalizacion", "nombre": "Capitalización", "color": "#8fb0ff" }
   ],
-  "nota": "Ejemplo inventado, con las dos series en base 100. Quien mira la capitalización ve un proyecto que crece; quien compró hace dos años ha perdido la mitad."
+  "nota": "Ejemplo inventado, con las dos líneas empezando en 100 para poder compararlas: 50 es la mitad que al principio, y 200, el doble. Quien mira la capitalización ve un proyecto que crece; quien compró hace dos años ha perdido la mitad."
 }
 </script></div>
 
-<p>¿Cuál mirar? Depende de la pregunta. Si quieres saber cómo le ha ido <strong>a quien compró</strong>, el precio. Si quieres saber cómo ha evolucionado <strong>el tamaño del proyecto</strong>, la capitalización. Y si las dos líneas se separan mucho, ya sabes que hay una emisión fuerte detrás.</p>
+<p>¿Cuál mirar? Depende de la pregunta. El precio dice cómo le ha ido a quien compró. La capitalización, cómo ha cambiado el tamaño.</p>
 
-<h2>Escala lineal y escala logarítmica</h2>
+<h2>Dos formas de dibujar el eje</h2>
 
-<p>El segundo selector cambia la escala del eje vertical, y cambia por completo lo que ves.</p>
+<p>El eje vertical también se puede medir de dos maneras: por euros (escala lineal) o por porcentajes (escala logarítmica). El nombre asusta más que la idea.</p>
 
 <div class="prose-vs">
   <div class="prose-vs-lado prose-vs-lado--a">
@@ -57,19 +78,35 @@
   </div>
 </div>
 
-<p>En escala lineal, una moneda que pasó de 0,10 € a 100 € muestra años enteros como una línea plana pegada al suelo y, al final, una pared. Parece que «no pasó nada» hasta el último tramo, cuando en realidad se multiplicó por diez varias veces. En escala logarítmica cada una de esas multiplicaciones ocupa el mismo espacio, y se ve la historia completa.</p>
+<p>Mira la misma moneda inventada en las dos escalas. Cada año se ha multiplicado por diez: 0,10 €, 1 €, 10 € y 100 €.</p>
 
-<div class="prose-callout prose-callout--info">
-  <div class="prose-callout-body">Regla práctica: para mirar semanas o pocos meses, lineal. Para mirar toda la historia de una moneda, logarítmica. Y si un gráfico te lo enseña otra persona para convencerte de algo, pregúntate qué escala ha elegido y por qué.</div>
-</div>
+<div data-bloque="grafico"><script type="application/json">
+{
+  "tipo": "linea",
+  "titulo": "El mismo precio, dibujado de dos maneras",
+  "subtitulo": "A qué altura del gráfico sale cada año, de 0 (abajo) a 100 (arriba).",
+  "formato": "num",
+  "datos": [
+    { "etiqueta": "Año 1 · 0,10 €", "lineal": 0, "logaritmica": 0 },
+    { "etiqueta": "Año 2 · 1 €", "lineal": 1, "logaritmica": 33 },
+    { "etiqueta": "Año 3 · 10 €", "lineal": 10, "logaritmica": 67 },
+    { "etiqueta": "Año 4 · 100 €", "lineal": 100, "logaritmica": 100 }
+  ],
+  "series": [
+    { "clave": "lineal", "nombre": "Escala lineal", "color": "#ff8a7a" },
+    { "clave": "logaritmica", "nombre": "Escala logarítmica", "color": "#8fb0ff" }
+  ],
+  "nota": "Ejemplo inventado, con alturas redondeadas. En la lineal, multiplicarse por diez dos veces apenas se ve. En la logarítmica, cada multiplicación sube lo mismo."
+}
+</script></div>
 
-<h2>El máximo histórico y la distancia que marca</h2>
+<p>En la lineal parece que no pasó nada hasta el último año. Para semanas, lineal; para toda la historia, logarítmica. Y si alguien te enseña un gráfico para convencerte, pregúntate cuál ha elegido.</p>
 
-<p>En las estadísticas aparece el máximo histórico, el <a href="/glosario/ath">ATH</a>, con su fecha y un porcentaje en rojo: lo que ha caído el precio desde entonces. CoinGecko publica la fórmula: máximo menos precio actual, dividido entre el máximo, por cien. A su lado está el mínimo histórico, el <a href="/glosario/atl">ATL</a>, con lo que ha subido desde ahí.</p>
+<h2>El máximo y la cuenta que casi nadie hace</h2>
 
-<p>Ese porcentaje rojo es el dato peor interpretado de toda la ficha. La lectura habitual es: «está un 90 % por debajo de su máximo, así que tiene un 90 % de recorrido». Las dos mitades de esa frase están mal.</p>
+<p>En las estadísticas aparece el máximo histórico, el <a href="/glosario/ath">ATH</a>, con su fecha y lo que ha caído el precio desde entonces: máximo menos precio actual, dividido entre el máximo. A su lado está el mínimo histórico, el <a href="/glosario/atl">ATL</a>.</p>
 
-<h2>La cuenta que casi nadie hace</h2>
+<p>Una lectura habitual es: «está un 90 % por debajo de su máximo, así que tiene un 90 % de recorrido». La primera mitad es correcta: es el dato de la ficha. <strong>Lo que falla es la deducción.</strong></p>
 
 <p>Una caída y la subida necesaria para recuperarla no son simétricas. Si algo cae un 50 %, de 100 a 50, para volver a 100 tiene que subir un 100 %, no un 50 %. Cuanto mayor es la caída, peor se pone la cuenta:</p>
 
@@ -87,63 +124,58 @@
   </tbody>
 </table>
 
-<div data-bloque="grafico"><script type="application/json">
-{
-  "tipo": "barras",
-  "titulo": "Cuántas veces tiene que multiplicarse para volver a su máximo",
-  "subtitulo": "La caída y la recuperación no son simétricas.",
-  "formato": "num",
-  "datos": [
-    { "etiqueta": "Cayó un 20 %", "veces": 1.25 },
-    { "etiqueta": "Cayó un 50 %", "veces": 2 },
-    { "etiqueta": "Cayó un 75 %", "veces": 4 },
-    { "etiqueta": "Cayó un 90 %", "veces": 10 },
-    { "etiqueta": "Cayó un 95 %", "veces": 20 }
-  ],
-  "series": [{ "clave": "veces", "nombre": "Veces que debe multiplicarse", "color": "#ff8a7a" }],
-  "nota": "Fórmula: 1 ÷ (1 − caída). Con una caída del 90 %: 1 ÷ 0,10 = 10."
-}
-</script></div>
+<p>La cuenta se hace con dos números de la ficha:</p>
 
-<div class="prose-dato">
-  <span class="prose-dato-cifra">× 10</span>
-  <span class="prose-dato-texto">Lo que tiene que multiplicarse una moneda que ha caído un 90 % solo para volver a su máximo. «Un 90 % por debajo» no es «un 90 % de recorrido».</span>
-</div>
+<blockquote><strong>Veces que tiene que multiplicarse = precio máximo ÷ precio de hoy</strong></blockquote>
 
 <h2>El máximo es de precio, no de capitalización</h2>
 
-<p>Hay una trampa más, y es la que une esta lección con el módulo 2. El máximo histórico es un <strong>máximo de precio por unidad</strong>. Si desde entonces la oferta ha crecido, volver a ese precio exige una capitalización mucho mayor que la de entonces.</p>
-
-<p>Retoma el token del primer gráfico: hizo su máximo en 2 € con 100 millones de unidades, es decir, con 200 millones de capitalización. Hoy cotiza a 1 € con 400 millones de unidades. Para volver a 2 € no le basta con recuperar los 200 millones de entonces: necesita <strong>800 millones</strong> de capitalización, cuatro veces su récord de tamaño.</p>
+<p>Hay una trampa más. El máximo histórico es un <strong>máximo de precio por unidad</strong>. Si desde entonces ha crecido la oferta, volver a ese precio pide un tamaño mayor que el de entonces. Aurora lo calcula para Brisa:</p>
 
 <ol class="prose-pasos">
-  <li><strong>Mira la fecha del máximo.</strong> Cuanto más antiguo, más probable es que la oferta haya cambiado desde entonces.</li>
-  <li><strong>Multiplica el precio máximo por la oferta circulante de hoy.</strong> Esa es la capitalización que haría falta para repetirlo.</li>
-  <li><strong>Compárala con la capitalización que tenía entonces</strong>, cambiando el gráfico a capitalización. Si la de hoy necesaria es varias veces mayor, el máximo de precio es un espejismo.</li>
+  <li><strong>Cuánto ha caído.</strong> De 0,64 € a 0,08 €: un 87,5 %.</li>
+  <li><strong>Por cuánto tendría que multiplicarse.</strong> 0,64 ÷ 0,08 = 8 veces. Es una subida del 700 %.</li>
+  <li><strong>Cuánto valía entera aquel día.</strong> Circulaban 40 millones: 0,64 × 40 = 25,6 M€.</li>
+  <li><strong>Cuánto tendría que valer hoy a ese precio.</strong> Circulan 150 millones: 0,64 × 150 = 96 M€.</li>
+  <li><strong>Lo compara.</strong> 96 ÷ 25,6 = 3,75. «Volver a donde estuvo» sería llegar a casi cuatro veces el tamaño de aquel día.</li>
 </ol>
 
+<p>Cambia un dato: si siguieran circulando 40 millones, volver a 0,64 € pediría los mismos 25,6 M€ de marzo. Tendría que multiplicarse por 8 igual, pero no crecer más allá de lo que ya fue. La diferencia la pone la oferta.</p>
+
+<p>La cuenta dice lo que haría falta, no si va a pasar. Y no ocurre siempre: el 28 de diciembre de 2026, 90 de las 250 mayores monedas de CoinGecko estaban más de un 90 % por debajo de su máximo.</p>
+
+<p>Una caída así no es una señal por sí sola. Lo es si además se apaga el volumen: <strong>más de un 90 % bajo su máximo y la mitad o menos de volumen que hace tres meses</strong>. Cada vez queda menos gente a quien vender, y pide explicación.</p>
+
 <div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">Que una moneda haya valido un precio no la obliga a volver a él. Muchas no vuelven nunca: lo verás con cifras en la lección 4.4. El máximo histórico es un dato del pasado, no un objetivo.</div>
+  <div class="prose-callout-body"><strong>El error habitual:</strong> tomar el máximo como un precio de vuelta. Olga puso 500 € en una moneda que había caído un 80 %, «porque ya estuvo cinco veces más arriba». Cayó hasta el 95 %, y sus 500 € se quedaron en 125. Pasar del 80 al 95 % parece poco, y es perder otras tres cuartas partes.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: el máximo de tus tres monedas</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> las fichas de tus tres monedas, o estos datos de Aurora del 27 de diciembre de 2026: UNI, 4,23 € y un máximo de 37,37 € en 2021; LEO, 8,36 € y un máximo de 9,68 € en 2025.</p>
+<ol class="prose-pasos">
+  <li><strong>Busca</strong> el máximo de cada una, su fecha y lo que ha caído.</li>
+  <li><strong>Divide</strong> el máximo entre el precio de hoy, los dos en la misma moneda. Son las veces que tendría que multiplicarse.</li>
+  <li><strong>Multiplica</strong> el máximo por la oferta circulante de hoy. Es la capitalización que pediría ese precio.</li>
+  <li><strong>Busca si la oferta ha cambiado.</strong> Si la web deja ver el gráfico por capitalización, compara el día del máximo con hoy. Si no lo encuentras, déjalo como pregunta abierta.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> la casilla «Historia» de tu revisión, que escribirás en la parte 4, en la lección 4.4. A Aurora le sale: UNI, por 8,8; con sus 605,3 millones de unidades, 37,37 € serían unos 22.600 M€. LEO, por 1,16. Para comprobar la tuya, calcula 1 ÷ (1 − caída): tiene que dar casi lo mismo.</p>
 </div>
 
 <div data-bloque="pregunta"><script type="application/json">
 {
-  "enunciado": "Una moneda está un 80 % por debajo de su máximo histórico. ¿Cuánto tiene que subir para volver a él?",
+  "enunciado": "Un token tuvo su máximo en 3 €, con 20 millones de unidades. Hoy vale 0,60 € y circulan 50 millones. Para volver a 3 €, ¿por cuánto se multiplica el precio y qué capitalización hace falta?",
   "opciones": [
-    "Un 80 %",
-    "Un 160 %",
-    "Un 400 %",
-    "Un 800 %"
+    "Por 5, y 60 M€, la misma que tuvo entonces",
+    "Por 4, y 120 M€, porque ha caído un 80 %",
+    "Por 5, y 150 M€, dos veces y media la de entonces",
+    "Por 2, y 150 M€, porque ya hay más unidades"
   ],
   "correcta": 2,
-  "explicacion": "Si valía 100 y vale 20, para volver a 100 tiene que multiplicarse por cinco: una subida del 400 %. La fórmula es 1 ÷ (1 − 0,80) = 5."
+  "explicacion": "3 ÷ 0,60 = 5 veces. A 3 €, los 50 millones de hoy suman 150 M€; entonces eran 3 × 20 = 60 M€. Los 60 M€ olvidan las unidades nuevas. El 4 sale de confundir una subida del 400 % con multiplicarse por 4."
 }
 </script></div>
 
-<h2>Ejercicio: el máximo de tus tres monedas</h2>
-
-<p>Para cada una de tus tres monedas, apunta el máximo histórico, su fecha y el porcentaje de caída. Calcula cuántas veces tendría que multiplicarse para volver, con la fórmula 1 ÷ (1 − caída). Después cambia el gráfico a capitalización y compara la del día del máximo con la de hoy. Si la capitalización actual ya supera a la de aquel día y el precio no, has encontrado una moneda cuya oferta ha crecido mucho.</p>
-
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> el gráfico de precio dice cómo le fue a quien compró; el de capitalización, cómo cambió el tamaño. Usa la escala logarítmica para periodos largos. Una caída del 90 % exige multiplicarse por diez para recuperarse, y si la oferta ha crecido, volver al precio máximo pide una capitalización mayor que la de entonces.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> divide el máximo entre el precio de hoy y sabrás por cuánto tendría que multiplicarse: tras una caída del 90 %, por diez. Después multiplica ese máximo por las unidades que circulan hoy. Si la oferta ha crecido, volver al mismo precio pide un tamaño mayor que el de aquel día.</div>
 </div>

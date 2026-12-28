@@ -1,126 +1,153 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>Las monedas que faltan por salir no llegan todas a la vez: siguen un calendario. Cada fecha de ese calendario es un desbloqueo, y cada desbloqueo pone a la venta unidades que antes no podían venderse. Aquí ves qué es la dilución con números, qué encontró el mayor estudio publicado sobre desbloqueos y dónde se mira el calendario de una moneda antes de comprarla.</p>
+  <p>Las unidades que faltan suelen salir con fecha, y esa fecha se conoce antes. En marzo de 2024, Arbitrum sumó de golpe un 72 % a su oferta circulante. Quien puso 1.000 dólares nueve días antes tenía 802 al día siguiente, aunque la capitalización había subido. Aquí ves por qué pasa y cómo se mira el calendario, y terminas la segunda parte de tu revisión.</p>
 </div>
 
-<h2>De dónde salen las monedas que faltan</h2>
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "repasa": "fdv-y-su-relacion-con-la-capitalizacion",
+  "titulo": "Capitalización ÷ FDV",
+  "afirmaciones": [
+    { "texto": "Una moneda con 36 millones de capitalización y 300 de FDV tiene ya en el mercado cerca de la mitad de su oferta.", "verdadero": false, "explicacion": "36 ÷ 300 = 0,12. Circula el 12 %, y el otro 88 % está por salir." },
+    { "texto": "Dos webs pueden dar un FDV distinto de la misma moneda sin que ninguna se equivoque.", "verdadero": true, "explicacion": "CoinMarketCap usa la oferta máxima cuando la hay; CoinGecko, la total." },
+    { "texto": "El cociente dice también en qué fecha sale lo que falta.", "verdadero": false, "explicacion": "Dice cuánto falta, no cuándo. Para eso está el calendario, que es lo de hoy." }
+  ]
+}
+</script></div>
 
-<p>Cuando se lanza un token, sus unidades se reparten entre varios grupos: el equipo, los inversores que financiaron el proyecto antes de salir al mercado, una reserva para el desarrollo, incentivos para los usuarios y la parte que se vende o se regala al público. Ese reparto y sus reglas forman parte de lo que se llama <a href="/glosario/tokenomics">tokenomics</a>.</p>
+<h2>Berta compra nueve días antes</h2>
 
-<p>Casi nunca se entrega todo de golpe. Lo del equipo y lo de los inversores suele quedar bloqueado y liberarse poco a poco, con un calendario de <a href="/glosario/vesting">vesting</a>. Lo habitual es un primer periodo sin liberar nada —el <em>cliff</em>— y después entregas mensuales durante dos, tres o cuatro años. Cada entrega es una <a href="/glosario/liberacion-de-tokens">liberación de tokens</a>, o desbloqueo.</p>
+<p>Berta es inventada; la moneda y los precios, no. El 7 de marzo de 2024 pone 1.000 dólares en ARB, el token de Arbitrum, una <a href="/glosario/capa-2">red que funciona sobre Ethereum</a>. Es un proyecto conocido y se negocia en Binance. A 2,16 dólares, recibe 462 unidades.</p>
+
+<p>Diez días después tiene las mismas 462 unidades y valen 802 dólares. No ha habido un robo ni una quiebra. Bitcoin, en esos días, ha subido un 2 %. ¿Qué se le pasó por alto? Una fecha publicada un año antes.</p>
+
+<h2>Qué pasó con Arbitrum</h2>
 
 <div class="prose-hitos">
   <div class="prose-hito">
-    <span class="prose-hito-fecha">Mes 0 · Lanzamiento</span>
-    <p>Sale al mercado una parte pequeña: la venta pública, los regalos a usuarios y algo de liquidez. El precio lo fija esa fracción.</p>
+    <span class="prose-hito-fecha">16 de marzo de 2023</span>
+    <p>Arbitrum presenta su token. Su documentación dice ya ese día que lo del equipo y los inversores queda bloqueado, con la primera salida «en un año» y después una cada mes durante los tres años siguientes.</p>
   </div>
   <div class="prose-hito">
-    <span class="prose-hito-fecha">Meses 1-12 · El cliff</span>
-    <p>Equipo e inversores no pueden vender. La oferta en circulación crece poco, solo por incentivos.</p>
+    <span class="prose-hito-fecha">7 de marzo de 2024</span>
+    <p>Circulan 1.537 millones de los 10.000 que hay, según la fundación del proyecto. Del equipo y los inversores, ninguna. ARB cierra el día a 2,16 dólares en Binance.</p>
   </div>
   <div class="prose-hito">
-    <span class="prose-hito-fecha">Mes 12 · Primer gran desbloqueo</span>
-    <p>Termina el cliff y se libera de golpe una parte importante, a menudo la de quienes compraron mucho más barato.</p>
+    <span class="prose-hito-fecha">16 de marzo de 2024</span>
+    <p>Se desbloquean 1.111,75 millones: 673,5 para el equipo y colaboradores y 438,25 para los inversores.</p>
   </div>
   <div class="prose-hito">
-    <span class="prose-hito-fecha">Meses 13-48 · Goteo mensual</span>
-    <p>Cada mes sale una fracción más, hasta completar la oferta.</p>
+    <span class="prose-hito-fecha">17 de marzo de 2024</span>
+    <p>La fundación calcula 2.654 millones en circulación. ARB cierra a 1,74 dólares.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">28 de diciembre de 2026</span>
+    <p>Circulan 7.205 millones, según las dos webs, y ARB ronda los 0,10 dólares. Las 462 unidades de Berta valen unos 45.</p>
   </div>
 </div>
 
-<h2>Qué es la dilución, con una cuenta</h2>
+<h2>Por qué: más trozos de la misma pizza</h2>
 
-<p>Dilución es lo que le pasa a tu parte cuando aumenta el número de unidades. No pierdes monedas: sigues teniendo las mismas. Lo que cambia es <strong>qué fracción del total representan</strong>.</p>
-
-<p>Imagina una moneda con 100 millones de unidades en circulación a 1 €. Capitalización: 100 millones de euros. Tú tienes 1.000 unidades, que valen 1.000 €. En un año se desbloquean otros 100 millones de unidades. Si el valor total que el mercado le da a la moneda no cambia —sigue en 100 millones de euros—, ahora hay que repartirlo entre 200 millones de unidades.</p>
+<p>Lo de Berta se llama <a href="/glosario/dilucion">dilución</a>: tienes las mismas unidades, pero son una parte menor del total. Con números redondos e inventados: una moneda tiene 100 millones de unidades a 1 €, salen otros 100 millones y el tamaño de la moneda no cambia.</p>
 
 <table class="prose-table">
   <thead>
-    <tr><th></th><th>Antes</th><th>Después del desbloqueo</th></tr>
+    <tr><th></th><th>Antes</th><th>Después</th></tr>
   </thead>
   <tbody>
     <tr><td>Unidades en circulación</td><td>100 millones</td><td>200 millones</td></tr>
-    <tr><td>Capitalización</td><td>100 M€</td><td>100 M€ (sin dinero nuevo)</td></tr>
+    <tr><td>Capitalización</td><td>100 M€</td><td>100 M€</td></tr>
     <tr><td>Precio por unidad</td><td>1,00 €</td><td>0,50 €</td></tr>
     <tr><td><strong>Tus 1.000 unidades</strong></td><td><strong>1.000 €</strong></td><td><strong>500 €</strong></td></tr>
   </tbody>
 </table>
 
-<p>La capitalización no ha bajado ni un euro y tú has perdido la mitad. Es la trampa de mirar solo la capitalización: <strong>una moneda puede mantener su puesto en el ranking mientras sus compradores pierden dinero</strong>, si lo que crece es el número de unidades y no el valor.</p>
+<p>La capitalización sigue igual y tú tienes la mitad. En Arbitrum fue aún más llamativo (oferta, según la fundación; precio, el de cierre en Binance). La capitalización sale de multiplicar esa oferta por el cierre con todos sus decimales, 2,1645 y 1,7363 dólares:</p>
 
-<div data-bloque="grafico"><script type="application/json">
+<table class="prose-table">
+  <thead>
+    <tr><th>ARB</th><th>7-3-2024</th><th>17-3-2024</th><th>Cambio</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Oferta circulante</td><td>1.537 M</td><td>2.654 M</td><td>+73 %</td></tr>
+    <tr><td>Precio</td><td>2,16 $</td><td>1,74 $</td><td>−20 %</td></tr>
+    <tr><td>Capitalización</td><td>3.327 M$</td><td>4.608 M$</td><td>+38,5 %</td></tr>
+  </tbody>
+</table>
+
+<p><strong>La moneda se hizo más grande mientras quien la tenía perdía dinero.</strong> Quien mirase solo la capitalización o el puesto habría visto una buena semana. Y desde aquel 7 de marzo hasta finales de diciembre de 2026, la capitalización ha bajado un 79 % y el precio, un 95 %: la distancia entre las dos cifras son las unidades nuevas.</p>
+
+<div class="prose-callout prose-callout--info">
+  <div class="prose-callout-body">Un caso no prueba una ley. En esos diez días ether, la moneda de Ethereum, bajó un 6 %, así que no toda la caída de ARB tiene que venir del desbloqueo. Lo que sí sale de la cuenta es cuántas unidades más se repartían el valor.</div>
+</div>
+
+<h2>Lo que se podía haber comprobado</h2>
+
+<p>El reparto de un token y sus reglas forman su <a href="/glosario/tokenomics">tokenomics</a>. Lo habitual es que equipo e inversores tengan un calendario de <a href="/glosario/vesting">vesting</a>: un primer tiempo sin recibir nada y luego entregas periódicas. Cada entrega es una <a href="/glosario/liberacion-de-tokens">liberación de tokens</a>, o desbloqueo. En CoinMarketCap se busca en la ficha y en la página «Desbloqueos de tokens», a diciembre de 2026. No cubre todas las monedas: si falta, se va a la documentación del proyecto.</p>
+
+<p>Con la fecha y la cantidad, la cuenta es una sola:</p>
+
+<blockquote><strong>(circulante + lo que sale) ÷ circulante − 1 = cuánto crece la oferta</strong></blockquote>
+
+<p>En Arbitrum: (1.537 + 1.112) ÷ 1.537 − 1 = 0,72, un 72 % más. La tabla da un 73 % porque en esos diez días entraron además otros 5 millones. Compáralo siempre con lo que circula, no con el volumen de un día, que puede estar inflado. Y mira quién lo recibe.</p>
+
+<p><strong>En este curso, si lo que circula ha crecido más de un 10 % en los últimos tres meses, o va a crecer más de un 10 % en los tres próximos, pide explicación.</strong> Es una regla nuestra. Para mirar hacia atrás no hay calendario, pero basta el gráfico: capitalización de aquel día ÷ precio de aquel día = unidades que circulaban.</p>
+
+<div class="prose-dato">
+  <span class="prose-dato-cifra">90 %</span>
+  <span class="prose-dato-texto">Desbloqueos que presionan el precio a la baja, según Keyrock, que analizó más de 16.000 y lo publicó en diciembre de 2024. Los del equipo salen peor parados; los que pagan ayudas a quien construye en esa red suben de media un 1,18 %.</span>
+</div>
+
+<p>Léelo con tres matices. Keyrock es una empresa que se gana la vida negociando con tokens: no es un estudio académico. «Presión a la baja» es una tendencia, no una caída segura. Y el efecto suele empezar unos 30 días antes, así que vender la víspera no es ningún truco.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> creer que un proyecto conocido no necesita esta comprobación. A Berta le costó 198 dólares en diez días. No hacía falta adivinar nada: bastaba con buscar la fecha, hacer una división y esperar a tener la explicación.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: tu lectura de la oferta</h2>
+<p><strong>Tu revisión, parte 2 de 7.</strong> <strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> las fichas de tus tres monedas o los datos de Aurora, del 27 de diciembre de 2026. UNI: 2.561 M€ y cociente 0,69. LEO: 7.691 y 0,93. En las dos circula lo mismo que hace tres meses. Brisa, inventada: 12 y 0,15; circulan 150 millones, y el 8 de febrero de 2027 salen 60 para el equipo. Con ella, haz como si hoy fuera esa fecha de diciembre.</p>
+<ol class="prose-pasos">
+  <li><strong>Escribe el tamaño y el cociente de cada una,</strong> con la fecha. Son las cuentas de las lecciones 2.1 y 2.3.</li>
+  <li><strong>Busca el próximo desbloqueo:</strong> fecha, cantidad y quién lo recibe. Si la ficha no anuncia ninguno, escribe eso, no «no hay».</li>
+  <li><strong>Calcula cuánto crece la oferta</strong> con la fórmula. Mira también si ya ha crecido en los tres últimos meses.</li>
+  <li><strong>Mira qué pasaría con el precio</strong> si la capitalización no cambiara: divídela entre las unidades nuevas. Es una cuenta, no una predicción.</li>
+  <li><strong>Cierra con una frase por moneda:</strong> qué pide explicación, si algo la pide.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> la segunda parte de tu revisión. Está bien si cada moneda lleva tamaño, cociente, próximo desbloqueo y fecha. En Brisa sale un 40 % más de oferta, de 150 a 210 millones; con la misma capitalización, el precio pasaría de 0,08 a 0,057 €, un 28,6 % menos.</p>
+</div>
+
+<div data-bloque="cuaderno"><script type="application/json">
 {
-  "tipo": "linea",
-  "titulo": "Lo que tiene que crecer la capitalización para que el precio no baje",
-  "subtitulo": "Una moneda que pasa de 100 a 400 millones de unidades en cuatro años, con el precio fijo en 1 €.",
-  "formato": "num",
-  "datos": [
-    { "etiqueta": "Hoy", "necesaria": 100 },
-    { "etiqueta": "Año 1", "necesaria": 175 },
-    { "etiqueta": "Año 2", "necesaria": 250 },
-    { "etiqueta": "Año 3", "necesaria": 325 },
-    { "etiqueta": "Año 4", "necesaria": 400 }
-  ],
-  "series": [{ "clave": "necesaria", "nombre": "Capitalización necesaria (M€)", "color": "#ff8a7a" }],
-  "nota": "Ejemplo inventado. Para que cada unidad siga valiendo 1 €, la capitalización tiene que multiplicarse por cuatro: tiene que entrar dinero nuevo solo para quedarse donde estaba."
+  "clave": "mi-lectura-de-la-oferta",
+  "titulo": "¿Qué tamaño tiene cada una de mis tres monedas y cuánta oferta le falta por salir?",
+  "uso": "Es la parte 2 de tu revisión. La abrirás en la 4.1, con la ficha delante, en la 5.3 y en la última lección.",
+  "ayuda": "Por cada moneda: tamaño, cociente entre capitalización y FDV, si la oferta ha crecido o va a crecer, qué pide explicación y la fecha del dato.",
+  "ejemplo": "Datos del 27-12-2026. UNI: 2.561 millones de euros, cociente 0,69; circula lo mismo que hace tres meses y la ficha no anuncia ningún desbloqueo. LEO: 7.691 millones, cociente 0,93; tampoco ha cambiado ni anuncia ninguno. Brisa: 12 millones, cociente 0,15; el 8-2-2027 salen 60 millones para el equipo, un 40 % más de lo que circula. Brisa tiene dos cosas que explicar: el cociente y el desbloqueo. Y para llegar a 1 € tendría que valer 150 millones hoy, o 1.000 con todo fuera."
 }
 </script></div>
 
-<div class="prose-dato">
-  <span class="prose-dato-cifra">× 4</span>
-  <span class="prose-dato-texto">Lo que tiene que crecer la capitalización de esa moneda en cuatro años solo para que el precio no se mueva.</span>
-</div>
-
-<h2>Lo que dicen los datos sobre los desbloqueos</h2>
-
-<p>¿Baja el precio cuando hay un desbloqueo? El estudio más grande publicado hasta ahora es el de Keyrock, que analizó más de 16.000 desbloqueos. Su conclusión principal: <strong>alrededor del 90 % de los desbloqueos generan presión bajista sobre el precio</strong>, sea cual sea su tamaño o su tipo. Y no todos pesan igual: los que liberan tokens del equipo son los que peor se comportan.</p>
-
-<p>Tres matices antes de sacar conclusiones, porque este dato se cita mucho y casi siempre mal:</p>
+<h2>Antes del examen</h2>
 
 <ol class="prose-pasos">
-  <li><strong>Keyrock es un creador de mercado</strong>, una empresa que vive de dar liquidez a tokens. Es un estudio de parte, no una investigación académica revisada.</li>
-  <li><strong>«Presión bajista» no es «caída segura».</strong> Es una tendencia media sobre miles de casos. Un desbloqueo concreto puede coincidir con una subida si ese mes entra mucho dinero al mercado.</li>
-  <li><strong>El mercado lo sabe de antemano.</strong> Los calendarios son públicos. Parte del efecto ya está en el precio antes de la fecha, así que «vender el día antes» no es ninguna estrategia secreta.</li>
+  <li><strong>El tamaño.</strong> Capitalización = precio × oferta circulante. Un precio prometido se multiplica y se divide entre la capitalización de hoy.</li>
+  <li><strong>Las tres ofertas.</strong> Circulante, en el mercado; total, las que existen; máxima, las que podrán existir. La circulante es una estimación, y a veces la declara el proyecto.</li>
+  <li><strong>El cociente.</strong> Capitalización ÷ FDV es la parte que ya circula. Por debajo de 0,2, explicación.</li>
+  <li><strong>El calendario.</strong> Un desbloqueo se mide contra lo que circula. La capitalización puede subir mientras tú pierdes.</li>
 </ol>
 
-<div class="prose-callout prose-callout--info">
-  <div class="prose-callout-body">Lo que sí puedes usar del estudio es la dirección: la oferta nueva pesa, y pesa más cuando la recibe quien compró muy barato y tiene motivos para vender. Con eso basta para tomarte en serio el calendario.</div>
-</div>
-
-<h2>Dónde se mira el calendario</h2>
-
-<p>Las dos webs han ido incorporando esta información a la ficha de cada moneda. Lo que conviene buscar:</p>
-
-<ul>
-  <li><strong>El reparto inicial:</strong> qué porcentaje es del equipo, de los inversores, de la comunidad y de la reserva. Suele verse como un gráfico circular en el apartado de tokenomics.</li>
-  <li><strong>El próximo desbloqueo:</strong> la fecha, cuántas unidades salen y qué porcentaje de la oferta circulante suponen.</li>
-  <li><strong>A quién van:</strong> no es lo mismo que salgan incentivos para usuarios que tokens de inversores que entraron a una décima parte del precio actual.</li>
-</ul>
-
-<p>Si la ficha no trae el calendario, el sitio de referencia es la documentación del propio proyecto, donde debería estar publicado. Y si no lo encuentras en ningún sitio, esa ausencia ya es un dato: un proyecto que no explica cuándo salen sus tokens te está pidiendo que compres a ciegas.</p>
-
-<div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">Lo que de verdad importa de un desbloqueo es su tamaño respecto a lo que se negocia. Mil millones de unidades suenan a mucho; si la moneda mueve eso mismo cada día, se absorben sin ruido. Compara siempre las unidades que salen con el volumen diario, que es justo lo que aprendes en el módulo siguiente.</div>
-</div>
-
-<div data-bloque="ordenar"><script type="application/json">
+<div data-bloque="verdadero-falso"><script type="application/json">
 {
-  "titulo": "El recorrido habitual de un token",
-  "instrucciones": "Ordena las fases desde el lanzamiento.",
-  "pasos": [
-    "Sale al mercado una pequeña parte de la oferta",
-    "Empieza el cliff: equipo e inversores no pueden vender",
-    "Termina el cliff y llega el primer gran desbloqueo",
-    "La oferta se libera mes a mes durante años",
-    "Toda la oferta está en circulación"
+  "titulo": "Repaso del módulo",
+  "afirmaciones": [
+    { "texto": "Una moneda de 0,30 € con 2.000 millones de unidades es más grande que una de 90 € con 4 millones.", "verdadero": true, "explicacion": "0,30 × 2.000 = 600 millones; 90 × 4 = 360 millones. Lección 2.1." },
+    { "texto": "Si el equipo ya puede vender sus tokens, la web los cuenta siempre como circulantes.", "verdadero": false, "explicacion": "CoinMarketCap no suele contarlos aunque estén desbloqueados, porque no están en manos del público. Lección 2.2." },
+    { "texto": "Con el mismo FDV, la moneda de menor capitalización es la que tiene más oferta por salir.", "verdadero": true, "explicacion": "Es el caso de Roble y Brote: misma valoración total y mucha menos parte en circulación. Lección 2.3." },
+    { "texto": "Si la capitalización de mi moneda sube, yo gano dinero.", "verdadero": false, "explicacion": "Puede subir porque hay más unidades. Con ARB, en marzo de 2024, subió un 38,5 % mientras el precio bajaba un 20 %. Lección 2.4." }
   ]
 }
 </script></div>
 
-<h2>Ejercicio del módulo: la radiografía de la oferta</h2>
-
-<p>Elige una de tus tres monedas, la que tenga el cociente capitalización ÷ FDV más bajo, y escribe su radiografía en cinco líneas: precio, oferta circulante, oferta máxima, capitalización y FDV; el cociente; el reparto inicial; la fecha y el tamaño del próximo desbloqueo; y a quién va. Termina con una frase: cuánto tendría que crecer su capitalización en los próximos doce meses para que el precio no bajara. No hace falta que decidas nada. Hace falta que lo sepas.</p>
-
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> un desbloqueo pone a la venta unidades que antes no podían venderse. Si no entra dinero nuevo, más unidades significan menos precio aunque la capitalización no se mueva. El estudio más amplio sitúa en torno al 90 % los desbloqueos que presionan a la baja. Mira el calendario antes de comprar, y compara lo que sale con lo que se negocia.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> un desbloqueo pone en el mercado unidades que no estaban, y su fecha suele ser pública. Divide lo que sale entre lo que circula: con más de un 10 % en tres meses, haya salido ya o esté por salir, averigua quién lo recibe antes de comprar. Y mira tu precio, no la capitalización, para saber cómo te ha ido.</div>
 </div>

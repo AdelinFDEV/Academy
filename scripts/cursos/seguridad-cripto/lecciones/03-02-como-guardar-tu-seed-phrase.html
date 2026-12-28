@@ -1,78 +1,148 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>Tu seed phrase tiene que estar a salvo de dos peligros a la vez: que alguien la encuentre y que tú la pierdas. La regla general es guardarla fuera de cualquier dispositivo conectado: en papel o en metal, en un lugar seguro, y con una copia en otro sitio. Y hay errores muy comunes, como la foto en el móvil, que cuestan muchísimo dinero.</p>
+  <p>Tus palabras tienen que estar a salvo de dos peligros a la vez: que alguien las encuentre y que tú las pierdas. Se guardan fuera de cualquier aparato conectado, a mano, comprobadas y con una segunda copia en otro sitio. Si alguna vez estuvieron en una foto, una nota o un correo, esa cartera ya no es segura: se crea otra y se pasa el dinero.</p>
 </div>
 
-<h2>Dos peligros a la vez</h2>
-
-<div class="prose-vs">
-  <div class="prose-vs-lado prose-vs-lado--a">
-    <p class="prose-vs-title">Que te la roben</p>
-    <p class="prose-vs-sub">Otra persona la ve o la copia</p>
-    <ul>
-      <li data-tono="contra">Una foto que se sincroniza con la nube</li>
-      <li data-tono="contra">Un archivo en el ordenador o en el correo</li>
-      <li data-tono="contra">Un papel a la vista de cualquiera</li>
-    </ul>
-  </div>
-  <div class="prose-vs-lado prose-vs-lado--b">
-    <p class="prose-vs-title">Que la pierdas</p>
-    <p class="prose-vs-sub">Tú ya no puedes acceder a ella</p>
-    <ul>
-      <li data-tono="contra">Una sola copia que se moja, se quema o se tira</li>
-      <li data-tono="contra">Un escondite tan bueno que lo olvidas</li>
-      <li data-tono="contra">Nadie sabe que existe si te pasa algo</li>
-    </ul>
-  </div>
-</div>
-
-<p>Tu <a href="/glosario/seed-phrase">seed phrase</a> es la llave de tu <a href="/glosario/wallet">wallet</a>, y muchas medidas contra un peligro aumentan el otro. Más copias reducen el riesgo de perderla, pero aumentan el de que alguien encuentre una. Por eso se busca un equilibrio: <strong>pocas copias, bien escondidas y en sitios distintos</strong>.</p>
-
-<h2>Lo que funciona</h2>
-
-<ol class="prose-pasos">
-  <li><strong>Escríbela a mano en papel</strong>, con letra clara, numerando las palabras en orden. Comprueba dos veces cada palabra contra la pantalla.</li>
-  <li><strong>Para cantidades importantes, en metal.</strong> Existen placas y cápsulas de acero donde se graban o encajan las letras: resisten el fuego y el agua, que destruyen el papel.</li>
-  <li><strong>Una copia en otro lugar seguro</strong>, para que un incendio o una inundación no se lleven las dos.</li>
-  <li><strong>Que no diga lo que es.</strong> Un papel con «MIS PALABRAS DE BITCOIN» escrito encima es una invitación.</li>
-  <li><strong>Compruébala:</strong> practica una recuperación con poca cantidad, como viste en el módulo 2.</li>
-</ol>
-
-<h2>Los errores que más cuestan</h2>
-
-<div data-bloque="clasificar"><script type="application/json">
+<div data-bloque="verdadero-falso"><script type="application/json">
 {
-  "titulo": "¿Buena idea o error grave?",
-  "grupos": [
-    { "id": "bien", "nombre": "Buena idea" },
-    { "id": "mal", "nombre": "Error grave" }
-  ],
-  "elementos": [
-    { "texto": "Hacer una foto de las palabras con el móvil", "grupo": "mal", "explicacion": "Las fotos se sincronizan con la nube y pueden filtrarse." },
-    { "texto": "Escribirlas a mano en papel y guardarlas en un lugar seguro", "grupo": "bien" },
-    { "texto": "Guardarlas en un documento o en las notas del ordenador", "grupo": "mal", "explicacion": "Un programa malicioso o un acceso a tu cuenta las expone." },
-    { "texto": "Grabarlas en una placa de metal para una cantidad importante", "grupo": "bien" },
-    { "texto": "Enviártelas por correo o por WhatsApp para no perderlas", "grupo": "mal", "explicacion": "Quedan copiadas en servidores ajenos y en tu historial." },
-    { "texto": "Tener una segunda copia en otro lugar seguro", "grupo": "bien" },
-    { "texto": "Escribirlas en una web que dice comprobar si son válidas", "grupo": "mal", "explicacion": "Es exactamente como te las roban." }
+  "repasa": "que-es-una-seed-phrase",
+  "titulo": "¿Verdadero o falso?",
+  "afirmaciones": [
+    { "texto": "Si olvido el PIN de la aplicación de mi cartera, he perdido mis monedas.", "verdadero": false, "explicacion": "El PIN solo abre la aplicación en ese aparato. Con tus palabras recuperas la cartera y pones un PIN nuevo." },
+    { "texto": "De una sola seed phrase salen mis claves de todas las redes, no solo de una.", "verdadero": true, "explicacion": "Por eso quien la consigue se lleva lo que haya en cada red." },
+    { "texto": "El fabricante de mi cartera guarda una copia de mis palabras por si las pierdo.", "verdadero": false, "explicacion": "Nadie más las tiene. Por eso nadie puede devolvértelas, y por eso nadie legítimo te las pide." }
   ]
 }
 </script></div>
 
-<div class="prose-callout prose-callout--danger">
-  <div class="prose-callout-body">La regla de oro: <strong>tus palabras nunca se escriben en un teclado conectado a internet</strong>. Ni en una web, ni en un chat, ni en un documento. La única excepción es restaurar tu wallet en la propia app oficial o en tu <a href="/glosario/cold-wallet">cold wallet</a>, cuando de verdad lo necesitas. Un <a href="/glosario/malware">malware</a> puede leer lo que escribes.</div>
+<h2>La hoja y la foto de Marta</h2>
+
+<p>Marta ya sabe lo que valen sus doce palabras, y repasa cómo las tiene. Hay una hoja de libreta en el cajón del escritorio, con «CLAVES BITCOIN» escrito arriba. Y hay una foto en el móvil, que se copia sola a la nube junto a las de las vacaciones.</p>
+
+<p>La hoja tiene arreglo. La foto, no: no puede saber quién la ha visto ni en cuántos sitios está copiada. Antes de mover un euro más, Marta necesita aprender a guardar unas palabras bien desde el primer minuto.</p>
+
+<h2>Dos peligros que tiran en sentidos contrarios</h2>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Que te las roben</p>
+    <p class="prose-vs-sub">Otra persona las ve o las copia</p>
+    <ul>
+      <li data-tono="contra">Una foto que se sincroniza con la nube</li>
+      <li data-tono="contra">Un archivo en el ordenador o en el correo</li>
+      <li data-tono="contra">Un papel a la vista, con un rótulo que lo delata</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Que las pierdas</p>
+    <p class="prose-vs-sub">Tú ya no puedes llegar a ellas</p>
+    <ul>
+      <li data-tono="contra">Una sola copia que se moja, se quema o se tira</li>
+      <li data-tono="contra">Un escondite tan bueno que lo olvidas</li>
+      <li data-tono="contra">Una palabra mal copiada que nadie comprobó</li>
+    </ul>
+  </div>
 </div>
 
-<h2>Ejercicio del módulo, primera parte</h2>
+<p>Tu <a href="/glosario/seed-phrase">seed phrase</a> es la llave de tu <a href="/glosario/wallet">wallet</a>, y casi todo lo que hagas contra un peligro aumenta el otro. Diez copias repartidas no se pierden nunca, pero alguien acabará encontrando una. Una sola copia muy escondida no la encuentra nadie, y puede que tú tampoco. <strong>El equilibrio es este: pocas copias, bien guardadas y en sitios distintos.</strong></p>
 
-<p>Revisa cómo tienes guardadas hoy las palabras de cada wallet propia que tengas:</p>
+<h2>El proceso, paso a paso</h2>
+
+<p>Esto se hace una vez, el día que creas la cartera, y con calma: a solas, sin cámaras delante y sin prisa.</p>
 
 <ol class="prose-pasos">
-  <li><strong>¿Existe alguna copia digital?</strong> Foto, nota, archivo, correo… Si la hay, considérala comprometida: lo seguro es crear una wallet nueva, guardar bien sus palabras y mover allí los fondos.</li>
-  <li><strong>¿Tienes al menos una copia física</strong> que no se pierda con un solo accidente?</li>
-  <li><strong>¿Has comprobado alguna vez que funciona?</strong></li>
+  <li><strong>Apunta a mano.</strong> En papel, con bolígrafo y letra clara, una palabra por línea y con su número delante: del 1 al 12, o al 24.</li>
+  <li><strong>Comprueba contra la pantalla.</strong> Lee cada palabra dos veces, letra a letra. Una «s» de más basta para que la copia no sirva.</li>
+  <li><strong>Haz una segunda copia</strong>, también a mano, y compárala con la primera palabra por palabra.</li>
+  <li><strong>No pongas qué es.</strong> Ni «bitcoin», ni «cartera», ni el nombre de la aplicación. Quien la encuentre no tiene por qué saber qué tiene delante.</li>
+  <li><strong>Guarda cada copia en un sitio distinto</strong>, cerrado y seco. Dos edificios distintos, si puedes: un incendio o una inundación no deben llevarse las dos.</li>
+  <li><strong>Haz el ensayo de recuperación</strong> que viste en el módulo 2, antes de enviarle nada serio. Si en esa aplicación tienes otra cartera, no la borres: recupera la nueva en otro aparato tuyo.</li>
 </ol>
 
+<p>El papel aguanta años en un sitio seco, pero no un incendio ni una tubería rota. Por eso hay quien, para cantidades que le importan mucho, graba las palabras en una placa de acero. Es el mismo proceso con otro material. Para los 400 euros de Marta, dos hojas bien guardadas son una solución razonable.</p>
+
+<h2>Dónde no se guardan nunca</h2>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Dónde</th><th>Por qué parece buena idea</th><th>Qué falla</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Una foto o una captura</td><td>Es rápida y no se pierde</td><td>Se copia a la nube y la ve cualquier aplicación con permiso para leer tus fotos</td></tr>
+    <tr><td>Notas, documentos o un gestor de contraseñas</td><td>Lo llevas siempre encima</td><td>Vive en un aparato conectado: quien entra en tu cuenta, las lee</td></tr>
+    <tr><td>Un correo o un chat contigo mismo</td><td>Lo encuentras desde cualquier sitio</td><td>Queda guardado en servidores de otros y en tu historial</td></tr>
+    <tr><td>Una web que «comprueba» si son válidas</td><td>Parece una verificación</td><td>Es justo como se roban</td></tr>
+  </tbody>
+</table>
+
+<p>Detrás de las cuatro filas hay un mismo motivo. Un programa malicioso, o <a href="/glosario/malware">malware</a>, puede leer lo que tecleas y lo que guardas en un aparato conectado. De ahí la regla:</p>
+
+<blockquote><strong>Tus palabras no se escriben nunca en un teclado conectado a internet.</strong> La única excepción es la pantalla de recuperación de tu propia cartera, el día que tú decides recuperarla.</blockquote>
+
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "titulo": "¿Protege las palabras o las pone en peligro?",
+  "instrucciones": "Lleva cada costumbre a su grupo.",
+  "grupos": [
+    { "id": "bien", "nombre": "Las protege" },
+    { "id": "mal", "nombre": "Las pone en peligro" }
+  ],
+  "elementos": [
+    { "texto": "Copiarlas a mano en dos hojas y compararlas palabra por palabra", "grupo": "bien", "explicacion": "Dos copias comprobadas: ni un accidente ni una errata te dejan sin ellas." },
+    { "texto": "Guardar la hoja en un sobre con «frase de mi cartera» escrito fuera", "grupo": "mal", "explicacion": "El rótulo le dice a quien la encuentre lo que vale." },
+    { "texto": "Dictárselas al asistente de voz del móvil para tenerlas en una nota", "grupo": "mal", "explicacion": "Acaban en un aparato conectado y en la nube, igual que una foto." },
+    { "texto": "Dejar una copia en casa y otra en casa de un familiar, en sobre cerrado", "grupo": "bien", "explicacion": "Dos sitios distintos: un incendio no se lleva las dos." },
+    { "texto": "Guardar las dos copias juntas, en la misma carpeta", "grupo": "mal", "explicacion": "Lo que destruya una, destruye la otra. Es como tener una sola." },
+    { "texto": "Recuperar la cartera con ellas una vez, antes de enviarle dinero", "grupo": "bien", "explicacion": "Es la única forma de saber que la copia está bien." }
+  ]
+}
+</script></div>
+
+<h2>Y si ya hubo una copia digital</h2>
+
+<p>Es el caso de Marta. Borrar la foto no basta, porque no sabe dónde más está. <strong>Unas palabras que han pasado por un aparato conectado se dan por perdidas</strong>, y la solución es cambiar de palabras: crear una cartera nueva y pasarle el dinero. Así lo hace con sus 400 euros.</p>
+
+<ol class="prose-pasos">
+  <li><strong>Crea una cartera nueva</strong> en la aplicación. Le dará otras doce palabras; si no se las enseña, no es una cartera nueva, sino otra cuenta de la misma, y no sirve. Las nuevas las guarda con el proceso de arriba, esta vez sin foto. No borra nada: en esa aplicación siguen los 400 euros.</li>
+  <li><strong>Copia la dirección de la nueva.</strong> En la cartera nueva pulsa «recibir» y copia la dirección, el código largo que se da para recibir.</li>
+  <li><strong>Prepara el envío en la vieja.</strong> Pulsa «enviar», pega la dirección y compárala entera con la de la nueva.</li>
+  <li><strong>Envía primero muy poco</strong>, unos 10 euros, y espera a verlos en la cartera nueva. Cada envío paga una pequeña comisión a la red.</li>
+  <li><strong>Envía el resto</strong> cuando la prueba haya llegado, comprobando la dirección otra vez.</li>
+  <li><strong>Deja de usar la vieja.</strong> Borra la foto y guarda la hoja, marcada como vieja, por si alguien le paga a la dirección antigua. En su plataforma cambia la dirección guardada por la nueva.</li>
+</ol>
+
+<p>Aquí Marta mueve una sola moneda dentro de su propia red, que es el caso más sencillo. Elegir bien la red cuando hay varias, y la rutina completa para cualquier envío, las verás en la lección «Enviar y firmar sin errores», del módulo 5. Si tienes dudas, espera a esa lección: una foto antigua es un riesgo, y un envío mal hecho es una pérdida segura.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> la foto «de momento». Se hace el primer día, con la idea de apuntarlas luego en papel, y se queda ahí años. Mientras hay 20 euros no pasa nada. El problema llega cuando la cartera guarda 2.000 y la foto sigue en la nube, al alcance de quien adivine una contraseña.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: revisa cómo están guardadas tus palabras</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> papel y bolígrafo. Si no tienes una cartera propia, revisa la de Marta: una hoja con rótulo en el cajón del escritorio y una foto en el móvil.</p>
+<ol class="prose-pasos">
+  <li><strong>Busca copias digitales.</strong> Mira la galería, las notas, el correo y la nube. Apunta cuántas hay.</li>
+  <li><strong>Cuenta las copias en papel o metal</strong> y en cuántos sitios distintos están. No escribas dónde.</li>
+  <li><strong>Mira si alguna dice lo que es</strong>, por un rótulo o por estar junto a la caja del aparato.</li>
+  <li><strong>Contesta sí o no:</strong> ¿has recuperado alguna vez la cartera con esas palabras?</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> el estado real de tus copias. Está bien si el resultado es cero copias digitales, dos físicas en dos sitios, ninguna con rótulo y una recuperación hecha. Cada respuesta distinta es una tarea, y la primera siempre es la copia digital.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "La revisión de Marta da esto: una foto en el móvil, una hoja en el cajón con rótulo, ninguna segunda copia y ninguna recuperación hecha. ¿Por dónde empieza?",
+  "opciones": [
+    "Borra la foto del móvil y de la nube, y da el problema por resuelto",
+    "Hace una segunda copia de esas mismas palabras y la lleva a otro sitio",
+    "Graba esas doce palabras en una placa de acero, que aguanta el fuego",
+    "Crea una cartera nueva y le pasa los 400 euros"
+  ],
+  "correcta": 3,
+  "explicacion": "Esas palabras estuvieron en una foto copiada a la nube: no hay forma de saber quién las tiene. Borrarla, copiarla mejor o grabarla en acero protege unas palabras que ya no son secretas. Primero se cambian; después se guardan bien las nuevas."
+}
+</script></div>
+
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> guarda tu seed phrase fuera de cualquier dispositivo conectado, en papel o en metal, con una copia en otro sitio y sin etiquetas que digan lo que es. Nada de fotos, notas, correos ni webs. Si alguna vez la tuviste en digital, crea una wallet nueva y mueve tus fondos.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> tus palabras se apuntan a mano, se comprueban, se copian dos veces y se guardan en dos sitios, sin rótulo y lejos de cualquier aparato conectado. Si alguna vez estuvieron en una foto, una nota o un correo, no las arregles: crea una cartera nueva y pásale el dinero.</div>
 </div>

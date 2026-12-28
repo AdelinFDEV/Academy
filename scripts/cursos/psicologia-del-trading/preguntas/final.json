@@ -1,522 +1,702 @@
 [
   {
-    "clave": "pt-f-01",
+    "clave": "pt2-f-01",
     "leccion": "lo-que-dicen-los-datos",
-    "enunciado": "¿Qué obliga a publicar la ESMA a todo broker de CFD en su publicidad?",
+    "tipo": "aplicar",
+    "enunciado": "La ESMA dio unas pérdidas medias por cliente de entre 1.600 € y 29.000 €, según el país. Gonzalo va a probar los CFD con 500 €. ¿Qué le dice a él esa cifra?",
     "opciones": [
-      "Su beneficio anual",
-      "El número de empleados",
-      "La rentabilidad de sus mejores clientes",
-      "El porcentaje de sus cuentas minoristas que pierde dinero"
+      "Que con 500 € queda fuera de la estadística",
+      "Que perderá 1.600 €, que es lo mínimo que se pierde",
+      "Cómo le fue de media a otros, no cuánto perderá él",
+      "Que perderá los 500 €, porque la media es mayor"
+    ],
+    "correcta": 2,
+    "explicacion": "Es una media de muchos clientes, con cuentas y países distintos. Sirve para saber que perder es lo habitual, no para calcular lo que le pasará a una persona."
+  },
+  {
+    "clave": "pt2-f-02",
+    "leccion": "lo-que-dicen-los-datos",
+    "tipo": "aplicar",
+    "enunciado": "¿Cuál de estas frases cuenta bien el dato de la CNMV sobre los CFD?",
+    "opciones": [
+      "En España pierde hoy el 82 % de quienes invierten en bolsa",
+      "En España se perdió el 82 % del dinero que se metió en CFD",
+      "En España acaba en pérdidas el 82 % de las operaciones",
+      "En España perdió el 82 % de los clientes, entre 2015 y 2016"
     ],
     "correcta": 3,
-    "explicacion": "Es el aviso estandarizado de riesgo, y es el dato más útil de su página: cómo le va a la mayoría de sus clientes."
+    "explicacion": "La cifra cuenta clientes que perdieron, no dinero ni operaciones. Y vale para un producto, un país y unas fechas."
   },
   {
-    "clave": "pt-f-02",
-    "leccion": "lo-que-dicen-los-datos",
-    "enunciado": "Lees que «el 95 % de los traders pierde todo en 90 días». ¿Qué dice el curso de cifras así?",
-    "opciones": [
-      "Que es una cifra redonda que nadie ha medido; cada dato debe ir con su producto, su país y su periodo",
-      "Que es un dato de la ESMA",
-      "Que se queda corta",
-      "Que solo vale para cripto"
-    ],
-    "correcta": 0,
-    "explicacion": "Exagerar los datos es tan engañoso como quitarles peso."
-  },
-  {
-    "clave": "pt-f-03",
+    "clave": "pt2-f-03",
     "leccion": "operar-mas-no-es-operar-mejor",
-    "enunciado": "¿Cuáles son las dos razones por las que operar mucho perjudicaba a los hogares del estudio de Barber y Odean?",
+    "tipo": "aplicar",
+    "enunciado": "Tu cuenta es de 5.000 € y no quieres gastar más del 6 % al año en operar. Cada operación te cuesta 2,50 € entre entrar y salir. ¿Cuántas puedes hacer al año como mucho?",
     "opciones": [
-      "Los impuestos y la inflación",
-      "El apalancamiento y las liquidaciones",
-      "La falta de información y la mala conexión",
-      "Los costes de cada operación y que, de media, cambiaban valores buenos por otros peores"
-    ],
-    "correcta": 3,
-    "explicacion": "Los costes repetidos y unas decisiones que, de media, empeoraban la cartera."
-  },
-  {
-    "clave": "pt-f-04",
-    "leccion": "se-puede-vivir-del-day-trading",
-    "enunciado": "Un curso de trading te promete que «todos pierden al principio, es el precio de aprender». ¿Qué matiz aporta el estudio brasileño?",
-    "opciones": [
-      "Que es verdad: al año todos ganan",
-      "Que solo pierden los que no pagan cursos",
-      "Que no encontró pruebas de que la experiencia sola hiciera mejorar a la gente",
-      "Que se aprende en tres meses"
+      "300",
+      "750",
+      "120",
+      "60"
     ],
     "correcta": 2,
-    "explicacion": "Puedes pagar ese «precio» y no aprender nada si solo repites. Hace falta revisar tus decisiones de forma sistemática."
+    "explicacion": "El 6 % de 5.000 son 300 €, y 300 ÷ 2,50 = 120 operaciones: diez al mes. Quien responde 60 ha contado dos veces la entrada y la salida."
   },
   {
-    "clave": "pt-f-05",
-    "leccion": "que-puede-hacer-la-psicologia",
-    "enunciado": "¿Qué dos piezas hacen falta para ganar dinero operando, según el curso?",
+    "clave": "pt2-f-04",
+    "leccion": "operar-mas-no-es-operar-mejor",
+    "tipo": "aplicar",
+    "enunciado": "Una plataforma presume de «cero comisiones». Compras 10 unidades a 50,20 € y en ese mismo momento solo podrías venderlas a 50 €. Si haces 200 operaciones así al año, ¿cuánto te cuesta operar?",
     "opciones": [
-      "Suerte y capital",
-      "Apalancamiento y paciencia",
-      "Información privilegiada y velocidad",
-      "Un método con ventaja y la capacidad de ejecutarlo sin que la cabeza lo estropee"
-    ],
-    "correcta": 3,
-    "explicacion": "La psicología trabaja la ejecución. Sin ventaja, no hay nada que ejecutar bien."
-  },
-  {
-    "clave": "pt-f-06",
-    "leccion": "que-puede-hacer-la-psicologia",
-    "enunciado": "¿Qué sugiere que el estudio de Lo, Repin y Steenbarger no encontrara un «perfil de trader» en los tests de personalidad?",
-    "opciones": [
-      "Que operar bien puede ser una habilidad que se trabaja, no un rasgo innato",
-      "Que nadie puede operar bien",
-      "Que los tests no sirven para nada",
-      "Que solo los extrovertidos ganan"
-    ],
-    "correcta": 0,
-    "explicacion": "Es la base de este curso: la ejecución se puede entrenar."
-  },
-  {
-    "clave": "pt-f-07",
-    "leccion": "teoria-prospectiva-y-aversion-a-la-perdida",
-    "enunciado": "Una operación va perdiendo y estás pensando en quitar el stop «para darle una oportunidad». ¿Qué parte de la teoría prospectiva lo explica?",
-    "opciones": [
-      "El efecto certeza",
-      "Que sobrestimamos las ganancias pequeñas",
-      "Que importa la riqueza total",
-      "Que ante pérdidas nos volvemos buscadores de riesgo"
-    ],
-    "correcta": 3,
-    "explicacion": "Es el efecto reflejo: ante una pérdida segura, preferimos jugárnosla a no perder."
-  },
-  {
-    "clave": "pt-f-08",
-    "leccion": "teoria-prospectiva-y-aversion-a-la-perdida",
-    "enunciado": "¿Cuál de estas afirmaciones sobre el coeficiente de aversión a la pérdida de 2,25 es correcta?",
-    "opciones": [
-      "Es una constante universal igual para todos",
-      "Es una estimación media; varía entre personas y contextos",
-      "Significa que perder es 2,25 veces más probable",
-      "Solo se aplica a apuestas de casino"
-    ],
-    "correcta": 1,
-    "explicacion": "Lo que se mantiene es la dirección: a casi todo el mundo le pesa más perder que ganar."
-  },
-  {
-    "clave": "pt-f-09",
-    "leccion": "el-efecto-disposicion",
-    "enunciado": "En tu Diario, la cifra «Objetivo conseguido» marca un 40 %: de media cierras tus ganadoras con menos de la mitad de lo que buscabas. ¿Qué sesgo describe?",
-    "opciones": [
-      "El anclaje",
-      "La ilusión de control",
-      "El sesgo de confirmación",
-      "La mitad «vender pronto» del efecto disposición"
-    ],
-    "correcta": 3,
-    "explicacion": "Vender pronto lo que gana es una de las dos mitades del efecto disposición."
-  },
-  {
-    "clave": "pt-f-10",
-    "leccion": "el-efecto-disposicion",
-    "enunciado": "Durante dos semanas etiquetas tus cierres. Resultado: 4 «plan», 7 «miedo» y 5 «esperanza». ¿Qué te dice?",
-    "opciones": [
-      "Que tu método no tiene ventaja",
-      "Que la mayoría de tus cierres los decide la emoción, no tu plan: tu primer trabajo es de ejecución",
-      "Que debes operar más",
-      "Nada: son pocas operaciones para cualquier conclusión"
-    ],
-    "correcta": 1,
-    "explicacion": "La ejecución se juzga desde la primera operación; el método, con una muestra grande."
-  },
-  {
-    "clave": "pt-f-11",
-    "leccion": "dinero-de-la-casa-y-querer-empatar",
-    "enunciado": "Llevas +3R en el día y piensas: «si pierdo, solo pierdo lo que he ganado hoy». ¿Qué haces según el curso?",
-    "opciones": [
-      "Mantener tu tamaño fijo: lo ganado es tan tuyo como lo depositado",
-      "Subir el tamaño, porque es dinero de la casa",
-      "Retirar todo y no volver a operar",
-      "Operar sin stop"
-    ],
-    "correcta": 0,
-    "explicacion": "Tratar lo ganado como algo distinto es la contabilidad mental que está detrás del efecto dinero de la casa."
-  },
-  {
-    "clave": "pt-f-12",
-    "leccion": "la-biologia-del-riesgo",
-    "enunciado": "En el estudio de Kuhnen y Knutson, ¿qué zona cerebral se activaba antes de las elecciones arriesgadas?",
-    "opciones": [
-      "La ínsula anterior",
-      "El núcleo accumbens",
-      "El cerebelo",
-      "La corteza visual"
-    ],
-    "correcta": 1,
-    "explicacion": "El núcleo accumbens precedía a las elecciones arriesgadas; la ínsula anterior, a las prudentes."
-  },
-  {
-    "clave": "pt-f-13",
-    "leccion": "la-biologia-del-riesgo",
-    "enunciado": "Antes de entrar notas el pulso acelerado y prisa por pulsar. ¿Qué propone el curso?",
-    "opciones": [
-      "Ignorarlo y entrar",
-      "Doblar el tamaño mientras estás activado",
-      "Tomar un café para concentrarte",
-      "Usarlo como información sobre tu estado, apuntarlo y pasar tu lista antes de decidir"
-    ],
-    "correcta": 3,
-    "explicacion": "No puedes apagar el cuerpo, pero puedes escucharlo sin obedecerle."
-  },
-  {
-    "clave": "pt-f-14",
-    "leccion": "exceso-de-confianza-e-ilusion-de-control",
-    "enunciado": "No te separas del gráfico porque sientes que, si lo vigilas, la operación irá mejor. ¿Qué es?",
-    "opciones": [
-      "Sobrestimación",
-      "Ilusión de control",
-      "Exceso de precisión",
-      "Aversión a la pérdida"
-    ],
-    "correcta": 1,
-    "explicacion": "Creer que influyes en algo que depende del azar es ilusión de control."
-  },
-  {
-    "clave": "pt-f-15",
-    "leccion": "exceso-de-confianza-e-ilusion-de-control",
-    "enunciado": "Tras cinco aciertos seguidos en tus primeras operaciones, crees que tienes un don. ¿Qué dice el curso?",
-    "opciones": [
-      "Que con tan pocas operaciones el azar lo explica casi todo",
-      "Que es una prueba sólida de habilidad",
-      "Que debes subir el tamaño cuanto antes",
-      "Que es hora de dejar tu trabajo"
-    ],
-    "correcta": 0,
-    "explicacion": "La confianza tiene que venir de una muestra grande, no de la última semana."
-  },
-  {
-    "clave": "pt-f-16",
-    "leccion": "el-sesgo-de-confirmacion",
-    "enunciado": "Tu operación va en contra y solo lees análisis alcistas; los bajistas los llamas FUD. ¿Qué haces según el curso?",
-    "opciones": [
-      "Buscar más análisis alcistas para estar seguro",
-      "Mover el stop por si acaso",
-      "Volver a tu condición de invalidez escrita antes de entrar y aplicarla",
-      "Preguntar en redes qué opina la mayoría"
-    ],
-    "correcta": 2,
-    "explicacion": "La información ya no sirve para decidir, sino para justificar no cerrar. Tu regla escrita decide por ti."
-  },
-  {
-    "clave": "pt-f-17",
-    "leccion": "el-sesgo-de-confirmacion",
-    "enunciado": "¿Por qué informarse más no protege del sesgo de confirmación?",
-    "opciones": [
-      "Porque la información siempre es falsa",
-      "Porque si buscas de forma sesgada, más información solo aumenta tu seguridad sin mejorar la decisión",
-      "Porque no hay tiempo",
-      "Sí protege, siempre"
-    ],
-    "correcta": 1,
-    "explicacion": "El problema es cómo buscas, no cuánto."
-  },
-  {
-    "clave": "pt-f-18",
-    "leccion": "el-anclaje",
-    "enunciado": "Una moneda llegó a 4 $ y ahora está a 1 $. Un amigo dice que «está regalada». ¿Qué sesgo es?",
-    "opciones": [
-      "Anclaje al máximo histórico",
-      "Efecto disposición",
-      "Ilusión de control",
-      "Ninguno: es un análisis correcto"
-    ],
-    "correcta": 0,
-    "explicacion": "El ATH no es un valor justo: es solo el precio más alto que alguien pagó, a veces en plena euforia."
-  },
-  {
-    "clave": "pt-f-19",
-    "leccion": "el-anclaje",
-    "enunciado": "Compraste a 3.000, el precio está en 2.400 y hoy no abrirías esa compra. ¿Qué te mantiene dentro?",
-    "opciones": [
-      "Tu análisis",
-      "Tu stop-loss",
-      "El ancla de tu precio de entrada, un coste hundido",
-      "La esperanza de tu método"
-    ],
-    "correcta": 2,
-    "explicacion": "La pérdida ya existe. La decisión es qué hacer desde ahora, según tu plan."
-  },
-  {
-    "clave": "pt-f-20",
-    "leccion": "redes-finfluencers-y-copy-trading",
-    "enunciado": "Ves un vídeo que recomienda un token con una cuenta atrás de «solo hoy». ¿Qué dice el filtro del curso?",
-    "opciones": [
-      "Entrar rápido antes de que suba",
-      "No operar hoy: no estaba en tu plan y la urgencia es una señal de alarma",
-      "Entrar con poco por si acaso",
-      "Copiar al creador del vídeo"
-    ],
-    "correcta": 1,
-    "explicacion": "Si la operación no estaba en tu plan antes del vídeo, es el vídeo el que decide. Casi todo puede esperar 24 horas."
-  },
-  {
-    "clave": "pt-f-21",
-    "leccion": "redes-finfluencers-y-copy-trading",
-    "enunciado": "¿Qué exige el reglamento europeo MiCA a la publicidad de criptoactivos?",
-    "opciones": [
-      "Que garantice rentabilidades",
-      "Que sea imparcial, clara y no engañosa, y que se reconozca como publicidad",
-      "Que solo se haga en televisión",
-      "Nada: no la regula"
-    ],
-    "correcta": 1,
-    "explicacion": "Un vídeo que recomienda una moneda sin decir que es un anuncio pagado ya es una señal de alarma."
-  },
-  {
-    "clave": "pt-f-22",
-    "leccion": "una-operacion-no-significa-nada",
-    "enunciado": "Entraste por un impulso, sin stop, y ganaste +3R. ¿Cómo la juzga el curso?",
-    "opciones": [
-      "Como una decisión mala con un resultado bueno: la casilla más peligrosa",
-      "Como una buena operación, porque ganó",
-      "Como una operación neutra",
-      "Como prueba de que tienes intuición"
-    ],
-    "correcta": 0,
-    "explicacion": "Te enseña que saltarte el plan funciona, y eso lo pagarás en otra operación."
-  },
-  {
-    "clave": "pt-f-23",
-    "leccion": "una-operacion-no-significa-nada",
-    "enunciado": "Seguiste tu plan y el stop saltó justo antes de que el precio se fuera a tu objetivo. ¿Qué fue?",
-    "opciones": [
-      "Un error de ejecución",
-      "Una buena decisión con un resultado malo: se repite igualmente",
-      "Una prueba de que el stop estaba mal siempre",
-      "Un motivo para quitar los stops"
-    ],
-    "correcta": 1,
-    "explicacion": "El resultado de una operación aislada no juzga tu decisión. Juzga la serie."
-  },
-  {
-    "clave": "pt-f-24",
-    "leccion": "piensa-en-r",
-    "enunciado": "Un trader acierta el 70 %, gana 0,5R de media y pierde 1,5R de media. ¿Tiene ventaja?",
-    "opciones": [
-      "Sí, porque acierta mucho",
-      "Sí: +0,35R por operación",
-      "No: su esperanza es −0,1R por operación",
-      "No se puede saber"
-    ],
-    "correcta": 2,
-    "explicacion": "0,7 × 0,5 − 0,3 × 1,5 = 0,35 − 0,45 = −0,10R. Acertar mucho no basta."
-  },
-  {
-    "clave": "pt-f-25",
-    "leccion": "piensa-en-r",
-    "enunciado": "Revisas 20 operaciones: 6 terminaron por debajo de −1R. ¿Qué indica?",
-    "opciones": [
-      "Que tu método es malo",
-      "Un problema de ejecución: algo pasa entre la entrada y la salida, como mover el stop",
-      "Mala suerte con los precios",
-      "Nada relevante"
-    ],
-    "correcta": 1,
-    "explicacion": "Si respetaras el stop, ninguna pasaría de −1R salvo saltos de precio. Tu objetivo es cero."
-  },
-  {
-    "clave": "pt-f-26",
-    "leccion": "el-tamano-de-posicion-te-protege",
-    "enunciado": "Tienes 10.000 € y arriesgas el 1 %. Entrada en 100, stop en 95. ¿Cuántas unidades compras?",
-    "opciones": [
-      "10",
-      "20",
-      "100",
-      "1.000"
-    ],
-    "correcta": 1,
-    "explicacion": "1R = 100 €. Distancia al stop = 5. 100 / 5 = 20 unidades, que valen 2.000 €."
-  },
-  {
-    "clave": "pt-f-27",
-    "leccion": "el-tamano-de-posicion-te-protege",
-    "enunciado": "Tu posición, bien calculada con un stop cercano, vale más que tu cuenta entera. ¿Cuánto arriesgas?",
-    "opciones": [
-      "Toda la cuenta",
-      "Lo que fijaste como 1R, si respetas el stop",
-      "El doble de la cuenta",
+      "200 €",
+      "40 €",
+      "400 €",
       "Nada"
     ],
-    "correcta": 1,
-    "explicacion": "El tamaño lo decide la distancia al stop. Lo que arriesgas sigue siendo 1R."
+    "correcta": 2,
+    "explicacion": "Pierdes 0,20 € en cada una de las 10 unidades: 2 € por operación, y 400 € en 200 operaciones. No se llama comisión, pero se paga igual: es el spread."
   },
   {
-    "clave": "pt-f-28",
+    "clave": "pt2-f-05",
+    "leccion": "se-puede-vivir-del-day-trading",
+    "tipo": "aplicar",
+    "enunciado": "Quieres sacar 900 € al mes y supones que tu cuenta ganará un 10 % al año, que tampoco es seguro. ¿Qué cuenta necesitarías?",
+    "opciones": [
+      "9.000 €",
+      "90.000 €",
+      "10.800 €",
+      "108.000 €"
+    ],
+    "correcta": 3,
+    "explicacion": "900 × 12 = 10.800 € al año. Si eso tiene que ser el 10 %, la cuenta es diez veces mayor: 108.000 €. Los 9.000 € salen de olvidar que el sueldo es mensual."
+  },
+  {
+    "clave": "pt2-f-06",
+    "leccion": "se-puede-vivir-del-day-trading",
+    "tipo": "caso",
+    "enunciado": "Alberto hace day trading con criptomonedas y dice: «El estudio de Brasil no va conmigo, era de futuros de bolsa». ¿Qué le contestas?",
+    "opciones": [
+      "Que en las criptomonedas se aprende antes, porque el mercado nunca cierra",
+      "Que sí va con él: el 97 % vale igual para cualquier mercado y cualquier año",
+      "Que tiene razón: en un mercado distinto, los resultados serán distintos",
+      "Que no mide lo suyo, pero tampoco le da motivos para esperar algo mejor"
+    ],
+    "correcta": 3,
+    "explicacion": "Un estudio vale para lo que midió. Pero que no hable de su mercado no es una prueba a su favor: tendrá que mirar sus propios números."
+  },
+  {
+    "clave": "pt2-f-07",
+    "leccion": "que-puede-hacer-la-psicologia",
+    "tipo": "aplicar",
+    "enunciado": "Cinco operaciones. Según el plan: +60 €, −20 € y −20 €. Fuera del plan: +50 € y −90 €. ¿Qué sale al separarlas?",
+    "opciones": [
+      "El plan suma 20 € y lo de fuera resta 40 €",
+      "El plan suma 60 € y lo de fuera resta 90 €",
+      "El plan suma 110 € y lo de fuera resta 130 €",
+      "El plan resta 20 € y lo de fuera suma 40 €"
+    ],
+    "correcta": 0,
+    "explicacion": "60 − 20 − 20 = +20 €, y 50 − 90 = −40 €. Juntas dan −20 €. Sumar 110 € por un lado y 130 € por otro es separar ganadas y perdidas, que es otra cuenta."
+  },
+  {
+    "clave": "pt2-f-08",
+    "leccion": "que-puede-hacer-la-psicologia",
+    "tipo": "caso",
+    "enunciado": "Andrea ha cambiado de estrategia cuatro veces en seis meses, siempre después de un mes malo. Nunca apuntó si la cumplía. ¿Qué le conviene hacer primero?",
+    "opciones": [
+      "Volver a la que mejor mes le dio de las cuatro",
+      "Buscar una quinta con más porcentaje de acierto",
+      "Mezclar lo mejor de las cuatro que ya ha probado",
+      "Quedarse con una y apuntar si la cumple"
+    ],
+    "correcta": 3,
+    "explicacion": "Sin saber si cumplía, no puede decir si falló el método o la ejecución. Un mes bueno o malo tampoco lo aclara."
+  },
+  {
+    "clave": "pt2-f-09",
+    "leccion": "que-puede-hacer-la-psicologia",
+    "tipo": "recordar",
+    "enunciado": "En el estudio de 2005 en el que 69 day traders contestaron encuestas a diario durante cinco semanas, ¿a quiénes les fue peor?",
+    "opciones": [
+      "A quienes reaccionaban con más intensidad a ganar y a perder",
+      "A quienes llevaban menos años operando en ese mercado",
+      "A quienes tenían una personalidad poco apta para el trading",
+      "A quienes sentían miedo, pero no a quienes sentían euforia"
+    ],
+    "correcta": 0,
+    "explicacion": "La intensidad iba con peores resultados tanto al ganar como al perder. No apareció una «personalidad de trader». Van juntas; no prueba que una cause la otra."
+  },
+  {
+    "clave": "pt2-f-10",
+    "leccion": "teoria-prospectiva-y-aversion-a-la-perdida",
+    "tipo": "aplicar",
+    "enunciado": "Te ofrecen 40 € seguros o un 60 % de posibilidades de ganar 80 €. ¿Qué vale más de media y qué suele elegir la mayoría?",
+    "opciones": [
+      "Valen más los 40 €, y la mayoría elige la apuesta",
+      "Vale más la apuesta, y la mayoría la elige",
+      "Vale más la apuesta, y la mayoría elige los 40 €",
+      "Valen más los 40 €, y la mayoría los elige"
+    ],
+    "correcta": 2,
+    "explicacion": "La apuesta vale de media 48 €. Con una ganancia delante, la mayoría asegura aunque deje algo por el camino. Es lo que lleva a cerrar pronto las ganadoras."
+  },
+  {
+    "clave": "pt2-f-11",
+    "leccion": "teoria-prospectiva-y-aversion-a-la-perdida",
+    "tipo": "caso",
+    "enunciado": "Ana y Luis tienen cada uno una posición abierta que hoy vale 3.000 €. Ana la compró por 2.000 € y Luis, por 4.000 €. Según la teoría prospectiva, ¿a quién le costará más cerrar y preferirá jugársela?",
+    "opciones": [
+      "A Ana, porque va ganando y quiere sacar todavía más",
+      "A ninguno, porque lo que cuenta es el valor de hoy",
+      "A los dos igual, porque tienen el mismo dinero",
+      "A Luis, porque se ve perdiendo respecto a su compra"
+    ],
+    "correcta": 3,
+    "explicacion": "Importa el cambio respecto al punto de partida, no el total. En pérdidas atrae la apuesta que promete volver; a Ana, con la ganancia abierta, lo que le apetece es asegurar."
+  },
+  {
+    "clave": "pt2-f-12",
+    "leccion": "el-efecto-disposicion",
+    "tipo": "aplicar",
+    "enunciado": "Seis operaciones ganadas suman 180 € y cuatro perdidas suman 240 €. ¿Qué acierto habría necesitado con esas medias para quedarse a cero?",
+    "opciones": [
+      "El 57 %",
+      "El 60 %",
+      "El 67 %",
+      "El 33 %"
+    ],
+    "correcta": 2,
+    "explicacion": "Gana 30 € de media y pierde 60 €: 60 ÷ (30 + 60) = 67 %. Acertó el 60 %, y por eso pierde. El 57 % sale de usar los totales en vez de las medias."
+  },
+  {
+    "clave": "pt2-f-13",
+    "leccion": "el-efecto-disposicion",
+    "tipo": "caso",
+    "enunciado": "Rosa necesita dinero y tiene dos monedas: una gana un 20 % y otra pierde un 20 %. Vende la que gana, «porque la otra ya la venderé cuando se recupere». ¿Qué está decidiendo por ella?",
+    "opciones": [
+      "El riesgo que tiene cada moneda",
+      "La previsión de cada moneda",
+      "El precio al que compró cada una",
+      "El dinero que necesita sacar"
+    ],
+    "correcta": 2,
+    "explicacion": "Junta dos ideas: vender lo que gana y aguantar lo que pierde (módulo 2), con el precio de compra como ancla (módulo 3). No ha dicho qué espera de ninguna de las dos."
+  },
+  {
+    "clave": "pt2-f-14",
+    "leccion": "dinero-de-la-casa-y-querer-empatar",
+    "tipo": "recordar",
+    "enunciado": "En los experimentos sobre «querer empatar», ¿qué atraía más a la gente después de perder?",
+    "opciones": [
+      "Las apuestas pequeñas, para perder despacio",
+      "Las apuestas que podían dejarla a cero",
+      "Las opciones seguras, para no perder más",
+      "Cualquier apuesta, cuanto más grande mejor"
+    ],
+    "correcta": 1,
+    "explicacion": "El estudio no dice que tras perder siempre se arriesgue más. Dice que atrae, sobre todo, lo que permite volver al punto de partida."
+  },
+  {
+    "clave": "pt2-f-15",
+    "leccion": "dinero-de-la-casa-y-querer-empatar",
+    "tipo": "caso",
+    "enunciado": "En Barings, la misma persona operaba y llevaba el registro, y pudo esconder pérdidas más de dos años. ¿Qué costumbre te protege de algo parecido en tu cuenta?",
+    "opciones": [
+      "Repartir el dinero en varias cuentas, para no ver nunca el total",
+      "Apuntar todas las operaciones, también las que te avergüenzan",
+      "Operar un solo mercado, el que mejor conozcas",
+      "Mirar el saldo varias veces al día mientras operas"
+    ],
+    "correcta": 1,
+    "explicacion": "Quien opera solo también lleva su propio registro, y es fácil dejar fuera las feas. Si no están todas, los números cuentan otra historia."
+  },
+  {
+    "clave": "pt2-f-16",
+    "leccion": "la-biologia-del-riesgo",
+    "tipo": "caso",
+    "enunciado": "Joaquín no nota ninguna señal de alarma: está tranquilo y centrado. Piensa que hoy puede arriesgar algo más de lo normal. ¿Qué falla en su idea?",
+    "opciones": [
+      "Que no suene la alarma no es un permiso para subir el riesgo",
+      "Que sin señales del cuerpo es mejor no operar ese día",
+      "Que la calma suele ser el aviso de que viene una pérdida",
+      "Que antes debería comprobar si el mercado está tranquilo"
+    ],
+    "correcta": 0,
+    "explicacion": "Las señales sirven para parar, no para acelerar. Estar bien le deja operar con su riesgo de siempre, el que ya tiene escrito."
+  },
+  {
+    "clave": "pt2-f-17",
+    "leccion": "la-biologia-del-riesgo",
+    "tipo": "caso",
+    "enunciado": "Un anuncio vende un suplemento que «calma las hormonas del estrés para que operes como un profesional». ¿Qué respuesta encaja con lo que se ha medido?",
+    "opciones": [
+      "A los profesionales también les reacciona el cuerpo",
+      "Los profesionales ganan porque su cuerpo no reacciona",
+      "Solo serviría a quien opera con mucho dinero",
+      "Funcionaría, porque sin estrés se acierta más"
+    ],
+    "correcta": 0,
+    "explicacion": "Se vieron reacciones en diez profesionales mientras operaban, y ese estudio no dice que quitarlas haga ganar. La idea de la que parte el anuncio es falsa."
+  },
+  {
+    "clave": "pt2-f-18",
+    "leccion": "exceso-de-confianza-e-ilusion-de-control",
+    "tipo": "caso",
+    "enunciado": "Nico no deja puesta su orden de salida. Prefiere cerrar él a mano, porque «así controlo cómo acaba». ¿Qué está confundiendo?",
+    "opciones": [
+      "El precio de compra con el precio de mercado",
+      "Pulsar el botón con decidir hacia dónde va el precio",
+      "Una operación que gana con una bien hecha",
+      "Un buen método con uno que acierta poco"
+    ],
+    "correcta": 1,
+    "explicacion": "Es ilusión de control. Lo que sí controla es dónde sale, y dejar la orden puesta lo asegura mejor que esperar al último momento con dinero en juego."
+  },
+  {
+    "clave": "pt2-f-19",
+    "leccion": "exceso-de-confianza-e-ilusion-de-control",
+    "tipo": "aplicar",
+    "enunciado": "Damián cree que acierta el 60 % de las veces. Cuenta sus operaciones y es el 45 %. Gana 1R o pierde 1R en todas. Creía tener una esperanza de +0,20R; ¿cuál le sale?",
+    "opciones": [
+      "−0,10R",
+      "−0,55R",
+      "+0,10R",
+      "+0,05R"
+    ],
+    "correcta": 0,
+    "explicacion": "0,45 × 1 − 0,55 × 1 = −0,10R. Lo que creía de sí mismo convertía en ganador un método que, en esas operaciones, pierde. El exceso de confianza también se mide en R."
+  },
+  {
+    "clave": "pt2-f-20",
+    "leccion": "el-sesgo-de-confirmacion",
+    "tipo": "aplicar",
+    "enunciado": "Tu idea: «Compro esta moneda porque han anunciado un acuerdo con una gran empresa». ¿Cuál es el mejor argumento en contra?",
+    "opciones": [
+      "A mucha gente no le gusta esta moneda, y lo dice cada día en redes",
+      "El precio de una moneda a veces sube y a veces baja",
+      "Siempre puede ocurrir algo malo que nadie espera",
+      "El acuerdo ya es público, y el precio puede haberlo recogido"
+    ],
+    "correcta": 3,
+    "explicacion": "Ataca la razón concreta por la que quieres comprar. Los otros valen para cualquier moneda en cualquier día, así que no te obligan a pensar en esta."
+  },
+  {
+    "clave": "pt2-f-21",
+    "leccion": "el-sesgo-de-confirmacion",
+    "tipo": "caso",
+    "enunciado": "Manuel quiere informarse mejor sobre una moneda que ya tiene. Empieza a seguir veinte cuentas más, todas de gente que también la ha comprado. ¿Qué va a conseguir?",
+    "opciones": [
+      "Enterarse antes que otros de las malas noticias",
+      "Un resultado más fiable, por tener más opiniones",
+      "Sentirse más seguro, sin saber más que antes",
+      "Compensar su sesgo con el de otras personas"
+    ],
+    "correcta": 2,
+    "explicacion": "Veinte personas que ya están dentro miran lo mismo que él. Para aprender algo tendría que leer a quien ha decidido no comprarla."
+  },
+  {
+    "clave": "pt2-f-22",
+    "leccion": "el-anclaje",
+    "tipo": "caso",
+    "enunciado": "Luis descarta un anuncio que promete un 40 % al mes y se queda con otro que ofrece un 12 % al mes, «mucho más realista». ¿Por qué se lo parece?",
+    "opciones": [
+      "Porque un 12 % al mes es lo normal en cripto",
+      "Porque lo compara con el 40 % que ha visto antes",
+      "Porque ha comprobado de dónde sale el 12 %",
+      "Porque quien promete menos suele cumplirlo"
+    ],
+    "correcta": 1,
+    "explicacion": "El primer número hace de ancla y el segundo parece prudente a su lado. Nadie ha justificado el 12 %, que sigue siendo enorme."
+  },
+  {
+    "clave": "pt2-f-23",
+    "leccion": "el-anclaje",
+    "tipo": "aplicar",
+    "enunciado": "Compraste por 2.000 € y hoy tu posición vale 800 €. No tenías ningún plan. ¿Qué pregunta te suelta del precio de compra?",
+    "opciones": [
+      "Con 800 € en la mano, ¿la compraría hoy?",
+      "Con 2.000 € en la mano, ¿la compraría hoy?",
+      "¿A qué precio llegó en su mejor momento?",
+      "¿Cuánto tiene que subir para recuperar 2.000 €?"
+    ],
+    "correcta": 0,
+    "explicacion": "Lo que tienes hoy son 800 €. Las otras tres vuelven a tu compra o a un récord. Y para recuperar haría falta un 150 %, que no es una razón para que ocurra."
+  },
+  {
+    "clave": "pt2-f-24",
+    "leccion": "redes-finfluencers-y-copy-trading",
+    "tipo": "caso",
+    "enunciado": "Un vídeo sobre una moneda lleva el rótulo «publicidad». Clara dice: «Si lo avisan, es que cumple la ley y es de fiar». ¿Qué le aclaras?",
+    "opciones": [
+      "Que la ley prohíbe anunciar criptomonedas en vídeos",
+      "Que el rótulo dice que es un anuncio, no que sea seguro",
+      "Que solo es de fiar si lo presenta la propia empresa",
+      "Que un supervisor ha revisado antes ese vídeo"
+    ],
+    "correcta": 1,
+    "explicacion": "La norma europea pide a las empresas que su publicidad se reconozca y no engañe. No garantiza la inversión, y tampoco nombra a los influencers."
+  },
+  {
+    "clave": "pt2-f-25",
+    "leccion": "redes-finfluencers-y-copy-trading",
+    "tipo": "caso",
+    "enunciado": "Vera copia a un trader que aguanta caídas del 40 % sin inmutarse. A mitad de una de ellas, ella deja de copiarle con mucha pérdida. ¿Qué había pasado por alto?",
+    "opciones": [
+      "Que las caídas grandes siempre acaban recuperándose",
+      "Que tenía que haber copiado al primero de la lista",
+      "Que copiar solo funciona si se empieza en una caída",
+      "Que copiaba sus entradas, no lo que él aguanta perder"
+    ],
+    "correcta": 3,
+    "explicacion": "Las operaciones se copian solas; el dinero que tiene él y lo que soporta, no. Antes de copiar hay que mirar la peor caída y decidir si uno la aguantaría."
+  },
+  {
+    "clave": "pt2-f-26",
+    "leccion": "una-operacion-no-significa-nada",
+    "tipo": "aplicar",
+    "enunciado": "Cuatro operaciones: A, según el plan, +60 €. B, según el plan, −30 €. C, sin plan, +90 €. D, movió el stop, −60 €. ¿Cuál enseña la lección equivocada?",
+    "opciones": [
+      "La D",
+      "La A",
+      "La C",
+      "La B"
+    ],
+    "correcta": 2,
+    "explicacion": "La C es una mala decisión que cobra: invita a repetirla. La D también es mala, pero duele, y eso ayuda a corregirla. La B se repite igual, aunque perdiera."
+  },
+  {
+    "clave": "pt2-f-27",
+    "leccion": "una-operacion-no-significa-nada",
+    "tipo": "recordar",
+    "enunciado": "¿Cuándo se puede juzgar una decisión, y cuándo un método?",
+    "opciones": [
+      "La decisión, el mismo día; el método, con muchas operaciones",
+      "Los dos a la vez, cuando se llega a treinta operaciones",
+      "La decisión, al ver si ganó; el método, al acabar el mes",
+      "Los dos a la vez, cuando se cierra la operación"
+    ],
+    "correcta": 0,
+    "explicacion": "La decisión se compara con el plan, y eso se sabe enseguida. Para el método hace falta que el azar pese menos: con cien operaciones empieza a verse algo."
+  },
+  {
+    "clave": "pt2-f-28",
+    "leccion": "piensa-en-r",
+    "tipo": "aplicar",
+    "enunciado": "Alba arriesga 20 € y gana 50 €. Bruno arriesga 200 € y gana 300 €. ¿Quién ha sacado más por lo que arriesgaba?",
+    "opciones": [
+      "Bruno: 1,5R frente a 0,4R",
+      "Alba: 2,5R frente a 1,5R",
+      "Los dos igual, 1R cada uno",
+      "Bruno: 300R frente a 50R"
+    ],
+    "correcta": 1,
+    "explicacion": "50 ÷ 20 = 2,5R y 300 ÷ 200 = 1,5R. Bruno tiene más euros porque puso diez veces más en juego. El 0,4 sale de dividir al revés."
+  },
+  {
+    "clave": "pt2-f-29",
+    "leccion": "piensa-en-r",
+    "tipo": "aplicar",
+    "enunciado": "Un método acierta solo el 20 % de las veces y pierde 1R en cada fallo. Sin contar comisiones, ¿cuánto tiene que ganar de media en cada acierto para quedarse a cero?",
+    "opciones": [
+      "4R",
+      "1R",
+      "5R",
+      "2R"
+    ],
+    "correcta": 0,
+    "explicacion": "De cada cinco operaciones, cuatro pierden 1R: son 4R. La que gana tiene que traer esas 4R. A partir de ahí, el método deja dinero."
+  },
+  {
+    "clave": "pt2-f-30",
+    "leccion": "piensa-en-r",
+    "tipo": "aplicar",
+    "enunciado": "Has hecho 30 operaciones, arriesgando siempre 20 €, con una esperanza de +0,15R. ¿Cuánto has ganado en total?",
+    "opciones": [
+      "600 €",
+      "90 €",
+      "3 €",
+      "4,50 €"
+    ],
+    "correcta": 1,
+    "explicacion": "30 × 0,15 = 4,5R, y 4,5 × 20 = 90 €. Los 3 € son lo que deja cada operación de media. Con treinta, eso cuenta lo que ha pasado, no lo que pasará."
+  },
+  {
+    "clave": "pt2-f-31",
+    "leccion": "el-tamano-de-posicion-te-protege",
+    "tipo": "aplicar",
+    "enunciado": "Compras 12 unidades a 30 € y quieres arriesgar 24 €. ¿Dónde tiene que ir el stop?",
+    "opciones": [
+      "En 27,60 €",
+      "En 28 €",
+      "En 6 €",
+      "En 29,50 €"
+    ],
+    "correcta": 1,
+    "explicacion": "24 ÷ 12 = 2 € por unidad: 30 − 2 = 28. En la práctica se hace al revés: primero el stop, donde tu idea deja de valer, y de ahí las unidades."
+  },
+  {
+    "clave": "pt2-f-32",
+    "leccion": "el-tamano-de-posicion-te-protege",
+    "tipo": "aplicar",
+    "enunciado": "Tu cuenta es de 4.000 €. Compras por 800 € y tu stop está un 5 % por debajo de la entrada. Si se cumple, ¿qué parte de tu cuenta pierdes?",
+    "opciones": [
+      "El 5 %",
+      "El 4 %",
+      "El 1 %",
+      "El 20 %"
+    ],
+    "correcta": 2,
+    "explicacion": "El 5 % de 800 son 40 €, el 1 % de 4.000. El 20 % es lo que ocupa la posición: lo que compras y lo que arriesgas son cifras distintas."
+  },
+  {
+    "clave": "pt2-f-33",
     "leccion": "muestra-ruido-y-rachas",
-    "enunciado": "Tu método, que acierta algo más de la mitad, encadena seis pérdidas. Has seguido tus reglas. ¿Qué haces?",
+    "tipo": "aplicar",
+    "enunciado": "Haces 10 operaciones al mes y solo 8 siguen tu plan. Quieres reunir 100 hechas según el plan antes de juzgarlo. ¿Cuánto tardarás, a ese ritmo?",
     "opciones": [
-      "Seguir con tu plan y tu protocolo de racha: en 100 operaciones de un método así son normales rachas de cinco a siete",
-      "Cambiar de método inmediatamente",
-      "Doblar el tamaño para recuperar",
-      "Dejar el trading"
-    ],
-    "correcta": 0,
-    "explicacion": "Las rachas largas forman parte de cualquier método con ventaja. El método se juzga con una muestra grande."
-  },
-  {
-    "clave": "pt-f-29",
-    "leccion": "antes-durante-y-despues",
-    "enunciado": "Pones alertas de precio en lugar de mirar el gráfico cada minuto. ¿Qué estrategia del modelo de Gross aplicas?",
-    "opciones": [
-      "Modificar la situación",
-      "Reprimir la emoción",
-      "Modular la respuesta",
-      "Ninguna"
-    ],
-    "correcta": 0,
-    "explicacion": "Cambias las condiciones para que la emoción no llegue a dispararse."
-  },
-  {
-    "clave": "pt-f-30",
-    "leccion": "antes-durante-y-despues",
-    "enunciado": "Un compañero te dice: «aprieta los dientes y aguanta sin mover el stop». ¿Qué dice el curso de esa estrategia?",
-    "opciones": [
-      "Que es la mejor, porque no se nota nada",
-      "Que siempre funciona",
-      "Que es igual que reinterpretar",
-      "Que reprimir esconde la emoción, pero no la reduce y desgasta; reinterpretar y decidir antes funciona mejor"
+      "Unos ocho meses",
+      "Diez meses justos",
+      "Algo más de tres meses",
+      "Algo más de doce meses"
     ],
     "correcta": 3,
-    "explicacion": "Reprimir mantiene la emoción intacta por dentro; a la tercera vez, se cede."
+    "explicacion": "100 ÷ 8 = 12,5 meses. Las que se salen del plan no dicen nada del método, así que cada una retrasa el día en que podrás juzgarlo."
   },
   {
-    "clave": "pt-f-31",
-    "leccion": "reglas-si-pasa-esto-hago-esto",
-    "enunciado": "¿Cuál de estas reglas está mejor escrita?",
+    "clave": "pt2-f-34",
+    "leccion": "muestra-ruido-y-rachas",
+    "tipo": "caso",
+    "enunciado": "Pilar arriesga el 1 % por operación. Hoy no ha perdido nada y tiene dos abiertas, con su riesgo normal. Ve una tercera entrada buena. ¿Qué dice su límite del día?",
     "opciones": [
-      "«Seré más paciente»",
-      "«Si quiero mover el stop, lo escribo primero en la nota y espero 10 minutos»",
-      "«No me dejaré llevar por las emociones»",
-      "«Intentaré operar mejor»"
+      "Que no la abre: ya tiene 2R en juego",
+      "Que la abre, porque sería la tercera del día",
+      "Que la abre, porque hoy no ha perdido nada",
+      "Que la abre si es una moneda distinta"
+    ],
+    "correcta": 0,
+    "explicacion": "Cuenta lo perdido hoy más lo que arriesga en lo abierto: con la tercera serían 3R. Que sea otra moneda no la salva: suelen caer juntas, y saltarían los tres stops."
+  },
+  {
+    "clave": "pt2-f-35",
+    "leccion": "antes-durante-y-despues",
+    "tipo": "aplicar",
+    "enunciado": "Acabas de perder 25 €, justo lo que habías decidido arriesgar. ¿Qué frase es reinterpretar, y no esconder la emoción ni animarse?",
+    "opciones": [
+      "«La próxima sale bien, lo estoy notando»",
+      "«No me ha afectado nada, sigo como antes»",
+      "«No pienso dejar que se me note el enfado»",
+      "«Son los 25 € que acepté perder al entrar»"
+    ],
+    "correcta": 3,
+    "explicacion": "Es otra lectura del mismo hecho, y es cierta. «No me ha afectado nada» y «no pienso dejar que se me note» disimulan; «la próxima sale bien» es un deseo que el mercado no ha prometido."
+  },
+  {
+    "clave": "pt2-f-36",
+    "leccion": "antes-durante-y-despues",
+    "tipo": "aplicar",
+    "enunciado": "Un mes sin semáforo: tus días verdes suman +120 €; los de ámbar, +60 € y −180 €. No hubo rojos. ¿Cómo habría quedado con el semáforo del curso?",
+    "opciones": [
+      "En +120 €",
+      "En 0 €",
+      "En +30 €",
+      "En +60 €"
+    ],
+    "correcta": 3,
+    "explicacion": "Los días de ámbar suman −120 €. A mitad de riesgo, −60 €. Y 120 − 60 = +60 €, frente a los 0 € reales. La ganancia en ámbar también se parte: ese es su precio."
+  },
+  {
+    "clave": "pt2-f-37",
+    "leccion": "reglas-si-pasa-esto-hago-esto",
+    "tipo": "aplicar",
+    "enunciado": "Sonia ha cerrado cinco ganadoras antes de su objetivo, siempre por miedo. ¿Qué regla le sirve?",
+    "opciones": [
+      "«Este mes voy a dejar correr mis ganancias bastante más que el anterior»",
+      "«Si quiero cerrar antes del objetivo, dejo la orden y me levanto»",
+      "«Si una operación va ganando mucho, cierro solo si lo veo muy claro»",
+      "«Si me da miedo perder lo ganado, pensaré en positivo y aguantaré»"
     ],
     "correcta": 1,
-    "explicacion": "Tiene un disparador reconocible y una acción concreta y pequeña."
+    "explicacion": "Tiene un momento que se reconoce y un solo gesto. «Pensar en positivo» no es un gesto, «muy claro» es una puerta de atrás y «voy a dejar correr mis ganancias» es un deseo."
   },
   {
-    "clave": "pt-f-32",
+    "clave": "pt2-f-38",
     "leccion": "reglas-si-pasa-esto-hago-esto",
-    "enunciado": "¿Cómo resume el curso la evidencia sobre las intenciones de implementación?",
+    "tipo": "recordar",
+    "enunciado": "Los autores del recuento de 2024 avisan de que el efecto de estas reglas puede parecer mayor de lo que es. ¿Por qué?",
     "opciones": [
-      "Magia garantizada",
-      "Un efecto real y modesto, barato y fácil de aplicar",
-      "Sin ningún efecto",
-      "Solo sirven para dietas"
+      "Porque contaron dos veces a los mismos participantes",
+      "Porque casi todos los estudios se hicieron con traders",
+      "Porque la gente olvida las reglas al cabo de un año",
+      "Porque se publican más los estudios que salen bien"
     ],
-    "correcta": 1,
-    "explicacion": "Medio-grande en 2006; bastante menor tras corregir sesgos en 2024, pero positivo."
+    "correcta": 3,
+    "explicacion": "Es el sesgo de publicación. Los estudios sin resultado se quedan en un cajón, y la media de los publicados sale más alta."
   },
   {
-    "clave": "pt-f-33",
+    "clave": "pt2-f-39",
     "leccion": "la-lista-previa-a-operar",
-    "enunciado": "Tu lista tiene seis preguntas y una es «no». ¿Qué haces?",
+    "tipo": "caso",
+    "enunciado": "Rocío está en verde, lleva tres operaciones hoy y ha ganado las tres. Ve una cuarta que cumple todas las reglas de su método. ¿Qué dice su lista?",
     "opciones": [
-      "No entrar",
-      "Entrar con medio tamaño",
-      "Entrar si las otras cinco son claras",
-      "Entrar y revisar después"
+      "Que entra, porque solo cuentan los 2R perdidos",
+      "Que no entra: ha llegado a su límite del día",
+      "Que entra, porque el límite es para los días malos",
+      "Que entra, pero a mitad de riesgo por la racha"
+    ],
+    "correcta": 1,
+    "explicacion": "El límite son dos topes a la vez: tres operaciones como mucho, y 2R entre lo perdido y lo abierto. El de tres vale también ganando. Un día bueno es justo cuando más apetece una de más, por el dinero de la casa."
+  },
+  {
+    "clave": "pt2-f-40",
+    "leccion": "despues-de-una-perdida",
+    "tipo": "caso",
+    "enunciado": "A Félix le salta el stop de una operación y tiene otra abierta. Su protocolo dice que cierre la pantalla una hora. ¿Qué hace antes?",
+    "opciones": [
+      "Quedarse delante hasta que la otra se cierre",
+      "Comprobar que la otra tiene su stop puesto",
+      "Cerrar la otra, para empezar la hora sin nada",
+      "Quitar el stop de la otra, para que no salte también"
+    ],
+    "correcta": 1,
+    "explicacion": "Cerrar la pantalla no cierra las operaciones. Con su stop puesto, la otra sigue su plan sin él delante. Cerrarla porque ha perdido una distinta sería decidir por rabia."
+  },
+  {
+    "clave": "pt2-f-41",
+    "leccion": "despues-de-una-perdida",
+    "tipo": "caso",
+    "enunciado": "Marina arriesga 60 € en verde. Hoy empezó el día en ámbar y perdió la primera operación. Pasada la hora, se nota bien y su lista sale bien. ¿Cuánto arriesga?",
+    "opciones": [
+      "60 €: ahora se nota bien, así que está en verde",
+      "15 €: la mitad por el color y la mitad por la pérdida",
+      "30 €: durante el día, el color no vuelve a verde",
+      "Nada: con una pérdida en ámbar se acaba el día"
+    ],
+    "correcta": 2,
+    "explicacion": "Durante el día el semáforo puede pasar a ámbar o a rojo, nunca volver a verde. Sigue en ámbar: la mitad de 60 €. Una sola pérdida no baja más el riesgo ni cierra el día."
+  },
+  {
+    "clave": "pt2-f-42",
+    "leccion": "despues-de-una-perdida",
+    "tipo": "aplicar",
+    "enunciado": "Las operaciones según tu plan te dejan 10 € de media, y las de revancha te cuestan 35 €. Este mes, por esperar tu hora, dejaste pasar 3 buenas y evitaste 2 de revancha. ¿Cuál es el balance?",
+    "opciones": [
+      "40 € a favor de esperar",
+      "5 € en contra de esperar",
+      "30 € en contra de esperar",
+      "25 € a favor de esperar"
     ],
     "correcta": 0,
-    "explicacion": "La lista solo funciona si se aplica siempre, también en la operación «clarísima»."
+    "explicacion": "Dejas de ganar 3 × 10 = 30 € y te ahorras 2 × 35 = 70 €: 40 € a favor. Es una cuenta con medias, así que un mes concreto puede salir de otra manera."
   },
   {
-    "clave": "pt-f-34",
-    "leccion": "despues-de-una-perdida",
-    "enunciado": "Te salta el stop y, dos minutos después, el precio se da la vuelta como esperabas. Tu protocolo marca 60 minutos de pausa. ¿Qué haces?",
+    "clave": "pt2-f-43",
+    "leccion": "el-diario-como-herramienta-psicologica",
+    "tipo": "caso",
+    "enunciado": "Iris solo escribe la nota de su diario los días que pierde. Al cabo de un mes, ¿qué le va a faltar?",
     "opciones": [
-      "Entrar ya",
-      "Reabrir la operación sin stop",
-      "Entrar con el doble",
-      "Respetar la pausa: ese impulso es el que el protocolo existe para frenar"
+      "Más detalle de lo mal que se sintió al perder",
+      "Nada: de los días buenos no se aprende",
+      "Saber cuánto ha perdido en total en el mes",
+      "Saber qué fue distinto los días en que cumplió"
     ],
     "correcta": 3,
-    "explicacion": "La pausa protege tus próximas decisiones. Perder una buena entrada cuesta poco; el revenge trading, mucho."
+    "explicacion": "Sin los días buenos no tiene con qué comparar. Y además solo busca pruebas de lo que hace mal, cuando lo que hace bien es lo que podría repetir."
   },
   {
-    "clave": "pt-f-35",
-    "leccion": "despues-de-una-perdida",
-    "enunciado": "¿Para qué sirve un límite diario de pérdida, por ejemplo −3R?",
+    "clave": "pt2-f-44",
+    "leccion": "el-diario-como-herramienta-psicologica",
+    "tipo": "recordar",
+    "enunciado": "Cuando alguien repasa su mes de memoria, sin un diario, ¿qué se le suele quedar fuera?",
     "opciones": [
-      "Para operar más",
-      "Para recuperar antes las pérdidas",
-      "Para decidir de antemano cuándo se acaba la sesión, en vez de que lo decida la rabia",
-      "Para pagar menos comisiones"
+      "Los fallos pequeños que se repiten",
+      "El día que más dinero perdió",
+      "El resultado de la última semana",
+      "La operación que más le dolió"
     ],
-    "correcta": 2,
-    "explicacion": "Hace a escala diaria lo que el stop hace en cada operación."
+    "correcta": 0,
+    "explicacion": "Lo intenso tapa lo que se repite. Sergio recordaba el lunes de las tres pérdidas, y no las tres ganancias que cerró antes de tiempo."
   },
   {
-    "clave": "pt-f-36",
-    "leccion": "tu-plan-psicologico",
-    "enunciado": "¿Qué ganas al aprobar el examen final de este curso?",
-    "opciones": [
-      "Solo una nota, que no se guarda",
-      "Acceso gratis a Premium",
-      "Tu certificado verificable, guardado en tu vitrina, y el logro «Sangre Fría»",
-      "Señales de trading durante un mes"
-    ],
-    "correcta": 2,
-    "explicacion": "El certificado se queda en la vitrina de tu panel para descargarlo siempre que quieras, y el logro aparece en la categoría Cursos de tus logros."
-  },
-  {
-    "clave": "pt-f-37",
+    "clave": "pt2-f-45",
     "leccion": "la-revision-semanal",
-    "enunciado": "En tu revisión semanal, ¿qué reparto propone el curso para empezar?",
+    "tipo": "aplicar",
+    "enunciado": "Tu cambio de la semana era: «Si son más de las ocho de la tarde, no abro ninguna». Abriste dos a las nueve, y las dos ganaron. ¿Qué apuntas el domingo?",
     "opciones": [
-      "Todo el tiempo en los errores",
-      "Dos tercios mirando qué funcionó y por qué, un tercio en el error más caro",
-      "Solo mirar el saldo",
-      "No revisar las semanas malas"
-    ],
-    "correcta": 1,
-    "explicacion": "Revisar solo errores desgasta y no dice qué hacer en su lugar."
-  },
-  {
-    "clave": "pt-f-38",
-    "leccion": "euforia-rachas-y-drawdown",
-    "enunciado": "Llevas cuatro ganadas seguidas y notas la tentación de subir el tamaño por euforia. ¿Qué dice tu plan de fase?",
-    "opciones": [
-      "Aprovechar la racha y subir el riesgo",
-      "Operar sin lista porque estás en racha",
-      "Dejar de operar para siempre",
-      "Mantener el riesgo fijo y pasar la lista con el mismo cuidado"
-    ],
-    "correcta": 3,
-    "explicacion": "La operación que más se salta la lista es la que viene después de cinco aciertos."
-  },
-  {
-    "clave": "pt-f-39",
-    "leccion": "euforia-rachas-y-drawdown",
-    "enunciado": "Tu cuenta cae un 12 % desde su máximo, dentro de lo que habías calculado como caída normal. ¿Qué haces?",
-    "opciones": [
-      "Subir el tamaño para recuperar antes",
-      "Seguir con tu plan: es la caída que esperabas",
-      "Cambiar de método hoy mismo",
-      "Cerrar la cuenta"
-    ],
-    "correcta": 1,
-    "explicacion": "Escribir tu caída normal de antemano hace que, cuando llegue, sea «la que esperabas» y no una sorpresa."
-  },
-  {
-    "clave": "pt-f-40",
-    "leccion": "tu-plan-psicologico",
-    "enunciado": "¿Qué promete este curso, dicho con sus palabras?",
-    "opciones": [
-      "Un sistema para que tu cabeza no te quite la ventaja que tengas, y para que tu Diario te diga la verdad si no la tienes",
-      "Que ganarás dinero si aplicas todo",
-      "Señales de entrada y salida",
-      "Una estrategia que acierta el 90 %"
+      "Que no lo cumplí, aunque ganaran",
+      "Que el cambio sobra: de noche me va bien",
+      "Que lo decidiré cuando pierda alguna de noche",
+      "Que lo cumplí en parte, porque gané"
     ],
     "correcta": 0,
-    "explicacion": "No promete ganancias. Trabaja la ejecución, que es la parte que depende de tu cabeza."
+    "explicacion": "La pregunta del domingo es si lo cumpliste, y es no. Dos operaciones tampoco dicen que de noche te vaya bien: es la mala decisión que cobra."
+  },
+  {
+    "clave": "pt2-f-46",
+    "leccion": "la-revision-semanal",
+    "tipo": "caso",
+    "enunciado": "Leo lleva cuatro semanas cumpliendo su cambio sin esfuerzo: ya no entra en la primera media hora. ¿Qué hace en la próxima revisión?",
+    "opciones": [
+      "Lo quita del plan, porque ya le sale solo",
+      "Añade otros dos, porque con uno ya puede",
+      "Lo deja en su plan y elige otro cambio",
+      "Lo alarga: ahora, nada en las dos primeras horas"
+    ],
+    "correcta": 2,
+    "explicacion": "Lo que ya sale solo se queda escrito, y la atención pasa al siguiente. De uno en uno, para saber cuál sirve. Alargarlo sin un motivo en sus notas sería cambiar por cambiar."
+  },
+  {
+    "clave": "pt2-f-47",
+    "leccion": "euforia-rachas-y-drawdown",
+    "tipo": "aplicar",
+    "enunciado": "Tu cuenta está en su máximo, 3.000 €, y arriesgas el 1,5 % por operación. ¿Cuánto perderías, más o menos, en una caída de 6R?",
+    "opciones": [
+      "45 €",
+      "270 €",
+      "180 €",
+      "450 €"
+    ],
+    "correcta": 1,
+    "explicacion": "6 × 1,5 % = 9 %, y el 9 % de 3.000 son 270 €. Los 45 € son una sola R, y los 180 € salen de calcular con el 1 %."
+  },
+  {
+    "clave": "pt2-f-48",
+    "leccion": "euforia-rachas-y-drawdown",
+    "tipo": "aplicar",
+    "enunciado": "Una cuenta de 1.000 € hace, en este orden: +50, +50, −50, −50, −50 y +50 €. ¿Cuál ha sido su mayor caída desde un máximo?",
+    "opciones": [
+      "150 €",
+      "50 €",
+      "100 €",
+      "200 €"
+    ],
+    "correcta": 0,
+    "explicacion": "Sube a 1.100 € y baja hasta 950: 150 €. Los 50 € se miden desde los 1.000 del principio, y los 100, desde donde ha acabado. La caída va del punto más alto al más bajo que vino después."
+  },
+  {
+    "clave": "pt2-f-49",
+    "leccion": "euforia-rachas-y-drawdown",
+    "tipo": "caso",
+    "enunciado": "Celia lleva seis ganadas y hoy está en verde. Quiere bajar su riesgo a la mitad «por si ya toca perder». Su plan no dice nada de eso. ¿Qué le dirías?",
+    "opciones": [
+      "Que lo suba un poco, porque seis seguidas demuestran su método",
+      "Que lo baje hoy, y que mañana decida según cómo le haya ido",
+      "Que siga con el de siempre: bajarlo también pide una regla escrita",
+      "Que lo baje, porque después de seis ganadas es más fácil perder"
+    ],
+    "correcta": 2,
+    "explicacion": "Es la falacia del jugador al revés: la séptima no sabe nada de las seis anteriores. Arriesgar menos no es lo malo; lo malo es el motivo. El riesgo baja por el semáforo o por otra regla escrita, no por un presentimiento."
+  },
+  {
+    "clave": "pt2-f-50",
+    "leccion": "tu-plan-psicologico",
+    "tipo": "caso",
+    "enunciado": "En el plan de Mario pone: «Mi señal de alarma es mirar el saldo cada dos minutos». Y nada más. ¿Qué le falta para que le sirva?",
+    "opciones": [
+      "Añadir otras cinco señales parecidas",
+      "Decir qué hará cuando se dé cuenta",
+      "Explicar por qué le pasa tan a menudo",
+      "Prometerse que no volverá a pasarle"
+    ],
+    "correcta": 1,
+    "explicacion": "Una regla dice cuándo y dice qué. Tiene el «cuándo» y le falta el gesto: soltar el ratón y releer su plan, por ejemplo."
   }
 ]

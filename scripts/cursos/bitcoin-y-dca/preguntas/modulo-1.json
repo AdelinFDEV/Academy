@@ -1,197 +1,282 @@
 [
   {
-    "clave": "bd-m1-01",
+    "clave": "bd2-m1-01",
     "leccion": "que-es-bitcoin-y-que-problema-resuelve",
-    "enunciado": "¿Qué proponía el documento original de bitcoin, publicado en 2008?",
+    "tipo": "recordar",
+    "enunciado": "¿A qué se llama «doble gasto»?",
     "opciones": [
-      "Una bolsa de valores que funcionara las 24 horas",
-      "Una moneda digital emitida por los bancos centrales",
-      "Dinero electrónico que se envía entre dos partes sin institución financiera",
-      "Un sistema para abaratar los pagos con tarjeta"
+      "Pagar dos veces porque el primer envío no llegó",
+      "Comprar la misma moneda en dos plataformas a la vez",
+      "Usar el mismo dinero digital para pagar a dos personas",
+      "Pagar una comisión al enviar el dinero y otra al recibirlo"
     ],
     "correcta": 2,
-    "explicacion": "Lo dice su primera frase: pagos en línea directamente de una parte a otra, sin pasar por una institución financiera."
+    "explicacion": "Lo digital se puede copiar. Hace falta que alguien, o algo, impida usar dos veces el mismo dinero: un banco con su lista o, en bitcoin, una lista que guardan miles de ordenadores."
   },
   {
-    "clave": "bd-m1-02",
+    "clave": "bd2-m1-02",
     "leccion": "que-es-bitcoin-y-que-problema-resuelve",
-    "enunciado": "¿Qué es el problema del doble gasto?",
+    "tipo": "recordar",
+    "enunciado": "¿Qué cobra el minero que consigue añadir un bloque?",
     "opciones": [
-      "Que hay que pagar impuestos al comprar y al vender",
-      "Que una moneda vale distinto en dos plataformas",
-      "Que las comisiones se cobran al enviar y al recibir",
-      "Que algo digital se puede copiar y, sin control, gastarse dos veces"
-    ],
-    "correcta": 3,
-    "explicacion": "Un dinero digital necesita que alguien, o algo, impida usar las mismas monedas dos veces."
-  },
-  {
-    "clave": "bd-m1-03",
-    "leccion": "que-es-bitcoin-y-que-problema-resuelve",
-    "enunciado": "¿Cómo evita bitcoin el doble gasto sin un banco?",
-    "opciones": [
-      "Con un libro público de operaciones del que miles de ordenadores guardan copia",
-      "Con una empresa que revisa cada operación",
-      "Guardando las monedas en un servidor central",
-      "Limitando los envíos a uno por día"
+      "Bitcoins recién creados y las comisiones de los envíos",
+      "Una pequeña parte de los bitcoins de cada usuario",
+      "Un sueldo fijo de la empresa que gestiona la red de bitcoin",
+      "Una cuota mensual que le pagan las plataformas"
     ],
     "correcta": 0,
-    "explicacion": "Ese libro es la blockchain. Como todos lo tienen entero, un doble gasto se detectaría."
+    "explicacion": "Es lo que le compensa las máquinas y la electricidad. No hay ninguna empresa que gestione la red ni que le pague."
   },
   {
-    "clave": "bd-m1-04",
+    "clave": "bd2-m1-03",
     "leccion": "que-es-bitcoin-y-que-problema-resuelve",
-    "enunciado": "¿Qué hacen los mineros en la red de bitcoin?",
+    "tipo": "aplicar",
+    "enunciado": "Elena tiene 0,2 bitcoins y solo esos. Los envía a Marcos y, al mismo tiempo, a una tienda. ¿Qué hace la red?",
     "opciones": [
-      "Deciden por votación el precio del día",
-      "Gastan potencia de cálculo para añadir bloques y reciben bitcoins nuevos a cambio",
-      "Aprueban qué personas pueden usar la red",
-      "Guardan las claves de los usuarios"
+      "Rechaza los dos y bloquea la dirección de Elena",
+      "Acepta los dos y le apunta a Elena una deuda de 0,2",
+      "Acepta los dos y reparte: 0,1 para cada uno",
+      "Acepta uno de los envíos y rechaza el otro"
+    ],
+    "correcta": 3,
+    "explicacion": "Cada ordenador comprueba en su lista que ese dinero no se ha gastado ya. En cuanto uno de los envíos queda escrito, el otro intenta usar dinero que ya no está."
+  },
+  {
+    "clave": "bd2-m1-04",
+    "leccion": "que-es-bitcoin-y-que-problema-resuelve",
+    "tipo": "aplicar",
+    "enunciado": "Un envío entra en un bloque y, después, se añaden otros seis. ¿Cuánto tiempo ha pasado desde que entró, más o menos?",
+    "opciones": [
+      "Seis horas",
+      "Una hora",
+      "Un día",
+      "Diez minutos"
     ],
     "correcta": 1,
-    "explicacion": "Es la prueba de trabajo: resolver un problema costoso para ganarse el derecho a añadir el siguiente bloque."
+    "explicacion": "Sale un bloque cada diez minutos, de media: seis bloques son unos sesenta minutos. Puede variar bastante, porque es una media."
   },
   {
-    "clave": "bd-m1-05",
+    "clave": "bd2-m1-05",
     "leccion": "que-es-bitcoin-y-que-problema-resuelve",
-    "enunciado": "Envías bitcoins a una dirección equivocada. ¿Qué ocurre?",
+    "tipo": "caso",
+    "enunciado": "Marcos compró bitcoin en una plataforma y lo dejó allí. Abre un explorador de bloques, escribe su nombre y no encuentra nada. ¿Cuál es la explicación?",
     "opciones": [
-      "Puedes reclamarlo a los mineros",
-      "Se anula si avisas antes de 24 horas",
-      "No se puede deshacer: nadie tiene poder para anular la operación",
-      "La red lo detecta y lo devuelve a los diez minutos"
+      "La compra no vale hasta que él la registra en la lista pública",
+      "Los mineros aún no han repartido los bitcoins que ha comprado",
+      "La lista solo enseña los bitcoins de quien tiene uno entero",
+      "La plataforma lo guarda con sus claves, y él tiene una anotación"
+    ],
+    "correcta": 3,
+    "explicacion": "En la lista de la red no hay nombres. Los bitcoins de los clientes los mueve la empresa con sus claves, y lo que Marcos ve en su cuenta es lo que ella le debe."
+  },
+  {
+    "clave": "bd2-m1-06",
+    "leccion": "que-es-bitcoin-y-que-problema-resuelve",
+    "tipo": "aplicar",
+    "enunciado": "Alguien quiere borrar de la lista un pago que hizo hace un mes. ¿Qué tendría que conseguir?",
+    "opciones": [
+      "Rehacer ese bloque y los posteriores más rápido que el resto",
+      "Cambiarlo en su copia y esperar a que las otras se actualicen",
+      "Que las plataformas más grandes borren ese pago de sus cuentas",
+      "La clave privada de la persona que recibió aquel dinero"
+    ],
+    "correcta": 0,
+    "explicacion": "Cada bloque lleva una huella del anterior, así que tocar uno obliga a rehacer los que van detrás. Cambiar solo tu copia no sirve: las demás la rechazan."
+  },
+  {
+    "clave": "bd2-m1-07",
+    "leccion": "que-es-bitcoin-y-que-problema-resuelve",
+    "tipo": "caso",
+    "enunciado": "Elena va a pagar 900 € a un taller y teme equivocarse al escribir el destinatario. Duda entre su banco y enviar bitcoins desde una cartera suya. ¿Qué le da más margen si se equivoca?",
+    "opciones": [
+      "Bitcoin: se puede anular durante diez minutos",
+      "El banco: hay a quien reclamar",
+      "Los dos igual: un error se deshace siempre",
+      "Bitcoin: el minero revisa quién lo recibe"
+    ],
+    "correcta": 1,
+    "explicacion": "Con un intermediario, a veces se puede deshacer un error. En bitcoin nadie puede anular un envío, y la red no sabe si la dirección era la que querías."
+  },
+  {
+    "clave": "bd2-m1-08",
+    "leccion": "veintiun-millones-y-el-halving",
+    "tipo": "recordar",
+    "enunciado": "¿Qué ocurre en un halving?",
+    "opciones": [
+      "El precio de cada bitcoin se reduce a la mitad",
+      "Los bloques pasan a salir en la mitad de tiempo",
+      "Cada bloque nuevo pasa a crear la mitad de bitcoins que antes",
+      "Cada bitcoin se divide en dos unidades iguales"
     ],
     "correcta": 2,
-    "explicacion": "Es la otra cara de no tener intermediario: nadie puede bloquear tu dinero, y nadie puede rescatarte de un error."
+    "explicacion": "Se recorta lo que crea cada bloque, cada 210.000 bloques. El precio, el ritmo de los bloques y los bitcoins que ya existen no cambian por ello."
   },
   {
-    "clave": "bd-m1-06",
+    "clave": "bd2-m1-09",
     "leccion": "veintiun-millones-y-el-halving",
-    "enunciado": "¿Cuál es el máximo de bitcoins que llegará a existir?",
+    "tipo": "recordar",
+    "enunciado": "¿Quién hace cumplir el límite de 21 millones?",
     "opciones": [
-      "21.000 millones",
-      "100 millones",
-      "No hay máximo",
-      "21 millones"
-    ],
-    "correcta": 3,
-    "explicacion": "El techo está fijado en el programa desde el primer día."
-  },
-  {
-    "clave": "bd-m1-07",
-    "leccion": "veintiun-millones-y-el-halving",
-    "enunciado": "¿Qué es el halving?",
-    "opciones": [
-      "La reducción a la mitad de la recompensa por bloque, cada 210.000 bloques",
-      "El cierre de la mitad de los mineros",
-      "Una caída del 50 % en el precio",
-      "La división de cada bitcoin en dos unidades"
-    ],
-    "correcta": 0,
-    "explicacion": "Ocurre aproximadamente cada cuatro años y reduce el ritmo al que se crean bitcoins nuevos."
-  },
-  {
-    "clave": "bd-m1-08",
-    "leccion": "veintiun-millones-y-el-halving",
-    "enunciado": "¿Cuál es la recompensa por bloque desde el halving de abril de 2024?",
-    "opciones": [
-      "12,5 BTC",
-      "3,125 BTC",
-      "6,25 BTC",
-      "1 BTC"
+      "Las plataformas, al dejar de vender cuando se alcanza",
+      "Los ordenadores de la red, al rechazar los bloques que se lo saltan",
+      "Los mineros, al acordar cuánto cobra cada uno",
+      "Los bancos centrales, al vigilar cuántas monedas circulan"
     ],
     "correcta": 1,
-    "explicacion": "Pasó de 6,25 a 3,125. El siguiente recorte, a 1,5625, se espera hacia abril de 2028."
+    "explicacion": "Cada ordenador rechaza los bloques que crean más de lo que toca. No hay ninguna empresa ni autoridad que lo decida."
   },
   {
-    "clave": "bd-m1-09",
+    "clave": "bd2-m1-10",
     "leccion": "veintiun-millones-y-el-halving",
-    "enunciado": "Con 3,125 BTC por bloque y unos 144 bloques al día, ¿cuántos bitcoins nuevos salen cada día?",
+    "tipo": "aplicar",
+    "enunciado": "En el próximo halving, los 3,125 bitcoins por bloque se partirán por la mitad. Con 144 bloques al día, ¿cuántos bitcoins nuevos saldrán entonces cada día?",
     "opciones": [
-      "Unos 45",
-      "Unos 7.200",
+      "Unos 900",
       "Unos 450",
-      "Unos 3.125"
-    ],
-    "correcta": 2,
-    "explicacion": "3,125 × 144 = 450. Al principio eran 7.200 al día."
-  },
-  {
-    "clave": "bd-m1-10",
-    "leccion": "veintiun-millones-y-el-halving",
-    "enunciado": "¿Qué enseña la estimación de que varios millones de bitcoins están perdidos?",
-    "opciones": [
-      "Que la red tiene un fallo de seguridad",
-      "Que el techo de 21 millones es falso",
-      "Que esos bitcoins se volverán a emitir",
-      "Que perder el acceso a tus monedas es un riesgo real, sin nadie que las recupere"
+      "Unos 113",
+      "Unos 225"
     ],
     "correcta": 3,
-    "explicacion": "Son monedas en direcciones cuyas claves nadie tiene. Es una inferencia, pero el riesgo que describe es muy real."
+    "explicacion": "La mitad de 3,125 es 1,5625, y por 144 son 225. Los 450 al día son los de antes del recorte."
   },
   {
-    "clave": "bd-m1-11",
+    "clave": "bd2-m1-11",
     "leccion": "veintiun-millones-y-el-halving",
-    "enunciado": "Tienes 50 € y un bitcoin cuesta decenas de miles. ¿Puedes comprar?",
+    "tipo": "aplicar",
+    "enunciado": "Hasta el bloque 840.000 se crearon 19.687.500 bitcoins, y desde ahí se crean 3,125 en cada uno. ¿Cuántos había en el bloque 930.000?",
     "opciones": [
-      "Sí: cada bitcoin se divide en cien millones de satoshis",
-      "Sí, pero solo media unidad como mínimo",
-      "No: hay que comprar unidades enteras",
-      "Solo si se juntan varios compradores"
+      "19.968.750",
+      "2.906.250",
+      "281.250",
+      "20.250.000"
     ],
     "correcta": 0,
-    "explicacion": "Una fracción sube y baja en el mismo porcentaje que la moneda entera."
+    "explicacion": "Son 90.000 bloques más: por 3,125 dan 281.250, que se suman a los 19.687.500. Quien elige 2.906.250 ha multiplicado todos los bloques por 3,125, y los primeros crearon mucho más."
   },
   {
-    "clave": "bd-m1-12",
+    "clave": "bd2-m1-12",
     "leccion": "veintiun-millones-y-el-halving",
-    "enunciado": "Alguien afirma: «tras el halving se emite la mitad, así que el precio tiene que subir». ¿Qué falla?",
+    "tipo": "aplicar",
+    "enunciado": "Un bitcoin cuesta 40.000 € y alguien compra 50 €, sin comisión. ¿Cuántos satoshis recibe?",
     "opciones": [
-      "El precio no depende de la oferta en ningún caso",
-      "Da por hecha la demanda y olvida que la fecha se conoce con años de antelación",
-      "La emisión se duplica en cada halving",
-      "El halving no reduce la emisión"
+      "1.250.000",
+      "12.500",
+      "125.000",
+      "1.250"
+    ],
+    "correcta": 2,
+    "explicacion": "50 entre 40.000 son 0,00125 bitcoins. Cada bitcoin tiene cien millones de satoshis: 0,00125 × 100.000.000 = 125.000."
+  },
+  {
+    "clave": "bd2-m1-13",
+    "leccion": "veintiun-millones-y-el-halving",
+    "tipo": "caso",
+    "enunciado": "Elena lee un anuncio: «En 2028 se creará la mitad de bitcoins. Compra antes: revalorización asegurada». ¿Qué parte se sostiene?",
+    "opciones": [
+      "La subida es cierta; el recorte depende del precio",
+      "Las dos: con menos monedas nuevas, el precio sube",
+      "Ninguna: el recorte de 2028 aún se tiene que votar",
+      "El recorte es cierto; la subida asegurada, no"
+    ],
+    "correcta": 3,
+    "explicacion": "El recorte está en el programa. El precio depende también de cuánta gente quiera comprar, y eso no lo asegura nadie. Además, la fecha se conoce desde hace años."
+  },
+  {
+    "clave": "bd2-m1-14",
+    "leccion": "veintiun-millones-y-el-halving",
+    "tipo": "caso",
+    "enunciado": "Unos mineros cambian su programa para volver a crear 50 bitcoins por bloque. El resto de la red sigue con el programa de siempre. ¿Qué pasa con los bloques de esos mineros?",
+    "opciones": [
+      "El resto los rechaza y esos mineros se quedan sin cobrar nada por ellos",
+      "El resto los guarda hasta que la empresa de bitcoin decida",
+      "El resto los acepta y crea menos después para compensarlo",
+      "El resto los acepta, y el límite pasa a ser más alto para todos"
+    ],
+    "correcta": 0,
+    "explicacion": "Cada ordenador aplica sus reglas. Un bloque que crea de más no vale para quien usa el programa de siempre, por mucha electricidad que haya costado."
+  },
+  {
+    "clave": "bd2-m1-15",
+    "leccion": "que-le-da-valor-a-bitcoin",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué ninguna cuenta puede decir cuánto «debería» valer bitcoin?",
+    "opciones": [
+      "Porque el programa guarda ese dato en secreto",
+      "Porque los supervisores prohíben publicar la cuenta",
+      "Porque no da ninguna renta con la que se pueda estimar",
+      "Porque cada plataforma usa una fórmula distinta"
+    ],
+    "correcta": 2,
+    "explicacion": "De un piso alquilado se puede estimar el valor a partir del alquiler. Bitcoin no paga nada mientras lo tienes: vale lo que otro quiera pagar."
+  },
+  {
+    "clave": "bd2-m1-16",
+    "leccion": "que-le-da-valor-a-bitcoin",
+    "tipo": "recordar",
+    "enunciado": "¿Qué avisaron las autoridades financieras europeas el 6 de octubre de 2025?",
+    "opciones": [
+      "Que todo criptoactivo tenía la protección de un depósito",
+      "Que la protección legal, si la hay, puede ser limitada según el caso",
+      "Que los particulares ya no podían comprar criptoactivos",
+      "Que un fondo europeo cubriría las pérdidas desde ese día"
     ],
     "correcta": 1,
-    "explicacion": "El halving es un hecho cierto de la oferta. El precio depende también de la demanda, y el mercado puede haberlo descontado."
+    "explicacion": "Aunque ya hay una ley europea, la protección depende del criptoactivo y del servicio. Por eso piden comprobar que la empresa está autorizada en la Unión Europea."
   },
   {
-    "clave": "bd-m1-13",
+    "clave": "bd2-m1-17",
     "leccion": "que-le-da-valor-a-bitcoin",
-    "enunciado": "¿De dónde sale el precio de bitcoin?",
+    "tipo": "aplicar",
+    "enunciado": "¿Cuál de estos bienes puede darte dinero sin que lo vendas?",
     "opciones": [
-      "De un precio mínimo garantizado por la red",
-      "Del coste de la electricidad que consume",
-      "De lo que otros estén dispuestos a pagar por él: no genera rentas",
-      "De los beneficios que reparte cada año"
-    ],
-    "correcta": 2,
-    "explicacion": "Como el oro, no produce flujos. Por eso nadie puede calcular cuánto «debería» valer."
-  },
-  {
-    "clave": "bd-m1-14",
-    "leccion": "que-le-da-valor-a-bitcoin",
-    "enunciado": "¿Qué dijo la advertencia conjunta de los supervisores europeos de marzo de 2022?",
-    "opciones": [
-      "Que bitcoin es una inversión adecuada para cualquier ahorrador",
-      "Que los depósitos en criptoactivos estaban garantizados",
-      "Que los criptoactivos quedaban prohibidos en la Unión Europea",
-      "Que muchos criptoactivos son muy arriesgados y se puede perder todo lo invertido"
+      "Un lingote de oro guardado en la caja fuerte de un banco",
+      "Un cuadro de un pintor cada vez más conocido",
+      "Medio bitcoin guardado en una cartera propia",
+      "Un local alquilado a una tienda por 500 € al mes"
     ],
     "correcta": 3,
-    "explicacion": "ESMA, EBA y EIOPA añadieron que no son adecuados para la mayoría de los minoristas como inversión ni como medio de pago."
+    "explicacion": "El local cobra cada mes. Con el oro, el cuadro y el bitcoin solo se gana si alguien paga más al comprártelos."
   },
   {
-    "clave": "bd-m1-15",
+    "clave": "bd2-m1-18",
     "leccion": "que-le-da-valor-a-bitcoin",
-    "enunciado": "En enero de 2024 el supervisor estadounidense aprobó productos cotizados de bitcoin. ¿Qué significa?",
+    "tipo": "caso",
+    "enunciado": "Marcos dice: «Estados Unidos aprobó fondos de bitcoin en 2024, así que ya no es arriesgado». ¿Qué le contestas?",
     "opciones": [
-      "Que se puede comprar por canales tradicionales, no que el supervisor lo respalde",
-      "Que su precio quedó garantizado",
-      "Que el supervisor recomienda invertir en bitcoin",
-      "Que bitcoin dejó de ser un activo de riesgo"
+      "Tiene razón: un producto aprobado ya no puede caer tanto",
+      "Tiene razón: el supervisor responde de las pérdidas",
+      "Se aprobó que se vendan; el riesgo de perder sigue ahí",
+      "Se aprobó porque el supervisor espera que el precio suba"
+    ],
+    "correcta": 2,
+    "explicacion": "Permitir la venta de un producto no es recomendarlo ni quitarle el riesgo. El fondo compra bitcoin: si bitcoin cae, el fondo cae con él."
+  },
+  {
+    "clave": "bd2-m1-19",
+    "leccion": "que-le-da-valor-a-bitcoin",
+    "tipo": "caso",
+    "enunciado": "Cuatro personas escriben qué les haría dejar de comprar bitcoin. ¿Cuál ha escrito algo que se puede comprobar y que no depende del precio?",
+    "opciones": [
+      "«Que se aceptara ampliar el límite de 21 millones»",
+      "«Que un día dejara de verlo claro, o me diera mala espina»",
+      "«Nada: pase lo que pase, seguiré comprando»",
+      "«Que cayera por debajo de lo que pagué por él»"
     ],
     "correcta": 0,
-    "explicacion": "Su presidente aclaró ese día que la decisión no aprobaba ni respaldaba bitcoin, al que llamó especulativo y volátil."
+    "explicacion": "Que se amplíe el límite se puede comprobar y no cambia con el susto del día. «Dejar de verlo claro» no se puede comprobar, y «nada» deja a la persona sin ninguna señal para parar."
+  },
+  {
+    "clave": "bd2-m1-20",
+    "leccion": "que-le-da-valor-a-bitcoin",
+    "tipo": "aplicar",
+    "enunciado": "Una marca fabrica solo 200 relojes de un modelo y, un año después, no ha vendido ninguno. ¿Qué argumento sobre bitcoin ilustra?",
+    "opciones": [
+      "Que lo escaso acaba subiendo si se espera",
+      "Que ser escaso no basta si nadie lo quiere",
+      "Que lo digital vale más que lo que se toca",
+      "Que 200 unidades son muchas para ser escaso"
+    ],
+    "correcta": 1,
+    "explicacion": "Es la respuesta de quien no confía en bitcoin: la cantidad limitada es un hecho, pero el precio necesita también que haya quien lo quiera."
   }
 ]

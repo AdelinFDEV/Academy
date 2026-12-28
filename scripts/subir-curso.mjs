@@ -249,6 +249,24 @@ const cursoId = filaCurso.id;
 
 const idModulo = new Map();
 const idLeccion = new Map();
+
+// Dos lecciones de un módulo no pueden tener el mismo número, y las lecciones se
+// suben de una en una: mover una al sitio que todavía ocupa otra fallaba a la
+// mitad. Antes de subir, las que cambian de sitio (y las que sobran) se apartan a
+// un número negativo, que no puede chocar con nada. Si la subida se corta, basta
+// con repetirla.
+const { data: antes, error: eAntes } = await db.from("curso_modulos").select("orden, curso_lecciones(id, slug, orden)").eq("curso_id", cursoId);
+if (eAntes) fallar("lecciones que ya había", eAntes);
+const destino = new Map(curso.modulos.flatMap((m) => m.lecciones.map((l, i) => [l.slug, `${m.orden}.${i + 1}`])));
+let hueco = -(Math.floor(Date.now() / 1000) % 1_000_000) * 1000;
+for (const m of antes ?? []) {
+  for (const l of m.curso_lecciones ?? []) {
+    if (destino.get(l.slug) === `${m.orden}.${l.orden}`) continue;
+    const { error } = await db.from("curso_lecciones").update({ orden: hueco-- }).eq("id", l.id);
+    if (error) fallar(`apartar la lección ${l.slug}`, error);
+  }
+}
+
 for (const m of curso.modulos) {
   const { data, error } = await db
     .from("curso_modulos")
@@ -314,11 +332,18 @@ if (sobran.length) {
   console.log(`  Retiradas ${sobran.length} preguntas que ya no están en los archivos.`);
 }
 
-const { data: modsDb } = await db.from("curso_modulos").select("orden, curso_lecciones(slug)").eq("curso_id", cursoId);
+const { data: modsDb } = await db.from("curso_modulos").select("orden, curso_lecciones(id, slug, orden)").eq("curso_id", cursoId);
 for (const m of modsDb ?? []) {
   if (!idModulo.has(m.orden)) console.log(`\x1b[33m!\x1b[0m El módulo ${m.orden} está en la base de datos y no en curso.json. No se borra: hazlo a mano si es lo que quieres.`);
+  // Las que sobran se quedan al final de su módulo, detrás de las del curso.
+  let ultimo = Math.max(0, ...(m.curso_lecciones ?? []).map((l) => l.orden));
   for (const l of m.curso_lecciones ?? []) {
-    if (!idLeccion.has(l.slug)) console.log(`\x1b[33m!\x1b[0m La lección "${l.slug}" está en la base de datos y no en curso.json. No se borra: se llevaría el progreso de los alumnos.`);
+    if (idLeccion.has(l.slug)) continue;
+    if (l.orden < 1) {
+      const { error } = await db.from("curso_lecciones").update({ orden: ++ultimo }).eq("id", l.id);
+      if (error) fallar(`dejar al final la lección ${l.slug}`, error);
+    }
+    console.log(`\x1b[33m!\x1b[0m La lección "${l.slug}" está en la base de datos y no en curso.json. No se borra: se llevaría el progreso de los alumnos.`);
   }
 }
 

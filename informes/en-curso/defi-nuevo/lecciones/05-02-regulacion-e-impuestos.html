@@ -1,0 +1,152 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>La ley europea, MiCA, obliga a empresas: emisores de stablecoins y plataformas. A un programa que funciona solo no le puede pedir nada, así que en un protocolo no tienes supervisor ni a quién reclamar. Quién está autorizado se mira en un registro público y gratuito, buscando la empresa y no la marca. Aquí lo lees columna a columna, y ves qué significa que Almenara no salga.</p>
+</div>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "repasa": "lo-que-puede-salir-mal",
+  "titulo": "¿Qué enseñó Euler?",
+  "afirmaciones": [
+    { "texto": "La función por la que vaciaron Euler no la había revisado nadie.", "verdadero": false, "explicacion": "La revisó un auditor, que además aseguraba el protocolo. Se le escapó que faltaba una comprobación." },
+    { "texto": "Un protocolo sin fallos en el código puede perder el dinero si alguien se hace con la clave que lo controla.", "verdadero": true, "explicacion": "Es lo que le pasó a Resolv en marzo de 2026. Las auditorías miran el programa, no quién guarda la clave." },
+    { "texto": "Si un protocolo pasa todas las comprobaciones, ya se puede poner en él todo lo ahorrado.", "verdadero": false, "explicacion": "Euler seguramente las habría pasado. Las comprobaciones limitan el riesgo; lo que limita la pérdida es la cantidad." }
+  ]
+}
+</script></div>
+
+<h2>«Estamos regulados en Europa»</h2>
+
+<p>Alba quiere meter 2.500 euros en una aplicación. En la portada pone «regulados en Europa», con una bandera azul. Le suena la marca y se queda tranquila.</p>
+
+<p>Esa frase puede ser verdad, medio verdad o mentira, y se comprueba en diez minutos. <strong>Antes hay que saber a quién obliga la ley, porque no obliga a todos.</strong></p>
+
+<h2>A quién obliga MiCA</h2>
+
+<p><a href="/glosario/mica">MiCA</a> es el reglamento europeo de los criptoactivos. Vale igual en toda la Unión y se fue aplicando por partes.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>A quién</th><th>Qué le exige</th><th>Desde cuándo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Quien emite una stablecoin</td><td>Autorización, reservas y devolverte su valor si lo pides</td><td>30 de junio de 2024</td></tr>
+    <tr><td>Quien presta servicios: compraventa, custodia, asesoramiento</td><td>Autorización y proteger lo que es de los clientes</td><td>30 de diciembre de 2024</td></tr>
+    <tr><td>Las plataformas que ya funcionaban antes</td><td>Lo mismo: se acabó la prórroga</td><td>1 de julio de 2026, como tarde</td></tr>
+  </tbody>
+</table>
+
+<p>Desde esa última fecha, solo una empresa autorizada puede ofrecer estos servicios a clientes de la Unión Europea. Lo recordó a los consumidores la ESMA, la autoridad europea de los mercados, en un aviso del 15 de diciembre de 2026.</p>
+
+<h2>Y a quién no</h2>
+
+<p>Las tres filas hablan de empresas. El propio reglamento, en su introducción, deja fuera los servicios prestados «de manera totalmente descentralizada sin recurrir a un intermediario». No dice dónde está la raya. Si detrás hay una empresa con una web, o alguien que guarda la clave, se puede discutir que sea «totalmente» descentralizado. La ESMA propuso en septiembre de 2026 acotar esa exención y regular a quien da acceso a <a href="/glosario/defi">DeFi</a>. Es una propuesta: hoy no cambia nada.</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Plataforma autorizada</p>
+    <p class="prose-vs-sub">Hay una empresa que responde</p>
+    <ul>
+      <li data-tono="favor">Un supervisor la vigila</li>
+      <li data-tono="favor">Debe mantener lo tuyo separado de lo suyo</li>
+      <li data-tono="favor">Puedes reclamarle, y responde si pierde lo tuyo por su culpa</li>
+      <li data-tono="contra">Ningún fondo te compensa si no puede devolvértelo</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Protocolo</p>
+    <p class="prose-vs-sub">Hay un programa</p>
+    <ul>
+      <li data-tono="contra">Sin supervisor</li>
+      <li data-tono="contra">Tu depósito está mezclado con los demás en el contrato</li>
+      <li data-tono="contra">Sin nadie obligado a contestarte</li>
+      <li data-tono="contra">Tampoco hay fondo que te compense</li>
+    </ul>
+  </div>
+</div>
+
+<p>La última línea es igual en los dos lados. El fondo que protege los depósitos cubre el dinero de tu cuenta del banco, no las criptomonedas.</p>
+
+<h2>El registro, paso a paso</h2>
+
+<ol class="prose-pasos">
+  <li><strong>Busca el nombre legal.</strong> Está en el aviso legal o en las condiciones de la web, y acaba en algo como S.L., S.A.S. o Limited. La marca no basta: la misma marca puede tener varias empresas, algunas fuera de Europa.</li>
+  <li><strong>Entra en la web de la ESMA</strong> escribiendo tú esma.europa.eu, y busca en ella la página de MiCA. El apartado se llama «Interim MiCA Register», y está en inglés.</li>
+  <li><strong>Abre «Crypto-asset service providers».</strong> Se descarga una tabla que se abre con cualquier hoja de cálculo.</li>
+  <li><strong>Busca el nombre legal</strong> en la columna «ae_lei_name». La marca está en «ae_commercial_name».</li>
+  <li><strong>Lee tres columnas más:</strong> qué servicios puede dar («ac_serviceCode»), en qué países («ac_serviceCode_cou»; España es ES) y si la autorización ha terminado («ac_authorisationEndDate»).</li>
+</ol>
+
+<p>Esto es lo que salía en la tabla del 22 de diciembre de 2026. Los nombres reales son ejemplos de lectura, no recomendaciones.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Lo que buscas</th><th>Empresa que sale</th><th>Para qué está autorizada</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Circle, quien emite USDC</td><td>Circle Internet Financial Europe SAS (Francia)</td><td>Custodia y transferencias. Como emisora sale en otra tabla, «Issuers of EMT»</td></tr>
+    <tr><td>Aave</td><td>Push Virtual Assets Ireland Limited (Irlanda), marca «Push / Aave Push»</td><td>Cambiar criptomonedas por euros y entre sí</td></tr>
+    <tr><td>Almenara, el protocolo inventado de Marina</td><td>Ninguna</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<p>La segunda fila es la que más engaña. Hay una empresa autorizada con esa marca, pero solo para cambiar monedas. <strong>Prestar en el protocolo Aave no está en su lista de servicios.</strong> Quien lea «Aave está en el registro» y deposite tranquilo se ha equivocado de cosa.</p>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Una aplicación dice «autorizados por MiCA». En el registro sale su empresa, con permiso para custodia. Lo que te ofrece es mover tu dinero a un protocolo de préstamos que paga un 7 %. ¿Qué cubre la autorización?",
+  "opciones": [
+    "El 7 %, porque lo anuncia una empresa autorizada",
+    "La custodia que hace la empresa, no lo que pase dentro del protocolo",
+    "Todo lo que se haga desde esa aplicación, incluido el protocolo",
+    "Nada, porque una empresa autorizada no puede mencionar protocolos"
+  ],
+  "correcta": 1,
+  "explicacion": "La autorización es para una empresa y para unos servicios concretos. En cuanto el dinero entra en el contrato del protocolo, dependes de ese contrato."
+}
+</script></div>
+
+<h2>Qué significa que Almenara no salga</h2>
+
+<p>Marina busca «Almenara» y no encuentra nada. Eso no demuestra que sea una estafa: si de verdad es solo un programa, no hay empresa que apuntar. Tampoco demuestra que sea legal. Podría haber detrás una empresa que debería estar y no está. El registro no lo aclara.</p>
+
+<p>Lo que sí le dice es práctico: <strong>si algo falla, no hay supervisor, ni reclamación, ni nadie obligado a contestarle.</strong> Todo depende de lo que ella compruebe antes.</p>
+
+<p>La ESMA publica otra lista, «Non-compliant entities», con quienes incumplen. Salir en ella basta para irse. No salir no prueba nada, porque un nombre nuevo tarda en entrar.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> buscar la marca, verla y no mirar con qué empresa se firma. Si las condiciones de Alba son con una sociedad de fuera de la Unión, sus 2.500 euros no tienen la protección de MiCA, aunque otra empresa con el mismo logotipo esté autorizada en Europa. Si no queda claro, se pregunta por escrito, y hasta tener respuesta no se envía nada.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: comprueba una empresa en el registro</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> un navegador, mejor en un ordenador. No hay que registrarse. Si no usas ninguna plataforma, hazlo con Circle.</p>
+<ol class="prose-pasos">
+  <li><strong>Apunta el nombre legal</strong> de tu plataforma, sacado de sus condiciones. El de Circle está en la tabla de arriba.</li>
+  <li><strong>Búscalo</strong> en la tabla de proveedores de la ESMA.</li>
+  <li><strong>Contesta cuatro cosas:</strong> qué país la autorizó, qué servicios puede dar, si incluye España y si la autorización sigue en vigor.</li>
+  <li><strong>Busca después el protocolo</strong> que te hayan recomendado, o Almenara, y escribe en una frase qué sabes con lo que ha salido.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> una comprobación que sirve para cualquier empresa. Con Circle ha salido bien si tienes Francia, custodia y transferencias, España incluida y ninguna fecha de fin. La frase de Marina: «Almenara no está; no sé si es legal o no, y sé que no podría reclamar a nadie».</p>
+</div>
+
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "titulo": "¿Lo prueba o no lo prueba?",
+  "instrucciones": "Decide si con ese dato basta para la conclusión.",
+  "grupos": [
+    { "id": "si", "nombre": "Basta" },
+    { "id": "no", "nombre": "No basta" }
+  ],
+  "elementos": [
+    { "texto": "La empresa de mis condiciones sale con custodia, España y sin fecha de fin: puede custodiar mis monedas", "grupo": "si", "explicacion": "Coinciden la empresa, el servicio y el país, y la autorización sigue en vigor." },
+    { "texto": "No aparece en la lista de incumplidores: está autorizada", "grupo": "no", "explicacion": "Son dos listas distintas. La autorización se mira en la de proveedores." },
+    { "texto": "El protocolo no sale en el registro: es una estafa", "grupo": "no", "explicacion": "Un programa sin empresa no tiene por qué salir. Lo que sabes es que no tendrás a quién reclamar." },
+    { "texto": "La empresa sale en la lista de incumplidores: no le envío dinero", "grupo": "si", "explicacion": "Un supervisor europeo ya ha avisado. No hace falta más." }
+  ]
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> MiCA protege frente a empresas, no frente a programas. En el registro de la ESMA se busca el nombre legal y se leen el servicio, el país y si sigue en vigor. Que un protocolo no salga no dice si es bueno o malo: dice que, si falla, estás solo.</div>
+</div>

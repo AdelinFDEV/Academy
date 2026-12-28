@@ -1,88 +1,145 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>El anclaje es tomar un número como punto de partida y ajustar poco desde él, aunque ese número no tenga nada que ver con la decisión. Tversky y Kahneman lo demostraron en 1974 con una ruleta trucada. En trading, las anclas más caras son tu precio de entrada, el máximo histórico y los números redondos. La pregunta que las desmonta: si hoy no tuvieras esta posición, ¿la abrirías a este precio?</p>
+  <p>El anclaje es quedarse pegado a un número y decidir a partir de él, aunque no venga a cuento. Operando, los dos que más pesan son tu precio de compra y el máximo que marcó un activo. Se descubren con una prueba: explica por qué usas ese nivel sin decir a cuánto compraste ni hasta dónde llegó. Y se desmontan con una pregunta: si hoy tuvieras ese dinero en la mano, ¿comprarías esto a este precio?</p>
 </div>
 
-<h2>La ruleta trucada</h2>
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "repasa": "el-sesgo-de-confirmacion",
+  "titulo": "Con la operación ya abierta",
+  "afirmaciones": [
+    { "texto": "Encontrar cuatro análisis que coinciden con tu idea la hace el doble de segura que encontrar dos.", "verdadero": false, "explicacion": "Depende de cómo los buscaste. Si preguntaste «por qué va a subir», cuatro síes dicen lo mismo que dos: que sabes buscar." },
+    { "texto": "«Me he equivocado si cierra el día por debajo del mínimo de ayer» es una buena condición de invalidez.", "verdadero": true, "explicacion": "Tiene un nivel y un momento. Cualquiera puede mirar si se ha cumplido, sin preguntarte cómo lo ves." },
+    { "texto": "El mejor momento para escribir qué te haría cerrar es cuando el precio empieza a ir en contra.", "verdadero": false, "explicacion": "Es el peor: ya hay dinero en juego y buscas permiso para quedarte. Se escribe antes de entrar." }
+  ]
+}
+</script></div>
 
-<p>En 1974, Amos Tversky y Daniel Kahneman publicaron en la revista <em>Science</em> el artículo <em>Judgment under uncertainty: heuristics and biases</em>, uno de los más citados de la historia de la psicología. Describía tres atajos mentales que usamos para juzgar cuando no tenemos certezas. Uno de ellos era el ajuste a partir de un ancla.</p>
+<h2>Nuria espera a los 2,40</h2>
 
-<p>Su demostración más famosa fue esta. Hacían girar delante de los participantes una rueda de la fortuna numerada del 0 al 100, preparada para pararse solo en el 10 o en el 65. Después les preguntaban si el porcentaje de países africanos en la ONU era mayor o menor que ese número, y luego que dieran su estimación.</p>
+<p>Nuria puso 1.000 euros en una moneda cuando valía 2,40 €. Hoy vale 1,20 € y le quedan 500. Una amiga le pregunta si cree que va a subir. «Ni idea», contesta. «Pero en cuanto vuelva a 2,40 vendo».</p>
+
+<p>Fíjate en lo que ha dicho. No tiene ninguna razón para pensar que la moneda vaya a doblar su precio, y aun así ya ha decidido esperar a que lo haga. <strong>El número que manda en su decisión es el día en que compró</strong>, y eso el mercado no lo sabe.</p>
+
+<h2>Una ruleta que cambiaba las respuestas</h2>
+
+<p>En 1974, los psicólogos Amos Tversky y Daniel Kahneman contaron un experimento en la revista <em>Science</em>. Hacían girar una ruleta con números del 0 al 100 delante de cada grupo. Después preguntaban qué porcentaje de los países de la ONU eran africanos: primero, si era más o menos que el número de la ruleta; luego, cuánto exactamente.</p>
 
 <div class="prose-chart">
-  <div class="prose-chart-title">Estimación mediana del porcentaje de países africanos en la ONU</div>
+  <div class="prose-chart-title">Respuesta central de cada grupo: países africanos en la ONU</div>
   <div class="prose-chart-row">
-    <span class="prose-chart-label">La rueda marcó 10</span>
+    <span class="prose-chart-label">Les salió 10</span>
     <div class="prose-chart-track"><div class="prose-chart-fill" style="width:56%"></div></div>
     <span class="prose-chart-value">25 %</span>
   </div>
   <div class="prose-chart-row">
-    <span class="prose-chart-label">La rueda marcó 65</span>
+    <span class="prose-chart-label">Les salió 65</span>
     <div class="prose-chart-track"><div class="prose-chart-fill" style="width:100%"></div></div>
     <span class="prose-chart-value">45 %</span>
   </div>
 </div>
 
-<p>Un número que todos sabían que era aleatorio movió las estimaciones veinte puntos. Eso es el <a href="/glosario/anclaje">anclaje</a>: <strong>partimos del número que tenemos delante y nos quedamos cortos al ajustar</strong>, aunque sepamos que ese número no significa nada.</p>
+<p>La ruleta no sabía nada de la ONU, y movió las respuestas veinte puntos. Pagar por acertar tampoco lo arregló. Eso es el <a href="/glosario/anclaje">anclaje</a>: partimos del número que tenemos delante y nos alejamos poco de él.</p>
 
-<h2>Las tres anclas del trader</h2>
+<h2>Las anclas de quien opera</h2>
 
-<p>En los mercados no hay ruletas, pero hay números que funcionan igual.</p>
+<p>En un gráfico no hay ruletas, pero hay números que se pegan igual.</p>
 
 <ol class="prose-pasos">
-  <li><strong>Tu precio de entrada.</strong> Es el ancla más cara. «Vendo cuando vuelva a lo que pagué.» Al mercado le da igual lo que pagaste: ese número solo existe para ti. Engancha directamente con el efecto disposición del módulo 2: es el punto de referencia que separa «ganar» de «perder» en tu cabeza.</li>
-  <li><strong>El máximo histórico.</strong> «Si llegó a 4 dólares, a 1 está regalado.» El <a href="/glosario/ath">ATH</a> de un activo no es su valor justo: es solo el precio más alto que alguien pagó, a veces en plena euforia. Muchos activos no vuelven nunca a su máximo.</li>
-  <li><strong>Los números redondos y el primer análisis que lees.</strong> Un objetivo en 100.000 porque «es un número bonito», o la cifra del primer vídeo que viste sobre esa moneda: se quedan pegados y condicionan todo lo que decides después.</li>
+  <li><strong>Tu precio de compra.</strong> Es la raya que separa «gano» de «pierdo» en tu cabeza, la misma del módulo 2. Por ella se vende pronto lo que sube y se aguanta lo que baja.</li>
+  <li><strong>El máximo histórico.</strong> «Llegó a 4 €, así que a 1 € está regalada». El <a href="/glosario/ath">ATH</a>, el precio más alto que ha tenido, solo dice que alguien pagó 4 un día. Nada obliga a que vuelva.</li>
+  <li><strong>La primera cifra que oíste.</strong> Si el primer vídeo decía «se va a 10 €», un 6 te parecerá prudente. Nadie ha justificado el 6: solo está por debajo del 10.</li>
 </ol>
 
-<div class="prose-callout prose-callout--info">
-  <div class="prose-callout-body">No todo nivel de precio es un ancla. Un <a href="/glosario/soporte">soporte</a> se justifica por cómo se ha comportado el precio en ese nivel; un ancla, solo por lo que significa para ti. La diferencia es si podrías explicar el nivel a alguien que no sabe a qué precio compraste.</div>
+<p>La segunda engaña mucho, así que haz la cuenta. Una moneda que cae de 4 € a 1 € ha perdido el 75 %. Si pierde otro 75 %, vale 0,25 €. Quien compró a 1 € «porque venía de 4» ha perdido tres cuartas partes de su dinero en algo que ya parecía barato.</p>
+
+<h2>¿Y los números redondos?</h2>
+
+<p>Aquí conviene ir con cuidado, porque un número redondo puede ser las dos cosas. En los mercados se acumulan órdenes en ellos. Carol Osler, entonces en la Reserva Federal de Nueva York, miró casi 9.700 órdenes automáticas de divisas de un gran banco, entre 1999 y 2000. Los precios acabados en 00 reunían cerca del 8,7 % de las órdenes; repartidas al azar, les tocaría el 1 %.</p>
+
+<p>Así que «puede frenarse cerca de un número redondo, porque ahí suele haber órdenes» es una razón, aunque el estudio sea de divisas y de hace años. «Vendo ahí porque es una cifra bonita» no lo es. <strong>Lo que hace al ancla no es el número: es que no tengas otra razón para usarlo.</strong></p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Un nivel con razón</p>
+    <p class="prose-vs-sub">Se explica a un desconocido</p>
+    <ul>
+      <li data-tono="favor">Sale de cómo se ha movido el precio ahí, como un <a href="/glosario/soporte">soporte</a></li>
+      <li data-tono="favor">Valdría igual si hubieras comprado a otro precio</li>
+      <li data-tono="favor">Puede fallar, y sabes cuándo habrá fallado</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Un ancla</p>
+    <p class="prose-vs-sub">Solo te dice algo a ti</p>
+    <ul>
+      <li data-tono="contra">Sale de tu compra, de un récord o de lo que oíste</li>
+      <li data-tono="contra">Cambiaría si hubieras comprado otro día</li>
+      <li data-tono="contra">No sabes decir qué la haría falsa</li>
+    </ul>
+  </div>
 </div>
+
+<p>Y un aviso: <strong>escribir un ancla en tu plan no la convierte en un nivel</strong>. El plan sirve para que cumplas lo que decidiste con calma, pero no mejora una mala razón. Pasa la prueba a cada número antes de escribirlo.</p>
+
+<p>¿Y «Ruptura», que compra cuando se supera un máximo reciente? No es un ancla: el máximo no dice que la moneda esté barata ni que vaya a volver. Marca una condición que cualquiera ve en el gráfico, vale para quien no haya comprado nunca y se sabe cuándo falla.</p>
 
 <div data-bloque="clasificar"><script type="application/json">
 {
-  "titulo": "¿Ancla o nivel con fundamento?",
+  "titulo": "¿Ancla o nivel con razón?",
+  "instrucciones": "Mira la razón, no el número.",
   "grupos": [
     { "id": "ancla", "nombre": "Ancla" },
-    { "id": "nivel", "nombre": "Nivel con fundamento" }
+    { "id": "nivel", "nombre": "Nivel con razón" }
   ],
   "elementos": [
-    { "texto": "«No vendo hasta recuperar mis 2,40 $ de entrada»", "grupo": "ancla", "explicacion": "Tu precio de compra no le dice nada al mercado." },
-    { "texto": "Stop debajo de un mínimo que el precio ha respetado varias veces", "grupo": "nivel" },
-    { "texto": "«Estuvo en 69.000, así que a 40.000 es una ganga»", "grupo": "ancla", "explicacion": "El máximo anterior no es un valor justo." },
-    { "texto": "Objetivo en la zona donde el precio se frenó en las tres últimas subidas", "grupo": "nivel" },
-    { "texto": "«Vendo en 100.000 porque es una cifra redonda»", "grupo": "ancla" },
-    { "texto": "Salida escrita en tu plan antes de entrar, según tus reglas", "grupo": "nivel" }
+    { "texto": "Stop por debajo de un precio en el que ya ha rebotado tres veces", "grupo": "nivel", "explicacion": "La razón está en el gráfico y la puede ver cualquiera." },
+    { "texto": "En el plan pone: «vendo en 100.000, porque es una cifra redonda»", "grupo": "ancla", "explicacion": "Está escrito, pero la razón sigue siendo que el número es bonito." },
+    { "texto": "«Salgo un poco antes de 100.000: ya se dio la vuelta ahí dos veces este mes»", "grupo": "nivel", "explicacion": "El mismo número redondo, ahora con una razón que se puede comprobar." },
+    { "texto": "«Bajo mi objetivo a lo justo para quedarme a cero»", "grupo": "ancla", "explicacion": "«A cero» solo significa algo para quien compró a ese precio." },
+    { "texto": "«Ha caído la mitad desde su récord, ya no puede bajar mucho más»", "grupo": "ancla", "explicacion": "El récord no pone suelo: puede volver a caer la mitad, y otra vez." }
   ]
 }
 </script></div>
 
-<h2>La pregunta que lo desmonta</h2>
+<h2>La pregunta que suelta el ancla</h2>
 
-<p>Hay una pregunta que corta el anclaje al precio de entrada casi de raíz. Cuando dudes si mantener una posición que va en contra, pregúntate:</p>
+<blockquote><strong>Si hoy tuviera este dinero en la mano, ¿compraría esto a este precio?</strong></blockquote>
 
-<blockquote><strong>Si hoy no tuviera esta posición, ¿la abriría a este precio, con este tamaño?</strong></blockquote>
+<p>Nuria no tiene «1.000 euros que han bajado». Tiene 500 euros, hoy. La pregunta es si con 500 euros en la mano compraría esa moneda a 1,20 €. Contesta que no, y ahí ve que lo único que la mantiene dentro es el 2,40.</p>
 
-<p>Si la respuesta es no, tu precio de entrada es lo único que te mantiene dentro. Es lo que en economía se llama un coste hundido: algo que ya pagaste y que no puedes recuperar decidiendo distinto. Lo único que puedes decidir es qué haces a partir de ahora.</p>
+<p>¿Cuándo no hace falta la pregunta? Cuando tienes una operación con su salida bien decidida y el precio está entre tu stop y tu objetivo. Ahí manda el plan: preguntarte cada diez minutos si volverías a entrar es otra manera de cerrar antes de tiempo. Úsala cuando no había plan, cuando ya te lo has saltado o cuando estés a punto de hacerlo.</p>
 
 <div data-bloque="pregunta"><script type="application/json">
 {
-  "enunciado": "Compraste a 3.000 y el precio está en 2.400. Analizando el gráfico de hoy, no abrirías una compra a este precio. ¿Qué dice la pregunta del anclaje?",
+  "enunciado": "Tomás compró a 50 €, sin decidir dónde saldría. Está a 35 €. Dice: «Si ahora no lo tuviera, no lo compraría. Pero vender aquí sería perder 15». ¿Qué le contestas?",
   "opciones": [
-    "Mantener hasta 3.000, porque vender ahora sería aceptar la pérdida",
-    "Comprar más para bajar el precio medio",
-    "Que lo que te mantiene dentro es tu precio de entrada, no el análisis, y conviene aplicar tu plan de salida",
-    "Esperar a que el máximo histórico vuelva a marcar el camino"
+    "Que espere a 50 €, porque hasta que no venda no ha perdido nada",
+    "Que compre más a 35 €, y así le bastará una subida menor para salir",
+    "Que los 15 ya los ha perdido; lo que decide es si quiere tener esto a 35 €",
+    "Que venda la mitad, porque así acierta en parte tanto si sube como si baja"
   ],
   "correcta": 2,
-  "explicacion": "Si no la abrirías hoy, la posición solo se sostiene por el ancla de los 3.000. La pérdida ya existe: la decisión es qué hacer desde ahora, según tu plan."
+  "explicacion": "La caída ya ha ocurrido, venda o no. Él mismo ha dicho que a 35 € no lo compraría: lo retiene el 50. Comprar más es poner dinero nuevo en algo que no compraría."
 }
 </script></div>
 
-<h2>Ejercicio del módulo, tercera parte</h2>
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> «vendo en cuanto recupere». Nuria necesita que su moneda suba un 100 % solo para volver a los 1.000 euros. Mientras espera, sus 500 siguen en algo que ella misma no compraría, y pueden ser 250.</div>
+</div>
 
-<p>Una vez a la semana, revisa en tu Diario las operaciones que cerraste o mantuviste fuera de tu plan. En cada una, pregúntate: <strong>¿el número que decidió la salida era un nivel con fundamento o un ancla?</strong> Si fue tu precio de entrada, un máximo anterior o un número redondo, apúntalo en la nota con la palabra «ancla».</p>
+<div class="prose-ejercicio">
+<h2>Ejercicio: pásale la prueba a tus números</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> tres precios que tengas en la cabeza: una salida, un objetivo, un «ahí compro». Si no tienes, usa estos de Nuria: (1) «vendo a 2,40»; (2) «vuelvo a comprar si baja a 0,90, donde se frenó las dos últimas veces»; (3) «si llega a 4 lo vendo todo, porque ese fue su récord».</p>
+<ol class="prose-pasos">
+  <li><strong>Escribe la razón de cada número</strong> en una frase: «Uso este precio porque…».</li>
+  <li><strong>Tacha las palabras prohibidas:</strong> «compré», «pagué», «recuperar», «llegó a», «récord», «redondo» y «dijo que».</li>
+  <li><strong>Lee lo que queda.</strong> Si la frase aún se entiende, es un nivel con razón. Si se queda en nada, era un ancla.</li>
+  <li><strong>Arregla las anclas:</strong> busca una razón que se pueda ver en el gráfico o quita el número.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> tus precios separados en dos montones, y una prueba que tarda un minuto. Con los de Nuria tienen que salirte dos anclas, el 1 y el 3, y un nivel con razón, el 2. Que tenga razón no quiere decir que vaya a acertar.</p>
+</div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> un número cualquiera puede mover tus decisiones, como la ruleta de Tversky y Kahneman. En trading, las anclas más caras son tu precio de entrada, el máximo histórico y los números redondos. Pregúntate si abrirías hoy la posición a este precio.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> al mercado le da igual a cuánto compraste y hasta dónde llegó. Si no puedes explicar un nivel sin nombrar tu compra, un récord o lo que te dijeron, es un ancla, aunque esté escrita en tu plan. Y si dudas de algo que ya tienes, pregúntate si lo comprarías hoy.</div>
 </div>

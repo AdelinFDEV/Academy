@@ -1,0 +1,168 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>El envenenamiento de direcciones no roba tus claves. Te cuela en el historial una dirección que empieza y acaba como una que usas, y espera a que la copies. En mayo de 2024 alguien envió así 68 millones de dólares a un estafador, minutos después de hacer bien su envío de prueba. Se evita con una costumbre: la dirección sale de su origen, nunca del historial. Aquí escribes tu rutina de envío.</p>
+</div>
+
+<div data-bloque="ordenar"><script type="application/json">
+{
+  "repasa": "enviar-y-firmar-sin-errores",
+  "titulo": "Marta envía 300 euros a su cartera",
+  "instrucciones": "Ordena lo que hace, de lo primero a lo último.",
+  "pasos": [
+    "Copia la dirección de la pantalla «recibir» de su cartera",
+    "Compara lo pegado con el original: principio, medio y final",
+    "Mira que la red sea una que su cartera admite",
+    "Envía 20 euros y espera a verlos en la cartera",
+    "Envía los 280 restantes a esa misma dirección"
+  ]
+}
+</script></div>
+
+<h2>Un ingreso que Marta no esperaba</h2>
+
+<p>Marta le manda a su amiga Lucía, de vez en cuando, la stablecoin de la lección anterior. Lo hace desde su cartera de pruebas, y hoy le va a enviar 50 euros. Abre el historial para copiar «la dirección de Lucía», por ir más rápido, y ve algo nuevo arriba del todo: un ingreso de un céntimo, de ayer.</p>
+
+<p>La cartera enseña las direcciones abreviadas, con los primeros y los últimos caracteres y unos puntos en medio. La del céntimo y la de Lucía se ven idénticas. Marta no conoce a nadie que le mande un céntimo. <strong>Ese ingreso no es un regalo ni un error: es un cebo, y está puesto para que lo copie.</strong></p>
+
+<h2>Qué pasó: 68 millones en una mañana</h2>
+
+<p>El caso mejor documentado lo reconstruyó Chainalysis, la empresa de análisis de la lección 1.1, en un informe de octubre de 2024. La víctima no era un principiante: movía decenas de millones y siguió la buena práctica de enviar primero una prueba.</p>
+
+<div class="prose-hitos">
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">28 de febrero de 2024</span>
+    <p>Empieza la campaña. Un programa crea direcciones parecidas a las que usan miles de carteras y les manda envíos minúsculos.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">3 de mayo, 9:14 (hora universal, dos menos que en Madrid)</span>
+    <p>Una cartera con una gran fortuna hace un envío de prueba a su destino, una dirección que empieza por 0xd9A1 (en la red Ethereum empiezan todas por 0x). Llega bien.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Minutos después</span>
+    <p>Envía el grueso: unos 68 millones de dólares. Esta vez la dirección es otra, que también empieza por 0xd9A1, y es del estafador.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">3 de mayo, 14:44</span>
+    <p>El estafador ya ha movido el dinero a otra dirección. El envío está confirmado y nadie puede anularlo.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">9 de mayo</span>
+    <p>Tras varios días de mensajes de la víctima, el estafador devuelve los 68 millones. Se queda con unos 3: lo que había subido el precio.</p>
+  </div>
+</div>
+
+<p>Lo enviado no era bitcoin, sino un token que lo representa en otra red. Un token es una moneda que funciona sobre una blockchain que no es la suya, y este es un <a href="/glosario/token-envuelto">token envuelto</a>. El detalle no cambia nada: el engaño sirve igual con cualquier moneda.</p>
+
+<p>Que el dinero volviera fue una rareza, no la norma. La víctima tuvo que negociar con quien le había robado, y el estafador se quedó con una parte. Lo normal en estos casos es no recuperar nada.</p>
+
+<div class="prose-dato">
+  <span class="prose-dato-cifra">82.031</span>
+  <span class="prose-dato-texto">Direcciones falsas que Chainalysis relacionó con esa sola campaña, sembradas en 66 días. Recibieron dinero de 2.774 direcciones: 69,7 millones de dólares, casi todo de este caso.</span>
+</div>
+
+<h2>Por qué funciona</h2>
+
+<p>Se llama <a href="/glosario/envenenamiento-de-direcciones">envenenamiento de direcciones</a> porque ensucia tu historial con una dirección que no es de nadie que conozcas. No necesita tus claves, ni que pulses un enlace, ni que firmes nada. Solo necesita una costumbre que tiene casi todo el mundo.</p>
+
+<ol class="prose-pasos">
+  <li><strong>Mira a quién envías.</strong> Los movimientos son públicos: cualquiera ve en la blockchain a qué direcciones mandas dinero a menudo.</li>
+  <li><strong>Fabrica una dirección gemela.</strong> Un programa prueba una cantidad enorme de combinaciones hasta dar con una que empieza y termina como la que usas.</li>
+  <li><strong>Te manda un envío minúsculo</strong> desde ella, de unos céntimos o de valor cero, para que aparezca en tu historial.</li>
+  <li><strong>Espera.</strong> El día que copias «la de siempre» del historial, copias la suya.</li>
+</ol>
+
+<p>El estafador no elige a sus víctimas una a una. Lo hace un programa, y por eso la campaña de 2024 sembró decenas de miles de direcciones en dos meses. Le da igual que tengas 400 euros o 68 millones: siembra en todas partes y recoge donde alguien copia sin mirar.</p>
+
+<h2>Las señales que había</h2>
+
+<p>La víctima hizo bien la prueba. Falló después: la prueba fue a la dirección buena y el envío grande, a la falsa. <strong>La prueba solo te protege si el segundo envío va a la misma dirección que la prueba.</strong> Es el paso 5 de la rutina, y es el que se saltó.</p>
+
+<p>Había tres señales, y son las mismas que tiene Marta delante:</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Señal</th><th>Qué significa</th><th>Qué haces</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Un movimiento minúsculo que no esperabas</td><td>Alguien quiere que su dirección salga en tu historial</td><td>Nada: ni lo copias ni lo devuelves</td></tr>
+    <tr><td>Dos direcciones iguales en los extremos</td><td>Una puede ser la gemela</td><td>Comparas el medio</td></tr>
+    <tr><td>Una dirección que no está en tu libreta</td><td>No la guardaste tú</td><td>No envías a ella</td></tr>
+  </tbody>
+</table>
+
+<h2>Lo que se podía haber comprobado</h2>
+
+<p>La defensa es de dónde sale la dirección. En el historial puede escribir cualquiera, porque cualquiera puede mandarte un céntimo. En la libreta de direcciones de tu cartera solo escribes tú. Por eso el paso 1 de la rutina dice «de su origen»: la pantalla «recibir» del destino o tu libreta.</p>
+
+<p>Marta lo hace así. Después de aquel primer envío a ciegas, le pidió a Lucía que le leyera su dirección por teléfono y Marta mandó una prueba. Cuando llegó, guardó esa dirección en la libreta con el nombre «Lucía». Hoy, con el cebo delante, cierra el historial y la elige por el nombre.</p>
+
+<p>La segunda defensa es comparar el medio. Fabricar una dirección que coincida en los extremos es barato; que coincida entera es imposible en la práctica. Y si tu plataforma tiene lista de direcciones permitidas, la de la lección 5.1, una dirección gemela no puede recibir una retirada: no está en la lista.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> copiar la dirección del último movimiento del historial «porque es la de siempre» y mirar solo cuatro caracteres por cada lado. Es justo lo que el estafador ha preparado. Y un envío confirmado a su dirección no se devuelve porque tú lo pidas.</div>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Marta va a enviar los 50 euros a Lucía. En el historial tiene el ingreso de un céntimo de ayer y, más abajo, su último envío a Lucía. Abreviadas, las dos direcciones se ven iguales. ¿De dónde saca la dirección?",
+  "opciones": [
+    "Del ingreso de ayer, que es el movimiento más reciente",
+    "De su último envío a Lucía, que sí lo hizo ella misma",
+    "De cualquiera de los dos, porque coinciden en los extremos",
+    "De la libreta de su cartera, donde la guardó como «Lucía»"
+  ],
+  "correcta": 3,
+  "explicacion": "En el historial conviven la buena y la gemela, y abreviadas no se distinguen: es fácil pulsar la que no es. En la libreta solo está la que guardó ella después de una prueba que llegó."
+}
+</script></div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: tu rutina antes de enviar</h2>
+<p><strong>Tu plan de seguridad, parte 5 de 6.</strong> <strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> la rutina de los cinco pasos de la lección anterior. Si aún no tienes criptomonedas, escribe la que seguirás el primer día.</p>
+<ol class="prose-pasos">
+  <li><strong>Relee los cinco pasos</strong> de la lección anterior.</li>
+  <li><strong>Escríbelos con tus palabras</strong> en la caja de abajo, en el orden en que los harás.</li>
+  <li><strong>Ponles tus datos:</strong> de dónde copiarás la dirección, cuántos euros mandarás de prueba y dónde la guardarás después.</li>
+  <li><strong>Añade tu regla del historial</strong>, qué harás si algo no cuadra y, en una línea, cómo están protegidos tu correo y tu plataforma: sí o no a «contraseña única» y «sin SMS».</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> la parte 5 de tu plan, tu rutina de envío. Está bien si responde a tres preguntas: de dónde sale la dirección, cuánto mandas de prueba y qué haces antes del segundo envío. No escribas en ella ninguna dirección ni ninguna clave: solo los pasos.</p>
+</div>
+
+<div data-bloque="cuaderno"><script type="application/json">
+{
+  "clave": "mi-rutina-antes-de-enviar",
+  "titulo": "¿Qué pasos vas a seguir siempre antes de enviar criptomonedas?",
+  "uso": "Es la parte 5 de tu plan de seguridad. La tendrás delante cada vez que envíes, y la releerás en la última lección.",
+  "ayuda": "Tu versión de la rutina, en el orden en que la harás.",
+  "ejemplo": "1. Copio la dirección de la pantalla «recibir» del destino o de mi libreta. Nunca del historial ni de un mensaje. 2. Comparo lo pegado con el original: entera si puedo y, como mínimo, principio, medio y final. 3. Miro que la red sea una que el destino admite y si pide memo. 4. Envío 20 euros de prueba y espero a verlos en el destino. 5. Envío el resto a esa misma dirección, sin copiarla otra vez, y la guardo en la libreta con su nombre. Si algo no cuadra o tengo prisa, no envío ese día. Mis cuentas: correo y plataforma con contraseña única y aplicación de códigos."
+}
+</script></div>
+
+<h2>Antes del examen</h2>
+
+<p>Estas son las ideas del módulo. Si alguna no te suena, vuelve a su lección antes de examinarte.</p>
+
+<ol class="prose-pasos">
+  <li><strong>El correo va primero.</strong> Desde él se cambia la contraseña de todas las demás cuentas.</li>
+  <li><strong>Una contraseña por sitio y un segundo paso que no sea SMS.</strong> Los códigos de recuperación, en papel.</li>
+  <li><strong>Un envío tiene tres casillas:</strong> dirección, red y, a veces, memo. Las tres se comprueban antes de pulsar.</li>
+  <li><strong>Primero una prueba pequeña, después el resto</strong>, y a la misma dirección.</li>
+  <li><strong>La dirección sale de su origen o de tu libreta</strong>, nunca del historial, y se compara también por el medio.</li>
+</ol>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "titulo": "Repaso del módulo",
+  "afirmaciones": [
+    { "texto": "Si alguien entra en tu correo, puede cambiar la contraseña de tu plataforma sin conocerla.", "verdadero": true, "explicacion": "Con el botón de «he olvidado mi contraseña». Por eso el correo se protege el primero. Lección 5.1." },
+    { "texto": "El gestor de contraseñas es un buen sitio para guardar también las palabras de tu cartera.", "verdadero": false, "explicacion": "Es para las contraseñas de tus cuentas. Las palabras van en papel, fuera de cualquier aparato. Lección 5.1." },
+    { "texto": "Si el destino no admite la red que eliges, el envío puede salir y no llegar a tu saldo.", "verdadero": true, "explicacion": "La red la decide el destino, no el precio de la comisión. Lección 5.2." },
+    { "texto": "Después de una prueba que ha llegado bien, puedes copiar la dirección del historial para el segundo envío.", "verdadero": false, "explicacion": "Así se perdieron 68 millones en mayo de 2024. El resto va a la misma dirección de la prueba. Lecciones 5.2 y 5.3." },
+    { "texto": "Dos direcciones pueden coincidir en el principio y en el final y ser de personas distintas.", "verdadero": true, "explicacion": "Es lo que fabrica el estafador. La diferencia está en el medio, donde casi nadie mira. Lección 5.3." }
+  ]
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> un movimiento minúsculo que no esperabas es un cebo para que copies su dirección. En mayo de 2024 costó 68 millones de dólares a alguien que había hecho bien su prueba. Copia siempre del origen o de tu libreta, compara también el medio y manda el resto a la misma dirección de la prueba.</div>
+</div>

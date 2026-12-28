@@ -1,41 +1,63 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>En la ficha de cada moneda hay tres cifras de oferta: la circulante, la total y la máxima. La circulante son las unidades en manos del público; la total, todas las que existen hoy; la máxima, las que podrán existir nunca. El ranking usa la primera, y la distancia entre las tres te dice cuántas monedas faltan por llegar al mercado. También verás qué significa el interrogante o el guion que a veces sale donde debería haber un número.</p>
+  <p>En la ficha de cada moneda hay tres cifras de oferta. La circulante son las unidades en manos del público; la total, las que existen hoy; la máxima, las que podrán existir. La portada usa la primera, y la distancia entre las tres dice cuántas pueden llegar todavía. También verás por qué dos webs dan circulantes distintas y qué significa un interrogante donde debería haber un número.</p>
 </div>
 
-<h2>Tres cifras que parecen la misma</h2>
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "el-precio-por-moneda-no-dice-nada",
+  "enunciado": "Judit duda entre dos monedas. Nube cuesta 40 € y tiene 5 millones de unidades en circulación. Faro cuesta 0,10 € y tiene 6.000 millones. ¿Cuál es más grande?",
+  "opciones": [
+    "Nube, porque cada unidad cuesta 400 veces más",
+    "Faro: vale 600 millones de euros y Nube, 200",
+    "Son iguales: el precio compensa las unidades",
+    "Faro, porque tiene más unidades en circulación"
+  ],
+  "correcta": 1,
+  "explicacion": "Nube: 40 × 5 = 200 millones. Faro: 0,10 × 6.000 = 600 millones. Tener más unidades no basta para ser más grande, igual que no basta un precio más alto: hay que multiplicar."
+}
+</script></div>
 
-<p>La lección anterior terminó con una condición: tu parte vale el doble si la capitalización se dobla «sin que cambie el número de unidades». En muchas monedas esa condición no se cumple, porque cada mes salen unidades nuevas al mercado. Para saber cuántas, hay que distinguir tres cifras que las dos webs muestran una junto a otra.</p>
+<h2>Tres números para la misma moneda</h2>
+
+<p>Aurora baja por la ficha de Brisa, el token inventado, buscando el dato que usó ayer: 150 millones de unidades. Lo encuentra, y justo debajo hay otros dos que no esperaba: 1.000 millones y 1.000 millones. ¿Cuántas Brisas hay, entonces, 150 o 1.000?</p>
+
+<p>Las dos respuestas son correctas, porque contestan a preguntas distintas. <strong>Hay 150 millones en el mercado y otros 850 millones que ya existen y todavía no están ahí.</strong> Quien compra hoy convive con esos 850 millones aunque no los vea en el precio.</p>
 
 <table class="prose-table">
   <thead>
-    <tr><th>Cifra</th><th>Qué cuenta</th><th>Cómo la define CoinMarketCap</th></tr>
+    <tr><th>Cifra</th><th>Qué cuenta</th><th>En Brisa</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Oferta circulante</strong></td><td>Las unidades que están en el mercado, en manos del público</td><td>La mejor aproximación de las monedas que circulan y están en manos del público general</td></tr>
-    <tr><td><strong>Oferta total</strong></td><td>Todas las que existen ahora, circulen o no</td><td>Las monedas que existen ahora mismo, menos las que se han quemado de forma verificable</td></tr>
-    <tr><td><strong>Oferta máxima</strong></td><td>Las que podrán llegar a existir</td><td>La mejor aproximación del máximo de monedas que existirán en toda la vida de la criptomoneda</td></tr>
+    <tr><td><strong>Oferta circulante</strong></td><td>Las unidades que están en el mercado, en manos del público</td><td>150 millones</td></tr>
+    <tr><td><strong>Oferta total</strong></td><td>Todas las que existen hoy, circulen o no, sin contar las destruidas</td><td>1.000 millones</td></tr>
+    <tr><td><strong>Oferta máxima</strong></td><td>El techo: las que podrán llegar a existir</td><td>1.000 millones</td></tr>
   </tbody>
 </table>
 
-<p>La relación entre ellas es siempre la misma: la circulante es igual o menor que la total, y la total es igual o menor que la máxima. Lo interesante es <strong>cuánto de menor</strong>.</p>
+<p>Cuando están las tres, van de menor a mayor: la circulante no pasa de la total, ni la total de la máxima. Pueden coincidir.</p>
 
-<h2>La circulante: lo que de verdad está a la venta</h2>
+<h2>La circulante es una estimación</h2>
 
-<p>La <a href="/glosario/oferta-circulante">oferta circulante</a> es la que se usa para calcular la capitalización y, por tanto, el puesto. La razón la da CoinMarketCap en sus preguntas frecuentes: las monedas bloqueadas, reservadas o que no pueden venderse en el mercado público no deberían afectar a la capitalización. La compara con el capital flotante de una empresa en bolsa: las acciones que de verdad cambian de manos, sin contar las que guardan los fundadores.</p>
+<p>La <a href="/glosario/oferta-circulante">oferta circulante</a>, o «suministro en circulación», es la que se multiplica por el precio, así que de ella depende el puesto. CoinMarketCap lo razona en sus preguntas frecuentes: lo que está bloqueado o reservado no se puede vender en el mercado, y no debería contar en la capitalización.</p>
 
-<p>Hay un matiz importante que casi nadie conoce: <strong>circulante no es lo mismo que desbloqueado</strong>. Según su metodología, lo asignado al equipo o a inversores privados no suele contarse como circulante aunque ya se pueda vender, porque no está en manos del público. Es una decisión de criterio, y por eso las dos webs pueden dar cifras distintas para la misma moneda.</p>
+<p>Suena exacto y no lo es. Alguien tiene que decidir qué está «en manos del público». CoinMarketCap habla de «la mejor aproximación» y pone una regla que sorprende: lo que tienen el equipo y los inversores privados no suele contar como circulante, <strong>aunque ya lo puedan vender</strong>.</p>
 
-<p>CoinGecko lo calcula de otra forma para los tokens: parte de la oferta total y le resta lo bloqueado, como los fondos de la fundación o los tokens del equipo y de los inversores que aún no se han liberado.</p>
+<div class="prose-dato">
+  <span class="prose-dato-cifra">271,6 frente a 608,2 M$</span>
+  <span class="prose-dato-texto">El token TRUMP en CoinMarketCap, el 28 de diciembre de 2026: lo que valían las unidades en circulación y lo que valían todas las que ya se podían vender. Más de la mitad de lo vendible no estaba en la cifra que ordena la portada.</span>
+</div>
 
-<h2>La total y la máxima: lo que falta por salir</h2>
+<p>Como es una cuestión de criterio, las dos webs no siempre coinciden. A finales de diciembre de 2026, CoinMarketCap daba 621,3 millones de UNI en circulación y CoinGecko, 605,3 millones. Ninguna se ha equivocado: han decidido distinto qué bolsillos cuentan.</p>
 
-<p>La diferencia entre la oferta total y la circulante son unidades que <strong>ya existen pero no están en el mercado</strong>: reservas del proyecto, tokens del equipo con un calendario de liberación, fondos para incentivos. La diferencia entre la máxima y la total son unidades que <strong>todavía no se han creado</strong>, como los bitcoins que quedan por minar.</p>
+<h2>Lo que falta: guardado, sin crear o destruido</h2>
+
+<p>Entre la circulante y la total están las unidades que <strong>existen y no circulan</strong>: reservas del proyecto, tokens del equipo bloqueados, fondos para incentivos. Entre la total y la máxima suelen estar las que aún <strong>no se han creado</strong>, como los bitcoins por emitir: circulan 20,13 millones de los 21 que habrá, casi un 96 %.</p>
 
 <div data-bloque="grafico"><script type="application/json">
 {
   "tipo": "barras",
-  "titulo": "Tres monedas, tres repartos muy distintos",
+  "titulo": "Tres monedas, tres repartos",
   "subtitulo": "Qué parte de la oferta máxima circula ya en cada una.",
   "formato": "pct",
   "apilado": true,
@@ -49,78 +71,80 @@
     { "clave": "existe", "nombre": "Existe, pero no circula", "color": "#8fb0ff" },
     { "clave": "porcrear", "nombre": "Aún sin crear", "color": "#5a6b8c" }
   ],
-  "nota": "Ejemplos inventados. En la tercera, por cada unidad que hay hoy en el mercado quedan más de siete por llegar."
+  "nota": "Ejemplos inventados. En la tercera, por cada unidad que hay hoy en el mercado quedan más de siete por llegar (88 ÷ 12 = 7,3)."
 }
 </script></div>
 
-<p>La primera moneda se parece a bitcoin: casi todas sus unidades circulan ya y las que faltan llegan despacio. La tercera es el caso de muchos tokens recién lanzados, con solo una pequeña parte en el mercado. En ella, quien compra hoy sabe —o debería saber— que durante los próximos años van a aparecer siete unidades nuevas por cada una que existe ahora.</p>
+<p>Hay un segundo motivo para que la total sea menor que la máxima. Algunos proyectos <a href="/glosario/quema-de-tokens">queman</a> unidades: las mandan a una dirección de la que nadie tiene la clave. Las dos webs las quitan de la total. Con la máxima, cada una hace una cosa:</p>
 
-<div class="prose-dato">
-  <span class="prose-dato-cifra">12 %</span>
-  <span class="prose-dato-texto">Con solo esa parte en circulación, el precio de hoy lo fija una fracción mínima de la oferta. El resto llegará después, con otro precio.</span>
-</div>
+<ul>
+  <li><strong>CoinMarketCap baja también la máxima.</strong> Le quita las quemadas, igual que a la total. A HYPE, el token de la red Hyperliquid, le daba 947,92 millones a finales de diciembre de 2026.</li>
+  <li><strong>CoinGecko deja la máxima como estaba.</strong> A HYPE le daba 1.000 millones. Y a UNI, 1.000 de máxima y 883,6 de total: los 116,4 millones de diferencia no están por llegar, están quemados.</li>
+</ul>
 
-<h2>Monedas sin techo y monedas que se queman</h2>
-
-<p>No todas las monedas tienen oferta máxima. Algunas se diseñan sin límite: se crean unidades nuevas de forma indefinida, normalmente para pagar a quienes aseguran la red. En esos casos el campo de oferta máxima aparece vacío o con el símbolo de infinito. No es bueno ni malo por sí mismo, pero significa que hay <a href="/glosario/inflacion">inflación</a> permanente de la oferta, y conviene saber de cuánto al año.</p>
-
-<p>Lo contrario también existe. Algunos proyectos <strong>queman</strong> monedas: las envían a una dirección de la que nadie tiene la clave, y dejan de existir a todos los efectos. Por eso la definición de oferta total habla de las unidades «menos las quemadas de forma verificable». Una quema reduce la oferta total; que eso haga subir el precio depende de que la demanda no baje, cosa que ninguna quema garantiza.</p>
+<p>Otras monedas no tienen máxima. El campo sale vacío o con el símbolo de infinito, y no siempre por lo mismo:</p>
 
 <div class="prose-vs">
   <div class="prose-vs-lado prose-vs-lado--a">
-    <p class="prose-vs-title">Oferta con techo</p>
-    <p class="prose-vs-sub">Hay un máximo escrito en el código</p>
+    <p class="prose-vs-title">Infinito (∞)</p>
+    <p class="prose-vs-sub">No hay techo. Ejemplo: Ethereum</p>
     <ul>
-      <li data-tono="favor">Sabes cuántas unidades habrá como mucho</li>
-      <li data-tono="favor">El FDV se puede calcular sin dudas</li>
-      <li data-tono="contra">Un techo no dice a qué ritmo salen las que faltan</li>
+      <li data-tono="contra">Se pueden seguir creando unidades sin límite</li>
+      <li data-tono="favor">Si a la vez se queman otras, la oferta puede crecer poco</li>
+      <li data-tono="favor">Pregunta útil: ¿cuánto crece al año?</li>
     </ul>
   </div>
   <div class="prose-vs-lado prose-vs-lado--b">
-    <p class="prose-vs-title">Oferta sin techo</p>
-    <p class="prose-vs-sub">Se crean unidades de forma indefinida</p>
+    <p class="prose-vs-title">Vacío (--)</p>
+    <p class="prose-vs-sub">La web no da el dato. Ejemplo: LEO</p>
     <ul>
-      <li data-tono="contra">Tu parte se diluye un poco cada año</li>
-      <li data-tono="contra">El campo de oferta máxima sale vacío</li>
-      <li data-tono="favor">Si hay quemas, la emisión neta puede ser baja</li>
+      <li data-tono="contra">No sabes si hay techo o no lo han declarado</li>
+      <li data-tono="favor">La otra web puede tenerlo: en UNI, CoinMarketCap lo deja vacío y CoinGecko da 1.000 millones</li>
+      <li data-tono="favor">Pregunta útil: ¿qué dice la documentación del proyecto?</li>
     </ul>
   </div>
 </div>
 
-<h2>El interrogante y el guion</h2>
+<h2>Cuando la cifra la pone el proyecto</h2>
 
-<p>A veces, donde esperas un número encuentras otra cosa, y conviene saber leerla.</p>
-
-<p>En CoinMarketCap, un <strong>signo de interrogación</strong> junto a la oferta o la capitalización significa, según sus preguntas frecuentes, que todavía no han verificado lo suficiente la oferta circulante. En CoinGecko, un <strong>guion</strong> indica que no tienen información suficiente o que tienen motivos para dudar de la que hay. Y en las dos puedes encontrar la etiqueta de oferta «declarada por el proyecto», que avisa de que el dato lo ha mandado el propio equipo y nadie lo ha confirmado.</p>
+<p>¿De dónde saca la web el número? A menudo, del propio equipo, y después intenta comprobarlo. CoinMarketCap lo señala de dos formas. Un <strong>interrogante</strong> junto a la oferta significa que no la ha verificado lo suficiente. Y la etiqueta «suministro circulante auto reportado» avisa de que el dato es del proyecto. A finales de diciembre de 2026 la llevaba, por ejemplo, la ficha «MANTRA (old)», el token antiguo de un proyecto que lo cambió por otro.</p>
 
 <div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">Una capitalización calculada con una oferta no verificada vale lo que valga la palabra del proyecto. CoinMarketCap lo dice sin rodeos en su metodología: muchos actores tienen incentivos para inflar su oferta circulante y su capitalización, y por eso no publica la cifra verificada sin comprobar que el volumen y la liquidez de la moneda cuadran con el tamaño que dice tener.</div>
+  <div class="prose-callout-body"><strong>El error habitual:</strong> dar por buena la capitalización sin mirar de quién es la oferta. Un proyecto inventado declara 500 millones de unidades a 0,10 € y Judit ve una moneda de 50 millones de euros. Si de verdad circularan 50 millones de unidades, valdría 5. Sus 2.000 € estarían entrando en algo diez veces más pequeño de lo que cree.</div>
 </div>
 
 <div data-bloque="clasificar"><script type="application/json">
 {
-  "titulo": "¿A qué oferta pertenece?",
-  "instrucciones": "Lleva cada caso a la cifra más pequeña en la que ya está contado.",
+  "titulo": "¿Dónde está cada unidad?",
+  "instrucciones": "Lleva cada caso al sitio donde se cuenta hoy.",
   "grupos": [
-    { "id": "circ", "nombre": "Circulante" },
-    { "id": "total", "nombre": "Total, pero no circulante" },
-    { "id": "max", "nombre": "Solo en la máxima" }
+    { "id": "circ", "nombre": "Circula" },
+    { "id": "total", "nombre": "Existe y no circula" },
+    { "id": "max", "nombre": "Todavía no existe" },
+    { "id": "nada", "nombre": "Ya no cuenta" }
   ],
   "elementos": [
-    { "texto": "Las monedas que tienes tú en tu wallet", "grupo": "circ", "explicacion": "Están en manos del público: circulan." },
-    { "texto": "Tokens del equipo bloqueados dos años", "grupo": "total", "explicacion": "Ya existen, pero no pueden venderse todavía." },
-    { "texto": "Bitcoins que aún no se han minado", "grupo": "max", "explicacion": "No existen todavía: solo cuentan en la oferta máxima." },
-    { "texto": "La reserva de la fundación del proyecto, sin liberar", "grupo": "total", "explicacion": "Existe, pero no está en el mercado." },
-    { "texto": "Lo que hay a la venta en los exchanges", "grupo": "circ", "explicacion": "Es la parte más visible de la oferta circulante." },
-    { "texto": "Recompensas que se emitirán en los próximos diez años", "grupo": "max", "explicacion": "Se crearán más adelante: aún no forman parte de la oferta total." }
+    { "texto": "Las monedas que un particular tiene en su cuenta de una plataforma", "grupo": "circ", "explicacion": "Están en manos del público." },
+    { "texto": "Los tokens del equipo, bloqueados dos años más", "grupo": "total", "explicacion": "Se crearon, pero no están en el mercado." },
+    { "texto": "Los bitcoins que se emitirán el año que viene", "grupo": "max", "explicacion": "Solo cuentan en la oferta máxima." },
+    { "texto": "La reserva del proyecto, sin repartir", "grupo": "total", "explicacion": "Existe y puede salir algún día." },
+    { "texto": "Los tokens enviados a una dirección sin clave", "grupo": "nada", "explicacion": "Están quemados: la oferta total los descuenta." }
   ]
 }
 </script></div>
 
-<h2>Ejercicio: el porcentaje en circulación</h2>
-
-<p>Con las tres monedas de la lección anterior, apunta ahora la oferta circulante, la total y la máxima. Divide la circulante entre la máxima (o entre la total, si no hay máxima) y multiplica por cien: ese es el porcentaje que ya está en el mercado. Anota también si alguna cifra lleva interrogante, guion o la etiqueta de dato declarado por el proyecto. En la siguiente lección conviertes ese porcentaje en una cifra en euros.</p>
+<div class="prose-ejercicio">
+<h2>Ejercicio: cuántas faltan por llegar</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> las tres cifras de oferta de tus monedas, o las de Aurora (CoinGecko, 27-12-2026). UNI: 605,3, 883,6 y 1.000 millones. LEO: 919,9, 985,2 y sin máxima. Brisa, inventada: 150, 1.000 y 1.000.</p>
+<ol class="prose-pasos">
+  <li><strong>Resta la circulante a la total.</strong> Son las que existen y no están en el mercado.</li>
+  <li><strong>Resta la total a la máxima,</strong> si la hay. Antes de escribir «por crear», comprueba si el proyecto ha quemado unidades: CoinGecko las deja dentro de la máxima.</li>
+  <li><strong>Mira de quién es el dato:</strong> busca un interrogante o la etiqueta «auto reportado» en CoinMarketCap.</li>
+  <li><strong>Ordénalas</strong> de la que más oferta tiene fuera del mercado, en proporción, a la que menos.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> cuántas unidades están esperando detrás de cada precio. Aurora obtiene 850 millones en Brisa, 278,3 en UNI y 65,3 en LEO, y ese es también el orden. En UNI, además, 116,4 millones quemados que no van a volver. En la lección 2.4 escribirás cuánto falta por salir.</p>
+</div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> la circulante son las unidades en manos del público y es la que ordena el ranking; la total, las que existen; la máxima, las que podrán existir. Cuanto más lejos está la circulante de las otras dos, más monedas faltan por llegar. Un interrogante o un guion significan que nadie ha verificado el dato.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> la circulante es la que decide el tamaño y el puesto, y es una estimación. La total cuenta lo que existe; la máxima, lo que podrá existir. Antes de fiarte de una capitalización, mira cuántas unidades quedan fuera y quién ha dado la cifra.</div>
 </div>

@@ -1,0 +1,282 @@
+[
+  {
+    "clave": "df2-m3-01",
+    "leccion": "como-funciona-un-amm",
+    "tipo": "recordar",
+    "enunciado": "¿De dónde sale el precio que enseña un fondo clásico de dos monedas?",
+    "opciones": [
+      "Del último precio publicado por las grandes plataformas",
+      "De dividir lo que hay de una moneda entre lo que hay de la otra",
+      "De la media de las ofertas de compra y venta que hay pendientes",
+      "De lo que fija quien creó el fondo, que puede cambiarlo"
+    ],
+    "correcta": 1,
+    "explicacion": "El contrato no mira fuera ni guarda ofertas. Solo tiene dos montones y una multiplicación, y el precio es un montón dividido entre el otro."
+  },
+  {
+    "clave": "df2-m3-02",
+    "leccion": "como-funciona-un-amm",
+    "tipo": "aplicar",
+    "enunciado": "Un fondo tiene 90 tokens y 1.800 dólares digitales, así que marca 20 dólares. Vendes 10 tokens en él. ¿Cuánto recibes, sin contar la comisión?",
+    "opciones": [
+      "200 $, a 20 $ por token",
+      "220 $, a 22 $ por token",
+      "162 $, a 16,20 $ por token",
+      "180 $, a 18 $ por token"
+    ],
+    "correcta": 3,
+    "explicacion": "90 × 1.800 = 162.000. Al meter tus 10 hay 100 tokens, y deben quedar 162.000 ÷ 100 = 1.620 dólares. Salen 180. Vender también empeora tu precio."
+  },
+  {
+    "clave": "df2-m3-03",
+    "leccion": "como-funciona-un-amm",
+    "tipo": "aplicar",
+    "enunciado": "Un fondo tiene 80 tokens y 800 dólares digitales, y marca 10 dólares. Alguien compra 16 tokens y paga 200 dólares. ¿Qué precio marca el fondo después?",
+    "opciones": [
+      "15,63 $: los 1.000 $ que hay entre los 64 tokens que quedan",
+      "12,50 $: los 200 $ que ha pagado entre los 16 tokens que se lleva",
+      "10 $: el precio solo cambia cuando cambia en las demás plataformas",
+      "12 $: ha comprado un 20 % del fondo, y el precio sube ese mismo 20 %"
+    ],
+    "correcta": 0,
+    "explicacion": "Quedan 64 tokens y 1.000 dólares: 1.000 ÷ 64 = 15,63. Los 12,50 son el precio medio que pagó el comprador, que es otra cifra. El fondo se queda en el precio del último trocito."
+  },
+  {
+    "clave": "df2-m3-04",
+    "leccion": "como-funciona-un-amm",
+    "tipo": "caso",
+    "enunciado": "Nerea va a cambiar 3.000 dólares. El fondo A cobra un 0,05 % y le avisa de un impacto del 6 %. El fondo B cobra un 1 % y el impacto es del 0,2 %. ¿Dónde le sale mejor?",
+    "opciones": [
+      "En el A, porque su comisión es veinte veces menor",
+      "En el A, si parte la orden en dos compras seguidas",
+      "En el B: paga unos 36 $, frente a unos 182 en el A",
+      "En cualquiera: el impacto no es dinero que se pague"
+    ],
+    "correcta": 2,
+    "explicacion": "En el A paga un 6,05 %, unos 182 dólares. En el B, un 1,2 %, 36 dólares. El impacto sale de tu bolsillo igual que la comisión, y partir la orden sin esperar no lo baja."
+  },
+  {
+    "clave": "df2-m3-05",
+    "leccion": "como-funciona-un-amm",
+    "tipo": "caso",
+    "enunciado": "Hugo ve que un fondo pequeño marca un token a 3,10 dólares cuando en todas partes está a 3. Piensa que el contrato está averiado. ¿Qué es lo más probable?",
+    "opciones": [
+      "Que el contrato ha leído mal el precio de las otras plataformas",
+      "Que los 10 céntimos son la comisión del fondo, ya sumada al precio",
+      "Que quien creó el fondo ha subido el precio a mano para ganar más",
+      "Que alguien acaba de comprar ahí, y el arbitraje aún no lo ha corregido"
+    ],
+    "correcta": 3,
+    "explicacion": "Una compra deja el fondo más caro que el resto. Quien hace arbitraje compra fuera, vende ahí y lo devuelve a su sitio. En un fondo pequeño puede tardar, si la ganancia no cubre los costes."
+  },
+  {
+    "clave": "df2-m3-06",
+    "leccion": "aportar-liquidez",
+    "tipo": "recordar",
+    "enunciado": "¿Qué recibe quien retira su dinero de un fondo clásico de dos monedas?",
+    "opciones": [
+      "Las mismas cantidades que puso, más las comisiones de esos meses",
+      "El valor en dólares del día que entró, más un interés pactado",
+      "Su parte de lo que haya ese día, con otra mezcla de monedas",
+      "Solo la moneda que más haya subido desde que entró"
+    ],
+    "correcta": 2,
+    "explicacion": "El resguardo acredita un porcentaje del fondo, no unas cantidades. Lo que hay dentro va cambiando con cada operación."
+  },
+  {
+    "clave": "df2-m3-07",
+    "leccion": "aportar-liquidez",
+    "tipo": "aplicar",
+    "enunciado": "Julia tiene el 2 % de un fondo donde se cambian 60.000 dólares al día. La comisión es del 1 % y el protocolo se queda una cuarta parte. ¿Cuánto le toca a Julia en un día así?",
+    "opciones": [
+      "9 $",
+      "12 $",
+      "3 $",
+      "450 $"
+    ],
+    "correcta": 0,
+    "explicacion": "60.000 × 1 % = 600 dólares. Sin la cuarta parte del protocolo quedan 450, y el 2 % son 9. Los 12 saldrían si el protocolo no cobrara, y los 450 son de todos los que aportan."
+  },
+  {
+    "clave": "df2-m3-08",
+    "leccion": "aportar-liquidez",
+    "tipo": "aplicar",
+    "enunciado": "Un fondo daba un 6 % anual por comisiones. En un mes, lo que se negocia en él se ha doblado y el dinero depositado se ha multiplicado por cuatro. ¿Cuánto da ahora?",
+    "opciones": [
+      "Un 12 %",
+      "Un 3 %",
+      "Un 6 %",
+      "Un 1,5 %"
+    ],
+    "correcta": 1,
+    "explicacion": "El doble de comisiones entre cuatro veces más dinero es la mitad: 6 × 2 ÷ 4 = 3 %. El 12 % olvida el dinero nuevo, y el 1,5 % olvida que se negocia más."
+  },
+  {
+    "clave": "df2-m3-09",
+    "leccion": "aportar-liquidez",
+    "tipo": "caso",
+    "enunciado": "Óscar ve un fondo que anuncia un 48 %. Abre el detalle: es lo de ayer llevado a un año. Con los últimos 30 días sale un 9 %. ¿Con qué hace sus cuentas?",
+    "opciones": [
+      "Con el 48 %, porque es el dato más reciente",
+      "Con el 28,5 %, que es la media de las dos cifras",
+      "Con el 48 % el primer mes y el 9 % los siguientes",
+      "Con el 9 %, y sabiendo que también puede bajar"
+    ],
+    "correcta": 3,
+    "explicacion": "Un día con mucha actividad no se repite 365 veces. Treinta días dicen más que uno, y tampoco son una promesa: si entra más dinero o se negocia menos, el 9 % baja."
+  },
+  {
+    "clave": "df2-m3-10",
+    "leccion": "aportar-liquidez",
+    "tipo": "aplicar",
+    "enunciado": "Irene pone 150 dólares en un fondo que da un 8 % anual por comisiones. Entrar y salir le cuesta 6 dólares en total. ¿Qué le queda al año, antes de restar la pérdida impermanente?",
+    "opciones": [
+      "6 $, un 4 % de lo que puso",
+      "12 $, un 8 % de lo que puso",
+      "11,28 $, el 8 % menos un 6 %",
+      "2 $, el 8 % menos los 6 $"
+    ],
+    "correcta": 0,
+    "explicacion": "El 8 % de 150 son 12 dólares, y menos 6 quedan 6: la mitad. Con importes pequeños, un coste fijo se come buena parte del rendimiento."
+  },
+  {
+    "clave": "df2-m3-11",
+    "leccion": "la-perdida-impermanente",
+    "tipo": "recordar",
+    "enunciado": "La pérdida impermanente es una diferencia. ¿Con qué se compara lo que tienes en el fondo?",
+    "opciones": [
+      "Con el valor en dólares del día en que entraste",
+      "Con haber puesto todo en la moneda que más ha subido",
+      "Con haber guardado las mismas dos monedas, sin moverlas",
+      "Con haberlo tenido todo en dólares digitales"
+    ],
+    "correcta": 2,
+    "explicacion": "Mide lo que cuesta estar en el fondo en lugar de quedarse quieto con las dos monedas. Si comparas con lo que pusiste, mezclas esa pérdida con la subida o la caída de la moneda."
+  },
+  {
+    "clave": "df2-m3-12",
+    "leccion": "la-perdida-impermanente",
+    "tipo": "aplicar",
+    "enunciado": "Dos personas entran en el mismo fondo en fechas distintas. A una, el token le sube un 50 %. A la otra, le cae un 50 %. ¿A quién le quita más el fondo, en porcentaje, frente a guardar?",
+    "opciones": [
+      "A las dos por igual: lo que cuenta es el tamaño del porcentaje, no su dirección",
+      "A la segunda: caer a la mitad equivale a doblarse, no a subir un 50 %",
+      "A la primera, porque el fondo vende lo que sube y no toca lo que cae",
+      "A ninguna, siempre que se queden dentro hasta que pase un año entero"
+    ],
+    "correcta": 1,
+    "explicacion": "Subir un 50 % cuesta un 2 %; caer un 50 %, un 5,7 %, casi el triple. La simetría está en las proporciones: doblarse y quedar en la mitad cuestan lo mismo."
+  },
+  {
+    "clave": "df2-m3-13",
+    "leccion": "la-perdida-impermanente",
+    "tipo": "aplicar",
+    "enunciado": "Pones 3.000 dólares en un token y 3.000 en una stablecoin. El token cae un 90 %, y con esa caída la pérdida impermanente es del 42,5 %. ¿Cuánto vale tu parte, sin comisiones?",
+    "opciones": [
+      "Unos 3.300 $",
+      "Unos 3.450 $",
+      "Unos 600 $",
+      "Unos 1.900 $"
+    ],
+    "correcta": 3,
+    "explicacion": "Guardando tendrías 300 + 3.000 = 3.300 dólares. Quita el 42,5 % y quedan unos 1.898. Si te salen 3.450, has restado el porcentaje a los 6.000 del principio y no a lo que tendrías guardando."
+  },
+  {
+    "clave": "df2-m3-14",
+    "leccion": "la-perdida-impermanente",
+    "tipo": "caso",
+    "enunciado": "Celia puso dos stablecoins a partes iguales en un fondo clásico, convencida de que ahí no hay pérdida impermanente. Una cae a 0,40 dólares y no se recupera. ¿Qué encuentra al retirar?",
+    "opciones": [
+      "Muchas más unidades de la que ha caído que de la que aguanta",
+      "Las mismas unidades de cada una, porque las dos nacieron valiendo un dólar",
+      "Casi todo en la que aguanta: el fondo se deshace de la que cae",
+      "La mitad de unidades de cada una, y el resto en comisiones"
+    ],
+    "correcta": 0,
+    "explicacion": "Todos venden al fondo la que cae y se llevan la buena. Entre dos stablecoins la pérdida es mínima mientras valgan lo mismo, y aparece cuando una deja de hacerlo."
+  },
+  {
+    "clave": "df2-m3-15",
+    "leccion": "la-perdida-impermanente",
+    "tipo": "aplicar",
+    "enunciado": "Gael aportó a un fondo y el ether se ha doblado. Guardando sus dos monedas tendría 5.000 dólares. Entrar y salir le cuesta 6. ¿Cuánto tiene que haber cobrado en comisiones para quedar igual que guardando?",
+    "opciones": [
+      "Nada: el ether ha subido y ya va ganando",
+      "Unos 106 $: el 2 % y los costes",
+      "Unos 291 $: el 5,7 % y los costes",
+      "Unos 1.006 $: el 20 % y los costes"
+    ],
+    "correcta": 2,
+    "explicacion": "Si el precio se dobla, la pérdida impermanente es del 5,7 %: 285 dólares sobre 5.000, más los 6 de entrar y salir. El 2 % corresponde a una subida del 50 % y el 20 %, a multiplicarse por cuatro."
+  },
+  {
+    "clave": "df2-m3-16",
+    "leccion": "deslizamiento-y-ordenes-adelantadas",
+    "tipo": "recordar",
+    "enunciado": "¿Qué causa el deslizamiento, a diferencia del impacto en el precio?",
+    "opciones": [
+      "El tamaño de tu orden frente al dinero del fondo",
+      "Las órdenes de otros mientras la tuya espera",
+      "La comisión, que sube cuando hay mucha gente",
+      "Una wallet que calcula mal el gas de la operación"
+    ],
+    "correcta": 1,
+    "explicacion": "El impacto lo provocas tú y se conoce antes de confirmar. El deslizamiento lo provocan los demás en los segundos de espera, y solo se sabe al ejecutarse."
+  },
+  {
+    "clave": "df2-m3-17",
+    "leccion": "deslizamiento-y-ordenes-adelantadas",
+    "tipo": "aplicar",
+    "enunciado": "La página te promete 500 tokens y has puesto una tolerancia del 2 %. ¿Qué puede pasar al ejecutarse?",
+    "opciones": [
+      "Recibes al menos 490, o la orden se cancela",
+      "Recibes 500 justos, porque la página ya te los ha prometido",
+      "Recibes 490 siempre, porque ese 2 % es la comisión del fondo",
+      "Recibes al menos 498, o la orden se cancela sin coste"
+    ],
+    "correcta": 0,
+    "explicacion": "El 2 % de 500 son 10, así que tu mínimo es 490. Si el precio se mueve más, la orden falla, y el gas se suele pagar igualmente."
+  },
+  {
+    "clave": "df2-m3-18",
+    "leccion": "deslizamiento-y-ordenes-adelantadas",
+    "tipo": "aplicar",
+    "enunciado": "En un fondo de 30 ether y 60.000 dólares, comprar 6 ether de una vez cuesta 15.000. Lo partes en dos compras seguidas de 3, y la primera te cuesta 6.667. ¿Cuánto cuesta la segunda, si nadie más opera?",
+    "opciones": [
+      "Unos 6.667 $: es la misma cantidad y te ahorras 1.666",
+      "Unos 7.500 $: la mitad de lo que costaba comprar los 6 juntos",
+      "Unos 5.000 $: el fondo compensa a quien compra poco a poco",
+      "Unos 8.333 $: en total pagas lo mismo, más otro gas"
+    ],
+    "correcta": 3,
+    "explicacion": "La primera compra ya ha encarecido el fondo, y la segunda parte de ahí: 6.667 + 8.333 = 15.000. Solo te ahorras algo si el precio se recupera entre las dos."
+  },
+  {
+    "clave": "df2-m3-19",
+    "leccion": "deslizamiento-y-ordenes-adelantadas",
+    "tipo": "caso",
+    "enunciado": "En plena caída, Rubén intenta vender con una tolerancia del 0,1 %. Tres órdenes fallan y paga el gas de las tres. Semanas antes había decidido que su tope sería el 1 %. ¿Qué hace?",
+    "opciones": [
+      "Subirla al 15 %, porque lo que importa ahora es salir",
+      "Mandar diez órdenes iguales a la vez, por si entra alguna",
+      "Subirla hasta ese 1 %, y no pasar de ahí aunque siga fallando",
+      "Dejarla en el 0,1 %: una orden que falla no cuesta nada"
+    ],
+    "correcta": 2,
+    "explicacion": "Con el precio cayendo deprisa, un 0,1 % se queda corto y cada fallo cuesta gas. El tope pensado con calma existe para ese día. Subirla al 15 % es aceptar que le quiten hasta esa parte."
+  },
+  {
+    "clave": "df2-m3-20",
+    "leccion": "deslizamiento-y-ordenes-adelantadas",
+    "tipo": "caso",
+    "enunciado": "En un grupo le dicen a Vera que, para comprar un token nuevo con 600 dólares, tiene que poner la tolerancia al 15 %, «porque si no, no entra». ¿Qué está aceptando si lo hace?",
+    "opciones": [
+      "Pagar 90 $ de comisión al fondo, pase lo que pase",
+      "Recibir hasta 90 $ menos de lo prometido",
+      "Que la página la cubra si el token cae hasta un 15 %",
+      "Que su propia compra encarezca el fondo un 15 % como mucho"
+    ],
+    "correcta": 1,
+    "explicacion": "El 15 % de 600 son 90 dólares: es el margen que otro puede quedarse. Un token que solo se compra así suele tener un fondo diminuto o cobrar un porcentaje en cada operación."
+  }
+]

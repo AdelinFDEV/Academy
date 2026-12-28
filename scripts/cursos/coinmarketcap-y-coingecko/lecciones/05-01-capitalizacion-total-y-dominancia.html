@@ -1,129 +1,131 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>En la franja superior de las dos webs hay unas cifras que resumen el mercado entero: la capitalización total, el volumen global y la dominancia de bitcoin. Sirven para saber en qué clima te mueves antes de mirar una moneda concreta. Aquí ves cómo se calculan, qué incluyen que no esperarías y qué significa en realidad el índice de «temporada de altcoins».</p>
+  <p>Esta lección es el paso 7 de tu revisión, el contexto: saber si a tu moneda le pasa algo a ella o le pasa a todas. Una que baja un 4 % puede haberlo hecho mejor que casi todas, y una que sube un 3 % puede ir rezagada. Se ve comparándola con bitcoin en los mismos días. Aquí haces la cuenta y escribes el paso, en una frase por moneda.</p>
 </div>
-
-<h2>La franja de arriba</h2>
-
-<p>Hasta ahora has mirado monedas una a una. Encima de la tabla, en una línea pequeña que casi nadie lee, las dos webs dan el resumen de todo el mercado: cuántas criptomonedas siguen, en cuántas plataformas, cuánto valen entre todas, cuánto se ha negociado en 24 horas y qué parte del total es bitcoin.</p>
-
-<p>Son cifras de contexto. No te dicen qué comprar, pero sí en qué mar estás nadando. La mayoría de las monedas se mueve en la misma dirección que el mercado en su conjunto, sobre todo en las caídas. Una moneda que baja un 8 % en un día es una noticia si el mercado está plano y no lo es si todo ha bajado un 8 %.</p>
-
-<h2>La capitalización total</h2>
-
-<p>Es la suma de las capitalizaciones de todas las monedas que cada web tiene listadas y verificadas. Se calcula con la misma lógica que la de una moneda, así que hereda todas sus limitaciones, multiplicadas.</p>
-
-<ol class="prose-pasos">
-  <li><strong>No es dinero invertido.</strong> Es la suma de miles de multiplicaciones de un último precio por una oferta. Lo que viste en la lección 3.4 para una moneda vale para el total.</li>
-  <li><strong>Depende de qué se cuente.</strong> Cada web lista monedas distintas y verifica ofertas distintas. Por eso sus totales no coinciden.</li>
-  <li><strong>Incluye las stablecoins.</strong> Las monedas que valen un dólar forman parte del total, y son de las mayores. Cuando el total sube, parte puede ser simplemente que se han emitido más.</li>
-</ol>
-
-<p>Dicho esto, es la mejor medida disponible del tamaño del mercado, y su gráfico histórico, que las dos webs publican, es de las cosas más instructivas que puedes mirar: enseña los ciclos de subida y de caída de los que oirás hablar como <a href="/glosario/bull-market">bull market</a> y <a href="/glosario/bear-market">bear market</a>.</p>
-
-<div class="prose-callout prose-callout--info">
-  <div class="prose-callout-body">Cuando una moneda sube, compárala con el total. Si ella sube un 10 % en un mes en el que el mercado entero sube un 30 %, en realidad lo ha hecho peor que la media. Las webs permiten ver el precio de una moneda medido en bitcoin en lugar de en euros o dólares, que es la forma rápida de hacer esa comparación.</div>
-</div>
-
-<h2>La dominancia de bitcoin</h2>
-
-<p>La <a href="/glosario/dominancia-de-bitcoin">dominancia de bitcoin</a> es el porcentaje de la capitalización total que corresponde a bitcoin. Si el mercado entero vale 100 y bitcoin vale 55, la dominancia es del 55 %. CoinMarketCap la define como la capitalización de bitcoin comparada con la de todas las criptomonedas juntas.</p>
-
-<p>Se interpreta como un termómetro del apetito por el riesgo dentro del mercado cripto. Cuando sube, el dinero se concentra en bitcoin; cuando baja, se reparte hacia las <a href="/glosario/altcoin">altcoins</a>. Pero el cálculo tiene una trampa que conviene conocer.</p>
-
-<table class="prose-table">
-  <thead>
-    <tr><th>Escenario inventado</th><th>Bitcoin</th><th>Stablecoins</th><th>Resto</th><th>Dominancia</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Punto de partida</td><td>500</td><td>100</td><td>400</td><td>50 %</td></tr>
-    <tr><td>Se emiten 100 más en stablecoins</td><td>500</td><td>200</td><td>400</td><td>45,5 %</td></tr>
-    <tr><td>El resto cae a la mitad</td><td>500</td><td>100</td><td>200</td><td>62,5 %</td></tr>
-  </tbody>
-</table>
-
-<p>En la segunda fila, la dominancia baja casi cinco puntos sin que bitcoin haya perdido nada frente a ninguna altcoin: solo se han emitido más stablecoins, que según la propia web entran en el total. En la tercera, sube doce puntos sin que bitcoin haya subido un céntimo: han caído las demás. <strong>La dominancia se mueve por lo que hace bitcoin y por lo que hacen todas las demás</strong>, y la cifra sola no te dice cuál de las dos cosas ha pasado.</p>
-
-<div data-bloque="grafico"><script type="application/json">
-{
-  "tipo": "barras",
-  "titulo": "La dominancia cambia sin que bitcoin se mueva",
-  "subtitulo": "Bitcoin vale 500 en los tres casos. Lo que cambia es el resto.",
-  "formato": "pct",
-  "datos": [
-    { "etiqueta": "Punto de partida", "dominancia": 50 },
-    { "etiqueta": "Se emiten más stablecoins", "dominancia": 45.5 },
-    { "etiqueta": "Las altcoins caen a la mitad", "dominancia": 62.5 }
-  ],
-  "series": [{ "clave": "dominancia", "nombre": "Dominancia de bitcoin", "color": "#ff8a7a" }],
-  "nota": "Ejemplo inventado. 500 ÷ 1.000 = 50 %. 500 ÷ 1.100 = 45,5 %. 500 ÷ 800 = 62,5 %."
-}
-</script></div>
-
-<div class="prose-dato">
-  <span class="prose-dato-cifra">Un cociente</span>
-  <span class="prose-dato-texto">Eso es la dominancia: bitcoin dividido entre todo. Puede subir porque bitcoin sube o porque lo demás cae, y son situaciones opuestas para quien tiene altcoins.</span>
-</div>
-
-<h2>La «temporada de altcoins»</h2>
-
-<p>Habrás leído que «empieza la altseason». CoinMarketCap publica un índice que intenta medirlo, y su definición es mucho más concreta que el uso que se le da en redes.</p>
-
-<div class="prose-vs">
-  <div class="prose-vs-lado prose-vs-lado--a">
-    <p class="prose-vs-title">Temporada de altcoins</p>
-    <p class="prose-vs-sub">Índice alto, cerca de 100</p>
-    <ul>
-      <li data-tono="favor">El 75 % de las 100 primeras ha superado a bitcoin</li>
-      <li data-tono="favor">Medido en los últimos 90 días</li>
-    </ul>
-  </div>
-  <div class="prose-vs-lado prose-vs-lado--b">
-    <p class="prose-vs-title">Temporada de bitcoin</p>
-    <p class="prose-vs-sub">Índice bajo, cerca de 1</p>
-    <ul>
-      <li data-tono="contra">El 25 % o menos ha superado a bitcoin</li>
-      <li data-tono="contra">En esos mismos 90 días</li>
-    </ul>
-  </div>
-</div>
-
-<p>El índice va de 1 a 100, se actualiza cada día y se calcula sobre las cien primeras monedas del ranking, excluyendo las stablecoins y los tokens envueltos. Hay tres cosas que se deducen de esa definición y que casi nunca se mencionan:</p>
-
-<ul>
-  <li><strong>Mira hacia atrás.</strong> Dice lo que ha pasado en los últimos 90 días, no lo que va a pasar. Cuando marca «temporada de altcoins», buena parte de la subida ya ha ocurrido.</li>
-  <li><strong>«Superar a bitcoin» no es «subir».</strong> Si bitcoin cae un 40 % y una altcoin cae un 30 %, la altcoin lo ha superado. Puede haber «temporada de altcoins» con todo el mercado en rojo.</li>
-  <li><strong>Solo cuenta las cien primeras.</strong> No dice nada sobre los miles de tokens pequeños, que es donde suele estar quien más habla de altseason.</li>
-</ul>
-
-<div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">Ninguna de estas cifras es una señal de compra. Describen lo que ya ha pasado con todo el mercado. Usarlas para adivinar el siguiente movimiento es pedirle a un retrovisor que te enseñe la carretera.</div>
-</div>
-
-<h2>El volumen global y otras cifras de la franja</h2>
-
-<p>Junto a la capitalización total aparece el volumen de 24 horas de todo el mercado, la suma del de todas las monedas. Su cociente con la capitalización total se lee igual que el de una moneda: en los días de pánico o de euforia se dispara, y en las semanas de calma se encoge.</p>
-
-<p>Las webs suelen añadir el precio del gas de Ethereum, que es lo que cuesta hacer una operación en esa red en ese momento. No tiene que ver con el precio de ninguna moneda, pero conviene mirarlo antes de mover fondos: en momentos de congestión, una operación puede costar varias veces más. Tienes el concepto explicado en la ficha de <a href="/glosario/gas">gas</a>.</p>
 
 <div data-bloque="pregunta"><script type="application/json">
 {
-  "enunciado": "En un mes, bitcoin cae un 20 % y la dominancia de bitcoin sube del 50 % al 58 %. ¿Qué ha pasado con las altcoins en conjunto?",
+  "repasa": "monedas-muertas-y-sesgo-de-supervivencia",
+  "enunciado": "Joaquín mira las diez monedas más grandes de hoy. Todas valen mucho más que al nacer, y deduce que comprar las diez primeras y esperar sale bien. ¿Qué lista le falta por mirar?",
   "opciones": [
-    "Han subido, porque el dinero ha salido de bitcoin",
-    "Han caído más que bitcoin",
-    "Se han quedado igual",
-    "No se puede saber nada"
+    "La de las diez primeras de hace años, para ver cuántas siguen ahí",
+    "La de las diez que más han subido este mes, para ver cuáles tienen más fuerza ahora mismo",
+    "La de las diez primeras de la otra web, por si el orden cambia de una a otra",
+    "La de las diez más baratas por unidad, porque tienen más recorrido"
   ],
-  "correcta": 1,
-  "explicacion": "Si bitcoin cae y aun así su parte del total aumenta, es que el resto ha caído todavía más. La dominancia sube también cuando todo baja y bitcoin baja menos."
+  "correcta": 0,
+  "explicacion": "La lista de hoy solo enseña a las que han llegado. Para saber cómo le va a quien compra las diez primeras hay que partir de las diez de entonces, incluidas las que se hundieron. Es el sesgo de supervivencia."
 }
 </script></div>
 
-<h2>Ejercicio: el clima de hoy</h2>
+<h2>UNI baja un 3,8 %. ¿Es mala señal?</h2>
 
-<p>Apunta de la web que prefieras cinco cifras: capitalización total, volumen de 24 horas, dominancia de bitcoin, valor del índice de temporada de altcoins y variación de la capitalización total en 7 días. Después abre el gráfico histórico de la capitalización total, en escala logarítmica, y sitúa el día de hoy: ¿cerca de un máximo, en mitad de una caída, en una fase plana? Escríbelo en una frase. Esa frase es el contexto con el que debería empezar cualquier revisión de una moneda.</p>
+<p>Aurora ya sabe leer una ficha. Mira la foto del 27 de diciembre de 2026, la misma de todo el curso, y ve que UNI ha bajado un 3,8 % en 30 días. Piensa que algo va mal. Luego mira la de bitcoin, en el mismo plazo, y cambia de idea.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Moneda</th><th>En 7 días</th><th>En 30 días</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Bitcoin</td><td>+6,7 %</td><td>−15,8 %</td></tr>
+    <tr><td>UNI</td><td>+3,3 %</td><td>−3,8 %</td></tr>
+    <tr><td>LEO</td><td>+0,3 %</td><td>+0,7 %</td></tr>
+  </tbody>
+</table>
+
+<p>Son variaciones en euros, de los datos públicos de CoinGecko de aquella noche. En 30 días, UNI ha caído mucho menos que bitcoin. En 7 días pasa lo contrario: sube, pero la mitad. <strong>Un porcentaje suelto no dice si lo ha hecho la moneda o lo ha hecho el mercado.</strong> Esa es la pregunta del paso 7, y para contestarla hay que saber qué hacía el resto.</p>
+
+<h2>Las dos cifras de la franja de arriba</h2>
+
+<p>Encima de la tabla de monedas, CoinMarketCap lleva una línea pequeña con el resumen del mercado. A diciembre de 2026 trae la capitalización total («Market Cap»), el volumen de 24 horas y la dominancia («Dominance»), entre otras. De ahí solo necesitas dos.</p>
+
+<p>La <strong>capitalización total</strong> es la suma de las capitalizaciones de las monedas que cumplen los requisitos de la web. Como es una suma de multiplicaciones, precio por oferta, arrastra las dudas de cada una. No es dinero que haya entrado. Y cuenta también las <a href="/glosario/stablecoin">stablecoins</a>, las monedas que buscan valer siempre un dólar.</p>
+
+<p>La <a href="/glosario/dominancia-de-bitcoin">dominancia de bitcoin</a> es la parte de ese total que corresponde a bitcoin. El resto se reparte entre las stablecoins y todas las demás monedas, las <a href="/glosario/altcoin">altcoins</a>.</p>
+
+<div class="prose-dato">
+  <span class="prose-dato-cifra">13 %</span>
+  <span class="prose-dato-texto">Lo que pesaban solo dos stablecoins, USDT y USDC, en el total del mercado. Datos de CoinGecko de finales de diciembre de 2026.</span>
+</div>
+
+<h2>La cuenta de la dominancia, paso a paso</h2>
+
+<p>Aurora la hace una vez a mano, para saber qué hay detrás del número que da la web.</p>
+
+<ol class="prose-pasos">
+  <li><strong>El total.</strong> El 27 de diciembre, todo el mercado valía 1.668.310 millones de euros.</li>
+  <li><strong>Bitcoin.</strong> Su capitalización era de 925.113 millones.</li>
+  <li><strong>La división.</strong> 925.113 ÷ 1.668.310 = 0,555. La dominancia es de alrededor del 55 %, que es lo que enseñaban las dos webs.</li>
+  <li><strong>Lo que significa.</strong> Más de la mitad del total es bitcoin. Por eso, en el paso 7, la variación de bitcoin hace de referencia del mercado entero. Es aproximada, y está en cualquiera de las dos webs.</li>
+</ol>
+
+<p>Un aviso: la dominancia es una división, y <strong>puede cambiar sin que bitcoin se mueva</strong>. Si las altcoins caen, sube. Si se emiten más stablecoins, baja, aunque ninguna altcoin haya subido. Para saber quién se ha movido hay que mirar también el total.</p>
+
+<h2>Superar a bitcoin no es subir</h2>
+
+<p>Si bitcoin cae y una altcoin cae menos, la altcoin lo ha superado, y quien la tenía ha perdido dinero igualmente. Es lo que le pasó a UNI en la tabla de arriba: superó a bitcoin y aun así bajó.</p>
+
+<p>Ojo con eso cuando en un grupo te hablen de «temporada de altcoins». Sale de un índice de CoinMarketCap, que la marca si el 75 % de las cien primeras ha superado a bitcoin en los últimos 90 días. Ha superado, no ha subido. No es un dato de tu moneda, y no tiene casilla en tu revisión.</p>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "titulo": "¿Se puede deducir?",
+  "afirmaciones": [
+    { "texto": "El índice marca temporada de altcoins, así que las altcoins han subido en los últimos 90 días.", "verdadero": false, "explicacion": "Han superado a bitcoin. Si bitcoin ha caído mucho, basta con haber caído menos." },
+    { "texto": "La dominancia puede bajar aunque ninguna altcoin haya subido.", "verdadero": true, "explicacion": "Basta con que se emitan más stablecoins: agrandan el total, y la parte de bitcoin encoge." },
+    { "texto": "Si el total del mercado sube, es que ha entrado esa misma cantidad de dinero.", "verdadero": false, "explicacion": "El total multiplica el último precio por toda la oferta. Unas pocas compras pueden subir el precio con el que se valoran todas las unidades." }
+  ]
+}
+</script></div>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> leer «temporada de altcoins» como «ahora suben». Martina pone 400 € en una altcoin con ese argumento. En los meses siguientes bitcoin cae un 40 % y la suya, un 30 %. El índice le da la razón, porque ha superado a bitcoin. A ella le quedan 280 €.</div>
+</div>
+
+<h2>El paso 7, en una frase</h2>
+
+<p>El contexto no aprueba ni suspende a ninguna moneda. Sirve para no atribuirle lo que ha hecho el mercado. Aurora lo resuelve siempre igual: mismo plazo, la moneda y bitcoin, y una conclusión.</p>
+
+<blockquote><strong>En [plazo], bitcoin ha hecho [x] y mi moneda [y]: se ha movido con el mercado, mejor o peor.</strong></blockquote>
+
+<p>Si la moneda se aparta mucho de los demás, hay algo suyo que buscar: una noticia, un desbloqueo, un salto de volumen. Si ha hecho lo mismo que todos, no hay nada que explicar. En ninguno de los dos casos sabes qué hará mañana.</p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: escribe el contexto de tus monedas</h2>
+<p><strong>Tu revisión, parte 5 de 7.</strong> <strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> tus tres monedas y una de las dos webs, o las cifras de esta lección para UNI y LEO. Brisa no lleva contexto: su compra no cabía, y ahí se acaba su revisión.</p>
+<ol class="prose-pasos">
+  <li><strong>Calcula la dominancia.</strong> Divide la capitalización de bitcoin entre la total y compárala con la que enseña la web. Tiene que salir casi igual.</li>
+  <li><strong>Apunta dos variaciones</strong> del mismo plazo, la de bitcoin y la de cada moneda. La de 7 días está en la tabla de la portada.</li>
+  <li><strong>Escribe una frase por moneda</strong> con el molde de arriba, y la fecha.</li>
+  <li><strong>Repite con otro plazo</strong>, si la ficha te lo da. Mira si la conclusión cambia.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> el paso 7 de tu revisión, escrito. Está bien si las dos variaciones son del mismo plazo y la frase no predice nada. La de Aurora para UNI: «En 30 días, bitcoin ha bajado un 15,8 % y UNI un 3,8 %: ha caído menos que el mercado. En 7 días ha subido menos».</p>
+</div>
+
+<div data-bloque="cuaderno"><script type="application/json">
+{
+  "clave": "mi-lectura-del-mercado",
+  "titulo": "¿Mis monedas se han movido con el mercado o por su cuenta?",
+  "uso": "Es la parte 5 de tu revisión, y el paso 7 de las siete preguntas. La abrirás en la última lección, para completar la revisión de una moneda.",
+  "ayuda": "La fecha, un plazo y una frase por moneda: qué ha hecho bitcoin, qué ha hecho ella y tu conclusión. Sin predicciones.",
+  "ejemplo": "Datos del 27-12-2026. En 30 días, bitcoin ha bajado un 15,8 %. UNI, un 3,8 %: ha caído menos que el mercado. LEO ha subido un 0,7 %: no se ha movido con el mercado, y no sé por qué. En 7 días, bitcoin ha subido un 6,7 %, UNI un 3,3 % y LEO un 0,3 %: las dos se han quedado atrás. Brisa: sin hacer, porque paró antes."
+}
+</script></div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Hace un mes, el mercado entero valía 2.000 millones y bitcoin, 1.100. Hoy el total es de 1.800 y bitcoin vale 1.080. ¿Qué ha pasado?",
+  "opciones": [
+    "La dominancia ha bajado del 60 % al 55 %, porque bitcoin vale menos que hace un mes",
+    "La dominancia ha subido del 55 % al 60 %, porque ha entrado dinero en bitcoin",
+    "La dominancia ha subido del 55 % al 60 %, y el resto ha caído un 20 %",
+    "La dominancia no ha cambiado, porque el total y bitcoin han bajado los dos"
+  ],
+  "correcta": 2,
+  "explicacion": "1.100 ÷ 2.000 = 55 % y 1.080 ÷ 1.800 = 60 %. Bitcoin casi no se ha movido (−1,8 %); lo que no es bitcoin ha pasado de 900 a 720, un 20 % menos. Y si las stablecoins no han cambiado, las altcoins han caído todavía más. Que la dominancia suba no prueba que haya entrado dinero en bitcoin."
+}
+</script></div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> la capitalización total y la dominancia describen el clima, no predicen nada. La dominancia es un cociente: sube porque bitcoin sube o porque el resto cae. El índice de temporada de altcoins mira 90 días atrás y solo a las cien primeras. Antes de juzgar cómo le va a una moneda, mira cómo le va al mercado.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> antes de juzgar una subida o una caída, mira qué hizo bitcoin en el mismo plazo. La dominancia es una división: cambia porque se mueve bitcoin o porque se mueve el resto. Y superar a bitcoin no es subir.</div>
 </div>

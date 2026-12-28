@@ -1,62 +1,149 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>Cuando compras en un exchange y no retiras, tus criptomonedas están bajo su custodia: la plataforma tiene las claves y tú tienes un saldo en tu cuenta. Es cómodo, pero dependes de que la plataforma sea solvente y honesta. Mt. Gox en 2014 y FTX en 2022 enseñaron lo que pasa cuando no lo es. El reglamento MiCA mejora la protección en Europa, pero conviene saber hasta dónde llega.</p>
+  <p>Mientras no retiras, lo que tienes en la plataforma donde compras es un saldo: las claves las guarda ella. Mt. Gox en 2014 y FTX en 2022 enseñaron qué pasa cuando esa empresa no puede devolver lo que debe. Desde el 1 de julio de 2026, en la Unión Europea solo pueden operar las plataformas autorizadas, y comprobarlo te lleva diez minutos. Aquí lo haces.</p>
 </div>
 
-<h2>Qué significa la custodia</h2>
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "repasa": "tu-mapa-de-riesgos",
+  "titulo": "¿Por qué frente de tu mapa entra cada riesgo?",
+  "instrucciones": "Lleva cada situación a su frente.",
+  "grupos": [
+    { "id": "plataforma", "nombre": "La plataforma" },
+    { "id": "aparatos", "nombre": "Tus aparatos y cuentas" },
+    { "id": "tu", "nombre": "Tú" }
+  ],
+  "elementos": [
+    { "texto": "La empresa donde compras suspende las retiradas de un día para otro", "grupo": "plataforma", "explicacion": "No depende de ti: solo decides cuánto dejas allí. De eso va esta lección." },
+    { "texto": "Alguien entra en tu correo y pide cambiar la contraseña de tu cuenta", "grupo": "aparatos", "explicacion": "El correo es la llave de casi todas tus cuentas." },
+    { "texto": "Un desconocido muy amable te convence de que le envíes tus monedas", "grupo": "tu", "explicacion": "Nadie rompió nada: el envío lo hiciste tú." },
+    { "texto": "Se instala en tu móvil un programa que copia lo que escribes", "grupo": "aparatos", "explicacion": "El fallo está en el aparato, no en la plataforma ni en una decisión tuya de enviar." },
+    { "texto": "Te escriben con mucha prisa y entregas tus claves", "grupo": "tu", "explicacion": "Es el frente más atacado: te convencen a ti." }
+  ]
+}
+</script></div>
 
-<p>Un <a href="/glosario/exchange">exchange</a> centralizado funciona, en la práctica, como un banco de criptomonedas. Cuando compras bitcoin allí, en tu cuenta aparece un saldo, pero las monedas están en wallets que controla la plataforma. <strong>Quien tiene las claves es la plataforma.</strong> Tú tienes un derecho a pedirle que te las devuelva.</p>
+<h2>Marta tiene un saldo, no las monedas</h2>
 
-<p>Tiene ventajas reales: puedes recuperar el acceso si olvidas la contraseña, comprar y vender al instante, y no tienes que preocuparte de guardar ninguna <a href="/glosario/seed-phrase">seed phrase</a>. Para empezar con poca cantidad, es razonable.</p>
+<p>Marta abre la aplicación donde compra y ve «2.000 €» en bitcoin. Da por hecho que esas monedas son suyas y que están ahí, esperándola. Lo primero es cierto a medias y lo segundo no lo es.</p>
 
-<h2>Lo que enseñaron Mt. Gox y FTX</h2>
+<p>La plataforma donde compra es un <a href="/glosario/exchange">exchange</a> centralizado. Se llama así porque todo pasa por una empresa: ella lleva las cuentas de los clientes y ella guarda las monedas de todos. Las guarda con sus propias claves, no con las de Marta. A eso se le llama custodia.</p>
+
+<p><strong>Lo que Marta ve en la pantalla es una anotación en los libros de esa empresa: lo que la empresa tiene que devolverle.</strong> Mientras la empresa funcione, retirar es cuestión de minutos. El problema llega el día en que no puede pagar a todos.</p>
+
+<p>Una empresa es solvente cuando tiene con qué devolver, a la vez, todo lo que debe a sus clientes. Desde fuera, Marta no puede saber si la suya lo es. Y a la hora de reclamar da igual quién tenga razón: manda quien tiene la <a href="/glosario/clave-privada">clave privada</a>, el secreto que mueve las monedas.</p>
+
+<h2>Tres plataformas, tres finales</h2>
+
+<p>Tres casos reales, contados con lo que dijeron la propia empresa, su administrador, la fiscalía o la policía.</p>
 
 <div class="prose-hitos">
   <div class="prose-hito">
-    <span class="prose-hito-fecha">2014 · Mt. Gox</span>
-    <p>El mayor exchange de bitcoin de su época, en Tokio, se declaró en quiebra y dijo que faltaban unos 850.000 bitcoins, la inmensa mayoría de sus clientes. Atribuyó la pérdida a un fallo de sus sistemas aprovechado por atacantes.</p>
+    <span class="prose-hito-fecha">28 de febrero de 2014 · Mt. Gox</span>
+    <p>La plataforma, con sede en Tokio, pide protección al juzgado y reconoce que debe más de lo que tiene. En su comunicado dice que han desaparecido unos 750.000 bitcoins de sus clientes y unos 100.000 propios.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">5 de julio de 2024 · Mt. Gox</span>
+    <p>El administrador nombrado por el juzgado anuncia los primeros pagos en bitcoin a los antiguos clientes. Han pasado más de diez años. En octubre de 2026 amplió el plazo para terminar de pagar hasta octubre de 2027.</p>
   </div>
   <div class="prose-hito">
     <span class="prose-hito-fecha">2022 · FTX</span>
-    <p>Uno de los mayores exchanges del mundo quebró en pocos días cuando se supo que miles de millones de los depósitos de sus clientes se habían desviado a Alameda Research, su empresa hermana. Su fundador fue condenado por fraude en 2023.</p>
+    <p>La plataforma quiebra. Su fundador había dicho que el dinero de los clientes estaba separado del de la empresa. Era falso: lo había pasado a Alameda Research, otra empresa suya.</p>
   </div>
   <div class="prose-hito">
-    <span class="prose-hito-fecha">2025 · Bybit</span>
-    <p>Robaron unos 1.500 millones de dólares, el mayor robo de la historia. A diferencia de los anteriores, la plataforma no quebró, pero el caso mostró que hasta las más grandes pueden ser atacadas.</p>
+    <span class="prose-hito-fecha">28 de marzo de 2024 · FTX</span>
+    <p>Un juez de Nueva York condena al fundador a 25 años de cárcel. Según la fiscalía, se quedó con más de 8.000 millones de dólares de sus clientes.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">21 de febrero de 2025 · Bybit</span>
+    <p>Le roban unos 1.500 millones de dólares. Cinco días después, el FBI atribuye el robo a Corea del Norte. La plataforma dijo que era solvente y siguió atendiendo las retiradas: más de 350.000 en doce horas, según su comunicado.</p>
   </div>
 </div>
 
-<p>En los dos primeros casos, los clientes no podían hacer nada: sus monedas estaban en manos de la plataforma. Por eso se repite tanto una frase en el mundo cripto: <em>«not your keys, not your coins»</em>, si no son tus claves, no son tus monedas.</p>
+<p>En Mt. Gox y en FTX los clientes no habían hecho nada mal. Tampoco pudieron hacer nada después: sus monedas estaban en manos de otro. De ahí viene una frase muy repetida, <em>«not your keys, not your coins»</em>: si las claves no son tuyas, las monedas tampoco.</p>
 
-<h2>Qué cambia con MiCA</h2>
+<table class="prose-table">
+  <thead>
+    <tr><th>Caso</th><th>Qué falló</th><th>Qué les pasó a los clientes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Mt. Gox</td><td>Faltaban las monedas</td><td>Más de diez años de espera para empezar a cobrar en bitcoin</td></tr>
+    <tr><td>FTX</td><td>El dinero de los clientes se usó para otra cosa</td><td>Saldos atrapados en una quiebra</td></tr>
+    <tr><td>Bybit</td><td>Un robo desde fuera</td><td>Pudieron retirar: la empresa cubrió la pérdida</td></tr>
+  </tbody>
+</table>
 
-<p>En la Unión Europea, el reglamento MiCA obliga a las plataformas autorizadas que custodian criptoactivos a cumplir reglas estrictas. Entre ellas, el artículo 75 exige <strong>separar los criptoactivos de los clientes de los de la propia empresa</strong>, para que los acreedores de la plataforma no puedan quedárselos si quiebra. Justo lo que falló en FTX.</p>
+<p>El caso de Bybit acabó bien para sus clientes, pero fíjate en por qué: la empresa tenía con qué cubrir el agujero. El cliente no eligió ese final. Solo pudo esperar a ver si la plataforma era solvente.</p>
 
-<div class="prose-callout prose-callout--info">
-  <div class="prose-callout-body">MiCA es una gran mejora, pero tiene límites: solo protege con plataformas autorizadas en la UE, y en caso de quiebra la recuperación depende también de la ley concursal de cada país. Comprueba siempre que la plataforma que usas está autorizada.</div>
+<h2>Qué significa que separen tus fondos</h2>
+
+<p>En la Unión Europea, las plataformas se rigen por el reglamento <a href="/glosario/mica">MiCA</a>, de 2023. Su artículo 75 obliga a la empresa que custodia a tener las monedas de los clientes apartadas de las suyas, también en los registros de la blockchain. Y añade algo más: si la empresa quiebra, quienes le prestaron dinero no pueden cobrarse con esas monedas.</p>
+
+<p>El artículo 70 le prohíbe además usar las monedas de un cliente por su cuenta. Es justo lo que hizo FTX. <strong>Separar los fondos quiere decir que lo tuyo no entra en el montón de la empresa</strong>, ni para invertirlo ni para pagar sus deudas.</p>
+
+<div class="prose-dato">
+  <span class="prose-dato-cifra">1 de julio de 2026</span>
+  <span class="prose-dato-texto">Desde ese día, solo las plataformas autorizadas con MiCA pueden dar servicio a clientes de la Unión Europea, según la Autoridad Europea de Valores y Mercados (ESMA).</span>
 </div>
+
+<p>Esa protección tiene dos límites. Solo vale con una empresa autorizada. Y no es un seguro: la propia ESMA recordó en diciembre de 2026 que no existe un fondo que te indemnice si la plataforma no puede devolverte las monedas. En un banco, tus euros sí tienen un fondo de garantía; aquí, no.</p>
 
 <div data-bloque="verdadero-falso"><script type="application/json">
 {
   "titulo": "La custodia, en claro",
   "afirmaciones": [
-    { "texto": "Si dejo mis monedas en un exchange, la plataforma controla las claves.", "verdadero": true, "explicacion": "Tienes un saldo y un derecho a retirarlas, pero las claves son de la plataforma." },
-    { "texto": "Con MiCA, cualquier plataforma del mundo está obligada a separar mis fondos.", "verdadero": false, "explicacion": "Solo las plataformas autorizadas en la Unión Europea están sujetas a MiCA." },
-    { "texto": "En FTX, parte de los depósitos de los clientes se desvió a otra empresa del grupo.", "verdadero": true, "explicacion": "Se desviaron a Alameda Research. Por eso MiCA insiste en la separación." },
-    { "texto": "Dejar una cantidad pequeña en un exchange autorizado para operar es razonable.", "verdadero": true, "explicacion": "Para empezar o para operar, la custodia es cómoda. El riesgo crece con la cantidad." }
+    { "texto": "Si mi plataforma está autorizada en la UE y quiebra, un fondo público me devuelve lo que tenía.", "verdadero": false, "explicacion": "No hay fondo de garantía para criptomonedas. La autorización obliga a separar lo tuyo, que es otra cosa." },
+    { "texto": "Con una plataforma autorizada, los acreedores de la empresa no pueden cobrarse con mis monedas.", "verdadero": true, "explicacion": "Es lo que dice el artículo 75 de MiCA: lo custodiado queda fuera del patrimonio de la empresa." },
+    { "texto": "Que una plataforma lleve años funcionando y tenga millones de clientes demuestra que es solvente.", "verdadero": false, "explicacion": "Mt. Gox y FTX eran enormes y conocidas antes de caer." },
+    { "texto": "MiCA protege igual a quien usa una plataforma de fuera de la UE sin autorización.", "verdadero": false, "explicacion": "Solo obliga a las autorizadas. Con las demás, las autoridades apenas pueden ayudarte." }
   ]
 }
 </script></div>
 
-<h2>Cómo usar un exchange con cabeza</h2>
+<h2>Cómo comprobar que está autorizada</h2>
+
+<p>Que una plataforma diga «regulada» en su web no prueba nada. Lo que cuenta es el registro, y se mira en dos sitios oficiales. El segundo solo vale para España.</p>
 
 <ol class="prose-pasos">
-  <li><strong>Comprueba que está autorizado</strong> en la UE y no aparece en las advertencias de la CNMV.</li>
-  <li><strong>Deja allí solo lo que vas a usar</strong> para comprar, vender u operar pronto.</li>
-  <li><strong>Protege la cuenta</strong> con contraseña única y 2FA con app (módulo 5).</li>
-  <li><strong>Activa la lista blanca de direcciones</strong> si la plataforma la ofrece: así solo se puede retirar a direcciones que tú hayas aprobado antes.</li>
+  <li><strong>Busca el nombre legal de la empresa.</strong> No es la marca. Está en el aviso legal o en las condiciones, al pie de su web, y acaba en algo como S. L., GmbH o Ltd. Apunta también su país.</li>
+  <li><strong>Abre el registro de ESMA.</strong> En su web, en la página sobre MiCA, hay un apartado llamado «Interim MiCA Register». El archivo «Crypto-asset service providers» se descarga y se abre como una hoja de cálculo. Está en inglés.</li>
+  <li><strong>Busca ese nombre legal</strong> en el archivo. Cada fila es una empresa autorizada, con su país y la autoridad que la supervisa.</li>
+  <li><strong>Mira dos columnas:</strong> la de servicios, donde debe figurar la custodia («custody and administration»), y la de países, donde debe estar «ES».</li>
+  <li><strong>Compruébalo en la CNMV</strong>, el supervisor español. En «Consultas a registros oficiales» está la lista «Proveedores de servicios de criptoactivos», con un documento que detalla los servicios de cada uno.</li>
+  <li><strong>Pasa el nombre por el «Buscador de entidades advertidas»</strong> de la CNMV. Basta con escribir una parte. Ahí salen los <a href="/glosario/chiringuito-financiero">chiringuitos financieros</a> ya detectados.</li>
 </ol>
 
+<p>Un aviso sobre el último paso: no salir en las advertencias no significa estar autorizada. La CNMV avisa de que su lista no es completa. La prueba buena es la de los pasos 2 a 5.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> buscar la marca en vez de la empresa. ESMA avisa de que varias empresas pueden usar la misma marca, y algunas están fuera de la Unión Europea. Si quien te da el servicio es la de fuera, la protección no te alcanza. Y aun con todo en regla, autorizada no quiere decir garantizada: los clientes de Mt. Gox esperaron más de diez años.</div>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Marta encuentra la marca de su plataforma en el registro de ESMA. Pero en las condiciones que aceptó, la empresa que le da el servicio tiene otro nombre legal y su sede está fuera de la Unión Europea. ¿Qué debe pensar?",
+  "opciones": [
+    "Que está cubierta, porque la marca es la misma y la marca sale en el registro",
+    "Que está cubierta, porque todas las empresas de un grupo comparten autorización",
+    "Que no tiene la protección de MiCA: cuenta la empresa que la atiende a ella",
+    "Que el registro tiene un error y debe pedir a ESMA que lo corrija"
+  ],
+  "correcta": 2,
+  "explicacion": "La autorización es de una empresa concreta, no de una marca. Si su contrato es con otra empresa de fuera de la UE, esa no está obligada a separar sus fondos."
+}
+</script></div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: comprueba una plataforma</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> un navegador, papel y bolígrafo. Si todavía no tienes plataforma, hazlo con la que estés pensando usar, como haría Marta antes de abrir la cuenta.</p>
+<ol class="prose-pasos">
+  <li><strong>Apunta el nombre legal</strong> y el país de la empresa, tal como salen en sus condiciones.</li>
+  <li><strong>Búscala en el registro de ESMA</strong> y apunta qué autoridad la supervisa y si la custodia está entre sus servicios.</li>
+  <li><strong>Búscala en la lista de la CNMV</strong> y en su buscador de entidades advertidas.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> tres datos en papel sobre tu plataforma: quién es de verdad, quién la supervisa y si puede custodiar. Ha salido bien si el nombre legal del registro es el mismo que el de tus condiciones. Si no aparece, no deposites más hasta aclararlo.</p>
+</div>
+
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> en un exchange, las claves son de la plataforma y tú dependes de que sea solvente y honesta. Mt. Gox y FTX lo demostraron. MiCA obliga a las autorizadas a separar tus fondos, lo que protege mucho más, pero no deja de ser un riesgo de terceros. Deja allí solo lo que vayas a usar.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> en la plataforma tienes un saldo, y las claves son de la empresa. Mt. Gox y FTX enseñaron lo que cuesta que no sea solvente. Una plataforma autorizada debe separar lo tuyo, pero no hay fondo que te indemnice. Comprueba el nombre legal en el registro de ESMA y deja allí solo lo que vayas a usar.</div>
 </div>

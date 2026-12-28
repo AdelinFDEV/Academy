@@ -1,56 +1,122 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>La seed phrase es una lista de 12 o 24 palabras que tu wallet te da al crearla. De ella salen todas tus claves privadas: quien tenga esas palabras tiene tus criptomonedas, en cualquier wallet y desde cualquier lugar del mundo. Por eso vale exactamente lo mismo que tu dinero, y por eso nadie legítimo te la pedirá jamás.</p>
+  <p>La seed phrase es la lista de palabras que tu cartera te da al crearla, casi siempre 12 o 24. De ella salen todas tus claves: quien la tenga puede mover tus monedas desde cualquier lugar, sin tu móvil y sin tu PIN. Vale lo mismo que tu dinero, y por eso ninguna empresa, técnico ni web de verdad te la pedirá nunca.</p>
 </div>
 
-<h2>La llave maestra</h2>
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "como-repartir-tus-criptomonedas",
+  "enunciado": "La regla de Luis dice: «Cuando la plataforma pase de 600 euros, retiro lo que sobre de 150». Hoy tiene 750 euros. ¿Qué le toca hacer según su regla?",
+  "opciones": [
+    "Dejar de comprar hasta que el precio baje y el saldo vuelva a 600",
+    "Subir el tope a 1.000 euros, porque el saldo ha crecido solo",
+    "Retirar 600 euros a su cartera y dejar 150",
+    "Pasarlo todo a su cartera y cerrar la cuenta de la plataforma"
+  ],
+  "correcta": 2,
+  "explicacion": "La regla de retirada sirve para que el saldo de la plataforma no crezca por inercia. Mover el tope cada vez que se supera es no tener regla, y vaciar la cuenta tampoco hace falta: allí se queda lo que usa para comprar."
+}
+</script></div>
 
-<p>Cuando creas una wallet, te muestra una lista de palabras corrientes en inglés: <em>apple, river, magic…</em> Esa es tu <a href="/glosario/seed-phrase">seed phrase</a>, también llamada frase semilla o frase de recuperación. A partir de ella, la wallet calcula tu <a href="/glosario/clave-privada">clave privada</a> y todas tus direcciones.</p>
+<h2>Doce palabras en una hoja de libreta</h2>
 
-<p>Casi todas las wallets siguen el mismo estándar, llamado <strong>BIP39</strong>. Define frases de entre 12 y 24 palabras, elegidas de una lista fija de 2.048 palabras. Gracias a ese estándar, puedes restaurar tus fondos en otra wallet distinta con las mismas palabras: no dependes de una marca concreta.</p>
+<p>Cuando Marta instaló la cartera del móvil donde hoy tiene 400 euros, la aplicación le enseñó doce palabras sueltas en inglés. Las apuntó en una hoja de libreta y, por si acaso, les hizo una foto. No volvió a pensar en ellas.</p>
+
+<p>Ahora quiere pasar a una cartera suya parte de los 2.000 euros que tiene en la plataforma, y se hace una pregunta razonable: ¿qué son exactamente esas palabras? <strong>Son lo único que de verdad guarda su dinero.</strong> El móvil, la aplicación y el PIN se pueden cambiar. Las palabras, no.</p>
+
+<h2>Un número enorme, escrito con palabras</h2>
+
+<p>Al crear una cartera, la aplicación elige al azar un número enorme. De ese número calcula tu <a href="/glosario/clave-privada">clave privada</a>, que es el secreto que autoriza a mover tus monedas, y todas tus direcciones, los códigos que das para recibir. Como nadie puede copiar a mano un número de 39 cifras sin equivocarse, la cartera te lo enseña convertido en palabras corrientes: <em>apple, river, magic…</em></p>
+
+<p>Esa lista es tu <a href="/glosario/seed-phrase">seed phrase</a>, también llamada frase semilla o palabras de recuperación. Casi todas las carteras la crean igual, siguiendo una norma pública de 2013 que se llama BIP39. La norma fija una lista de 2.048 palabras y admite frases de cinco tamaños.</p>
 
 <div class="prose-dato">
-  <span class="prose-dato-cifra">12 o 24</span>
-  <span class="prose-dato-texto">Palabras de una lista de 2.048 (estándar BIP39). Las combinaciones posibles son tantas que es imposible adivinarlas. La única forma de conseguirlas es que tú las entregues o las dejes a la vista.</span>
+  <span class="prose-dato-cifra">12, 15, 18, 21 o 24</span>
+  <span class="prose-dato-texto">Son las cinco longitudes que admite la norma BIP39 (2013). En la práctica, casi todas las carteras dan 12 o 24 palabras. Cuentan las palabras y también su orden.</span>
 </div>
+
+<p>Que haya una norma común tiene una ventaja: con las mismas palabras puedes recuperar tu dinero en una <a href="/glosario/wallet">wallet</a> de otra marca que la siga. No dependes de una empresa ni de una aplicación concreta. A veces hay que elegir en la nueva el mismo tipo de cuenta que tenías: si ves saldo cero, no significa que se haya perdido. Si la de Marta desapareciera mañana de la tienda de aplicaciones, sus 400 euros seguirían a su alcance.</p>
+
+<p>¿Y no puede alguien probar combinaciones hasta acertar? Con doce palabras, las combinaciones válidas son un número de 39 cifras. Ningún ordenador puede recorrerlas. Es mucho más fácil conseguir que el dueño la entregue o la deje a la vista.</p>
 
 <h2>Qué puede hacer quien la tenga</h2>
 
+<p>Imagina que alguien ve la foto de Marta. No necesita su teléfono ni su PIN. Le basta con instalar una cartera cualquiera, elegir «recuperar» y escribir las doce palabras.</p>
+
 <ul>
-  <li><strong>Mover todos tus fondos</strong> a su propia wallet, en segundos, desde cualquier país.</li>
-  <li><strong>Sin tu permiso y sin dejar rastro de quién es</strong>: la blockchain no sabe si quien firma eres tú.</li>
-  <li><strong>En todas las redes y monedas</strong> que cuelgan de esa frase, no solo en una.</li>
+  <li><strong>Mover todo</strong> a una cartera suya, en minutos y desde cualquier país.</li>
+  <li><strong>Sin pedir permiso a nadie.</strong> La <a href="/glosario/blockchain">blockchain</a> comprueba que la clave es correcta, no quién la usa.</li>
+  <li><strong>En todas las redes a la vez.</strong> Cada blockchain es una red distinta, como la de Bitcoin o la de Ethereum, y de la misma frase salen las claves de todas.</li>
+  <li><strong>Sin vuelta atrás.</strong> Como viste en el módulo 1, un envío confirmado no se anula.</li>
 </ul>
 
-<p>Por eso la regla más importante de todo el curso es esta:</p>
+<p>La regla no tiene excepciones:</p>
 
-<blockquote><strong>Nadie legítimo te pedirá nunca tu seed phrase.</strong> Ni el soporte del exchange, ni el fabricante de tu wallet, ni una web para «verificar» o «sincronizar» tu cartera, ni ningún formulario de premios o <a href="/glosario/airdrop">airdrops</a>. Si alguien te la pide, es una estafa.</blockquote>
+<blockquote><strong>Nadie legítimo te pedirá nunca tu seed phrase.</strong> Ni el soporte de la plataforma, ni quien fabrica tu cartera, ni una web para «verificar» o «sincronizar», ni un formulario de premios. Quien la pide quiere tu dinero.</blockquote>
 
-<h2>Seed phrase, clave privada y contraseña</h2>
+<p>La razón es sencilla: nadie la necesita para ayudarte. Una plataforma gestiona tu cuenta con tu correo y tu contraseña, y el fabricante de una cartera no guarda copia de tus palabras ni puede hacer nada con ellas. El único sitio donde se escriben es la pantalla de recuperación de tu propia cartera, cuando eres tú quien ha decidido recuperarla.</p>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "A Marta le escribe por una red social alguien con el logotipo de su cartera: han detectado un fallo y, para no perder el saldo, debe «validar» sus doce palabras en un formulario antes de 24 horas. ¿Qué hace?",
+  "opciones": [
+    "No escribe las palabras en ningún sitio y deja de contestar",
+    "Las escribe, pero solo después de comprobar que la web lleva candado",
+    "Envía solo las seis primeras, que no bastan para entrar en la cartera",
+    "Pide que le llamen por teléfono y se las dicta de viva voz al técnico"
+  ],
+  "correcta": 0,
+  "explicacion": "Ningún fallo se arregla entregando las palabras. El candado solo dice que la conexión va cifrada, no quién está detrás, y dar la mitad de la frase le deja al estafador mucho menos por adivinar. La prisa y el plazo son parte del engaño."
+}
+</script></div>
+
+<h2>Tres llaves que se confunden</h2>
+
+<p>En una cartera hay tres secretos y no valen lo mismo. Confundirlos lleva a proteger mucho el que menos importa.</p>
 
 <table class="prose-table">
   <thead>
     <tr><th>Qué es</th><th>Para qué sirve</th><th>Si la pierdes</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Seed phrase</strong></td><td>Recuperar toda tu wallet en cualquier dispositivo</td><td>Si también pierdes el dispositivo, pierdes los fondos</td></tr>
-    <tr><td><strong>Clave privada</strong></td><td>Firmar las transacciones de una dirección</td><td>Sale de la seed phrase: con ella la regeneras</td></tr>
-    <tr><td><strong>PIN o contraseña de la app</strong></td><td>Abrir la wallet en ese dispositivo</td><td>Restauras la wallet con la seed phrase</td></tr>
+    <tr><td>Seed phrase</td><td>Recuperar la cartera entera en cualquier aparato</td><td>Si además falla el aparato, pierdes el dinero</td></tr>
+    <tr><td>Clave privada</td><td>Autorizar los envíos de una dirección</td><td>Sale de la seed phrase: se vuelve a calcular</td></tr>
+    <tr><td>PIN o contraseña de la aplicación</td><td>Abrir la cartera en ese aparato</td><td>Recuperas la cartera con la seed phrase</td></tr>
   </tbody>
 </table>
 
+<p>Con los números de Marta se ve claro. Si olvida el PIN de la aplicación, reinstala, escribe sus doce palabras y vuelve a ver sus 400 euros. Si pierde las palabras y el móvil sigue funcionando, todavía puede enviar el dinero a otra cartera. <strong>Si pierde las dos cosas, los 400 euros siguen apuntados en la blockchain, pero ya nadie puede moverlos.</strong></p>
+
+<p>Y hay una diferencia más. El PIN solo sirve en ese teléfono: a un ladrón no le vale de nada sin el aparato. Las palabras sirven en cualquier parte del mundo.</p>
+
 <div data-bloque="verdadero-falso"><script type="application/json">
 {
-  "titulo": "¿Lo harías?",
+  "titulo": "¿Verdadero o falso?",
   "afirmaciones": [
-    { "texto": "El soporte del exchange me pide mis palabras para resolver un problema. Se las doy porque son oficiales.", "verdadero": false, "explicacion": "Nadie legítimo pide nunca la seed phrase. Es una estafa siempre." },
-    { "texto": "Con mis 12 palabras puedo recuperar mis fondos en otra wallet de otra marca compatible.", "verdadero": true, "explicacion": "El estándar BIP39 lo permite: no dependes de una marca concreta." },
-    { "texto": "Si alguien tiene mis palabras, solo puede ver mi saldo, no moverlo.", "verdadero": false, "explicacion": "Con tus palabras puede mover todos tus fondos." },
-    { "texto": "Una web me pide mis palabras para darme un airdrop gratis. Es una estafa.", "verdadero": true, "explicacion": "Ningún airdrop legítimo necesita tus palabras." }
+    { "texto": "Con mis palabras puedo recuperar mi dinero en una cartera de otra marca que siga la misma norma.", "verdadero": true, "explicacion": "Es la ventaja de BIP39: las palabras no pertenecen a una aplicación concreta." },
+    { "texto": "Quien tenga mis palabras puede ver mi saldo, pero para moverlo necesita también mi PIN.", "verdadero": false, "explicacion": "El PIN solo abre la aplicación en tu aparato. Con las palabras se crea la cartera en otro, con un PIN nuevo." },
+    { "texto": "Las mismas palabras, escritas en otro orden, abren la misma cartera.", "verdadero": false, "explicacion": "El orden forma parte del secreto. Por eso se apuntan numeradas." },
+    { "texto": "Si cambio de teléfono, la cartera me dará una seed phrase nueva para las mismas monedas.", "verdadero": false, "explicacion": "Las palabras se crean una vez, con la cartera. En el teléfono nuevo se escriben las de siempre." }
   ]
 }
 </script></div>
 
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> creer que las palabras son un trámite, como un código de pedido, y que el secreto importante es el PIN. Quien piensa así protege el móvil con huella y guarda las palabras en una captura de pantalla. El día que alguien se las pide «para verificar la cuenta», las da sin dudar. No pierde una parte: pierde todo lo que cuelga de esa frase.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: las tres llaves de tu cartera</h2>
+<p><strong>Tiempo:</strong> 5 minutos. <strong>Necesitas:</strong> papel y bolígrafo. Si todavía no tienes una cartera propia, hazlo con la de Marta: doce palabras, una hoja de libreta, una foto y un PIN.</p>
+<ol class="prose-pasos">
+  <li><strong>Sin abrir la aplicación</strong>, contesta en el papel: ¿cuántas palabras tiene tu frase?</li>
+  <li><strong>Contesta sí o no:</strong> ¿existe una copia fuera del móvil? ¿Existe alguna dentro, o en el correo o la nube?</li>
+  <li><strong>Escribe qué usarías</strong> si mañana se rompe el teléfono, y qué usarías si solo olvidas el PIN.</li>
+  <li><strong>Copia la regla con tus palabras:</strong> quién puede pedirte tu seed phrase.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> saber qué protege cada llave de tu cartera. Ha salido bien si has contestado todo sin dudar y tu regla dice «nadie». No apuntes en ese papel ninguna palabra de tu frase. Si has encontrado una copia en el móvil, como Marta, la lección siguiente te dice qué hacer con ella.</p>
+</div>
+
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> tu seed phrase son 12 o 24 palabras de las que salen todas tus claves. Quien la tenga tiene tus criptomonedas, en cualquier wallet y en cualquier lugar. Nadie legítimo te la pedirá jamás: si alguien lo hace, es una estafa, sin excepciones.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> tu seed phrase es un número enorme escrito con palabras, casi siempre 12 o 24, y de ella salen todas tus claves. Quien la tenga mueve tu dinero sin tu móvil y sin tu PIN. Nadie legítimo te la va a pedir: si alguien lo hace, no contestes.</div>
 </div>

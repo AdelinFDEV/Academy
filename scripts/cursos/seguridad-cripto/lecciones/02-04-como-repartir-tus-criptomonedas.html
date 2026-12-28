@@ -1,68 +1,152 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>No tienes que elegir entre exchange, hot wallet o cold wallet: lo sensato suele ser combinarlos según el uso. Un poco en el exchange para operar, algo en una hot wallet para el día a día y lo grande, lo que no vas a tocar, en una cold wallet. Así ningún fallo se lleva todo.</p>
+  <p>No hay que elegir un solo sitio: lo sensato es repartir según el uso, para que ningún fallo se lo lleve todo. En la plataforma, lo que vas a usar este mes; en el móvil, lo de cada día; en frío, lo que no vas a tocar. Aquí ves el reparto de Marta en euros, decides el tuyo y escribes la regla que lo mantiene.</p>
 </div>
 
-<h2>El reparto por capas</h2>
-
-<p>Piensa en tus criptomonedas como en tu dinero de siempre: algo en el bolsillo, algo en la cuenta corriente y los ahorros a buen recaudo. Con cripto es igual, y la idea de fondo es que <strong>ningún fallo único se lleve todo</strong>.</p>
-
-<div class="prose-chart">
-  <div class="prose-chart-title">Un reparto orientativo para alguien con ahorros a largo plazo</div>
-  <div class="prose-chart-row">
-    <span class="prose-chart-label">Cold wallet (ahorro)</span>
-    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:100%"></div></div>
-    <span class="prose-chart-value">La mayor parte</span>
-  </div>
-  <div class="prose-chart-row">
-    <span class="prose-chart-label">Exchange (operar)</span>
-    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:30%"></div></div>
-    <span class="prose-chart-value">Lo justo</span>
-  </div>
-  <div class="prose-chart-row">
-    <span class="prose-chart-label">Hot wallet (día a día)</span>
-    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:18%"></div></div>
-    <span class="prose-chart-value">Poco</span>
-  </div>
-</div>
-
-<p>No es una regla fija ni una recomendación personal: depende de cuánto tengas y de cómo lo uses. Si solo tienes una cantidad pequeña que estás aprendiendo a mover, puede tener todo el sentido dejarla en un exchange autorizado con la cuenta bien protegida. Lo importante es que <strong>el reparto sea una decisión</strong>, no lo que quedó por inercia.</p>
-
-<h2>Tres perfiles</h2>
-
-<table class="prose-table">
-  <thead>
-    <tr><th>Perfil</th><th>Qué tiene</th><th>Un reparto razonable</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Empiezo</td><td>Poca cantidad, aprendiendo</td><td>Exchange autorizado con 2FA con app. Practicar con una hot wallet y una cantidad mínima</td></tr>
-    <tr><td>Ahorro a largo plazo</td><td>Una cantidad que no piensa tocar</td><td>La mayoría en una cold wallet; lo justo en el exchange para ir comprando</td></tr>
-    <tr><td>Uso activo</td><td>Opera o usa aplicaciones a menudo</td><td>Lo de operar en el exchange, lo de usar en una hot wallet, y el resto en frío</td></tr>
-  </tbody>
-</table>
-
-<h2>Revisa tu reparto de vez en cuando</h2>
-
-<p>Si vas comprando poco a poco con <a href="/glosario/dca">DCA</a>, el saldo del exchange crece solo. Ponte una regla, por ejemplo: <strong>cuando el exchange supere una cantidad que has decidido, retiras a tu wallet propia</strong>. Así no acabas con todo en la plataforma sin darte cuenta.</p>
-
-<div data-bloque="ordenar"><script type="application/json">
+<div data-bloque="verdadero-falso"><script type="application/json">
 {
-  "titulo": "Tu primer reparto",
-  "instrucciones": "Ordena los pasos para pasar de tenerlo todo en el exchange a un reparto por capas.",
-  "pasos": [
-    "Decidir cuánto necesitas tener en el exchange para operar",
-    "Crear una wallet propia y guardar bien su seed phrase",
-    "Enviar una cantidad pequeña de prueba y comprobar que llega",
-    "Practicar una recuperación con tus palabras",
-    "Enviar el resto de lo que vas a guardar a largo plazo"
+  "repasa": "la-autocustodia",
+  "titulo": "Lo que sabes de guardar tú las claves",
+  "afirmaciones": [
+    { "texto": "Si recupero mi cartera y veo una dirección distinta de la que apunté, es que me han robado.", "verdadero": false, "explicacion": "O la cartera te enseña una dirección nueva, que es normal tras un ingreso, o has escrito mal una palabra. Lo que lo aclara es si ves tu saldo y tu historial." },
+    { "texto": "Una cartera sin dinero también sirve para ensayar la recuperación.", "verdadero": true, "explicacion": "Lo que se ensaya es que tus palabras devuelven tu cartera. Sin ingresos, se reconoce por su dirección." },
+    { "texto": "Al pasar mis monedas a una cartera propia dejo de estar expuesto a las estafas.", "verdadero": false, "explicacion": "Te libras del riesgo de la plataforma. Si entregas tus palabras, pierdes igual." },
+    { "texto": "En una cartera propia, si pierdo las palabras nadie puede restablecerme el acceso.", "verdadero": true, "explicacion": "No hay empresa detrás a la que escribir. Por eso el ensayo va antes que el dinero." }
   ]
 }
 </script></div>
 
-<h2>Ejercicio del módulo</h2>
+<h2>Marta lo tiene todo donde cayó</h2>
 
-<p>Vuelve a tu mapa del módulo 1. Escribe tu reparto ideal: cuánto en el exchange, cuánto en una hot wallet y cuánto en frío, y la regla de cuándo retirarás del exchange. Si hoy todo está en una plataforma, no hace falta moverlo de golpe: primero termina el módulo 3, sobre cómo guardar tu seed phrase.</p>
+<p>Marta ya sabe qué es cada sitio y ha hecho su ensayo de recuperación. Ahora mira sus números: 2.000 euros en la plataforma y 400 en el móvil. Nadie decidió ese reparto. Los 2.000 están ahí porque ahí los compró, y los 400 porque un día quiso probar.</p>
+
+<p>Además, compra 100 euros cada mes, con lo que el saldo de la plataforma crece solo. Comprar así, una cantidad fija cada cierto tiempo, se llama <a href="/glosario/dca">DCA</a>. <strong>Si no decide nada, dentro de un año tendrá 3.200 euros en el sitio que menos controla.</strong></p>
+
+<h2>Tres sitios, tres trabajos</h2>
+
+<p>Con tu dinero de siempre ya lo haces: algo en el bolsillo, algo en la cuenta y los ahorros aparte. Aquí es igual. Cada sitio hace bien un trabajo y mal los otros dos.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Sitio</th><th>Su trabajo</th><th>El riesgo que aceptas</th><th>Cuánto</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Plataforma</td><td>Comprar y vender</td><td>Que la empresa falle</td><td>Lo que usarás este mes</td></tr>
+    <tr><td>Cartera del móvil</td><td>Pagar y mover</td><td>Que falle tu aparato</td><td>Lo de cada día</td></tr>
+    <tr><td>Cartera en frío</td><td>Guardar</td><td>Que pierdas tus palabras</td><td>Lo que no vas a tocar</td></tr>
+  </tbody>
+</table>
+
+<p>La idea de fondo es una sola: que ningún fallo se lo lleve todo. Si la plataforma cae, pierdes lo de este mes. Si te roban el móvil con la cartera abierta, pierdes lo de cada día. Ninguno de los dos golpes toca los ahorros.</p>
+
+<h2>El reparto de Marta, en euros</h2>
+
+<p>Marta se hace tres preguntas, una por sitio. ¿Cuánto voy a usar en la plataforma este mes? Quiere poder vender algo rápido si le hace falta, y con 240 euros le basta. ¿Cuánto muevo de verdad con el móvil? Otros 240, y le parece mucho. ¿Y lo demás? Lo demás no lo va a tocar en años.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Sitio</th><th>Hoy</th><th>Lo que decide</th><th>Parte del total</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Plataforma</td><td>2.000 €</td><td>240 €</td><td>10 %</td></tr>
+    <tr><td>Cartera del móvil</td><td>400 €</td><td>240 €</td><td>10 %</td></tr>
+    <tr><td>Cartera en frío</td><td>0 €</td><td>1.920 €</td><td>80 %</td></tr>
+  </tbody>
+</table>
+
+<p>Para llegar ahí tendría que sacar 1.760 euros de la plataforma y 160 del móvil. No lo hace hoy. Hoy lo deja escrito, y lo moverá cuando sepa guardar sus palabras, que es el módulo 3. Decidir va antes que mover.</p>
+
+<p>Este reparto es el de Marta, no una recomendación. Sale de sus cantidades y de lo que ella usa. Con otras cifras, las mismas tres preguntas dan otro resultado.</p>
+
+<h2>La regla que lo mantiene</h2>
+
+<p>Un reparto sin regla dura un mes. Con cada compra, la plataforma vuelve a engordar. Hace falta un tope: una cantidad a partir de la cual se retira. Marta lo fija con dos comprobaciones.</p>
+
+<ol class="prose-pasos">
+  <li><strong>Cuánto aceptaría tener atrapado.</strong> Los clientes de Mt. Gox esperaron más de diez años. Marta piensa qué cantidad podría esperar así sin que le cambiara la vida: 500 euros.</li>
+  <li><strong>Cuánto cuesta retirar.</strong> Cada retirada paga una comisión, que se mira en la plataforma antes de enviar. Si fueran 3 euros, sacar 30 costaría un 10 %; sacar 300, un 1 %. Retirar muy poco cada vez sale caro.</li>
+  <li><strong>La regla, en una frase.</strong> «Cuando la plataforma pase de 500 euros, retiro lo que sobre de 240.»</li>
+</ol>
+
+<div class="prose-dato">
+  <span class="prose-dato-cifra">500 €</span>
+  <span class="prose-dato-texto">El tope de Marta en la plataforma. Empieza en 240, compra 100 al mes y lo supera al tercer mes, con 540. Ese día retira 300 y vuelve a 240.</span>
+</div>
+
+<p>Así retira cuatro veces al año, y en la plataforma apenas pasa de lo que aceptó arriesgar. <strong>Una buena regla lleva un número y se cumple sin pensar.</strong> «Cuando tenga bastante» no es una regla.</p>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Marta se va de vacaciones y no mira la plataforma en varios meses. Al volver tiene 640 euros en ella. Con su regla, ¿cuánto retira?",
+  "opciones": [
+    "400 euros",
+    "440 euros",
+    "500 euros",
+    "640 euros"
+  ],
+  "correcta": 0,
+  "explicacion": "Ha pasado de 500, así que retira lo que sobra de 240: 640 − 240 = 400. No se retira todo: los 240 son lo que decidió tener a mano."
+}
+</script></div>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> dejarlo para «cuando tenga más». Nadie avisa de que ese día ha llegado. Quien empezó con 200 euros en la plataforma y compra cada mes se encuentra, tres años después, con varios miles en un solo sitio y ninguna cartera propia ensayada. El reparto se decide con poco, que es cuando equivocarse sale barato.</div>
+</div>
+
+<p>Tampoco hay que pasarse al otro lado. Con 300 euros en total y ganas de aprender, tenerlo todo en una plataforma autorizada es una decisión sensata: un aparato para guardar en frío costaría una parte seria de lo guardado. Lo que cuenta es que sea una decisión, con su tope escrito.</p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: Tu plan de seguridad, parte 2 de 6</h2>
+<p><strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> tu lista de la lección 2.2, con cada sitio y quién tiene sus claves. Si aún no tienes criptomonedas, hazlo con las cifras de Marta o con lo que piensas comprar el primer año.</p>
+<ol class="prose-pasos">
+  <li><strong>Suma el total</strong> y contesta las tres preguntas: cuánto usarás este mes en la plataforma, cuánto mueves con el móvil y cuánto no vas a tocar.</li>
+  <li><strong>Pásalo a porcentajes.</strong> Divide cada cantidad entre el total y multiplica por 100.</li>
+  <li><strong>Fija tu tope</strong> con las dos comprobaciones: cuánto aceptarías tener atrapado y cuánto cuesta retirar en tu plataforma.</li>
+  <li><strong>Escribe las dos cosas</strong> en las cajas de abajo: tu reparto y tu regla.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> la parte 2 de tu plan de seguridad. Está bien si cumple tres cosas: los porcentajes suman 100, la regla lleva un número o una fecha, y sabes decir por qué cada parte está donde está. No muevas todavía nada a una cartera propia: primero, el módulo 3.</p>
+</div>
+
+<div data-bloque="cuaderno"><script type="application/json">
+{ "clave": "mi-reparto", "titulo": "¿Qué parte de tus criptomonedas vas a tener en la plataforma, cuál en el móvil y cuál en frío?", "uso": "Es la parte 2 de tu plan de seguridad. La revisarás cada vez que tu saldo crezca, y en la última lección del curso.", "ayuda": "En porcentajes, no en euros ni con nombres de plataformas.", "ejemplo": "Marta: 10 % en la plataforma, para tenerlo a mano. 10 % en la cartera del móvil, para lo de cada día. 80 % en frío, que es lo que no voy a tocar en años. Lo moveré cuando sepa guardar mis palabras." }
+</script></div>
+
+<div data-bloque="cuaderno"><script type="application/json">
+{ "clave": "mi-regla-de-retirada", "titulo": "¿A partir de qué momento retirarás de la plataforma a tu cartera?", "uso": "Es la regla que te evitará acabar con todo en la plataforma sin darte cuenta. La releerás en la última lección.", "ayuda": "Una regla que se pueda cumplir sin pensar: «cuando pase de…», «cada…».", "ejemplo": "Marta: cuando el saldo de la plataforma pase de 500 euros, retiro a mi cartera lo que sobre de 240. Lo miro el día 1 de cada mes, después de la compra." }
+</script></div>
+
+<h2>Antes del examen</h2>
+
+<p>Las cinco ideas del módulo, una detrás de otra. Si alguna no te suena, vuelve a su lección antes de examinarte.</p>
+
+<ol class="prose-pasos">
+  <li><strong>En la plataforma tienes un saldo.</strong> Las claves son de la empresa, y dependes de que pueda devolverte lo que te debe.</li>
+  <li><strong>Autorizada no es garantizada.</strong> Se comprueba el nombre legal en el registro de ESMA y en la CNMV. No hay fondo que indemnice.</li>
+  <li><strong>La cartera guarda claves, no monedas.</strong> La del móvil, para lo de cada día; la cartera en frío, para lo quieto. Ninguna te salva si entregas tus palabras.</li>
+  <li><strong>Antes del dinero, el ensayo.</strong> Crear, borrar y recuperar con muy poco, y nunca donde ya tengas otra cartera.</li>
+  <li><strong>El reparto se decide y se mantiene con una regla.</strong> Un tope con número, que se cumple sin pensar.</li>
+</ol>
+
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "titulo": "¿De qué sitio se habla?",
+  "instrucciones": "Lleva cada frase a la plataforma o a una cartera tuya.",
+  "grupos": [
+    { "id": "plataforma", "nombre": "La plataforma" },
+    { "id": "cartera", "nombre": "Tu cartera" }
+  ],
+  "elementos": [
+    { "texto": "Su nombre legal debe salir en el registro de ESMA", "grupo": "plataforma", "explicacion": "Lección 2.1: se busca la empresa, no la marca." },
+    { "texto": "Si quiebra, puedes pasar años esperando a cobrar", "grupo": "plataforma", "explicacion": "Lección 2.1: es lo que les pasó a los clientes de Mt. Gox." },
+    { "texto": "Firma con unas claves que solo tienes tú", "grupo": "cartera", "explicacion": "Lección 2.2: la cartera guarda las claves, en el móvil o en un aparato aparte." },
+    { "texto": "Si olvidas la contraseña, te la restablecen por correo", "grupo": "plataforma", "explicacion": "Lección 2.3: hay una empresa detrás. En una cartera propia no hay a quién escribir." },
+    { "texto": "Se reconstruye entera con 12 o 24 palabras", "grupo": "cartera", "explicacion": "Lección 2.3: es lo que se comprueba en el ensayo de recuperación." },
+    { "texto": "Aquí queda solo lo que vas a usar este mes", "grupo": "plataforma", "explicacion": "Lección 2.4: lo demás sale cuando el saldo pasa del tope." },
+    { "texto": "Aquí va lo que no piensas tocar en años", "grupo": "cartera", "explicacion": "Lección 2.4: en concreto, una cartera en frío." }
+  ]
+}
+</script></div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> combina exchange, hot wallet y cold wallet según el uso, para que ningún fallo se lleve todo. El reparto tiene que ser una decisión, no inercia. Ponte una regla para retirar del exchange cuando el saldo crezca, y no muevas una cantidad grande hasta saber guardar tu seed phrase.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> reparte para que ningún fallo se lo lleve todo. Marta pasa de tenerlo donde cayó a un 10 %, un 10 % y un 80 %, con un tope de 500 euros en la plataforma. Escribe tu reparto y tu regla, y no muevas nada hasta saber guardar tus palabras.</div>
 </div>

@@ -1,53 +1,152 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>No hace falta que te roben la seed phrase para vaciarte la wallet. Basta con que firmes el permiso equivocado. Las aprobaciones de tokens autorizan a un contrato a mover tus tokens, y los estafadores las usan para robar sin conocer tu clave. Microsoft le puso nombre en 2022: ice phishing. La defensa es leer lo que firmas y revocar los permisos que ya no usas.</p>
+  <p>Para vaciar una cartera no hace falta robar sus palabras: basta con que su dueño firme un permiso. Un permiso autoriza a un programa a mover tus tokens, y no caduca hasta que lo retiras. En diciembre de 2021, con permisos firmados en una web manipulada, se robaron 121 millones de dólares a casi 200 cuentas. Aquí ves, de uno en uno, qué es firmar un permiso y cómo se mira cuáles tiene una dirección.</p>
 </div>
 
-<h2>Qué es una aprobación de token</h2>
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "inversiones-falsas-y-chiringuitos",
+  "enunciado": "A Marta le ofrecen invertir en una plataforma nueva. La busca en las advertencias de la CNMV y no aparece. ¿Qué sabe con eso?",
+  "opciones": [
+    "Que la plataforma está autorizada para operar en España",
+    "Que todavía le falta mirar en los registros oficiales",
+    "Que es extranjera y la CNMV no puede vigilarla",
+    "Que es segura si le deja retirar una primera cantidad"
+  ],
+  "correcta": 1,
+  "explicacion": "La lista de advertencias no es exhaustiva: un chiringuito nuevo tarda en entrar. Lo que dice si una empresa está autorizada es el buscador de los registros oficiales, y una retirada pequeña que sale bien forma parte del engaño."
+}
+</script></div>
 
-<p>Cuando usas una aplicación de <a href="/glosario/defi">DeFi</a>, por ejemplo un <a href="/glosario/dex">exchange descentralizado</a>, antes de cambiar un token tienes que darle permiso para moverlo. Es una <a href="/glosario/aprobacion-de-token">aprobación de token</a>: firmas en tu wallet que ese <a href="/glosario/smart-contract">smart contract</a> puede gastar tus tokens. Por comodidad, muchas aplicaciones piden un permiso <strong>ilimitado</strong>, para no tener que pedirlo cada vez.</p>
+<h2>Marta quiere probar una aplicación nueva</h2>
 
-<p>Es un mecanismo normal y necesario. El problema es que ese permiso sigue activo hasta que lo retiras, y que el contrato al que se lo das puede ser malicioso.</p>
+<p>Hasta aquí, todas las estafas pedían lo mismo: tus palabras, tu contraseña o tu dinero. Marta ya sabe decir que no a las tres. Pero un día lee que hay aplicaciones donde se cambia una criptomoneda por otra sin registrarse en ninguna plataforma, y quiere probar con 100 euros.</p>
 
-<h2>Cómo te roban sin tu clave</h2>
+<p>Al usarla, su cartera le enseña una pantalla que no había visto nunca: «¿Permitir que esta aplicación acceda a tus fondos?». No le pide sus palabras ni le pide enviar nada. <strong>Esa pantalla es la única defensa que le queda, y casi nadie la lee.</strong> Para entenderla hacen falta cuatro palabras nuevas.</p>
 
-<p>Microsoft describió en 2022 el llamado <strong>ice phishing</strong>: el atacante te engaña para que firmes una aprobación a su favor, normalmente en una web falsa o comprometida que parece legítima. Tu clave sigue a salvo, pero ya no hace falta: con el permiso firmado, el atacante puede llevarse tus tokens cuando quiera, incluso semanas después, y acumular permisos de muchas víctimas para vaciarlas a la vez.</p>
-
-<div class="prose-dato">
-  <span class="prose-dato-cifra">121 M$</span>
-  <span class="prose-dato-texto">Robados en el caso BadgerDAO (finales de 2021): una web comprometida pedía a los usuarios aprobaciones que acababan a favor de los atacantes.</span>
-</div>
-
-<p>Los llamados <em>drainers</em> son kits que los estafadores alquilan para montar estas webs: un <a href="/glosario/airdrop">airdrop</a> falso, una «comprobación de elegibilidad» o un NFT gratis que, al conectar la wallet, te piden firmar algo que no es lo que parece.</p>
-
-<h2>Cómo protegerte</h2>
+<h2>Cuatro palabras, de una en una</h2>
 
 <ol class="prose-pasos">
-  <li><strong>Lee lo que firmas.</strong> Tu wallet te dice qué tipo de operación es y a qué dirección das permiso. Si no lo entiendes, no firmes.</li>
-  <li><strong>Desconfía de las webs que te llegan por enlaces</strong> con airdrops, NFT gratis o urgencias. Es el escenario favorito de los drainers.</li>
-  <li><strong>Evita los permisos ilimitados</strong> cuando la wallet te deje fijar una cantidad.</li>
-  <li><strong>Revisa y revoca los permisos que no usas.</strong> Los <a href="/glosario/explorador-de-bloques">exploradores de bloques</a> tienen herramientas para ver qué permisos tienes activos y retirarlos. Revocar cuesta una pequeña comisión de <a href="/glosario/gas">gas</a>, mucho menos que un robo.</li>
-  <li><strong>Usa una wallet aparte para experimentar</strong>, con poco dinero, y no conectes nunca tu wallet de ahorro a webs nuevas.</li>
+  <li><strong>Token.</strong> Bitcoin tiene su propia red, que es el conjunto de ordenadores que lleva su registro. Un token es una moneda que no tiene red propia: vive apuntada en la de otra, casi siempre Ethereum. Las <a href="/glosario/stablecoin">monedas estables</a>, que intentan valer siempre un dólar, son tokens.</li>
+  <li><strong>Contrato</strong>, o <a href="/glosario/smart-contract">smart contract</a>. Es un programa guardado en la red que hace lo que tiene escrito, sin que nadie lo maneje. Se parece a una máquina de refrescos: metes una moneda, sale una lata, y no hay dependiente.</li>
+  <li><strong>Aplicación descentralizada.</strong> Es una web que no guarda tu cuenta ni tu dinero: solo es el escaparate de unos contratos. No te registras con un correo. En su lugar conectas tu cartera, que es enseñarle a la web cuál es tu dirección, el código público con el que recibes. Conectar no mueve nada.</li>
+  <li><strong>Firmar.</strong> Cuando la web te propone una operación, tu cartera te la enseña y te pregunta. Si aceptas, la aprueba con tu clave: eso es firmar, y es tu sí definitivo.</li>
+</ol>
+
+<p>Hay dos firmas muy distintas, y la lección va de no confundirlas.</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Firmar un envío</p>
+    <p class="prose-vs-sub">Mueves tú, una vez</p>
+    <ul>
+      <li data-tono="favor">Sale la cantidad que has escrito, y nada más</li>
+      <li data-tono="favor">Al terminar no queda nada abierto</li>
+      <li data-tono="contra">Si el destino era falso, no se anula</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Firmar un permiso</p>
+    <p class="prose-vs-sub">Dejas que otro mueva</p>
+    <ul>
+      <li data-tono="favor">Hoy no sale nada de tu cartera</li>
+      <li data-tono="contra">Un contrato puede mover tus tokens cuando quiera</li>
+      <li data-tono="contra">Sigue en vigor hasta que tú lo retiras</li>
+    </ul>
+  </div>
+</div>
+
+<h2>El permiso que firma Marta</h2>
+
+<p>Para probar, Marta se crea otra cartera en la red Ethereum y mete en ella 100 euros en una moneda estable y un poco de ether, la moneda con la que esa red cobra sus comisiones. Quiere cambiarlos. El contrato no puede coger sus tokens por las buenas, así que antes le pide permiso. Ese permiso se llama <a href="/glosario/aprobacion-de-token">aprobación de token</a>, y su cartera le enseña tres datos: qué token, a favor de qué dirección y hasta qué cantidad.</p>
+
+<p>Se parece a domiciliar un recibo: autorizas a una empresa a cobrar de tu cuenta sin preguntarte cada vez. Con dos diferencias. Muchas aplicaciones piden por comodidad una cantidad <strong>ilimitada</strong>, para no volver a preguntar. Y aquí no hay banco al que pedir que devuelva un cobro.</p>
+
+<p>Supón que Marta firma «ilimitado» y, meses después, guarda 1.000 euros de ese mismo token en esa cartera. El permiso antiguo también los alcanza. Si el contrato es honrado y está bien hecho, no pasa nada. Si quien recibe el permiso es un estafador, puede llevárselos sin que ella vuelva a firmar.</p>
+
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "titulo": "¿Qué ha hecho Marta en cada caso?",
+  "instrucciones": "Lleva cada acción a su grupo.",
+  "grupos": [
+    { "id": "conectar", "nombre": "Conexión: no mueve nada" },
+    { "id": "enviar", "nombre": "Enviar: sale una vez" },
+    { "id": "permiso", "nombre": "Permiso: queda abierto" }
+  ],
+  "elementos": [
+    { "texto": "Entra en una aplicación y esta le muestra su dirección y su saldo", "grupo": "conectar", "explicacion": "La web solo ve lo que ya es público. Todavía no ha firmado nada." },
+    { "texto": "Manda 20 euros en bitcoin a la cartera de su hermano", "grupo": "enviar", "explicacion": "Sale esa cantidad y ahí termina todo." },
+    { "texto": "Acepta que un contrato pueda gastar su moneda estable «sin límite»", "grupo": "permiso", "explicacion": "Hoy no sale nada, pero el contrato podrá mover ese token hasta que ella retire el permiso." },
+    { "texto": "Para reclamar un regalo, su cartera le pide «aprobar el acceso a tus tokens»", "grupo": "permiso", "explicacion": "Un regalo no necesita permiso para gastar lo tuyo. Es la señal más clara de esta estafa." },
+    { "texto": "Cierra la pestaña de la aplicación y pulsa «desconectar»", "grupo": "conectar", "explicacion": "Desconectar solo deshace la conexión. Los permisos firmados siguen en vigor." }
+  ]
+}
+</script></div>
+
+<h2>BadgerDAO: 121 millones con permisos firmados</h2>
+
+<p>BadgerDAO era una aplicación descentralizada conocida, con usuarios que entraban a diario por su dirección de siempre. Lo que le pasó lo reconstruyó el equipo de seguridad de Microsoft en un análisis de febrero de 2022, donde puso nombre a la técnica: «ice phishing».</p>
+
+<div class="prose-hitos">
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">10 de noviembre de 2021</span>
+    <p>Los atacantes consiguen una clave del servicio que publicaba la web y cuelan en ella un fragmento de programa. Los contratos de BadgerDAO no se tocan: lo manipulado es el escaparate.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Del 10 de noviembre al 2 de diciembre</span>
+    <p>A usuarios que entran esos días, la web les propone firmar un permiso a favor de la dirección del atacante. Parece una operación más, y la aprueban.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">2 de diciembre de 2021</span>
+    <p>El atacante usa de golpe los permisos acumulados. En unas diez horas vacía casi 200 cuentas y se lleva 121 millones de dólares.</p>
+  </div>
+</div>
+
+<p>Nadie entregó sus palabras y nadie entró en una web falsa: era la buena, con su dirección buena. Entre la firma y el robo pasaron hasta tres semanas, porque un permiso no caduca: vale igual al cabo de un día que de varios meses. La única señal estaba en la pantalla de la cartera, donde el permiso iba a favor de una dirección desconocida.</p>
+
+<p>Hoy lo corriente es más burdo. Te llega un enlace a un <a href="/glosario/airdrop">airdrop</a>, un reparto gratuito de tokens, o a un premio que caduca esta noche. La web te pide conectar la cartera y «confirmar» para reclamarlo, y lo que confirmas es un permiso.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> creer que mientras nadie tenga tus palabras tu cartera está a salvo, y aprobar las pantallas de la cartera como quien acepta unas condiciones de uso. A las víctimas de BadgerDAO les costó 121 millones de dólares. Si no entiendes lo que te pide firmar, o no lo has pedido tú, la respuesta es rechazar.</div>
+</div>
+
+<h2>Cómo se frena</h2>
+
+<ol class="prose-pasos">
+  <li><strong>Lee las tres cosas</strong> antes de firmar: qué token, a favor de quién y cuánto. Si alguna no la entiendes, rechaza.</li>
+  <li><strong>Pon tú la cantidad</strong> cuando la cartera te deje cambiarla: la que vas a usar hoy, no «ilimitado».</li>
+  <li><strong>Usa una cartera aparte para probar</strong>, con poco dinero. La de tus ahorros no se conecta a webs nuevas.</li>
+  <li><strong>Retira los permisos que ya no usas.</strong> Retirar, o revocar, es otra operación que se firma y que paga una pequeña comisión a la red, el <a href="/glosario/gas">gas</a>.</li>
 </ol>
 
 <div data-bloque="ordenar"><script type="application/json">
 {
   "titulo": "Antes de firmar",
-  "instrucciones": "Ordena la rutina para decidir si firmas una aprobación.",
+  "instrucciones": "Ordena lo que hace Marta cuando su cartera le enseña una petición.",
   "pasos": [
-    "Comprobar que estás en la web oficial y no en una que te llegó por un enlace",
-    "Leer en la wallet qué tipo de operación es y a qué dirección das permiso",
-    "Limitar la cantidad si la wallet lo permite",
-    "Firmar solo si entiendes y esperabas lo que pide",
-    "Revocar el permiso cuando ya no uses esa aplicación"
+    "Comprueba que ha llegado a la web por sus favoritos y no por un enlace",
+    "Se pregunta si esa operación la ha pedido ella",
+    "Lee en la cartera qué token es y a favor de qué dirección va",
+    "Cambia «ilimitado» por la cantidad que va a usar",
+    "Firma, y apunta que tendrá que retirar ese permiso"
   ]
 }
 </script></div>
 
-<h2>Ejercicio del módulo, primera parte</h2>
-
-<p>Si usas alguna wallet con aplicaciones descentralizadas, revisa con un explorador de bloques qué permisos tienes activos. Revoca los de aplicaciones que ya no usas o que no reconoces.</p>
+<div class="prose-ejercicio">
+<h2>Ejercicio: mira los permisos de una dirección</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> un navegador. No hace falta cartera ni dinero, y no se firma nada: hoy solo se mira. La página está en inglés.</p>
+<ol class="prose-pasos">
+  <li><strong>Abre Etherscan</strong>, el <a href="/glosario/explorador-de-bloques">explorador de bloques</a> de la red Ethereum: una web pública donde se consulta todo lo apuntado en ella. Escribe tú etherscan.io/tokenapprovalchecker.</li>
+  <li><strong>Escribe una dirección</strong> en el buscador de esa página, llamada «Token Approvals». Si tienes una cartera en Ethereum, copia la tuya. Si no, escribe vitalik.eth, la dirección pública de uno de los creadores de Ethereum.</li>
+  <li><strong>Mira «Total Approvals»:</strong> es el número de permisos que esa dirección tiene en vigor.</li>
+  <li><strong>Lee tres columnas</strong> de la tabla: «Assets» es el token, «Approved Spender» es a quién se dio el permiso y «Original Allowance» es hasta cuánto.</li>
+  <li><strong>Cuenta</strong> cuántas filas dicen «Unlimited», que es «ilimitado».</li>
+  <li><strong>No pulses «Connect Wallet» ni «Revoke».</strong> Revocar exige conectar la cartera, firmar y pagar la comisión de la red.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> sabes dónde se ven los permisos de cualquier dirección, que son públicos, y cómo se lee cada uno. Ha salido bien si puedes decir cuántos permisos tiene la dirección que has mirado y cuántos son ilimitados. Si era la tuya y hay alguno que no reconoces, ya sabes cuál retirar primero. Tiene dos límites: esta página solo mira la red Ethereum, y hay permisos firmados que no salen hasta que alguien los usa. Que no aparezca nada no prueba que no hayas firmado nada.</p>
+</div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> una aprobación de token autoriza a un contrato a mover tus tokens, y un permiso firmado a un estafador le basta para vaciarte, sin tu clave. Lee lo que firmas, desconfía de los airdrops y los NFT gratis que te llegan por enlaces, evita los permisos ilimitados y revoca los que no uses.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> un permiso firmado deja que un contrato mueva tus tokens hasta que lo retiras, sin que nadie conozca tus palabras. Así se robaron 121 millones de dólares en BadgerDAO, en diciembre de 2021. Lee qué token, a favor de quién y cuánto; no firmes lo que no has pedido, y prueba las aplicaciones nuevas con una cartera aparte.</div>
 </div>

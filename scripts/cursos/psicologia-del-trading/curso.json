@@ -2,14 +2,14 @@
   "slug": "psicologia-del-trading",
   "titulo": "Psicología del trading",
   "subtitulo": "Tus sesgos, tus emociones y tu riesgo, con datos y no con frases motivadoras.",
-  "descripcion": "Un curso para reconocer, con nombre y apellido, los errores de cabeza que la investigación documenta en casi todos los traders minoristas: cortar las ganancias y estirar las pérdidas, operar de más por exceso de confianza, perseguir lo perdido, ver solo lo que confirma tu idea. Cada lección se apoya en estudios contrastados —Kahneman y Tversky, Barber y Odean, la ESMA, el estudio brasileño del day trading— y cada módulo termina con un ejercicio en tu propio Diario de Trading. No te enseña una estrategia ni promete ganancias: te da un sistema para que tu cabeza no te quite la ventaja que tengas.",
+  "descripcion": "Un trader puede tener un buen método y perder dinero por no seguirlo. Este curso te enseña a reconocer los errores de cabeza que la investigación ha medido en miles de inversores particulares: cortar pronto lo que gana, aguantar lo que pierde y operar de más. También, a frenar las ganas de perseguir lo perdido. Con las operaciones de un trader de ejemplo, o con las tuyas, aprenderás a medir, a fijar tu riesgo y a escribir reglas para el momento en que más cuesta cumplirlas. Al terminar tendrás tu plan psicológico, hecho por partes a lo largo del curso. No enseña una estrategia, no es terapia y no promete ganancias: te ayuda a no estropear la ventaja que tengas.",
   "objetivos": [
-    "Leer con criterio los datos sobre cuántos traders minoristas pierden y por qué la psicología explica una parte, no todo.",
-    "Reconocer en tus propias operaciones la aversión a la pérdida, el efecto disposición y la búsqueda de empatar.",
-    "Detectar el exceso de confianza, el sesgo de confirmación y el anclaje antes de que decidan por ti.",
-    "Pensar cada operación en R-múltiplos y fijar un tamaño de posición que te proteja de ti mismo.",
-    "Escribir reglas «si pasa esto, hago esto», una lista previa a operar y un protocolo para después de una pérdida.",
-    "Montar tu revisión semanal y tu plan psicológico personal con los datos de tu Diario de Trading."
+    "Leer con criterio las cifras de quién pierde operando, y separar un problema de método de uno de cabeza.",
+    "Reconocer en una lista de operaciones la aversión a la pérdida, el efecto disposición y la búsqueda de empatar.",
+    "Pasar un filtro a cualquier idea, tuya o vista en redes, antes de poner dinero en ella.",
+    "Calcular tus resultados en R y fijar un riesgo por operación con el que tu cuenta aguante una mala racha.",
+    "Escribir tu semáforo, tus reglas, tu lista previa y tu protocolo para después de una pérdida.",
+    "Montar tu plan psicológico: tus reglas en un documento, con una revisión semanal que lo mantiene al día."
   ],
   "nivel": "intermedio",
   "portada": null,
@@ -17,87 +17,256 @@
   "aviso": "formacion",
   "logro": "Sangre Fría",
   "preguntas_final": 25,
-  "revisado": "2026-11-08",
+  "revisado": "2026-12-28",
   "orden": 1,
   "published": true,
   "modulos": [
     {
       "orden": 1,
       "titulo": "Por qué pierde la mayoría",
-      "descripcion": "Los datos de los supervisores y de los estudios sobre traders minoristas, leídos con sus matices. Y la tesis honesta del curso: qué parte es psicología y qué parte no.",
+      "descripcion": "Al aprobarlo sabrás leer las cifras de quién pierde y por qué, y separar un problema de método de uno de cabeza.",
       "nota_minima": 5,
       "preguntas_examen": 10,
       "lecciones": [
-        { "slug": "lo-que-dicen-los-datos", "titulo": "Lo que dicen los datos", "resumen": "Las cifras oficiales de la ESMA, la CNMV y el Banco de Pagos Internacionales, y cómo leerlas sin exagerarlas ni quitarles peso.", "minutos": 13, "archivo": "01-01-lo-que-dicen-los-datos.html" },
-        { "slug": "operar-mas-no-es-operar-mejor", "titulo": "Operar más no es operar mejor", "resumen": "Lo que descubrieron Barber y Odean al seguir a decenas de miles de hogares: los que más operaban eran los que menos ganaban.", "minutos": 12, "archivo": "01-02-operar-mas-no-es-operar-mejor.html" },
-        { "slug": "se-puede-vivir-del-day-trading", "titulo": "¿Se puede vivir del day trading?", "resumen": "El estudio que siguió a todos los que empezaron en Brasil, y por qué la experiencia sola no te hace mejor.", "minutos": 13, "archivo": "01-03-se-puede-vivir-del-day-trading.html" },
-        { "slug": "que-puede-hacer-la-psicologia", "titulo": "Qué puede hacer la psicología, y qué no", "resumen": "La diferencia entre tener ventaja y ejecutarla bien. Por qué este curso no te va a prometer ganar dinero.", "minutos": 12, "archivo": "01-04-que-puede-hacer-la-psicologia.html" }
+        {
+          "slug": "lo-que-dicen-los-datos",
+          "tipo": "idea",
+          "titulo": "Lo que dicen los datos",
+          "resumen": "Las cifras oficiales de la ESMA, la CNMV y el Banco de Pagos Internacionales, y cómo leerlas sin exagerarlas ni quitarles peso.",
+          "minutos": 13,
+          "archivo": "01-01-lo-que-dicen-los-datos.html"
+        },
+        {
+          "slug": "operar-mas-no-es-operar-mejor",
+          "tipo": "cuenta",
+          "titulo": "Operar más no es operar mejor",
+          "resumen": "Lo que se vio al seguir a decenas de miles de hogares, y cuánto te cuestan al año tus propias comisiones.",
+          "minutos": 14,
+          "archivo": "01-02-operar-mas-no-es-operar-mejor.html"
+        },
+        {
+          "slug": "se-puede-vivir-del-day-trading",
+          "tipo": "caso",
+          "titulo": "¿Se puede vivir del day trading?",
+          "resumen": "El estudio que siguió a quienes empezaron en Brasil, y qué pasó con los que aguantaron al menos 300 días.",
+          "minutos": 12,
+          "archivo": "01-03-se-puede-vivir-del-day-trading.html"
+        },
+        {
+          "slug": "que-puede-hacer-la-psicologia",
+          "tipo": "idea",
+          "titulo": "Qué puede hacer la psicología, y qué no",
+          "resumen": "Tener un método que gane y ejecutarlo bien son dos cosas distintas: cuál de las dos te falla a ti.",
+          "minutos": 18,
+          "archivo": "01-04-que-puede-hacer-la-psicologia.html"
+        }
       ]
     },
     {
       "orden": 2,
       "titulo": "Cómo decide tu cerebro con dinero en juego",
-      "descripcion": "La teoría prospectiva, el efecto disposición, el dinero de la casa y lo que le pasa a tu cuerpo cuando arriesgas.",
+      "descripcion": "Al aprobarlo sabrás reconocer en una lista de operaciones cuándo cortas lo que gana, aguantas lo que pierde o persigues.",
       "nota_minima": 5,
       "preguntas_examen": 10,
       "lecciones": [
-        { "slug": "teoria-prospectiva-y-aversion-a-la-perdida", "titulo": "Teoría prospectiva y aversión a la pérdida", "resumen": "Por qué perder 100 € pesa más que ganarlos, y el experimento de la moneda para medir cuánto te pasa a ti.", "minutos": 15, "archivo": "02-01-teoria-prospectiva-y-aversion-a-la-perdida.html" },
-        { "slug": "el-efecto-disposicion", "titulo": "El efecto disposición", "resumen": "Vender pronto lo que gana y aguantar lo que pierde: el error que da la vuelta a un método rentable.", "minutos": 14, "archivo": "02-02-el-efecto-disposicion.html" },
-        { "slug": "dinero-de-la-casa-y-querer-empatar", "titulo": "Dinero de la casa y querer empatar", "resumen": "Cómo una ganancia te vuelve temerario y una pérdida te empuja a perseguirla.", "minutos": 12, "archivo": "02-03-dinero-de-la-casa-y-querer-empatar.html" },
-        { "slug": "la-biologia-del-riesgo", "titulo": "La biología del riesgo", "resumen": "Pulso, piel, hormonas y cerebro: lo que se ha medido en traders y lo que todavía no se sabe.", "minutos": 13, "archivo": "02-04-la-biologia-del-riesgo.html" }
+        {
+          "slug": "teoria-prospectiva-y-aversion-a-la-perdida",
+          "tipo": "idea",
+          "titulo": "Teoría prospectiva y aversión a la pérdida",
+          "resumen": "Por qué perder 100 € pesa más que ganarlos, y el experimento de la moneda para medir cuánto te pasa a ti.",
+          "minutos": 13,
+          "archivo": "02-01-teoria-prospectiva-y-aversion-a-la-perdida.html"
+        },
+        {
+          "slug": "el-efecto-disposicion",
+          "tipo": "cuenta",
+          "titulo": "El efecto disposición",
+          "resumen": "Vender pronto lo que gana y aguantar lo que pierde: el error que da la vuelta a un método rentable.",
+          "minutos": 14,
+          "archivo": "02-02-el-efecto-disposicion.html"
+        },
+        {
+          "slug": "dinero-de-la-casa-y-querer-empatar",
+          "tipo": "caso",
+          "titulo": "Dinero de la casa y querer empatar",
+          "resumen": "Cómo una ganancia te vuelve temerario y una pérdida te empuja a perseguirla, con un caso que hundió un banco.",
+          "minutos": 14,
+          "archivo": "02-03-dinero-de-la-casa-y-querer-empatar.html"
+        },
+        {
+          "slug": "la-biologia-del-riesgo",
+          "tipo": "idea",
+          "titulo": "La biología del riesgo",
+          "resumen": "Lo que le pasa a tu cuerpo cuando arriesgas, y cómo usarlo de alarma antes de que decida por ti.",
+          "minutos": 16,
+          "archivo": "02-04-la-biologia-del-riesgo.html"
+        }
       ]
     },
     {
       "orden": 3,
       "titulo": "Los sesgos que te mienten",
-      "descripcion": "Exceso de confianza, ilusión de control, sesgo de confirmación, anclaje y el FOMO fabricado en redes.",
+      "descripcion": "Al aprobarlo sabrás pasar un filtro a cualquier idea, tuya o ajena, antes de poner dinero en ella.",
       "nota_minima": 5,
       "preguntas_examen": 10,
       "lecciones": [
-        { "slug": "exceso-de-confianza-e-ilusion-de-control", "titulo": "Exceso de confianza e ilusión de control", "resumen": "Por qué creer que controlas el resultado te hace operar más y peor, también si eres profesional.", "minutos": 14, "archivo": "03-01-exceso-de-confianza-e-ilusion-de-control.html" },
-        { "slug": "el-sesgo-de-confirmacion", "titulo": "El sesgo de confirmación", "resumen": "Con la operación abierta, lo que lees deja de ser información y pasa a ser permiso.", "minutos": 12, "archivo": "03-02-el-sesgo-de-confirmacion.html" },
-        { "slug": "el-anclaje", "titulo": "El anclaje", "resumen": "Tu precio de entrada, el máximo histórico y los números redondos: anclas que deciden por ti.", "minutos": 12, "archivo": "03-03-el-anclaje.html" },
-        { "slug": "redes-finfluencers-y-copy-trading", "titulo": "Redes, finfluencers y copy trading", "resumen": "Lo que advierten los supervisores sobre el FOMO fabricado, las promesas en redes y copiar operaciones ajenas.", "minutos": 13, "archivo": "03-04-redes-finfluencers-y-copy-trading.html" }
+        {
+          "slug": "exceso-de-confianza-e-ilusion-de-control",
+          "tipo": "idea",
+          "titulo": "Exceso de confianza e ilusión de control",
+          "resumen": "Por qué creer que controlas el resultado te hace operar más y peor, también si eres profesional.",
+          "minutos": 14,
+          "archivo": "03-01-exceso-de-confianza-e-ilusion-de-control.html"
+        },
+        {
+          "slug": "el-sesgo-de-confirmacion",
+          "tipo": "idea",
+          "titulo": "El sesgo de confirmación",
+          "resumen": "Con la operación abierta, lo que lees deja de ser información y pasa a ser permiso.",
+          "minutos": 14,
+          "archivo": "03-02-el-sesgo-de-confirmacion.html"
+        },
+        {
+          "slug": "el-anclaje",
+          "tipo": "idea",
+          "titulo": "El anclaje",
+          "resumen": "Tu precio de entrada, el máximo histórico y los números redondos: anclas que deciden por ti.",
+          "minutos": 15,
+          "archivo": "03-03-el-anclaje.html"
+        },
+        {
+          "slug": "redes-finfluencers-y-copy-trading",
+          "tipo": "caso",
+          "titulo": "Redes, finfluencers y copy trading",
+          "resumen": "Lo que advierten los supervisores sobre el FOMO fabricado, las promesas en redes y copiar operaciones ajenas.",
+          "minutos": 20,
+          "archivo": "03-04-redes-finfluencers-y-copy-trading.html"
+        }
       ]
     },
     {
       "orden": 4,
       "titulo": "Pensar en probabilidades",
-      "descripcion": "Una operación no significa nada; una serie, sí. R-múltiplos, esperanza, tamaño de posición y rachas.",
+      "descripcion": "Al aprobarlo sabrás medir tus resultados en R, fijar tu riesgo y no sacar conclusiones de cuatro operaciones.",
       "nota_minima": 5,
       "preguntas_examen": 10,
       "lecciones": [
-        { "slug": "una-operacion-no-significa-nada", "titulo": "Una operación no significa nada", "resumen": "Las cinco verdades de Mark Douglas y por qué el resultado de una operación no juzga tu decisión.", "minutos": 13, "archivo": "04-01-una-operacion-no-significa-nada.html" },
-        { "slug": "piensa-en-r", "titulo": "Piensa en R", "resumen": "Medir cada resultado en unidades de riesgo y calcular la esperanza de tu método.", "minutos": 14, "archivo": "04-02-piensa-en-r.html" },
-        { "slug": "el-tamano-de-posicion-te-protege", "titulo": "El tamaño de posición te protege de ti", "resumen": "Por qué decidir cuánto puedes perder antes de entrar es la regla psicológica más eficaz que existe.", "minutos": 14, "archivo": "04-03-el-tamano-de-posicion-te-protege.html" },
-        { "slug": "muestra-ruido-y-rachas", "titulo": "Muestra, ruido y rachas", "resumen": "Cuántas operaciones hacen falta para saber algo, y lo largas que salen las rachas por puro azar.", "minutos": 13, "archivo": "04-04-muestra-ruido-y-rachas.html" }
+        {
+          "slug": "una-operacion-no-significa-nada",
+          "tipo": "idea",
+          "titulo": "Una operación no significa nada",
+          "resumen": "Por qué una buena decisión puede perder y una mala puede ganar, y cómo juzgar la decisión.",
+          "minutos": 14,
+          "archivo": "04-01-una-operacion-no-significa-nada.html"
+        },
+        {
+          "slug": "piensa-en-r",
+          "tipo": "cuenta",
+          "titulo": "Piensa en R",
+          "resumen": "Medir cada resultado en unidades de riesgo y calcular la esperanza de tu método.",
+          "minutos": 16,
+          "archivo": "04-02-piensa-en-r.html"
+        },
+        {
+          "slug": "el-tamano-de-posicion-te-protege",
+          "tipo": "cuenta",
+          "titulo": "El tamaño de posición te protege de ti",
+          "resumen": "Cuánto poner en cada operación, con la cuenta hecha, para que un error te cueste poco.",
+          "minutos": 16,
+          "archivo": "04-03-el-tamano-de-posicion-te-protege.html"
+        },
+        {
+          "slug": "muestra-ruido-y-rachas",
+          "tipo": "cuenta",
+          "titulo": "Muestra, ruido y rachas",
+          "resumen": "Cuántas operaciones hacen falta para saber algo, y lo largas que salen las rachas por puro azar.",
+          "minutos": 21,
+          "archivo": "04-04-muestra-ruido-y-rachas.html"
+        }
       ]
     },
     {
       "orden": 5,
       "titulo": "Regular la emoción en tiempo real",
-      "descripcion": "Antes, durante y después de operar: reinterpretar en vez de reprimir, reglas «si-entonces», la lista previa y el protocolo tras una pérdida.",
+      "descripcion": "Al aprobarlo tendrás tus reglas para antes, durante y después de operar, escritas y listas para usar.",
       "nota_minima": 5,
       "preguntas_examen": 10,
       "lecciones": [
-        { "slug": "antes-durante-y-despues", "titulo": "Antes, durante y después: el modelo de Gross", "resumen": "Los cinco momentos en los que se puede regular una emoción, y por qué reprimirla no funciona.", "minutos": 14, "archivo": "05-01-antes-durante-y-despues.html" },
-        { "slug": "reglas-si-pasa-esto-hago-esto", "titulo": "Reglas «si pasa esto, hago esto»", "resumen": "Las intenciones de implementación: qué dicen los estudios, con su matiz, y cómo escribir las tuyas.", "minutos": 13, "archivo": "05-02-reglas-si-pasa-esto-hago-esto.html" },
-        { "slug": "la-lista-previa-a-operar", "titulo": "La lista previa a operar", "resumen": "Lo que una lista de control de quirófano puede enseñar a un trader, y la tuya, paso a paso.", "minutos": 12, "archivo": "05-03-la-lista-previa-a-operar.html" },
-        { "slug": "despues-de-una-perdida", "titulo": "Después de una pérdida", "resumen": "El momento más peligroso de tu día y un protocolo para atravesarlo sin operar por revancha.", "minutos": 13, "archivo": "05-04-despues-de-una-perdida.html" }
+        {
+          "slug": "antes-durante-y-despues",
+          "tipo": "idea",
+          "titulo": "Antes, durante y después: el modelo de Gross",
+          "resumen": "Los cinco momentos en los que se puede regular una emoción, y por qué reprimirla no funciona.",
+          "minutos": 17,
+          "archivo": "05-01-antes-durante-y-despues.html"
+        },
+        {
+          "slug": "reglas-si-pasa-esto-hago-esto",
+          "tipo": "taller",
+          "titulo": "Reglas «si pasa esto, hago esto»",
+          "resumen": "Las intenciones de implementación: qué dicen los estudios, con su matiz, y cómo escribir las tuyas.",
+          "minutos": 14,
+          "archivo": "05-02-reglas-si-pasa-esto-hago-esto.html"
+        },
+        {
+          "slug": "la-lista-previa-a-operar",
+          "tipo": "taller",
+          "titulo": "La lista previa a operar",
+          "resumen": "Lo que una lista de control de quirófano puede enseñar a un trader, y la tuya, paso a paso.",
+          "minutos": 17,
+          "archivo": "05-03-la-lista-previa-a-operar.html"
+        },
+        {
+          "slug": "despues-de-una-perdida",
+          "tipo": "cuenta",
+          "titulo": "Después de una pérdida",
+          "resumen": "El momento más peligroso de tu día y un protocolo para atravesarlo sin operar por revancha.",
+          "minutos": 17,
+          "archivo": "05-04-despues-de-una-perdida.html"
+        }
       ]
     },
     {
       "orden": 6,
       "titulo": "Tu sistema de mejora continua",
-      "descripcion": "El diario como herramienta psicológica, la revisión semanal, la euforia y el drawdown, y tu plan personal.",
+      "descripcion": "Al aprobarlo tendrás tu plan psicológico escrito y una revisión semanal que se hace en veinte minutos.",
       "nota_minima": 5,
       "preguntas_examen": 10,
       "lecciones": [
-        { "slug": "el-diario-como-herramienta-psicologica", "titulo": "El diario como herramienta psicológica", "resumen": "Por qué escribir lo que sientes ayuda, cuáles son sus límites y qué apuntar cada día.", "minutos": 13, "archivo": "06-01-el-diario-como-herramienta-psicologica.html" },
-        { "slug": "la-revision-semanal", "titulo": "La revisión semanal centrada en soluciones", "resumen": "Preguntarte cuándo sí seguiste el plan, y qué fue distinto, en vez de solo por qué fallaste.", "minutos": 12, "archivo": "06-02-la-revision-semanal.html" },
-        { "slug": "euforia-rachas-y-drawdown", "titulo": "Euforia, rachas y drawdown", "resumen": "Las dos caras de la misma trampa: subir el tamaño cuando ganas y perseguir lo perdido cuando caes.", "minutos": 13, "archivo": "06-03-euforia-rachas-y-drawdown.html" },
-        { "slug": "tu-plan-psicologico", "titulo": "Proyecto final: tu plan psicológico", "resumen": "Todo el curso en un documento tuyo: tus sesgos, tus reglas, tu lista, tu riesgo y tu protocolo.", "minutos": 15, "archivo": "06-04-tu-plan-psicologico.html" }
+        {
+          "slug": "el-diario-como-herramienta-psicologica",
+          "tipo": "idea",
+          "titulo": "El diario como herramienta psicológica",
+          "resumen": "Qué apuntar cada día en tres minutos, y qué te enseña al cabo de un mes.",
+          "minutos": 14,
+          "archivo": "06-01-el-diario-como-herramienta-psicologica.html"
+        },
+        {
+          "slug": "la-revision-semanal",
+          "tipo": "taller",
+          "titulo": "La revisión semanal centrada en soluciones",
+          "resumen": "Preguntarte cuándo sí seguiste el plan, y qué fue distinto, en vez de solo por qué fallaste.",
+          "minutos": 13,
+          "archivo": "06-02-la-revision-semanal.html"
+        },
+        {
+          "slug": "euforia-rachas-y-drawdown",
+          "tipo": "cuenta",
+          "titulo": "Euforia, rachas y drawdown",
+          "resumen": "Cuánto puede caer una cuenta con un método bueno, y qué harás tú cuando pase.",
+          "minutos": 16,
+          "archivo": "06-03-euforia-rachas-y-drawdown.html"
+        },
+        {
+          "slug": "tu-plan-psicologico",
+          "tipo": "taller",
+          "titulo": "Tu plan psicológico",
+          "resumen": "Tus seis partes en un documento, corregidas, y lo que creías el primer día.",
+          "minutos": 21,
+          "archivo": "06-04-tu-plan-psicologico.html"
+        }
       ]
     }
-  ]
+  ],
+  "patron": 2
 }

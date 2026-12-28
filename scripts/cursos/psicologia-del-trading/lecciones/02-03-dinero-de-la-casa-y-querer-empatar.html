@@ -1,102 +1,174 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>Lo que acaba de pasar cambia cómo arriesgas. Richard Thaler y Eric Johnson describieron en 1990 dos efectos: después de ganar, la gente arriesga más con lo ganado, como si fuera «dinero de la casa»; después de perder, se siente atraída por cualquier apuesta que le ofrezca quedarse a cero. Son la euforia y la revancha, con nombre científico.</p>
+  <p>Lo que acaba de pasar cambia cómo arriesgas. Después de ganar, apetece arriesgar más, como si lo ganado no fuera tuyo. Después de perder, atrae cualquier jugada que prometa dejarte a cero. En 1995, un solo operador que aumentaba su apuesta mientras perdía hundió un banco. Sergio también volvió para recuperar, aunque sin subir la apuesta: tres veces, 120 € menos.</p>
 </div>
 
-<h2>El resultado anterior no debería importar, pero importa</h2>
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "repasa": "el-efecto-disposicion",
+  "titulo": "¿Lo recuerdas?",
+  "afirmaciones": [
+    { "texto": "Si cobras 30 € cuando ganas y pierdes 60 € cuando fallas, necesitas acertar dos de cada tres para quedarte a cero.", "verdadero": true, "explicacion": "Dos ganadas de 30 € pagan una perdida de 60 €: 60 ÷ (30 + 60) = 0,67." },
+    { "texto": "Cerrar pronto las ganadoras se nota enseguida, porque baja tu porcentaje de aciertos.", "verdadero": false, "explicacion": "Suele subirlo, y por eso engaña. Lo que baja es lo que cobras en cada acierto." }
+  ]
+}
+</script></div>
 
-<p>Si tu método tiene una ventaja, la operación de ahora tiene las mismas probabilidades haya salido bien o mal la anterior. En teoría, lo que pasó hace diez minutos no debería cambiar cuánto arriesgas ahora. En la práctica, lo cambia casi siempre.</p>
+<h2>11:00, 11:15 y 11:30</h2>
 
-<p>En 1990, Richard Thaler —que años después recibiría el Nobel de Economía— y Eric Johnson publicaron en <em>Management Science</em> un estudio con un título que resume las dos caras del problema: <em>Gambling with the house money and trying to break even</em>, «apostar con el dinero de la casa e intentar quedarse a cero».</p>
+<p>Lunes de la tercera semana. A las 11:00 Sergio entra según su plan y pierde 40 €. A las 11:15 vuelve a entrar, y a las 11:30 otra vez. Ninguna de las dos últimas estaba en su plan: quería recuperar la primera. Las dos pierden. En poco más de media hora, los 40 € que tocaba perder se han convertido en 120 €.</p>
+
+<p>No era la primera vez. El martes de la primera semana ya había vuelto a entrar veinte minutos después de una pérdida. <strong>Son tres operaciones del mes, la 3, la 12 y la 13, y le costaron 120 €.</strong> Sin ellas, el mes no habría acabado en −20 €, sino en +100 €.</p>
+
+<h2>El hombre que hundió Barings</h2>
+
+<p>Lo mismo, con muchos ceros más, acabó con un banco británico. El supervisor bancario británico lo investigó, y de su informe, de 1995, salen estas cifras. Nick Leeson operaba en Singapur con <a href="/glosario/futuros">futuros</a> del Nikkei, el índice de la bolsa japonesa. Un futuro es un contrato que gana o pierde según se mueva el precio.</p>
+
+<div class="prose-hitos">
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Julio de 1992</span>
+    <p>Se abre la cuenta «88888». Leeson la usará para operar sin permiso y esconder lo que pierde.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">Diciembre de 1994</span>
+    <p>La pérdida escondida llega a 208 millones de libras. En Londres no lo saben.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">20 a 23 de enero de 1995</span>
+    <p>Tras el terremoto de Kobe la bolsa cae. Leeson compra 10.814 contratos el viernes. El lunes el índice se hunde y los cierra con 34 millones de pérdida.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">30 de enero</span>
+    <p>El mercado sube y recupera lo que había perdido con esos futuros desde el terremoto. No para: sigue comprando.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">6 a 22 de febrero</span>
+    <p>La bolsa baja y él dobla su posición, lo que tiene en juego, hasta unos 60.000 contratos.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">26 y 27 de febrero</span>
+    <p>Barings queda en manos de administradores. La pérdida es de 827 millones; el capital del banco, a finales de 1994, era de 354.</p>
+  </div>
+</div>
+
+<div data-bloque="grafico"><script type="application/json">
+{
+  "tipo": "barras",
+  "titulo": "La pérdida acumulada en la cuenta 88888",
+  "subtitulo": "En millones de libras",
+  "formato": "num",
+  "datos": [
+    { "etiqueta": "Dic. 1992", "perdida": 2 },
+    { "etiqueta": "Dic. 1993", "perdida": 23 },
+    { "etiqueta": "Jun. 1994", "perdida": 116 },
+    { "etiqueta": "Dic. 1994", "perdida": 208 },
+    { "etiqueta": "Feb. 1995", "perdida": 827 }
+  ],
+  "series": [
+    { "clave": "perdida", "nombre": "Pérdida acumulada", "color": "#f87171" }
+  ],
+  "nota": "Informe de la investigación sobre la caída de Barings (1995), figura 4.1. Las fechas no están a la misma distancia: la última barra llega solo dos meses después de la anterior."
+}
+</script></div>
+
+<h2>Por qué pasó, y hasta dónde se sabe</h2>
+
+<p>El informe describe la conducta: en vez de cortar sus pérdidas, siguió aumentando las posiciones. Sobre los motivos es más prudente. De la gran compra del 20 de enero dice que no los conoce. <strong>Que «perseguía sus pérdidas» es nuestra lectura, no una frase del informe.</strong></p>
+
+<p>Encaja con lo que Richard Thaler y Eric Johnson describieron en 1990, con experimentos en los que había dinero de verdad:</p>
 
 <div class="prose-vs">
   <div class="prose-vs-lado prose-vs-lado--a">
-    <p class="prose-vs-title">Efecto dinero de la casa</p>
+    <p class="prose-vs-title">Dinero de la casa</p>
     <p class="prose-vs-sub">Después de ganar</p>
     <ul>
-      <li data-tono="contra">Lo ganado se siente como dinero que «no es tuyo»</li>
-      <li data-tono="contra">Arriesgarlo duele menos, así que arriesgas más</li>
-      <li data-tono="contra">Subes el tamaño tras una racha buena</li>
+      <li data-tono="contra">La gente aceptaba más riesgo</li>
+      <li data-tono="contra">«Si pierdo, solo pierdo lo que he ganado»</li>
+      <li data-tono="contra">Operando: subir la cantidad tras una buena racha</li>
     </ul>
   </div>
   <div class="prose-vs-lado prose-vs-lado--b">
-    <p class="prose-vs-title">Efecto empatar</p>
+    <p class="prose-vs-title">Querer empatar</p>
     <p class="prose-vs-sub">Después de perder</p>
     <ul>
-      <li data-tono="contra">Lo perdido se siente como una deuda pendiente</li>
-      <li data-tono="contra">Atrae cualquier jugada que te devuelva a cero</li>
-      <li data-tono="contra">Entras sin señal, a menudo con más tamaño</li>
+      <li data-tono="contra">Atraían sobre todo las apuestas que podían dejarlos a cero</li>
+      <li data-tono="contra">«La recupero y lo dejo»</li>
+      <li data-tono="contra">Operando: volver a entrar sin que el plan lo pida</li>
     </ul>
   </div>
 </div>
 
-<h2>El dinero de la casa</h2>
+<p>«La casa» es el casino: lo que acabas de ganarle parece suyo todavía. Pero un euro ganado compra lo mismo que uno de tu nómina.</p>
 
-<p>El nombre viene de los casinos: «la casa» es el casino, y el dinero que acabas de ganarle se siente como suyo, prestado. Thaler y Johnson encontraron que, tras una ganancia previa, la gente estaba más dispuesta a aceptar apuestas arriesgadas. La ganancia hace de colchón mental: «si pierdo, solo pierdo lo que he ganado».</p>
+<p>¿No decía la lección 2.1 que ganando aseguramos? Son dos momentos. <strong>Con la ganancia abierta, aseguras; con la ya cobrada, arriesgas más en la siguiente.</strong></p>
 
-<p>El problema es que el dinero ganado es exactamente igual de tuyo que el que depositaste. Un euro de beneficio en tu cuenta compra lo mismo que un euro de tu nómina. Pero la contabilidad mental los separa, y la consecuencia en trading es muy concreta: <strong>subir el tamaño después de una racha ganadora</strong>, justo cuando la confianza está más alta y la atención más baja.</p>
+<p>Y ojo con la otra mitad: el estudio no dice que tras perder siempre se arriesgue más, sino que atrae lo que permite volver a cero. En trading, esa oportunidad está a un clic, y volver a entrar por ella se llama <a href="/glosario/revenge-trading">revenge trading</a>, operar por revancha.</p>
 
-<h2>Querer empatar</h2>
+<h2>Las señales que había</h2>
 
-<p>La otra cara es más peligrosa. Tras una pérdida, los participantes de Thaler y Johnson se sentían especialmente atraídos por las opciones que les daban una oportunidad de recuperar lo perdido, aunque fueran peores. No buscaban la mejor apuesta: buscaban la que les devolviera a cero.</p>
+<table class="prose-table">
+  <thead>
+    <tr><th>En Barings</th><th>En tu cuenta</th><th>Qué comprobar</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Leeson operaba y llevaba también el registro. La auditoría interna lo avisó en 1994</td><td>Solo tú ves tus operaciones, y olvidas las feas</td><td>¿Están apuntadas todas, también las de hoy?</td></tr>
+    <tr><td>Londres ordenó el 26 de enero no aumentar la posición. No se cumplió</td><td>Tienes un límite y hoy «es distinto»</td><td>¿Estoy arriesgando más de lo que escribí?</td></tr>
+    <tr><td>En enero recuperó lo perdido con los futuros desde el terremoto, y siguió</td><td>«La recupero y lo dejo»</td><td>¿Entraría si la anterior hubiera ganado?</td></tr>
+  </tbody>
+</table>
 
-<p>En trading eso tiene un nombre muy conocido: el <a href="/glosario/revenge-trading">revenge trading</a>, operar por revancha. Acabas de perder, sientes que el mercado te debe algo, y vuelves a entrar sin señal, con más tamaño, para «recuperarlo». Si esa operación también sale mal, la pérdida que querías borrar se ha duplicado.</p>
+<p>La última pregunta es la más útil. Si solo entras porque la anterior perdió, no estás operando tu plan: estás pagando una deuda que el mercado no sabe que existe.</p>
 
-<div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">Un matiz honesto: los estudios de Thaler y Johnson se hicieron con encuestas y experimentos de laboratorio, no con traders reales operando. Por eso aquí se presentan como un mecanismo bien descrito, no como una cifra. Lo que sí está medido con traders es que las reacciones emocionales intensas a ganar y perder acompañan a peores resultados (lección 1.4).</div>
+<div class="prose-callout prose-callout--danger">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> doblar para recuperar de golpe. Pierdes 40 €, arriesgas 80 € en la siguiente y también falla. Ya no pierdes el doble que al principio, sino el triple: 120 €. El riesgo no sube nunca por una racha, ni buena ni mala. Si te cuesta parar y vives en España, en el 900 200 225, de FEJAR, la federación de ayuda por problemas con el juego, te atienden gratis y de forma anónima.</div>
 </div>
 
 <div data-bloque="clasificar"><script type="application/json">
 {
   "titulo": "¿Dinero de la casa o querer empatar?",
+  "instrucciones": "Lleva cada frase al efecto que hay detrás.",
   "grupos": [
     { "id": "casa", "nombre": "Dinero de la casa" },
     { "id": "empatar", "nombre": "Querer empatar" }
   ],
   "elementos": [
-    { "texto": "Llevas +300 € en el día y piensas «ahora puedo permitirme una más grande»", "grupo": "casa" },
-    { "texto": "Pierdes 150 € y abres otra operación «para recuperar lo de antes»", "grupo": "empatar" },
-    { "texto": "Tras cuatro ganadas, arriesgas el 4 % en vez del 1 %", "grupo": "casa" },
-    { "texto": "Vas −2R en el día y buscas una operación de +2R aunque no cumpla tus reglas", "grupo": "empatar" },
-    { "texto": "«Si pierdo, solo pierdo lo que he ganado hoy»", "grupo": "casa" },
-    { "texto": "No quieres cerrar el día en rojo y sigues operando hasta las tantas", "grupo": "empatar" }
+    { "texto": "Llevas +300 € en el día y piensas «ahora puedo permitirme una más grande»", "grupo": "casa", "explicacion": "Esos 300 € ya son tuyos. Arriesgarlos cuesta lo mismo que arriesgar tu nómina." },
+    { "texto": "Pierdes 150 € y buscas una operación que dé justo 150 €", "grupo": "empatar", "explicacion": "El objetivo lo pone la pérdida anterior, no el gráfico." },
+    { "texto": "Tras cuatro ganadas, arriesgas 160 € en vez de 40 €", "grupo": "casa", "explicacion": "Una sola pérdida se llevaría el beneficio de dos ganadas de 80 €." },
+    { "texto": "No quieres cerrar el día en rojo y sigues operando de madrugada", "grupo": "empatar", "explicacion": "Quedar a cero hoy no significa nada para tu método. Es una línea que has puesto tú." },
+    { "texto": "«Con lo que gané ayer, hoy pruebo una idea que vi en un grupo»", "grupo": "casa", "explicacion": "Se siente gratis porque viene de una ganancia. No lo es." }
   ]
 }
 </script></div>
 
-<h2>Dónde lo ves en tu Diario</h2>
-
-<p>Las dos caras de este efecto aparecen en tu Diario de Trading. El Diario te enseña el dato; vigilarlo y decidir qué haces con él te toca a ti:</p>
-
+<div class="prose-ejercicio">
+<h2>Ejercicio: busca tus vueltas para recuperar</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> tus últimas veinte operaciones con su hora, o estas dos semanas de Sergio.</p>
 <table class="prose-table">
   <thead>
-    <tr><th>Lo que pasa</th><th>Dónde lo ves y qué hacer</th><th>El efecto</th></tr>
+    <tr><th>Nº</th><th>Cuándo</th><th>Resultado</th></tr>
   </thead>
   <tbody>
-    <tr><td>Varias ganadas seguidas</td><td>La etiqueta de racha del Resumen (por ejemplo, «4 seguidas»). Cuidado con subir el tamaño por euforia</td><td>Dinero de la casa</td></tr>
-    <tr><td>Varias perdidas seguidas</td><td>La misma etiqueta de racha, ahora de perdidas. Buen momento para bajar tamaño o parar a revisar</td><td>Querer empatar</td></tr>
-    <tr><td>Entras poco después de una pérdida</td><td>No suma en el hito «Sin revancha»</td><td>Querer empatar</td></tr>
+    <tr><td>1</td><td>Semana 1, lunes, 10:00</td><td>+80 €</td></tr>
+    <tr><td>2</td><td>Semana 1, martes, 11:00</td><td>−40 €</td></tr>
+    <tr><td>3</td><td>Semana 1, martes, 11:20</td><td>−40 €</td></tr>
+    <tr><td>4</td><td>Semana 1, jueves, 17:00</td><td>+20 €</td></tr>
+    <tr><td>5</td><td>Semana 1, viernes, 10:00</td><td>−40 €</td></tr>
+    <tr><td>11</td><td>Semana 3, lunes, 11:00</td><td>−40 €</td></tr>
+    <tr><td>12</td><td>Semana 3, lunes, 11:15</td><td>−40 €</td></tr>
+    <tr><td>13</td><td>Semana 3, lunes, 11:30</td><td>−40 €</td></tr>
+    <tr><td>14</td><td>Semana 3, miércoles, 10:00</td><td>+80 €</td></tr>
+    <tr><td>15</td><td>Semana 3, jueves, 17:00</td><td>0 €</td></tr>
   </tbody>
 </table>
-
-<p>El hito «Sin revancha» cuenta las veces que, tras una pérdida, esperaste un tiempo mínimo antes de volver a entrar. Es una forma de convertir en hábito lo contrario de este sesgo. Lo trabajarás a fondo en el módulo 5.</p>
-
-<div data-bloque="pregunta"><script type="application/json">
-{
-  "enunciado": "Has ganado 400 € esta mañana. ¿Qué diferencia hay, en términos de tu patrimonio, entre arriesgar esos 400 € y arriesgar 400 € de tu nómina?",
-  "opciones": [
-    "Ninguna: un euro ganado vale lo mismo que uno depositado",
-    "Los ganados valen menos, porque no te costó trabajo conseguirlos",
-    "Los ganados valen más, porque demuestran que tu método funciona",
-    "Depende de si la ganancia ya se ha retirado al banco"
-  ],
-  "correcta": 0,
-  "explicacion": "Son el mismo dinero. Tratarlos como algo distinto es la contabilidad mental que está detrás del efecto dinero de la casa."
-}
-</script></div>
-
-<p>La defensa contra los dos efectos es la misma: <strong>que tu tamaño por operación no dependa de cómo te ha ido hoy</strong>. Un porcentaje fijo del capital, decidido antes de abrir la plataforma, no sube con la euforia ni con la revancha.</p>
+<ol class="prose-pasos">
+  <li><strong>Marca las sospechosas:</strong> las que empiezan menos de una hora después de otra que perdió.</li>
+  <li><strong>Hazle a cada una la pregunta:</strong> ¿habrías entrado si la anterior hubiera ganado? Quita la marca a las que sí.</li>
+  <li><strong>Suma cada semana dos veces:</strong> con las marcadas y sin ellas.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> lo que te cuesta, o te da, volver a entrar para recuperar. Con Sergio está bien si la semana 1 pasa de −20 € a +20 € y la 3, de −40 € a +40 €. Si alguna de las tuyas ganó, déjala marcada igual: cuenta la decisión, no el resultado.</p>
+</div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> después de ganar tendemos a arriesgar más («dinero de la casa»); después de perder, a perseguir lo perdido («querer empatar»). Ninguno de los dos cambia las probabilidades de la operación siguiente. La defensa es un tamaño fijo decidido de antemano.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> después de ganar apetece arriesgar más, y después de perder atrae lo que te deje a cero. Barings pasó de perder 208 millones a 827 en dos meses. Antes de volver a entrar, una pregunta: ¿lo haría si la anterior hubiera ganado? Y el riesgo no sube por una racha.</div>
 </div>

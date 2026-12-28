@@ -1,197 +1,283 @@
 [
   {
-    "clave": "sc-m2-01",
+    "clave": "sc2-m2-01",
     "leccion": "el-exchange-y-la-custodia",
-    "enunciado": "Dejas tus criptomonedas en un exchange. ¿Quién controla las claves?",
+    "tipo": "recordar",
+    "enunciado": "Marta ve «2.000 €» en bitcoin en la aplicación de la plataforma donde compra. ¿Qué es exactamente esa cifra?",
     "opciones": [
-      "El banco central",
-      "Tú",
-      "Nadie",
-      "La plataforma"
+      "Una anotación de lo que la empresa le debe a Marta",
+      "Unas monedas guardadas con las claves de Marta",
+      "Un depósito cubierto por el fondo de garantía",
+      "Una reserva a su nombre apuntada en la blockchain"
     ],
-    "correcta": 3,
-    "explicacion": "En la custodia, la plataforma tiene las claves y tú un saldo y un derecho a retirarlas."
+    "correcta": 0,
+    "explicacion": "En la plataforma tienes un saldo: las monedas las guarda la empresa con sus claves. Por eso dependes de que pueda devolvértelas."
   },
   {
-    "clave": "sc-m2-02",
+    "clave": "sc2-m2-02",
     "leccion": "el-exchange-y-la-custodia",
-    "enunciado": "¿Qué ocurrió con Mt. Gox en 2014?",
+    "tipo": "recordar",
+    "enunciado": "¿Cuándo se dice que una plataforma es solvente?",
     "opciones": [
-      "Fue el primer exchange regulado por MiCA",
-      "Quebró y dijo que faltaban unos 850.000 bitcoins",
-      "Regaló bitcoins a sus clientes",
-      "Se convirtió en una cold wallet"
+      "Cuando lleva muchos años abierta y tiene millones de clientes",
+      "Cuando su marca aparece en el registro de un supervisor europeo",
+      "Cuando puede devolver a la vez todo lo que debe a sus clientes",
+      "Cuando deja retirar las monedas en pocos minutos y sin comisión"
+    ],
+    "correcta": 2,
+    "explicacion": "Ser solvente es tener con qué pagar todo lo que se debe. El tamaño y los años no lo prueban: Mt. Gox y FTX eran enormes cuando cayeron."
+  },
+  {
+    "clave": "sc2-m2-03",
+    "leccion": "el-exchange-y-la-custodia",
+    "tipo": "caso",
+    "enunciado": "Lucía tiene 3.000 euros en una plataforma autorizada en la Unión Europea y piensa: «Si quiebra, me lo devuelven como en el banco». ¿Qué le dirías?",
+    "opciones": [
+      "Que tiene razón: el fondo de garantía cubre hasta 100.000 euros",
+      "Que tiene razón, pero solo si la plataforma tiene sede en España",
+      "Que se lo devuelve la CNMV si lo reclama en el plazo de un mes",
+      "Que no hay fondo que indemnice: solo se obliga a separar lo suyo"
+    ],
+    "correcta": 3,
+    "explicacion": "MiCA obliga a la plataforma autorizada a tener apartadas las monedas de los clientes, pero ESMA recordó en diciembre de 2026 que no hay fondo de indemnización. Autorizada no es garantizada."
+  },
+  {
+    "clave": "sc2-m2-04",
+    "leccion": "el-exchange-y-la-custodia",
+    "tipo": "aplicar",
+    "enunciado": "Andrés quiere comprobar si su plataforma está autorizada. ¿Qué dato tiene que buscar primero?",
+    "opciones": [
+      "La marca, tal como sale en la tienda de aplicaciones",
+      "El nombre legal de la empresa, en sus condiciones",
+      "El número de clientes que anuncia en su página de inicio",
+      "El sello de «regulada» que enseña en el pie de su web"
     ],
     "correcta": 1,
-    "explicacion": "Era el mayor exchange de su época y la mayoría de esos bitcoins eran de sus clientes."
+    "explicacion": "La autorización es de una empresa concreta, no de una marca. Varias empresas pueden usar la misma marca, y alguna puede estar fuera de la Unión Europea."
   },
   {
-    "clave": "sc-m2-03",
+    "clave": "sc2-m2-05",
     "leccion": "el-exchange-y-la-custodia",
-    "enunciado": "¿Qué se descubrió cuando quebró FTX en 2022?",
+    "tipo": "aplicar",
+    "enunciado": "Sara encuentra el nombre legal de su plataforma en el registro de ESMA. En la columna de servicios no figura la custodia («custody and administration»). ¿Qué significa?",
     "opciones": [
-      "Que todos sus clientes tenían cold wallets",
-      "Que había regalado demasiados airdrops",
-      "Que su blockchain se había detenido",
-      "Que miles de millones de los depósitos de los clientes se habían desviado a Alameda Research"
-    ],
-    "correcta": 3,
-    "explicacion": "Su fundador fue condenado por fraude en 2023."
-  },
-  {
-    "clave": "sc-m2-04",
-    "leccion": "el-exchange-y-la-custodia",
-    "enunciado": "¿Qué exige el artículo 75 de MiCA a las plataformas autorizadas que custodian criptoactivos?",
-    "opciones": [
-      "Prohibir las retiradas a wallets propias",
-      "Devolver siempre cualquier pérdida de sus clientes",
-      "Guardar la seed phrase de cada cliente",
-      "Separar los criptoactivos de los clientes de los de la propia empresa"
-    ],
-    "correcta": 3,
-    "explicacion": "Así, en caso de quiebra, los acreedores de la plataforma no pueden quedarse con lo de los clientes."
-  },
-  {
-    "clave": "sc-m2-05",
-    "leccion": "el-exchange-y-la-custodia",
-    "enunciado": "¿Qué significa «not your keys, not your coins»?",
-    "opciones": [
-      "Que nadie puede tener bitcoins",
-      "Que las claves no sirven para nada",
-      "Que si no tienes tus claves, dependes de quien las tiene",
-      "Que hay que compartir las claves con el exchange"
-    ],
-    "correcta": 2,
-    "explicacion": "Si las claves son de la plataforma, tus monedas dependen de su solvencia y honestidad."
-  },
-  {
-    "clave": "sc-m2-06",
-    "leccion": "el-exchange-y-la-custodia",
-    "enunciado": "¿Qué hace la lista blanca de direcciones de un exchange?",
-    "opciones": [
-      "Elimina las comisiones",
-      "Muestra las mejores criptomonedas",
-      "Solo permite retirar a direcciones que tú has aprobado antes",
-      "Garantiza que el exchange no quiebre"
-    ],
-    "correcta": 2,
-    "explicacion": "Si alguien entra en tu cuenta, no puede retirar a una dirección nueva al instante."
-  },
-  {
-    "clave": "sc-m2-07",
-    "leccion": "hot-wallet-y-cold-wallet",
-    "enunciado": "¿Dónde están realmente tus criptomonedas?",
-    "opciones": [
-      "Registradas en la blockchain; la wallet guarda las claves",
-      "Dentro del móvil",
-      "Dentro del exchange, siempre",
-      "En la caja fuerte del fabricante de la wallet"
+      "Que no está autorizada a guardar monedas de sus clientes",
+      "Que guarda las monedas, pero no cobra comisión por ello",
+      "Que la custodia va incluida en toda autorización europea",
+      "Que el registro va con retraso y ya saldrá más adelante"
     ],
     "correcta": 0,
-    "explicacion": "Por eso, con la seed phrase, puedes recuperarlas en otra wallet aunque pierdas el móvil."
+    "explicacion": "Cada empresa está autorizada para unos servicios concretos. Si la custodia no figura, no puede guardar tus monedas con la protección de MiCA."
   },
   {
-    "clave": "sc-m2-08",
-    "leccion": "hot-wallet-y-cold-wallet",
-    "enunciado": "¿Qué es una hot wallet?",
+    "clave": "sc2-m2-06",
+    "leccion": "el-exchange-y-la-custodia",
+    "tipo": "caso",
+    "enunciado": "Javier escribe el nombre de una plataforma en el «Buscador de entidades advertidas» de la CNMV y no sale nada. ¿Qué puede concluir?",
     "opciones": [
-      "Un tipo de exchange",
-      "Un dispositivo sin conexión",
-      "Una cuenta en un banco",
-      "Una app conectada a internet que guarda tus claves en tu dispositivo"
+      "Que está autorizada, porque la CNMV no ha avisado sobre ella",
+      "Que es de fuera de España y la CNMV no puede opinar de ella",
+      "Nada todavía: esa lista no es completa y falta el registro",
+      "Que es solvente, porque la CNMV revisa las cuentas de todas"
+    ],
+    "correcta": 2,
+    "explicacion": "No salir en las advertencias no equivale a estar autorizada: la propia CNMV avisa de que su lista no es completa. La prueba es el registro de proveedores autorizados."
+  },
+  {
+    "clave": "sc2-m2-07",
+    "leccion": "el-exchange-y-la-custodia",
+    "tipo": "caso",
+    "enunciado": "A una plataforma le roban una cantidad enorme desde fuera, pero sigue atendiendo las retiradas, como Bybit en febrero de 2025. ¿De qué dependió que sus clientes pudieran retirar?",
+    "opciones": [
+      "De que la policía recuperó lo robado en pocos días",
+      "De que la empresa tuviera con qué cubrir el agujero",
+      "De que un fondo europeo adelantó el dinero perdido",
+      "De que cada cliente guardaba sus propias claves"
+    ],
+    "correcta": 1,
+    "explicacion": "La empresa dijo que era solvente y cubrió la pérdida. El cliente no eligió ese final: solo pudo esperar a ver si la plataforma podía pagar."
+  },
+  {
+    "clave": "sc2-m2-08",
+    "leccion": "hot-wallet-y-cold-wallet",
+    "tipo": "recordar",
+    "enunciado": "¿Qué guarda en realidad una cartera de criptomonedas?",
+    "opciones": [
+      "Las monedas, cifradas dentro del aparato",
+      "Una copia de la blockchain con tu saldo",
+      "El contrato firmado con la plataforma",
+      "Las claves que permiten mover las monedas"
     ],
     "correcta": 3,
-    "explicacion": "Cómoda para el día a día, pero tan segura como el dispositivo en el que vive."
+    "explicacion": "Las monedas están apuntadas en la blockchain. La cartera guarda la clave privada, que es lo que te deja moverlas."
   },
   {
-    "clave": "sc-m2-09",
+    "clave": "sc2-m2-09",
     "leccion": "hot-wallet-y-cold-wallet",
-    "enunciado": "¿Por qué una cold wallet protege aunque tu ordenador esté infectado?",
+    "tipo": "recordar",
+    "enunciado": "¿Qué quiere decir firmar un envío?",
     "opciones": [
-      "Porque es más cara",
-      "Porque borra el malware del ordenador",
-      "Porque la firma se hace dentro del aparato y las claves nunca salen de él",
-      "Porque guarda una copia en la nube"
-    ],
-    "correcta": 2,
-    "explicacion": "El ordenador solo prepara la transacción; la clave nunca toca internet."
-  },
-  {
-    "clave": "sc-m2-10",
-    "leccion": "hot-wallet-y-cold-wallet",
-    "enunciado": "Abres una cold wallet nueva y trae un papel con unas palabras ya escritas. ¿Qué haces?",
-    "opciones": [
-      "Llamar al número que viene en el papel",
-      "Usar esas palabras, que ya vienen preparadas",
-      "No usarla: una wallet legítima genera la seed phrase contigo",
-      "Escribir las palabras en la web del fabricante"
-    ],
-    "correcta": 2,
-    "explicacion": "Las palabras preimpresas las conoce otra persona: es una trampa."
-  },
-  {
-    "clave": "sc-m2-11",
-    "leccion": "hot-wallet-y-cold-wallet",
-    "enunciado": "¿Dónde conviene guardar los ahorros cripto que no vas a tocar en años?",
-    "opciones": [
-      "En una foto en la nube",
-      "En una hot wallet del móvil",
-      "En una cold wallet",
-      "En cualquier exchange, sin pensarlo"
-    ],
-    "correcta": 2,
-    "explicacion": "Lo que no vas a mover es lo que más gana con estar fuera de línea."
-  },
-  {
-    "clave": "sc-m2-12",
-    "leccion": "la-autocustodia",
-    "enunciado": "¿Qué riesgo elimina la autocustodia?",
-    "opciones": [
-      "El de que una plataforma quiebre o te bloquee con tus fondos",
-      "El de las estafas",
-      "El de perder tu seed phrase",
-      "El de que el precio baje"
+      "Dar la orden con tu clave privada, sin enseñar la clave",
+      "Escribir tus palabras de recuperación para confirmarlo",
+      "Aceptar las condiciones de la plataforma que lo tramita",
+      "Mandar tu clave privada a quien va a recibir las monedas"
     ],
     "correcta": 0,
-    "explicacion": "Con tus claves, la quiebra de un intermediario no te afecta."
+    "explicacion": "La firma demuestra que la orden es tuya sin revelar la clave. Las palabras de recuperación no se escriben para enviar: solo para recuperar una cartera."
   },
   {
-    "clave": "sc-m2-13",
-    "leccion": "la-autocustodia",
-    "enunciado": "¿Te protege la autocustodia del phishing?",
+    "clave": "sc2-m2-10",
+    "leccion": "hot-wallet-y-cold-wallet",
+    "tipo": "caso",
+    "enunciado": "Inés abre la caja de una cartera en frío comprada de segunda mano. Dentro hay una tarjeta con 24 palabras ya escritas y la nota «tu frase de recuperación». ¿Qué hace?",
     "opciones": [
-      "Sí, si la wallet es cara",
-      "Sí, completamente",
-      "No: si te engañan para escribir tus palabras o firmar algo, la pierdes igual",
-      "Solo los fines de semana"
+      "La usa, pero cambia el código que desbloquea el aparato",
+      "La usa solo para cantidades pequeñas, por si acaso",
+      "No la usa: esas palabras las conoce quien las escribió",
+      "Copia las palabras en papel y rompe la tarjeta original"
     ],
     "correcta": 2,
-    "explicacion": "La autocustodia cambia de sitio el riesgo, pero no te protege de los engaños."
+    "explicacion": "Una cartera de verdad crea las palabras contigo delante. Si ya vienen escritas, alguien más las tiene, y con ellas puede vaciar lo que guardes."
   },
   {
-    "clave": "sc-m2-14",
-    "leccion": "la-autocustodia",
-    "enunciado": "Antes de pasar una cantidad grande a tu wallet propia, ¿qué conviene hacer?",
+    "clave": "sc2-m2-11",
+    "leccion": "hot-wallet-y-cold-wallet",
+    "tipo": "aplicar",
+    "enunciado": "Un aparato para guardar en frío cuesta 90 euros. Diego tiene 150 euros en criptomonedas y Elena tiene 4.500 que no piensa tocar. Con la cuenta de la lección, ¿para quién tiene más sentido?",
     "opciones": [
-      "Nada: se mueve todo de golpe",
-      "Compartir tus palabras con un amigo para que las revise",
-      "Hacer una foto de las palabras por si acaso",
-      "Practicar una recuperación con poca cantidad"
+      "Para Elena: le cuesta un 2 % de lo que guarda",
+      "Para Diego: quien tiene poco corre más riesgo",
+      "Para los dos igual: el precio no cambia nada",
+      "Para ninguno: en frío no hay forma de recuperar"
+    ],
+    "correcta": 0,
+    "explicacion": "90 euros son el 2 % de 4.500 y el 60 % de 150. Cuanto más guardas y menos lo tocas, más sentido tiene el aparato."
+  },
+  {
+    "clave": "sc2-m2-12",
+    "leccion": "hot-wallet-y-cold-wallet",
+    "tipo": "caso",
+    "enunciado": "Raúl guarda 5.000 euros en una cartera en frío. Recibe un correo «del fabricante» que le pide escribir sus palabras en una web para actualizar el aparato. Si lo hace, ¿qué pasa?",
+    "opciones": [
+      "No pasa nada: sin el aparato en la mano no se puede firmar",
+      "Pierde solo lo que tuviera en la cartera del móvil",
+      "No pasa nada mientras no confirme en la pantalla del aparato",
+      "Lo pierde todo: quien tiene las palabras tiene las monedas"
     ],
     "correcta": 3,
-    "explicacion": "Si recuperas bien una cantidad pequeña, sabes que tu copia funciona."
+    "explicacion": "Con las palabras se reconstruye la cartera entera en otro aparato. La cartera en frío protege la clave de un programa, no de que tú la entregues."
   },
   {
-    "clave": "sc-m2-15",
+    "clave": "sc2-m2-13",
+    "leccion": "la-autocustodia",
+    "tipo": "recordar",
+    "enunciado": "¿Qué riesgo desaparece al pasar tus monedas de la plataforma a una cartera propia?",
+    "opciones": [
+      "Que un estafador te convenza de darle tus palabras",
+      "Que la plataforma quiebre o te bloquee la cuenta",
+      "Que pierdas el papel con las palabras de recuperación",
+      "Que envíes a una dirección equivocada por despiste"
+    ],
+    "correcta": 1,
+    "explicacion": "La autocustodia te libra del riesgo de la plataforma. Las estafas te afectan igual, y perder las palabras es un riesgo nuevo que pasa a ser tuyo."
+  },
+  {
+    "clave": "sc2-m2-14",
+    "leccion": "la-autocustodia",
+    "tipo": "aplicar",
+    "enunciado": "Carlos quiere pasar 3.000 euros de la plataforma a una cartera nueva. ¿Qué hace primero?",
+    "opciones": [
+      "Envía los 3.000 de una vez para pagar una sola comisión",
+      "Hace una foto de las palabras por si pierde el papel",
+      "Envía la mitad y espera una semana para enviar el resto",
+      "Envía muy poco, borra la cartera y prueba a recuperarla"
+    ],
+    "correcta": 3,
+    "explicacion": "El ensayo se hace con una cantidad mínima: si algo falla, se pierde poco y se descubre a tiempo. Enviar la mitad sin haber probado a recuperar no comprueba nada."
+  },
+  {
+    "clave": "sc2-m2-15",
+    "leccion": "la-autocustodia",
+    "tipo": "recordar",
+    "enunciado": "Has recuperado una cartera en la que ya habías recibido dinero. ¿Cómo sabes que es la tuya y no otra?",
+    "opciones": [
+      "Por el nombre de la aplicación",
+      "Porque ves tu saldo y tu historial",
+      "Porque la aplicación no da ningún error",
+      "Porque la plataforma te manda un aviso"
+    ],
+    "correcta": 1,
+    "explicacion": "Unas palabras mal escritas pueden abrir otra cartera, vacía y sin error. La dirección puede cambiar tras un ingreso, así que lo que cuenta es el saldo y el historial."
+  },
+  {
+    "clave": "sc2-m2-16",
+    "leccion": "la-autocustodia",
+    "tipo": "caso",
+    "enunciado": "Marta intenta recuperar su cartera de prueba y la aplicación rechaza las palabras: dice que no son válidas. ¿Qué es lo más probable?",
+    "opciones": [
+      "Que haya copiado mal una palabra o su orden",
+      "Que la cartera caduque al borrar la aplicación",
+      "Que alguien haya vaciado la cartera entretanto",
+      "Que la plataforma haya bloqueado esa dirección"
+    ],
+    "correcta": 0,
+    "explicacion": "La última palabra sirve de comprobación de las demás, así que un error al copiar suele dar una lista no válida. Toca revisarlas una a una, en su orden."
+  },
+  {
+    "clave": "sc2-m2-17",
+    "leccion": "la-autocustodia",
+    "tipo": "caso",
+    "enunciado": "Óscar tiene 80 euros en una plataforma autorizada, compra y vende cada semana y todavía no ha hecho el ensayo de recuperación. ¿Qué le conviene?",
+    "opciones": [
+      "Pasarlo todo hoy mismo a una cartera propia",
+      "Seguir en la plataforma y hacer el ensayo con calma",
+      "Comprar una cartera en frío para sus 80 euros",
+      "Guardar las palabras en una foto hasta tener más"
+    ],
+    "correcta": 1,
+    "explicacion": "Con muy poco, que se mueve a menudo y sin ensayo hecho, esperar es lo sensato. Lo que no conviene es quedarse en la plataforma sin haberlo decidido."
+  },
+  {
+    "clave": "sc2-m2-18",
+    "leccion": "la-autocustodia",
+    "tipo": "aplicar",
+    "enunciado": "Laura olvida la contraseña con la que abre la aplicación de su cartera propia. Tiene sus palabras de recuperación en papel. ¿Cómo vuelve a tener acceso?",
+    "opciones": [
+      "Escribe al soporte de la aplicación para que la restablezca",
+      "Pide a la plataforma donde compró que le reenvíe las monedas",
+      "Instala la aplicación de nuevo y recupera con sus palabras",
+      "Espera unos días a que el bloqueo se levante por sí solo"
+    ],
+    "correcta": 2,
+    "explicacion": "En una cartera propia no hay empresa que restablezca nada. Lo único que devuelve el acceso son las palabras; sin ellas, no hay arreglo."
+  },
+  {
+    "clave": "sc2-m2-19",
     "leccion": "como-repartir-tus-criptomonedas",
-    "enunciado": "¿Cuál es la idea del reparto por capas?",
+    "tipo": "aplicar",
+    "enunciado": "Hugo tiene 4.000 euros en criptomonedas. Decide dejar 400 en la plataforma, 600 en la cartera del móvil y el resto en frío. ¿Qué parte del total va en frío?",
+    "fijo": true,
     "opciones": [
-      "Tener todo en un solo sitio para controlarlo mejor",
-      "Que ningún fallo único se lleve todo",
-      "Cambiar de exchange cada semana",
-      "Guardar la seed phrase en varios correos"
+      "60 %",
+      "70 %",
+      "75 %",
+      "85 %"
     ],
-    "correcta": 1,
-    "explicacion": "Exchange para operar, hot wallet para el día a día y cold wallet para el ahorro."
+    "correcta": 2,
+    "explicacion": "En frío van 4.000 − 400 − 600 = 3.000 euros, y 3.000 entre 4.000 es el 75 %. La plataforma se queda con el 10 % y el móvil con el 15 %."
+  },
+  {
+    "clave": "sc2-m2-20",
+    "leccion": "como-repartir-tus-criptomonedas",
+    "tipo": "caso",
+    "enunciado": "Irene compra 150 euros cada mes. Su regla dice: «Cuando la plataforma pase de 500 euros, retiro lo que sobre de 150». Hoy tiene 150 euros en ella. ¿Cuándo retira por primera vez, y cuánto?",
+    "opciones": [
+      "Al tercer mes, 600 euros",
+      "Al segundo mes, 300 euros",
+      "Al cuarto mes, 500 euros",
+      "Al tercer mes, 450 euros"
+    ],
+    "correcta": 3,
+    "explicacion": "150, 300, 450 y, al tercer mes, 600: ha pasado de 500. Retira lo que sobra de 150, que son 450 euros, y vuelve a empezar."
   }
 ]

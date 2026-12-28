@@ -1,0 +1,159 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>Un protocolo de préstamos no sabe quién eres ni puede reclamarte nada, así que solo presta a quien deja en garantía más de lo que pide. Un número, el factor de salud, dice lo cerca que está cada préstamo de perder esa garantía. Aquí aprendes a calcularlo, a saber qué caída lo pone en peligro y a ver qué arriesga quien solo deposita, que es el lado que mira Marina.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "deslizamiento-y-ordenes-adelantadas",
+  "enunciado": "Cambias 800 dólares en un intercambio descentralizado con una tolerancia del 3 %. ¿Qué has aceptado al firmar?",
+  "opciones": [
+    "Pagar una comisión fija de 24 dólares al fondo",
+    "Recibir como poco el equivalente a 776 dólares",
+    "Que nadie pueda colocarse delante de tu orden",
+    "Que la orden entre aunque el precio se mueva un 10 %"
+  ],
+  "correcta": 1,
+  "explicacion": "La tolerancia es lo máximo que te pueden quitar: 800 × 3 % = 24 dólares. No impide que alguien se adelante; limita lo que se lleva. Si el precio se mueve más, la orden se cancela."
+}
+</script></div>
+
+<h2>Sara necesita 6.000 dólares y no quiere vender</h2>
+
+<p>Sara tiene 5 ether, la moneda de la red Ethereum. En este curso los contamos a 2.000 dólares, un número redondo para que las cuentas se sigan bien: son 10.000 dólares. Le hacen falta 6.000 para una obra en casa, pero no quiere vender.</p>
+
+<p>Un banco le pediría nóminas y, si no paga, la llevaría ante un juez. Un <a href="/glosario/smart-contract">contrato inteligente</a> no puede hacer ninguna de las dos cosas. <strong>Lo único con lo que cuenta es lo que Sara le deje en depósito.</strong> A eso se le llama garantía, o <a href="/glosario/colateral">colateral</a>.</p>
+
+<p>Y como el ether cambia de precio, la garantía tiene que valer bastante más que el préstamo. Sara deja sus 10.000 dólares en ether y se lleva 6.000 en dólares digitales. Cuando los devuelva con sus intereses, recuperará el ether.</p>
+
+<h2>Un fondo común con dos lados</h2>
+
+<p>Los 6.000 dólares de Sara no salen del protocolo. Los han puesto otras personas, que cobran por ello. Este tipo de aplicación se conoce como <a href="/glosario/lending">lending</a>.</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Quien deposita</p>
+    <p class="prose-vs-sub">Pone el dinero</p>
+    <ul>
+      <li data-tono="favor">Cobra un interés, que pagan los del otro lado</li>
+      <li data-tono="favor">No puede ser liquidado, porque no debe nada</li>
+      <li data-tono="contra">Solo retira si queda dinero sin prestar</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Quien pide</p>
+    <p class="prose-vs-sub">Deja garantía y paga</p>
+    <ul>
+      <li data-tono="favor">Consigue dólares sin vender lo que tiene</li>
+      <li data-tono="contra">Paga un interés que cambia cada día</li>
+      <li data-tono="contra">Pierde garantía si su valor cae demasiado</li>
+    </ul>
+  </div>
+</div>
+
+<p>Mucha gente no pide para una obra, sino para comprar más ether, dejarlo también en garantía y volver a pedir. Eso es <a href="/glosario/apalancamiento">apalancamiento</a>: la posición crece, y basta una caída menor para perderla.</p>
+
+<p>El interés no lo decide una persona. Lo calcula el contrato según la parte del fondo que está prestada, la <a href="/glosario/tasa-de-utilizacion">tasa de utilización</a>. Si sobra dinero, baja; si casi todo está prestado, se dispara para que alguien devuelva.</p>
+
+<div class="prose-dato">
+  <span class="prose-dato-cifra">4,64 % y 3,51 %</span>
+  <span class="prose-dato-texto">Lo que pagaba quien pedía USDC en Aave V3, en Ethereum, y lo que cobraba quien lo depositaba, a 28-12-2026. El que deposita cobra menos porque una parte del fondo está sin prestar y otra se la queda el protocolo. Aave sale como ejemplo de lectura, no como recomendación.</span>
+</div>
+
+<h2>El factor de salud, paso a paso</h2>
+
+<p>Cada moneda que se acepta como garantía tiene un <strong>umbral de liquidación</strong>: qué parte de su valor puede llegar a cubrir la deuda. Con un umbral del 80 %, cada 100 dólares de garantía sostienen 80 de deuda. De ahí sale el <a href="/glosario/factor-de-salud">factor de salud</a>:</p>
+
+<blockquote><strong>Factor de salud = garantía × umbral ÷ deuda</strong></blockquote>
+
+<ol class="prose-pasos">
+  <li><strong>La garantía que cuenta.</strong> 10.000 × 80 % = 8.000 dólares.</li>
+  <li><strong>El factor.</strong> 8.000 ÷ 6.000 = 1,33. Por debajo de 1, cualquiera puede liquidar el préstamo.</li>
+  <li><strong>El valor límite.</strong> 6.000 ÷ 80 % = 7.500 dólares. Con esa garantía, el factor es 1.</li>
+  <li><strong>La caída que lo provoca.</strong> De 10.000 a 7.500 hay un 25 %. El ether tendría que bajar de 2.000 a 1.500 dólares.</li>
+</ol>
+
+<p>¿Es mucho un 25 %? Según el foro de Aave, el ether valía 2.350 dólares el 18 de abril de 2026, y a principios de diciembre se compraba a 1.580. Es un 33 % menos en dólares. El préstamo de Sara no lo habría resistido.</p>
+
+<p>Ahora cambia un solo dato, la deuda, y deja lo demás igual:</p>
+
+<div data-bloque="grafico"><script type="application/json">
+{
+  "tipo": "barras",
+  "titulo": "Cuánto tiene que caer la garantía para que te liquiden",
+  "subtitulo": "Garantía de 10.000 $ con un umbral del 80 %, según lo que se pida.",
+  "formato": "pct",
+  "datos": [
+    { "etiqueta": "Pide 3.000 $", "caida": 62.5 },
+    { "etiqueta": "Pide 4.000 $", "caida": 50 },
+    { "etiqueta": "Pide 5.000 $", "caida": 37.5 },
+    { "etiqueta": "Pide 6.000 $", "caida": 25 },
+    { "etiqueta": "Pide 7.000 $", "caida": 12.5 }
+  ],
+  "series": [{ "clave": "caida", "nombre": "Caída que liquida", "color": "#22d3ee" }],
+  "nota": "Cuenta hecha con la fórmula de esta lección. El umbral cambia según la moneda."
+}
+</script></div>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> pedir todo lo que la página te deja. Ese máximo (<a href="/glosario/ltv">LTV</a>) está muy cerca del umbral: a 28-12-2026, con ether en Aave V3, 81 % y 84 %. Con 10.000 dólares de garantía y 8.100 de deuda, basta una caída del 3,6 %. Si te liquidan la mitad con una penalización del 5 %, son 202 dólares perdidos.</div>
+</div>
+
+<h2>El factor también baja sin que caiga el ether</h2>
+
+<p>La cuenta de Sara vale para hoy. Mañana puede haber cambiado por cuatro motivos, y solo uno sale en las noticias.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Qué cambia</th><th>Qué le hace al factor</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Baja el precio de la garantía</td><td>Lo reduce. Es el caso conocido</td></tr>
+    <tr><td>Sube el precio de lo que debes</td><td>Lo reduce. Con un dólar digital apenas pasa; si debes ether, sí</td></tr>
+    <tr><td>Se acumula el interés</td><td>Lo reduce un poco cada día, aunque no toques nada</td></tr>
+    <tr><td>El protocolo cambia el umbral</td><td>Puede reducirlo de golpe, también en préstamos ya abiertos</td></tr>
+  </tbody>
+</table>
+
+<h2>Quien solo deposita también arriesga</h2>
+
+<p>Marina no piensa pedir prestado. Si algún día usa un protocolo así, estará en el otro lado, donde nadie la puede liquidar. Aun así, hay tres cosas que le pueden pasar.</p>
+
+<ul>
+  <li><strong>No poder salir.</strong> Si todo está prestado, hay que esperar a que alguien devuelva. Suele ocurrir en días de tensión, cuando más gente quiere retirar.</li>
+  <li><strong>Que falle el código.</strong> El contrato guarda los depósitos de todos.</li>
+  <li><strong>Que una garantía no valga nada.</strong> Entonces queda una deuda que nadie devolverá, una <a href="/glosario/deuda-incobrable">deuda incobrable</a>, y falta dinero en el fondo.</li>
+</ul>
+
+<p>Lo tercero le pasó a Aave. El 18 de abril de 2026 un atacante sacó 116.500 rsETH sin respaldo de un puente ajeno al protocolo. Con ese token como garantía se pidió ether, y faltaron 52.964 en el fondo. Ocho meses después, la organización que gobierna Aave proponía cerrar el agujero, sobre todo con su propio dinero. <strong>Un depósito es tan bueno como la peor garantía que acepta el protocolo.</strong></p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: calcula tres márgenes</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> una calculadora. No hace falta tener criptomonedas ni entrar en ninguna página.</p>
+<p>Emilio tiene 4.000 dólares en una moneda con un umbral del 75 % y duda entre pedir 1.000, 1.500 o 2.400.</p>
+<ol class="prose-pasos">
+  <li><strong>Calcula el factor de salud</strong> de cada opción: garantía × umbral ÷ deuda.</li>
+  <li><strong>Calcula el valor límite</strong> de la garantía en cada una: deuda ÷ umbral.</li>
+  <li><strong>Pásalo a caída:</strong> cuánto hay de 4.000 a ese valor, en porcentaje.</li>
+  <li><strong>Tacha las que no aguanten un 33 %,</strong> como la caída del ether de abril a diciembre de 2026.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> la cuenta que hay que hacer antes de pedir, y no después. Está bien si con 1.000 te sale un factor de 3 y una caída del 66,7 %, y si solo has tachado una opción, la de 2.400.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Otra moneda y otros números: 9.000 dólares de garantía, umbral del 70 % y 4.500 de deuda. ¿Qué factor de salud sale, y qué caída lleva a la liquidación?",
+  "opciones": [
+    "Factor de 2, y una caída del 50 %",
+    "Factor de 1,4, y una caída del 40 %",
+    "Factor de 1,4, y una caída del 28,6 %",
+    "Factor de 0,71, y ya se puede liquidar"
+  ],
+  "correcta": 2,
+  "explicacion": "9.000 × 0,7 = 6.300, y 6.300 ÷ 4.500 = 1,4. El valor límite es 4.500 ÷ 0,7 = 6.429 dólares, un 28,6 % menos que 9.000. El factor de 2 sale si te olvidas del umbral, y el 40 %, si lees el 1,4 como un margen directo."
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> en DeFi se presta contra una garantía mayor que el préstamo. El factor de salud es garantía × umbral ÷ deuda, y por debajo de 1 te liquidan: con 10.000 dólares al 80 % y 6.000 de deuda, basta una caída del 25 %. Si solo depositas, mira qué garantías acepta el protocolo, porque respondes de ellas.</div>
+</div>

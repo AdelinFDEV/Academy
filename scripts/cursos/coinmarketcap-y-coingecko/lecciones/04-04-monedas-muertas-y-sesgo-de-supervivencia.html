@@ -1,125 +1,168 @@
 <div class="prose-resumen">
   <span class="prose-resumen-title">En esta lección</span>
-  <p>El ranking que ves cada día está hecho solo con las monedas que siguen vivas. Las que dejaron de negociarse han salido de la foto, y son la mayoría: según un estudio de CoinGecko, más de la mitad de las criptomonedas listadas en su web de tokens de DEX entre 2021 y 2025 ha fracasado. Aquí ves esos datos con sus matices, qué es el sesgo de supervivencia y cómo cambia la forma de leer cualquier lista.</p>
+  <p>Estar entre las veinte mayores no protege a una moneda. BitConnect lo estaba el 31 de diciembre de 2017, y tres semanas después había perdido el 96 % de su precio. Hoy no sale en el ranking, porque el ranking solo enseña a las que quedan. Aquí ves qué señales había a la vista, qué fue de las otras diecinueve y por qué mirar solo a las supervivientes engaña.</p>
 </div>
 
-<h2>La foto solo tiene supervivientes</h2>
-
-<p>Abre el ranking y verás miles de monedas ordenadas por tamaño, con sus gráficos y sus porcentajes. Lo que no verás es ninguna que haya llegado a cero. No porque no existan, sino porque <strong>una lista de monedas activas, por definición, no incluye a las muertas</strong>.</p>
-
-<p>Eso produce una ilusión muy potente. Si repasas las cien primeras —bitcoin y las principales <a href="/glosario/altcoin">altcoins</a>— y miras su historia, casi todas han subido mucho desde que nacieron. La conclusión tentadora es que «las criptomonedas suben». Pero estás mirando a las ganadoras de una carrera en la que casi todos los participantes abandonaron, y los que abandonaron ya no salen en la clasificación.</p>
-
-<p>A este error se le llama <strong>sesgo de supervivencia</strong>: sacar conclusiones mirando solo a los que han llegado hasta hoy. El ejemplo clásico es el de los aviones de la Segunda Guerra Mundial. Los ingenieros querían reforzar las zonas con más impactos de bala en los aviones que regresaban, hasta que el estadístico Abraham Wald señaló lo evidente: esos aviones habían vuelto. Había que reforzar donde no tenían impactos, porque los alcanzados ahí no regresaban para contarlo.</p>
-
-<h2>Lo que dicen los datos</h2>
-
-<p>CoinGecko publica un estudio periódico sobre cuántas criptomonedas han dejado de negociarse. La versión actualizada en abril de 2026, con datos hasta el 31 de diciembre de 2025, da estas cifras:</p>
-
-<div class="prose-dato">
-  <span class="prose-dato-cifra">53,2 %</span>
-  <span class="prose-dato-texto">De los más de 25,2 millones de criptomonedas listadas en GeckoTerminal entre julio de 2021 y diciembre de 2025, 13,4 millones dejaron de negociarse.</span>
-</div>
-
-<div data-bloque="grafico"><script type="application/json">
+<div data-bloque="verdadero-falso"><script type="application/json">
 {
-  "tipo": "barras",
-  "titulo": "De cada 100 criptomonedas listadas en GeckoTerminal (2021-2025)",
-  "subtitulo": "Las que dejaron de negociarse y las que seguían activas a 31 de diciembre de 2025.",
-  "formato": "num",
-  "datos": [
-    { "etiqueta": "Dejaron de negociarse", "monedas": 53.2 },
-    { "etiqueta": "Seguían activas", "monedas": 46.8 }
-  ],
-  "series": [{ "clave": "monedas", "nombre": "De cada 100", "color": "#ff8a7a" }],
-  "nota": "Fuente: CoinGecko Research, «How Many Cryptocurrencies Have Failed?», actualizado el 17-04-2026. 13,4 de 25,2 millones."
+  "repasa": "contratos-redes-y-monedas-falsas",
+  "titulo": "Antes de seguir",
+  "afirmaciones": [
+    { "texto": "Si dos direcciones de contrato empiezan y acaban igual, son el mismo token.", "verdadero": false, "explicacion": "Se fabrican parecidas a propósito. Se comparan enteras o se copia la de la ficha." },
+    { "texto": "Una dirección sin etiqueta con 6 millones de unidades, cuando circulan 40, pide explicación.", "verdadero": true, "explicacion": "6 ÷ 40 = 15 % de lo que circula, más del 10 % que pone este curso." },
+    { "texto": "Si el contrato es el auténtico, seguro que se puede vender.", "verdadero": false, "explicacion": "Son dos preguntas distintas. En un token pequeño, la venta se simula aparte." }
+  ]
 }
 </script></div>
 
-<p>Y el dato que más llama la atención: <strong>11,6 millones de esas monedas murieron solo en 2025</strong>, el 86,3 % de todos los fracasos del periodo. El estudio lo relaciona con la turbulencia del mercado durante ese año, que afectó sobre todo a las memecoins.</p>
+<h2>«Si fuera mala, no estaría tan arriba»</h2>
 
-<h2>Cómo leer esas cifras sin exagerarlas</h2>
+<p>Aurora le cuenta a un compañero, Tadeo, que el enlace era una copia. Él le quita importancia: «Compra algo que esté entre las veinte primeras y ya está. Si fuera malo, no habría llegado ahí».</p>
 
-<p>Es un dato muy citado y muy fácil de usar mal. Cuatro matices que hay que tener presentes:</p>
+<p>Suena razonable. Se puede comprobar, porque CoinMarketCap guarda fotos antiguas de su ranking. Aurora abre la del 31 de diciembre de 2017. En el puesto 20 hay una moneda que no le suena.</p>
 
-<ol class="prose-pasos">
-  <li><strong>Es GeckoTerminal, no CoinGecko.</strong> GeckoTerminal es la web hermana que sigue los tokens de cada <a href="/glosario/dex">DEX</a>, donde cualquiera puede crear uno en minutos. No son las monedas que ves en el ranking principal, que pasan un filtro de listado.</li>
-  <li><strong>«Fracasada» significa «ya no se negocia».</strong> El estudio cuenta como muertas las que dejaron de tener operaciones, y solo incluye las que llegaron a tener al menos una. No mide cuánto dinero perdió nadie.</li>
-  <li><strong>La inmensa mayoría son tokens efímeros.</strong> Las plataformas que permiten lanzar un token con un par de clics dispararon el número de proyectos: de unos 428.000 en 2021 a más de 20 millones en 2025. Muchos nacieron y murieron el mismo día.</li>
-  <li><strong>No dice que la mitad de tu cartera vaya a desaparecer.</strong> Dice que, en el segmento más especulativo, lo normal es que un token deje de existir.</li>
-</ol>
+<h2>Qué fue de BitConnect</h2>
 
-<div class="prose-callout prose-callout--info">
-  <div class="prose-callout-body">La lectura correcta no es «las criptomonedas mueren», sino «cuanto más abajo y más nuevo es el token, más cerca está de un grupo en el que morir es lo habitual». En el top 20, las desapariciones son raras. En los tokens recién creados en un DEX, son la norma.</div>
+<p>BitConnect tenía moneda propia, la BCC, y un programa de préstamos. Entregabas bitcoin, lo cambiabas por BCC y un supuesto robot de trading te pagaba intereses.</p>
+
+<div class="prose-hitos">
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">3 de diciembre de 2017</span>
+    <p>Puesto 16 en CoinMarketCap. Precio, 312 $. Circulan 3,2 millones de unidades.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">31 de diciembre de 2017</span>
+    <p>Puesto 20. Precio, 419 $, y casi 2.600 millones de dólares de capitalización. Ya circulan 6,2 millones: casi el doble en cuatro semanas.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">4 de enero de 2018</span>
+    <p>El supervisor de valores de Texas le ordena parar. Dice que anuncia hasta un 40 % al mes y que no ha contado casi nada de quién la dirige ni de cómo gana dinero.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">16 de enero de 2018</span>
+    <p>Anuncia que cierra los préstamos. Según TechCrunch, la moneda pasa en unas horas de más de 200 $ a unos 37.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">21 de enero de 2018</span>
+    <p>Puesto 133. Precio, 17,86 $: un 96 % menos que tres semanas antes. Circulan 9,2 millones de unidades.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">28 de diciembre de 2026</span>
+    <p>Su ficha sigue abierta en CoinMarketCap, sin precio, sin puesto y sin volumen. Para encontrarla hay que saber su nombre.</p>
+  </div>
 </div>
 
-<h2>Las monedas que no mueren, pero casi</h2>
+<p>¿Por qué cayó tanto en horas? <strong>El precio se apoyaba en el programa: la moneda servía para prestar.</strong> Al cerrarlo, la empresa devolvió los préstamos en BCC, todos a la vez. Lo reconoció ella misma el 17 de enero, y añadió que esperaba que la moneda recuperase su valor. No lo hizo.</p>
 
-<p>Entre estar viva y estar muerta hay un estado intermedio que el ranking tampoco destaca, y que afecta a muchas monedas que sí están listadas. Siguen teniendo precio y puesto, pero han perdido casi todo lo que las hacía funcionar. Las reconocerás con lo que ya sabes:</p>
+<h2>Lo que se veía antes de la caída</h2>
 
 <table class="prose-table">
   <thead>
-    <tr><th>Señal</th><th>Dónde se ve</th><th>Lección</th></tr>
+    <tr><th>Señal de este curso</th><th>Lo que había a la vista</th><th>Qué hace</th></tr>
   </thead>
   <tbody>
-    <tr><td>Volumen que se apaga mes a mes</td><td>Barras de volumen del gráfico</td><td>3.1</td></tr>
-    <tr><td>Cociente volumen ÷ capitalización ínfimo</td><td>Estadísticas de la ficha</td><td>3.1</td></tr>
-    <tr><td>Se ha quedado en una o dos plataformas pequeñas</td><td>Pestaña de mercados</td><td>3.3</td></tr>
-    <tr><td>Más de un 95 % por debajo de su máximo, durante años</td><td>Estadísticas y gráfico logarítmico</td><td>4.2</td></tr>
-    <tr><td>Código y redes sociales sin actividad</td><td>Enlaces de la ficha</td><td>4.1</td></tr>
+    <tr><td>El proyecto promete una ganancia fija o garantizada</td><td>Su propia publicidad: hasta un 40 % al mes por prestar la moneda</td><td><strong>Para</strong></td></tr>
+    <tr><td>Lo que circula ha crecido más de un 10 % en tres meses</td><td>Un 94 % más en cuatro semanas</td><td>Pide explicación</td></tr>
+    <tr><td>Más de la mitad del volumen en una o dos plataformas que no conoces, o en la del propio proyecto</td><td>El 6 de enero, el 92 % en una sola: la suya</td><td>Pide explicación</td></tr>
+    <tr><td>Volumen menor del 0,1 % de la capitalización, o mayor que ella entera</td><td>Un 0,8 % el 31 de diciembre</td><td>Sin señal</td></tr>
   </tbody>
 </table>
 
-<p>Una moneda así puede conservar durante mucho tiempo una capitalización respetable sobre el papel. Es el caso de la «grande y dormida» de la lección 3.1: el número sigue ahí porque nadie vende, y nadie vende porque no hay a quién.</p>
+<p><strong>La primera basta para no comprar.</strong> Nadie puede garantizar un 40 % al mes, y no hacía falta esperar a que lo dijera Texas: lo anunciaba la propia empresa. Las otras dos piden explicación, y en este curso, con dos sin explicar, hoy no se compra. La plataforma del propio proyecto cuenta aunque la conozcas: nadie de fuera responde de su volumen. La lista completa está en la lección 5.3.</p>
 
-<h2>Qué cambia en tu forma de leer</h2>
-
-<p>Saber que la lista está hecha de supervivientes cambia tres hábitos concretos.</p>
-
-<div class="prose-vs">
-  <div class="prose-vs-lado prose-vs-lado--a">
-    <p class="prose-vs-title">Lectura con sesgo</p>
-    <p class="prose-vs-sub">Mirando solo a los que quedan</p>
-    <ul>
-      <li data-tono="contra">«Las del top 100 han subido todas»</li>
-      <li data-tono="contra">«Quien compró pronto se hizo rico»</li>
-      <li data-tono="contra">«Esta es nueva, como lo fue aquella»</li>
-    </ul>
-  </div>
-  <div class="prose-vs-lado prose-vs-lado--b">
-    <p class="prose-vs-title">Lectura corregida</p>
-    <p class="prose-vs-sub">Contando también a los que faltan</p>
-    <ul>
-      <li data-tono="favor">«Están en el top 100 porque subieron»</li>
-      <li data-tono="favor">«Quien compró pronto la que sobrevivió»</li>
-      <li data-tono="favor">«De las que nacieron con aquella, ¿cuántas quedan?»</li>
-    </ul>
-  </div>
-</div>
-
-<p>La tercera fila es la más útil. Cuando alguien te presenta un token nuevo comparándolo con uno que triunfó, la pregunta que corrige el sesgo es: de todos los que se lanzaron el mismo año que el que triunfó, ¿cuántos siguen negociándose? Los datos de arriba te dan el orden de magnitud de la respuesta.</p>
+<p>Tamaño y puesto, en cambio, estaban perfectos. <strong>El puesto mide cuánto vale una moneda hoy, no si aguantará.</strong></p>
 
 <div class="prose-callout prose-callout--warning">
-  <div class="prose-callout-body">Las historias de quien multiplicó su dinero con una moneda desconocida son ciertas y son, también, sesgo de supervivencia en estado puro. Quien compró una de las millones que desaparecieron no publica un hilo contándolo.</div>
+  <div class="prose-callout-body"><strong>El error habitual:</strong> usar el puesto como certificado. Quien puso 1.000 $ el 31 de diciembre de 2017 «porque estaba entre las veinte primeras» tenía 43 $ el 21 de enero. Para volver al principio, la moneda tendría que haberse multiplicado por 23.</div>
 </div>
 
-<div data-bloque="pregunta"><script type="application/json">
+<h2>Las otras diecinueve, y las que no ves</h2>
+
+<p>Aurora busca las veinte de aquella foto en el ranking del 28 de diciembre de 2026:</p>
+
+<div class="prose-chart">
+  <div class="prose-chart-title">Las 20 mayores del 31-12-2017, nueve años después (CoinMarketCap)</div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">Entre las 100 primeras</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:100%"></div></div>
+    <span class="prose-chart-value">11</span>
+  </div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">Más abajo</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:73%"></div></div>
+    <span class="prose-chart-value">8</span>
+  </div>
+  <div class="prose-chart-row">
+    <span class="prose-chart-label">Sin precio</span>
+    <div class="prose-chart-track"><div class="prose-chart-fill" style="width:9%"></div></div>
+    <span class="prose-chart-value">1</span>
+  </div>
+</div>
+
+<p>Solo cuatro tenían un precio en dólares más alto que aquel día: bitcoin, ether, TRON y Monero. Es una foto de un momento de mucha euforia, así que no sirve para predecir. Sirve para ver lo que esconde la lista de hoy. Sacar conclusiones mirando solo a las que han llegado se llama <strong>sesgo de supervivencia</strong>.</p>
+
+<p>Entre los tokens pequeños, el hueco es mayor. CoinGecko lo contó en su edición de abril de 2026:</p>
+
+<div class="prose-dato">
+  <span class="prose-dato-cifra">53,2 %</span>
+  <span class="prose-dato-texto">De 25,2 millones de criptomonedas listadas en GeckoTerminal, su web de tokens de DEX, entre julio de 2021 y diciembre de 2025, 13,4 millones dejaron de negociarse. El 86,3 % de ellas, solo en 2025.</span>
+</div>
+
+<p>Tres matices. Son tokens de <a href="/glosario/dex">DEX</a>, donde cualquiera crea uno, no las monedas del ranking principal. «Fracasada» quiere decir que ya no se negocia, no cuánto perdió nadie. Y no dice que la mitad de lo que tengas vaya a desaparecer.</p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: la lectura de tus tres fichas</h2>
+<p><strong>Tu revisión, parte 4 de 7.</strong> <strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> las fichas de tus tres monedas, o los datos de Aurora, del 27 de diciembre de 2026. Ninguna de las tres lleva avisos ni promete ganancias:</p>
+<table class="prose-table">
+  <thead>
+    <tr><th>Moneda</th><th>Dirección del contrato</th><th>Mayor dirección</th><th>Precio y máximo</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>UNI</td><td>Igual que la oficial</td><td>«Timelock», bloqueo del proyecto</td><td>4,23 € y 37,37 €</td></tr>
+    <tr><td>LEO</td><td>Igual que la oficial</td><td>Etiqueta de Bitfinex, la plataforma del grupo que lo emitió: el 98 % de los que hay en Ethereum</td><td>8,36 € y 9,68 €</td></tr>
+    <tr><td>Brisa</td><td>La del enlace, no. La de la ficha, sí, y la venta simulada pasa</td><td>Contrato de bloqueo. Hay otra, sin etiqueta, con 40 millones; circulan 150</td><td>0,08 € y 0,64 €</td></tr>
+  </tbody>
+</table>
+<ol class="prose-pasos">
+  <li><strong>Identidad.</strong> ¿La dirección coincide, entera, con la de la web oficial? ¿Hay avisos? ¿Promete una ganancia fija? Si es un token pequeño, ¿pasa la venta simulada?</li>
+  <li><strong>Reparto.</strong> ¿De quién es la mayor dirección? Si alguna grande no tiene etiqueta, divide lo suyo entre lo que circula. Ese dato está en tu parte 1, en <a href="/aula/coinmarketcap-y-coingecko/plan">Tu plan</a>.</li>
+  <li><strong>Historia.</strong> ¿Por cuánto tendría que multiplicarse para volver a su máximo? ¿Ha crecido la oferta?</li>
+  <li><strong>Escríbelo</strong> en una frase por moneda, con la fecha, y acaba con «para», «pide explicación» o «sin señales».</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> la parte que contesta «qué estoy mirando de verdad». Está bien si cada frase acaba en una de esas tres palabras y si donde no has podido comprobar algo pone «no lo sé». Sin señales no significa «compra».</p>
+</div>
+
+<div data-bloque="cuaderno"><script type="application/json">
 {
-  "enunciado": "Un vídeo afirma: «las 50 mayores criptomonedas han subido de media un 2.000 % desde su lanzamiento, así que comprar monedas nuevas es rentable». ¿Dónde está el fallo?",
-  "opciones": [
-    "En que las 50 mayores no han subido tanto",
-    "En que solo cuenta las que han llegado a ser grandes y deja fuera a todas las que desaparecieron",
-    "En que las monedas nuevas siempre suben más",
-    "En que el dato es de CoinGecko y no de CoinMarketCap"
-  ],
-  "correcta": 1,
-  "explicacion": "Es sesgo de supervivencia. Están entre las 50 mayores precisamente porque subieron; las que no lo hicieron ya no aparecen en la lista."
+  "clave": "mi-lectura-de-la-ficha",
+  "titulo": "¿Son las auténticas mis tres monedas, quién tiene la mayor parte y de dónde vienen?",
+  "uso": "Es la parte 4 de tu revisión. La abrirás en la 5.3, para buscar señales, y en la última lección.",
+  "ayuda": "Por cada moneda: identidad, mayor dirección, distancia a su máximo, conclusión y fecha. No escribas direcciones de tu cartera ni cuánto tienes.",
+  "ejemplo": "Datos del 27-12-2026. UNI: la dirección coincide entera con la oficial y no hay avisos. La mayor dirección es un contrato de bloqueo del proyecto. Está un 88,7 % bajo su máximo: tendría que multiplicarse por 8,8. Sin señales aquí. LEO: coincide. Casi todo lo que hay en Ethereum está en una dirección con la etiqueta de Bitfinex. Tiene nombre, pero es la plataforma del grupo que emitió LEO: dependo del propio proyecto. Está un 13,6 % bajo su máximo: por 1,16. Sin señales aquí; las dos del volumen están en la parte 3. Brisa: el enlace del grupo llevaba a otro contrato, una copia: para. La de la ficha tiene el código verificado y la venta simulada sale bien, pero una dirección sin etiqueta tiene el 27 % de lo que circula: pide explicación. Tendría que multiplicarse por 8, y con más unidades que entonces."
 }
 </script></div>
 
-<h2>Ejercicio del módulo: la ficha completa</h2>
+<h2>Antes del examen</h2>
 
-<p>Elige una moneda que no conozcas, entre los puestos 200 y 500, y recórrela con el orden de la lección 4.1. Escribe un párrafo con: los avisos que tenga; capitalización, FDV y cociente; volumen y dónde se negocia; su dirección de contrato y cuánto concentran las diez mayores direcciones; la distancia a su máximo y cuánto tendría que multiplicarse para volver; y una señal, si la hay, de las de la tabla de monedas que casi mueren. Diez minutos como mucho. Es el ensayo general de la revisión del módulo 5.</p>
+<ol class="prose-pasos">
+  <li><strong>La ficha.</strong> Cada dato vale lo que quien lo dice. Se lee en siete preguntas, y la identidad va primero.</li>
+  <li><strong>El máximo.</strong> Máximo ÷ precio de hoy = las veces que tendría que multiplicarse. Con más unidades, pide más tamaño.</li>
+  <li><strong>El contrato.</strong> Se copia de la ficha y se compara entero. Que sea el auténtico no garantiza que se pueda vender.</li>
+  <li><strong>Las que faltan.</strong> El puesto mide el tamaño de hoy, y la lista solo enseña a las que quedan.</li>
+</ol>
+
+<div data-bloque="verdadero-falso"><script type="application/json">
+{
+  "titulo": "Repaso del módulo",
+  "afirmaciones": [
+    { "texto": "Como la capitalización la calcula la web, es un dato que no depende de lo que declare nadie.", "verdadero": false, "explicacion": "Se calcula con un precio que declaran las plataformas y una oferta que declara el proyecto. Hereda las dos dudas. Lección 4.1." },
+    { "texto": "Una moneda que ha pasado de 6 € a 1,50 € tiene que multiplicarse por 4 para volver.", "verdadero": true, "explicacion": "6 ÷ 1,50 = 4. Ha caído un 75 %. Lección 4.2." },
+    { "texto": "Para comprar en un DEX, lo más seguro es buscar el token por su símbolo.", "verdadero": false, "explicacion": "Puede haber varios con el mismo. Se pega la dirección copiada de la ficha. Lección 4.3." },
+    { "texto": "La lista de las 100 mayores de hoy basta para saber cómo les fue a las 100 mayores de hace años.", "verdadero": false, "explicacion": "Faltan las que cayeron o dejaron de negociarse. Hay que partir de la lista antigua. Esta lección." }
+  ]
+}
+</script></div>
 
 <div class="prose-callout prose-callout--tip">
-  <div class="prose-callout-body"><strong>Quédate con esto:</strong> el ranking solo enseña a las monedas que siguen vivas. Más de la mitad de los tokens listados en GeckoTerminal entre 2021 y 2025 dejó de negociarse, la mayoría efímeros. Antes de comparar un token nuevo con uno que triunfó, pregúntate cuántos de su misma hornada siguen existiendo.</div>
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> BitConnect era la número 20 de CoinMarketCap y perdió el 96 % en tres semanas. Prometía hasta un 40 % al mes, y eso bastaba para no comprar. El puesto dice cuánto vale hoy una moneda, no si aguantará. Y cuando te digan que «las grandes siempre suben», pregunta por las que eran grandes hace años y ya no salen en la lista.</div>
 </div>

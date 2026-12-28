@@ -1,0 +1,192 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>Tus números valen lo que valen los papeles que los sostienen. Aquí aprendes a cuadrar un historial: lo que entró, menos lo que salió, tiene que dar lo que tienes hoy. Lo haces con los bitcoin de Nerea. Después ves qué papel prueba cada cosa, cuántos años se guarda, qué puede hacer por ti un programa de cálculo y cómo proteger la carpeta donde lo dejas todo.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "sanciones-y-prescripcion",
+  "enunciado": "Dorotea compró bitcoin en 2017 y lo vendió en 2022. Declaró la venta a tiempo, y aquel plazo acabó el 30 de junio de 2023. Nadie le ha escrito desde entonces. ¿Hasta cuándo puede revisar Hacienda esa venta?",
+  "opciones": [
+    "Hasta el 31 de diciembre de 2021, cuatro años después de la compra",
+    "Hasta el 30 de junio de 2027",
+    "Hasta el 31 de diciembre de 2026",
+    "Hasta el 30 de junio de 2033"
+  ],
+  "correcta": 1,
+  "explicacion": "Los cuatro años se cuentan desde que acaba el plazo de declarar la venta, no desde la compra ni desde que termina el año. Los diez años son para las pérdidas que arrastras."
+}
+</script></div>
+
+<h2>Nerea cuenta sus bitcoin</h2>
+
+<p>Nerea junta en una hoja los historiales de sus dos plataformas. Al sumar, le salen 0,05 BTC vendidos el 12 de febrero. Ella no vendió nada ese día: los pasó a su <a href="/glosario/cold-wallet">cold wallet</a>. Para saber si falta algo más, hace un <strong>cuadre</strong>: comprueba que lo que entró, menos lo que salió, es lo que queda.</p>
+
+<ol class="prose-pasos">
+  <li><strong>Junta todo en una tabla,</strong> desde la primera compra, ordenada por fecha y hora. Usa la misma zona horaria para todas las filas.</li>
+  <li><strong>Empareja los traspasos.</strong> La salida de un sitio y la entrada en otro son un solo movimiento. Márcalas con la palabra «traspaso».</li>
+  <li><strong>Suma por sitio</strong> lo que entra y lo que sale.</li>
+  <li><strong>Compara con tu saldo real,</strong> abriendo cada plataforma y cada monedero.</li>
+</ol>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Dónde</th><th>Entra</th><th>Sale</th><th>Queda</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Plataforma A</td><td>0,20 comprados</td><td>0,15 vendidos</td><td>0,05 BTC</td></tr>
+    <tr><td>Plataforma B</td><td>0,10 + 0,05 comprados</td><td>0,05 de traspaso y 0,10 cambiados</td><td>0 BTC</td></tr>
+    <tr><td>Cold wallet</td><td>0,05 de traspaso</td><td>Nada</td><td>0,05 BTC</td></tr>
+    <tr><td><strong>Sin contar el traspaso</strong></td><td>0,35</td><td>0,25</td><td><strong>0,10 BTC</strong></td></tr>
+  </tbody>
+</table>
+
+<p>Los euros también tienen que cuadrar. Sus compras le costaron 16.735,80 €. Lo que ha entregado se llevó 8.319,00 € de ese coste, y lo que conserva guarda los otros 8.416,80 €. Si las dos partes suman el total, el <a href="/glosario/fifo">FIFO</a> está bien aplicado.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> dejar un traspaso sin emparejar. Supón que aquel día el bitcoin valía 90.000 €. La hoja vería una venta de 4.500 € con un coste de 1.203 €: 3.297 € de ganancia que no existió. Al 21 %, son 692,37 € de más. Y todas las ventas siguientes saldrían con el lote cambiado.</div>
+</div>
+
+<h2>Si no cuadra, el fallo tiene nombre</h2>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Qué ves en tu hoja</th><th>Qué suele faltar</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Menos monedas de las que tienes</td><td>Una compra, una recompensa o un airdrop sin apuntar</td></tr>
+    <tr><td>Más monedas de las que tienes</td><td>Una venta, un pago o una comisión cobrada en esa moneda</td></tr>
+    <tr><td>Una venta que no recuerdas</td><td>Un traspaso sin emparejar</td></tr>
+    <tr><td>Un saldo negativo a mitad de año</td><td>Una compra anterior, o dos filas con distinta zona horaria</td></tr>
+  </tbody>
+</table>
+
+<p>Busca la fecha en la que empieza la diferencia y repasa solo ese tramo. No inventes una fila para que cuadre: si te preguntan, no tendrás con qué probarla. Si al final queda algo sin explicar, déjalo anotado.</p>
+
+<h2>Qué papel prueba cada cosa</h2>
+
+<p>Si restas un coste para pagar menos, te toca a ti probarlo. Lo dice la Ley General Tributaria, que no fija una lista de papeles para criptomonedas: vale cualquier prueba admitida en Derecho.</p>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Papel</th><th>Qué prueba</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Historial de cada plataforma</td><td>Fecha, cantidad, precio y comisión de cada operación</td></tr>
+    <tr><td>Extracto del banco</td><td>Los euros que salieron hacia la plataforma y los que volvieron</td></tr>
+    <tr><td>Registro del envío en un <a href="/glosario/explorador-de-bloques">explorador de bloques</a></td><td>Que las monedas pasaron de un sitio tuyo a otro</td></tr>
+    <tr><td>Captura del precio</td><td>Cuánto valía en euros lo que cambiaste o recibiste</td></tr>
+    <tr><td>Declaración presentada, con su justificante</td><td>Qué declaraste y en qué fecha</td></tr>
+  </tbody>
+</table>
+
+<p>¿Y si la plataforma cerró y no tienes el historial? Reúne lo que quede: extractos, correos de confirmación y registros de envíos. La venta se declara igual, con el coste que puedas probar. No consta un criterio publicado de Hacienda para ese caso, y el riesgo es que no te lo admita. Si el papel aparece después, pide la rectificación. Por eso se descarga cada año, mientras la plataforma existe.</p>
+
+<p>No poder explicar de dónde salieron unas monedas es más serio. Si Hacienda encuentra bienes que no encajan con lo que has declarado, la ley los trata como una <strong>ganancia no justificada</strong>. Van a la <a href="/glosario/base-general">base general</a>, junto a tu nómina, salvo que pruebes que ya eran tuyos antes de los años que se pueden revisar.</p>
+
+<h2>Cuántos años se guarda cada papel</h2>
+
+<p>«A los cuatro años lo tiro» es media verdad. El papel de una compra sirve para calcular la venta, así que se guarda con ella. Mira el primer bitcoin de Nerea:</p>
+
+<div class="prose-hitos">
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">15 de marzo de 2023</span>
+    <p>Lo compra. No declara nada por comprar.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">3 de marzo de 2025</span>
+    <p>Vende una parte. La ganancia depende de lo que pagó en 2023.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">30 de junio de 2026</span>
+    <p>Acaba el plazo para declarar esa venta. Empiezan los cuatro años.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">10 de diciembre de 2026</span>
+    <p>Corrige esa Renta, y los cuatro años vuelven a empezar.</p>
+  </div>
+  <div class="prose-hito">
+    <span class="prose-hito-fecha">10 de diciembre de 2030</span>
+    <p>Si nada más los interrumpe, termina la <a href="/glosario/prescripcion-tributaria">prescripción</a>. Hasta aquí necesita el papel de 2023.</p>
+  </div>
+</div>
+
+<p>Hay dos casos más largos. Lo que todavía no has vendido no tiene fecha: guarda su compra hasta cuatro años después de acabar el plazo de declarar su venta. Y si arrastras una pérdida, guarda sus papeles diez años desde el fin del plazo de la declaración en la que nació. Si te escriben sobre un año o lo corriges, no tires nada de él: la cuenta puede volver a empezar.</p>
+
+<h2>Un programa suma; tú decides</h2>
+
+<p>Con veinte operaciones basta una hoja. Con cientos, un programa de cálculo ahorra horas.</p>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Lo que puede hacer</p>
+    <p class="prose-vs-sub">Trabajo mecánico</p>
+    <ul>
+      <li data-tono="favor">Leer los archivos de tus plataformas</li>
+      <li data-tono="favor">Ordenar las filas y aplicar el FIFO</li>
+      <li data-tono="favor">Darte un informe por año</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">Lo que no puede hacer</p>
+    <p class="prose-vs-sub">Criterio y firma</p>
+    <ul>
+      <li data-tono="contra">Saber qué historial te has dejado</li>
+      <li data-tono="contra">Decidir lo que Hacienda no ha resuelto</li>
+      <li data-tono="contra">Responder por ti si el total está mal</li>
+    </ul>
+  </div>
+</div>
+
+<p>Antes de fiarte de uno, comprueba tres cosas: que junta todas tus plataformas en una sola fila por moneda, que te deja corregir cómo clasifica cada movimiento y que sus saldos coinciden con los reales. Dale archivos descargados o un acceso de solo lectura. Ninguno necesita tu <a href="/glosario/seed-phrase">seed phrase</a>: si te la pide, es una estafa.</p>
+
+<h2>Una carpeta que solo abres tú</h2>
+
+<p>Esta carpeta dice cuánto tienes y dónde. Guárdala <strong>cifrada</strong>, es decir, convertida en algo que solo se abre con una contraseña, y haz una segunda copia, también cifrada, en un disco aparte. La contraseña no va dentro. Tampoco tus claves ni tu seed phrase: para declarar no hacen falta. Y si se la mandas a un asesor, envía solo los años que necesita.</p>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: cuadra una moneda</h2>
+<p><strong>Tiempo:</strong> 15 minutos. <strong>Necesitas:</strong> tu hoja de operaciones y tus saldos de hoy. Si no tienes, cuadra tres monedas de Nerea en 2025. Ether: tenía 2, cambió 1 por 15 SOL y vendió 1. USDC: recibió 11.600 y vendió 11.600. SOL: los 15 del cambio y 0,30 de staking.</p>
+<ol class="prose-pasos">
+  <li><strong>Elige la moneda</strong> con más movimientos y empareja sus traspasos.</li>
+  <li><strong>Suma lo que entró y lo que salió,</strong> y resta.</li>
+  <li><strong>Compara</strong> con el saldo real. Si no coincide, busca la causa en la tabla de esta lección.</li>
+  <li><strong>Apunta al lado de cada compra</strong> qué papel la prueba y en qué carpeta está.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> una moneda cuadrada y la lista de papeles que te faltan. Con Nerea tienen que quedar 0 ether, 0 USDC y 15,30 SOL. Si te salen 15 SOL, has olvidado las recompensas.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "En la hoja de Fermina quedan 340 unidades de cardano. Su plataforma enseña 352, y ella está segura de haber apuntado todas las compras. ¿Qué busca primero?",
+  "opciones": [
+    "Una venta que se le pasó apuntar",
+    "Una comisión que le cobraron en cardano",
+    "Recompensas que cobró y no apuntó",
+    "Nada: añade 12 unidades y sigue"
+  ],
+  "correcta": 2,
+  "explicacion": "Tiene más monedas de las que dice la hoja, así que falta una entrada. Si no es una compra, lo más probable es una recompensa, y además habría que declararla. Una venta o una comisión olvidada harían lo contrario: la hoja tendría de más."
+}
+</script></div>
+
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "titulo": "¿Se guarda o ya se puede tirar?",
+  "instrucciones": "Estamos en enero de 2027 y nadie ha recibido ninguna carta. Decide qué hace cada persona.",
+  "grupos": [
+    { "id": "guardar", "nombre": "Lo guarda" },
+    { "id": "tirar", "nombre": "Ya puede tirarlo" }
+  ],
+  "elementos": [
+    { "texto": "La compra de 2018 de unos bitcoin que sigue teniendo", "grupo": "guardar", "explicacion": "Será su coste el día que venda. Los cuatro años ni siquiera han empezado." },
+    { "texto": "La compra de 2016 de unas monedas vendidas en 2017 y declaradas a tiempo en 2018", "grupo": "tirar", "explicacion": "El plazo de declarar acabó a mediados de 2018 y los cuatro años, a mediados de 2022." },
+    { "texto": "Los papeles de una pérdida de 2020 que declaró y fue restando hasta 2024", "grupo": "guardar", "explicacion": "Para las pérdidas que se arrastran son diez años desde el fin del plazo de la Renta 2020: hasta mediados de 2031." },
+    { "texto": "El historial de una plataforma que cierra el mes que viene", "grupo": "guardar", "explicacion": "Se descarga ya. Después puede que solo queden extractos y correos." }
+  ]
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> lo que entró, menos lo que salió, tiene que ser lo que tienes. Si no cuadra, falta una fila. Guarda el papel de cada compra hasta cuatro años después de acabar el plazo de declarar su venta, y diez si arrastras una pérdida. El programa suma; la carpeta, el criterio y la firma son tuyos.</div>
+</div>

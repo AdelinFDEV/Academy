@@ -1,197 +1,282 @@
 [
   {
-    "clave": "sc-m5-01",
+    "clave": "sc2-m5-01",
     "leccion": "cuentas-blindadas",
-    "enunciado": "¿Para qué sirve un gestor de contraseñas?",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué se protege el correo antes que la cuenta de la plataforma?",
     "opciones": [
-      "Para comprar criptomonedas",
-      "Para guardar tu seed phrase",
-      "Para generar y guardar una contraseña única por cuenta",
-      "Para recibir SMS"
-    ],
-    "correcta": 2,
-    "explicacion": "Evita repetir contraseñas, que es lo que permite a un atacante entrar en todo con una sola filtración."
-  },
-  {
-    "clave": "sc-m5-02",
-    "leccion": "cuentas-blindadas",
-    "enunciado": "¿Debe ir tu seed phrase en el gestor de contraseñas?",
-    "opciones": [
-      "Solo la mitad de las palabras",
-      "Sí, es el mejor sitio",
-      "Solo si el gestor es de pago",
-      "No: las palabras se quedan fuera de cualquier dispositivo"
-    ],
-    "correcta": 3,
-    "explicacion": "El gestor es para las contraseñas de tus cuentas, nunca para la seed phrase."
-  },
-  {
-    "clave": "sc-m5-03",
-    "leccion": "cuentas-blindadas",
-    "enunciado": "Ordenados de más a menos protección, ¿cuál es el orden correcto de los segundos factores?",
-    "opciones": [
-      "Todos protegen igual",
-      "SMS, app de autenticación, llave física",
-      "App de autenticación, SMS, llave física",
-      "Llave física, app de autenticación, SMS"
-    ],
-    "correcta": 3,
-    "explicacion": "El SMS es el más débil por el SIM swapping."
-  },
-  {
-    "clave": "sc-m5-04",
-    "leccion": "cuentas-blindadas",
-    "enunciado": "¿Por qué hay que proteger especialmente el correo?",
-    "opciones": [
-      "Porque con él se pueden recuperar casi todas las demás cuentas",
-      "Porque es donde se guardan las criptomonedas",
-      "Porque lo lee el exchange",
-      "No hace falta protegerlo"
+      "Porque desde él se cambia la contraseña de las demás cuentas",
+      "Porque es la cuenta que más intentos de entrada recibe al día",
+      "Porque la plataforma ya viene protegida por su supervisor",
+      "Porque en el correo se guardan las palabras de la cartera"
     ],
     "correcta": 0,
-    "explicacion": "Quien entra en tu correo puede pedir el cambio de contraseña de tu exchange."
+    "explicacion": "Casi todas las cuentas mandan al correo el enlace para cambiar la contraseña. Quien entra en el correo puede cambiar las demás sin conocerlas."
   },
   {
-    "clave": "sc-m5-05",
+    "clave": "sc2-m5-02",
     "leccion": "cuentas-blindadas",
-    "enunciado": "Al activar una app de autenticación, ¿qué no debes olvidar?",
+    "tipo": "recordar",
+    "enunciado": "En el estudio que Google publicó en 2019 sobre sus cuentas, ¿qué parte de los ataques dirigidos frenó el código por SMS?",
     "opciones": [
-      "Guardar en papel los códigos de recuperación",
-      "Hacer una foto del código QR y publicarla",
-      "Desactivar la contraseña",
-      "Compartir los códigos con el soporte"
+      "El 96 %",
+      "El 90 %",
+      "El 76 %",
+      "El 100 %"
+    ],
+    "correcta": 2,
+    "explicacion": "El 76 %: casi uno de cada cuatro pasó. El 96 % es lo que frenó frente al phishing en masa, y el 90 % es el del aviso en el propio teléfono frente a ataques dirigidos."
+  },
+  {
+    "clave": "sc2-m5-03",
+    "leccion": "cuentas-blindadas",
+    "tipo": "caso",
+    "enunciado": "Andrés activó una aplicación de códigos en su plataforma, sin copia en la nube, y no apuntó los códigos de recuperación. Vende su móvil viejo, ya borrado. ¿Cómo vuelve a entrar en su cuenta?",
+    "opciones": [
+      "Instalando la aplicación en el nuevo: los códigos vuelven solos",
+      "Pidiendo ayuda al soporte, un trámite que puede durar días",
+      "Con el SMS, que sigue activo aunque lo hubiera quitado",
+      "Escribiendo las palabras de su cartera en la plataforma"
+    ],
+    "correcta": 1,
+    "explicacion": "La aplicación crea los códigos dentro del móvil: si el móvil se va, se van con él. Para eso son los códigos de recuperación en papel. Las palabras de la cartera no abren ninguna cuenta."
+  },
+  {
+    "clave": "sc2-m5-04",
+    "leccion": "cuentas-blindadas",
+    "tipo": "aplicar",
+    "enunciado": "Pablo instala un gestor de contraseñas. ¿Qué guarda en él?",
+    "opciones": [
+      "Las contraseñas y también las palabras de su cartera",
+      "Solo las contraseñas de los sitios sin importancia",
+      "Las palabras de su cartera, que son lo más valioso",
+      "Las contraseñas de su correo y de su plataforma"
+    ],
+    "correcta": 3,
+    "explicacion": "El gestor es para las contraseñas de las cuentas, sobre todo las importantes. Las palabras de la cartera no entran en ningún aparato: van en papel."
+  },
+  {
+    "clave": "sc2-m5-05",
+    "leccion": "cuentas-blindadas",
+    "tipo": "caso",
+    "enunciado": "Marta eligió «girasol» como código antiphishing en su plataforma. Hoy recibe un correo con el logotipo de la plataforma que le pide confirmar una retirada, y la palabra no aparece. ¿Qué concluye?",
+    "opciones": [
+      "Que la palabra ha caducado y tiene que elegir otra",
+      "Que el correo no es de la plataforma, y no pulsa nada",
+      "Que es auténtico, porque lleva el logotipo y su nombre",
+      "Que debe responder y pedir que le incluyan la palabra"
+    ],
+    "correcta": 1,
+    "explicacion": "El código antiphishing aparece en todos los correos auténticos. Un logotipo se copia en un minuto; la palabra solo la conocen ella y la plataforma."
+  },
+  {
+    "clave": "sc2-m5-06",
+    "leccion": "cuentas-blindadas",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué una aplicación de códigos resiste el robo del número de teléfono y el SMS no?",
+    "opciones": [
+      "Porque sus códigos tienen más cifras que los de un SMS",
+      "Porque solo responde en la web auténtica del servicio",
+      "Porque crea los códigos en el propio móvil",
+      "Porque la operadora avisa antes de duplicar una línea"
+    ],
+    "correcta": 2,
+    "explicacion": "El SMS viaja por la operadora, y quien se queda con tu número lo recibe. La aplicación no depende de la línea. Responder solo a la web auténtica es lo propio de la llave física."
+  },
+  {
+    "clave": "sc2-m5-07",
+    "leccion": "cuentas-blindadas",
+    "tipo": "caso",
+    "enunciado": "Irene tiene aplicación de códigos en su plataforma. Entra desde el enlace de un anuncio en una copia exacta de la web y teclea su contraseña y el código. ¿Qué ha pasado?",
+    "opciones": [
+      "Ha entregado ella misma el código al estafador",
+      "Nada: ese código solo sirve en la web auténtica",
+      "Nada: el código caduca antes de que puedan usarlo",
+      "La aplicación ha bloqueado la entrada y la avisará"
     ],
     "correcta": 0,
-    "explicacion": "Si pierdes el teléfono, los códigos de recuperación son la forma de volver a entrar."
+    "explicacion": "Un código tecleado en una web falsa lo usa el estafador al momento. El segundo paso no protege si eres tú quien lo entrega. Solo la llave física distingue la web auténtica."
   },
   {
-    "clave": "sc-m5-06",
+    "clave": "sc2-m5-08",
     "leccion": "enviar-y-firmar-sin-errores",
-    "enunciado": "¿De dónde debes copiar la dirección de destino?",
+    "tipo": "recordar",
+    "enunciado": "En la pantalla de un envío, ¿qué es la red?",
     "opciones": [
-      "De un mensaje que te reenvían",
-      "Del historial de transacciones",
-      "De una fuente de confianza, como la libreta de tu wallet o la plataforma de destino",
-      "De un comentario en redes"
-    ],
-    "correcta": 2,
-    "explicacion": "El historial puede estar envenenado."
-  },
-  {
-    "clave": "sc-m5-07",
-    "leccion": "enviar-y-firmar-sin-errores",
-    "enunciado": "¿Por qué hay que comprobar la red antes de enviar?",
-    "opciones": [
-      "Porque cada red tiene un precio distinto",
-      "Porque una misma moneda puede existir en varias redes y el destino puede no admitir esa",
-      "Porque la red cambia la dirección",
-      "No hace falta comprobarla"
-    ],
-    "correcta": 1,
-    "explicacion": "Enviar por una red que el destino no admite puede dejar los fondos inaccesibles."
-  },
-  {
-    "clave": "sc-m5-08",
-    "leccion": "enviar-y-firmar-sin-errores",
-    "enunciado": "Vas a enviar una cantidad importante. ¿Cuál es el paso más importante?",
-    "opciones": [
-      "Pedir confirmación en un grupo",
-      "Enviarlo todo de golpe para ahorrar comisiones",
-      "Enviar primero una cantidad pequeña de prueba",
-      "Copiar la dirección del historial"
-    ],
-    "correcta": 2,
-    "explicacion": "La prueba es el seguro más barato contra un error de dirección o de red."
-  },
-  {
-    "clave": "sc-m5-09",
-    "leccion": "enviar-y-firmar-sin-errores",
-    "enunciado": "Tu wallet te pide firmar algo que no esperabas. ¿Qué haces?",
-    "opciones": [
-      "Firmar para no perder la oportunidad",
-      "Rechazarlo y comprobarlo con calma",
-      "Firmar y revisarlo después",
-      "Pedir a un desconocido que lo firme por ti"
-    ],
-    "correcta": 1,
-    "explicacion": "Rechazar nunca rompe nada; una firma maliciosa puede vaciarte."
-  },
-  {
-    "clave": "sc-m5-10",
-    "leccion": "enviar-y-firmar-sin-errores",
-    "enunciado": "¿Qué es el memo o etiqueta que piden algunas plataformas?",
-    "opciones": [
-      "Tu seed phrase",
-      "La contraseña de tu wallet",
-      "Un código extra para saber de quién es el ingreso",
-      "Un tipo de comisión"
-    ],
-    "correcta": 2,
-    "explicacion": "Si la plataforma lo pide y no lo pones, el ingreso puede no llegar a tu cuenta."
-  },
-  {
-    "clave": "sc-m5-11",
-    "leccion": "si-algo-sale-mal",
-    "enunciado": "Sospechas que tu seed phrase está comprometida. ¿Qué haces primero?",
-    "opciones": [
-      "Cambiar el fondo de pantalla del móvil",
-      "Esperar a ver si pasa algo",
-      "Publicarlo en redes",
-      "Crear una wallet nueva en un dispositivo limpio y mover allí lo que quede"
+      "La conexión a internet del móvil que envía",
+      "La plataforma que va a recibir la moneda",
+      "La comisión que se paga por cada envío",
+      "La blockchain por la que viaja el envío"
     ],
     "correcta": 3,
-    "explicacion": "Lo primero es poner a salvo lo que queda."
+    "explicacion": "Una misma moneda puede existir en varias blockchains. La red dice por cuál viaja, y tiene que ser una que el destino admita."
   },
   {
-    "clave": "sc-m5-12",
-    "leccion": "si-algo-sale-mal",
-    "enunciado": "¿Dónde se denuncia en España un robo o una estafa con criptomonedas?",
+    "clave": "sc2-m5-09",
+    "leccion": "enviar-y-firmar-sin-errores",
+    "tipo": "recordar",
+    "enunciado": "¿Para qué pide una plataforma el memo al recibir un ingreso?",
     "opciones": [
-      "En el exchange de otro país",
-      "Ante la Policía Nacional o la Guardia Civil",
-      "En los comentarios de la web del estafador",
-      "En ningún sitio, porque no sirve"
+      "Para que el envío se confirme más deprisa",
+      "Para saber de qué cliente es el ingreso",
+      "Para poder anularlo si la dirección era errónea",
+      "Para dejar apuntado el motivo, como en un banco"
     ],
     "correcta": 1,
-    "explicacion": "Con todas las pruebas: capturas, direcciones e identificadores de las transacciones."
+    "explicacion": "Muchas plataformas reciben los ingresos de todos sus clientes en una misma dirección. El memo es lo único que dice a quién abonarlo."
   },
   {
-    "clave": "sc-m5-13",
-    "leccion": "si-algo-sale-mal",
-    "enunciado": "¿Qué es el 017?",
+    "clave": "sc2-m5-10",
+    "leccion": "enviar-y-firmar-sin-errores",
+    "tipo": "caso",
+    "enunciado": "Jorge envía 800 euros desde su cartera a su plataforma. La pantalla de ingreso le muestra una dirección y un memo. Copia solo la dirección y envía. ¿Qué ocurre?",
     "opciones": [
-      "Un número de recuperadores de criptomonedas",
-      "El teléfono del soporte de un exchange",
-      "La Línea de Ayuda en Ciberseguridad de INCIBE, gratuita",
-      "El número de la CNMV para comprar"
+      "Vuelve solo a su cartera al cabo de unas horas",
+      "Se abona igual, porque el memo es un dato opcional",
+      "Llega a la plataforma y no se abona en su cuenta",
+      "Se queda sin confirmar hasta que añada el memo"
     ],
     "correcta": 2,
-    "explicacion": "Ofrece orientación gratuita sobre qué hacer y cómo protegerte."
+    "explicacion": "El envío se confirma y no vuelve. La plataforma lo recibe sin saber de quién es. Recuperarlo, si se puede, es un trámite con su soporte."
   },
   {
-    "clave": "sc-m5-14",
-    "leccion": "si-algo-sale-mal",
-    "enunciado": "Tras una estafa, alguien se ofrece a recuperar tu dinero si pagas por adelantado. ¿Qué es?",
+    "clave": "sc2-m5-11",
+    "leccion": "enviar-y-firmar-sin-errores",
+    "tipo": "aplicar",
+    "enunciado": "Marta retira 500 euros. La plataforma le ofrece tres redes, con comisiones de 0,50, 2 y 6 euros. Su cartera solo recibe por la de 6. ¿Cuál elige?",
     "opciones": [
-      "Un servicio oficial",
-      "Otra estafa, dirigida a quien ya ha perdido dinero",
-      "La policía",
-      "Una ayuda del exchange"
-    ],
-    "correcta": 1,
-    "explicacion": "Ningún organismo público te cobra por recuperar fondos."
-  },
-  {
-    "clave": "sc-m5-15",
-    "leccion": "si-algo-sale-mal",
-    "enunciado": "¿Qué pruebas conviene guardar tras un robo?",
-    "opciones": [
-      "Tu seed phrase, para dársela a la policía",
-      "Solo el saldo que tenías",
-      "Nada, porque no sirven",
-      "Capturas, direcciones, identificadores de las transacciones y mensajes"
+      "La de 0,50 euros: la moneda es la misma en todas",
+      "La de 2 euros, que equilibra precio y seguridad",
+      "Cualquiera, si antes compara bien la dirección",
+      "La de 6 euros, que es la que admite su cartera"
     ],
     "correcta": 3,
-    "explicacion": "Las pruebas permiten investigar y, a veces, congelar fondos en una plataforma."
+    "explicacion": "La red la decide el destino, no el precio. Ahorrar 5,50 euros puede dejar los 500 en un sitio donde su cartera no mira."
+  },
+  {
+    "clave": "sc2-m5-12",
+    "leccion": "enviar-y-firmar-sin-errores",
+    "tipo": "aplicar",
+    "enunciado": "Sara va a pasar 1.500 euros a una cartera nueva y manda antes 20 de prueba. ¿Cuándo envía los 1.480 restantes?",
+    "opciones": [
+      "Cuando ve los 20 euros dentro de la cartera de destino",
+      "Cuando la plataforma marca la prueba como enviada",
+      "A la vez que la prueba, en una segunda operación",
+      "Al día siguiente, llegue o no, para repartir el riesgo"
+    ],
+    "correcta": 0,
+    "explicacion": "La prueba vale cuando se ve en el destino: eso confirma la dirección y la red. Que la plataforma diga «enviado» solo significa que ha salido."
+  },
+  {
+    "clave": "sc2-m5-13",
+    "leccion": "enviar-y-firmar-sin-errores",
+    "tipo": "caso",
+    "enunciado": "Raúl le pasa a Diego su dirección por un chat para que le devuelva 200 euros en una stablecoin. ¿Qué hace Diego antes de usarla?",
+    "opciones": [
+      "Comprueba que el mensaje sale de la cuenta de Raúl",
+      "Le llama y le pide que se la lea por partes",
+      "Le pide que se la mande otra vez por el mismo chat",
+      "Mira que la dirección tenga el largo de costumbre"
+    ],
+    "correcta": 1,
+    "explicacion": "Un mensaje no es un origen fiable: la cuenta de Raúl puede estar en manos de otro. Se confirma por un segundo canal, y de paso se pregunta por la red."
+  },
+  {
+    "clave": "sc2-m5-14",
+    "leccion": "enviar-y-firmar-sin-errores",
+    "tipo": "aplicar",
+    "enunciado": "Nuria abre una aplicación solo para mirar un precio, y su cartera le pide firmar un permiso que ella no ha buscado. ¿Qué hace?",
+    "opciones": [
+      "Lo firma: una firma sin envío no mueve dinero",
+      "Lo firma si la aplicación tiene muchos usuarios",
+      "Lo rechaza y lo comprueba después con calma",
+      "Cierra la cartera y lo firma al volver a abrirla"
+    ],
+    "correcta": 2,
+    "explicacion": "Firmar es aprobar con tus claves una orden o un permiso, y un permiso puede dejar que otro mueva tus monedas. Rechazar no rompe nada."
+  },
+  {
+    "clave": "sc2-m5-15",
+    "leccion": "direcciones-envenenadas",
+    "tipo": "recordar",
+    "enunciado": "¿Qué hace el estafador en un envenenamiento de direcciones?",
+    "opciones": [
+      "Cambia una dirección guardada dentro de tu libreta",
+      "Te saca las palabras de la cartera con un enlace",
+      "Desvía tu envío antes de que llegue a confirmarse",
+      "Te manda unos céntimos desde una dirección gemela"
+    ],
+    "correcta": 3,
+    "explicacion": "No toca tu cartera ni tus claves. Solo consigue que su dirección, parecida a una que usas, salga en tu historial, y espera a que la copies."
+  },
+  {
+    "clave": "sc2-m5-16",
+    "leccion": "direcciones-envenenadas",
+    "tipo": "recordar",
+    "enunciado": "En el caso de mayo de 2024 que reconstruyó Chainalysis, con 68 millones de dólares, ¿en qué falló la víctima?",
+    "opciones": [
+      "Envió el grueso a una dirección distinta",
+      "No hizo ningún envío de prueba antes del grande",
+      "Eligió una red que su destino no podía recibir",
+      "Firmó un permiso sin haberlo leído entero"
+    ],
+    "correcta": 0,
+    "explicacion": "La prueba fue a la dirección buena y llegó. Minutos después, el envío grande fue a una dirección gemela. La prueba solo protege si el resto va a la misma dirección."
+  },
+  {
+    "clave": "sc2-m5-17",
+    "leccion": "direcciones-envenenadas",
+    "tipo": "caso",
+    "enunciado": "Elena encuentra en su historial un ingreso de valor cero desde una dirección que no conoce. ¿Qué hace con él?",
+    "opciones": [
+      "Lo devuelve, para que nadie se lo reclame luego",
+      "Guarda la dirección en la libreta por si se repite",
+      "Nada: ni copia esa dirección ni le envía nada",
+      "Cambia cuanto antes las palabras de su cartera"
+    ],
+    "correcta": 2,
+    "explicacion": "Es un cebo para que la dirección salga en su historial. Nadie ha entrado en su cartera: recibir un envío no da acceso a nada. Basta con no usar esa dirección."
+  },
+  {
+    "clave": "sc2-m5-18",
+    "leccion": "direcciones-envenenadas",
+    "tipo": "aplicar",
+    "enunciado": "¿Por qué la libreta de direcciones de tu cartera es un origen fiable y el historial no lo es?",
+    "opciones": [
+      "La libreta va cifrada y el historial es público",
+      "En el historial puede escribir cualquiera",
+      "El historial se borra solo y la libreta se conserva",
+      "La libreta comprueba la red de cada dirección"
+    ],
+    "correcta": 1,
+    "explicacion": "Cualquiera puede mandarte un céntimo y aparecer en tu historial. En la libreta solo está lo que guardaste tú, después de una prueba que llegó."
+  },
+  {
+    "clave": "sc2-m5-19",
+    "leccion": "direcciones-envenenadas",
+    "tipo": "aplicar",
+    "enunciado": "La cartera de Hugo muestra dos movimientos con la misma dirección abreviada: los mismos seis caracteres al principio y los mismos cuatro al final. ¿Qué puede concluir?",
+    "opciones": [
+      "Que son la misma: coincidir así por azar es imposible",
+      "Que la más reciente es la que está ahora en uso",
+      "Que una es la copia de seguridad de la otra",
+      "Nada todavía: tiene que comparar también el medio"
+    ],
+    "correcta": 3,
+    "explicacion": "Coincidir en los extremos no es azar: es lo que fabrica el estafador con un programa. Lo que no consigue igualar es el medio."
+  },
+  {
+    "clave": "sc2-m5-20",
+    "leccion": "direcciones-envenenadas",
+    "tipo": "caso",
+    "enunciado": "Marta tiene activada en su plataforma la lista de direcciones permitidas, con una sola: la de su cartera. Sin darse cuenta, pega en la retirada una dirección gemela copiada del historial. ¿Qué ocurre?",
+    "opciones": [
+      "No sale: esa dirección no está en la lista",
+      "Sale igual: la lista solo manda un aviso al correo",
+      "Sale, y la plataforma la anula cuando lo detecta",
+      "Sale hacia la gemela, con un día de retraso"
+    ],
+    "correcta": 0,
+    "explicacion": "Con la lista activada solo se retira a las direcciones que ella dio de alta. La gemela no es una de ellas. Y una vez confirmado, ningún envío se anula."
   }
 ]

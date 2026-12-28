@@ -1,0 +1,282 @@
+[
+  {
+    "clave": "df2-m1-01",
+    "leccion": "que-es-una-stablecoin",
+    "tipo": "recordar",
+    "enunciado": "¿Qué es un contrato inteligente?",
+    "opciones": [
+      "Un acuerdo firmado ante notario que se guarda en internet",
+      "Un documento con las condiciones que acepta el cliente",
+      "Una cuenta que un banco abre a nombre de una red",
+      "Un programa guardado en la blockchain que cumple sus reglas solo"
+    ],
+    "correcta": 3,
+    "explicacion": "No es un papel ni una cuenta: es código que se ejecuta cuando alguien lo usa. Con esos programas se crean los tokens y funcionan los protocolos."
+  },
+  {
+    "clave": "df2-m1-02",
+    "leccion": "que-es-una-stablecoin",
+    "tipo": "aplicar",
+    "enunciado": "Un emisor tiene 40.000 millones de dólares en deuda pública que rinde un 3 % anual. ¿Cuánto ingresa en un año, y quién se lo queda?",
+    "opciones": [
+      "1.200 millones, para quienes tienen el token",
+      "1.200 millones, para el emisor",
+      "120 millones, a medias entre el emisor y las plataformas",
+      "12.000 millones, para el emisor"
+    ],
+    "correcta": 1,
+    "explicacion": "40.000 × 0,03 = 1.200 millones. Son del emisor: tener una stablecoin corriente no paga nada, y en la Unión Europea está prohibido que él te pague intereses por ella."
+  },
+  {
+    "clave": "df2-m1-03",
+    "leccion": "que-es-una-stablecoin",
+    "tipo": "aplicar",
+    "enunciado": "Óscar tiene 6.000 dólares en una stablecoin y vive en euros. Un euro pasa de valer 1,00 dólares a valer 1,20. La stablecoin no se ha movido de un dólar. ¿Cuánto tiene ahora en euros?",
+    "opciones": [
+      "5.000 €",
+      "7.200 €",
+      "6.000 €",
+      "4.800 €"
+    ],
+    "correcta": 0,
+    "explicacion": "6.000 ÷ 1,20 = 5.000 €. Si has contestado 7.200, has multiplicado: cuando el euro vale más dólares, tus dólares valen menos euros."
+  },
+  {
+    "clave": "df2-m1-04",
+    "leccion": "que-es-una-stablecoin",
+    "tipo": "caso",
+    "enunciado": "Lidia tiene 9.000 € para emergencias en un banco español. Lee que un dólar digital «es lo mismo, pero más rápido» y piensa en pasarlos todos. ¿Qué cambia si lo hace?",
+    "opciones": [
+      "Nada importante, porque una stablecoin vale siempre un dólar",
+      "Gana los intereses de las reservas, que el banco no le daba",
+      "Deja de cubrirla el fondo de garantía y pasa a depender del dólar",
+      "Mantiene la garantía de depósitos, porque el emisor tiene el dinero en un banco"
+    ],
+    "correcta": 2,
+    "explicacion": "El fondo de garantía cubre depósitos en bancos, no tokens. Además, sus gastos son en euros y su ahorro quedaría en dólares. Que el emisor use un banco no la convierte a ella en cliente de ese banco."
+  },
+  {
+    "clave": "df2-m1-05",
+    "leccion": "que-es-una-stablecoin",
+    "tipo": "caso",
+    "enunciado": "A Hugo le ofrecen un 10 % por depositar un dólar digital. Pregunta quién lo paga y le responden: «La propia moneda, que es estable y rinde». ¿Qué debe concluir?",
+    "opciones": [
+      "Que cobrará menos, porque el emisor se queda una parte",
+      "Que es normal: las reservas dan intereses y se reparten",
+      "Que el 10 % está asegurado, al venir de una moneda estable",
+      "Que no le han contestado, y sin esa respuesta no sigue"
+    ],
+    "correcta": 3,
+    "explicacion": "Una stablecoin corriente no rinde nada. Si nadie sabe decir qué persona o qué actividad pone ese 10 %, falta el dato más importante. «Estable» habla del precio, no del rendimiento."
+  },
+  {
+    "clave": "df2-m1-06",
+    "leccion": "stablecoins-respaldadas-por-reservas",
+    "tipo": "recordar",
+    "enunciado": "¿Qué confirma una atestación de las reservas de un emisor?",
+    "opciones": [
+      "Que el emisor podrá atender todos los canjes del próximo año",
+      "Que las cifras eran correctas en una fecha concreta",
+      "Que un supervisor público ha dado permiso para emitir la moneda",
+      "Que las cuentas de toda la empresa se han revisado a fondo"
+    ],
+    "correcta": 1,
+    "explicacion": "Es la foto de un día, hecha por una firma externa. Revisar las cuentas enteras es una auditoría, y ninguna de las dos asegura el futuro."
+  },
+  {
+    "clave": "df2-m1-07",
+    "leccion": "stablecoins-respaldadas-por-reservas",
+    "tipo": "aplicar",
+    "enunciado": "Una stablecoin con reservas cotiza a 0,96. Una empresa que puede canjear compra 50.000 y los devuelve al emisor. Sin contar gastos, ¿cuánto gana?",
+    "opciones": [
+      "2.000 $",
+      "48.000 $",
+      "4.000 $",
+      "200 $"
+    ],
+    "correcta": 0,
+    "explicacion": "Paga 50.000 × 0,96 = 48.000 $ y recibe 50.000. Esa ganancia de 2.000 $ es la que la anima a comprar, y sus compras acercan el precio a un dólar."
+  },
+  {
+    "clave": "df2-m1-08",
+    "leccion": "stablecoins-respaldadas-por-reservas",
+    "tipo": "caso",
+    "enunciado": "Dos emisores tienen reservas que valen lo mismo que lo emitido. Uno guarda deuda pública a cuatro semanas; el otro, préstamos a empresas a tres años. En una semana, mucha gente pide el canje. ¿Cuál lo pasa peor?",
+    "opciones": [
+      "El de la deuda pública, porque el Estado tarda años en devolverla",
+      "Ninguno: si las reservas valen lo emitido, se puede pagar a todos",
+      "El de los préstamos, porque cuesta venderlos deprisa y sin rebaja",
+      "Los dos por igual, porque lo que cuenta es la cantidad total"
+    ],
+    "correcta": 2,
+    "explicacion": "No basta con que las reservas valgan: tienen que convertirse en dólares a tiempo. La deuda a pocas semanas se vende casi sin descuento; un préstamo a una empresa, no."
+  },
+  {
+    "clave": "df2-m1-09",
+    "leccion": "stablecoins-respaldadas-por-reservas",
+    "tipo": "caso",
+    "enunciado": "Nerea vive en Sevilla y tiene 1.500 USDC. No tiene prisa y quiere cobrar un dólar entero por cada uno, sin depender del precio del mercado. ¿Qué puede hacer?",
+    "opciones": [
+      "Esperar a tener 100.000, que es el mínimo que pide la ley europea",
+      "Pasarlos a USDT, que cualquiera puede canjear con su emisor",
+      "Nada: solo canjean las plataformas y las grandes empresas del sector",
+      "Pedir el canje al emisor europeo, con sus datos y una cuenta que acepte dólares"
+    ],
+    "correcta": 3,
+    "explicacion": "La ley europea da ese derecho a quien tiene la moneda, sin ser una gran empresa. Hay papeleo y unos días de espera. El mínimo de 100.000 dólares es de Tether, para USDT."
+  },
+  {
+    "clave": "df2-m1-10",
+    "leccion": "stablecoins-respaldadas-por-reservas",
+    "tipo": "aplicar",
+    "enunciado": "Tomás saca sus dólares digitales de una plataforma y los guarda en su propia wallet. ¿De qué riesgo se libra?",
+    "opciones": [
+      "De que el emisor bloquee su dirección por orden de un juez",
+      "De que la plataforma quiebre con su dinero dentro",
+      "De que las reservas del emisor no alcancen para todos los canjes",
+      "De que el dólar baje frente al euro"
+    ],
+    "correcta": 1,
+    "explicacion": "La autocustodia quita de en medio a la plataforma. El emisor sigue controlando el contrato de la moneda y sus reservas, y el cambio entre dólar y euro no depende de dónde la guardes."
+  },
+  {
+    "clave": "df2-m1-11",
+    "leccion": "stablecoins-cripto-y-algoritmicas",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué se exige una garantía mayor que lo emitido en una stablecoin respaldada por criptomonedas?",
+    "opciones": [
+      "Porque el precio de esa garantía puede bajar",
+      "Porque una parte de la garantía se la queda quien creó el contrato",
+      "Porque así la moneda puede valer más de un dólar cuando haga falta",
+      "Porque la ley europea obliga a guardar el doble de lo que se emite"
+    ],
+    "correcta": 0,
+    "explicacion": "Si la garantía valiera lo justo, la primera bajada dejaría la moneda sin respaldo. El margen da tiempo a vender la garantía antes de que falte."
+  },
+  {
+    "clave": "df2-m1-12",
+    "leccion": "stablecoins-cripto-y-algoritmicas",
+    "tipo": "aplicar",
+    "enunciado": "Un contrato exige un 160 % de garantía. Irene deja 4.000 $ en ether y crea 2.000 $ de stablecoin. ¿Cuánto puede bajar el ether hasta llegar al límite?",
+    "opciones": [
+      "Un 60 %",
+      "Un 40 %",
+      "Un 20 %",
+      "Un 50 %"
+    ],
+    "correcta": 2,
+    "explicacion": "El límite es 2.000 × 1,60 = 3.200 $. De 4.000 a 3.200 hay 800, un 20 %. Con un 50 % la garantía valdría 2.000, justo lo emitido: el contrato habría actuado mucho antes."
+  },
+  {
+    "clave": "df2-m1-13",
+    "leccion": "stablecoins-cripto-y-algoritmicas",
+    "tipo": "aplicar",
+    "enunciado": "Un protocolo tiene 50 millones depositados y paga un 18 % anual. Sus préstamos dejan 3 millones al año. ¿Cuánto tiene que salir de otro sitio cada año?",
+    "opciones": [
+      "9 millones",
+      "6 millones",
+      "3 millones",
+      "15 millones"
+    ],
+    "correcta": 1,
+    "explicacion": "El 18 % de 50 millones son 9. Si los préstamos dejan 3, faltan 6. Mientras alguien los ponga, se cobra; cuando se acabe, el 18 % desaparece."
+  },
+  {
+    "clave": "df2-m1-14",
+    "leccion": "stablecoins-cripto-y-algoritmicas",
+    "tipo": "caso",
+    "enunciado": "Una stablecoin está respaldada al 100 % por un token que emite su mismo equipo. Su web dice: «El respaldo vale hoy el triple que todas las monedas emitidas». ¿Qué pesa más al valorarla?",
+    "opciones": [
+      "Que el triple deja un margen mayor que el de las que usan ether",
+      "Que cualquiera pueda ver en la blockchain cuántos tokens hay guardados",
+      "Que el equipo podrá crear más tokens si el respaldo se queda corto",
+      "Que ese valor puede desaparecer a la vez que la confianza en el proyecto"
+    ],
+    "correcta": 3,
+    "explicacion": "El triple se mide con el precio de hoy, y ese precio depende de que la gente crea en el mismo proyecto. Crear más tokens empeora las cosas: es lo que pasó con LUNA."
+  },
+  {
+    "clave": "df2-m1-15",
+    "leccion": "stablecoins-cripto-y-algoritmicas",
+    "tipo": "recordar",
+    "enunciado": "¿Qué ocurrió con LUNA cuando mucha gente quiso salir de UST a la vez?",
+    "opciones": [
+      "Se creó cada vez más y su precio se hundió",
+      "Se dejó de crear y su precio subió por la escasez",
+      "Se cambió por dólares que el proyecto guardaba en varios bancos",
+      "Se repartió entre quienes tenían UST para compensar la pérdida"
+    ],
+    "correcta": 0,
+    "explicacion": "Cada UST se cambiaba por un dólar de LUNA recién creada. Cuanto menos valía LUNA, más había que crear, y más bajaba. A eso se le llama espiral."
+  },
+  {
+    "clave": "df2-m1-16",
+    "leccion": "cuando-se-pierde-la-paridad",
+    "tipo": "recordar",
+    "enunciado": "¿Por qué USDC llegó a venderse en 2023 por menos de lo que valía su respaldo en el peor caso?",
+    "opciones": [
+      "Porque el emisor bajó el precio a propósito",
+      "Porque se crearon millones de monedas falsas en unas horas",
+      "Porque era fin de semana y nadie podía canjear",
+      "Porque sus reservas estaban en criptomonedas que cayeron ese día"
+    ],
+    "correcta": 2,
+    "explicacion": "Con los bancos cerrados, quien solía comprar barato para canjear no podía hacerlo. Sin esas compras, el precio lo puso quien tenía más prisa. Lo de crear monedas sin respaldo le pasó a USR."
+  },
+  {
+    "clave": "df2-m1-17",
+    "leccion": "cuando-se-pierde-la-paridad",
+    "tipo": "aplicar",
+    "enunciado": "Un emisor tiene 20.000 millones en reservas, tantos como monedas. Un banco con 1.400 millones suyos cierra. En el peor caso, ¿cuánto queda detrás de cada moneda?",
+    "opciones": [
+      "86 céntimos",
+      "93 céntimos",
+      "97 céntimos",
+      "70 céntimos"
+    ],
+    "correcta": 1,
+    "explicacion": "1.400 ÷ 20.000 es un 7 %. Aunque no se recuperase nada, quedarían 93 céntimos. Tener ese número a mano ayuda a no vender por susto muy por debajo de él."
+  },
+  {
+    "clave": "df2-m1-18",
+    "leccion": "cuando-se-pierde-la-paridad",
+    "tipo": "aplicar",
+    "enunciado": "Hay 60 millones de una stablecoin, cada una con su dólar detrás. Por un fallo se crean otros 40 millones sin respaldo. ¿Cuánto toca a cada moneda?",
+    "opciones": [
+      "40 céntimos",
+      "66 céntimos",
+      "100 céntimos, porque el dinero guardado no ha cambiado",
+      "60 céntimos"
+    ],
+    "correcta": 3,
+    "explicacion": "Siguen los mismos 60 millones, pero ahora para 100 millones de monedas: 60 céntimos. Es un agujero. Que las reservas estén intactas no basta si hay más monedas que repartir."
+  },
+  {
+    "clave": "df2-m1-19",
+    "leccion": "cuando-se-pierde-la-paridad",
+    "tipo": "caso",
+    "enunciado": "Raquel vive en Bilbao. Su stablecoin, de un emisor autorizado en la UE, lleva un día a 0,95. El emisor ha publicado que el 3 % de sus reservas está bloqueado y el resto, en deuda pública. Ella no necesita el dinero este mes. ¿Qué opción encaja con esos datos?",
+    "opciones": [
+      "Pedir el canje al emisor y contar con que puede tardar",
+      "Vender hoy mismo, porque por debajo de 0,98 siempre se pierde todo",
+      "Comprar mucha más, porque en estos casos el precio vuelve a un dólar",
+      "Pasarla a una moneda que pague un interés alto para recuperar el 5 %"
+    ],
+    "correcta": 0,
+    "explicacion": "El peor caso conocido son 97 céntimos, más que los 95 del mercado, y ella puede esperar. No es seguro: el canje puede retrasarse y los datos son los que da el emisor. Por eso tampoco es motivo para comprar más."
+  },
+  {
+    "clave": "df2-m1-20",
+    "leccion": "cuando-se-pierde-la-paridad",
+    "tipo": "caso",
+    "enunciado": "Andrés tiene una stablecoin que cae a 0,90. Pasan 24 horas. El emisor solo ha escrito «todo está bien» y el respaldo es, sobre todo, un token de su propio proyecto. Su regla dice que en ese caso vende. Un foro le pide que aguante. ¿Qué hace?",
+    "opciones": [
+      "Aguanta hasta que el emisor publique una cifra y decide entonces",
+      "Aguanta, porque USDC también cayó por debajo de 0,90 y volvió",
+      "Vende, porque se da justo lo que dejó escrito",
+      "Vende la mitad y recompra más barato"
+    ],
+    "correcta": 2,
+    "explicacion": "La regla se escribió con calma para este momento. USDC volvió porque tenía reservas ajenas y una cifra conocida; aquí no hay ninguna de las dos cosas. Vender supone una pérdida, y aun así limita la que puede venir."
+  }
+]

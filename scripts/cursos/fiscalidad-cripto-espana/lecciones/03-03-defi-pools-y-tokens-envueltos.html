@@ -1,0 +1,150 @@
+<div class="prose-resumen">
+  <span class="prose-resumen-title">En esta lección</span>
+  <p>En DeFi, lo que un protocolo te paga tributa como el staking: base del ahorro, por su valor del día. Recibir un préstamo no es una ganancia, porque hay que devolverlo. Lo que nadie ha resuelto es si entrar en una pool o envolver un token ya cuenta como un cambio. Aquí aprendes a separar lo contestado de lo dudoso, y a calcularlo con una lectura prudente.</p>
+</div>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "repasa": "airdrops-y-recompensas",
+  "enunciado": "Valeria recibió un airdrop de 400 € y lo declaró. Al año siguiente vende esos tokens por 150 €. ¿Qué pasa con los 250 € que ha perdido?",
+  "opciones": [
+    "Van a la base del ahorro, y lo pagado por el airdrop no cambia",
+    "Se restan de la base general, porque allí declaró ella el airdrop",
+    "No cuentan, porque los tokens le salieron gratis",
+    "Corrigen el airdrop del año anterior, que pasa a ser de 150 €"
+  ],
+  "correcta": 0,
+  "explicacion": "La pérdida nace de una venta, así que va a la base del ahorro. El airdrop ya tributó en la general por 400 €, y ese dinero no vuelve."
+}
+</script></div>
+
+<h2>La tarde de Violeta</h2>
+
+<p>Violeta tiene 1 ETH, que compró por 1.800 € y hoy vale 2.500, y 2.500 USDC que le costaron 2.500 €. Para simplificar, aquí 1 USDC vale siempre 1 €. Una tarde los mete en una aplicación de <a href="/glosario/defi">DeFi</a>, que son servicios financieros sin una empresa en medio: todo lo hace un programa. Cobra comisiones, pide un préstamo y se lleva parte a otra red. No ha vendido nada.</p>
+
+<p>Nadie le mandará un resumen a final de año. Y la ley, que es de 2006, no nombra nada de esto. <strong>Lo primero es saber qué preguntas tienen respuesta y cuáles no.</strong></p>
+
+<h2>Lo que Hacienda ha contestado, y lo que no</h2>
+
+<p>La consulta que más dice es la V0648-24, de abril de 2024. Para leer la tabla necesitas cuatro palabras:</p>
+
+<ul>
+  <li>Una <a href="/glosario/liquidity-pool">pool</a> es un bote común de dos monedas. Otras personas cambian una por la otra y pagan una comisión a quienes pusieron el dinero.</li>
+  <li>Un <strong>optimizador</strong> es un programa que mueve tu depósito de un sitio a otro buscando el que más paga.</li>
+  <li>Un <a href="/glosario/token-envuelto">token envuelto</a> es una copia de una moneda, hecha para usarla en otra red y respaldada por la original.</li>
+  <li>El <a href="/glosario/colateral">colateral</a> es lo que dejas en garantía cuando pides prestado.</li>
+</ul>
+
+<table class="prose-table">
+  <thead>
+    <tr><th>Operación</th><th>¿Hay respuesta?</th><th>Qué se hace</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Lo que te paga una pool, un optimizador o tu colateral</td><td>Sí</td><td>Rendimiento, base del ahorro, valor del día</td></tr>
+    <tr><td>Un proyecto cambia tu token viejo por uno nuevo</td><td>Sí</td><td>Es una <a href="/glosario/permuta">permuta</a>, aunque no la pidieras</td></tr>
+    <tr><td>Entrar y salir de una pool</td><td>No</td><td>Lectura prudente: permuta</td></tr>
+    <tr><td>Envolver una moneda o pasarla a otra red por un <a href="/glosario/bridge">puente</a></td><td>No</td><td>Lectura prudente: permuta</td></tr>
+  </tbody>
+</table>
+
+<h2>¿Recibir un préstamo tributa?</h2>
+
+<p>No. Un préstamo no te hace más rico: entra dinero y, a la vez, nace una deuda por lo mismo. La DGT lo dijo en 2024 de un préstamo en euros entre particulares: que te lo concedan no es obtener renta (consulta V0357-24). Sobre recibir criptomonedas prestadas no se ha pronunciado, pero la razón es la misma, y así lo trata el curso.</p>
+
+<p>Lo que ocurre alrededor del préstamo sí importa:</p>
+
+<ul>
+  <li>Si tu garantía te da un rendimiento, tributa. Y los intereses que tú pagas no se restan de él.</li>
+  <li>Si cambias lo prestado por otra moneda, ese cambio es una permuta como cualquier otra.</li>
+  <li>Si el precio cae y el protocolo vende tu garantía para cobrarse, eso es una <a href="/glosario/liquidacion">liquidación</a>. No hay consulta. Lo prudente es calcularla como una venta tuya de ese día.</li>
+</ul>
+
+<div data-bloque="pregunta"><script type="application/json">
+{
+  "enunciado": "Lázaro deja 1 BTC en garantía y recibe 20.000 USDC prestados. Durante el año su garantía le rinde 300 € y paga 500 € de intereses por el préstamo. ¿Qué declara?",
+  "opciones": [
+    "Los 20.000 USDC recibidos, por su valor en euros de ese día",
+    "Nada, porque los intereses pagados superan a lo cobrado",
+    "Los 300 € de rendimiento, sin restar los 500 € de intereses",
+    "Una pérdida de 200 €, la diferencia entre lo pagado y lo cobrado"
+  ],
+  "correcta": 2,
+  "explicacion": "El préstamo no es una ganancia, porque se debe. Los 300 € son un rendimiento de la base del ahorro, y Hacienda ha contestado que los intereses pagados no se restan de ellos."
+}
+</script></div>
+
+<h2>La pool de Violeta, con números</h2>
+
+<p>Violeta aporta 1 ETH y 2.500 USDC. A cambio recibe un token que representa su parte del bote. ¿Ha cambiado una cosa por otra? La DGT dejó esa pregunta fuera de su respuesta. Pero en el staking líquido sí consideró permuta entregar una moneda y recibir el token que la representa. Por eso el curso calcula las pools así.</p>
+
+<ol class="prose-pasos">
+  <li><strong>Entra.</strong> Entrega 2.500 € en ether y 2.500 € en USDC. El ether le costó 1.800 €: ganancia de 700 €. En los USDC no gana ni pierde. Su token entra con un coste de 5.000 €.</li>
+  <li><strong>Cobra.</strong> Recibe 40 € en comisiones, que son un rendimiento de la base del ahorro.</li>
+  <li><strong>Sale.</strong> El ether ha subido a 3.600 €. Su parte del bote son 0,83 ETH y 3.000 USDC, que valen 6.000 €. Ganancia: 6.000 − 5.000 = 1.000 €.</li>
+</ol>
+
+<p>En total, 1.700 € de ganancia y 40 € de rendimiento. Si hubiera guardado las monedas sin aportarlas, tendría 3.600 + 2.500 = 6.100 €. Esos 100 € de diferencia son la <a href="/glosario/perdida-impermanente">pérdida impermanente</a>: lo que dejas de ganar porque la pool va vendiendo la moneda que sube.</p>
+
+<p><strong>La pérdida impermanente no se declara aparte.</strong> Ya está dentro de la cuenta, porque Violeta sale con 6.000 € y no con 6.100. Hacienda no la ha mencionado nunca.</p>
+
+<h2>Y si no lo tratas como permuta</h2>
+
+<div class="prose-vs">
+  <div class="prose-vs-lado prose-vs-lado--a">
+    <p class="prose-vs-title">Lectura prudente</p>
+    <p class="prose-vs-sub">Entrar y salir son cambios</p>
+    <ul>
+      <li>700 € el año que entra</li>
+      <li>1.000 € el año que sale</li>
+      <li data-tono="favor">Difícil que Hacienda te reclame después</li>
+    </ul>
+  </div>
+  <div class="prose-vs-lado prose-vs-lado--b">
+    <p class="prose-vs-title">La otra lectura</p>
+    <p class="prose-vs-sub">Solo cuenta lo que pasa al salir</p>
+    <ul>
+      <li>0 € el año que entra</li>
+      <li>1.700 € cuando sale</li>
+      <li data-tono="contra">Si no la aceptan, debes lo del primer año</li>
+    </ul>
+  </div>
+</div>
+
+<p>El total es el mismo. Cambia el año, y con él lo que pagas en cada uno. Las dos se pueden defender, porque nadie lo ha resuelto. Lo que no se sostiene es mezclarlas.</p>
+
+<div class="prose-callout prose-callout--warning">
+  <div class="prose-callout-body"><strong>El error habitual:</strong> elegir en cada operación la lectura que conviene. Si Violeta no declara la entrada, pero al salir pone un coste de 5.000 €, hace desaparecer 700 € de ganancia: 133 € de impuesto al 19 %. Escribe qué lectura sigues y aplícala igual al entrar, al salir y todos los años. Con cantidades importantes, consulta a un asesor antes de depositar.</div>
+</div>
+
+<div class="prose-ejercicio">
+<h2>Ejercicio: la pool, si el ether cae</h2>
+<p><strong>Tiempo:</strong> 10 minutos. <strong>Necesitas:</strong> tu hoja de cálculo. Se hace con los datos de Violeta, uses DeFi o no.</p>
+<ol class="prose-pasos">
+  <li><strong>La entrada no cambia:</strong> 1 ETH que costó 1.800 € y vale 2.500, más 2.500 USDC.</li>
+  <li><strong>Cambia la salida.</strong> El ether ha bajado a 1.600 €. Su parte del bote son 1,25 ETH y 2.000 USDC.</li>
+  <li><strong>Calcula tres cosas:</strong> cuánto vale lo que retira, el resultado de salir y el resultado total.</li>
+  <li><strong>Compara</strong> con lo que tendría si no hubiera entrado: 1 ETH y 2.500 USDC.</li>
+</ol>
+<p><strong>Lo que te llevas:</strong> el método para cualquier pool. Está bien si retira 4.000 €, pierde 1.000 al salir y el total es una pérdida de 300 €. Fuera de la pool tendría 4.100 €.</p>
+</div>
+
+<div data-bloque="clasificar"><script type="application/json">
+{
+  "titulo": "¿Contestado o sin resolver?",
+  "instrucciones": "Separa lo que Hacienda ha respondido de lo que obliga a elegir una lectura y apuntarla.",
+  "grupos": [
+    { "id": "si", "nombre": "Contestado" },
+    { "id": "no", "nombre": "Sin resolver" }
+  ],
+  "elementos": [
+    { "texto": "Cobrar las comisiones que genera una pool", "grupo": "si", "explicacion": "Rendimiento de la base del ahorro, por su valor del día." },
+    { "texto": "Convertir bitcoin en bitcoin envuelto", "grupo": "no", "explicacion": "Hacienda describió estos tokens, pero no dijo si envolver es un cambio. Lo prudente es tratarlo como permuta." },
+    { "texto": "Cambiar el token viejo de un proyecto por el nuevo", "grupo": "si", "explicacion": "Es una permuta, aunque la decisión no fuera tuya." },
+    { "texto": "Perder la garantía porque el protocolo la vende", "grupo": "no", "explicacion": "Ninguna consulta la trata. Lo prudente es calcularla como una venta de ese día." }
+  ]
+}
+</script></div>
+
+<div class="prose-callout prose-callout--tip">
+  <div class="prose-callout-body"><strong>Quédate con esto:</strong> lo que cobras de un protocolo es un rendimiento de la base del ahorro, y un préstamo recibido no es una ganancia. Entrar en una pool o envolver un token no está resuelto: el curso lo calcula como un cambio. Elige una lectura, escríbela con su fecha y no la cambies a mitad de camino.</div>
+</div>
