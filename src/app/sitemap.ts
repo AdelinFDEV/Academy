@@ -84,6 +84,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const guideEntries: MetadataRoute.Sitemap = (await guiasVisibles()).map((guide) => ({
     url: `${SITE_URL}/guias/${guide.slug}`,
+    lastModified: guide.revisadaEl,
     changeFrequency: "monthly",
     priority: 0.8,
   }));

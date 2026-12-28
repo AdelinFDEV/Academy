@@ -286,6 +286,7 @@ function checkGuiasCapturas() {
 const MIN_PREGUNTAS = 5;
 const MIN_BUSQUEDAS = 8;
 const BUSQUEDAS_DESDE = "2026-12-29";
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 function checkGuiasBusquedas() {
   const fuente = readFileSync(join("src", "lib", "guides.ts"), "utf8");
   const listas = JSON.parse(readFileSync(join("scripts", "busquedas-guias.json"), "utf8"));
@@ -297,6 +298,11 @@ function checkGuiasBusquedas() {
     let src = "";
     try { src = readFileSync(join("src", "app", "guias", slug, "page.tsx"), "utf8"); } catch { continue; }
     total++;
+    const vista = src.match(/Revisada el <strong>\s*(\d+) de (\p{L}+) de (\d{4})/u);
+    const enPagina = vista && `${vista[3]}-${String(MESES.indexOf(vista[2]) + 1).padStart(2, "0")}-${vista[1].padStart(2, "0")}`;
+    const enMapa = trozo.match(/\n    revisadaEl: "([^"]*)"/)?.[1];
+    if (!enPagina || enPagina !== enMapa) faltas.push(`${slug}: la página dice «Revisada el» ${enPagina ?? "(nada)"} y guides.ts, revisadaEl ${enMapa ?? "(nada)"}`);
+
     const bloque = src.match(/titulo="Preguntas frecuentes[^"]*"[\s\S]*?<\/GuiaSeccion>/)?.[0] ?? "";
     const preguntas = [...bloque.matchAll(/<h3[^>]*>\s*([\s\S]*?)\s*<\/h3>/g)].map((m) => m[1]);
     if (preguntas.length < MIN_PREGUNTAS) faltas.push(`${slug}: ${preguntas.length} pregunta(s) frecuente(s), mínimo ${MIN_PREGUNTAS}`);
@@ -321,7 +327,7 @@ function checkGuiasBusquedas() {
   faltas.forEach((f) => console.log(`    ${DIM}· ${f}${OFF}`));
   problems.push([
     "búsquedas",
-    `Toda guía lleva ${MIN_PREGUNTAS} preguntas frecuentes como mínimo y su lista de búsquedas reales (npm run busquedas -- "tema") en scripts/busquedas-guias.json, con dónde se contesta cada una. AUDITORIA-SEO.md, Fase 1.`,
+    `Toda guía lleva ${MIN_PREGUNTAS} preguntas frecuentes como mínimo y su lista de búsquedas reales (npm run busquedas -- "tema") en scripts/busquedas-guias.json, con dónde se contesta cada una. AUDITORIA-SEO.md, Fase 1. Y su fecha «Revisada el» es la misma que revisadaEl en guides.ts, que va al sitemap.`,
   ]);
 }
 

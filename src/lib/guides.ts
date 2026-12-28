@@ -21,6 +21,13 @@ export interface GuideMeta {
    * «Qué es X», y solo lo que la guía cuenta. Sin él, sale `description`.
    */
   gancho?: string;
+  /**
+   * Día de la última revisión («AAAA-MM-DD»), el mismo que enseña la página en
+   * «Revisada el …». Va al sitemap: así Google sabe qué guías tiene que volver
+   * a leer. Se cambia solo si cambia el contenido; `npm run check` vigila que
+   * coincida con la página.
+   */
+  revisadaEl: string;
   difficulty: "básico" | "intermedio" | "avanzado";
   sections: number;
   badge: string;
@@ -61,6 +68,7 @@ export interface GuideMeta {
 export const GUIDES: GuideMeta[] = [
   {
     slug: "que-es-la-blockchain",
+    revisadaEl: "2026-12-28",
     title: "Qué es la blockchain y cómo funciona, fácil",
     shortTitle: "Blockchain",
     description: "Qué es la blockchain, en palabras sencillas: cómo funciona paso a paso, para qué sirve, tipos, ejemplos reales, ventajas, desventajas y si se puede hackear.",
@@ -77,6 +85,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "worldcoin",
+    revisadaEl: "2026-12-28",
     title: "Qué es Worldcoin (World) y qué pasa en España",
     shortTitle: "Worldcoin",
     description: "Qué es Worldcoin, hoy World: qué hace con tu iris, si ha vuelto a España, por qué ya no paga a gente nueva y cómo retirar tu dinero o borrar tus datos.",
@@ -94,6 +103,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "render",
+    revisadaEl: "2026-12-28",
     title: "Qué es Render (RENDER) y cuánto paga tu GPU",
     shortTitle: "Render",
     description: "Qué es Render en cripto y para qué sirve, cuánto se gana al poner tu GPU, cómo pasar de RNDR a RENDER, cuántos se queman de verdad y qué riesgos tiene.",
@@ -111,6 +121,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "hyperliquid",
+    revisadaEl: "2026-12-28",
     title: "Qué es Hyperliquid: ¿es seguro y legal?",
     shortTitle: "Hyperliquid",
     description: "Qué es Hyperliquid y cómo funciona: comisiones, cómo se deposita y se retira, si se puede usar en España, qué hace el token HYPE y qué riesgos tiene.",
@@ -128,6 +139,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "xrp",
+    revisadaEl: "2026-12-28",
     title: "Qué es XRP y en qué se diferencia de Ripple",
     shortTitle: "XRP y Ripple",
     description: "Qué es XRP, para qué sirve y por qué no es lo mismo que Ripple: cuántos XRP guarda la empresa, por qué baja, cómo acabó el juicio y cómo se compra en España.",
@@ -145,6 +157,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "fiscalidad-cripto-espana",
+    revisadaEl: "2026-12-28",
     title: "Cómo declarar criptomonedas en España",
     shortTitle: "Fiscalidad cripto",
     description: "Cuándo se declaran las criptomonedas, desde cuánto, cómo se calcula la ganancia, en qué casillas de la Renta van, cuánto se paga y cuándo toca el modelo 721. Con tres calculadoras.",
@@ -163,6 +176,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "como-hacer-un-diario-de-trading",
+    revisadaEl: "2026-12-28",
     title: "Cómo hacer un diario de trading, paso a paso",
     shortTitle: "Diario de trading",
     description: "Cómo hacer un diario de trading: qué apuntar en cada operación, qué cifras mirar, cómo montarlo en Excel o Notion con sus fórmulas y cómo revisarlo.",
@@ -179,6 +193,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "ethereum",
+    revisadaEl: "2026-12-28",
     title: "Qué es Ethereum: cómo funciona y qué cuesta",
     shortTitle: "Ethereum",
     description: "Qué es Ethereum y cómo funciona, sin jerga: contratos inteligentes, el gas con una calculadora, el staking, las capas 2 y los errores que más dinero cuestan.",
@@ -196,6 +211,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "solana",
+    revisadaEl: "2026-12-28",
     title: "Qué es Solana: velocidad, caídas y riesgos",
     shortTitle: "Solana",
     description: "Qué es Solana y por qué es tan rápida: sus bloques, lo que cuesta una transacción, las seis caídas de la red con fecha y causa, el staking de SOL y sus riesgos.",
@@ -213,6 +229,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "cardano",
+    revisadaEl: "2026-12-03",
     title: "Qué es Cardano (ADA) y cuánto rinde su staking",
     shortTitle: "Cardano",
     description: "Cardano y ADA explicados con las preguntas que se hace la gente: por qué avanza despacio, cuánto rinde de verdad el staking con calculadora, cómo delegar y elegir pool, qué paga a Hacienda y qué se le critica.",
@@ -230,6 +247,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "computacion-cuantica-bitcoin",
+    revisadaEl: "2026-12-06",
     title: "Computación cuántica y Bitcoin: ¿puede romper su criptografía?",
     shortTitle: "Cuántica y Bitcoin",
     description: "Qué puede romper un ordenador cuántico en Bitcoin y qué no: el aviso de la NSA de diciembre de 2026 separando hecho de rumor, qué direcciones están expuestas, las fechas de cada red y qué hacer tú.",
@@ -247,6 +265,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "chainlink",
+    revisadaEl: "2026-12-06",
     title: "Qué es Chainlink (LINK) y para qué sirve",
     shortTitle: "Chainlink",
     description: "Chainlink explicado con un solo ejemplo y datos reales de la red: cómo llega un precio a una blockchain, un simulador para engañarla, LINK, su staking leído en los contratos, Hacienda y riesgos.",
@@ -264,6 +283,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "criptomonedas-poscuanticas",
+    revisadaEl: "2026-12-08",
     title: "Criptomonedas poscuánticas: las 5 de verdad",
     shortTitle: "Poscuánticas",
     description: "De 14 criptomonedas que se dicen resistentes a la computación cuántica, solo 5 firman así desde su primer bloque: Quantus, QRL, Abelian, Mochimo y Cellframe. Qué hace cada una, si se usa y cuánto pesa tu compra.",
@@ -281,6 +301,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "zcash",
+    revisadaEl: "2026-12-08",
     title: "Qué es Zcash (ZEC): cómo funciona y si es legal",
     shortTitle: "Zcash",
     description: "Zcash con datos de la red: qué ve un tercero en cada tipo de pago, cuánto ZEC está blindado de verdad, el fallo de Orchard de 2026, cómo usarlo paso a paso, si es legal en España y qué paga a Hacienda.",
@@ -299,6 +320,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "monero",
+    revisadaEl: "2026-12-08",
     title: "Qué es Monero (XMR): si es legal y rastreable",
     shortTitle: "Monero",
     description: "Monero con datos de la red: qué ve un observador en Bitcoin y qué ve en Monero, los casos reales de rastreo, por qué ya no se vende en plataformas europeas, cómo se consigue hoy desde España y qué pide Hacienda.",
@@ -317,6 +339,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "litecoin",
+    revisadaEl: "2026-12-16",
     title: "Qué es Litecoin (LTC) y cuánto tarda un pago",
     shortTitle: "Litecoin",
     description: "Litecoin medido: cuánto se espera de verdad en Coinbase, Bitvavo y Kraken, por qué sus mineros viven de Dogecoin, el próximo halving, el fallo de MWEB de 2026 y qué pide Hacienda.",
@@ -334,6 +357,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "tron",
+    revisadaEl: "2026-12-19",
     title: "Qué es TRON (TRX) y por qué mueve el USDT",
     shortTitle: "TRON",
     description: "TRON contada desde un envío de 500 USDT: el recibo medido en envíos reales con calculadora, por qué TRX ya no es deflacionario, quién controla la red y por qué el USDT se puede congelar.",
@@ -351,6 +375,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "near",
+    revisadaEl: "2026-12-19",
     title: "Qué es NEAR Protocol: cómo funciona y qué rinde",
     shortTitle: "NEAR Protocol",
     description: "Qué es NEAR Protocol, sin jerga: cuentas con nombre, sharding, el NEAR que bloquea guardar datos (con calculadora) y lo que rinde el staking de verdad.",
@@ -368,6 +393,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "uniswap",
+    revisadaEl: "2026-12-19",
     title: "Qué es Uniswap (UNI) y cómo funciona por dentro",
     shortTitle: "Uniswap",
     description: "Qué es Uniswap y cómo fija el precio: la fórmula x·y=k con números, una calculadora de pérdida impermanente, el token UNI y su quema, y lo que dice Hacienda.",
@@ -385,6 +411,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "canton",
+    revisadaEl: "2026-12-20",
     title: "Qué es Canton Network (CC) y cómo funciona",
     shortTitle: "Canton Network",
     description: "Qué es Canton Network: la red de bancos donde cada parte solo ve sus contratos, cómo se emite Canton Coin (CC) sin preventa y qué puedes hacer desde España.",
@@ -402,6 +429,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "stellar",
+    revisadaEl: "2026-12-19",
     title: "Qué es Stellar (XLM) y en qué difiere de XRP",
     shortTitle: "Stellar",
     description: "Stellar de lo práctico a lo teórico: la reserva mínima con calculadora, el memo, cuántos XLM guarda la fundación, sus 5.000 millones en fondos tokenizados y sus diferencias con XRP.",
@@ -419,6 +447,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "sui",
+    revisadaEl: "2026-12-20",
     title: "Qué es Sui (SUI): cómo funciona y sus riesgos",
     shortTitle: "Sui",
     description: "Qué es Sui, la criptomoneda SUI: objetos en vez de cuentas, comisiones que te devuelven (con calculadora), zkLogin, el hackeo de Cetus y sus desbloqueos.",
@@ -436,6 +465,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "toncoin",
+    revisadaEl: "2026-12-20",
     title: "Qué es Toncoin (ahora Gram), la red de Telegram",
     shortTitle: "Toncoin (Gram)",
     description: "Qué es Toncoin y por qué ahora se llama Gram: qué hacer si tenías TON, su relación con Telegram, cuánto da el staking, sus riesgos y cómo tributa en España.",
@@ -453,6 +483,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "rain",
+    revisadaEl: "2026-12-20",
     title: "Qué es Rain crypto (RAIN) y qué riesgos tiene",
     shortTitle: "Rain",
     description: "Qué es Rain crypto (RAIN): el protocolo de mercados de predicción en Arbitrum, quién está detrás, sus cifras reales y si puedes usarlo legalmente desde España.",
@@ -470,6 +501,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "aave",
+    revisadaEl: "2026-12-20",
     title: "Qué es Aave (AAVE) y cómo funciona un préstamo",
     shortTitle: "Aave",
     description: "Qué es Aave y cómo presta sin banco: un préstamo en euros, a qué precio te liquidan con calculadora, los préstamos flash, GHO, el token AAVE y Hacienda.",
@@ -487,6 +519,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "hedera",
+    revisadaEl: "2026-12-20",
     title: "Qué es Hedera (HBAR) y cómo funciona hashgraph",
     shortTitle: "Hedera",
     description: "Qué es Hedera (HBAR): por qué no es una blockchain, quién la gobierna, cuánto cuesta cada operación con calculadora, el staking sin bloqueo y qué pide Hacienda.",
@@ -504,6 +537,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "quant",
+    revisadaEl: "2026-12-20",
     title: "Qué es Quant (QNT) y para qué sirve su token",
     shortTitle: "Quant",
     description: "Qué es Quant (QNT): el software Overledger, qué bancos lo usan de verdad y si eso mueve el token. Con simulador de licencias, riesgos y cómo tributa en España.",
@@ -521,6 +555,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "bnb",
+    revisadaEl: "2026-12-19",
     title: "Qué es BNB y para qué sirve sin Binance",
     shortTitle: "BNB",
     description: "BNB con datos de su propia red: la fórmula de la quema con calculadora, de dónde sale el 1,6 % del staking, qué hacer antes de que Binance cierre en España y qué pide Hacienda.",
@@ -538,6 +573,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "bitcoin-cash",
+    revisadaEl: "2026-12-19",
     title: "Qué es Bitcoin Cash (BCH) y por qué se separó",
     shortTitle: "Bitcoin Cash",
     description: "Qué es Bitcoin Cash, por qué se separó de Bitcoin en 2017, cuánto BCH te tocó, cuánto se usan de verdad sus bloques y cómo tributa en España.",
@@ -555,6 +591,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "avalanche",
+    revisadaEl: "2026-12-19",
     title: "Qué es Avalanche (AVAX): cadenas, L1 y staking",
     shortTitle: "Avalanche",
     description: "Qué es Avalanche (AVAX), la red de tres cadenas compatible con Ethereum: cómo funciona, sus L1, lo que rinde el staking (con calculadora) y qué pide Hacienda.",
@@ -572,6 +609,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "bittensor",
+    revisadaEl: "2026-12-20",
     title: "Qué es Bittensor (TAO) y quién cobra la emisión",
     shortTitle: "Bittensor",
     description: "Qué es Bittensor y cómo paga en TAO por aportar IA: subredes, mineros, dTAO y halvings, con calculadora del reparto diario y lo que pide Hacienda del staking.",
@@ -589,6 +627,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "ethena",
+    revisadaEl: "2026-12-20",
     title: "Qué es Ethena (ENA) y cómo funciona USDe",
     shortTitle: "Ethena",
     description: "Qué es Ethena y cómo sostiene USDe su dólar: la cobertura con números, de dónde sale el rendimiento, qué pasó en 2025 y si puedes usarlo desde España.",
@@ -606,6 +645,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "bitcoin",
+    revisadaEl: "2026-12-27",
     title: "Qué es Bitcoin y cómo funciona, sin tecnicismos",
     shortTitle: "Bitcoin",
     description: "Qué es Bitcoin, explicado desde cero: quién lo creó, cómo se envía, por qué solo habrá 21 millones, cuánto ha llegado a caer y qué pide Hacienda en España.",
@@ -623,6 +663,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "lighter",
+    revisadaEl: "2026-12-27",
     title: "Qué es Lighter (LIT): perpetuos sin comisión",
     shortTitle: "Lighter",
     description: "Qué es Lighter y para qué sirve LIT, su token: cómo funciona, lo que cuesta de verdad operar sin comisión, quién controla el contrato y el gran desbloqueo.",
@@ -640,6 +681,7 @@ export const GUIDES: GuideMeta[] = [
   },
   {
     slug: "dogecoin",
+    revisadaEl: "2026-12-27",
     title: "Qué es Dogecoin (DOGE) y cuánto se crea al año",
     shortTitle: "Dogecoin",
     description: "Qué es Dogecoin (DOGE), quién lo creó y cómo funciona: cuántas monedas nuevas salen cada año, quién lo mina, qué haría falta para 1 euro y qué pide Hacienda.",
@@ -708,6 +750,7 @@ export interface GuiaBorrador extends GuideMeta {
 export const BORRADORES: GuiaBorrador[] = [
   {
     slug: "kaspa",
+    revisadaEl: "2026-12-27",
     title: "Qué es Kaspa (KAS) y quién paga a sus mineros",
     shortTitle: "Kaspa",
     description: "Qué es Kaspa (KAS): cómo saca diez bloques por segundo con minería, cuánto queda por emitir, quién la mina, el fallo de Ledger y cómo comprarla en España.",
@@ -726,6 +769,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "venice",
+    revisadaEl: "2026-12-27",
     title: "Qué es Venice AI (VVV): privacidad y precios",
     shortTitle: "Venice",
     description: "Qué es Venice AI, el chat que promete no guardar tus conversaciones: qué se puede comprobar, cuánto cuesta y qué te da bloquear su token VVV, con calculadora.",
@@ -744,6 +788,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "vechain",
+    revisadaEl: "2026-12-27",
     title: "Qué es VeChain (VET): usos, staking y riesgos",
     shortTitle: "VeChain",
     description: "Qué es VeChain (VET), quién la usa hoy de verdad, qué queda de Walmart, BMW y la UFC, y cuánto VTHO da el staking, en euros y con calculadora.",
@@ -762,6 +807,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "cosmos",
+    revisadaEl: "2026-12-27",
     title: "Qué es Cosmos (ATOM): staking, IBC y riesgos",
     shortTitle: "Cosmos",
     description: "Qué es Cosmos (ATOM) y por qué la red no es la moneda: cuánto queda del staking al descontar la inflación, qué cambia en ATOM y qué cadenas se han ido.",
@@ -780,6 +826,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "pump-fun",
+    revisadaEl: "2026-12-27",
     title: "Qué es Pump.fun y dónde se pierde el dinero",
     shortTitle: "Pump.fun",
     description: "Qué es Pump.fun, la web que crea memecoins en Solana: cómo funciona su curva, qué comisiones cobra, cuántas monedas sobreviven y qué es PUMP. Con simulador.",
@@ -798,6 +845,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "starknet",
+    revisadaEl: "2026-12-27",
     title: "Qué es Starknet (STRK) y cómo funciona",
     shortTitle: "Starknet",
     description: "Qué es Starknet, la capa 2 de Ethereum que demuestra sus cuentas con matemáticas: quién la controla, qué da el staking de STRK y su plan de ser capa 1.",
@@ -816,6 +864,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "ondo",
+    revisadaEl: "2026-12-27",
     title: "Qué es Ondo (ONDO) y qué compras en realidad",
     shortTitle: "Ondo",
     description: "Qué es Ondo Finance y qué te da su token ONDO: ni bonos ni acciones. Qué es cada producto, quién puede comprarlo en España y qué se libera en enero de 2027.",
@@ -834,6 +883,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "layerzero",
+    revisadaEl: "2026-12-27",
     title: "Qué es LayerZero (ZRO): mensajes entre redes",
     shortTitle: "LayerZero",
     description: "Qué es LayerZero (ZRO), el sistema que lleva mensajes entre blockchains: quién los verifica, qué falló en el robo de KelpDAO y qué desbloqueos quedan.",
@@ -852,6 +902,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "injective",
+    revisadaEl: "2026-12-27",
     title: "Qué es Injective (INJ): quema, staking y riesgos",
     shortTitle: "Injective",
     description: "Qué es Injective y para qué sirve INJ: cuántas monedas se crean y se queman de verdad, qué son sus acciones tokenizadas, qué paga el staking y sus riesgos.",
@@ -870,6 +921,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "just",
+    revisadaEl: "2026-12-27",
     title: "Qué es JUST (JST) y quién paga su quema",
     shortTitle: "JUST",
     description: "Qué es JUST (JST), el token que gobierna JustLend en TRON: para qué sirve, quién decide las votaciones, con qué dinero se quema y cómo se compra en España.",
@@ -888,6 +940,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "pearl",
+    revisadaEl: "2026-12-27",
     title: "Qué es Pearl crypto (PEARL) y quién la usa",
     shortTitle: "Pearl",
     description: "Qué es Pearl crypto (PEARL), la moneda que se mina con cálculos de IA: cuánto trabajo sirve a alguien, cuántas monedas nacen al día y si compensa minarla.",
@@ -906,6 +959,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "polygon",
+    revisadaEl: "2026-12-27",
     title: "Qué es Polygon (POL) y qué hacer con tus MATIC",
     shortTitle: "Polygon",
     description: "Qué es Polygon (POL), la red que antes usaba MATIC: por qué no es una capa 2, qué hacer si aún guardas MATIC, lo que rinde el staking y sus riesgos.",
@@ -924,6 +978,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "polkadot",
+    revisadaEl: "2026-12-27",
     title: "Qué es Polkadot (DOT): staking, tope y uso real",
     shortTitle: "Polkadot",
     description: "Qué es Polkadot (DOT) y cómo funciona hoy: el tope de 2.100 millones, el staking que se retira en 2 días, cuánto rinde de verdad y qué cadenas se han ido.",
@@ -942,6 +997,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "pancakeswap",
+    revisadaEl: "2026-12-27",
     title: "Qué es PancakeSwap (CAKE) y cómo funciona",
     shortTitle: "PancakeSwap",
     description: "Qué es PancakeSwap, hoy llamado Pancake: comisiones de cada cambio, para qué sirve CAKE, quién decide y cuánto dejó un año real aportando liquidez.",
@@ -960,6 +1016,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "jupiter",
+    revisadaEl: "2026-12-27",
     title: "Qué es Jupiter en Solana (JUP) y cómo funciona",
     shortTitle: "Jupiter",
     description: "Qué es Jupiter en Solana y para qué sirve JUP: cómo reparte tu orden entre fondos, cuánto cobra, quién guarda los tokens y una calculadora con precios reales.",
@@ -978,6 +1035,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "xdc",
+    revisadaEl: "2026-12-27",
     title: "XDC Network: qué es, uso real y moneda XDC",
     shortTitle: "XDC Network",
     description: "Qué es XDC Network, cuánto se usa de verdad, qué hay de cierto en lo de ISO 20022 y Ripple, y cuánto rinde un masternode de 10 millones de XDC en euros.",
@@ -996,6 +1054,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "midnight",
+    revisadaEl: "2026-12-27",
     title: "Qué es Midnight (NIGHT), red hermana de Cardano",
     shortTitle: "Midnight",
     description: "Qué es Midnight (NIGHT), la red hermana de Cardano que demuestra datos sin enseñarlos: para qué sirven NIGHT y DUST, quién la controla hoy y sus riesgos.",
@@ -1014,6 +1073,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "sky",
+    revisadaEl: "2026-12-27",
     title: "Qué es Sky (SKY), antes Maker: MKR, DAI y USDS",
     shortTitle: "Sky",
     description: "Qué es Sky, el antiguo MakerDAO: qué hacer si tienes MKR y cuánto pierdes por esperar, qué respalda USDS y DAI, de dónde sale el rendimiento y sus riesgos.",
@@ -1032,6 +1092,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "shiba-inu",
+    revisadaEl: "2026-12-27",
     title: "Qué es Shiba Inu Coin (SHIB) y cuánto se quema",
     shortTitle: "Shiba Inu",
     description: "Qué es Shiba Inu Coin (SHIB), quién lo creó y para qué sirve: cuánto se quema de verdad, qué pasó con Shibarium y qué haría falta para llegar a 1 céntimo.",
@@ -1050,6 +1111,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "pepe",
+    revisadaEl: "2026-12-27",
     title: "Qué es Pepe coin (PEPE) y qué dice su contrato",
     shortTitle: "Pepe",
     description: "Qué es Pepe coin (PEPE), cómo distinguirla de las copias, qué pasó con los 16 billones de tokens de 2023 y cuánto cobrarías de verdad al vender.",
@@ -1068,6 +1130,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "arbitrum",
+    revisadaEl: "2026-12-27",
     title: "Qué es Arbitrum (ARB) y cómo usar su red",
     shortTitle: "Arbitrum",
     description: "Qué es Arbitrum, la capa 2 de Ethereum: para qué sirve ARB, quién puede congelar fondos y cómo entrar y salir, con los siete días del puente oficial.",
@@ -1086,6 +1149,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "pi-network",
+    revisadaEl: "2026-12-27",
     title: "Qué es Pi Network y cuánto valen tus Pi en euros",
     shortTitle: "Pi Network",
     description: "Qué es Pi Network, qué parte de tu saldo se puede vender y cuánto vale en euros, con calculadora. Cómo migrar, dónde venderlo desde España y qué riesgos tiene.",
@@ -1104,6 +1168,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "internet-computer",
+    revisadaEl: "2026-12-27",
     title: "Qué es Internet Computer (ICP) y cómo funciona",
     shortTitle: "Internet Computer",
     description: "Qué es Internet Computer (ICP), la red que aloja aplicaciones enteras: quién pone las máquinas, qué pagan sus neuronas en 2026 y por qué cayó un 99 %.",
@@ -1122,6 +1187,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "ethereum-classic",
+    revisadaEl: "2026-12-27",
     title: "Qué es Ethereum Classic (ETC) y sus diferencias",
     shortTitle: "Ethereum Classic",
     description: "Qué es Ethereum Classic, por qué se separó de Ethereum en 2016, qué riesgos tiene hoy y qué pasa si mandas ETC a una dirección de ETH. Con calculadora.",
@@ -1140,6 +1206,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "algorand",
+    revisadaEl: "2026-12-27",
     title: "Qué es Algorand (ALGO): staking, red y riesgos",
     shortTitle: "Algorand",
     description: "Qué es Algorand, la red que elige en secreto a quien valida: cuánto paga hoy el staking, con calculadora, por qué ha subido y qué protege de la cuántica.",
@@ -1158,6 +1225,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "morpho",
+    revisadaEl: "2026-12-27",
     title: "Qué es Morpho (MORPHO): préstamos y riesgos",
     shortTitle: "Morpho",
     description: "Qué es Morpho, el protocolo de préstamos que usa Coinbase: mercados aislados, bóvedas y gestores, qué cobra quien tiene MORPHO y qué pasa si un mercado falla.",
@@ -1176,6 +1244,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "aster",
+    revisadaEl: "2026-12-27",
     title: "Qué es Aster (ASTER): perpetuos, CZ y riesgos",
     shortTitle: "Aster",
     description: "Qué es Aster, la plataforma de perpetuos que apoya CZ: cómo funciona, por qué se dudó de su volumen, qué da el token y cuánto tarda en liquidarte el 1001x.",
@@ -1194,6 +1263,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "mantle",
+    revisadaEl: "2026-12-27",
     title: "Qué es Mantle (MNT): red, tesorería y riesgos",
     shortTitle: "Mantle",
     description: "Qué es Mantle (MNT), la capa 2 de Ethereum ligada a Bybit: cómo funciona, qué hay en su tesorería sin contar su moneda, quién manda y qué riesgos tiene.",
@@ -1212,6 +1282,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "filecoin",
+    revisadaEl: "2026-12-27",
     title: "Qué es Filecoin (FIL): uso, moneda y riesgos",
     shortTitle: "Filecoin",
     description: "Qué es Filecoin, cómo demuestra que guarda tus archivos, cuántos lo pagan hoy, cuánto cuesta frente a iCloud, qué hace la moneda FIL y qué riesgos tiene.",
@@ -1230,6 +1301,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "dash",
+    revisadaEl: "2026-12-27",
     title: "Qué es Dash, la criptomoneda de pago al instante",
     shortTitle: "Dash",
     description: "Qué es Dash, cómo confirma un pago en segundos, cuánto gana de verdad un masternode y qué puede pasar con ella en Europa en 2027. Con calculadora.",
@@ -1248,6 +1320,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "beldex",
+    revisadaEl: "2026-12-27",
     title: "Qué es Beldex (BDX): cómo funciona y riesgos",
     shortTitle: "Beldex",
     description: "Qué es Beldex (BDX), qué oculta de tus pagos y en qué se diferencia de Monero. Con sus masternodes, los fallos de 2026 y cuánto cobrarías al vender.",
@@ -1266,6 +1339,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "stacks",
+    revisadaEl: "2026-12-27",
     title: "Qué es Stacks (STX): la capa de Bitcoin",
     shortTitle: "Stacks",
     description: "Qué es Stacks (STX), qué toma de Bitcoin y qué no, quién guarda los bitcoins de sBTC y cuánto paga de verdad bloquear STX, con calculadora y riesgos.",
@@ -1284,6 +1358,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "pyth-network",
+    revisadaEl: "2026-12-27",
     title: "Qué es Pyth Network (PYTH) y cómo funciona",
     shortTitle: "Pyth Network",
     description: "Qué es Pyth Network: el oráculo que lleva precios a las blockchains. De dónde salen, cuánto ingresa, para qué sirve PYTH y qué pasa en mayo de 2027.",
@@ -1302,6 +1377,7 @@ export const BORRADORES: GuiaBorrador[] = [
   },
   {
     slug: "aptos",
+    revisadaEl: "2026-12-27",
     title: "Qué es Aptos (APT): uso real, staking y riesgos",
     shortTitle: "Aptos",
     description: "Qué es Aptos (APT), la red de los exingenieros de Facebook: su velocidad real, quién la usa hoy, cuánto rinde el staking y por qué ha caído un 98 %.",

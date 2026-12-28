@@ -438,6 +438,7 @@ export default function GuiasInstruccionesPage() {
           <Punto>🔴 <strong>Lista de búsquedas reales</strong> en <code>scripts/busquedas-guias.json</code>: ocho como mínimo, cada una con el apartado o la pregunta que la contesta</Punto>
           <Punto><strong>Preguntas frecuentes</strong>: cinco como mínimo, escritas como se buscan y contestadas en la primera frase</Punto>
           <Punto><strong>Ninguna frase entre comillas sin su fuente</strong>: una cita que no se encuentra en el original se quita</Punto>
+          <Punto><strong>Fecha de revisión</strong> igual en la página («Revisada el…») y en <code>revisadaEl</code> de <code>guides.ts</code>: va al mapa del sitio y le dice a Google que vuelva a leerla. Se cambia solo cuando cambia el contenido</Punto>
           <Punto><strong>Consulta principal</strong> decidida y resultados de Google revisados antes de escribir</Punto>
           <Punto>Slug corto y descriptivo, y comprobado contra los <code>Disallow</code> de <code>robots.ts</code></Punto>
           <Punto><strong>Respuesta en el primer párrafo</strong>, con la consulta en el H1</Punto>
