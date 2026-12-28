@@ -5,41 +5,6 @@
    colisionar con las clases compartidas .gbc-* de guias.css.
    ============================================================ */
 
-/* ── Aviso legal (aviso de riesgo: amarillo) ─────────────── */
-.fisc-disclaimer { padding: 20px 26px; border-radius: 18px; background: #fff0c2; color: #3d2f00; font-size: 1.05rem; font-weight: 500; line-height: 1.6; }
-
-/* ── Tabla de hechos imponibles ──────────────────────────── */
-.fisc-table {
-  margin-top: 28px;
-  border-radius: 20px;
-  background: var(--papel);
-  box-shadow: inset 0 0 0 1px var(--linea);
-  overflow: hidden;
-  color-scheme: light;
-}
-.fisc-table-head {
-  display: grid;
-  grid-template-columns: 1.1fr 90px 2fr;
-  gap: 14px;
-  padding: 14px 18px;
-  background: var(--cielo-s);
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--cielo-o);
-}
-.fisc-table-row {
-  display: grid;
-  grid-template-columns: 1.1fr 90px 2fr;
-  gap: 14px;
-  align-items: start;
-  padding: 16px 18px;
-  border-top: 2px solid var(--gris);
-  font-size: 15px;
-  line-height: 1.6;
-}
-.fisc-table-head + .fisc-table-row { border-top: 0; }
-.fisc-table-op  { font-weight: 800; color: var(--tinta); }
-.fisc-table-why { font-size: 15px; font-weight: 600; color: var(--tinta-2); }
 .fisc-table-tag {
   justify-self: start;
   display: inline-block;
@@ -255,41 +220,15 @@
 }
 .fisc-calc-note strong { color: var(--tinta); font-weight: 800; }
 
-/* ── Ficha del modelo 721 ────────────────────────────────── */
-.fisc-721 {
-  margin-top: 28px;
-  display: flex;
-  flex-direction: column;
-  border-radius: 20px;
-  background: var(--sc-s, var(--lila-s));
-  overflow: hidden;
-  color-scheme: light;
-}
-.fisc-721-item {
-  display: grid;
-  grid-template-columns: 210px 1fr;
-  gap: 18px;
-  padding: 16px 20px;
-  border-top: 2px solid color-mix(in srgb, var(--sc, var(--lila)) 30%, var(--sc-s, var(--lila-s)));
-  font-size: 15px;
-  line-height: 1.65;
-}
-.fisc-721-item:first-child { border-top: 0; }
-.fisc-721-item--star { background: var(--amarillo-s); border-top-color: var(--amarillo-s); }
-.fisc-721-item--star + .fisc-721-item { border-top-color: var(--amarillo-s); }
-.fisc-721-k { font-size: 15px; font-weight: 800; color: var(--sc-o, var(--lila-o)); }
-.fisc-721-v { font-weight: 600; color: var(--tinta-2); }
-.fisc-721-v strong { color: var(--tinta); font-weight: 800; }
-
 /* ── Pasos numerados (compensación de pérdidas) ──────────── */
-.fisc-steps { margin-top: 26px; display: flex; flex-direction: column; gap: 16px; }
+.fisc-steps { margin: 26px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; }
 .fisc-step {
   display: flex;
   gap: 16px;
   align-items: flex-start;
   padding: 18px 20px;
   border-radius: 20px;
-  background: var(--c-s);
+  background: var(--menta-s);
   color-scheme: light;
 }
 .fisc-step-n {
@@ -299,7 +238,7 @@
   display: grid;
   place-items: center;
   border-radius: 13px;
-  background: var(--c);
+  background: var(--menta);
   color: var(--tinta);
   font-family: var(--letra-titular);
   font-weight: 800;
@@ -309,45 +248,13 @@
 .fisc-step p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.65; color: var(--tinta-2); }
 .fisc-step p strong { display: inline; font-family: inherit; font-size: inherit; font-weight: 800; color: var(--tinta); }
 
-/* ── Calendario fiscal ───────────────────────────────────── */
-.fisc-cal { margin-top: 26px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.fisc-cal-item {
-  padding: 18px 20px;
-  border-radius: 20px;
-  background: var(--c-s);
-  color-scheme: light;
-}
-.fisc-cal-when {
-  display: inline-block;
-  margin-bottom: 10px;
-  padding: 5px 10px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--c) 35%, var(--papel));
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--c-o);
-}
-.fisc-cal-what strong { display: block; margin-bottom: 5px; font-family: var(--letra-titular); font-size: 17px; font-weight: 800; color: var(--tinta); }
-.fisc-cal-what span { display: block; font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
-
 /* ── Responsive ──────────────────────────────────────────── */
 @media (max-width: 860px) {
   .fisc-controls { grid-template-columns: 1fr; }
   .fisc-calc-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fisc-cal { grid-template-columns: 1fr; }
-  .fisc-721-item { grid-template-columns: 1fr; gap: 6px; }
 }
 
 @media (max-width: 640px) {
-  .fisc-table-head { display: none; }
-  .fisc-table-row {
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "op tag" "why why";
-    gap: 8px 12px;
-  }
-  .fisc-table-op  { grid-area: op; }
-  .fisc-table-tag { grid-area: tag; }
-  .fisc-table-why { grid-area: why; }
   .fisc-calc-row {
     grid-template-columns: 12px 1fr auto;
     grid-template-areas: "dot range rate" ". amount tax";
@@ -388,7 +295,7 @@
   margin: 28px 0 0;
   padding: 22px 24px 20px;
   border-radius: 24px;
-  background: var(--papel);
+  background: var(--amarillo-s);
   box-shadow: inset 0 0 0 1px var(--linea);
   color-scheme: light;
 }
@@ -479,11 +386,11 @@
     overscroll-behavior-x: contain;
     padding: 16px;
     background:
-      linear-gradient(to right, var(--papel) 30%, rgba(255, 255, 255, 0)) left center / 36px 100% no-repeat local,
-      linear-gradient(to left, var(--papel) 30%, rgba(255, 255, 255, 0)) right center / 36px 100% no-repeat local,
+      linear-gradient(to right, var(--amarillo-s) 30%, rgba(255, 255, 255, 0)) left center / 36px 100% no-repeat local,
+      linear-gradient(to left, var(--amarillo-s) 30%, rgba(255, 255, 255, 0)) right center / 36px 100% no-repeat local,
       radial-gradient(farthest-side at 0 50%, rgba(29, 27, 51, 0.16), rgba(29, 27, 51, 0)) left center / 14px 100% no-repeat scroll,
       radial-gradient(farthest-side at 100% 50%, rgba(29, 27, 51, 0.16), rgba(29, 27, 51, 0)) right center / 14px 100% no-repeat scroll,
-      var(--papel);
+      var(--amarillo-s);
   }
 
   .fisc-fifo-svg {
@@ -498,19 +405,12 @@
   }
 }
 
-/* Los paneles de esta guía, en el pastel de lo que cuentan. */
-.fisc-table {
-  background: #fff;
-}
-.fisc-fifo-fig {
-  background: var(--amarillo-s);
-}
-.fisc-721 {
-  background: #fff;
-}
-.fisc-step {
-  background: var(--menta-s);
-}
-.fisc-cal-item {
-  background: var(--amarillo-s);
-}
+/* ── ¿Tengo que presentar la Renta? ──────────────────────── */
+.fisc-obligado { margin-top: 20px; padding: 18px 20px; border-radius: 16px; background: var(--menta-s); color: var(--tinta); }
+.fisc-obligado.es-si { background: var(--amarillo-s); }
+.fisc-obligado strong { display: block; font-family: var(--letra-titular); font-size: 1.45rem; font-weight: 800; line-height: 1.2; }
+.fisc-obligado p { margin: 6px 0 0; font-size: 1rem; font-weight: 600; line-height: 1.55; }
+
+/* ── Preguntas frecuentes ────────────────────────────────── */
+.fisc-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.fisc-preguntas h3:first-child { margin-top: 0; }

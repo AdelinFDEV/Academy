@@ -11,6 +11,7 @@ import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuiaAnuncio from "@/components/GuiaAnuncio";
 import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
 import Termino from "@/components/Termino";
+import GuiaCaptura from "@/components/guias/GuiaCaptura";
 import GuiaNota from "@/components/guias/GuiaNota";
 import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideEthereumGas from "./GuideEthereumGas";
@@ -24,8 +25,16 @@ import "./ethereum.css";
  * calculadora de gas y una tabla de ejemplos, los tres errores que más dinero
  * cuestan, y lo que cambia para quien declara en España.
  *
- * Cada fecha y cada cifra lleva su fuente en el texto. Al revisar la guía,
- * empezar por la tabla de actualizaciones: es lo que antes caduca.
+ * LO QUE CADUCA, y de dónde sale (releído el 28-12-2026; el detalle, en
+ * informes/guia-ethereum-hoja-de-datos.md):
+ *  · Glamsterdam: ethereum.org la espera el 26-01-2027, sin confirmar. Al
+ *    activarse se pasa a HITOS.
+ *  · Precio, capitalización y máximo: CoinGecko, en euros.
+ *  · Precio del gas: lectura propia de 1.024 bloques. Coste en las capas 2:
+ *    growthepie.
+ *  · ETH en staking, rendimiento y cola de salida: validatorqueue.com.
+ * Al revisarla se cambian también el precio y el gas de partida de la
+ * calculadora (GuideEthereumGas).
  */
 export const metadata = metadatosGuia("ethereum", {
   alternates: { canonical: "/guias/ethereum" },
@@ -35,7 +44,7 @@ export const metadata = metadatosGuia("ethereum", {
   openGraph: {
     title: "Qué es Ethereum: cómo funciona, cuánto cuesta usarlo y qué riesgos tiene",
     description:
-      "Contratos inteligentes, gas con calculadora, staking, capas 2, diferencias con Bitcoin y los tres errores que más dinero cuestan. Con quiz y logro.",
+      "Contratos inteligentes, gas con calculadora, staking, capas 2, diferencias con Bitcoin y los tres errores que más dinero cuestan. Con quiz.",
     type: "article",
   },
 });
@@ -52,6 +61,7 @@ const SECCIONES = [
   { id: "errores", label: "Errores caros" },
   { id: "hacienda", label: "Hacienda" },
   { id: "riesgos", label: "Riesgos" },
+  { id: "preguntas", label: "Preguntas" },
   { id: "quiz", label: "Quiz" },
 ];
 
@@ -86,7 +96,7 @@ export default async function EthereumPage() {
           stablecoins y los NFT. Su moneda es el <strong>ether (ETH)</strong>: con ella se paga cada operación y
           se protege la red.
         </p>
-        <p className="gbc-revisado">Revisada el <strong>13 de noviembre de 2026</strong> · Fechas y datos técnicos: ethereum.org</p>
+        <p className="gbc-revisado">Revisada el <strong>28 de diciembre de 2026</strong> · Fechas y datos técnicos: ethereum.org</p>
       </header>
 
       <GuiaIndice slug={SLUG} secciones={SECCIONES} />
@@ -114,9 +124,22 @@ export default async function EthereumPage() {
             <p>
               Lo propuso Vitalik Buterin en 2013, con 19 años, y la red arrancó el 30 de julio de 2015. Hoy es la
               segunda criptomoneda por <Termino slug="market-cap">capitalización</Termino>, detrás de Bitcoin, y
-              la base sobre la que funciona la mayor parte de las finanzas descentralizadas.
+              la base de las finanzas descentralizadas: guarda el 55 % del dinero depositado en ellas.
             </p>
           </div>
+          <div className="gbc-tabla-caja">
+            <table className="gbc-tabla">
+              <thead><tr><th>Ethereum en cifras</th><th>28 de diciembre de 2026</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Precio de 1 ETH</strong></td><td>1.432 euros</td></tr>
+                <tr><td><strong>Vale en total</strong></td><td>175.201 millones de euros, puesto 2</td></tr>
+                <tr><td><strong><Termino slug="ath">Máximo histórico</Termino></strong></td><td>4.230 euros, el 24 de agosto de 2025: hoy está <strong>un 66 %</strong> por debajo</td></tr>
+                <tr><td><strong>En el último año</strong></td><td>Ha perdido un 48 %</td></tr>
+                <tr><td><strong>Monedas que existen</strong></td><td>122,3 millones, sin máximo</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="gbc-fuente">Precio, capitalización, máximo y monedas: CoinGecko. Dinero depositado: DefiLlama.</p>
           <GuiaNota color="amarillo">
             <div className="gbc-nota-titulo">Ethereum no es lo mismo que ether</div>
             <div className="gbc-nota-cuerpo">
@@ -138,11 +161,9 @@ export default async function EthereumPage() {
       >
           <div className="gbc-body">
             <p>
-
-                Un <Termino slug="smart-contract">contrato inteligente</Termino> es un programa guardado en la
-                blockchain que hace lo que dice su código cuando se cumplen sus condiciones. No hay nadie en medio
-                que pueda decidir otra cosa.
-
+              Un <Termino slug="smart-contract">contrato inteligente</Termino> es un programa guardado en la
+              blockchain que hace lo que dice su código cuando se cumplen sus condiciones. No hay nadie en medio
+              que pueda decidir otra cosa.
             </p>
             <p>
               Un ejemplo. Quieres un préstamo de 1.000 dólares y dejas 1.500 en ether como garantía. El contrato
@@ -199,27 +220,28 @@ export default async function EthereumPage() {
                 <tr><th>Operación</th><th>Gas aproximado</th><th>Con el gas a 1 gwei</th><th>Con el gas a 30 gwei</th></tr>
               </thead>
               <tbody>
-                <tr><td>Enviar ETH</td><td className="es-num">21.000</td><td className="es-num">0,000021 ETH</td><td className="es-num">0,00063 ETH</td></tr>
-                <tr><td>Enviar un token (USDT, USDC…)</td><td className="es-num">65.000</td><td className="es-num">0,000065 ETH</td><td className="es-num">0,00195 ETH</td></tr>
-                <tr><td>Cambiar una moneda por otra</td><td className="es-num">150.000</td><td className="es-num">0,00015 ETH</td><td className="es-num">0,0045 ETH</td></tr>
+                <tr><td>Enviar ETH</td><td className="es-num">21.000</td><td className="es-num">0,03 €</td><td className="es-num">0,90 €</td></tr>
+                <tr><td>Enviar un token (USDT, USDC…)</td><td className="es-num">65.000</td><td className="es-num">0,09 €</td><td className="es-num">2,79 €</td></tr>
+                <tr><td>Cambiar una moneda por otra</td><td className="es-num">150.000</td><td className="es-num">0,21 €</td><td className="es-num">6,44 €</td></tr>
               </tbody>
             </table>
           </div>
           <p className="gbc-fuente">
             El gas de enviar ETH (21.000) es fijo y está en el protocolo. Los otros dos son valores orientativos:
-            dependen del contrato de cada token y de cada exchange.
+            dependen del contrato de cada token y de cada exchange. Euros calculados con el ETH a 1.432 euros.
           </p>
 
           <div className="gbc-body" style={{ marginTop: 26 }}>
             <p>
               Fíjate en lo que dice la tabla: la misma operación cuesta <strong>treinta veces más</strong> con la
-              red llena que con la red vacía. Por eso en Ethereum importa cuándo operas, y por eso existen las{" "}
+              red llena que con la red vacía. Hoy está vacía: el 28 de diciembre de 2026, el gas llevaba horas en torno
+              a <strong>0,1 gwei</strong>, y enviar ETH costaba menos de un céntimo. Por eso en Ethereum importa cuándo operas, y por eso existen las{" "}
               <Termino slug="capa-2">capas 2</Termino> que verás más abajo.
             </p>
             <p>
               Un detalle más. Desde agosto de 2021, una parte de cada comisión no la cobra nadie: se destruye.
               Con la red muy usada se destruye más ETH del que se crea, y la cantidad total baja. Con poca
-              actividad ocurre lo contrario. <strong>A diferencia de Bitcoin, ETH no tiene un tope máximo de monedas.</strong>
+              actividad, como ahora, ocurre lo contrario. <strong>A diferencia de Bitcoin, ETH no tiene un tope máximo de monedas.</strong>
             </p>
           </div>
       </GuiaSeccion>
@@ -253,11 +275,26 @@ export default async function EthereumPage() {
               de otros y reparte lo que gana, quedándose una comisión.
             </p>
           </div>
+          <div className="gbc-tabla-caja">
+            <table className="gbc-tabla">
+              <thead><tr><th>El staking de Ethereum</th><th>28 de diciembre de 2026</th></tr></thead>
+              <tbody>
+                <tr><td><strong>ETH en staking</strong></td><td>44,4 millones, el 36 % de todo el que existe</td></tr>
+                <tr><td><strong>Lo que rinde</strong></td><td>Alrededor de un 2,4 % al año, en ETH y antes de la comisión del servicio</td></tr>
+                <tr><td><strong>Espera para entrar</strong></td><td>Casi 2 días</td></tr>
+                <tr><td><strong>Espera para salir</strong></td><td>21 días en la cola, y unos 5 más hasta cobrar</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <GuiaCaptura archivo="/capturas/ethereum/cola-validadores.webp">
+            La cola de los validadores. «Exit Queue» es la gente que espera para sacar su ETH: más de un millón de
+            monedas por delante.
+          </GuiaCaptura>
           <GuiaNota color="coral">
             <div className="gbc-nota-titulo">El staking no es una cuenta de ahorro</div>
             <div className="gbc-nota-cuerpo">
-              <p>Lo que rinde se paga en ETH, y el ETH sube y baja. Un 3 % anual en ETH no compensa una caída del
-              40 % en su precio. Además, retirar puede tardar días cuando mucha gente quiere salir a la vez, y si
+              <p>Lo que rinde se paga en ETH, y el ETH sube y baja. Un 2,4 % anual en ETH no compensa una caída
+              como la del último año, del 48 %. Además, retirar puede tardar semanas cuando mucha gente quiere salir a la vez. Y si
               haces staking a través de un intermediario, dependes de que ese intermediario no falle.</p>
             </div>
           </GuiaNota>
@@ -273,18 +310,18 @@ export default async function EthereumPage() {
         color="cielo"
         rotulo="Por qué hay tantas redes"
         titulo="Qué son las capas 2 de Ethereum y por qué existen"
-        enUnaLinea="Una capa 2 procesa miles de operaciones fuera y apunta en Ethereum solo el resultado: operar cuesta céntimos y la seguridad la sigue poniendo Ethereum."
+        enUnaLinea="Una capa 2 procesa miles de operaciones fuera y apunta en Ethereum solo el resultado: operar cuesta céntimos o menos y la seguridad la sigue poniendo Ethereum."
       >
           <div className="gbc-body">
             <p>
-              Ethereum procesa solo unas decenas de operaciones por segundo. Cuando mucha gente quiere usarlo a la vez, no
+              Ethereum procesa unas 19 operaciones por segundo. Cuando mucha gente quiere usarlo a la vez, no
               cabe todo el mundo y las comisiones se disparan. La solución que eligió la red no fue hacerse más
               grande, sino dejar que otras redes trabajen por encima de ella.
             </p>
             <p>
               Una <strong>capa 2</strong> es una red aparte que agrupa miles de operaciones, las procesa fuera y
-              apunta en Ethereum solo el resultado. Arbitrum, Optimism, Base o zkSync son capas 2. Operar en ellas
-              cuesta céntimos, y <strong>la seguridad de fondo la sigue poniendo Ethereum</strong>.
+              apunta en Ethereum solo el resultado. <Link href="/guias/arbitrum">Arbitrum</Link>, Optimism, Base o zkSync son capas 2. En
+              Arbitrum o Base, una operación normal cuesta menos de un céntimo de dólar, y <strong>la seguridad de fondo la sigue poniendo Ethereum</strong>.
             </p>
             <p>
               Casi todas las actualizaciones recientes van en esa dirección: abaratar el espacio que las capas 2
@@ -301,9 +338,23 @@ export default async function EthereumPage() {
             ))}
           </ol>
           <p className="gbc-fuente">
-            Fechas de activación en la red principal, según ethereum.org. La siguiente actualización, Glamsterdam,
-            seguía en pruebas en octubre de 2026 (CoinDesk, 8 de octubre de 2026) y no tenía fecha confirmada.
+            Fechas de activación en la red principal, según ethereum.org. Operaciones por segundo: Blockchair. Coste en
+            las capas 2: growthepie. Leído el 28 de diciembre de 2026.
           </p>
+          <GuiaCaptura archivo="/capturas/ethereum/comisiones-capas-2.webp">
+            Lo que cuesta una operación normal, en dólares: 0,0010 en Base y 0,0106 en la red principal de Ethereum.
+          </GuiaCaptura>
+          <div className="gbc-body" style={{ marginTop: 24 }}>
+            <h3 className="gbc-sub">Glamsterdam, la próxima actualización</h3>
+            <p>
+              Quiere que quepan más operaciones en la propia red, procesando varias a la vez. Ya funciona en redes de
+              prueba. Los desarrolladores apuntan al <strong>26 de enero de 2027</strong>, sin confirmar, y la fecha ya se
+              ha retrasado antes. No tendrás que cambiar tu ETH por otro: si alguien te lo pide, es una estafa.
+            </p>
+          </div>
+          <GuiaCaptura archivo="/capturas/ethereum/glamsterdam-ethereum-org.webp">
+            La ficha de Glamsterdam en ethereum.org: en pruebas y con fecha prevista, «not yet confirmed».
+          </GuiaCaptura>
       </GuiaSeccion>
 
       {/* ── 6 · Ethereum y Bitcoin ── */}
@@ -317,10 +368,8 @@ export default async function EthereumPage() {
       >
           <div className="gbc-body">
             <p>
-
-                No compiten por lo mismo. Bitcoin quiere ser dinero escaso y difícil de cambiar. Ethereum quiere
-                ser una plataforma donde se construyen cosas, y por eso cambia a menudo.
-
+              No compiten por lo mismo. Bitcoin quiere ser dinero escaso y difícil de cambiar. Ethereum quiere
+              ser una plataforma donde se construyen cosas, y por eso cambia a menudo.
             </p>
           </div>
           <div className="gbc-tabla-caja">
@@ -332,8 +381,16 @@ export default async function EthereumPage() {
                 <tr><td><strong>Cuántas monedas habrá</strong></td><td>21 millones, ni una más</td><td><strong>Sin tope</strong>; parte de las comisiones se destruye</td></tr>
                 <tr><td><strong>Un bloque nuevo</strong></td><td>Cada 10 minutos, de media</td><td>Cada 12 segundos</td></tr>
                 <tr><td><strong>Con qué frecuencia cambia</strong></td><td>Muy poco, a propósito</td><td>Una o dos actualizaciones grandes al año</td></tr>
+                <tr><td><strong>Vale en total</strong></td><td>903.801 millones de euros</td><td>175.201 millones de euros</td></tr>
               </tbody>
             </table>
+          </div>
+          <p className="gbc-fuente">Capitalización: CoinGecko, 28 de diciembre de 2026.</p>
+          <div className="gbc-body" style={{ marginTop: 24 }}>
+            <p>
+              ¿Puede Ethereum superar a Bitcoin? Hoy tendría que multiplicar su valor por más de cinco con Bitcoin
+              quieto. No ha ocurrido nunca, y nadie puede decir si ocurrirá.
+            </p>
           </div>
       </GuiaSeccion>
 
@@ -407,12 +464,12 @@ export default async function EthereumPage() {
         n={9}
         color="coral"
         rotulo="Lo que puede salir mal"
-        titulo="Los riesgos de Ethereum, sin maquillaje"
+        titulo="Los riesgos de Ethereum"
         enUnaLinea="ETH ha caído más de un 70 % desde máximos más de una vez, y los fallos de código están en las aplicaciones que corren encima, no en la red."
       >
           <div className="gbc-body">
             <ul>
-              <li><strong>El precio.</strong> ETH ha caído más de un 70 % desde máximos en más de una ocasión. Esa <Termino slug="volatilidad">volatilidad</Termino> no es un accidente: es lo normal en este activo.</li>
+              <li><strong>El precio.</strong> ETH ha caído más de un 70 % desde máximos en más de una ocasión. Hoy está un 66 % por debajo del suyo. Esa <Termino slug="volatilidad">volatilidad</Termino> es lo normal en este activo.</li>
               <li><strong>La competencia.</strong> Redes más rápidas y baratas le disputan las aplicaciones, y sus propias capas 2 se quedan con comisiones que antes cobraba Ethereum.</li>
               <li><strong>La complejidad.</strong> Entre capas 2, <Termino slug="bridge">puentes</Termino> y permisos, es fácil equivocarse. Los tres errores de arriba salen de ahí.</li>
               <li><strong>La concentración del staking.</strong> Una parte grande del ETH en staking pasa por unos pocos servicios. Si uno falla, afecta a muchos a la vez.</li>
@@ -420,6 +477,34 @@ export default async function EthereumPage() {
             </ul>
           </div>
           <DisclaimerRiesgo variante="general" />
+      </GuiaSeccion>
+
+      {/* ── 10 · Preguntas ── */}
+      <GuiaSeccion
+        id="preguntas"
+        n={10}
+        color="cielo"
+        rotulo="Dudas sueltas"
+        titulo="Preguntas frecuentes sobre Ethereum"
+      >
+          <div className="gbc-body eth-preguntas">
+            <h3>¿Ethereum es una buena inversión?</h3>
+            <p>Nadie puede asegurarlo. A favor tiene su uso: es la red con más dinero depositado en aplicaciones. En contra, que ha perdido un 48 % en un año y que cobra muy poco por operación, así que apenas destruye ETH. No pongas dinero que vayas a necesitar.</p>
+            <h3>¿Puede Ethereum llegar a 10.000 euros?</h3>
+            <p>Es posible, pero nadie lo sabe. Con las monedas de hoy valdría 1,2 billones de euros, siete veces lo que vale ahora y más que todo Bitcoin a día de hoy. Tendría que entrar muchísimo dinero nuevo.</p>
+            <h3>¿Cuánto valdrá Ethereum en 2030?</h3>
+            <p>No se puede saber, y las webs que dan una cifra la inventan. Lo que sí se puede seguir es cuánto se usa la red, cuánto cobra y si las aplicaciones se quedan en ella o se van a otras.</p>
+            <h3>¿Por qué está bajando Ethereum?</h3>
+            <p>No hay una causa única. Todo el mercado ha caído este año, y los fondos cotizados de ether de Estados Unidos encadenaron semanas de salidas de dinero entre septiembre y diciembre de 2026, según la prensa. Además, con el gas tan barato la red quema menos ETH.</p>
+            <h3>¿Se puede minar Ethereum?</h3>
+            <p>No. La minería se acabó el 15 de septiembre de 2022. Quien te ofrezca «minar ETH» desde el móvil te engaña. Sí se mina <Link href="/guias/ethereum-classic">Ethereum Classic</Link>, que es otra moneda.</p>
+            <h3>¿Qué es mejor, Solana o Ethereum?</h3>
+            <p>Depende de para qué. <Link href="/guias/solana">Solana</Link> confirma antes y lo hace todo en una sola red. Ethereum tiene ocho veces más dinero depositado en sus aplicaciones y no ha sufrido paradas totales como las de Solana, pero reparte la actividad entre muchas capas 2.</p>
+            <h3>¿Dónde comprar Ethereum en España?</h3>
+            <p>En un exchange con licencia MiCA, como Kraken, Bitvavo o Bit2Me. Los tres tienen ETH en euros. Binance ya no da servicio normal en España. Antes de elegir, compara lo que cobran por comprar y por sacar las monedas a tu cartera.</p>
+            <h3>¿Hay un ETF de Ethereum en España?</h3>
+            <p>No como los de Estados Unidos, que no se venden a particulares europeos. Aquí existen los <Termino slug="etp">ETP</Termino>, productos de bolsa que siguen el precio del ether. Con ellos no tienes ETH: no puedes enviarlo ni usarlo.</p>
+          </div>
       </GuiaSeccion>
 
       {/* ── Anuncio final: tras el contenido y antes del quiz ── */}

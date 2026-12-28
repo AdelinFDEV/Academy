@@ -2,61 +2,57 @@
 
 import GuideQuizBase, { type PreguntaQuiz } from "@/components/GuideQuizBase";
 
+/** Las cifras son las de page.tsx (28-12-2026): se cambian a la vez. */
 const PREGUNTAS: PreguntaQuiz[] = [
   {
-    q: "¿Qué problema resuelve principalmente la red Render?",
+    q: "¿Qué se alquila en la red Render?",
     opts: [
-      "Almacenar archivos de forma descentralizada",
-      "Conectar a quien necesita potencia de GPU con quien tiene GPUs ociosas",
-      "Enviar mensajes cifrados entre usuarios",
-      "Verificar la identidad de las personas",
+      "Espacio en disco para guardar archivos",
+      "La potencia de tarjetas gráficas de otras personas",
+      "Cuentas de programas de diseño",
+      "Dinero, a cambio de intereses",
     ],
     ok: 1,
-    exp: "Render es un mercado descentralizado de potencia GPU: los artistas y estudios que necesitan renderizar pagan a los node operators que prestan la capacidad ociosa de sus tarjetas gráficas.",
+    exp: "Un artista paga por usar tarjetas gráficas ajenas, y quien las presta cobra en RENDER.",
   },
   {
-    q: "¿Qué empresa y persona están detrás del origen de Render?",
+    q: "Tienes RNDR en tu propia cartera de Ethereum. ¿Qué haces para tener RENDER?",
     opts: [
-      "Consensys y Joseph Lubin",
-      "OTOY y Jules Urbach, creadores del motor OctaneRender",
-      "OpenAI y Sam Altman",
-      "Nvidia y Jensen Huang",
+      "Nada: se cambian solos",
+      "Enviarlos a un administrador que te escriba por privado",
+      "Venderlos: ya no se pueden cambiar",
+      "Cambiarlos uno por uno en el portal oficial, escribiendo tú la dirección",
     ],
-    ok: 1,
-    exp: "Render nació de OTOY, la empresa fundada por Jules Urbach que desarrolla OctaneRender, uno de los motores de renderizado por GPU más usados de la industria.",
+    ok: 3,
+    exp: "El cambio es de uno por uno y en un solo sentido, en upgrade.rendernetwork.com. Los que estaban en un exchange los suele haber cambiado la plataforma.",
   },
   {
-    q: "En 2023, ¿qué cambio importante hizo la red Render?",
-    opts: [
-      "Cerró y devolvió los fondos a los inversores",
-      "Migró de Ethereum a Solana y cambió su ticker de RNDR a RENDER",
-      "Se fusionó con Bitcoin",
-      "Abandonó el token y pasó a cobrar en dólares",
-    ],
-    ok: 1,
-    exp: "A finales de 2023 la red migró de Ethereum a Solana buscando comisiones más bajas y mayor velocidad, y aprovechó para renombrar el token de RNDR a RENDER.",
+    q: "En 2026, por cada 100 RENDER creados, ¿cuántos se quemaron?",
+    opts: ["Unos 34", "Unos 100", "Unos 150", "Ninguno"],
+    ok: 0,
+    exp: "Se crearon 5,79 millones y se quemaron 1,98. Diciembre fue la excepción: ese mes se quemó más de lo que se creó.",
   },
   {
-    q: "¿Qué es el \"Burn-and-Mint Equilibrium\" (BME) en Render?",
+    q: "Los clientes gastan los mismos euros, pero el token sube de precio. ¿Qué pasa con la quema?",
     opts: [
-      "Un torneo entre mineros de GPU",
-      "Un modelo donde se queman los tokens que pagan los usuarios y se emiten nuevos para recompensar a los nodos",
-      "Un sistema de préstamos con intereses",
-      "Un tipo de wallet oficial",
+      "Se queman más RENDER",
+      "Se queman los mismos",
+      "Se queman menos RENDER, porque con cada uno se paga más trabajo",
+      "Se deja de quemar",
     ],
-    ok: 1,
-    exp: "En el BME, cuando un artista paga un trabajo se queman (burn) tokens RENDER, y a la vez se emiten (mint) nuevos para pagar a los node operators. El balance entre ambos determina si la oferta sube o baja.",
+    ok: 2,
+    exp: "Los trabajos tienen precio en euros. Si cada RENDER vale más, hacen falta menos para pagar lo mismo.",
   },
   {
-    q: "¿Por qué se asocia tanto a Render con la narrativa DePIN e IA?",
+    q: "Quieres comprar una tarjeta cara solo para ganar RENDER. ¿Qué dice la documentación de la red?",
     opts: [
-      "Porque es una red social para artistas",
-      "Porque coordina hardware físico real (GPUs) mediante un token, y esas mismas GPUs sirven también para computación de IA",
-      "Porque solo funciona con inteligencia artificial",
-      "Porque no usa hardware, solo software en la nube",
+      "Que la recuperas en tres meses",
+      "Que no lo hagas: no se garantiza que te llegue trabajo",
+      "Que sirve cualquier tarjeta, también de AMD",
+      "Que la fundación te devuelve el dinero",
     ],
     ok: 1,
-    exp: "DePIN significa \"redes de infraestructura física descentralizada\": Render coordina GPUs reales del mundo con incentivos en token. Como esas GPUs también entrenan y ejecutan modelos de IA, encaja de lleno en la narrativa IA + DePIN.",
+    exp: "El trabajo depende de la demanda y la luz la pagas tú. Tiene más sentido si la tarjeta ya es tuya.",
   },
 ];
 

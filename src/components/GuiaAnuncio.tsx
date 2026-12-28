@@ -12,7 +12,8 @@ import "./guia-anuncio.css";
  * Reglas (el detalle, en /admin/guias-instrucciones, bloque «Anuncios»):
  *  · Dos por guía como mínimo: uno «compacto» un poco antes de la mitad y una
  *    «tarjeta» al final, antes del quiz. Mucha gente no llega al final.
- *  · De productos distintos, elegidos por el tema de la guía.
+ *  · De productos distintos, elegidos por el tema de la guía. Excepción: si hay
+ *    un curso del mismo tema exacto, los dos pueden ser de él, con `titulo` distinto.
  *  · Nunca antes de la respuesta: el primero va, como pronto, tras la segunda
  *    sección. Google mide a quien vuelve al buscador porque le recibió un anuncio.
  *  · Siempre con su imagen (`public/anuncios/`) y con un botón que diga qué pasa al pulsarlo.
@@ -151,11 +152,17 @@ export default function GuiaAnuncio({
   producto,
   estado,
   variante = "tarjeta",
+  titulo,
 }: {
   producto: ProductoAnuncio;
   estado: EstadoLector;
   /** «compacto»: a media guía. «tarjeta»: al final, antes del quiz. */
   variante?: "tarjeta" | "compacto";
+  /**
+   * Titular propio, cuando la guía es del mismo tema que un curso y lo anuncia
+   * dos veces: cada uno dice una cosa distinta que el alumno se lleva hecha.
+   */
+  titulo?: string;
 }) {
   const f = FICHAS[producto];
   const esPremium = estado === "premium";
@@ -171,7 +178,7 @@ export default function GuiaAnuncio({
     <aside className={`gan gan--${variante}`} aria-label={f.etiqueta} style={{ background: COLOR[producto] }}>
       <div className="gan-cuerpo">
         <span className="gan-etiqueta">{f.etiqueta}</span>
-        <p className="gan-titulo">{f.titulo}</p>
+        <p className="gan-titulo">{titulo ?? f.titulo}</p>
         <span className="gan-nota">{nota}</span>
       </div>
       <Link href={href} className="gan-boton">{boton}</Link>

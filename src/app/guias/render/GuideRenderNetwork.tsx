@@ -6,8 +6,8 @@ import BotonGuia from "@/components/guias/BotonGuia";
 import { sonar } from "@/lib/sonidos";
 import Practica from "@/components/guias/Practica";
 
-// Simulador didáctico: una imagen 3D se divide en tiles y la red los reparte
-// entre varias GPUs ociosas que renderizan en paralelo. Ilustra por qué el
+// Simulador didáctico: una imagen 3D se divide en trozos y la red los reparte
+// entre varias GPU que trabajan a la vez. Ilustra por qué el
 // renderizado distribuido es mucho más rápido que una sola máquina.
 
 const COLS = 8;
@@ -100,9 +100,9 @@ export default function GuideRenderNetwork() {
   const nodeLoad = NODES.map((n) => rendered.filter((r) => r === n.id).length);
 
   return (
-    <Practica titulo="Simulador de renderizado distribuido" hoja>
+    <Practica titulo="Una imagen repartida entre cuatro GPU" hoja>
       <span className="render-sim-progress">
-          {done ? "Render completo" : running ? `Renderizando… ${Math.round(elapsed * 100)}%` : `${TOTAL} tiles pendientes`}
+          {done ? "Imagen terminada" : running ? `Trabajando… ${Math.round(elapsed * 100)} %` : `${TOTAL} trozos pendientes`}
         </span>
 
       <div className="render-sim-body">
@@ -130,20 +130,20 @@ export default function GuideRenderNetwork() {
 
         {/* GPUs de la red */}
         <div className="render-nodes">
-          <div className="render-nodes-title">GPUs ociosas en la red</div>
+          <div className="render-nodes-title">Tarjetas de la red</div>
           {NODES.map((n, idx) => {
             const load = nodeLoad[idx];
             const active = running && load > 0 && !done;
             return (
               <div key={n.id} className={`render-node${active ? " is-active" : ""}`}>
                 <span className="render-node-dot" style={{ background: n.color, boxShadow: active ? `0 0 0 4px ${n.color}40` : "none" }} />
-                <span className="render-node-name">GPU #{n.id}</span>
-                <span className="render-node-load">{load} tiles</span>
+                <span className="render-node-name">GPU {n.id}</span>
+                <span className="render-node-load">{load} trozos</span>
               </div>
             );
           })}
           <div className="render-nodes-foot">
-            Cada GPU renderiza su parte <strong>en paralelo</strong> — por eso la red termina en una fracción del tiempo que tardaría una sola máquina.
+            Las cuatro trabajan <strong>a la vez</strong>. Con el mismo tipo de tarjeta, una sola tardaría unas cuatro veces más.
           </div>
         </div>
       </div>
@@ -152,11 +152,11 @@ export default function GuideRenderNetwork() {
         {!running ? (
           <BotonGuia onClick={start}>
             <Play size={16} aria-hidden="true" />
-            {done ? "Renderizar de nuevo" : "Lanzar el trabajo de render"}
+            {done ? "Repetir" : "Empezar el trabajo"}
           </BotonGuia>
         ) : (
           <BotonGuia disabled>
-            Renderizando {doneCount}/{TOTAL} tiles…
+            {doneCount} de {TOTAL} trozos…
           </BotonGuia>
         )}
         {(done || running) && (

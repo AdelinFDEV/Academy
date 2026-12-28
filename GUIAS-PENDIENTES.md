@@ -114,3 +114,36 @@ Notas: el curso lo toca en una lección; aquí se desarrolla entero. Ojo con la 
 | **Enlaza con** | la idea de curso «Tu primera compra de cripto» (`CURSOS-PENDIENTES.md`), curso *Seguridad cripto* |
 
 Notas: tema muy regulatorio y que cambia; cada dato, con la fuente oficial (EUR-Lex, ESMA, CNMV) y su fecha.
+
+### Dónde guardar criptomonedas de forma segura
+
+| | |
+|---|---|
+| **Búsqueda objetivo** | «dónde guardar criptomonedas de forma segura» (también «wallet fría o caliente», «es seguro Binance / Coinbase») |
+| **Para quién** | Quien acaba de comprar y las tiene en el exchange |
+| **Qué le resuelve** | Exchange, cartera en el móvil o cartera fría: qué puede fallar en cada una y cuándo compensa cambiar |
+| **Enlaza con** | curso *Seguridad cripto*, fichas `cold-wallet` y `seed-phrase`, y las ideas de herencia y MiCA |
+
+Notas: idea del 28-12-2026, sacada de las búsquedas reales. Los primeros resultados son de empresas que venden carteras o de exchanges: el hueco es una respuesta sin nada que vender.
+
+### Cómo saber si una criptomoneda es una estafa, y qué hacer si te han estafado
+
+| | |
+|---|---|
+| **Búsqueda objetivo** | «cómo saber si una criptomoneda es una estafa» (también «me han estafado con criptomonedas», «cómo recuperar criptomonedas robadas») |
+| **Para quién** | Quien duda antes de comprar, y quien ya ha perdido dinero y busca ayuda |
+| **Qué le resuelve** | Qué comprobar antes; y si ya ha pasado, dónde denunciar y por qué «recuperar tu dinero» suele ser una segunda estafa |
+| **Enlaza con** | curso *Seguridad cripto*, curso *CoinMarketCap y CoinGecko* |
+
+Notas: idea del 28-12-2026, sacada de las búsquedas reales. Pueden ser dos guías: se decide con la Fase 1. Fuentes: CNMV, Banco de España, INCIBE y Policía.
+
+### Cómo invertir en bitcoin en España poco a poco
+
+| | |
+|---|---|
+| **Búsqueda objetivo** | «cómo invertir en bitcoin en España» (también «cuánto invertir en bitcoin», «dca bitcoin») |
+| **Para quién** | Quien quiere empezar y no sabe con cuánto, dónde ni cada cuánto |
+| **Qué le resuelve** | Los pasos, cuánto cuesta cada forma de comprar, la compra periódica con los años malos incluidos y qué paga a Hacienda |
+| **Enlaza con** | guía de Bitcoin, curso *Bitcoin y DCA*, ficha `dca`, Portfolio Adelin |
+
+Notas: idea del 28-12-2026, sacada de las búsquedas reales. Mirar que no compita en Google con la guía de Bitcoin ni con la ficha del curso. Sin recomendar cuánto poner.

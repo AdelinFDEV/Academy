@@ -39,6 +39,10 @@
 .eth-hito-cuerpo { font-size: 15.5px; font-weight: 600; line-height: 1.6; color: var(--tinta-2); }
 .eth-hito-cuerpo strong { display: block; font-family: var(--letra-titular); font-size: 18px; font-weight: 800; color: var(--tinta); }
 
+/* ── Preguntas frecuentes ── */
+.eth-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.eth-preguntas h3:first-child { margin-top: 0; }
+
 /* ── Los tres errores (coral = fallo) ── */
 .eth-errores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
 /* Errores caros: coral suave, el color de lo que sale mal (30-11-2026: blancas, se camuflaban con la hoja). */

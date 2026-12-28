@@ -1,0 +1,524 @@
+{
+  "fiscalidad-cripto-espana": [
+    {
+      "busca": "tengo que declarar criptomonedas si no he vendido",
+      "en": "que-tributa"
+    },
+    {
+      "busca": "a partir de cuanto hay que declarar criptomonedas",
+      "en": "desde-cuanto"
+    },
+    {
+      "busca": "como declarar criptomonedas en la renta",
+      "en": "como-declarar"
+    },
+    {
+      "busca": "casilla criptomonedas renta",
+      "en": "como-declarar"
+    },
+    {
+      "busca": "fifo criptomonedas",
+      "en": "fifo"
+    },
+    {
+      "busca": "cuanto se paga a hacienda por criptomonedas",
+      "en": "escala"
+    },
+    {
+      "busca": "como declarar staking criptomonedas",
+      "en": "rentas"
+    },
+    {
+      "busca": "tengo que declarar criptomonedas si he perdido dinero",
+      "en": "perdidas"
+    },
+    {
+      "busca": "modelo 721 criptomonedas cuando es obligatorio",
+      "en": "modelo-721"
+    },
+    {
+      "busca": "hacienda sabe que tengo criptomonedas",
+      "en": "hacienda-lo-sabe"
+    },
+    {
+      "busca": "que pasa si no declaro criptomonedas",
+      "en": "no-declarar"
+    },
+    {
+      "busca": "como declarar criptomonedas binance",
+      "en": "¿Cómo declaro las criptomonedas de Binance, Revolut o Trade Republic?"
+    },
+    {
+      "busca": "fifo criptomonedas excel",
+      "en": "¿Puedo hacer el FIFO con Excel, o con un programa como CoinTracking?"
+    },
+    {
+      "busca": "declarar criptomonedas bizkaia",
+      "en": "¿Cambia algo si vivo en Bizkaia, Gipuzkoa, Álava o Navarra?"
+    }
+  ],
+  "como-hacer-un-diario-de-trading": [
+    {
+      "busca": "como hacer un diario de trading",
+      "en": "pasos"
+    },
+    {
+      "busca": "que es un diario de trading",
+      "en": "que-es"
+    },
+    {
+      "busca": "plantilla diario de trading gratis",
+      "en": "que-apuntar"
+    },
+    {
+      "busca": "diario de trading excel",
+      "en": "excel"
+    },
+    {
+      "busca": "bitacora de trading en excel",
+      "en": "excel"
+    },
+    {
+      "busca": "diario de trading notion",
+      "en": "excel"
+    },
+    {
+      "busca": "diario de trading online",
+      "en": "donde"
+    },
+    {
+      "busca": "diario de trading excel gratis",
+      "en": "¿Hay una plantilla de diario de trading en Excel gratis?"
+    },
+    {
+      "busca": "diario de trading pdf",
+      "en": "¿Sirve un diario de trading en PDF?"
+    }
+  ],
+  "ethereum": [
+    {
+      "busca": "que es ethereum y como funciona",
+      "en": "que-es"
+    },
+    {
+      "busca": "para que sirve ethereum",
+      "en": "contratos"
+    },
+    {
+      "busca": "staking ethereum como funciona",
+      "en": "staking"
+    },
+    {
+      "busca": "ethereum vs bitcoin",
+      "en": "bitcoin"
+    },
+    {
+      "busca": "ethereum puede superar a bitcoin",
+      "en": "bitcoin"
+    },
+    {
+      "busca": "ethereum es seguro",
+      "en": "riesgos"
+    },
+    {
+      "busca": "ethereum es buena inversion",
+      "en": "¿Ethereum es una buena inversión?"
+    },
+    {
+      "busca": "ethereum puede llegar a 10000",
+      "en": "¿Puede Ethereum llegar a 10.000 euros?"
+    },
+    {
+      "busca": "cuanto valdra ethereum en 2030",
+      "en": "¿Cuánto valdrá Ethereum en 2030?"
+    },
+    {
+      "busca": "por que ethereum baja",
+      "en": "¿Por qué está bajando Ethereum?"
+    },
+    {
+      "busca": "ethereum como minar",
+      "en": "¿Se puede minar Ethereum?"
+    },
+    {
+      "busca": "ethereum vs solana",
+      "en": "¿Qué es mejor, Solana o Ethereum?"
+    },
+    {
+      "busca": "donde comprar ethereum españa",
+      "en": "¿Dónde comprar Ethereum en España?"
+    },
+    {
+      "busca": "etf ethereum españa",
+      "en": "¿Hay un ETF de Ethereum en España?"
+    }
+  ],
+  "hyperliquid": [
+    {
+      "busca": "que es hyperliquid",
+      "en": "que-es"
+    },
+    {
+      "busca": "hyperliquid como funciona",
+      "en": "como-funciona"
+    },
+    {
+      "busca": "hyperliquid es descentralizado",
+      "en": "como-funciona"
+    },
+    {
+      "busca": "como depositar en hyperliquid",
+      "en": "depositar"
+    },
+    {
+      "busca": "como retirar de hyperliquid",
+      "en": "depositar"
+    },
+    {
+      "busca": "hyperliquid españa",
+      "en": "espana"
+    },
+    {
+      "busca": "hyperliquid vs aster",
+      "en": "comparativa"
+    },
+    {
+      "busca": "hyperliquid vs binance",
+      "en": "comparativa"
+    },
+    {
+      "busca": "hyperliquid staking rewards",
+      "en": "hype"
+    },
+    {
+      "busca": "hyperliquid es seguro",
+      "en": "riesgos"
+    },
+    {
+      "busca": "donde comprar hyperliquid",
+      "en": "¿Dónde se puede comprar HYPE desde España?"
+    },
+    {
+      "busca": "hyperliquid es buena inversion",
+      "en": "¿Es buena inversión HYPE?"
+    },
+    {
+      "busca": "hyperliquid informa a hacienda",
+      "en": "¿Hyperliquid informa a Hacienda?"
+    },
+    {
+      "busca": "hyperliquid es un broker",
+      "en": "¿Hyperliquid es un bróker?"
+    }
+  ],
+  "que-es-la-blockchain": [
+    {
+      "busca": "que es blockchain explicacion sencilla",
+      "en": "que-es"
+    },
+    {
+      "busca": "como funciona blockchain paso a paso",
+      "en": "como-funciona"
+    },
+    {
+      "busca": "quien invento blockchain",
+      "en": "origen"
+    },
+    {
+      "busca": "blockchain y bitcoin es lo mismo",
+      "en": "blockchain-y-bitcoin"
+    },
+    {
+      "busca": "diferencia entre blockchain y base de datos",
+      "en": "blockchain-y-bitcoin"
+    },
+    {
+      "busca": "tipos de blockchain",
+      "en": "tipos"
+    },
+    {
+      "busca": "diferencia entre blockchain publica y privada",
+      "en": "tipos"
+    },
+    {
+      "busca": "para que sirve el blockchain en las empresas",
+      "en": "para-que-sirve"
+    },
+    {
+      "busca": "que es blockchain en logistica",
+      "en": "para-que-sirve"
+    },
+    {
+      "busca": "blockchain ventajas y desventajas",
+      "en": "ventajas"
+    },
+    {
+      "busca": "blockchain es seguro",
+      "en": "seguridad"
+    },
+    {
+      "busca": "es seguro invertir en blockchain",
+      "en": "¿Es seguro invertir en blockchain?"
+    },
+    {
+      "busca": "cuanto pesa la blockchain de bitcoin",
+      "en": "¿Cuánto pesa la blockchain de Bitcoin?"
+    },
+    {
+      "busca": "cuanto tarda blockchain en verificar",
+      "en": "¿Cuánto tarda la blockchain en confirmar una operación?"
+    },
+    {
+      "busca": "diferencia entre blockchain y dlt",
+      "en": "¿Qué diferencia hay entre blockchain y DLT?"
+    },
+    {
+      "busca": "blockchain es legal",
+      "en": "¿Es legal la blockchain en España?"
+    },
+    {
+      "busca": "blockchain como crear",
+      "en": "¿Cómo se crea una blockchain propia?"
+    }
+  ],
+  "render": [
+    {
+      "busca": "que es render crypto",
+      "en": "que-es"
+    },
+    {
+      "busca": "render network 2026",
+      "en": "estado-actual"
+    },
+    {
+      "busca": "render network node operator",
+      "en": "tu-gpu"
+    },
+    {
+      "busca": "ganar dinero con gpu",
+      "en": "tu-gpu"
+    },
+    {
+      "busca": "alquilar mi gpu para ia",
+      "en": "tu-gpu"
+    },
+    {
+      "busca": "tokenomics render",
+      "en": "tokenomics"
+    },
+    {
+      "busca": "rndr a render",
+      "en": "rndr"
+    },
+    {
+      "busca": "render crypto prevision",
+      "en": "precio"
+    },
+    {
+      "busca": "render crypto precio euro",
+      "en": "precio"
+    },
+    {
+      "busca": "comprar render",
+      "en": "espana"
+    },
+    {
+      "busca": "render crypto staking",
+      "en": "¿Se puede hacer staking de RENDER?"
+    },
+    {
+      "busca": "render crypto opiniones",
+      "en": "¿Es Render una criptomoneda fiable?"
+    },
+    {
+      "busca": "render network rent my gpu",
+      "en": "¿Puedo ganar dinero con mi GPU en Render?"
+    }
+  ],
+  "solana": [
+    {
+      "busca": "que es solana y como funciona",
+      "en": "que-es"
+    },
+    {
+      "busca": "para que sirve solana",
+      "en": "que-es"
+    },
+    {
+      "busca": "por que solana cayo",
+      "en": "caidas"
+    },
+    {
+      "busca": "solana es inflacionaria",
+      "en": "sol"
+    },
+    {
+      "busca": "solana vs ethereum",
+      "en": "ethereum"
+    },
+    {
+      "busca": "solana es buena inversion",
+      "en": "¿Solana es una buena inversión?"
+    },
+    {
+      "busca": "puede solana llegar a 1000",
+      "en": "¿Puede Solana llegar a 1.000 euros?"
+    },
+    {
+      "busca": "cuanto valdra solana en 2030",
+      "en": "¿Cuánto valdrá Solana en 2030?"
+    },
+    {
+      "busca": "por que solana esta bajando",
+      "en": "¿Por qué está bajando Solana?"
+    },
+    {
+      "busca": "solana como minar",
+      "en": "¿Se puede minar Solana?"
+    },
+    {
+      "busca": "solana puede superar a ethereum",
+      "en": "¿Solana puede superar a Ethereum?"
+    },
+    {
+      "busca": "solana como comprar",
+      "en": "¿Dónde comprar Solana en España?"
+    },
+    {
+      "busca": "es seguro solana",
+      "en": "¿Solana es segura?"
+    }
+  ],
+  "worldcoin": [
+    {
+      "busca": "que es worldcoin y como funciona",
+      "en": "como-funciona"
+    },
+    {
+      "busca": "worldcoin es de openai",
+      "en": "origen"
+    },
+    {
+      "busca": "worldcoin españa hoy",
+      "en": "espana"
+    },
+    {
+      "busca": "worldcoin vuelve a españa",
+      "en": "espana"
+    },
+    {
+      "busca": "cuando vuelve worldcoin a españa",
+      "en": "¿Cuándo vuelve Worldcoin a España?"
+    },
+    {
+      "busca": "worldcoin es legal",
+      "en": "espana"
+    },
+    {
+      "busca": "worldcoin cuanto pagan por escanear el iris",
+      "en": "estado-actual"
+    },
+    {
+      "busca": "como retirar worldcoin en españa",
+      "en": "retirar"
+    },
+    {
+      "busca": "por que worldcoin no deja retirar dinero",
+      "en": "retirar"
+    },
+    {
+      "busca": "por que worldcoin esta bajando",
+      "en": "precio"
+    },
+    {
+      "busca": "worldcoin puede subir",
+      "en": "precio"
+    },
+    {
+      "busca": "bitcoin vs worldcoin",
+      "en": "precio"
+    },
+    {
+      "busca": "worldcoin es confiable",
+      "en": "controversias"
+    },
+    {
+      "busca": "worldcoin como recuperar mi cuenta",
+      "en": "¿Cómo recupero mi cuenta de Worldcoin?"
+    },
+    {
+      "busca": "worldcoin es buena inversion",
+      "en": "¿Worldcoin es una buena inversión?"
+    },
+    {
+      "busca": "por que la app de worldcoin no funciona",
+      "en": "¿Por qué no funciona la aplicación de Worldcoin?"
+    }
+  ],
+  "xrp": [
+    {
+      "busca": "que es xrp y para que sirve",
+      "en": "casos-de-uso"
+    },
+    {
+      "busca": "ripple y xrp es lo mismo",
+      "en": "que-es"
+    },
+    {
+      "busca": "xrp como funciona",
+      "en": "como-funciona"
+    },
+    {
+      "busca": "por que baja xrp",
+      "en": "precio"
+    },
+    {
+      "busca": "puede xrp llegar a 100 dolares",
+      "en": "precio"
+    },
+    {
+      "busca": "puede xrp llegar a 1000 dolares",
+      "en": "precio"
+    },
+    {
+      "busca": "xrp es limitado",
+      "en": "tokenomics"
+    },
+    {
+      "busca": "xrp es deflacionario",
+      "en": "tokenomics"
+    },
+    {
+      "busca": "xrp vs solana",
+      "en": "comparativa"
+    },
+    {
+      "busca": "xrp vs xlm",
+      "en": "comparativa"
+    },
+    {
+      "busca": "comprar xrp españa",
+      "en": "espana"
+    },
+    {
+      "busca": "xrp es una buena inversion",
+      "en": "¿XRP es una buena inversión?"
+    },
+    {
+      "busca": "xrp es confiable",
+      "en": "¿XRP es confiable?"
+    },
+    {
+      "busca": "xrp es una stablecoin",
+      "en": "¿XRP es una stablecoin?"
+    },
+    {
+      "busca": "puede xrp superar a bitcoin",
+      "en": "¿Puede XRP superar a Bitcoin?"
+    },
+    {
+      "busca": "xrp bbva españa",
+      "en": "¿BBVA vende XRP en España?"
+    }
+  ]
+}

@@ -1,399 +1,506 @@
-import GuiaSeccion from "@/components/guias/GuiaSeccion";
 import GuiaIndice from "@/components/GuiaIndice";
 import Link from "next/link";
-import GuiaAnuncio from "@/components/GuiaAnuncio";
-import { createClient } from "@/lib/supabase/server";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
-import GuideHeroStats from "@/components/GuideHeroStats";
-import GuideAnimatedStat from "@/components/GuideAnimatedStat";
-import GuideSpotlightCards from "@/components/GuideSpotlightCards";
-import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
 import GuideInteractions from "@/components/GuideInteractions";
 import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
 import GuideVideoEmbed from "@/components/GuideVideoEmbed";
+import GuiaAnuncio from "@/components/GuiaAnuncio";
+import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
+import Termino from "@/components/Termino";
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
+import GuiaCaptura from "@/components/guias/GuiaCaptura";
 import GuiaNota from "@/components/guias/GuiaNota";
+import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideOrbScanner from "./GuideOrbScanner";
 import GuideWorldTokenomics from "./GuideWorldTokenomics";
 import GuideWorldQuiz from "./GuideWorldQuiz";
 import "./worldcoin.css";
 
+/**
+ * Guía «Qué es Worldcoin». Revisada a fondo el 28-12-2026. Consulta objetivo: «qué es worldcoin».
+ *
+ * Lo que tiene y las demás no: que el reparto de WLD se cerró a gente nueva el
+ * 1-6-2026, qué dice cada decisión sobre España y qué red usar al retirar.
+ *
+ * LO QUE CADUCA, y de dónde sale cada cifra (todo leído el 28-12-2026; el
+ * detalle, en informes/guia-worldcoin-hoja-de-datos.md):
+ *  · Personas verificadas: contador de world.org/es-es. Sube cada día.
+ *  · Fin del reparto, retiradas, Earn, recuperar y borrar la cuenta: centro de
+ *    ayuda de World. Cambian los menús y los nombres de las aplicaciones.
+ *  · España: aepd.es y poderjudicial.es; la sentencia del 30-6-2026, por
+ *    despachos y prensa jurídica. Mirar si han vuelto o si hay recurso.
+ *  · Baviera: resolución publicada por el EDPB. Está recurrida.
+ *  · Reparto y calendario de WLD: documento oficial (versión 24-3-2026) y blog
+ *    de World del 10-4-2026. El ritmo vuelve a bajar en julio de 2028 y 2029.
+ *  · Precio, puesto, máximo y oferta: CoinGecko, en euros.
+ *  · Mercados y red de depósito: API de Kraken y Bitvavo.
+ * Al revisarla se cambian también el quiz, el dónut y el simulador.
+ */
 export const metadata = metadatosGuia("worldcoin", {
   alternates: { canonical: "/guias/worldcoin" },
-  title: "¿Qué es Worldcoin? La Cripto que Escanea tu Iris",
+  title: "Qué es Worldcoin (World) y qué pasa en España",
   description:
-    "Worldcoin a fondo: el Orb, World ID, World Chain, el token WLD y por qué el proyecto de Sam Altman ha sido prohibido en varios países. Con quiz y badge.",
+    "Qué es Worldcoin, hoy World: qué hace con tu iris, si ha vuelto a España, por qué ya no paga a gente nueva y cómo retirar tu dinero o borrar tus datos.",
   openGraph: {
-    title: "¿Qué es Worldcoin? La Criptomoneda que Escanea tu Iris",
-    description: "Cómo funciona el Orb, qué es la prueba de personalidad (Proof of Personhood), tokenomics de WLD y las controversias regulatorias. Con simulador, quiz y badge.",
+    title: "Qué es Worldcoin (World) y qué pasa en España",
+    description:
+      "Qué pasa con tu iris, si sigue pagando, cómo sacar los WLD a euros y qué han decidido la AEPD y los tribunales. Con simulador y quiz.",
     type: "article",
   },
 });
 
-const SECTIONS = [
-  { id: "origen", label: "Origen" },
-  { id: "como-funciona", label: "Cómo funciona" },
-  { id: "estado-actual", label: "Estado 2026" },
-  { id: "casos-de-uso", label: "Casos de uso" },
-  { id: "flashcards", label: "Glosario" },
-  { id: "tokenomics", label: "Tokenomics" },
-  { id: "controversias", label: "Controversias" },
+const SLUG = "worldcoin";
+
+const SECCIONES = [
+  { id: "origen", label: "Qué es" },
+  { id: "como-funciona", label: "Tu iris" },
+  { id: "espana", label: "En España" },
+  { id: "estado-actual", label: "Cuánto paga" },
+  { id: "retirar", label: "Retirar dinero" },
+  { id: "casos-de-uso", label: "Para qué sirve" },
+  { id: "tokenomics", label: "Cuántos WLD hay" },
+  { id: "precio", label: "Por qué baja" },
+  { id: "controversias", label: "¿Es fiable?" },
+  { id: "preguntas", label: "Preguntas" },
   { id: "quiz", label: "Quiz" },
 ];
 
-const HERO_STATS = [
-  { prefix: "", value: 26, suffix: "M+", dec: 0, label: "Humanos verificados\ncon el Orb" },
-  { prefix: "", value: 160, suffix: "+", dec: 0, label: "Países con\nOrbs activos" },
-  { prefix: "", value: 10, suffix: "B", dec: 0, label: "Tope máximo\nde tokens WLD" },
-  { prefix: "", value: 15, suffix: " años", dec: 0, label: "Plazo de reparto\nde grants" },
-];
-
-const USES = [
-  { icon: "🆔", title: "World ID: identidad sin identidad", desc: "Demuestra que eres un humano único ante cualquier app, sin revelar quién eres, mediante pruebas de conocimiento cero.", ex: "World App, integraciones de terceros" },
-  { icon: "💰", title: "Grants tipo renta básica", desc: "Cada humano verificado recibe WLD periódicamente — el experimento de UBI cripto más grande jamás intentado.", ex: "World App, grants semanales" },
-  { icon: "🗳️", title: "Votaciones sin bots ni duplicados", desc: "Sistemas de voto y encuestas donde cada persona cuenta exactamente una vez, sin cuentas falsas ni granjas de bots.", ex: "DAOs, consultas públicas piloto" },
-  { icon: "🎯", title: "Airdrops resistentes a sybil attacks", desc: "Proyectos reparten tokens solo entre humanos verificados, evitando que una sola persona reclame miles de veces con bots.", ex: "Airdrops en World Chain" },
-  { icon: "🔞", title: "Verificación de edad privada", desc: "Demuestra que eres mayor de edad sin enseñar tu DNI ni tu fecha de nacimiento real a la plataforma.", ex: "Apps de contenido restringido" },
-  { icon: "🤖", title: "Distinguir humano de IA", desc: "En la era de los deepfakes y los agentes de IA, World ID certifica que hay una persona real detrás de una cuenta o publicación.", ex: "Redes sociales, foros" },
-];
-
-const GLOSSARY_CARDS: TarjetaGiro[] = [
-  {
-    titulo: "El Orb",
-    frente: "La esfera que escanea tu iris",
-    idea: "Un aparato que **fotografía tu iris** para verificarte.",
-    puntos: ["Convierte la imagen en un **código matemático** (hash).", "Según Tools for Humanity, **borra la foto** tras procesarla."],
-  },
-  {
-    titulo: "World ID",
-    frente: "Tu pasaporte de «humano único»",
-    idea: "Una credencial que prueba que eres **una persona real**.",
-    puntos: ["Y que **no te has verificado dos veces**.", "**No lleva tu nombre**: usa pruebas de conocimiento cero."],
-  },
-  {
-    titulo: "Proof of Personhood",
-    frente: "El problema que quiere resolver",
-    idea: "Demostrar en internet que **no eres un bot**.",
-    puntos: ["Sin depender de un **DNI centralizado**.", "Como enseñar la cara, pero **verificable con matemáticas**."],
-  },
-  {
-    titulo: "Sybil attack",
-    frente: "El ataque que quiere hacer imposible",
-    idea: "Una persona crea **miles de identidades falsas**.",
-    puntos: ["Para acaparar **votos, airdrops o recursos**.", "Con World ID, **cada iris da un solo ID**."],
-  },
-  {
-    titulo: "Tools for Humanity",
-    frente: "La empresa detrás de Worldcoin",
-    idea: "Fundada en **2019** por **Sam Altman** y otros dos socios.",
-    puntos: ["Altman es el CEO de **OpenAI**.", "Ha recaudado **más de 250 millones** de dólares."],
-  },
-  {
-    titulo: "World Chain",
-    frente: "Dónde vive el token WLD",
-    idea: "Una **capa 2 de Ethereum** hecha con OP Stack.",
-    puntos: ["Forma parte de la **Superchain** de Optimism.", "**Da prioridad** a los usuarios verificados frente a los bots."],
-  },
-];
-
-const COUNTRY_CARDS: TarjetaGiro[] = [
-  {
-    titulo: "🇰🇪 Kenia",
-    frente: "El primero en frenarlo, en 2023",
-    idea: "Suspendió los Orbs por **seguridad de los datos**.",
-    puntos: ["Preocupaban las **colas de gente pobre** por la recompensa.", "Se reanudó en 2024 **con más control**."],
-  },
-  {
-    titulo: "🇪🇸 España",
-    frente: "La AEPD actuó en marzo de 2024",
-    idea: "Paró el uso de **datos biométricos** de forma urgente.",
-    puntos: ["Por riesgo para **menores** y consentimiento poco claro.", "La medida se **recurrió** ante los tribunales."],
-  },
-  {
-    titulo: "🇭🇰 Hong Kong",
-    frente: "Prohibición directa",
-    idea: "El regulador vio la recogida de iris **excesiva**.",
-    puntos: ["Ordenó **cesar operaciones**.", "Y **borrar los datos** de los residentes."],
-  },
-  {
-    titulo: "🇵🇹 Portugal / 🇫🇷 Francia",
-    frente: "Investigaciones abiertas",
-    idea: "Ambos cuestionan **pagar a cambio del iris**.",
-    puntos: ["Portugal limitó los datos de **menores**.", "Francia duda de que ese **consentimiento sea válido**."],
-  },
-];
-
 export default async function WorldcoinPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-
-  const SLUG = "worldcoin";
-
-  const [profileResult, savedResult] = await Promise.all([
-    user
-      ? supabase.from("profiles").select("full_name, role").eq("id", user.id).single()
-      : Promise.resolve({ data: null }),
-    user
-      ? supabase.from("guide_saves").select("id").eq("guide_slug", SLUG).eq("user_id", user.id).maybeSingle()
-      : Promise.resolve({ data: null }),
-  ]);
-
-  const profileData = profileResult.data;
-  const role = profileData?.role ?? "free";
-  const isPremium = role === "premium" || role === "admin";
-  const isAdmin = role === "admin";
-  const userName = profileData?.full_name || user?.email?.split("@")[0] || "Usuario";
-  const isRegistered = !!user;
-
-  let initialLiked = false;
-  if (user) {
-    const { data: likeRow } = await supabase
-      .from("guide_likes").select("id").eq("guide_slug", SLUG).eq("user_id", user.id).maybeSingle();
-    initialLiked = !!likeRow;
-  }
-  const initialSaved  = !!(savedResult as { data?: unknown }).data;
+  const d = await datosDeGuia(SLUG);
 
   return (
     <div className="gbc-wrap">
       <GuideBreadcrumbJsonLd slug={SLUG} />
+      <SiteNav {...d.nav} />
 
-      <SiteNav user={!!user} isPremium={isPremium} userName={user ? userName : undefined} isAdmin={isAdmin} />
-
-
-      {/* Hero */}
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
-          ¿Qué es Worldcoin?<br />
-          <span className="gbc-hero-gold">La cripto que te paga por escanear tu iris.</span>
+          Qué es Worldcoin<br />
+          <span className="gbc-hero-gold">y qué pasa con él en España</span>
         </h1>
-        <p className="gbc-hero-desc">
-          Sam Altman, el CEO de OpenAI, cree que en un mundo lleno de IA vamos a necesitar una forma
-          de demostrar que somos humanos. Su respuesta: <strong>un dispositivo esférico llamado Orb que escanea
-          tu iris y te regala criptomoneda a cambio</strong>. Esto es Worldcoin — cómo funciona, y por qué
-          medio mundo lo está investigando.
+        <p className="gbc-respuesta">
+          <strong>Worldcoin es un proyecto que escanea tu iris para demostrar que eres una persona y no un bot. Desde 2024
+          se llama World, y su criptomoneda es WLD.</strong>{" "}
+          En España no escanea a nadie desde marzo de 2024. Y desde el 1 de junio de 2026 ya no regala WLD a quien se
+          verifica por primera vez, en ningún país.
         </p>
-        <GuideHeroStats stats={HERO_STATS} />
+        <p className="gbc-revisado">Revisada el <strong>28 de diciembre de 2026</strong> · Datos leídos en World, la AEPD y las webs oficiales ese día</p>
       </header>
 
-      <GuiaIndice slug={SLUG} secciones={SECTIONS} />
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
-      {/* ── SECCIÓN 1: ORIGEN ── FREE */}
+      {/* ── 1 ── */}
       <GuiaSeccion
         id="origen"
         n={1}
         color="cielo"
-        rotulo="El problema"
-        titulo="El problema que Sam Altman quiere resolver: ¿quién es humano?"
-        enUnaLinea="Worldcoin nace de una pregunta: cómo demostrar que eres una persona real en un internet lleno de inteligencia artificial."
+        rotulo="Lo básico"
+        titulo="Qué es Worldcoin, por qué ahora se llama World y de quién es"
+        enUnaLinea="World es una red para demostrar que eres humano; la creó una empresa de Sam Altman y Alex Blania, y no pertenece a OpenAI."
       >
-          <div className="gbc-body">
+        <div className="gbc-body">
+          <p>
+            La idea nace de un problema: la inteligencia artificial ya escribe, habla y pone cara como una persona. ¿Cómo
+            sabes que hay alguien de verdad al otro lado? La respuesta de World es mirarte el ojo una vez y darte un
+            carné digital que dice «esta es una persona, y solo tiene un carné».
+          </p>
+          <p>Son varias piezas, y conviene no mezclarlas:</p>
+          <ul>
+            <li><strong>World ID</strong> es ese carné. Se guarda en tu móvil.</li>
+            <li><strong>El Orb</strong> es la esfera con cámaras que te mira el iris y la cara.</li>
+            <li><strong>Worldcoin (WLD)</strong> es la criptomoneda.</li>
+            <li><strong>World Money</strong> es la aplicación del dinero. Antes se llamaba World App.</li>
+            <li><strong>World Chain</strong> es su red, una <Termino slug="capa-2">capa 2</Termino> de <Link href="/guias/ethereum">Ethereum</Link>.</li>
+          </ul>
+          <p>
+            El 17 de octubre de 2024 el proyecto pasó de llamarse Worldcoin a World. La moneda conservó el nombre.
+          </p>
+          <h3 className="gbc-sub">¿Worldcoin es de Sam Altman o de OpenAI?</h3>
+          <p>
+            De Altman, en parte; de OpenAI, no. Detrás está <strong>Tools for Humanity</strong>, una empresa fundada en 2019 por
+            Sam Altman, Alex Blania y Max Novendstern. Blania la dirige y Altman preside. OpenAI, la empresa de ChatGPT, es
+            otra compañía, que también dirige Altman.
+          </p>
+          <p>
+            El protocolo lo tutela World Foundation, una fundación registrada en las islas Caimán. Encarga el trabajo a
+            Tools for Humanity.
+          </p>
+          <p>
+            Al lanzar la moneda, en julio de 2023, los dos fundadores escribieron que el proyecto podría «mostrar con el
+            tiempo un posible camino hacia una renta básica financiada por la IA». Lo decían como una posibilidad, no como una promesa.
+          </p>
+        </div>
+        <div className="gbc-tabla-caja">
+          <table className="gbc-tabla">
+            <thead><tr><th>World en cifras</th><th>28 de diciembre de 2026</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Personas verificadas</strong></td><td>18,2 millones, según su web</td></tr>
+              <tr><td><strong>Precio de 1 WLD</strong></td><td>0,22 euros</td></tr>
+              <tr><td><strong><Termino slug="market-cap">Capitalización</Termino></strong></td><td>868 millones de euros, puesto 66</td></tr>
+              <tr><td><strong><Termino slug="ath">Máximo histórico</Termino></strong></td><td>10,73 euros, el 9 de marzo de 2024: hoy está <strong>un 98 %</strong> por debajo</td></tr>
+              <tr><td><strong>WLD <Termino slug="oferta-circulante">en circulación</Termino></strong></td><td>3.858 millones, de 10.000 millones</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="gbc-fuente">Personas verificadas y empresa: world.org. Precio, puesto, máximo y monedas: CoinGecko, en euros. Cita: carta de los fundadores en world.org, traducida por nosotros.</p>
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">Ojo con la cifra de 26 millones</div>
+          <div className="gbc-nota-cuerpo">
             <p>
-              En 2019, Sam Altman dirigía OpenAI y veía de primera mano hacia dónde iba la inteligencia
-              artificial. Llegó a una conclusión incómoda: la IA ya puede generar texto, voces, caras y
-              comportamientos indistinguibles de los humanos. Y eso deja a internet con un problema de fondo: ya
-              no vamos a poder saber si hay una persona real al otro lado de la pantalla.
-            </p>
-            <p>
-              Junto al físico Alex Blania y Max Novendstern fundó Tools for Humanity. La propuesta era radical:{" "}
-              <strong>un sistema biométrico que verifica que eres un humano único</strong>, sin depender de un DNI, un gobierno
-              ni una red social. Y que, de paso, reparte una nueva criptomoneda entre todos los verificados,
-              como una especie de renta básica universal experimental.
+              Verás escrito que «26 millones de personas han pasado por el Orb». Es un error. En mayo de 2025, World hablaba
+              de 26 millones de <strong>usuarios de la aplicación</strong> y de 12,5 millones de verificados. Tampoco hay Orbs
+              en 160 países: de esos países son sus participantes, y la propia web avisa de que no en todos opera.
             </p>
           </div>
-
-          <div className="gbc-quote">
-            <div className="gbc-quote-t">
-              «Si la IA automatiza la mayoría del trabajo, necesitaremos algo como una renta básica universal.
-              Y para repartirla de forma justa, primero necesitas saber quién es una persona real.»
-            </div>
-            <div className="gbc-quote-a">— Sam Altman, sobre la tesis fundacional de Worldcoin</div>
-          </div>
-
-          <div className="gbc-body" style={{ marginTop: 28 }}>
-            <p>
-              El proyecto se presentó públicamente en 2021 y lanzó su token en julio de 2023. En 2025, la compañía renombró el ecosistema de <strong>Worldcoin</strong> a{" "}
-              <strong>World</strong>. Quería dejar claro que el proyecto es mucho más que un token: es una
-              identidad digital (World ID), una app (World App) y su propia red blockchain (World Chain). El token sigue llamándose <strong>WLD</strong>.
-            </p>
-          </div>
+        </GuiaNota>
       </GuiaSeccion>
 
-      {/* ── SECCIÓN 2: CÓMO FUNCIONA ── FREE */}
+      {/* ── 2 ── */}
       <GuiaSeccion
         id="como-funciona"
         n={2}
         color="lila"
-        rotulo="Cómo funciona"
-        titulo="Cómo funciona: el Orb, World ID y World Chain"
-        enUnaLinea="El Orb convierte tu iris en un código que solo sirve para comprobar que eres único, y World ID lo demuestra ante una aplicación sin revelar quién eres."
+        rotulo="Por dentro"
+        titulo="Qué hace Worldcoin con tu iris"
+        enUnaLinea="El Orb hace fotos de tus ojos y tu cara, saca un código, manda las fotos cifradas a tu móvil y las borra; el código sirve para que no te apuntes dos veces."
       >
-          <div className="gbc-body">
-            <p>
-              El proceso, en teoría, es sencillo. Te acercas a un Orb, un dispositivo esférico pulido del tamaño de un balón de playa. Miras a su
-              cámara durante unos segundos y el aparato captura el patrón único de tu iris con sensores
-              infrarrojos y de luz visible.
-            </p>
-            <p>
-              Ese patrón se convierte en un código matemático (un <em>hash</em>) que representa tu iris sin ser
-              una imagen legible. Según Tools for Humanity, la fotografía original se elimina del dispositivo tras
-              el procesado — solo el hash, cifrado, se usa para comprobar en el futuro que ese iris no se ha
-              verificado ya con otra cuenta. A cambio, recibes tu <strong>World ID</strong> y un primer reparto de
-              tokens WLD en la app.
-            </p>
-          </div>
+        <div className="gbc-body">
+          <p>Según explica World, el recorrido es este:</p>
+          <ol>
+            <li><strong>Te colocas delante del Orb.</strong> Fotografía tus ojos y tu cara, también con luz infrarroja.</li>
+            <li><strong>Calcula un código.</strong> Es una fila de números que describe el dibujo de tu iris.</li>
+            <li><strong>Comprueba que eres nuevo.</strong> Compara ese código con los de los demás. Si ya estabas, no te da otro carné.</li>
+            <li><strong>Te devuelve las fotos.</strong> Van cifradas a tu móvil y se borran del Orb.</li>
+          </ol>
+          <p>
+            Desde 2024, el código no se guarda entero. Se parte en trozos que tienen servidores distintos y se compara sin
+            juntarlos. Es una <Termino slug="computacion-multiparte">técnica de cálculo repartido</Termino>. Antes no era así: hasta
+            mayo de 2024 los códigos se guardaban <strong>sin cifrar en una base de datos</strong>, y la autoridad de Baviera
+            se lo reprochó.
+          </p>
+        </div>
 
-          <GuiaNota color="amarillo">
-            <div className="gbc-nota-titulo">La pieza clave: pruebas de conocimiento cero</div>
-            <div className="gbc-nota-cuerpo">
-              <p>Cuando usas World ID para verificarte en una app, no le envías tu iris ni tu hash — le envías una{" "}
-              <em> prueba matemática</em> de que posees un World ID válido y único, sin revelar cuál. Es como
-              demostrar que tienes carné de conducir sin enseñar el carné: la app solo aprende «sí, es un
-              humano único verificado», nada más.</p>
-            </div>
-          </GuiaNota>
+        <GuideOrbScanner />
 
-          <GuideOrbScanner />
+        <div className="gbc-body" style={{ marginTop: 28 }}>
+          <h3 className="gbc-sub">Qué ve una web cuando usas tu World ID</h3>
+          <p>
+            Solo un «sí, es una persona única». No recibe tu nombre ni tu iris. Lo consigue con una{" "}
+            <Termino slug="prueba-de-conocimiento-cero">prueba de conocimiento cero</Termino>: demuestras que tienes el carné sin enseñarlo.
+          </p>
+          <h3 className="gbc-sub">Entonces, ¿es anónimo?</h3>
+          <p>
+            Ahí está la pelea. La empresa dice que lo que queda ya no son datos personales. Los reguladores no lo dan por
+            bueno. En febrero de 2026, la AEPD respondió que ese código <strong>parece un dato biométrico</strong>, porque sirve para
+            distinguirte de todos los demás. Colombia dijo algo parecido en junio: cifrarlo y trocearlo no lo hace anónimo.
+          </p>
+        </div>
+        <p className="gbc-fuente">Proceso: documento técnico y preguntas frecuentes de World. Códigos sin cifrar: resolución de la autoridad de Baviera, publicada por el Comité Europeo de Protección de Datos. Opinión de la AEPD: advertencia AI/00061/2026.</p>
       </GuiaSeccion>
 
-      {/* ── SECCIÓN 3: ESTADO 2026 ── */}
+      {/* ── 3 ── */}
       <GuiaSeccion
-        id="estado-actual"
+        id="espana"
         n={3}
         color="amarillo"
-        rotulo="Dónde está hoy"
-        titulo="Worldcoin en 2026: de experimento a red global"
-        enUnaLinea="Más de 26 millones de personas han pasado por un Orb, y el proyecto ahora se llama World: identidad, aplicación y red propia."
+        rotulo="Si vives en España"
+        titulo="¿Worldcoin ha vuelto a España?"
+        enUnaLinea="No: quiso volver en febrero de 2026 con un local en Barcelona, la AEPD le mandó una advertencia y la empresa aplazó el regreso sin dar fecha."
       >
-          <div className="gbc-body">
-            <p>
-              Lo que empezó como un proyecto experimental con un puñado de Orbs en San Francisco y Nairobi
-              se ha convertido en una de las redes de identidad digital más grandes del mundo. <strong>Más de 26
-              millones de personas han pasado por un Orb</strong>, y la compañía sigue desplegando dispositivos —
-              ahora también en tiendas, quioscos y puntos de venta en más de 160 países.
-            </p>
-            <p>
-              World Chain, la Layer 2 de <Link href="/guias/ethereum">Ethereum</Link> del proyecto, prioriza el tráfico de usuarios verificados
-              con World ID frente al de bots — una propuesta directa contra el problema del spam y el MEV
-              (extracción de valor por bots) que afecta a otras redes.
-            </p>
-          </div>
-
-          <div className="gbc-stats">
-            <GuideAnimatedStat end={26} suffix="M+" decimals={0} label="Humanos verificados con el Orb" source="Tools for Humanity, 2026" />
-            <GuideAnimatedStat end={160} suffix="+" decimals={0} label="Países con Orbs activos" source="World Network, 2026" />
-            <GuideAnimatedStat end={250} prefix="$" suffix="M+" decimals={0} label="Financiación recaudada" source="Crunchbase, rondas acumuladas" />
-            <GuideAnimatedStat end={10} suffix="B" decimals={0} label="Tope máximo de tokens WLD" source="Worldcoin Foundation" />
-          </div>
-
-          <GuiaNota color="menta">
-            <div className="gbc-nota-titulo">De Worldcoin a World</div>
-            <div className="gbc-nota-cuerpo">
-              <p>En 2025 la marca «Worldcoin» pasó a un segundo plano y la compañía adoptó «World» como
-              nombre paraguas de todo el ecosistema: World ID (identidad), World App (la super-app/wallet)
-              y World Chain (la red). El token conserva el ticker WLD. El cambio refleja la ambición del
-              proyecto: dejar de ser «una cripto más» para convertirse en la capa de identidad de internet.</p>
-            </div>
-          </GuiaNota>
+        <div className="gbc-body">
+          <p>
+            A 28 de diciembre de 2026 no hemos encontrado ningún anuncio de regreso. Si alguien te ofrece escanearte el iris en un
+            centro comercial, desconfía. Así se ha llegado hasta aquí:
+          </p>
+          <ul>
+            <li><strong>6 de marzo de 2024.</strong> La AEPD, la agencia que protege nuestros datos, ordena parar el escaneo. Había quejas por falta de información, por menores escaneados y porque no dejaban echarse atrás. La orden valía tres meses.</li>
+            <li><strong>4 de junio de 2024.</strong> La empresa se compromete a no volver hasta que decida Baviera, donde tiene su sede europea, o hasta final de año.</li>
+            <li><strong>Diciembre de 2024.</strong> Baviera concluye que incumplió la ley europea y le ordena borrar códigos de iris. La empresa recurre.</li>
+            <li><strong>16 de febrero de 2026.</strong> La AEPD advierte de que el nuevo plan también puede incumplir la ley. La empresa pospone el regreso.</li>
+            <li><strong>30 de junio de 2026.</strong> La Audiencia Nacional da la razón a la AEPD por la orden de 2024. Todavía cabía recurrir al Supremo.</li>
+          </ul>
+        </div>
+        <GuiaCaptura archivo="/capturas/worldcoin/aviso-aepd-world.webp">
+          La nota de la AEPD, del 16 de febrero de 2026: la empresa pospone su regreso mientras revisa cómo trata los datos.
+        </GuiaCaptura>
+        <div className="gbc-body">
+          <h3 className="gbc-sub">¿Es legal Worldcoin en España?</h3>
+          <p>
+            Tener, comprar o vender WLD es legal. Lo que se frenó fue el escaneo. La orden de 2024 caducó a los tres meses, así que
+            hoy no hay un veto con fecha. Lo que hay es un aviso serio: si vuelve igual, se expone a otra orden.
+          </p>
+          <p>
+            Un detalle del plan aplazado: en España <strong>no pensaban pagar en criptomonedas</strong>, sino con ventajas en
+            servicios y suscripciones.
+          </p>
+        </div>
+        <p className="gbc-fuente">Notas de la AEPD del 4 de junio de 2024 y del 16 de febrero de 2026, y texto de la advertencia. Sentencia de la Audiencia Nacional: análisis del despacho Baylos, 11 de septiembre de 2026, y prensa jurídica.</p>
       </GuiaSeccion>
 
-      {/* ── Anuncio de media guía ── */}
-      <GuiaAnuncio producto="cursos" variante="compacto" estado={isPremium ? "premium" : isRegistered ? "cuenta" : "anonimo"} />
+      <GuiaAnuncio producto="cursos" variante="compacto" estado={d.estado} />
 
-      {/* ── SECCIÓN 4: CASOS DE USO ── */}
+      {/* ── 4 ── */}
       <GuiaSeccion
-        id="casos-de-uso"
+        id="estado-actual"
         n={4}
         color="menta"
-        rotulo="Para qué sirve"
-        titulo="Para qué sirve World ID más allá de cobrar tokens"
-        enUnaLinea="El reparto de WLD es el gancho; el producto de verdad es World ID, una forma de demostrar que detrás de una cuenta hay una persona."
+        rotulo="El dinero gratis"
+        titulo="¿Cuánto paga Worldcoin por escanear el iris?"
+        enUnaLinea="Hoy, nada a quien empieza: el reparto se cerró el 1 de junio de 2026, y solo cobran quienes ya estaban dentro, hasta acabar sus doce meses."
       >
-          <div className="gbc-body">
+        <div className="gbc-body">
+          <p>
+            Durante tres años, World regaló WLD a quien se verificaba. Primero una cantidad de golpe y luego un poco
+            cada mes. Eso se ha terminado:
+          </p>
+          <ul>
+            <li><strong>Si te verificas ahora,</strong> no recibes WLD.</li>
+            <li><strong>Si empezaste antes del 1 de junio de 2026,</strong> sigues cobrando cada mes hasta completar doce. Después no hay otro ciclo.</li>
+            <li><strong>Lo que no pidas en su mes se pierde.</strong> No se acumula.</li>
+            <li><strong>Lo reservado sin cobrar</strong> caducó el 31 de julio de 2025.</li>
+            <li><strong>Invitar a amigos</strong> tampoco paga: ese programa también acabó.</li>
+          </ul>
+          <h3 className="gbc-sub">Cuánto era en euros</h3>
+          <p>
+            En agosto de 2025, pasar por el Orb daba <strong>25 WLD de entrada</strong> y unos 3 al mes. Al precio de hoy, esos 25 son
+            menos de 6 euros. En marzo de 2024, con WLD en su récord, la misma cantidad habría valido unos 268.
+          </p>
+          <p>
+            Por eso circulan cifras tan distintas: dependen del día en que se escribieron. Si un vídeo te promete 70 u 80
+            euros por ir a un Orb, es viejo o es mentira.
+          </p>
+        </div>
+        <p className="gbc-fuente">Fin del reparto: centro de ayuda de World, «Actualizaciones al Programa de Airdrop». Cantidades: documento oficial de World, versión de marzo de 2026. Euros: cálculo propio con precios de CoinGecko.</p>
+      </GuiaSeccion>
+
+      {/* ── 5 ── */}
+      <GuiaSeccion
+        id="retirar"
+        n={5}
+        color="cielo"
+        rotulo="Paso a paso"
+        titulo="Cómo retirar el dinero de Worldcoin a tu banco"
+        enUnaLinea="Hay dos caminos: vender desde World Money con un proveedor externo, si aparece en tu país, o enviar los WLD a un exchange y venderlos allí."
+      >
+        <div className="gbc-body">
+          <h3 className="gbc-sub">Camino 1: directo desde la aplicación</h3>
+          <ol>
+            <li>Abre <strong>World Money</strong> y, en Inicio, toca los tres puntos.</li>
+            <li>Elige <strong>Retirar</strong>, después WLD y después <strong>Cuenta Fiat</strong>, que es como llama al banco o la tarjeta.</li>
+            <li>Pon la cantidad y elige proveedor. Compara lo que recibirás, porque cada uno cobra lo suyo.</li>
+            <li>Termina en la web del proveedor. Puede pedirte <Termino slug="kyc">tu documento de identidad</Termino>.</li>
+          </ol>
+          <p>
+            Tarda hasta 3 días hábiles. World dice que depende de dónde estés, y no publica la lista de países. Si no te
+            sale esa opción, usa el otro camino.
+          </p>
+          <h3 className="gbc-sub">Camino 2: a través de un exchange</h3>
+          <ol>
+            <li>Abre cuenta en un <Termino slug="exchange">exchange</Termino> autorizado que venda WLD por euros. El 28 de diciembre de 2026 lo hacían <strong>Kraken y Bitvavo</strong>.</li>
+            <li>Busca allí la opción de depositar WLD y <strong>mira qué red acepta</strong>.</li>
+            <li>En World Money, elige <strong>Retirar</strong>, WLD y <strong>Aplicación de cripto</strong>. Escoge esa misma red y pega la dirección.</li>
+            <li>Envía primero una cantidad pequeña. Cuando llegue, manda el resto, véndelo por euros y pásalo a tu banco.</li>
+          </ol>
+        </div>
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">La red equivocada puede costarte los WLD</div>
+          <div className="gbc-nota-cuerpo">
             <p>
-              El reparto de WLD es solo el gancho inicial. <strong>El verdadero producto es World ID</strong>, y ya se está
-              usando — o probando — para resolver problemas muy concretos de la era digital.
+              Tus WLD están en World Chain. Bitvavo, por ejemplo, solo los recibe por la red de Ethereum. Si las dos redes no
+              coinciden, el dinero puede perderse, y World no lo puede recuperar. Si no encuentras una red común, no envíes:
+              pregunta antes al exchange.
             </p>
           </div>
-          <GuideSpotlightCards uses={USES} />
+        </GuiaNota>
+        <div className="gbc-body" style={{ marginTop: 24 }}>
+          <h3 className="gbc-sub">Por qué Worldcoin no te deja retirar</h3>
+          <ul>
+            <li><strong>Los WLD están en Earn o en la antigua bóveda.</strong> Sácalos primero a tu saldo. De Earn pueden tardar.</li>
+            <li><strong>Ya los enviaste y no llegan.</strong> Espera 48 horas y escribe al exchange, no a World.</li>
+            <li><strong>Tu cuenta está restringida.</strong> Pierdes el soporte, el cobro mensual y la retirada al banco. Pero según World puedes seguir enviando tus monedas: te queda el camino 2.</li>
+          </ul>
+          <h3 className="gbc-sub">¿Qué paga a Hacienda?</h3>
+          <p>
+            Hacienda no ha hablado de World en concreto, que sepamos. Lo que sí ha dicho es cómo ve las monedas que te regalan: son{" "}
+            <strong>una ganancia el día que las recibes</strong>, por lo que valían entonces, y van a la{" "}
+            <Termino slug="base-general">base general</Termino> de la renta. Al venderlas, cuenta la diferencia.
+          </p>
+          <p>
+            Un ejemplo: recibiste 25 WLD a 1 euro. Declaras 25 euros. Si hoy los vendes a 0,22, sacas 5,50 y tienes una pérdida de
+            19,50, que <Termino slug="compensacion-de-perdidas">se puede restar</Termino> de lo que ganes vendiendo otras. Más, en la guía de{" "}
+            <Link href="/guias/fiscalidad-cripto-espana">fiscalidad de las criptomonedas en España</Link>.
+          </p>
+        </div>
+        <p className="gbc-fuente">Pasos, plazos y restricciones: centro de ayuda de World. Mercados y red: API de Kraken y Bitvavo, 28 de diciembre de 2026. Regalos de criptomonedas: consulta V0648-24 de la Dirección General de Tributos.</p>
       </GuiaSeccion>
 
-      {/* ── FLASHCARDS: GLOSARIO ── */}
-      <GuiaSeccion id="flashcards" n={5} color="lila" rotulo="Glosario" titulo="Términos clave">
-        <GuideFlipCards cards={GLOSSARY_CARDS} />
+      {/* ── 6 ── */}
+      <GuiaSeccion
+        id="casos-de-uso"
+        n={6}
+        color="lila"
+        rotulo="Uso real"
+        titulo="Para qué sirve World ID, ahora que ya no paga"
+        enUnaLinea="Sirve para enseñar en una web que eres una persona, y ya se usa en Zoom o Tinder; no demuestra quién eres ni que seas de fiar."
+      >
+        <div className="gbc-body">
+          <p>Hay tres niveles, y solo el más alto exige ir a un Orb:</p>
+          <ul>
+            <li><strong>Prueba de humanidad.</strong> Con el Orb. Dice que eres una persona única.</li>
+            <li><strong>Prueba con documento.</strong> Con el chip del pasaporte. Confirma datos como la edad o el país.</li>
+            <li><strong>Prueba de presencia.</strong> Con un selfi. Dice que hay alguien delante del móvil.</li>
+          </ul>
+          <p>
+            World anuncia acuerdos con <strong>Zoom</strong>, para saber si hablas con una persona o con una imitación hecha por
+            ordenador, y con <strong>Tinder</strong>, contra los perfiles falsos. También sirve para que nadie vote o cobre dos veces
+            con mil cuentas inventadas.
+          </p>
+          <p>
+            Lo que no hace: no confirma tu nombre ni dice si lo que cuentas es verdad. La propia World lo reconoce. Un
+            estafador también tiene iris.
+          </p>
+        </div>
+        <p className="gbc-fuente">Preguntas frecuentes y página de World ID en world.org, 28 de diciembre de 2026.</p>
       </GuiaSeccion>
 
-      {/* ── SECCIÓN 5: TOKENOMICS ── */}
+      {/* ── 7 ── */}
       <GuiaSeccion
         id="tokenomics"
-        n={6}
-        color="cielo"
-        rotulo="El token"
-        titulo="Tokenomics: cómo se reparten los 10.000 millones de WLD"
-        enUnaLinea="Hay un máximo de 10.000 millones de WLD, y tres de cada cuatro se reparten entre personas verificadas a lo largo de unos 15 años."
+        n={7}
+        color="amarillo"
+        rotulo="La moneda"
+        titulo="Cuántos WLD hay y cuántos quedan por salir"
+        enUnaLinea="Hay 10.000 millones de WLD creados y circulan 3.858; cada día se desbloquean unos 2,9 millones más, y así seguirá, cada vez más despacio, hasta 2038."
       >
-          <div className="gbc-body">
-            <p>
-              El suministro de WLD tiene un tope máximo de 10.000 millones de tokens. <strong>La mayor parte —
-              tres de cada cuatro tokens — está reservada para repartirse entre los humanos verificados</strong> a
-              lo largo de unos 15 años, en forma de grants periódicos. El resto se divide entre el equipo
-              de Tools for Humanity, los inversores que financiaron el proyecto antes del lanzamiento, y
-              una reserva gestionada por la Worldcoin Foundation.
-            </p>
-          </div>
-          <GuideWorldTokenomics />
-          <GuiaNota color="amarillo">
-            <div className="gbc-nota-titulo">Por qué importa el reparto a 15 años</div>
-            <div className="gbc-nota-cuerpo">
-              <p>Repartir el 75% del suministro tan lentamente busca dos cosas: evitar que la entrada masiva
-              de tokens dispare la inflación de golpe, y dar tiempo a que la red crezca — cuantos más humanos
-              se verifiquen con el tiempo, más «tarta» queda por repartir entre los que llegan tarde. Los
-              tokens del equipo e inversores, como en la mayoría de proyectos cripto, están sujetos a
-              periodos de bloqueo (vesting) para evitar ventas masivas nada más salir a bolsa.</p>
-            </div>
-          </GuiaNota>
+        <div className="gbc-body">
+          <p>
+            Tres de cada cuatro WLD son para lo que World llama «la comunidad». Los demás son de la empresa que lo creó: de su equipo,
+            de quienes pusieron dinero y de una reserva pequeña.
+          </p>
+        </div>
+        <GuideWorldTokenomics />
+        <GuiaCaptura archivo="/capturas/worldcoin/reparto-wld.webp">
+          El reparto en el documento oficial de World: 75 % comunidad, 11,1 % equipo, 13,6 % inversores y 0,3 % reserva.
+        </GuiaCaptura>
+        <div className="gbc-body">
+          <p>
+            «Comunidad» no quiere decir que ya sea de la gente. Esos WLD los administra World Foundation, que decide a quién van y
+            cuándo. Su objetivo era dar a los usuarios al menos el 60 % del total. Con el reparto cerrado, no hemos
+            encontrado que explique cómo piensa llegar.
+          </p>
+          <h3 className="gbc-sub">El grifo de WLD</h3>
+          <p>
+            Las monedas <Termino slug="liberacion-de-tokens">se desbloquean</Termino> un poco cada día. El 24 de julio de 2026
+            el ritmo bajó un 43 %: <strong>de 5,1 a 2,9 millones de WLD diarios</strong>. A precio de hoy, son unos 650.000 euros
+            cada día que podrían venderse. No todos se venden, pero pueden.
+          </p>
+          <p>
+            Casi todo lo del equipo y los inversores habrá salido a finales de julio de 2028. Lo de la comunidad, en julio de 2038.
+            A partir de entonces se podrían crear más, hasta un 1,5 % al año.
+          </p>
+        </div>
+        <p className="gbc-fuente">Reparto y calendario: documento oficial de World, versión del 24 de marzo de 2026. Bajada del ritmo: blog de World, 10 de abril de 2026.</p>
       </GuiaSeccion>
 
-      {/* ── SECCIÓN 6: CONTROVERSIAS ── */}
+      {/* ── 8 ── */}
+      <GuiaSeccion
+        id="precio"
+        n={8}
+        color="menta"
+        rotulo="El precio"
+        titulo="Por qué baja Worldcoin y si puede volver a subir"
+        enUnaLinea="WLD vale un 98 % menos que en su récord; para volver a él, el proyecto entero tendría que valer unas 48 veces lo que vale hoy."
+      >
+        <div className="gbc-body">
+          <p>Nadie puede señalar una sola causa, pero hay cuatro cosas a la vista:</p>
+          <ul>
+            <li><strong>Salen muchas monedas.</strong> En abril circulaban 3.300 millones y ahora 3.858. Si no entra más dinero, cada una vale menos.</li>
+            <li><strong>Se regalaron.</strong> A quien recibe algo gratis le cuesta poco venderlo.</li>
+            <li><strong>Los frenos legales.</strong> Cada país que lo para le quita usuarios.</li>
+            <li><strong>Todo el mercado ha caído.</strong> En doce meses, Bitcoin ha perdido un 45 % en euros, y WLD alrededor de la mitad.</li>
+          </ul>
+          <h3 className="gbc-sub">¿Worldcoin puede subir a 1 o a 10 euros?</h3>
+          <p>
+            No lo sabe nadie. Lo que sí se puede es calcular qué supondría, multiplicando el precio por las monedas que circulan:
+          </p>
+        </div>
+        <div className="gbc-tabla-caja">
+          <table className="gbc-tabla">
+            <thead><tr><th>Si 1 WLD valiera…</th><th>Todo WLD valdría</th><th>Frente a hoy</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1 euro</strong></td><td>3.858 millones de euros</td><td>4,4 veces más</td></tr>
+              <tr><td><strong>10 euros</strong></td><td>38.581 millones de euros</td><td>44 veces más</td></tr>
+              <tr><td><strong>10,73 euros</strong>, su récord</td><td>41.398 millones de euros</td><td>48 veces más</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="gbc-fuente">Cálculo propio con datos de CoinGecko del 28 de diciembre de 2026. Monedas en abril: blog de World.</p>
+        <div className="gbc-body" style={{ marginTop: 24 }}>
+          <p>
+            Hay una trampa en el récord. En marzo de 2024 circulaban muchas menos monedas: llegar a 10,73 euros entonces costó mucho
+            menos dinero del que costaría hoy. Y si salieran las 10.000 millones, habría 2,6 veces más que ahora.
+          </p>
+          <h3 className="gbc-sub">Bitcoin vs Worldcoin</h3>
+          <p>
+            Se parecen en poco. <Link href="/guias/bitcoin">Bitcoin</Link> no tiene dueño, reparte sus monedas a quien protege la red y
+            no te pide ningún dato. En World hay una empresa y una fundación que deciden, y para entrar del todo hay que dar el iris.
+            En valor, Bitcoin es unas mil veces mayor.
+          </p>
+        </div>
+      </GuiaSeccion>
+
+      {/* ── 9 ── */}
       <GuiaSeccion
         id="controversias"
-        n={7}
+        n={9}
         color="coral"
-        rotulo="Riesgos reales"
-        titulo="Las controversias: privacidad, ética y prohibiciones"
-        enUnaLinea="Un iris filtrado no se puede cambiar como una contraseña: por eso los reguladores miran a Worldcoin con lupa."
+        rotulo="Lo que puede salir mal"
+        titulo="¿Worldcoin es confiable? Riesgos y países que lo han frenado"
+        enUnaLinea="Hay una empresa conocida detrás, pero reguladores de varios continentes han concluido que no pidió bien el permiso, y un iris no se cambia como una contraseña."
       >
-          <div className="gbc-body">
-            <p>
-              Worldcoin no ha sido bien recibido en todas partes. Pedir a millones de personas que entreguen
-              su dato biométrico más único e irremplazable — el iris no se puede «cambiar» como una
-              contraseña si se filtra — ha puesto al proyecto bajo la lupa de reguladores de todo el mundo.
-            </p>
-            <p>
-              Hay dos críticas centrales. La <strong>de privacidad</strong>: ¿qué pasa si esa base de datos
-              biométrica se filtra o se usa para algo distinto a lo prometido? Y la <strong>ética</strong>:
-              varios de los primeros despliegues del Orb se hicieron en países con ingresos bajos —
-              Kenia, Indonesia — pagando cantidades pequeñas a cambio del escaneo, lo que generó dudas
-              sobre si el consentimiento era realmente libre o si se estaba explotando la necesidad económica
-              de la gente.
-            </p>
-          </div>
-
-          <h3 className="gbc-sub">Radar regulatorio</h3>
-          <GuideFlipCards cards={COUNTRY_CARDS} tipo="riesgo" />
-
-          <GuiaNota color="coral">
-            <div className="gbc-nota-titulo">El riesgo que no tiene marcha atrás</div>
-            <div className="gbc-nota-cuerpo">
-              <p>Una contraseña filtrada se puede cambiar. Una tarjeta de crédito robada se puede cancelar.{" "}
-              <strong>Un iris filtrado es para siempre</strong> — es la razón por la que los reguladores tratan los datos
-              biométricos con un estándar de protección mucho más alto que cualquier otro dato personal.
-              Tools for Humanity insiste en que no almacena imágenes y en que el sistema está diseñado para
-              minimizar ese riesgo, pero la discusión sobre si es suficiente sigue abierta en varios países.</p>
-            </div>
-          </GuiaNota>
+        <div className="gbc-body">
+          <p>
+            No hemos visto pruebas de que sea una estafa: la empresa existe, publica buena parte de su código y WLD se vende en mercados serios.
+            El problema es otro. Muchos reguladores creen que <strong>pagar por el iris tuerce la decisión</strong>, sobre todo a quien
+            le hace falta el dinero.
+          </p>
+        </div>
+        <div className="gbc-tabla-caja">
+          <table className="gbc-tabla">
+            <thead><tr><th>País</th><th>Qué pasó</th><th>Cuándo</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Portugal</strong></td><td>Suspensión de 90 días. La empresa mantuvo la pausa al acabar</td><td>Marzo de 2024</td></tr>
+              <tr><td><strong>Hong Kong</strong></td><td>Orden de dejar de escanear</td><td>Mayo de 2024</td></tr>
+              <tr><td><strong>Alemania (Baviera)</strong></td><td>Orden de borrar códigos de iris. Recurrida</td><td>Diciembre de 2024</td></tr>
+              <tr><td><strong>Brasil</strong></td><td>Prohibido pagar por el iris</td><td>Enero de 2025</td></tr>
+              <tr><td><strong>Kenia</strong></td><td>Un tribunal ordena borrar los datos en siete días</td><td>Mayo de 2025</td></tr>
+              <tr><td><strong>Indonesia</strong></td><td>Suspensión temporal</td><td>Mayo de 2025</td></tr>
+              <tr><td><strong>Filipinas</strong></td><td>Orden de parar</td><td>Octubre de 2025</td></tr>
+              <tr><td><strong>Tailandia</strong></td><td>Orden de parar y de borrar los datos de 1,2 millones de personas</td><td>Noviembre de 2025</td></tr>
+              <tr><td><strong>Colombia</strong></td><td>Cierre definitivo, ya sin recurso ante la autoridad</td><td>Junio de 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="gbc-fuente">Brasil: ANPD. Baviera: Comité Europeo de Protección de Datos. Colombia: Asuntos Legales, 7 de julio de 2026. Los demás, prensa. Alguna medida temporal puede haber cambiado desde entonces.</p>
+        <GuiaCaptura archivo="/capturas/worldcoin/iris-pago-brasil.webp">
+          La autoridad de datos de Brasil, en enero de 2025: fuera los incentivos económicos por entregar el iris.
+        </GuiaCaptura>
+        <div className="gbc-body">
+          <h3 className="gbc-sub">Los riesgos, uno a uno</h3>
+          <ul>
+            <li><strong>Tu iris es para siempre.</strong> Una contraseña robada se cambia. Un ojo, no.</li>
+            <li><strong>El precio.</strong> Quien puso 100 euros en el récord de marzo de 2024 tiene hoy unos 2.</li>
+            <li><strong>Las monedas que faltan.</strong> Más de la mitad de los WLD todavía no circula.</li>
+            <li><strong>Deciden otros.</strong> La fundación cortó el reparto de un día para otro. Puede cambiar más cosas.</li>
+            <li><strong>Perder la cuenta.</strong> Si no guardaste un método de acceso, nadie puede devolvértela.</li>
+            <li><strong>Las imitaciones.</strong> World avisa de aplicaciones falsas y de WLD falsos. Nadie del soporte necesita tu <Termino slug="clave-privada">clave privada</Termino>.</li>
+          </ul>
+        </div>
+        <DisclaimerRiesgo variante="general" />
       </GuiaSeccion>
 
       {/* ── VÍDEO ── */}
@@ -403,26 +510,48 @@ export default async function WorldcoinPage() {
         </div>
       </section>
 
-      {/* ── Anuncio final: tras el contenido y antes del quiz ── */}
-      <GuiaAnuncio producto="portfolio" estado={isPremium ? "premium" : isRegistered ? "cuenta" : "anonimo"} />
+      {/* ── 10 ── */}
+      <GuiaSeccion
+        id="preguntas"
+        n={10}
+        color="cielo"
+        rotulo="Dudas sueltas"
+        titulo="Preguntas frecuentes sobre Worldcoin"
+      >
+        <div className="gbc-body wld-preguntas">
+          <h3>¿Cómo recupero mi cuenta de Worldcoin?</h3>
+          <p>Abre World Money, toca «Iniciar sesión» y usa el método que guardaste: llave de acceso, Apple o Google. No crees una cuenta nueva. Si no guardaste ninguno y ya no tienes el móvil original, no se puede recuperar. World no guarda tu contraseña. Y no borres la aplicación «para probar»: puede empeorarlo.</p>
+          <h3>¿Cómo borro mis datos de Worldcoin?</h3>
+          <p>En la aplicación, entra en tu perfil, «Privacidad y seguridad», y elige borrar la cuenta. Tarda hasta 30 días y no tiene vuelta atrás. Antes retira tus WLD, porque también se borran las claves de tu dinero. Si no te hacen caso, puedes reclamar ante la AEPD, que lo enviará a Baviera.</p>
+          <h3>¿Cuándo vuelve Worldcoin a España?</h3>
+          <p>No hay fecha. La empresa aplazó en febrero de 2026 su regreso, previsto para ese mismo mes en Barcelona, y desde entonces no hemos encontrado otro anuncio.</p>
+          <h3>¿Worldcoin es una buena inversión?</h3>
+          <p>Nadie te lo puede asegurar, y World dice por escrito que WLD no es un producto de inversión. A favor: el problema que ataca es real y tiene 18 millones de verificados. En contra: ha perdido un 98 % desde su récord, salen monedas nuevas cada día y tenerlo no te da parte de la empresa.</p>
+          <h3>¿Qué es Earn y qué ha pasado con la bóveda de Worldcoin?</h3>
+          <p>Earn sustituye a la bóveda, que ya no admite dinero. Presta tus monedas en Morpho, un servicio de préstamos, a cambio de un interés que cambia. No es una cuenta de ahorro: puede haber pérdidas y el dinero puede tardar en salir. No está en todos los países.</p>
+          <h3>¿Por qué no funciona la aplicación de Worldcoin?</h3>
+          <p>Lo primero, actualízala: World App se llama ahora World Money, y el carné va en otra, World ID. Ciérrala y ábrela de nuevo. Si te faltan funciones, puede que no estén en tu país o que tu cuenta esté restringida.</p>
+          <h3>¿Se puede minar Worldcoin?</h3>
+          <p>No. Los 10.000 millones de WLD ya están creados y se van soltando con un calendario. Quien te ofrezca minarlos te está engañando.</p>
+          <h3>¿Dónde comprar Worldcoin en España?</h3>
+          <p>En un exchange autorizado que lo tenga con euros. El 28 de diciembre de 2026 estaba en Kraken y en Bitvavo. No hace falta escanearse el iris para comprarlo ni para venderlo.</p>
+        </div>
+      </GuiaSeccion>
+
+      {/* ── Anuncio final ── */}
+      <GuiaAnuncio producto="portfolio" estado={d.estado} />
 
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <h2 className="sr-only">Demuestra lo que sabes — 5 preguntas, badge en juego</h2>
-          {isRegistered ? <GuideWorldQuiz /> : <GuideQuizCuenta slug={SLUG} />}
+          <h2 className="sr-only">Comprueba lo que sabes de Worldcoin</h2>
+          {d.isRegistered ? <GuideWorldQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
       <GuiaFinal slug={SLUG}>
-        <GuideInteractions
-              guideSlug={SLUG}
-              initialLiked={initialLiked}
-              initialSaved={initialSaved}
-              isLoggedIn={isRegistered}
-            />
+        <GuideInteractions {...d.interacciones} />
       </GuiaFinal>
-
 
       <Footer />
     </div>

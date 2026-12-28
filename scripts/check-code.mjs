@@ -273,6 +273,58 @@ function checkGuiasCapturas() {
   ]);
 }
 
+// ── 5c) Cada guía contesta a lo que la gente busca ───────────────────────
+// El 28-12-2026 se compararon las guías con 2.051 búsquedas reales. Nueve no
+// tenían preguntas frecuentes, y la de fiscalidad no tenía un apartado para
+// «tengo que declarar si no he vendido». La auditoría ya pedía hacer la lista,
+// pero nadie comprobaba que existiera ni que la guía la contestara. Ahora:
+//
+//   · toda guía lleva un apartado de preguntas frecuentes con MIN_PREGUNTAS, y
+//   · toda guía auditada o publicada desde BUSQUEDAS_DESDE tiene su lista en
+//     scripts/busquedas-guias.json, con MIN_BUSQUEDAS como mínimo, y cada
+//     búsqueda dice DÓNDE se contesta: el id de un apartado o la pregunta.
+const MIN_PREGUNTAS = 5;
+const MIN_BUSQUEDAS = 8;
+const BUSQUEDAS_DESDE = "2026-12-29";
+function checkGuiasBusquedas() {
+  const fuente = readFileSync(join("src", "lib", "guides.ts"), "utf8");
+  const listas = JSON.parse(readFileSync(join("scripts", "busquedas-guias.json"), "utf8"));
+  const faltas = [];
+  let total = 0;
+  for (const trozo of fuente.split(/\n  \{\n/).slice(1)) {
+    const slug = trozo.match(/slug: "([^"]*)"/)?.[1];
+    if (!slug) continue;
+    let src = "";
+    try { src = readFileSync(join("src", "app", "guias", slug, "page.tsx"), "utf8"); } catch { continue; }
+    total++;
+    const bloque = src.match(/titulo="Preguntas frecuentes[^"]*"[\s\S]*?<\/GuiaSeccion>/)?.[0] ?? "";
+    const preguntas = [...bloque.matchAll(/<h3[^>]*>\s*([\s\S]*?)\s*<\/h3>/g)].map((m) => m[1]);
+    if (preguntas.length < MIN_PREGUNTAS) faltas.push(`${slug}: ${preguntas.length} pregunta(s) frecuente(s), mínimo ${MIN_PREGUNTAS}`);
+
+    const fechas = [...trozo.matchAll(/\n    (?:auditada|publicadaEl): "(\d{4}-\d{2}-\d{2})"/g)].map((m) => m[1]);
+    const lista = listas[slug];
+    if (!lista) {
+      if (fechas.some((f) => f >= BUSQUEDAS_DESDE)) faltas.push(`${slug}: sin su lista en scripts/busquedas-guias.json`);
+      continue;
+    }
+    if (lista.length < MIN_BUSQUEDAS) faltas.push(`${slug}: ${lista.length} búsqueda(s) en su lista, mínimo ${MIN_BUSQUEDAS}`);
+    const ids = new Set([...src.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+    for (const { busca, en } of lista) {
+      if (!ids.has(en) && !preguntas.includes(en)) faltas.push(`${slug}: «${busca}» dice contestarse en «${en}», que no existe en la guía`);
+    }
+  }
+  if (faltas.length === 0) {
+    console.log(`${GREEN}✓${OFF} guías que contestan a lo que se busca ${DIM}— ${total} guías, ${Object.keys(listas).length} con su lista${OFF}`);
+    return;
+  }
+  console.log(`${RED}✗${OFF} guías que no contestan a lo que se busca ${RED}— ${faltas.length} caso(s)${OFF}`);
+  faltas.forEach((f) => console.log(`    ${DIM}· ${f}${OFF}`));
+  problems.push([
+    "búsquedas",
+    `Toda guía lleva ${MIN_PREGUNTAS} preguntas frecuentes como mínimo y su lista de búsquedas reales (npm run busquedas -- "tema") en scripts/busquedas-guias.json, con dónde se contesta cada una. AUDITORIA-SEO.md, Fase 1.`,
+  ]);
+}
+
 // ── 5) Cada guía trae lo que el plan SEO le exige ─────────────────────────
 // Una guía es un componente propio, no una plantilla, así que estas cuatro cosas
 // hay que ponerlas a mano en cada una y nada las cazaba:
@@ -591,6 +643,7 @@ checkDateReparse();
 checkGuideCss();
 checkGuiasSeo();
 checkGuiasCapturas();
+checkGuiasBusquedas();
 checkForo();
 checkSqlForo();
 checkOpcionesVisibles();

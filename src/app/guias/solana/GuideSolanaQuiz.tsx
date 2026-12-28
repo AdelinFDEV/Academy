@@ -4,18 +4,18 @@ import GuideQuizBase, { type PreguntaQuiz } from "@/components/GuideQuizBase";
 
 const PREGUNTAS: PreguntaQuiz[] = [
   {
-    q: "¿Qué resuelve el «reloj» de Solana, la prueba de historia?",
+    q: "¿Por qué da Solana por definitivo un bloque tan deprisa desde octubre de 2026?",
     opts: [
-      "Decide quién se queda con las comisiones",
-      "Deja sellado el orden de las operaciones, para que los ordenadores no pierdan tiempo discutiéndolo",
-      "Impide que el precio de SOL caiga",
-      "Hace que la red no necesite validadores",
+      "Porque ya no hace falta que nadie compruebe los bloques",
+      "Porque los validadores se mandan los votos directamente y basta con una o dos rondas",
+      "Porque solo queda un validador",
+      "Porque manda las operaciones a Ethereum",
     ],
     ok: 1,
-    exp: "Es una cuenta que solo se puede hacer paso a paso: cada operación queda marcada con el momento en que entró. Con el orden ya resuelto, la red se ahorra ese acuerdo y va más deprisa.",
+    exp: "Es Alpenglow, activo desde el 21 de octubre de 2026. Antes los votos eran operaciones dentro de la red y un bloque tardaba casi 13 segundos en ser definitivo. El objetivo ahora son 150 milisegundos.",
   },
   {
-    q: "Recibes por primera vez una moneda nueva en tu cartera de Solana y ves que te han retenido unos 0,002 SOL. ¿Qué es?",
+    q: "Recibes por primera vez una moneda nueva en tu cartera de Solana y ves que te han retenido unos 0,00075 SOL. ¿Qué es?",
     opts: [
       "Una comisión que cobra el exchange",
       "Un impuesto de la red que no se devuelve",
@@ -37,10 +37,10 @@ const PREGUNTAS: PreguntaQuiz[] = [
     exp: "Una parada detiene la producción de bloques: los saldos siguen ahí, pero quedan inmovilizados durante horas. El riesgo no es perderlo, es no poder actuar justo cuando lo necesitas.",
   },
   {
-    q: "El staking de SOL paga alrededor de un 5,3 % y la red crea cerca de un 3,7 % de SOL nuevo al año. ¿Cuánto ganas de verdad frente a no hacer nada?",
-    opts: ["Un 9 %", "Un 5,3 %", "Alrededor de un 1,6 %", "Nada: se anulan exactamente"],
+    q: "El staking de SOL paga alrededor de un 5,2 % y la red crea cerca de un 3,5 % de SOL nuevo al año. ¿Cuánto ganas de verdad frente a no hacer nada?",
+    opts: ["Un 8,7 %", "Un 5,2 %", "Alrededor de un 1,7 %", "Nada: se anulan exactamente"],
     ok: 2,
-    exp: "La mayor parte de lo que paga el staking es SOL recién creado, que diluye a todos. La diferencia, en torno al 1,6 %, es lo que ganas en peso dentro de la red. Y todo ello en SOL, cuyo precio se mueve mucho más.",
+    exp: "La mayor parte de lo que paga el staking es SOL recién creado, que diluye a todos. La diferencia, en torno al 1,7 %, es lo que ganas en peso dentro de la red. Y todo ello en SOL, cuyo precio se mueve mucho más.",
   },
   {
     q: "¿Cuál es la crítica principal al diseño de Solana?",

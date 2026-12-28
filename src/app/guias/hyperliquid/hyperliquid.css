@@ -1,5 +1,20 @@
-/* Solo la guía /guias/hyperliquid: el libro de órdenes. Prefijo: hl-.
+/* Solo la guía /guias/hyperliquid. Prefijo: hl-.
    Lo compartido por todas las guías vive en ../guias.css. */
+
+/* ── Barras dentro de un PanelDatos: el reparto de HYPE y la liquidación ── */
+.hl-barras { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
+.hl-barras li { display: grid; grid-template-columns: 230px minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 12px 14px; border-radius: 14px; background: var(--c-s); }
+.hl-barra-nombre { font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.hl-barra-nombre small { display: block; font-size: 15px; font-weight: 700; color: var(--tinta-2); }
+.hl-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
+.hl-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
+.hl-barras strong { min-width: 5.4em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* ── Preguntas frecuentes ── */
+.hl-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.hl-preguntas h3:first-child { margin-top: 0; }
+
+/* ── El libro de órdenes ── */
 
 .hl-ob-side {
   display: flex;
@@ -172,6 +187,8 @@
 
 @media (max-width: 720px) {
   .hl-ob-result { grid-template-columns: 1fr; }
+  .hl-barras li { grid-template-columns: minmax(0, 1fr) auto; }
+  .hl-barra { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (max-width: 480px) {
   .hl-ob-row { padding: 7px 10px; }

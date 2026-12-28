@@ -723,6 +723,33 @@
     "alto": 827,
     "alt": "Petición pública contra la tesorería Olympia de Ethereum Classic, con 35 firmas"
   },
+  "/capturas/ethereum/cola-validadores.webp": {
+    "guia": "ethereum",
+    "fuente": "https://www.validatorqueue.com/",
+    "titulo": "Validator Queue",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Cola de entrada y salida de los validadores de Ethereum"
+  },
+  "/capturas/ethereum/comisiones-capas-2.webp": {
+    "guia": "ethereum",
+    "fuente": "https://www.growthepie.com/fundamentals/transaction-costs",
+    "titulo": "Transaction Costs | Ethereum Ecosystem | growthepie",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Coste mediano de una operación en Ethereum y en sus capas 2, según growthepie"
+  },
+  "/capturas/ethereum/glamsterdam-ethereum-org.webp": {
+    "guia": "ethereum",
+    "fuente": "https://ethereum.org/roadmap/glamsterdam/",
+    "titulo": "Glamsterdam | ethereum.org",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Página de ethereum.org sobre Glamsterdam, con la fecha prevista del 26 de enero de 2027 sin confirmar"
+  },
   "/capturas/filecoin/fil-one.webp": {
     "guia": "filecoin",
     "fuente": "https://www.fil.one/pricing",
@@ -760,6 +787,33 @@
     "selector": "[role=table]",
     "alt": "Tabla de la documentación de Filecoin: la parte de cada recompensa que va a los proveedores baja del 95 % al 50 %, y lo que no se reparte se quema"
   },
+  "/capturas/fiscalidad-cripto-espana/ayuda-renta-monedas-virtuales.webp": {
+    "guia": "fiscalidad-cripto-espana",
+    "fuente": "https://sede.agenciatributaria.gob.es/Sede/Ayuda/25Presentacion/100/7_6_6_2/ganancias_perdidas_monedas_virtuales.html",
+    "titulo": "Agencia Tributaria: Ganancias y pérdidas patrimoniales derivadas de la transmisión o permuta de monedas virtuales",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Ayuda oficial de la Renta 2025 de la Agencia Tributaria sobre el apartado de ganancias y pérdidas de monedas virtuales"
+  },
+  "/capturas/fiscalidad-cripto-espana/plazo-modelo-721.webp": {
+    "guia": "fiscalidad-cripto-espana",
+    "fuente": "https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-721-decla-sobre-monedas-extranjero/preguntas-frecuentes-sobre-modelo-721/plazo-presentacion-modelo-721.html",
+    "titulo": "Agencia Tributaria: Preguntas frecuentes sobre el modelo 721 (HTML) - Plazo de presentación del modelo 721",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Respuesta oficial de la Agencia Tributaria sobre cuándo hay que presentar el modelo 721 de monedas virtuales en el extranjero"
+  },
+  "/capturas/fiscalidad-cripto-espana/quien-no-tiene-que-declarar.webp": {
+    "guia": "fiscalidad-cripto-espana",
+    "fuente": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c01-campana-declaracion-renta/quienes-estan-obligados-presentar-declaracion-irpf/contribuyentes-no-obligados-declarar-cuadro-resumen.html",
+    "titulo": "Agencia Tributaria: Contribuyentes no obligados a declarar-cuadro resumen",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Cuadro resumen del Manual de Renta 2025: quién no está obligado a declarar"
+  },
   "/capturas/hedera/documentacion-tarifas-hedera.webp": {
     "guia": "hedera",
     "fuente": "https://docs.hedera.com/hedera/networks/mainnet/fees",
@@ -786,6 +840,51 @@
     "ancho": 1600,
     "alto": 1067,
     "alt": "Página de tesorería del Consejo de Hedera, con el reparto de los 50.000 millones de HBAR y su calendario de liberación"
+  },
+  "/capturas/hyperliquid/alerta-sfc-hong-kong.webp": {
+    "guia": "hyperliquid",
+    "fuente": "https://www.sfc.hk/en/alert-list/3563",
+    "titulo": "Hyperliquid / Hyperliquid Hong Kong | Securities & Futures Commission of Hong Kong",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Alerta de la SFC de Hong Kong sobre Hyperliquid: no tiene licencia"
+  },
+  "/capturas/hyperliquid/comunicado-esma-perpetuos.webp": {
+    "guia": "hyperliquid",
+    "fuente": "https://www.esma.europa.eu/node/228326",
+    "titulo": "ESMA reminds firms of their obligations under CFD product intervention measures amid rising offerings of perpetual futures",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Comunicado de ESMA del 24 de febrero de 2026: los futuros perpetuos pueden estar sujetos a las reglas de los CFD"
+  },
+  "/capturas/hyperliquid/fondo-hlp.webp": {
+    "guia": "hyperliquid",
+    "fuente": "https://app.hyperliquid.xyz/vaults/0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
+    "titulo": "Hyperliquid",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Ficha del fondo HLP de Hyperliquid, con el dinero depositado y la ganancia acumulada"
+  },
+  "/capturas/hyperliquid/terminos-hyperliquid.webp": {
+    "guia": "hyperliquid",
+    "fuente": "https://app.hyperliquid.xyz/terms",
+    "titulo": "Hyperliquid",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Condiciones de uso de Hyperliquid: ni la web ni la red tienen licencia en ningún país"
+  },
+  "/capturas/hyperliquid/validadores-hyperliquid.webp": {
+    "guia": "hyperliquid",
+    "fuente": "https://app.hyperliquid.xyz/staking",
+    "titulo": "Hyperliquid",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1573,
+    "alt": "Validadores de Hyperliquid con los HYPE delegados en cada uno: los cinco de la fundación son de los mayores"
   },
   "/capturas/injective/codigo-privado.webp": {
     "guia": "injective",
@@ -1653,6 +1752,33 @@
     "alto": 1067,
     "alt": "Comunicado de UK Finance del 24 de septiembre de 2026: los bancos británicos cierran las primeras operaciones con clientes en depósitos tokenizados, sobre la plataforma de Quant"
   },
+  "/capturas/que-es-la-blockchain/bloque-mempool.webp": {
+    "guia": "que-es-la-blockchain",
+    "fuente": "https://mempool.space/es/block/00000000000000000001f9c69e6015ae5dafdd51478c30edf67136de53faacbc",
+    "titulo": "Bloque 981966: 00000000000000000001f9c69e6015ae5dafdd51478c30edf67136de53faacbc - mempool - Bitcoin Explorer",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1013,
+    "alt": "Un bloque real de Bitcoin, el 981.966, en el explorador mempool.space: su huella, la hora, el tamaño y las transacciones que lleva dentro."
+  },
+  "/capturas/que-es-la-blockchain/cierre-tradelens.webp": {
+    "guia": "que-es-la-blockchain",
+    "fuente": "https://www.maersk.com/news/articles/2022/11/29/maersk-and-ibm-to-discontinue-tradelens",
+    "titulo": "A.P. Moller - Maersk and IBM to discontinue TradeLens, a blockchain-enabled global trade platform | Maersk",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1164,
+    "alt": "Comunicado de Maersk del 29 de noviembre de 2022: Maersk e IBM cierran TradeLens, su plataforma de comercio marítimo con blockchain."
+  },
+  "/capturas/que-es-la-blockchain/isbe-en-marcha.webp": {
+    "guia": "que-es-la-blockchain",
+    "fuente": "https://alastria.io/en/isbe-begins-operations-spain-blockchain-infrastructure/",
+    "titulo": "ISBE Begins Operations: Spain’s Blockchain Infrastructure - Alastria",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1120,
+    "alt": "Alastria anuncia el 19 de diciembre de 2025 que ISBE, la infraestructura blockchain de España, empieza a funcionar."
+  },
   "/capturas/rain/consumo-expediente-polymarket-kalshi.webp": {
     "guia": "rain",
     "fuente": "https://www.dsca.gob.es/es/comunicacion/notas-prensa/consumo-abre-expediente-sancionador-plataformas-polymarket-kalshi-ordena",
@@ -1679,6 +1805,42 @@
     "ancho": 1600,
     "alto": 1067,
     "alt": "Aviso de Kraken: retirada del token RAIN, con el cierre del trading el 17 de junio de 2026"
+  },
+  "/capturas/render/emision-y-quema.webp": {
+    "guia": "render",
+    "fuente": "https://stats.renderfoundation.com/?tab=bme",
+    "titulo": "Render Network Dashboard",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1075,
+    "alt": "Panel oficial de Render con los RENDER quemados y emitidos desde diciembre de 2023."
+  },
+  "/capturas/render/migrar-rndr.webp": {
+    "guia": "render",
+    "fuente": "https://upgrade.rendernetwork.com/",
+    "titulo": "Render Network Upgrade",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1013,
+    "alt": "Portal oficial para cambiar RNDR de Ethereum por RENDER de Solana."
+  },
+  "/capturas/render/panel-render.webp": {
+    "guia": "render",
+    "fuente": "https://stats.renderfoundation.com/",
+    "titulo": "Render Network Dashboard",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1000,
+    "alt": "Panel oficial de la Render Network Foundation: fotogramas hechos, RENDER quemados y RENDER en circulación el 28 de diciembre de 2026."
+  },
+  "/capturas/render/precios-render.webp": {
+    "guia": "render",
+    "fuente": "https://rendernetwork.com/pricing",
+    "titulo": "Render Network",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1075,
+    "alt": "Página de precios de Render: lo que paga un artista en cada categoría, en euros."
   },
   "/capturas/shiba-inu/cierre-k9-finance-shibarium.webp": {
     "guia": "shiba-inu",
@@ -1751,6 +1913,33 @@
     "ancho": 1600,
     "alto": 1147,
     "alt": "Votación de Sky del 3 de diciembre de 2026: la subida de la penalización de MKR aparece en el título y entre sus medidas"
+  },
+  "/capturas/solana/explorador-solana.webp": {
+    "guia": "solana",
+    "fuente": "https://explorer.solana.com/",
+    "titulo": "Explorer | Solana",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Explorador oficial de Solana: monedas en circulación, SOL en staking y tiempo por bloque"
+  },
+  "/capturas/solana/incidencias-solana.webp": {
+    "guia": "solana",
+    "fuente": "https://status.solana.com/history",
+    "titulo": "Solana Status - Incident History",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Página de estado de Solana"
+  },
+  "/capturas/solana/tiempo-de-bloque.webp": {
+    "guia": "solana",
+    "fuente": "https://solana.com/es/upgrades/reduced-slot-times",
+    "titulo": "Reduced Slot Times | Solana Media",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1067,
+    "alt": "Ficha de solana.com sobre la reducción del tiempo de bloque a 200 milisegundos"
   },
   "/capturas/stacks/elegir-gestor.webp": {
     "guia": "stacks",
@@ -2088,6 +2277,36 @@
     "alto": 1067,
     "alt": "Resultado publicado en GitHub de la prueba del 21 de noviembre de 2026: qué empresa ejecutó cada modelo pedido a Venice"
   },
+  "/capturas/worldcoin/aviso-aepd-world.webp": {
+    "guia": "worldcoin",
+    "fuente": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-emite-advertencia-empresa-proyecto-world-reinicio-actividad",
+    "titulo": "La AEPD emite una advertencia a la empresa del proyecto World ante el reinicio de su actividad en España | AEPD",
+    "capturada": "2026-12-28",
+    "ancho": 1530,
+    "alto": 750,
+    "selector": ".layout__region--first",
+    "alt": "Nota de prensa de la AEPD del 16 de febrero de 2026: advierte a la empresa del proyecto World, que pospone su regreso a España"
+  },
+  "/capturas/worldcoin/iris-pago-brasil.webp": {
+    "guia": "worldcoin",
+    "fuente": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-determina-suspensao-de-incentivos-financeiros-por-coleta-de-iris",
+    "titulo": "ANPD determina suspensão de incentivos financeiros por coleta de íris",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 338,
+    "selector": "#page-document",
+    "alt": "Nota de la autoridad de datos de Brasil del 24 de enero de 2025: suspende el pago a cambio de escanear el iris"
+  },
+  "/capturas/worldcoin/reparto-wld.webp": {
+    "guia": "worldcoin",
+    "fuente": "https://whitepaper.world.org/designing-for-scale#wld-token-allocation",
+    "titulo": "Tokenomics | World Whitepaper",
+    "capturada": "2026-12-28",
+    "ancho": 1520,
+    "alto": 748,
+    "selector": "article > div:nth-of-type(3) table",
+    "alt": "Tabla del documento oficial de World con el reparto de los 10.000 millones de WLD: 75 % comunidad, 11,1 % equipo, 13,6 % inversores y 0,3 % reserva"
+  },
   "/capturas/xdc/circle-usdc.webp": {
     "guia": "xdc",
     "fuente": "https://www.circle.com/multi-chain-usdc/xdc",
@@ -2123,5 +2342,35 @@
     "ancho": 1600,
     "alto": 1067,
     "alt": "Ficha de XDC en RWA.xyz"
+  },
+  "/capturas/xrp/enmiendas-red-xrp.webp": {
+    "guia": "xrp",
+    "fuente": "https://xrpscan.com/amendment/LendingProtocolV1_1",
+    "titulo": "Amendment LendingProtocolV1_1 | XRPSCAN",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1103,
+    "selector": "div.card.overflow-hidden:has(h1)",
+    "alt": "Votación en el XRP Ledger de la propuesta de préstamos: 10 de 35 validadores a favor, cuando hacen falta 29"
+  },
+  "/capturas/xrp/escrow-ripple.webp": {
+    "guia": "xrp",
+    "fuente": "https://xrpscan.com/account/rNASJdZjY9dToHnNURi3HAUku3duPwbtD1/escrows",
+    "titulo": "Account rNASJdZjY9dToHnNURi3HAUku3duPwbtD1 | XRPSCAN",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 902,
+    "selector": "table",
+    "alt": "Explorador del XRP Ledger con los bloqueos de una cuenta de Ripple: tramos de 200, 300 y 500 millones de XRP con fecha de salida en 2029"
+  },
+  "/capturas/xrp/ripple-xrp-diferencias.webp": {
+    "guia": "xrp",
+    "fuente": "https://ripple.com/xrp/",
+    "titulo": "XRP Digital Asset for Global Crypto Utility | Ripple",
+    "capturada": "2026-12-28",
+    "ancho": 1600,
+    "alto": 1520,
+    "selector": "section:has(h3.col-span-full)",
+    "alt": "Web de Ripple que separa en tres apartados XRP, el XRP Ledger y la empresa Ripple"
   }
 }

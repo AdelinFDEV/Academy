@@ -28,7 +28,7 @@ export default function GuideXrpConsensus() {
   const reset = () => setRound(0);
 
   return (
-    <Practica titulo="Consenso del XRP Ledger (RPCA)" hoja>
+    <Practica titulo="Pon de acuerdo a ocho validadores" hoja>
       <span className="xrp-cs-round">Ronda {round}</span>
 
       {/* Validadores (UNL) */}
@@ -52,12 +52,12 @@ export default function GuideXrpConsensus() {
             style={{ width: `${pct}%` }}
           />
           <span className="xrp-cs-threshold" style={{ left: `${THRESHOLD}%` }}>
-            <span className="xrp-cs-threshold-lbl">80%</span>
+            <span className="xrp-cs-threshold-lbl">80 %</span>
           </span>
         </div>
         <div className="xrp-cs-meter-row">
           <span className="xrp-cs-meter-val">{agree}/{VALIDATORS} validadores de acuerdo</span>
-          <span className="xrp-cs-meter-pct">{pct}%</span>
+          <span className="xrp-cs-meter-pct">{pct} %</span>
         </div>
       </div>
 
@@ -66,10 +66,10 @@ export default function GuideXrpConsensus() {
         {validated ? (
           <>
             <Check size={16} aria-hidden="true" />
-            <span><strong>Ledger cerrado.</strong> Se superó el ~80% de acuerdo: la transacción queda validada de forma irreversible.</span>
+            <span><strong>Bloque cerrado.</strong> Se ha superado el 80 % de acuerdo: la operación ya no se puede deshacer.</span>
           </>
         ) : (
-          <span>Los validadores aún no alcanzan la supermayoría. Avanza otra ronda para que converjan.</span>
+          <span>Todavía no hay acuerdo suficiente. Avanza otra ronda.</span>
         )}
       </div>
 
@@ -80,7 +80,7 @@ export default function GuideXrpConsensus() {
           onClick={nextRound}
           disabled={validated}
         >
-          {validated ? "Consenso alcanzado" : "Siguiente ronda de consenso"}
+          {validated ? "Acuerdo alcanzado" : "Siguiente ronda"}
         </BotonGuia>
         {round > 0 && (
           <BotonGuia tipo="opcion" onClick={reset}>
@@ -91,8 +91,7 @@ export default function GuideXrpConsensus() {
       </div>
 
       <p className="xrp-cs-note">
-        Cada nodo confía en una lista de validadores (su <em>Unique Node List</em> o UNL). No hay minería:
-        el ledger se cierra en segundos cuando una supermayoría de esos validadores coincide en el mismo estado.
+        En la red real son 35 validadores en vez de 8, y todo esto pasa en unos 4 segundos.
       </p>
     </Practica>
   );

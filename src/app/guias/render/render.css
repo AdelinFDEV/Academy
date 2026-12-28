@@ -118,20 +118,13 @@
   border-radius: 18px;
   background: var(--fondo);
   text-align: center;
-} /* sobre cielo, tinta */
+}
 
 .render-bme-side-name {
   font-size: 15px;
   font-weight: 800;
   color: var(--tinta);
   line-height: 1.3;
-}
-
-.render-bme-side-sub {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--tinta-2);
-  margin-top: 3px;
 }
 
 .render-bme-bar-track {
@@ -167,6 +160,9 @@
   color: var(--tinta-2);
 }
 
+.render-bme-precios { display: flex; flex-wrap: wrap; gap: 10px; }
+.render-bme-precios .render-bme-control-lbl { width: 100%; margin-bottom: 2px; }
+
 .render-bme-control {
   margin: 24px 0 20px;
 }
@@ -190,8 +186,9 @@
   color: var(--tinta-2);
 }
 
-/* El resultado: un aviso de sistema.html, del color de su estado. */
+/* El resultado, del color de su estado. */
 .render-bme-result {
+  margin-top: 16px;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -201,7 +198,6 @@
 }
 .render-bme-result.defl { background: var(--menta-s); border-color: var(--menta); color: var(--menta-o); }
 .render-bme-result.infl { background: var(--coral-s); border-color: var(--coral); color: var(--coral-o); }
-.render-bme-result.eq   { background: var(--cielo-s); border-color: var(--cielo); color: var(--cielo-o); }
 .render-bme-result svg { flex-shrink: 0; }
 
 .render-bme-result-label {
@@ -225,10 +221,32 @@
   color: var(--tinta-2);
 }
 
+/* ── Fichas dentro de un PanelDatos: el uso de la red ── */
+.render-fichas { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.render-fichas > li { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 18px; border-radius: 18px; background: var(--c-s); }
+.render-fichas h3 { margin: 0; font-family: var(--letra-titular); font-size: 19px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+.render-fichas > li > strong { font-family: var(--letra-titular); font-size: 30px; font-weight: 800; line-height: 1.05; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.render-fichas p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--tinta); }
+
+/* ── Barras dentro de un PanelDatos: la quema de cada mes ── */
+.render-barras { list-style: none; display: grid; gap: 8px; margin: 0; padding: 0; }
+.render-barras li { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 10px 14px; border-radius: 14px; background: var(--c-s); }
+.render-barra-nombre { font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.render-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
+.render-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
+.render-barras strong { min-width: 4.6em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
+
+/* ── Preguntas frecuentes ── */
+.render-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.render-preguntas h3:first-child { margin-top: 0; }
+
 /* ── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 720px) {
   .render-sim-body { grid-template-columns: 1fr; }
   .render-bme-flow { grid-template-columns: 1fr; }
+  .render-fichas { grid-template-columns: 1fr; }
+  .render-barras li { grid-template-columns: minmax(0, 1fr) auto; }
+  .render-barra { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (max-width: 480px) {
   .render-canvas { gap: 3px; padding: 6px; border-radius: 14px; }

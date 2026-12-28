@@ -103,13 +103,21 @@ Va primero porque **condiciona todo lo demás**. Una página impecable que respo
 
 **El fallo caro es responder «informativa» a una consulta transaccional.** Quien busca «cómo declarar cripto» quiere los pasos, no la historia del impuesto. Si el texto empieza contextualizando durante tres párrafos, se vuelve al buscador — y esa vuelta Google la mide.
 
-**1.3 — Lista la cola larga.** Entre 5 y 10 formulaciones distintas de la misma necesidad. Salen de tres sitios, por orden de fiabilidad:
+**1.3 — Lista la cola larga.** **Ocho como mínimo** en una guía, distintas entre sí. Salen de tres sitios, por orden de fiabilidad:
 
 1. **Search Console → Rendimiento → Consultas**, filtrando por páginas parecidas. Es el único dato real que tenemos.
-2. Las sugerencias del propio buscador y el bloque de «Otras preguntas».
+2. Las sugerencias del propio buscador: `npm run busquedas -- "tema"` las saca todas de una vez. Dicen qué se busca, no cuánto, y traen ruido (otra cosa con el mismo nombre, otros países).
 3. Las preguntas que hace un principiante en los comentarios de YouTube o por Instagram.
 
 **1.4 — Con el texto delante, comprueba cuáles de esas formulaciones responde la página.** Una por una. Las que no responda y sean relevantes: o entran en un `<h2>` o en la FAQ, o se anota por qué se descartan.
+
+**1.5 — En una guía, la lista se guarda en `scripts/busquedas-guias.json`** (obligatorio desde el 28-12-2026): cada búsqueda con el `id` del apartado o la pregunta exacta que la contesta. `npm run check` comprueba que ese sitio existe y que hay al menos cinco preguntas frecuentes; que la respuesta sea buena lo compruebas tú.
+
+```json
+"xrp": [{ "busca": "ripple y xrp es lo mismo", "en": "que-es" }]
+```
+
+**Mencionar no es contestar.** La guía de fiscalidad llevaba meses publicada nombrando las casillas en el último apartado y sin un título para «tengo que declarar si no he vendido», que es de lo que más se busca. Prueba: si alguien llega con esa pregunta exacta, ¿encuentra un título que la repite y la respuesta en la frase siguiente?
 
 **Criterio para pasar de fase:** la consulta objetivo está escrita, la intención clasificada, y no queda ninguna formulación relevante sin respuesta ni sin motivo por el que se descarta.
 

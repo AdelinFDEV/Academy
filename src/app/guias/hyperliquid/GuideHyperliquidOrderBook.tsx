@@ -10,25 +10,26 @@ interface Level {
 
 // Libro de órdenes de ejemplo para BTC-PERP (didáctico, no datos reales).
 const ASKS: Level[] = [
-  { price: 60005, size: 0.8 },
-  { price: 60012, size: 1.5 },
-  { price: 60025, size: 2.2 },
-  { price: 60050, size: 3.0 },
-  { price: 60090, size: 4.5 },
+  { price: 48005, size: 0.8 },
+  { price: 48012, size: 1.5 },
+  { price: 48025, size: 2.2 },
+  { price: 48050, size: 3.0 },
+  { price: 48090, size: 4.5 },
 ];
 const BIDS: Level[] = [
-  { price: 59995, size: 0.9 },
-  { price: 59988, size: 1.6 },
-  { price: 59975, size: 2.4 },
-  { price: 59950, size: 3.2 },
-  { price: 59910, size: 4.6 },
+  { price: 47995, size: 0.9 },
+  { price: 47988, size: 1.6 },
+  { price: 47975, size: 2.4 },
+  { price: 47950, size: 3.2 },
+  { price: 47910, size: 4.6 },
 ];
 
 const MAX_SIZE = ASKS.reduce((s, l) => s + l.size, 0); // liquidez total de venta
 const MAX_DEPTH = Math.max(...ASKS.map((l) => l.size), ...BIDS.map((l) => l.size));
 
-const eur = (n: number) =>
-  "$" + n.toLocaleString("es-ES", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+const dolares = (n: number) => n.toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " $";
+const decimales = (n: number, cifras: number) =>
+  n.toLocaleString("es-ES", { minimumFractionDigits: cifras, maximumFractionDigits: cifras });
 
 export default function GuideHyperliquidOrderBook() {
   const [size, setSize] = useState(1.2);
@@ -56,7 +57,7 @@ export default function GuideHyperliquidOrderBook() {
   }, [size]);
 
   return (
-    <Practica titulo="Libro de órdenes on-chain: BTC-PERP" hoja>
+    <Practica titulo="Un libro de órdenes de Bitcoin, con datos de ejemplo" hoja>
       {/* Asks (ventas) — de mayor a menor precio, el mejor ask pegado al centro */}
       <div className="hl-ob-side">
         {ASKS.map((_, i) => i).reverse().map((i) => {
@@ -66,8 +67,8 @@ export default function GuideHyperliquidOrderBook() {
             <div key={`a${i}`} className={`hl-ob-row ask${eaten > 0 ? " is-eaten" : ""}`}>
               <span className="hl-ob-depth ask" style={{ width: `${(l.size / MAX_DEPTH) * 100}%` }} />
               {eaten > 0 && <span className="hl-ob-eat" style={{ width: `${(l.size / MAX_DEPTH) * 100 * eaten}%` }} />}
-              <span className="hl-ob-price ask">{eur(l.price)}</span>
-              <span className="hl-ob-size">{l.size.toFixed(1)}</span>
+              <span className="hl-ob-price ask">{dolares(l.price)}</span>
+              <span className="hl-ob-size">{decimales(l.size, 1)}</span>
             </div>
           );
         })}
@@ -76,8 +77,8 @@ export default function GuideHyperliquidOrderBook() {
       {/* Spread / precio medio */}
       <div className="hl-ob-mid">
         <span>Spread</span>
-        <strong>{eur(ASKS[0].price - BIDS[0].price)}</strong>
-        <span>{eur((ASKS[0].price + BIDS[0].price) / 2)}</span>
+        <strong>{dolares(ASKS[0].price - BIDS[0].price)}</strong>
+        <span>{dolares((ASKS[0].price + BIDS[0].price) / 2)}</span>
       </div>
 
       {/* Bids (compras) */}
@@ -85,8 +86,8 @@ export default function GuideHyperliquidOrderBook() {
         {BIDS.map((l, i) => (
           <div key={`b${i}`} className="hl-ob-row bid">
             <span className="hl-ob-depth bid" style={{ width: `${(l.size / MAX_DEPTH) * 100}%` }} />
-            <span className="hl-ob-price bid">{eur(l.price)}</span>
-            <span className="hl-ob-size">{l.size.toFixed(1)}</span>
+            <span className="hl-ob-price bid">{dolares(l.price)}</span>
+            <span className="hl-ob-size">{decimales(l.size, 1)}</span>
           </div>
         ))}
       </div>
@@ -94,7 +95,7 @@ export default function GuideHyperliquidOrderBook() {
       {/* Control: tamaño de la orden de compra a mercado */}
       <div className="hl-ob-control">
         <label htmlFor="hl-ob-tamano" className="hl-ob-control-lbl">
-          Compras a mercado <strong>{size.toFixed(1)} BTC</strong> — arrastra para ver cuánta liquidez te comes
+          Compras a mercado <strong>{decimales(size, 1)} BTC</strong> . Arrastra para ver cuántas ventas agotas
         </label>
         <input
           id="hl-ob-tamano"
@@ -115,20 +116,20 @@ export default function GuideHyperliquidOrderBook() {
       <div className="hl-ob-result" aria-live="polite">
         <div className="hl-ob-res-item">
           <span className="hl-ob-res-lbl">Precio medio de ejecución</span>
-          <span className="hl-ob-res-val">{eur(fill.avg)}</span>
+          <span className="hl-ob-res-val">{dolares(fill.avg)}</span>
         </div>
         <div className="hl-ob-res-item">
           <span className="hl-ob-res-lbl">Slippage</span>
           <span className={`hl-ob-res-val ${fill.slippage > 0.05 ? "bad" : "good"}`}>
-            +{fill.slippage.toFixed(3)}%
+            +{decimales(fill.slippage, 3)} %
           </span>
         </div>
       </div>
 
       <p className="hl-ob-note">
         {fill.partial
-          ? "Tu orden es tan grande que se come toda la liquidez visible: en un mercado real seguirías subiendo de precio. Cuanto más grande la orden, peor el precio medio."
-          : "Cuanto más grande es tu orden, más niveles del libro tienes que 'comerte' y peor es tu precio medio. Eso es el slippage — y ocurre igual en un exchange centralizado, solo que aquí todo el libro es verificable on-chain."}
+          ? "Tu orden agota todas las ventas de la lista. En un mercado real seguirías comprando cada vez más caro."
+          : "Cuanto más grande es tu orden, más ventas agota y peor es tu precio medio. Eso es el slippage, y ocurre igual en un exchange centralizado."}
       </p>
     </Practica>
   );

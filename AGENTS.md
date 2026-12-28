@@ -82,6 +82,7 @@ Ninguno lo caza el compilador y todos se han roto, o han estado a punto, al meno
 | **Publicar es un gesto del admin, desde `/admin/acciones`.** Una guía nueva se da de alta en `BORRADORES` (`src/lib/guides.ts`), **nunca directamente en `GUIDES`**: en `GUIDES`, desplegar la publica y no hay vuelta atrás. Un curso se sube como borrador: `subir-curso.mjs` nunca publica, y `"published": true` en su `curso.json` solo significa «está terminado». Tú lo dejas construido y auditado; el botón lo pulsa él | `/admin/guias-instrucciones` |
 | **SIEMPRE: toda palabra técnica, o que merezca explicarse, se define en el diccionario y se enlaza en su primera aparición**, en toda guía, curso o texto. Si no existe, **se crea en el momento y ya como ficha detallada** (Parte B de la plantilla: 1.200-1.600 palabras, sus cinco `<h2>`, FAQ, `seoTitle` y `seoDescription`; nunca la versión corta de 150-250, pedido por el admin el 10-11-2026), **sin esperar a que nadie lo pida**, y antes de publicar. Ante la duda, se crea. Es la que más se olvida, porque el texto «se entiende igual». El admin lo pidió expresamente el 08-11-2026 | [`PLANTILLA-DICCIONARIO.md`](./PLANTILLA-DICCIONARIO.md) |
 | **🔴 SIEMPRE: toda guía lleva capturas reales de sus fuentes clave** (el aviso oficial, el comunicado, el explorador, DefiLlama), sacadas con la skill [`capturas-guia`](./.claude/skills/capturas-guia/SKILL.md) y puestas con `<GuiaCaptura>`: **tres como mínimo**. Es una de las piezas principales de una guía, no un adorno. **Sin ellas, la guía no está terminada**, igual que sin portada del cuaderno. Se olvidó en cinco guías seguidas y el admin lo llamó «un fallo muy grave» (19-12-2026). `npm run check` lo vigila en toda guía auditada o publicada desde esa fecha | `/admin/guias-instrucciones` · skill `capturas-guia` |
+| **🔴 SIEMPRE: una guía nace de una lista de búsquedas reales** (`npm run busquedas -- "tema"`), ocho como mínimo, guardada en `scripts/busquedas-guias.json` con el apartado o la pregunta que contesta cada una, y termina con cinco preguntas frecuentes o más. Mencionarlo de pasada no es contestarlo. Nueve guías publicadas no lo cumplían (28-12-2026). Lo vigila `npm run check` | `/admin/guias-instrucciones` · `AUDITORIA-SEO.md`, Fase 1 |
 | **`term` no se cambia jamás**: es la clave de `saved_terms`, y tocarlo deja huérfanos los favoritos de todos los usuarios | [`PLANTILLA-DICCIONARIO.md`](./PLANTILLA-DICCIONARIO.md) |
 | **Un curso no se escribe sin informe aprobado.** Primero la investigación con fuentes y URL en `informes/`, después el curso | [`CURSOS.md`](./CURSOS.md) |
 | **Cada curso, su propia paleta**, distinta de la de los anteriores (campo `color`); su certificado la hereda. Hay un registro de paletas usadas | [`CURSOS.md`](./CURSOS.md) |
@@ -155,3 +156,13 @@ Y una lección que costó una limpieza entera el 07-09-2026: **las cifras enveje
 curl -s https://adelinacademy.com/sitemap.xml | grep -c "<loc>"
 grep -c '  slug: "' src/lib/glosario.ts
 ```
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

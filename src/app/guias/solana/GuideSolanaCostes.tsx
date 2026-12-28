@@ -9,14 +9,14 @@ import Practica from "@/components/guias/Practica";
  * de SOL lo pone el lector: aquí no se consulta ninguna cotización.
  */
 const COMISION = 0.000005; // SOL por firma
-const DEPOSITO = 0.00203928; // SOL retenidos por cada cuenta de token
+const DEPOSITO = 0.00075447; // SOL retenidos por cada cuenta de token (leído en la red el 28-12-2026; quedan dos bajadas)
 
 const num = (n: number, dec: number) => n.toLocaleString("es-ES", { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
 export default function GuideSolanaCostes() {
   const [operaciones, setOperaciones] = useState(100);
   const [monedas, setMonedas] = useState(3);
-  const [precio, setPrecio] = useState("150");
+  const [precio, setPrecio] = useState("55");
 
   const p = Math.min(Math.max(Number(precio.replace(",", ".")) || 0, 0), 100_000);
   const comisiones = operaciones * COMISION;

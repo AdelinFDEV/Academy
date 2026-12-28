@@ -1,389 +1,221 @@
-import GuiaSeccion from "@/components/guias/GuiaSeccion";
-import GuiaIndice from "@/components/GuiaIndice";
-import GuiaAnuncio from "@/components/GuiaAnuncio";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
 import Footer from "@/components/Footer";
 import SiteNav from "@/components/SiteNav";
-import GuideHeroStats from "@/components/GuideHeroStats";
-import GuideAnimatedStat from "@/components/GuideAnimatedStat";
-import GuideSpotlightCards from "@/components/GuideSpotlightCards";
-import GuideFlipCards, { type TarjetaGiro } from "@/components/GuideFlipCards";
+import GuiaIndice from "@/components/GuiaIndice";
+import GuiaAnuncio from "@/components/GuiaAnuncio";
 import GuideInteractions from "@/components/GuideInteractions";
 import { metadatosGuia } from "@/lib/redes";
 import GuideBreadcrumbJsonLd from "@/components/GuideBreadcrumbJsonLd";
 import GuiaFinal from "@/components/GuiaFinal";
 import GuideQuizCuenta from "@/components/GuideQuizCuenta";
+import DisclaimerRiesgo from "@/components/DisclaimerRiesgo";
+import Termino from "@/components/Termino";
+import GuiaSeccion from "@/components/guias/GuiaSeccion";
+import GuiaCaptura from "@/components/guias/GuiaCaptura";
 import GuiaNota from "@/components/guias/GuiaNota";
+import { datosDeGuia } from "@/lib/guiaDatos";
 import GuideFiscalFifo from "./GuideFiscalFifo";
 import GuideFiscalCalc from "./GuideFiscalCalc";
+import GuideFiscalObligado from "./GuideFiscalObligado";
 import GuideFiscalQuiz from "./GuideFiscalQuiz";
 import "./fiscalidad-cripto-espana.css";
 
+/**
+ * Guía «Cómo declarar criptomonedas en España». Rehecha el 28-12-2026 a partir
+ * de las búsquedas reales (scripts/busquedas-guias.json). Consulta objetivo:
+ * «cómo declarar criptomonedas».
+ *
+ * De dónde sale cada dato: la hoja de 142 datos con su fuente oficial en
+ * informes/revision-curso-fiscalidad-cripto-espana.md, punto 4. Tres niveles
+ * que no se mezclan nunca: lo que dice la ley, lo que ha contestado Hacienda
+ * (criterio de la DGT) y lo que nadie ha resuelto.
+ *
+ * LO QUE CADUCA:
+ *  · Marzo de 2027: fechas de la Renta 2026 y números de casilla (orden del
+ *    Ministerio). Hoy son los de la Renta 2025.
+ *  · DAC8: el Estado no la ha incorporado; la ley puede llegar en 2027.
+ *  · Interés de demora (4,0625 % en 2026), límites del artículo 96 y mínimos
+ *    y rebajas de Patrimonio: cada año.
+ *  · Recompra de criptomonedas: sin consulta publicada a 30-11-2026.
+ */
 export const metadata = metadatosGuia("fiscalidad-cripto-espana", {
   alternates: { canonical: "/guias/fiscalidad-cripto-espana" },
-  title: "Fiscalidad Cripto en España: FIFO y Modelo 721",
+  title: "Cómo declarar criptomonedas en España en 2027",
   description:
-    "Fiscalidad cripto en España: qué tributa, cuánto pagas, el método FIFO, staking, airdrops y el modelo 721. Guía completa y gratis, con ejemplos y cifras.",
+    "Cómo declarar criptomonedas en España: si te toca aunque no hayas vendido, desde cuánto, qué casillas usar, cuánto se paga y qué pasa si no lo haces.",
   openGraph: {
-    title: "Fiscalidad Cripto en España: Modelo 721, Staking, FIFO y Ganancias",
+    title: "Cómo declarar criptomonedas en España, paso a paso",
     description:
-      "Todo lo que Hacienda espera de ti si tienes criptomonedas en España: hechos imponibles, FIFO obligatorio, tramos del ahorro, staking, modelo 721, Patrimonio y compensación de pérdidas. Ocho secciones abiertas.",
+      "Quién tiene que declarar, cómo se calcula la ganancia, en qué casillas va, cuánto se paga y cuándo toca el modelo 721. Con tres calculadoras y un quiz.",
     type: "article",
   },
 });
 
-const SECTIONS = [
-  { id: "hacienda-lo-sabe", label: "Hacienda ya lo sabe" },
-  { id: "que-tributa", label: "Qué tributa" },
-  { id: "fifo", label: "FIFO" },
-  { id: "escala", label: "Cuánto pagas" },
+const SLUG = "fiscalidad-cripto-espana";
+
+const SECCIONES = [
+  { id: "que-tributa", label: "Qué se declara" },
+  { id: "desde-cuanto", label: "Desde cuánto" },
+  { id: "fifo", label: "Calcular la ganancia" },
+  { id: "como-declarar", label: "Paso a paso" },
+  { id: "escala", label: "Cuánto se paga" },
   { id: "rentas", label: "Staking y airdrops" },
+  { id: "perdidas", label: "Pérdidas" },
   { id: "modelo-721", label: "Modelo 721" },
   { id: "patrimonio", label: "Patrimonio" },
-  { id: "perdidas", label: "Pérdidas" },
-  { id: "errores", label: "Errores" },
+  { id: "hacienda-lo-sabe", label: "Qué sabe Hacienda" },
+  { id: "no-declarar", label: "Si no declaras" },
+  { id: "preguntas", label: "Preguntas" },
   { id: "quiz", label: "Quiz" },
 ];
 
-const HERO_STATS = [
-  { prefix: "", value: 30, suffix: "%", dec: 0, label: "Tipo máximo de la\nbase del ahorro" },
-  { prefix: "", value: 50, suffix: "k€", dec: 0, label: "Umbral del modelo 721\npara cripto en el extranjero" },
-  { prefix: "", value: 4, suffix: "", dec: 0, label: "Años para compensar\npérdidas pendientes" },
-  { prefix: "", value: 2026, suffix: "", dec: 0, label: "Primer ejercicio con\nintercambio DAC8" },
-];
-
-const RENTAS = [
-  {
-    icon: "🔒",
-    title: "Staking y delegación",
-    desc: "Rendimiento del capital mobiliario por cesión de capitales a terceros. Tributa en la base del ahorro (19–30%) y se valora en euros al valor de mercado del día en que recibes la recompensa, aunque no vendas nada. Ese mismo valor pasa a ser el coste de adquisición de esas monedas.",
-    ex: "Base del ahorro · criterio DGT V1766-22",
-  },
-  {
-    icon: "🪂",
-    title: "Airdrops",
-    desc: "Ganancia patrimonial que NO deriva de una transmisión, así que no va a la base del ahorro: se integra en la base general, junto a tu nómina, donde los tipos llegan mucho más arriba. Se valora al precio de mercado del día en que puedes disponer de los tokens.",
-    ex: "Base general · el que más sorprende",
-  },
-  {
-    icon: "⛏️",
-    title: "Minería",
-    desc: "Se considera actividad económica: implica alta en Hacienda, IAE y declarar los rendimientos en la base general. A cambio, puedes deducir gastos directos — electricidad, amortización del equipo, conectividad — algo que no puedes hacer con el staking.",
-    ex: "Base general · rendimiento de actividad económica",
-  },
-  {
-    icon: "🏦",
-    title: "Lending e intereses",
-    desc: "Prestar tus criptomonedas a cambio de un interés sigue la misma lógica que el staking: rendimiento del capital mobiliario en la base del ahorro, valorado el día del cobro. Si la plataforma quiebra y no recuperas el principal, ahí tendrás una pérdida patrimonial distinta.",
-    ex: "Base del ahorro",
-  },
-  {
-    icon: "🎁",
-    title: "Referidos y promociones",
-    desc: "Los bonus por invitar amigos o por registrarte suelen tratarse como ganancia patrimonial no derivada de transmisión — base general — o incluso como rendimiento en especie según el caso. No son «dinero gratis» sin consecuencias fiscales.",
-    ex: "Base general, con matices",
-  },
-  {
-    icon: "🖼️",
-    title: "NFT",
-    desc: "Comprar y vender NFT genera ganancia o pérdida patrimonial como cualquier otro activo. Si además eres el creador y los vendes de forma habitual, deja de ser patrimonio y pasa a ser actividad económica, con IVA incluido en muchos supuestos.",
-    ex: "Depende de si eres inversor o creador",
-  },
-];
-
-const ERROR_CARDS: TarjetaGiro[] = [
-  {
-    titulo: "«Como no he sacado euros, no declaro»",
-    frente: "El error más caro de todos",
-    idea: "**Cambiar una cripto por otra** también tributa.",
-    puntos: ["Comprar un NFT o **pagar con cripto**, también.", "Hacienda grava la **ganancia**, no sacar dinero al banco."],
-  },
-  {
-    titulo: "«Uso el precio medio de mis compras»",
-    frente: "Cómodo, intuitivo y equivocado",
-    idea: "El método obligatorio en España es **FIFO**.",
-    puntos: ["El **precio medio** no vale para particulares.", "Suele dar menos ganancia y **salta al cruzar datos**."],
-  },
-  {
-    titulo: "«El exchange ya informa, no hago nada»",
-    frente: "Confundir informar con declarar",
-    idea: "Que informe tu exchange **no te libra de declarar**.",
-    puntos: ["Los **modelos 172 y 173** son obligación suya.", "Hacienda los usa para **contrastar tu renta**."],
-  },
-  {
-    titulo: "«Mis cripto están en cold wallet, no existo»",
-    frente: "Media verdad peligrosa",
-    idea: "Las ganancias al vender **tributan igual**.",
-    puntos: ["La autocustodia sí queda **fuera del modelo 721**.", "Si superas los umbrales, **Patrimonio sigue contando**."],
-  },
-  {
-    titulo: "«Compenso las pérdidas contra mi sueldo»",
-    frente: "Los compartimentos no se mezclan",
-    idea: "Las pérdidas cripto **no bajan el IRPF de tu nómina**.",
-    puntos: ["Solo compensan **ganancias del ahorro**.", "Y hasta un **25 %** de rendimientos del capital."],
-  },
-  {
-    titulo: "«Perdí los registros, ya lo arreglaré»",
-    frente: "El coste de no tener el histórico",
-    idea: "Sin pruebas del precio de compra, **la carga es tuya**.",
-    puntos: ["Justificarlo ante Hacienda se vuelve **muy difícil**.", "**Exporta el histórico cada año**: los exchanges cierran."],
-  },
+const OPERACIONES: { que: string; si: boolean; porque: React.ReactNode }[] = [
+  { que: "Comprar criptomonedas con euros", si: false, porque: "Todavía no has ganado ni perdido. Guarda el precio: lo necesitarás al vender." },
+  { que: "Guardarlas, aunque suban mucho", si: false, porque: "Lo que has ganado «en papel» no se declara en la Renta." },
+  { que: "Pasarlas a otro monedero tuyo", si: false, porque: "Siguen siendo tuyas. Apunta el envío, para que no parezca una venta." },
+  { que: "Venderlas por euros", si: true, porque: "Aunque el dinero se quede en la plataforma y no llegue a tu banco." },
+  { que: "Cambiar una por otra", si: true, porque: <>Es una <Termino slug="permuta">permuta</Termino>: para Hacienda, vendes la primera y compras la segunda.</> },
+  { que: "Pasar a USDT o USDC", si: true, porque: <>Una <Termino slug="stablecoin">stablecoin</Termino> es otra criptomoneda, no euros.</> },
+  { que: "Pagar una compra con ellas", si: true, porque: "Las entregas a cambio de algo. Cuenta lo que han subido hasta ese día." },
+  { que: "Cobrar staking, intereses o un airdrop", si: true, porque: "Es dinero que entra, y va a otro apartado de la Renta." },
 ];
 
 export default async function FiscalidadCriptoEspanaPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-
-  const SLUG = "fiscalidad-cripto-espana";
-
-  const [profileResult, savedResult] = await Promise.all([
-    user
-      ? supabase.from("profiles").select("full_name, role").eq("id", user.id).single()
-      : Promise.resolve({ data: null }),
-    user
-      ? supabase.from("guide_saves").select("id").eq("guide_slug", SLUG).eq("user_id", user.id).maybeSingle()
-      : Promise.resolve({ data: null }),
-  ]);
-
-  const profileData = profileResult.data;
-  const role = profileData?.role ?? "free";
-  const isPremium = role === "premium" || role === "admin";
-  const isAdmin = role === "admin";
-  const userName = profileData?.full_name || user?.email?.split("@")[0] || "Usuario";
-  const isRegistered = !!user;
-
-  let initialLiked = false;
-  if (user) {
-    const { data: likeRow } = await supabase
-      .from("guide_likes").select("id").eq("guide_slug", SLUG).eq("user_id", user.id).maybeSingle();
-    initialLiked = !!likeRow;
-  }
-  const initialSaved  = !!(savedResult as { data?: unknown }).data;
+  const d = await datosDeGuia(SLUG);
 
   return (
     <div className="gbc-wrap">
       <GuideBreadcrumbJsonLd slug={SLUG} />
+      <SiteNav {...d.nav} />
 
-      <SiteNav user={!!user} isPremium={isPremium} userName={user ? userName : undefined} isAdmin={isAdmin} />
-
-
-      {/* Hero */}
       <header className="gbc-hero">
         <h1 className="gbc-hero-title">
-          Fiscalidad cripto en España:<br />
-          <span className="gbc-hero-gold">todo lo que Hacienda espera de ti.</span>
+          Cómo declarar criptomonedas en España:<br />
+          <span className="gbc-hero-gold">qué, cuándo y en qué casilla</span>
         </h1>
-        <p className="gbc-hero-desc">
-          En la fiscalidad cripto española tributas cuando <strong>vendes, permutas una moneda por otra
-          o pagas con ella</strong>: es una ganancia patrimonial que va a la base del ahorro, del{" "}
-          <strong>19% al 30%</strong>. Comprar y mantener no tributa. El <Link href="/glosario/staking">staking</Link> y los airdrops son
-          rentas aparte. El cálculo es por <strong>FIFO obligatorio</strong>, y si a 31 de diciembre
-          tienes más de 50.000 € en plataformas de fuera de España, te toca además el{" "}
-          <strong>modelo 721</strong>.
+        <p className="gbc-respuesta">
+          <strong>Tienes que declarar criptomonedas en la Renta cuando las vendes, las cambias por otras o pagas con ellas.</strong>{" "}
+          Si solo has comprado y no has vendido, no hay nada que poner. Cómo declarar criptomonedas se resume así: pones lo que has ganado o perdido, no lo que
+          has vendido, en el apartado de monedas virtuales. Pagas entre el 19 % y el 30 % de la ganancia. Y si te
+          guardan más de 50.000 euros fuera de España, hay otro papel: el modelo 721.
         </p>
-        <p className="gbc-hero-desc">
-          Esa es la respuesta corta de la fiscalidad cripto. Abajo está cada pieza con su ejemplo y
-          sus cifras, porque desde
-          2026, con DAC8 en marcha, la Agencia Tributaria recibe tus saldos y tus operaciones de
-          cualquier plataforma europea. La pregunta ya no es si lo van a saber: es si lo que declaras
-          cuadra con lo que ellos ya tienen.
-        </p>
-        <GuideHeroStats stats={HERO_STATS} />
+        <p className="gbc-revisado">Revisada el <strong>28 de diciembre de 2026</strong> · Con las casillas de la Renta 2025, la última publicada</p>
       </header>
 
-      <GuiaIndice slug={SLUG} secciones={SECTIONS} />
+      <GuiaIndice slug={SLUG} secciones={SECCIONES} />
 
-      {/* Aviso legal */}
-      <section className="gbc-section">
-        <div className="gbc-gc">
-          <div className="fisc-disclaimer">
-            <div>
-              <strong>Esto es formación, no asesoramiento fiscal.</strong> La normativa cambia cada
-              ejercicio y cada caso tiene matices — residencia, comunidad autónoma, volumen, tipo de
-              operativa. Usa esta guía para entender el terreno y tomar decisiones informadas, pero
-              contrasta tu caso concreto con un asesor antes de presentar nada. Los importes y tramos
-              recogidos aquí corresponden a la normativa estatal vigente para el ejercicio 2025,
-              declarado en 2026.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECCIÓN 1 ── FREE */}
-      <GuiaSeccion
-        id="hacienda-lo-sabe"
-        n={1}
-        color="cielo"
-        rotulo="El punto de partida"
-        titulo="Se acabó la opacidad: Hacienda ya tiene tus datos"
-        enUnaLinea="Los exchanges ya comunican a Hacienda tus saldos y tus operaciones, así que una ganancia sin declarar salta sola al cruzar los datos."
-      >
-          <div className="gbc-body">
-            <p>
-              Durante años, la fiscalidad cripto en España funcionó sobre una premisa cómoda y falsa:
-              que si no sacabas el dinero al banco, nadie se enteraba. Esa premisa ha muerto, y no de
-              forma gradual — se ha desmontado en tres movimientos normativos encadenados.
-            </p>
-            <p>
-              El primero fueron los <strong>modelos 172 y 173</strong>, aprobados por la Orden HFP/887/2023.
-              Desde entonces, los proveedores de servicios de criptoactivos con presencia en España están
-              obligados a comunicar dos cosas a la Agencia Tributaria. Una, los <strong>saldos</strong> de sus usuarios a 31 de diciembre (modelo 172). Dos, <strong>todas las operaciones</strong> del año —compras, ventas, permutas, cobros y pagos— en el modelo 173. Se presentaron por
-              primera vez en enero de 2024. Tú no presentas ninguno de los dos: los presenta la plataforma,
-              hablando de ti.
-            </p>
-            <p>
-              El segundo fue <strong>MiCA</strong>, el reglamento europeo de criptoactivos plenamente
-              aplicable desde diciembre de 2024, que obliga a las plataformas autorizadas a identificar
-              a sus usuarios con estándares equivalentes a los de un banco. El anonimato operativo en
-              exchanges regulados dejó de existir.
-            </p>
-            <p>
-              Y el tercero, el definitivo, es <strong>DAC8</strong>: la directiva europea de cooperación
-              administrativa que extiende el intercambio automático de información a los criptoactivos.
-              Su efecto práctico es que <strong>ya no importa en qué país de la UE tengas la cuenta — la
-              información viaja sola hasta la administración de tu país de residencia fiscal.</strong>
-            </p>
-          </div>
-
-          <div className="gbc-quote">
-            <div className="gbc-quote-t">
-              La pregunta relevante ya no es «¿cómo sabrá Hacienda que tengo cripto?».
-              Es «¿coincidirá lo que yo declare con lo que Hacienda ya tiene apuntado?».
-            </div>
-            <div className="gbc-quote-a">— El cambio de paradigma que trae 2026</div>
-          </div>
-
-          <GuiaNota color="amarillo">
-            <div className="gbc-nota-titulo">Qué significa esto en la práctica</div>
-            <div className="gbc-nota-cuerpo">
-              <p>
-                Que la fiscalidad cripto pasa a comprobarse igual que se comprueba la declaración de un
-                asalariado: por cruce automático de datos. Si tu exchange informa de 40.000 € en ventas
-                y tu declaración no recoge ninguna ganancia patrimonial, esa discrepancia no depende de
-                que un inspector se fije en ti — salta sola. Declarar bien deja de ser una cuestión de
-                prudencia y pasa a ser la única opción operativa.
-              </p>
-            </div>
-          </GuiaNota>
-      </GuiaSeccion>
-
-      {/* ── SECCIÓN 2 ── FREE */}
+      {/* ── 1 ── */}
       <GuiaSeccion
         id="que-tributa"
-        n={2}
-        color="lila"
-        rotulo="La confusión de siempre"
-        titulo="Qué tributa y qué no en la fiscalidad cripto"
-        enUnaLinea="No tributa recibir euros en el banco, sino ganar o perder al vender o al cambiar una cripto por otra, aunque el dinero no salga del exchange."
+        n={1}
+        color="cielo"
+        rotulo="Lo primero"
+        titulo="¿Tengo que declarar criptomonedas si no he vendido?"
+        enUnaLinea="Comprar y guardar no se pone en la Renta; vender, cambiar una criptomoneda por otra o pagar con ella, sí."
       >
-          <div className="gbc-body">
+        <div className="gbc-body">
+          <p>
+            No: si solo has comprado y guardado, no pones nada en la Renta por esas criptomonedas. El impuesto
+            llega el día en que las entregas a cambio de algo. Ese algo pueden ser euros, otra moneda o un portátil.
+          </p>
+          <p>
+            Hay dos excepciones aunque no vendas. Si has cobrado{" "}
+            <Termino slug="staking">staking</Termino> o un <Termino slug="airdrop">airdrop</Termino>, eso se declara. Y si
+            tienes mucho dinero guardado fuera de España, puede tocarte <a href="#modelo-721">el modelo 721</a>.
+          </p>
+        </div>
+        <div className="gbc-tabla-caja">
+          <table className="gbc-tabla">
+            <thead><tr><th>Qué has hecho</th><th>¿Se declara?</th><th>Por qué</th></tr></thead>
+            <tbody>
+              {OPERACIONES.map((o) => (
+                <tr key={o.que}>
+                  <td><strong>{o.que}</strong></td>
+                  <td><span className={`fisc-table-tag fisc-table-tag--${o.si ? "yes" : "no"}`}>{o.si ? "Sí" : "No"}</span></td>
+                  <td>{o.porque}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">El error más caro: «no he sacado euros»</div>
+          <div className="gbc-nota-cuerpo">
             <p>
-              Aquí está el 80% de los errores de la fiscalidad cripto, y casi todos vienen de la misma
-              confusión: creer que el
-              impuesto se activa al recibir euros en el banco. No es así. Lo que grava el IRPF es la{" "}
-              <strong> alteración en la composición de tu patrimonio</strong> que pone de manifiesto una
-              ganancia o una pérdida. El euro es solo la unidad de medida, no el desencadenante.
+              Compraste un bitcoin a 20.000 euros. Con el precio en 90.000, lo pasas a USDT para esperar tranquilo. En tu
+              cabeza no has vendido, pero acabas de ganar <strong>70.000 euros que hay que declarar</strong>, aunque el
+              dinero siga en la plataforma.
             </p>
           </div>
-
-          <div className="fisc-table">
-            <div className="fisc-table-head">
-              <span>Operación</span>
-              <span>¿Tributa?</span>
-              <span>Por qué</span>
-            </div>
-            <div className="fisc-table-row is-no">
-              <span className="fisc-table-op">Comprar cripto con euros</span>
-              <span className="fisc-table-tag fisc-table-tag--no">No</span>
-              <span className="fisc-table-why">Cambias euros por otro activo al mismo valor. No hay ganancia todavía: lo que haces es fijar tu precio de adquisición.</span>
-            </div>
-            <div className="fisc-table-row is-no">
-              <span className="fisc-table-op">Mantener (<Link href="/glosario/hodl">HODL</Link>), aunque suba mucho</span>
-              <span className="fisc-table-tag fisc-table-tag--no">No</span>
-              <span className="fisc-table-why">La plusvalía latente no tributa. En España no existe un impuesto sobre la revalorización no realizada en el IRPF.</span>
-            </div>
-            <div className="fisc-table-row is-no">
-              <span className="fisc-table-op">Mover cripto entre tus propias wallets</span>
-              <span className="fisc-table-tag fisc-table-tag--no">No</span>
-              <span className="fisc-table-why">No hay transmisión: sigues siendo el titular. Eso sí, guarda la traza — un traspaso mal documentado parece una venta.</span>
-            </div>
-            <div className="fisc-table-row is-yes">
-              <span className="fisc-table-op">Vender cripto por euros</span>
-              <span className="fisc-table-tag fisc-table-tag--yes">Sí</span>
-              <span className="fisc-table-why">Ganancia o pérdida patrimonial en la base del ahorro: diferencia entre valor de transmisión y de adquisición.</span>
-            </div>
-            <div className="fisc-table-row is-yes">
-              <span className="fisc-table-op">Permutar una cripto por otra</span>
-              <span className="fisc-table-tag fisc-table-tag--yes">Sí</span>
-              <span className="fisc-table-why">Es una permuta (art. 37.1.h LIRPF). Se valora a precio de mercado del día, aunque no pases por euros en ningún momento.</span>
-            </div>
-            <div className="fisc-table-row is-yes">
-              <span className="fisc-table-op">Pagar bienes o servicios con cripto</span>
-              <span className="fisc-table-tag fisc-table-tag--yes">Sí</span>
-              <span className="fisc-table-why">Estás transmitiendo el activo para adquirir otra cosa. Aflora la ganancia acumulada hasta ese momento.</span>
-            </div>
-            <div className="fisc-table-row is-yes">
-              <span className="fisc-table-op">Convertir a stablecoins (USDT, USDC)</span>
-              <span className="fisc-table-tag fisc-table-tag--yes">Sí</span>
-              <span className="fisc-table-why">Una <Link href="/glosario/stablecoin">stablecoin</Link> es otra criptomoneda, no un euro. «Ponerse en stable» para protegerse de una caída es una permuta plenamente sujeta.</span>
-            </div>
-            <div className="fisc-table-row is-yes">
-              <span className="fisc-table-op">Cobrar staking, intereses o airdrops</span>
-              <span className="fisc-table-tag fisc-table-tag--yes">Sí</span>
-              <span className="fisc-table-why">Son rentas, no transmisiones. Cada una va a una base distinta — lo desglosamos en la sección 5.</span>
-            </div>
-          </div>
-
-          <GuiaNota color="coral">
-            <div className="gbc-nota-titulo">La trampa de las stablecoins</div>
-            <div className="gbc-nota-cuerpo">
-              <p>
-                Merece la pena insistir porque es donde más gente se lleva un susto. Compraste BTC a 20.000 €. El mercado se gira y lo pasas a USDT con BTC a 90.000 €. Acabas de realizar una ganancia de 70.000 € por cada bitcoin, aunque en tu cabeza «no has vendido» y el saldo siga dentro del <Link href="/glosario/exchange">exchange</Link>. Un trader activo que rota posiciones puede acumular
-                decenas de hechos imponibles al año sin haber retirado un solo euro.
-              </p>
-            </div>
-          </GuiaNota>
+        </GuiaNota>
       </GuiaSeccion>
 
-      {/* Secciones 3-8 abiertas. La norma —qué tributa, FIFO, tramos, staking,
-          airdrops y el modelo 721— es lo que se busca en Google y lo que el
-          título promete; esconderla dejaba a la guía compitiendo con dos
-          secciones contra páginas de asesorías que lo cuentan entero.
-          Desde el 31-10-2026 la guía entera, herramientas incluidas, se lee
-          sin cuenta; solo el quiz la pide, como en todas las guías. */}
-        {/* ── SECCIÓN 3: FIFO ── */}
-        <GuiaSeccion
-          id="fifo"
-          n={3}
-          color="menta"
-          rotulo="El cálculo"
-          titulo="FIFO: la regla que decide cuánto ganas «en papel»"
-          enUnaLinea="El método FIFO es obligatorio: se entiende que vendes primero lo que compraste primero, que suele ser lo más barato y lo que más ganancia deja."
-        >
-            <div className="gbc-body">
-              <p>
-                Imagina que llevas tres años comprando bitcoin poco a poco. Tienes lotes a 18.000 €,
-                a 32.000 €, a 55.000 €. Vendes una parte. ¿Cuál de esos precios usas para calcular la
-                ganancia? La respuesta no es «el que quieras»: en la fiscalidad cripto española el
-                método es{" "}
-                <strong>FIFO</strong> —<em>First In, First Out</em>— y es <strong>obligatorio</strong>.{" "}
-                Se entiende que vendes primero las monedas que compraste primero.
-              </p>
-              <p>
-                Esto no es un detalle contable menor. En una cartera construida durante años, los lotes
-                más antiguos suelen ser los más baratos, así que el FIFO tiende a <strong>maximizar la
-                ganancia declarada</strong> en las primeras ventas. No puedes elegir el lote más caro
-                para reducir la factura, ni usar el precio medio ponderado, ni aplicar LIFO. Mueve los
-                controles y observa cómo se van consumiendo los lotes:
-              </p>
-            </div>
+      {/* ── 2 ── */}
+      <GuiaSeccion
+        id="desde-cuanto"
+        n={2}
+        color="lila"
+        rotulo="El mínimo"
+        titulo="¿A partir de cuánto hay que declarar criptomonedas?"
+        enUnaLinea="Si tienes nómina y has vendido o cambiado criptomonedas, cuenta con que te toca declarar aunque hayas ganado 50 euros o hayas perdido."
+      >
+        <div className="gbc-body">
+          <p>
+            No hay una cantidad mínima para declarar criptomonedas. <strong>Con una nómina normal, basta con ganar o perder
+            cualquier importe al vender para tener que presentar la Renta.</strong>
+          </p>
+          <p>Mucha gente se queda con los 22.000 euros de la nómina. Ese límite solo te libra si no has tenido nada más. Hay dos formas de no estar obligado, y basta con cumplir una:</p>
+          <ul>
+            <li><strong>Solo nómina y poco más.</strong> Hasta 22.000 euros de un pagador, o hasta 15.876 si del segundo y los demás has cobrado más de 1.500. No caben las ventas de criptomonedas, porque nadie te descuenta impuestos al venderlas.</li>
+            <li><strong>Muy poco de todo.</strong> Nómina, ganancias, intereses y alquileres suman 1.000 euros o menos, y tus pérdidas no llegan a 500.</li>
+          </ul>
+        </div>
+        <GuideFiscalObligado />
+        <div className="gbc-tabla-caja">
+          <table className="gbc-tabla">
+            <thead><tr><th>Tu año</th><th>¿Obligado?</th></tr></thead>
+            <tbody>
+              <tr><td>Nómina de 18.000 €. Compraste bitcoin y no vendiste</td><td>No</td></tr>
+              <tr><td>Nómina de 18.000 € y 50 € de ganancia</td><td><strong>Sí</strong></td></tr>
+              <tr><td>Nómina de 18.000 € y 300 € de pérdida</td><td><strong>Sí</strong></td></tr>
+              <tr><td>Sin trabajo y 700 € de ganancia</td><td>No</td></tr>
+              <tr><td>Autónomo, con cualquier importe</td><td><strong>Sí</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="gbc-fuente">Artículo 96 de la Ley del IRPF y Manual de Renta 2025. Los límites son los mismos para 2026. Los casos son la aplicación de ese cuadro: el Manual no trae ejemplos con criptomonedas.</p>
+        <GuiaCaptura archivo="/capturas/fiscalidad-cripto-espana/quien-no-tiene-que-declarar.webp">
+          El cuadro oficial de quién no tiene que declarar. En la tercera fila está la clave: las ganancias solo caben si
+          llevan retención, y las de criptomonedas no la llevan.
+        </GuiaCaptura>
+        <div className="gbc-body">
+          <p>Estar obligado no significa pagar. Y no estarlo no te impide presentarla, por ejemplo para que te devuelvan dinero.</p>
+        </div>
+      </GuiaSeccion>
 
-              {/* El FIFO, dibujado. Era el concepto que más cuesta de toda la
-                  guía y solo estaba en palabras y dentro del simulador, que es
-                  de pago. El dibujo va en SVG escrito a mano: no hay archivo
-                  que subir ni optimizar, y se lee igual en cualquier pantalla. */}
-              <figure className="fisc-fifo-fig">
+      {/* ── 3 ── */}
+      <GuiaSeccion
+        id="fifo"
+        n={3}
+        color="menta"
+        rotulo="La cuenta"
+        titulo="Cómo se calcula la ganancia: el método FIFO"
+        enUnaLinea="Ganancia es lo que recibes menos lo que pagaste, y Hacienda entiende que vendes primero lo que compraste primero."
+      >
+        <div className="gbc-body">
+          <p>
+            La ganancia es lo que recibes al vender menos lo que te costó. Las comisiones de comprar se suman al coste, y
+            las de vender se restan de lo cobrado.
+          </p>
+          <p>
+            La duda llega si compraste varias veces a precios distintos. El criterio de Hacienda es el{" "}
+            <Termino slug="fifo">FIFO</Termino>: <strong>se vende primero lo que se compró primero</strong>. No vale el precio
+            medio ni elegir la compra que más te convenga. La ley no nombra las criptomonedas en esta regla: lo ha dicho la
+            Dirección General de Tributos, que es quien fija el criterio de Hacienda.
+          </p>
+        </div>
+
+        <figure className="fisc-fifo-fig">
                 <svg
                   className="fisc-fifo-svg"
                   viewBox="0 0 720 300"
@@ -439,421 +271,431 @@ export default async function FiscalidadCriptoEspanaPage() {
                   <text x="660" y="276" className="fisc-fifo-tx fisc-fifo-tx--min" textAnchor="end">9.100 € más que a precio medio</text>
                 </svg>
                 <figcaption className="fisc-fifo-cap">
-                  La venta entra siempre por la izquierda. Con precio medio ponderado la ganancia
-                  serían 38.500 € — <strong>9.100 € menos</strong>—, y por eso no puedes elegirlo.
+                  La venta gasta siempre primero la compra más antigua. Con el precio medio, la ganancia
+                  serían 38.500 €, <strong>9.100 € menos</strong>.
                 </figcaption>
               </figure>
 
-              <GuideFiscalFifo />
+        <GuideFiscalFifo />
 
-            <GuiaNota color="amarillo">
-              <div className="gbc-nota-titulo">El FIFO se aplica por criptomoneda, no por plataforma</div>
-              <div className="gbc-nota-cuerpo">
-                <p>
-                  Un malentendido habitual: llevar el FIFO por separado en cada exchange. La Dirección
-                  General de Tributos considera que las unidades de una misma criptomoneda son bienes
-                  homogéneos, así que tu bitcoin es <strong>uno solo</strong> aunque esté repartido entre
-                  Binance, Kraken y una Ledger. El orden de compra que cuenta es el global. Si operas en
-                  varias plataformas y no consolidas, tu cálculo estará mal aunque cada exchange
-                  individualmente cuadre.
-                </p>
-              </div>
-            </GuiaNota>
-
-            <div className="gbc-body" style={{ marginTop: 28 }}>
-              <p>
-                Una nota práctica: los <strong>gastos y comisiones</strong> inherentes a la operación
-                suman al valor de adquisición cuando compras y restan del valor de transmisión cuando
-                vendes. No son un detalle despreciable — en operativa frecuente pueden suponer una
-                parte relevante del resultado, y olvidarlos significa pagar de más.
-              </p>
-            </div>
-        </GuiaSeccion>
-
-        {/* ── SECCIÓN 4: ESCALA ── */}
-        <GuiaSeccion
-          id="escala"
-          n={4}
-          color="amarillo"
-          rotulo="Cuánto se paga"
-          titulo="Cuánto pagas: la escala del ahorro, tramo a tramo"
-          enUnaLinea="Las ganancias van a la base del ahorro, con cinco tramos que desde 2025 llegan al 30 %, y cada tipo solo se aplica a la parte que cae en su tramo."
-        >
-            <div className="gbc-body">
-              <p>
-                Aquí se responde la pregunta con la que llega casi todo el mundo a la fiscalidad
-                cripto: cuánto se paga. Las ganancias por vender o permutar criptomonedas se integran
-                en la{" "}
-                <strong>base imponible del ahorro</strong>, que tiene su propia escala, separada de la
-                de tu nómina. Desde el 1 de enero de 2025, con la entrada en vigor de la Ley 7/2024,
-                esa escala tiene cinco tramos y el último subió del 28% al <strong>30%</strong>.
-              </p>
-            </div>
-
-            <div className="gbc-stats">
-              <GuideAnimatedStat end={19} suffix="%" decimals={0} label="Hasta 6.000 € de base del ahorro" source="Escala estatal 2025" />
-              <GuideAnimatedStat end={21} suffix="%" decimals={0} label="De 6.000 € a 50.000 €" source="Escala estatal 2025" />
-              <GuideAnimatedStat end={23} suffix="%" decimals={0} label="De 50.000 € a 200.000 €" source="Escala estatal 2025" />
-              <GuideAnimatedStat end={30} suffix="%" decimals={0} label="Más de 300.000 € (antes 28%)" source="Ley 7/2024" />
-            </div>
-
-            <div className="gbc-body" style={{ marginTop: 28 }}>
-              <p>
-                El tramo intermedio que falta en las cifras de arriba es el de <strong>200.000 € a
-                300.000 €, al 27%</strong>. Y aquí conviene deshacer el malentendido más extendido de
-                todos: los tramos son <strong>marginales</strong>. <strong>Entrar en el tramo del 30% no
-                significa que pagues el 30% de toda tu ganancia, sino solo de la parte que excede los
-                300.000 €.</strong> Compruébalo tú mismo:
-              </p>
-            </div>
-
-              <GuideFiscalCalc />
-
-            <GuiaNota color="menta">
-              <div className="gbc-nota-titulo">La base del ahorro es un saco compartido</div>
-              <div className="gbc-nota-cuerpo">
-                <p>
-                  En esa misma base entran los dividendos de tus acciones, los intereses de tus depósitos
-                  y las recompensas de staking. El tipo que acabas pagando por tu ganancia cripto depende,
-                  por tanto, de todo lo demás que tengas ahí dentro. Dos personas con la misma ganancia de
-                  10.000 € en bitcoin pueden pagar tipos distintos según el resto de sus rentas del ahorro.
-                </p>
-              </div>
-            </GuiaNota>
-        </GuiaSeccion>
-
-        {/* ── Anuncio de media guía ── */}
-        <GuiaAnuncio producto="curso-fiscalidad" variante="compacto" estado={isPremium ? "premium" : isRegistered ? "cuenta" : "anonimo"} />
-
-        {/* ── SECCIÓN 5: RENTAS ── */}
-        <GuiaSeccion
-          id="rentas"
-          n={5}
-          color="cielo"
-          rotulo="Lo que entra sin vender"
-          titulo="Staking, airdrops y minería: cada renta a su base"
-          enUnaLinea="No todo es ganancia patrimonial: las recompensas de staking son rendimientos del capital mobiliario, y cada tipo de renta va a su base."
-        >
-            <div className="gbc-body">
-              <p>
-                La parte de la fiscalidad cripto que más se falla después del FIFO es esta. No todo lo
-                que entra en tu wallet es una ganancia patrimonial. Hay rentas que no vienen
-                de transmitir nada — vienen de <em>tener</em> o de <em>hacer</em> — y cada una tiene su
-                propia calificación fiscal. Esto importa muchísimo, porque de ello depende si tributas
-                al 19% o si te vas por encima del 40%.
-              </p>
-              <p>
-                El caso más relevante es el <strong>staking</strong>. La Dirección General de Tributos,
-                en su consulta vinculante <strong>V1766-22</strong>, estableció que las recompensas de
-                staking son <strong>rendimientos del capital mobiliario</strong> obtenidos por la cesión
-                de capitales propios a terceros. Van a la base del ahorro y —esto es lo que más
-                sorprende— se devengan <strong>al recibirlas</strong>, valoradas en euros al precio de
-                mercado de ese día, aunque no vendas absolutamente nada.
-              </p>
-            </div>
-
-            <GuideSpotlightCards uses={RENTAS} />
-
-            <GuiaNota color="coral">
-              <div className="gbc-nota-titulo">El riesgo real del staking: tributar por lo que luego se desploma</div>
-              <div className="gbc-nota-cuerpo">
-                <p>
-                  Como la recompensa tributa el día que la recibes, puedes acabar pagando impuestos por
-                  un valor que después se evapora. Si recibes tokens valorados en 5.000 € a lo largo del
-                  año y en diciembre valen 1.200 €, tu rendimiento del capital mobiliario sigue siendo de
-                  5.000 €. La caída posterior no corrige ese rendimiento: generará, en su caso, una
-                  pérdida patrimonial cuando vendas — y las pérdidas patrimoniales solo se compensan
-                  contra rendimientos del capital mobiliario hasta un límite del 25%. Son compartimentos
-                  distintos, y por eso conviene tenerlo previsto antes de que llegue la campaña.
-                </p>
-              </div>
-            </GuiaNota>
-
-            <div className="gbc-body" style={{ marginTop: 28 }}>
-              <p>
-                Un apunte sobre gastos: al no tener las criptomonedas la consideración de valores
-                negociables, <strong>no son deducibles</strong> los gastos de administración y custodia
-                que sí lo serían en una cartera de acciones. Es una asimetría poco conocida y que juega
-                en contra del inversor.
-              </p>
-            </div>
-        </GuiaSeccion>
-
-        {/* ── SECCIÓN 6: MODELO 721 ── */}
-        <GuiaSeccion
-          id="modelo-721"
-          n={6}
-          color="lila"
-          rotulo="La informativa"
-          titulo="Modelo 721: el informativo que más sanciones genera"
-          enUnaLinea="El modelo 721 informa de las criptomonedas que tienes en el extranjero cuando superan los 50.000 €: con él no se paga nada, pero olvidarlo se sanciona."
-        >
-            <div className="gbc-body">
-              <p>
-                Es la única obligación de la fiscalidad cripto que no depende de que hayas ganado ni
-                un euro. El modelo 721 es la <strong>declaración informativa sobre monedas virtuales situadas en
-                el extranjero</strong>, aprobada por la Orden HFP/886/2023. Es el hermano cripto del
-                conocido modelo 720 de bienes en el extranjero, y tiene una característica que lo hace
-                peligroso: <strong>no se paga nada con él</strong>. Es puramente informativo. Precisamente
-                por eso se olvida — y precisamente por eso genera sanciones.
-              </p>
-            </div>
-
-            <div className="fisc-721">
-              <div className="fisc-721-item">
-                <div className="fisc-721-k">¿Quién lo presenta?</div>
-                <div className="fisc-721-v">Personas físicas y jurídicas residentes en España que sean titulares, beneficiarias o autorizadas sobre monedas virtuales custodiadas en el extranjero. También quien lo haya sido durante el año aunque ya no lo sea.</div>
-              </div>
-              <div className="fisc-721-item">
-                <div className="fisc-721-k">Umbral</div>
-                <div className="fisc-721-v">Cuando el valor conjunto a <strong>31 de diciembre</strong> supera los <strong>50.000 €</strong>. Es un umbral global, no por plataforma: se suman todos los saldos custodiados fuera de España.</div>
-              </div>
-              <div className="fisc-721-item">
-                <div className="fisc-721-k">Plazo</div>
-                <div className="fisc-721-v">Del <strong>1 de enero al 31 de marzo</strong> del año siguiente. Para el ejercicio 2025, el plazo fue del 1 de enero al 31 de marzo de 2026.</div>
-              </div>
-              <div className="fisc-721-item">
-                <div className="fisc-721-k">Años siguientes</div>
-                <div className="fisc-721-v">Si ya lo presentaste, solo vuelves a presentarlo cuando el valor conjunto se haya incrementado en más de <strong>20.000 €</strong> respecto a la última declaración presentada.</div>
-              </div>
-              <div className="fisc-721-item fisc-721-item--star">
-                <div className="fisc-721-k">La autocustodia NO entra</div>
-                <div className="fisc-721-v">La Agencia Tributaria ha aclarado que las criptomonedas en monederos donde <strong>tú controlas las claves privadas</strong>, sin un tercero que las custodie, quedan fuera del modelo 721. Las <Link href="/glosario/cold-wallet"><em>cold wallets</em></Link> no custodiadas no se declaran aquí. Solo entra lo que está bajo custodia de terceros.</div>
-              </div>
-              <div className="fisc-721-item">
-                <div className="fisc-721-k">Sanciones</div>
-                <div className="fisc-721-v">Multa fija de <strong>300 €</strong> por no presentarlo tras requerimiento y <strong>150 €</strong> por presentarlo incompleto o con errores, además de <strong>20 € por cada dato omitido</strong> y <strong>10 € por cada dato incorrecto</strong>.</div>
-              </div>
-            </div>
-
-            <GuiaNota color="amarillo">
-              <div className="gbc-nota-titulo">Presentar el 721 no es declarar</div>
-              <div className="gbc-nota-cuerpo">
-                <p>
-                  <strong>Son obligaciones independientes y hay que cumplir las dos.</strong> Puedes tener que presentar
-                  el 721 sin haber vendido nada en todo el año (informas de un saldo, no de una ganancia),
-                  y puedes tener que declarar ganancias en el IRPF sin llegar nunca al umbral del 721.
-                  Confundirlas —o creer que una sustituye a la otra— es un error frecuente y caro.
-                </p>
-              </div>
-            </GuiaNota>
-        </GuiaSeccion>
-
-        {/* ── SECCIÓN 7: PATRIMONIO ── */}
-        <GuiaSeccion
-          id="patrimonio"
-          n={7}
-          color="menta"
-          rotulo="El punto ciego"
-          titulo="El olvidado: Impuesto sobre el Patrimonio"
-          enUnaLinea="El Impuesto sobre el Patrimonio grava lo que tienes a 31 de diciembre, no lo que ganas, y puede tocarte sin haber hecho una sola operación."
-        >
-            <div className="gbc-body">
-              <p>
-                Es el punto ciego de la fiscalidad cripto en España. Casi nadie lo tiene en el radar, y
-                sin embargo puede afectarte sin que hayas hecho una
-                sola operación en todo el año. El <strong>Impuesto sobre el Patrimonio</strong> (modelo
-                714) <strong>grava lo que <em>tienes</em>, no lo que ganas</strong>, y las criptomonedas forman parte de
-                la base como cualquier otro bien, valoradas a precio de mercado a 31 de diciembre.
-              </p>
-              <p>
-                La obligación de declarar aparece, con carácter general, en dos supuestos. Cuando el patrimonio neto supera los <strong>700.000 €</strong>, con una exención adicional de hasta 300.000 € para la vivienda habitual. O cuando el valor de los bienes supera los 2.000.000 €, aunque salga a cuota cero. Aquí entra todo: inmuebles, cuentas, fondos, acciones y, por supuesto, tu
-                cartera cripto.
-              </p>
-            </div>
-
-            <GuiaNota color="amarillo">
-              <div className="gbc-nota-titulo">Es un impuesto cedido: tu comunidad autónoma manda</div>
-              <div className="gbc-nota-cuerpo">
-                <p>
-                  Aquí está la clave que hace imposible dar una respuesta única: el Patrimonio está
-                  cedido a las comunidades autónomas, que fijan mínimo exento, tipos y bonificaciones.
-                  El resultado va desde comunidades donde la cuota queda prácticamente bonificada al
-                  100% hasta otras donde se paga íntegro. Dos personas con la misma cartera y el mismo
-                  saldo a 31 de diciembre pueden tener facturas radicalmente distintas según dónde
-                  residan. Y ojo: <strong>la obligación de declarar puede existir aunque la cuota final
-                  sea cero</strong>.
-                </p>
-              </div>
-            </GuiaNota>
-
-            <div className="gbc-body" style={{ marginTop: 28 }}>
-              <p>
-                Un detalle que descoloca a mucha gente: la fecha de valoración es el <strong>31 de
-                diciembre</strong>, un único día. Si tu cartera valía mucho ese día y se desplomó en
-                enero, el impuesto se calcula sobre la foto de diciembre. Es exactamente el mismo
-                fenómeno que vimos con el staking — la fiscalidad congela un instante, y el mercado
-                sigue moviéndose.
-              </p>
-            </div>
-        </GuiaSeccion>
-
-        {/* ── SECCIÓN 8: PÉRDIDAS ── */}
-        <GuiaSeccion
-          id="perdidas"
-          n={8}
-          color="amarillo"
-          rotulo="Cuando pierdes"
-          titulo="Pérdidas: cómo compensarlas y la regla que casi todos aplican mal"
-          enUnaLinea="Las pérdidas se restan primero de tus ganancias del año y después, con un tope del 25 %, de rendimientos como los dividendos o el staking."
-        >
-            <div className="gbc-body">
-              <p>
-                Las pérdidas no son solo un mal trago: en la fiscalidad cripto son un activo, siempre
-                que sepas usarlas.
-                El orden de compensación en la base del ahorro funciona así:
-              </p>
-            </div>
-
-            <div className="fisc-steps gbc-pasteles">
-              <div className="fisc-step">
-                <div className="fisc-step-n">1</div>
-                <div>
-                  <strong>Contra tus propias ganancias patrimoniales</strong>
-                  <p>Primero, las pérdidas se restan de las ganancias del mismo ejercicio dentro de la base del ahorro. Si vendiste una cripto con 8.000 € de ganancia y otra con 3.000 € de pérdida, tributas por 5.000 €.</p>
-                </div>
-              </div>
-              <div className="fisc-step">
-                <div className="fisc-step-n">2</div>
-                <div>
-                  <strong>Contra rendimientos del capital mobiliario, con tope del 25%</strong>
-                  <p>Si aún te queda saldo negativo, puedes compensarlo contra el saldo positivo de rendimientos del capital mobiliario —dividendos, intereses, staking— pero solo hasta el <strong>25%</strong> de ese saldo.</p>
-                </div>
-              </div>
-              <div className="fisc-step">
-                <div className="fisc-step-n">3</div>
-                <div>
-                  <strong>Los cuatro años siguientes</strong>
-                  <p>Lo que siga sin compensar no se pierde: se arrastra a los <strong>cuatro ejercicios siguientes</strong>, aplicando el mismo orden. Pasado ese plazo, caduca — por eso conviene llevar un control anual de saldos pendientes.</p>
-                </div>
-              </div>
-            </div>
-
-            <GuiaNota color="coral">
-              <div className="gbc-nota-titulo">La regla de recompra: para cripto es un año, no dos meses</div>
-              <div className="gbc-nota-cuerpo">
-                <p>
-                  Circula mucha desinformación con esto. La famosa <strong>«regla de los dos meses»</strong>{" "}
-                  está pensada para <em>valores admitidos a negociación</em> —acciones cotizadas— y las
-                  criptomonedas no lo son. A ellas se les aplica la regla general del{" "}
-                  <strong>artículo 33.5.e) de la Ley del IRPF</strong>: si vendes con pérdidas y{" "}
-                  <strong>recompras el mismo activo dentro del año siguiente</strong>, esa pérdida no se
-                  computa en ese ejercicio.
-                </p>
-                <p style={{ marginTop: 12 }}>
-                  Matiz importante y tranquilizador: la pérdida <strong>no se pierde, se difiere</strong>.
-                  Podrás computarla cuando transmitas definitivamente esas monedas recompradas. Lo que la
-                  norma impide es aflorar una pérdida fiscal manteniendo en la práctica la misma posición.
-                </p>
-              </div>
-            </GuiaNota>
-
-            <div className="gbc-body" style={{ marginTop: 28 }}>
-              <p>
-                ¿Y si el problema es que <strong>no puedes vender</strong>? El caso de los fondos atrapados en una plataforma quebrada —el escenario FTX— es distinto. No basta con que el activo valga cero: hace falta que la pérdida esté <em>justificada</em> y que exista una alteración patrimonial acreditable, normalmente ligada al procedimiento concursal. No es
-                algo que se pueda dar por hecho el año del colapso, y es uno de los supuestos donde
-                merece más la pena sentarse con un asesor.
-              </p>
-            </div>
-        </GuiaSeccion>
-
-      {/* ── SECCIÓN 9: ERRORES Y CALENDARIO ── */}
-      <GuiaSeccion
-        id="errores"
-        n={9}
-        color="coral"
-        rotulo="Fechas y errores"
-        titulo="Calendario fiscal y los errores que más dinero cuestan"
-        enUnaLinea="Modelo 721 hasta el 31 de marzo, renta y patrimonio de abril a junio, y el registro de operaciones siempre al día: adelantarse sale más barato que esperar a que llamen."
-      >
-          <div className="gbc-body">
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">Una sola cuenta por moneda, no por plataforma</div>
+          <div className="gbc-nota-cuerpo">
             <p>
-              El año de la fiscalidad cripto tiene dos citas fijas y una tarea continua que casi nadie
-              hace hasta
-              que es tarde: mantener el histórico de operaciones al día.
+              Si tienes bitcoin en dos plataformas y en un monedero, para Hacienda es un solo montón. El orden que cuenta es
+              el de todas tus compras juntas. Por eso el informe de una sola plataforma puede estar mal aunque sus números cuadren.
             </p>
           </div>
-
-          <div className="fisc-cal gbc-pasteles">
-            <div className="fisc-cal-item">
-              <div className="fisc-cal-when">1 ene – 31 mar</div>
-              <div className="fisc-cal-what">
-                <strong>Modelo 721</strong>
-                <span>Informativa de monedas virtuales en el extranjero del año anterior, si superas los 50.000 €.</span>
-              </div>
-            </div>
-            <div className="fisc-cal-item">
-              <div className="fisc-cal-when">Abr – jun</div>
-              <div className="fisc-cal-what">
-                <strong>Renta (modelo 100) y Patrimonio (modelo 714)</strong>
-                <span>Campaña ordinaria. Aquí van tus ganancias y pérdidas patrimoniales y tus rendimientos del capital mobiliario.</span>
-              </div>
-            </div>
-            <div className="fisc-cal-item">
-              <div className="fisc-cal-when">31 dic</div>
-              <div className="fisc-cal-what">
-                <strong>Fecha de foto</strong>
-                <span>Es el día que fija el valor de tu patrimonio para el 721 y para el Impuesto sobre el Patrimonio.</span>
-              </div>
-            </div>
-            <div className="fisc-cal-item">
-              <div className="fisc-cal-when">Todo el año</div>
-              <div className="fisc-cal-what">
-                <strong>Registro de operaciones</strong>
-                <span>Exporta el histórico de cada plataforma. Reconstruir tres años de operativa en abril es donde se cometen los errores.</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="gbc-body" style={{ marginTop: 32 }}>
-            <p>
-              En cuanto a las casillas, las ganancias y pérdidas por transmisión de monedas virtuales
-              tienen su apartado propio dentro de la declaración —en el bloque de ganancias y pérdidas
-              patrimoniales de la base del ahorro, alrededor de las casillas{" "}
-              <strong>1800 y siguientes</strong>—, donde se detalla cada operación con su valor de
-              transmisión y de adquisición. La numeración exacta puede variar de una campaña a otra,
-              así que conviene guiarse por el nombre del apartado y no por el número memorizado del
-              año pasado.
-            </p>
-          </div>
-
-          <h3 className="gbc-sub">Los seis errores más caros</h3>
-          <GuideFlipCards cards={ERROR_CARDS} tipo="riesgo" />
-
-          <GuiaNota color="menta">
-            <div className="gbc-nota-titulo">Si arrastras años sin declarar</div>
-            <div className="gbc-nota-cuerpo">
-              <p>
-                Regularizar voluntariamente, antes de recibir cualquier requerimiento, activa el
-                régimen de recargos por declaración extemporánea en lugar del régimen sancionador —
-                que es sustancialmente más duro. Dicho de otro modo: adelantarse siempre sale más
-                barato que esperar a que llamen. Con el cruce automático de datos plenamente operativo
-                desde 2026, el margen para esperar se ha reducido a prácticamente nada.
-              </p>
-            </div>
-          </GuiaNota>
+        </GuiaNota>
+        <p className="gbc-fuente">Consultas V1604-18 y V0525-25 de la Dirección General de Tributos. En Gipuzkoa, el FIFO está escrito en su norma desde 2025.</p>
       </GuiaSeccion>
 
-      {/* ── Anuncio final: tras el contenido y antes del quiz ── */}
-      <GuiaAnuncio producto="premium" estado={isPremium ? "premium" : isRegistered ? "cuenta" : "anonimo"} />
+      {/* ── 4 ── */}
+      <GuiaSeccion
+        id="como-declarar"
+        n={4}
+        color="amarillo"
+        rotulo="En la Renta"
+        titulo="Cómo declarar criptomonedas en la Renta, paso a paso"
+        enUnaLinea="Las ventas y los cambios van al bloque de monedas virtuales, casillas 1800 a 1814; el staking y los airdrops, a otros dos apartados."
+      >
+        <div className="gbc-body">
+          <p>
+            La Renta se presenta en Renta Web, el programa de la Agencia Tributaria. Puede avisarte de que consta que tienes
+            monedas virtuales, pero <strong>no trae tu ganancia calculada</strong>: esa cuenta la llevas tú.
+          </p>
+        </div>
+        <ol className="fisc-steps">
+          <li className="fisc-step"><span className="fisc-step-n" aria-hidden="true">1</span><div><strong>Descarga el historial de cada plataforma</strong><p>Entero, desde la primera compra. Junta todo en una hoja, ordenado por fecha, y marca los envíos entre tus propios monederos.</p></div></li>
+          <li className="fisc-step"><span className="fisc-step-n" aria-hidden="true">2</span><div><strong>Calcula cada venta y cada cambio con FIFO</strong><p>Apunta lo que recibiste, lo que te costó y las comisiones. Siempre en euros, al precio de ese día.</p></div></li>
+          <li className="fisc-step"><span className="fisc-step-n" aria-hidden="true">3</span><div><strong>Busca el bloque de monedas virtuales</strong><p>Está dentro de las ganancias y pérdidas por transmisión de elementos patrimoniales. En la Renta 2025 eran las casillas 1800 a 1814.</p></div></li>
+          <li className="fisc-step"><span className="fisc-step-n" aria-hidden="true">4</span><div><strong>Rellena una fila por operación</strong><p>Te pide la moneda, qué recibiste a cambio, el importe, los gastos y lo que te costó. Resta las comisiones una sola vez.</p></div></li>
+          <li className="fisc-step"><span className="fisc-step-n" aria-hidden="true">5</span><div><strong>Añade lo que no es una venta</strong><p>El staking y los airdrops van a otros apartados, los de la tabla de abajo.</p></div></li>
+          <li className="fisc-step"><span className="fisc-step-n" aria-hidden="true">6</span><div><strong>Comprueba y guarda</strong><p>Las sumas del programa tienen que coincidir con las de tu hoja. Guarda el historial: te lo pueden pedir años después.</p></div></li>
+        </ol>
+        <div className="gbc-tabla-caja">
+          <table className="gbc-tabla">
+            <thead><tr><th>Qué es</th><th>Apartado de la Renta 2025</th><th>Dónde se suma</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Ventas, cambios y pagos</strong></td><td>Monedas virtuales, casillas 1800 a 1814</td><td><Termino slug="base-del-ahorro">Base del ahorro</Termino></td></tr>
+              <tr><td><strong>Staking e intereses</strong></td><td>Rendimientos del capital mobiliario del ahorro</td><td>Base del ahorro</td></tr>
+              <tr><td><strong>Airdrops</strong></td><td>Otras ganancias que no vienen de una transmisión</td><td><Termino slug="base-general">Base general</Termino>, con la nómina</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <GuiaCaptura archivo="/capturas/fiscalidad-cripto-espana/ayuda-renta-monedas-virtuales.webp">
+          La ayuda oficial del apartado de monedas virtuales. Dice que cambiar una criptomoneda por otra es una permuta y que
+          la ganancia se calcula en cada operación por separado.
+        </GuiaCaptura>
+        <GuiaNota color="menta">
+          <div className="gbc-nota-titulo">Un ejemplo: cómo declarar una venta</div>
+          <div className="gbc-nota-cuerpo">
+            <p>
+              Vendes 0,15 BTC por 12.000 euros, con 24 de comisión. Te costaron 3.609 euros, comisión incluida. Escribes 12.000 en
+              el importe, 24 en los gastos y 3.609 en la compra. El programa calcula la ganancia: <strong>8.367 euros</strong>.
+            </p>
+          </div>
+        </GuiaNota>
+        <div className="gbc-body">
+          <p>
+            ¿Prefieres verlo con un año entero resuelto? En{" "}
+            <Link href="/cursos/fiscalidad-cripto-espana">el curso de fiscalidad cripto</Link> sigues las cuentas de una inversora
+            inventada, de su primera compra a su Renta, y haces las tuyas al lado.
+          </p>
+          <h3 className="gbc-sub">Fechas: la Renta 2026 se presenta en 2027</h3>
+          <p>
+            Lo que hiciste en 2026 se declara en 2027. A 28 de diciembre de 2026, las fechas no están publicadas: las fija una
+            orden que suele salir en marzo, y lo habitual es de abril a junio. La campaña anterior fue del 8 de abril al 30 de
+            junio de 2026. Los números de las casillas también pueden cambiar, así que busca el apartado por su nombre.
+          </p>
+        </div>
+        <p className="gbc-fuente">Modelo de Renta 2025 (BOE del 27 de marzo de 2026) y ayuda de Renta Web de la Agencia Tributaria.</p>
+      </GuiaSeccion>
+
+      <GuiaAnuncio
+        producto="curso-fiscalidad"
+        variante="compacto"
+        titulo="Calcula tus ganancias y prepara tu Renta con tus propios números"
+        estado={d.estado}
+      />
+
+      {/* ── 5 ── */}
+      <GuiaSeccion
+        id="escala"
+        n={5}
+        color="cielo"
+        rotulo="El impuesto"
+        titulo="Cuánto se paga a Hacienda por las criptomonedas"
+        enUnaLinea="Se paga del 19 % al 30 % de lo ganado, y cada porcentaje se aplica solo a la parte que cae en su tramo."
+      >
+        <div className="gbc-body">
+          <p>
+            Por vender o cambiar criptomonedas pagas entre el 19 % y el 30 % de lo que has ganado. Si no has ganado, no pagas.
+            Los tramos son estos, y <strong>pasar al siguiente no encarece lo anterior</strong>:
+          </p>
+        </div>
+        <div className="gbc-tabla-caja">
+          <table className="gbc-tabla">
+            <thead><tr><th>Parte de la ganancia</th><th>Se paga</th></tr></thead>
+            <tbody>
+              <tr><td>Hasta 6.000 €</td><td className="es-num"><strong>19 %</strong></td></tr>
+              <tr><td>De 6.000 a 50.000 €</td><td className="es-num"><strong>21 %</strong></td></tr>
+              <tr><td>De 50.000 a 200.000 €</td><td className="es-num"><strong>23 %</strong></td></tr>
+              <tr><td>De 200.000 a 300.000 €</td><td className="es-num"><strong>27 %</strong></td></tr>
+              <tr><td>Más de 300.000 €</td><td className="es-num"><strong>30 %</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="gbc-body">
+          <p>
+            Con 1.000 euros de ganancia pagas 190. Con 10.000 pagas 1.980: el 19 % de los primeros 6.000 y el 21 % de los
+            otros 4.000. Prueba con tu cifra:
+          </p>
+        </div>
+        <GuideFiscalCalc />
+        <div className="gbc-body">
+          <p>
+            En ese mismo montón entran los dividendos, los intereses del banco y el staking. Si tienes de todo, se suman
+            antes de aplicar los tramos.
+          </p>
+        </div>
+        <p className="gbc-fuente">Artículos 66 y 76 de la Ley del <Termino slug="irpf">IRPF</Termino>, con los tramos en vigor desde el 1 de enero de 2025 (Ley 7/2024). País Vasco y Navarra tienen los suyos.</p>
+      </GuiaSeccion>
+
+      {/* ── 6 ── */}
+      <GuiaSeccion
+        id="rentas"
+        n={6}
+        color="lila"
+        rotulo="Lo que cobras"
+        titulo="Cómo se declaran el staking, los airdrops y la minería"
+        enUnaLinea="El staking se declara el día que lo cobras aunque no lo vendas; un airdrop se suma a tu nómina y suele pagar más."
+      >
+        <div className="gbc-body">
+          <p>
+            Lo que cobras en criptomonedas se declara por lo que vale en euros el día que lo recibes, aunque no lo vendas. Ese
+            valor pasa a ser su precio de compra para cuando lo vendas.
+          </p>
+        </div>
+        <div className="gbc-tabla-caja">
+          <table className="gbc-tabla">
+            <thead><tr><th>Qué cobras</th><th>Cómo va a Hacienda</th><th>Quién lo dice</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Staking</strong></td><td>Como un interés: del 19 % al 30 %</td><td>Consulta V1766-22</td></tr>
+              <tr><td><strong>Prestar criptomonedas (<Termino slug="lending">lending</Termino>)</strong></td><td>Igual que el staking</td><td>Consulta V0648-24</td></tr>
+              <tr><td><strong>Airdrop</strong></td><td>Se suma a la nómina: pagas tu porcentaje, que puede pasar del 45 %</td><td>Consulta V0648-24</td></tr>
+              <tr><td><strong>«Aprende y gana»</strong></td><td>Como un airdrop</td><td>Consulta V1948-21</td></tr>
+              <tr><td><strong>Crear y vender <Termino slug="nft">NFT</Termino></strong></td><td>Es una actividad: base general e IVA del 21 %</td><td>Consulta V0138-25</td></tr>
+              <tr><td><strong>Minería</strong></td><td>Nadie lo ha resuelto para la Renta de un particular</td><td>No hay consulta publicada</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <GuiaNota color="coral">
+          <div className="gbc-nota-titulo">Pagar por algo que luego cae</div>
+          <div className="gbc-nota-cuerpo">
+            <p>
+              Cobras 5.000 euros en staking durante el año y en diciembre esas monedas valen 1.200. Declaras los 5.000. La
+              caída solo cuenta cuando las vendas, y entonces como pérdida.
+            </p>
+          </div>
+        </GuiaNota>
+        <div className="gbc-body">
+          <p>
+            Minar por tu cuenta, con equipos y de forma organizada, se suele tratar como una actividad económica. Eso cambia
+            muchas cosas, como el alta de autónomo. Si es tu caso, pregunta a un asesor antes de empezar.
+          </p>
+        </div>
+      </GuiaSeccion>
+
+      {/* ── 7 ── */}
+      <GuiaSeccion
+        id="perdidas"
+        n={7}
+        color="menta"
+        rotulo="Cuando pierdes"
+        titulo="¿Tengo que declarar criptomonedas si he perdido dinero?"
+        enUnaLinea="Una pérdida al vender se declara, y te sirve para pagar menos: se resta de tus ganancias de ese año y de los cuatro siguientes."
+      >
+        <div className="gbc-body">
+          <p>
+            Sí, si has vendido o cambiado perdiendo. Con nómina, estás obligado. Y te conviene: <strong>la pérdida se resta de
+            lo que ganes</strong>. Es la <Termino slug="compensacion-de-perdidas">compensación de pérdidas</Termino>, y va en este orden:
+          </p>
+        </div>
+        <ol className="fisc-steps">
+          <li className="fisc-step"><span className="fisc-step-n" aria-hidden="true">1</span><div><strong>De tus ganancias del mismo año</strong><p>Ganas 8.000 euros con una moneda y pierdes 3.000 con otra: pagas por 5.000. También se resta de lo que ganes con acciones o fondos.</p></div></li>
+          <li className="fisc-step"><span className="fisc-step-n" aria-hidden="true">2</span><div><strong>De intereses, dividendos y staking, con un tope</strong><p>Si aún te queda pérdida, puedes restarla hasta el 25 % de lo que hayas cobrado por ellos.</p></div></li>
+          <li className="fisc-step"><span className="fisc-step-n" aria-hidden="true">3</span><div><strong>De los cuatro años siguientes</strong><p>Lo que sobre se guarda, en el mismo orden. Pasados los cuatro años, se pierde.</p></div></li>
+        </ol>
+        <div className="gbc-body">
+          <p>De tu nómina no se resta. Y si la moneda ha caído pero no la has vendido, todavía no hay pérdida que declarar.</p>
+          <h3 className="gbc-sub">Vender con pérdida y volver a comprar: ¿dos meses o un año?</h3>
+          <p>
+            Si vendes perdiendo y recompras pronto, la pérdida puede quedar aplazada hasta que vendas lo nuevo. Es la{" "}
+            <Termino slug="regla-de-la-recompra">regla de la recompra</Termino>. La de los dos meses está escrita para acciones que cotizan,
+            y Hacienda ha dicho que una criptomoneda no es un valor. <strong>Qué plazo toca con las criptomonedas no lo ha
+            aclarado nadie</strong>: a 30 de noviembre de 2026 no había ninguna consulta publicada.
+          </p>
+          <p>
+            Lo prudente es usar el plazo más largo de la ley: no haber comprado esa moneda un año antes ni comprarla un año
+            después. En Gipuzkoa sí está escrito, y son dos meses.
+          </p>
+        </div>
+        <p className="gbc-fuente">Artículos 33.5 y 49 de la Ley del IRPF, y consulta V0525-25.</p>
+      </GuiaSeccion>
+
+      {/* ── 8 ── */}
+      <GuiaSeccion
+        id="modelo-721"
+        n={8}
+        color="amarillo"
+        rotulo="De enero a marzo"
+        titulo="Modelo 721: cuándo es obligatorio"
+        enUnaLinea="Toca si el 31 de diciembre te guardan más de 50.000 euros en criptomonedas fuera de España; no se paga nada, pero no presentarlo tiene multa."
+      >
+        <div className="gbc-body">
+          <p>
+            El <Termino slug="modelo-721">modelo 721</Termino> es obligatorio si el 31 de diciembre tenías más de 50.000 euros en
+            criptomonedas guardadas por empresas de fuera de España. Solo informas de lo que tienes: con él no se paga nada, y
+            toca aunque no hayas vendido.
+          </p>
+        </div>
+        <div className="gbc-tabla-caja">
+          <table className="gbc-tabla">
+            <thead><tr><th>Duda</th><th>Respuesta</th></tr></thead>
+            <tbody>
+              <tr><td><strong>¿Cómo se cuentan los 50.000 €?</strong></td><td>Todas las plataformas de fuera juntas, por su valor del 31 de diciembre. Los picos del año no cuentan.</td></tr>
+              <tr><td><strong>¿Y mi monedero propio?</strong></td><td>No entra. Si las claves las tienes tú (<Termino slug="autocustodia">autocustodia</Termino>), queda fuera, también una <Termino slug="cold-wallet">cartera fría</Termino>.</td></tr>
+              <tr><td><strong>¿Cuándo se presenta?</strong></td><td>Del 1 de enero al 31 de marzo. Lo de 2026, hasta el 31 de marzo de 2027.</td></tr>
+              <tr><td><strong>¿Todos los años?</strong></td><td>Solo si el saldo sube más de 20.000 € desde el último que presentaste, o si vendes algo de lo declarado.</td></tr>
+              <tr><td><strong>¿Cómo sé si mi plataforma cuenta?</strong></td><td>Mira en el contrato qué empresa guarda tus monedas. Si es de fuera y no informa ya a Hacienda de tus saldos, cuenta.</td></tr>
+              <tr><td><strong>¿Qué multa hay?</strong></td><td>Con la regla general, 20 € por dato, con un mínimo de 300 € y un máximo de 20.000 €. La mitad si lo presentas tarde sin que te lo pidan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <GuiaCaptura archivo="/capturas/fiscalidad-cripto-espana/plazo-modelo-721.webp">
+          Las preguntas frecuentes de la Agencia Tributaria sobre el modelo 721, con el plazo y los casos en que se repite.
+        </GuiaCaptura>
+        <GuiaNota color="amarillo">
+          <div className="gbc-nota-titulo">Las multas de 10.000 euros ya no existen</div>
+          <div className="gbc-nota-cuerpo">
+            <p>
+              Venían del modelo 720, el de cuentas e inmuebles en el extranjero. El Tribunal de Justicia de la Unión Europea las
+              tumbó en enero de 2022 y España las quitó dos meses después. Quedan las multas generales. Que sean esas las del 721
+              es una deducción: su norma no trae multas propias.
+            </p>
+          </div>
+        </GuiaNota>
+        <p className="gbc-fuente">Reglamento general de gestión tributaria, artículos 198 y 199 de la Ley General Tributaria y consultas V0941-24, V1030-25 y V5651-26.</p>
+      </GuiaSeccion>
+
+      {/* ── 9 ── */}
+      <GuiaSeccion
+        id="patrimonio"
+        n={9}
+        color="cielo"
+        rotulo="Solo con mucho dinero"
+        titulo="Cuándo pagan las criptomonedas el Impuesto sobre el Patrimonio"
+        enUnaLinea="Se suman a todo lo demás que tienes el 31 de diciembre, y solo se declara si sale a pagar o si pasas de dos millones."
+      >
+        <div className="gbc-body">
+          <p>
+            Tus criptomonedas cuentan en el <Termino slug="impuesto-sobre-el-patrimonio">Impuesto sobre el Patrimonio</Termino> como cualquier
+            otro bien, por su valor del 31 de diciembre. Aquí sí entra tu monedero propio. <strong>Se declara en dos casos:</strong>
+          </p>
+          <ul>
+            <li><strong>Si te sale a pagar.</strong> Se restan tus deudas y una parte libre, que en general es de 700.000 euros. La vivienda habitual no cuenta hasta 300.000.</li>
+            <li><strong>Si tienes más de 2.000.000 de euros</strong> en bienes, sin restar las deudas, aunque salga cero.</li>
+          </ul>
+          <p>
+            Cada comunidad cambia la parte libre y las rebajas. En 2025, la parte libre era de 3.000.000 de euros en Baleares, de
+            1.000.000 en la Comunidad Valenciana y de 500.000 en Cataluña y Extremadura. En Madrid y Andalucía solo se cobraba lo que se
+            llevaría el impuesto de grandes fortunas, que mira patrimonios de más de 3.000.000. Compruébalo cada año en la tuya.
+          </p>
+        </div>
+        <p className="gbc-fuente">Artículos 28 y 37 de la Ley del Impuesto sobre el Patrimonio y Manual de Patrimonio 2025 de la Agencia Tributaria.</p>
+      </GuiaSeccion>
+
+      {/* ── 10 ── */}
+      <GuiaSeccion
+        id="hacienda-lo-sabe"
+        n={10}
+        color="lila"
+        rotulo="Los datos"
+        titulo="¿Sabe Hacienda que tengo criptomonedas?"
+        enUnaLinea="Las plataformas con presencia en España ya envían a Hacienda tus saldos y tus operaciones cada año; lo que no envían es tu ganancia."
+      >
+        <div className="gbc-body">
+          <p>
+            Es muy probable que sí. Desde enero de 2024, las plataformas con presencia en España le envían dos listas con tu
+            nombre: lo que tenías el 31 de diciembre (modelo 172) y cada compra, venta y cambio (modelo 173). Son cosa de la
+            plataforma, no tuya.
+          </p>
+          <p>
+            En la campaña de 2026, Hacienda puso <strong>1.243.000 avisos sobre monedas virtuales</strong> en los datos de la Renta.
+            Dos años antes habían sido 948.000. Un aviso no es una multa. Y que no te salga no quiere decir que no tengas que declarar.
+          </p>
+          <h3 className="gbc-sub">¿Y si mi plataforma es de fuera?</h3>
+          <p>
+            Para eso está la <Termino slug="dac8">DAC8</Termino>, la norma europea para que los países se pasen estos datos. Se aplica
+            desde enero de 2026, y los primeros envíos entre países tienen de plazo hasta el 30 de septiembre de 2027.{" "}
+            <strong>En España va con retraso</strong>: a diciembre de 2026 el Estado no la ha pasado a su ley, porque el proyecto
+            caducó en octubre al disolverse las Cortes. Navarra, Gipuzkoa y Álava sí la han incorporado, esta última en parte.
+          </p>
+          <p>Para ti no cambia nada: si vives en España, tienes que declarar igual lo que ganes en una plataforma de cualquier país.</p>
+        </div>
+        <p className="gbc-fuente">Orden HFP/887/2023, presentación de la campaña de Renta 2025 de la Agencia Tributaria, Directiva (UE) 2023/2226 y Real Decreto 806/2026.</p>
+      </GuiaSeccion>
+
+      {/* ── 11 ── */}
+      <GuiaSeccion
+        id="no-declarar"
+        n={11}
+        color="coral"
+        rotulo="Los riesgos"
+        titulo="Qué pasa si no declaras tus criptomonedas"
+        enUnaLinea="Si corriges tú antes de que te escriban, pagas un recargo desde el 1 %; si te encuentra Hacienda, una multa que parte del 50 % de lo que debías."
+      >
+        <div className="gbc-body">
+          <p>
+            Depende de quién dé el primer paso. <strong>Si lo arreglas tú antes de que Hacienda te escriba, pagas un recargo
+            pequeño.</strong> Si te escriben antes, llega la multa. Este es un caso con 1.108,80 euros sin pagar:
+          </p>
+        </div>
+        <div className="gbc-tabla-caja">
+          <table className="gbc-tabla">
+            <thead><tr><th>Qué ocurre</th><th>Cuánto cuesta, además de la deuda</th></tr></thead>
+            <tbody>
+              <tr><td>Lo corriges tú a los cinco meses</td><td className="es-num"><strong>49,90 €</strong></td></tr>
+              <tr><td>Lo corriges tú a los once meses</td><td className="es-num"><strong>99,79 €</strong></td></tr>
+              <tr><td>Lo encuentra Hacienda, lo aceptas y pagas a tiempo</td><td className="es-num"><strong>232,85 €</strong> e intereses</td></tr>
+              <tr><td>Lo encuentra Hacienda, sin ninguna rebaja</td><td className="es-num"><strong>554,40 €</strong> e intereses</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="gbc-body">
+          <ul>
+            <li><strong>El recargo.</strong> Es del 1 % más otro 1 % por cada mes completo de retraso. Desde los doce meses, el 15 % e intereses. Baja un 25 % si pagas en plazo.</li>
+            <li><strong>La multa.</strong> El 50 % de lo que dejaste de pagar si son 3.000 euros o menos. Por encima, y si ocultaste datos, del 50 % al 100 %. No presentar la Renta puede contar como ocultar.</li>
+            <li><strong>Si no salía nada a pagar</strong> pero estabas obligado: 200 euros, o 100 si te adelantas.</li>
+            <li><strong>El plazo.</strong> Hacienda tiene cuatro años desde que acaba el plazo de esa Renta, y una carta suya hace que vuelvan a empezar (<Termino slug="prescripcion-tributaria">prescripción</Termino>).</li>
+          </ul>
+          <h3 className="gbc-sub">Cómo corregir una Renta ya presentada</h3>
+          <p>
+            Entra en los trámites de la Renta de ese año y elige «Modificar declaración presentada». Añades lo que faltaba y se
+            presenta de nuevo entera. Funciona así desde la Renta 2024; para las anteriores se usa la{" "}
+            <Termino slug="declaracion-complementaria">declaración complementaria</Termino>. No metas lo olvidado en la Renta de
+            este año: cada año se arregla en la suya.
+          </p>
+          <h3 className="gbc-sub">Me ha llegado una carta de Hacienda por criptomonedas</h3>
+          <p>
+            Primero, comprueba que es real: entra tú en la sede de la Agencia Tributaria y busca la notificación, sin pulsar
+            enlaces de un correo. La propia Agencia ha avisado de correos falsos que hablan de la DAC8 y piden pagar en criptomonedas.
+            Si es real, mira el plazo que marca la carta y contesta dentro de él a lo que piden, con tus documentos.
+            Si pone «inspección», llama a un asesor. Lo explicamos en la ficha de{" "}
+            <Termino slug="requerimiento-de-hacienda">requerimiento de Hacienda</Termino>.
+          </p>
+        </div>
+        <p className="gbc-fuente">Artículos 27, 66, 68, 179, 184, 188, 191 y 198 de la Ley General Tributaria. El interés de demora de 2026 es del 4,0625 % al año.</p>
+        <DisclaimerRiesgo variante="fiscal" />
+      </GuiaSeccion>
+
+      {/* ── 12 ── */}
+      <GuiaSeccion
+        id="preguntas"
+        n={12}
+        color="menta"
+        rotulo="Dudas sueltas"
+        titulo="Preguntas frecuentes sobre cómo declarar criptomonedas"
+      >
+        <div className="gbc-body fisc-preguntas">
+          <h3>¿Cómo declaro las criptomonedas de Binance, Revolut o Trade Republic?</h3>
+          <p>
+            Igual que las de cualquier otra: la aplicación que uses no cambia el impuesto. Descarga su historial de operaciones,
+            júntalo con el de las demás, calcula la ganancia con FIFO y ponla en el bloque de monedas virtuales. Si la empresa que
+            las guarda es de fuera, suma ese saldo para saber si te toca el 721.
+          </p>
+          <h3>¿Tengo que declarar la compra de criptomonedas?</h3>
+          <p>No. Comprar con euros no se pone en la Renta. Guarda el justificante hasta cuatro años después de declarar su venta: es lo que prueba cuánto pagaste.</p>
+          <h3>¿Pasar de bitcoin a USDT paga impuestos?</h3>
+          <p>Sí, si has ganado. Es un cambio de una criptomoneda por otra y cuenta como una venta, aunque el USDT siga al dólar y no hayas tocado un euro.</p>
+          <h3>¿Puedo hacer el FIFO con Excel, o con un programa como CoinTracking?</h3>
+          <p>
+            Sirven los dos para hacer la cuenta. Con veinte operaciones basta una hoja; con cientos, un programa ahorra horas. Lo que
+            importa es que junte todas tus plataformas y que sus saldos coincidan con los reales. Quien responde del resultado
+            eres tú. Ninguno necesita tu <Termino slug="seed-phrase">frase de recuperación</Termino>: si te la pide, es una estafa.
+          </p>
+          <h3>¿Qué hago si la plataforma cerró y no tengo el historial?</h3>
+          <p>Tienes que declarar la venta igual, con el coste que puedas probar. Sirven los extractos del banco, los correos de confirmación y los registros de los envíos. El riesgo es que Hacienda no te admita una parte, así que descarga el historial cada enero.</p>
+          <h3>¿Cambia algo si vivo en Bizkaia, Gipuzkoa, Álava o Navarra?</h3>
+          <p>Sí. Allí la Renta la gestiona la hacienda foral, con su propia norma, sus tramos y su programa. Esta guía cuenta la del resto de España. Lo de Gipuzkoa que citamos sale de su norma; para lo demás, mira la web de tu diputación o del Gobierno de Navarra.</p>
+          <h3>¿Hay alguna forma legal de no pagar por mis criptomonedas?</h3>
+          <p>Mientras no vendas ni cambies, no pagas en la Renta. Y al vender puedes restar tus pérdidas. Lo que no existe es un tiempo mínimo que te libre: tener un bitcoin cinco años no baja el porcentaje.</p>
+          <h3>¿Necesito un asesor para declarar criptomonedas?</h3>
+          <p>
+            Con unas pocas ventas, puedes hacerlo tú. Merece la pena pagar uno si tienes años sin declarar, una carta de Hacienda,
+            minería, DeFi o una plataforma quebrada.
+          </p>
+        </div>
+      </GuiaSeccion>
+
+      <GuiaAnuncio
+        producto="curso-fiscalidad"
+        titulo="Termina con tu expediente fiscal hecho: cuentas, cálculos y calendario"
+        estado={d.estado}
+      />
 
       {/* ── QUIZ ── */}
       <section id="quiz" className="gbc-section">
         <div className="gbc-gc">
-          <h2 className="sr-only">Demuestra lo que sabes — 5 preguntas, badge en juego</h2>
-          {isRegistered ? <GuideFiscalQuiz /> : <GuideQuizCuenta slug={SLUG} />}
+          <h2 className="sr-only">Comprueba si sabes declarar tus criptomonedas</h2>
+          {d.isRegistered ? <GuideFiscalQuiz /> : <GuideQuizCuenta slug={SLUG} />}
         </div>
       </section>
 
       <GuiaFinal slug={SLUG}>
-        <GuideInteractions
-              guideSlug={SLUG}
-              initialLiked={initialLiked}
-              initialSaved={initialSaved}
-              isLoggedIn={isRegistered}
-            />
+        <GuideInteractions {...d.interacciones} />
       </GuiaFinal>
-
 
       <Footer />
     </div>

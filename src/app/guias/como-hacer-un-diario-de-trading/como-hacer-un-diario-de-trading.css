@@ -41,6 +41,10 @@
 .dtg-tabla dt { font-weight: 800; color: var(--tinta); font-size: 15px; }
 .dtg-tabla dd { margin: 0; color: var(--tinta-2); font-weight: 600; font-size: 15px; line-height: 1.55; }
 
+/* ── Preguntas frecuentes ── */
+.dtg-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.dtg-preguntas h3:first-child { margin-top: 0; }
+
 /* ── La rutina de revisión (y los cinco pasos): tarjetas numeradas ── */
 .dtg-pasos {
   display: grid;

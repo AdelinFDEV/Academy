@@ -39,7 +39,7 @@ export default function GuideFiscalFifo() {
     const proceeds = sellQty * sellPrice;
     const gainFifo = proceeds - costFifo;
 
-    // Contrafactual: si pudieras elegir los lotes MÁS CAROS (no está permitido).
+    // Contrafactual: si pudieras elegir los lotes MÁS CAROS (Hacienda no lo admite).
     let rem2 = sellQty;
     let costExpensive = 0;
     for (const lot of [...LOTS].sort((a, b) => b.price - a.price)) {
@@ -130,7 +130,7 @@ export default function GuideFiscalFifo() {
                 </div>
                 {hit && (
                   <div className="fisc-lot-used">
-                    Se venden {btc(hit.used)} → coste de adquisición {eur2(hit.cost)}
+                    Se venden {btc(hit.used)} → te costaron {eur2(hit.cost)}
                   </div>
                 )}
               </div>
@@ -142,15 +142,15 @@ export default function GuideFiscalFifo() {
       {/* Resultado */}
       <div className="fisc-result" aria-live="polite">
         <div className="fisc-result-row">
-          <span>Valor de transmisión</span>
+          <span>Lo que recibes</span>
           <strong>{eur2(calc.proceeds)}</strong>
         </div>
         <div className="fisc-result-row">
-          <span>Valor de adquisición (FIFO)</span>
+          <span>Lo que te costó (FIFO)</span>
           <strong>− {eur2(calc.costFifo)}</strong>
         </div>
         <div className={`fisc-result-row fisc-result-row--total ${calc.gainFifo >= 0 ? "is-gain" : "is-loss"}`}>
-          <span>{calc.gainFifo >= 0 ? "Ganancia patrimonial" : "Pérdida patrimonial"}</span>
+          <span>{calc.gainFifo >= 0 ? "Ganancia que declaras" : "Pérdida que declaras"}</span>
           <strong>{eur2(calc.gainFifo)}</strong>
         </div>
       </div>
@@ -160,15 +160,15 @@ export default function GuideFiscalFifo() {
           <ArrowRight size={15} />
           <span>
             Si pudieras elegir los lotes más caros, tu ganancia sería de {eur2(calc.gainExpensive)} —
-            es decir, <strong>{eur2(diff)} menos</strong> de base imponible. Pero no puedes:
-            el FIFO es obligatorio y siempre empieza por lo más antiguo, que suele ser lo más barato.
+            es decir, <strong>{eur2(diff)} menos</strong>. Pero Hacienda no lo admite: con el FIFO se empieza
+            siempre por lo más antiguo, que suele ser lo más barato.
           </span>
         </div>
       )}
 
       <p className="fisc-sim-foot">
         Cifras de ejemplo con fines didácticos. El resultado real depende de tus operaciones,
-        de las comisiones deducibles y del resto de tu declaración.
+        de las comisiones y del resto de tu declaración.
       </p>
     </Practica>
   );

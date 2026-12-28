@@ -8,18 +8,9 @@ import Practica from "@/components/guias/Practica";
 
 type ScanState = "idle" | "scanning" | "verified" | "rejected";
 
-function generateHash(): string {
-  const chars = "0123456789abcdef";
-  let hash = "0x";
-  for (let i = 0; i < 12; i++) hash += chars[Math.floor(Math.random() * chars.length)];
-  return hash + "…";
-}
-
 export default function GuideOrbScanner() {
   const [state, setState] = useState<ScanState>("idle");
   const [progress, setProgress] = useState(0);
-  const [hash, setHash] = useState("");
-  const [grant, setGrant] = useState(0);
   const [isBot, setIsBot] = useState(false);
 
   useEffect(() => {
@@ -37,8 +28,6 @@ export default function GuideOrbScanner() {
         setState("rejected");
         sonar("fallo");
       } else {
-        setHash(generateHash());
-        setGrant(parseFloat((Math.random() * 2 + 1.5).toFixed(2)));
         setState("verified");
         sonar("acierto");
       }
@@ -59,9 +48,9 @@ export default function GuideOrbScanner() {
   };
 
   return (
-    <Practica titulo="Simulador: escaneo del Orb" hoja>
+    <Practica titulo="Ponte delante del Orb" hoja>
       <p className="wld-orb-pista">
-          Así es como World ID decide en segundos si eres un humano único — o un bot intentando colarse.
+          Prueba con un ojo de verdad y con una foto. Es una simulación: no usa tu cámara.
         </p>
 
       <div className="wld-orb-escena">
@@ -82,10 +71,10 @@ export default function GuideOrbScanner() {
         </div>
 
         <div className="wld-orb-estado" role="status">
-          {state === "idle" && <span>Esperando iris…</span>}
+          {state === "idle" && <span>Esperando un ojo…</span>}
           {state === "scanning" && (
             <>
-              <span>{isBot ? "Analizando imagen sospechosa…" : "Escaneando patrón del iris…"}</span>
+              <span>{isBot ? "Buscando señales de vida…" : "Leyendo el dibujo del iris…"}</span>
               <div className="wld-orb-pista-barra" aria-hidden="true">
                 <div className="wld-orb-relleno" style={{ width: `${progress}%` }} />
               </div>
@@ -93,16 +82,16 @@ export default function GuideOrbScanner() {
           )}
           {state === "verified" && (
             <div className="wld-orb-resultado wld-orb-resultado--ok">
-              <span className="wld-orb-resultado-titulo"><Check size={14} aria-hidden="true" /> Humano único verificado</span>
-              <span className="wld-orb-resultado-hash">World ID hash: <code>{hash}</code></span>
-              <span className="wld-orb-resultado-grant">+{grant} WLD de grant recibidos</span>
+              <span className="wld-orb-resultado-titulo"><Check size={14} aria-hidden="true" /> Persona única: carné concedido</span>
+              <span className="wld-orb-resultado-detalle">Las fotos van cifradas a tu móvil y se borran del Orb</span>
+              <span className="wld-orb-resultado-nota">El código del iris se queda, partido en trozos</span>
             </div>
           )}
           {state === "rejected" && (
             <div className="wld-orb-resultado wld-orb-resultado--ko">
-              <span className="wld-orb-resultado-titulo"><X size={14} aria-hidden="true" /> Prueba de humanidad fallida</span>
-              <span className="wld-orb-resultado-hash">No se detectó un patrón de iris humano válido</span>
-              <span className="wld-orb-resultado-grant">Así se bloquea un intento de ataque Sybil</span>
+              <span className="wld-orb-resultado-titulo"><X size={14} aria-hidden="true" /> Sin carné</span>
+              <span className="wld-orb-resultado-detalle">Una foto plana no reacciona como un ojo vivo</span>
+              <span className="wld-orb-resultado-nota">Así se frena a quien quiere mil cuentas</span>
             </div>
           )}
         </div>
@@ -113,15 +102,15 @@ export default function GuideOrbScanner() {
           <>
             <BotonGuia onClick={() => start(false)}>
               <Scan size={18} aria-hidden="true" />
-              Escanear iris humano
+              Mirar al Orb
             </BotonGuia>
             <BotonGuia tipo="opcion" onClick={() => start(true)}>
-              Intentar colar una foto (bot)
+              Enseñarle una foto
             </BotonGuia>
           </>
         )}
         {(state === "verified" || state === "rejected") && (
-          <BotonGuia tipo="opcion" onClick={reset}>Reiniciar simulador</BotonGuia>
+          <BotonGuia tipo="opcion" onClick={reset}>Probar otra vez</BotonGuia>
         )}
       </div>
     </Practica>

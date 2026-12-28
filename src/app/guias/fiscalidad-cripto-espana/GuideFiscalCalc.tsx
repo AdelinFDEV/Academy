@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import BotonGuia from "@/components/guias/BotonGuia";
 import Practica from "@/components/guias/Practica";
 
-/** Escala estatal de la base liquidable del ahorro vigente desde el 1 de enero de 2025 (Ley 7/2024). */
+/** Escala del ahorro (estatal más autonómica) vigente desde el 1 de enero de 2025 (Ley 7/2024). */
 const BRACKETS = [
   { from: 0, to: 6000, rate: 0.19, color: "#2fbff5" },
   { from: 6000, to: 50000, rate: 0.21, color: "#4f5dff" },
@@ -36,16 +36,15 @@ export default function GuideFiscalCalc() {
   }, [gain]);
 
   return (
-    <Practica titulo="Calculadora de la base del ahorro" hoja>
+    <Practica titulo="Cuánto pagarías por tu ganancia" hoja>
       <p className="fisc-sim-sub">
-            Introduce tu ganancia neta del año y mira cómo se reparte por tramos.
-            Escala estatal vigente desde 2025.
+            Mueve la barra hasta lo que has ganado en el año, ya restadas las pérdidas.
           </p>
 
       <div className="fisc-calc-input-wrap">
         <label className="fisc-control">
           <span className="fisc-control-lbl">
-            Ganancia patrimonial neta del ejercicio <strong>{eur(gain)}</strong>
+            Ganancia del año <strong>{eur(gain)}</strong>
           </span>
           <input
             type="range"
@@ -55,7 +54,7 @@ export default function GuideFiscalCalc() {
             value={gain}
             onChange={(e) => setGain(parseFloat(e.target.value))}
             className="fisc-range"
-            aria-label="Ganancia patrimonial neta"
+            aria-label="Ganancia del año"
           />
         </label>
         <div className="fisc-presets">
@@ -83,7 +82,7 @@ export default function GuideFiscalCalc() {
             initial={false}
             animate={{ flexGrow: r.amount }}
             transition={quieto ? { duration: 0 } : { duration: 0.45, ease: [0.34, 1.56, 0.64, 1] }}
-            title={`${(r.rate * 100).toFixed(0)}%`}
+            title={`${(r.rate * 100).toFixed(0)} %`}
           />
         ))}
       </div>
@@ -96,7 +95,7 @@ export default function GuideFiscalCalc() {
             <span className="fisc-calc-range">
               {r.to === Infinity ? `Más de ${eur(r.from)}` : `${eur(r.from)} – ${eur(r.to)}`}
             </span>
-            <span className="fisc-calc-rate">{(r.rate * 100).toFixed(0)}%</span>
+            <span className="fisc-calc-rate">{(r.rate * 100).toFixed(0)} %</span>
             <span className="fisc-calc-amount">{eur2(r.amount)}</span>
             <span className="fisc-calc-tax">{eur2(r.tax)}</span>
           </div>
@@ -113,25 +112,23 @@ export default function GuideFiscalCalc() {
           <span className="fisc-calc-total-val">{eur2(calc.net)}</span>
         </div>
         <div className="fisc-calc-total">
-          <span className="fisc-calc-total-lbl">Tipo efectivo</span>
-          <span className="fisc-calc-total-val">{calc.effective.toFixed(1).replace(".", ",")}%</span>
+          <span className="fisc-calc-total-lbl">Pagas de media</span>
+          <span className="fisc-calc-total-val">{calc.effective.toFixed(1).replace(".", ",")} %</span>
         </div>
         <div className="fisc-calc-total">
-          <span className="fisc-calc-total-lbl">Tipo marginal</span>
-          <span className="fisc-calc-total-val">{calc.marginal.toFixed(0)}%</span>
+          <span className="fisc-calc-total-lbl">Por el último euro</span>
+          <span className="fisc-calc-total-val">{calc.marginal.toFixed(0)} %</span>
         </div>
       </div>
 
       <div className="fisc-calc-note">
-        <strong>Fíjate en la diferencia entre el tipo marginal y el efectivo.</strong> Mucha gente cree que
-        si entra en el tramo del 30% paga el 30% de todo — y es falso. Cada tramo se aplica solo a la parte
-        de ganancia que cae dentro de él. Con {eur(gain)} de ganancia, tu último euro tributa al{" "}
-        {calc.marginal.toFixed(0)}%, pero de media pagas el {calc.effective.toFixed(1).replace(".", ",")}%.
+        <strong>Entrar en un tramo no encarece los anteriores.</strong> Con {eur(gain)} de ganancia, tu último euro
+        paga el {calc.marginal.toFixed(0)} %, pero de media pagas el {calc.effective.toFixed(1).replace(".", ",")} %.
       </div>
 
       <p className="fisc-sim-foot">
-        Cálculo orientativo sobre la escala estatal. El tipo final puede variar según tu comunidad autónoma
-        y el resto de rentas del ahorro (dividendos, intereses, staking) que integren la misma base.
+        Cálculo orientativo para el territorio común. Si además cobras dividendos, intereses o staking, se suman a la
+        ganancia antes de aplicar los tramos.
       </p>
     </Practica>
   );

@@ -14,14 +14,14 @@ async function sha256hex(msg: string): Promise<string> {
 }
 
 const TXNS = [
-  "Satoshi → Hal Finney: 10 BTC",
-  "Alice → Bob: 0.5 BTC",
-  "Recompensa minero: 3.125 BTC",
+  "Marta → Pedro: 0,02 BTC",
+  "Ana → Luis: 0,5 BTC",
+  "Recompensa del minero: 3,125 BTC",
 ];
 const PREV = "0000a3f8c2d1e94b7a6c5f8...";
 
 function blockStr(nonce: number) {
-  return `{"idx":842001,"prev":"${PREV}","ts":"2026-06-28T12:00:00Z","txs":["${TXNS.join('","')}"],"nonce":${nonce}}`;
+  return `{"idx":1,"prev":"${PREV}","ts":"2026-12-28T12:00:00Z","txs":["${TXNS.join('","')}"],"nonce":${nonce}}`;
 }
 
 export default function GuideMineBlock() {
@@ -127,12 +127,12 @@ export default function GuideMineBlock() {
       <div className="bc-mine-cab">
         <div>
           <div className="bc-mine-sub">
-            Cambia el nonce para cambiar el hash. El bloque será válido cuando el hash empiece por{" "}
+            Un bloque de ejemplo. Cambia el número y cambiará la huella. El bloque vale cuando la huella empieza por{" "}
             <code className="bc-mine-code">{prefix}...</code>
           </div>
         </div>
         <div className="bc-mine-dif">
-          <span className="bc-mine-dif-lbl">Nivel de dificultad</span>
+          <span className="bc-mine-dif-lbl">Cuántos ceros se piden</span>
           {[1, 2, 3].map((d) => (
             <BotonGuia
               key={d}
@@ -151,10 +151,10 @@ export default function GuideMineBlock() {
         {/* Block card */}
         <div className="bc-mine-bloque">
           <div className="bc-mine-bloque-cab">
-            Bloque #842.001
+            Bloque de ejemplo
           </div>
           <div className="bc-mine-fila">
-            <span className="bc-mine-k">Bloque anterior (el enlace a la cadena)</span>
+            <span className="bc-mine-k">Huella del bloque anterior</span>
             <code className="bc-mine-v bc-mine-v--hash">{PREV}</code>
           </div>
           <div className="bc-mine-fila">
@@ -167,7 +167,7 @@ export default function GuideMineBlock() {
           </div>
           <div className="bc-mine-fila">
             <label htmlFor={nonceId} className="bc-mine-k bc-mine-k--nonce">
-              Nonce (El número mágico)
+              Número que se prueba (nonce)
             </label>
             <input
               id={nonceId}
@@ -186,7 +186,7 @@ export default function GuideMineBlock() {
         {/* Result panel */}
         <div className="bc-mine-resultado">
           <div className="bc-mine-hash-lbl">
-            <Hash size={14} aria-hidden="true" /> SHA-256 RESULTANTE
+            <Hash size={14} aria-hidden="true" /> Huella que sale (SHA-256)
           </div>
           <div className={`bc-mine-hash${valid ? " bc-mine-hash--ok" : ""}`}>
             {hash ? (
@@ -202,27 +202,27 @@ export default function GuideMineBlock() {
           <div className={`bc-mine-estado${valid ? " ok" : " ko"}`} role="status">
             {valid ? <CheckCircle2 size={16} aria-hidden="true" /> : <XCircle size={16} aria-hidden="true" />}
             {valid
-              ? `¡Válido! El hash empieza por los ${difficulty} ceros requeridos.`
-              : `Inválido. Necesitas que el hash empiece por ${prefix}`}
+              ? `Vale: la huella empieza por ${prefix}.`
+              : `No vale: la huella tiene que empezar por ${prefix}.`}
           </div>
 
           <div className="bc-mine-stats">
             <div className="bc-mine-stat">
-              <span className="bc-mine-stat-lbl">Intentos realizados</span>
+              <span className="bc-mine-stat-lbl">Intentos</span>
               <span className="bc-mine-stat-val">{attempts > 0 ? attempts.toLocaleString("es-ES") : "0"}</span>
             </div>
             <div className="bc-mine-stat">
-              <span className="bc-mine-stat-lbl">Potencia de minado</span>
+              <span className="bc-mine-stat-lbl">Intentos por segundo</span>
               <span className="bc-mine-stat-val">
                 <Zap size={16} aria-hidden="true" />
-                {mining ? `${hashRate.toLocaleString("es-ES")} H/s` : "0 H/s"}
+                {mining ? hashRate.toLocaleString("es-ES") : "0"}
               </span>
             </div>
           </div>
 
           {found && (
             <div className="bc-mine-hallado">
-              <strong>¡Bloque sellado!</strong> El Nonce {nonce.toLocaleString("es-ES")} es la solución al puzle matemático. Acabas de ganar la recompensa de bloque.
+              <strong>Bloque encontrado.</strong> El número {nonce.toLocaleString("es-ES")} da una huella válida. Con cada cero de más hacen falta, de media, 16 veces más intentos.
             </div>
           )}
 
@@ -231,9 +231,9 @@ export default function GuideMineBlock() {
               onClick={autoMine}
             >
               {mining ? (
-                <><RefreshCw size={16} className="bc-girar" aria-hidden="true" /> Detener minado</>
+                <><RefreshCw size={16} className="bc-girar" aria-hidden="true" /> Parar</>
               ) : (
-                <><Pickaxe size={16} aria-hidden="true" /> Iniciar auto-minado</>
+                <><Pickaxe size={16} aria-hidden="true" /> Minar el bloque</>
               )}
             </BotonGuia>
             <BotonGuia tipo="opcion" onClick={reset}>

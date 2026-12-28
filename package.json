@@ -10,6 +10,7 @@
     "check": "node scripts/check-code.mjs && node scripts/revisar-curso.mjs --terminados",
     "prepare": "git config core.hooksPath .githooks || exit 0",
     "check:glosario": "node scripts/check-glosario.mjs",
+    "busquedas": "node scripts/busquedas.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "check:curso": "node scripts/revisar-curso.mjs"
   },

@@ -2,10 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 
 const ALLOCATION = [
-  { label: "Comunidad (grants humanos)", v: 75, color: "#2fbff5" },
-  { label: "Tools for Humanity (equipo)", v: 13.5, color: "#ff8a1f" },
-  { label: "Inversores", v: 9.8, color: "#8f7cff" },
-  { label: "Worldcoin Foundation", v: 1.7, color: "#ffd23f" },
+  { label: "Comunidad (la administra la fundación)", v: 75, color: "#2fbff5" },
+  { label: "Inversores", v: 13.6, color: "#ff8a1f" },
+  { label: "Equipo", v: 11.1, color: "#8f7cff" },
+  { label: "Reserva de la empresa", v: 0.3, color: "#ffd23f" },
 ];
 
 export default function GuideWorldTokenomics() {
@@ -39,9 +39,9 @@ export default function GuideWorldTokenomics() {
 
   return (
     <div ref={ref} className="gbc-chart-wrap">
-      <div className="gbc-chart-lbl">Distribución del suministro de WLD — 10.000 millones de tokens (tope máximo)</div>
+      <div className="gbc-chart-lbl">Cómo se reparten los 10.000 millones de WLD</div>
       <div className="wld-tok">
-        <svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Distribución del suministro de WLD">
+        <svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Reparto de los WLD: 75 % comunidad, 13,6 % inversores, 11,1 % equipo y 0,3 % reserva">
           <circle cx="80" cy="80" r={r} fill="none" stroke="#e2e5f4" strokeWidth="18" />
           {segments.map((s, i) => (
             <circle
@@ -57,20 +57,20 @@ export default function GuideWorldTokenomics() {
               style={{ transitionDelay: `${i * 150}ms` }}
             />
           ))}
-          <text x="80" y="78" textAnchor="middle" className="wld-tok-cifra">10B</text>
-          <text x="80" y="96" textAnchor="middle" className="wld-tok-unidad">WLD tope máximo</text>
+          <text x="80" y="78" textAnchor="middle" className="wld-tok-cifra">10.000 M</text>
+          <text x="80" y="96" textAnchor="middle" className="wld-tok-unidad">de WLD</text>
         </svg>
         <div className="wld-tok-leyenda">
           {ALLOCATION.map((a) => (
             <div key={a.label} className="wld-tok-fila">
               <span className="wld-tok-punto" style={{ background: a.color }} aria-hidden="true" />
               <span className="wld-tok-nombre">{a.label}</span>
-              <span className="wld-tok-valor">{a.v}%</span>
+              <span className="wld-tok-valor">{a.v.toLocaleString("es-ES")} %</span>
             </div>
           ))}
         </div>
       </div>
-      <div className="gbc-chart-src">Fuente: Worldcoin Foundation — distribución planificada a ~15 años</div>
+      <div className="gbc-chart-src">Fuente: documento oficial de World, versión del 24 de marzo de 2026</div>
     </div>
   );
 }

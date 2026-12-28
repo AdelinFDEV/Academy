@@ -4,66 +4,58 @@ import GuideQuizBase, { type PreguntaQuiz } from "@/components/GuideQuizBase";
 
 const PREGUNTAS: PreguntaQuiz[] = [
   {
-    q: "¿Qué característica hace que la blockchain sea resistente a la manipulación?",
+    q: "Alguien cambia una cifra en un bloque antiguo de su copia. ¿Qué pasa?",
     opts: [
-      "Está almacenada en un servidor central muy seguro",
-      "Cada bloque contiene el hash del bloque anterior, haciendo que cualquier alteración sea detectable",
-      "Usa contraseñas muy largas para proteger los datos",
-      "Solo los administradores pueden leer los datos",
+      "El cambio llega a todas las copias en unos minutos",
+      "La huella de ese bloque cambia, deja de encajar con el siguiente y los demás ignoran su copia",
+      "La red se para hasta que un administrador lo revisa",
+      "No pasa nada si el bloque tiene más de un año",
     ],
     ok: 1,
-    exp: "El encadenamiento criptográfico es clave: modificar un bloque cambia su hash, rompiendo la cadena entera.",
+    exp: "Cada bloque guarda la huella del anterior. Al cambiar uno, el enlace se rompe, y el resto de la red conserva la copia buena.",
   },
   {
-    q: "¿Cuál es la diferencia entre Proof of Work y Proof of Stake?",
+    q: "¿En qué se diferencian la prueba de trabajo y la prueba de participación?",
     opts: [
-      "PoW usa mineros con hardware; PoS usa validadores que bloquean tokens como garantía",
-      "Son exactamente lo mismo, solo cambia el nombre",
-      "PoS requiere más energía que PoW",
-      "PoW es más reciente que PoS",
+      "En la primera se compite con cálculo y electricidad; en la segunda se dejan monedas en garantía",
+      "En nada: son dos nombres de lo mismo",
+      "La segunda gasta más energía que la primera",
+      "La primera es de redes privadas y la segunda, de públicas",
     ],
     ok: 0,
-    exp: "PoW (Bitcoin) gasta energía computacional; PoS (Ethereum post-Merge) requiere depositar tokens como colateral.",
+    exp: "Bitcoin usa la primera. Ethereum pasó a la segunda en septiembre de 2022 y redujo su gasto de energía un 99,95 %.",
   },
   {
-    q: "Un smart contract es...",
+    q: "Una sola empresa lleva una blockchain y decide quién entra. ¿Qué tipo es?",
+    opts: ["Pública", "De consorcio", "De capa 2", "Privada"],
+    ok: 3,
+    exp: "En una privada manda su dueña. En una de consorcio se lo reparten varias entidades, y en una pública puede participar cualquiera que cumpla las reglas.",
+  },
+  {
+    q: "¿Por qué cerró TradeLens, la blockchain de logística de Maersk e IBM?",
     opts: [
-      "Un contrato PDF firmado digitalmente",
-      "Un acuerdo legal entre dos partes revisado por abogados",
-      "Código auto-ejecutable en la blockchain que opera sin intermediarios",
-      "Una app móvil para gestionar contratos",
+      "Porque un ataque del 51 % borró sus datos",
+      "Porque la Unión Europea la prohibió",
+      "Porque no consiguió la colaboración de todo el sector ni ser rentable",
+      "Porque se pasó a Bitcoin",
     ],
     ok: 2,
-    exp: "Los smart contracts son programas inmutables en blockchain que se ejecutan automáticamente cuando se cumplen las condiciones.",
+    exp: "Maersk lo explicó el 29 de noviembre de 2022: la plataforma funcionaba, pero un registro compartido no sirve de mucho si no lo comparten todos.",
   },
   {
-    q: "¿Cuánto vale aproximadamente la capitalización total del mercado crypto en junio de 2026?",
+    q: "En los grandes robos de los últimos años, ¿qué suele fallar?",
     opts: [
-      "$450 millones",
-      "$21 billones",
-      "$2.17 billones",
-      "$780 mil millones",
-    ],
-    ok: 2,
-    exp: "En junio de 2026 la capitalización global crypto rondaba los $2.17 billones (trillion en inglés).",
-  },
-  {
-    q: "¿Qué amenaza representa la computación cuántica para la blockchain?",
-    opts: [
-      "Ninguna, la blockchain es inherentemente cuántica",
-      "Podría romper las claves criptográficas actuales (ECDSA), haciendo wallets vulnerables",
-      "Solo afecta a Bitcoin, no a otras blockchains",
-      "La computación cuántica haría las transacciones más lentas",
+      "La cadena de Bitcoin, que se reescribe a menudo",
+      "Lo que hay alrededor: plataformas, puentes, claves y personas engañadas",
+      "Los exploradores de bloques",
+      "La función que calcula las huellas",
     ],
     ok: 1,
-    exp: "Algoritmos cuánticos como Shor podrían resolver la criptografía de curva elíptica. La respuesta es migrar a criptografía post-cuántica (PQC).",
+    exp: "En Binance falló el servicio que firmaba retiradas; en Bybit, engañaron a quienes autorizaban. La cadena apuntó los envíos tal como se los mandaron.",
   },
 ];
 
-/**
- * El quiz de la primera guía. Desde el 17-11-2026 usa el motor común
- * (GuideQuizBase); conserva sus textos.
- */
+/** El quiz de la guía. Las cifras y los casos son los de page.tsx: se cambian a la vez. */
 export default function GuideQuiz() {
   return (
     <GuideQuizBase
@@ -71,14 +63,6 @@ export default function GuideQuiz() {
       badgeId="guide-blockchain"
       badgeName="Arquitecto de Cadenas"
       preguntas={PREGUNTAS}
-      textos={{
-        acierto: "Correcto",
-        fallo: "Incorrecto",
-        perfecto: (badge, total) =>
-          `Has conseguido el badge "${badge}" con ${total}/${total} respuestas correctas. Aparece ya en tu panel de Logros.`,
-        incompleto: (score, total) =>
-          `Obtuviste ${score}/${total}. Necesitas las ${total} respuestas correctas para desbloquear el badge. ¡Inténtalo de nuevo!`,
-      }}
     />
   );
 }

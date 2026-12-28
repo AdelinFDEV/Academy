@@ -13,69 +13,33 @@
   .gbc-tl-yr { font-size: 1.25rem; }
 }
 
-/* ── Gráficas SVG (GuideCharts.tsx, GuideDefiChart.tsx). El marco es el común .gbc-chart-wrap ── */
-.bc-svg text { font-family: var(--letra-texto); font-weight: 700; }
+/* ── Las huellas de la tabla de bloques ── */
+.bc-huella { font-family: ui-monospace, Consolas, monospace; font-size: 15px; font-weight: 700; color: var(--tinta); }
 
-.bc-svg .bc-svg-cifra { font-family: var(--letra-titular); font-weight: 800; }
+/* ── Fichas dentro de un PanelDatos: los usos ── */
+.bc-fichas { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.bc-fichas > li { display: grid; gap: 8px; align-content: start; min-width: 0; padding: 18px; border-radius: 18px; background: var(--c-s); }
+.bc-fichas h3 { margin: 0; font-family: var(--letra-titular); font-size: 19px; font-weight: 800; line-height: 1.2; color: var(--tinta); }
+.bc-fichas > li > strong { font-family: var(--letra-titular); font-size: 26px; font-weight: 800; line-height: 1.05; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.bc-fichas p { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--tinta); }
 
-.bc-svg--ancha { display: block; width: 100%; height: auto; }
+/* ── Barras dentro de un PanelDatos: el dinero en DeFi por año ── */
+.bc-barras { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
+.bc-barras li { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; align-items: center; gap: 6px 14px; padding: 12px 14px; border-radius: 14px; background: var(--c-s); }
+.bc-barra-nombre { font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.bc-barra { display: block; height: 14px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, var(--papel)); }
+.bc-barra i { display: block; min-width: 3px; height: 100%; border-radius: inherit; background: var(--c-o); }
+.bc-barras strong { min-width: 3.4em; font-family: var(--letra-titular); font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; color: var(--tinta); }
 
-/* La curva de adopción tiene once años en el eje: en el móvil el dibujo no
-   baja de 500 px y se desliza dentro de su caja. La sombra del borde avisa de
-   que queda dibujo por ver (las capas «local» la tapan al llegar al final). */
-@media (max-width: 640px) {
-  .bc-svg-scroll {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    margin-inline: -4px;
-    padding: 0 4px 6px;
-    background:
-      linear-gradient(to right, var(--papel) 30%, rgba(255, 255, 255, 0)) left center / 36px 100% no-repeat local,
-      linear-gradient(to left, var(--papel) 30%, rgba(255, 255, 255, 0)) right center / 36px 100% no-repeat local,
-      radial-gradient(farthest-side at 0 50%, rgba(29, 27, 51, 0.16), rgba(29, 27, 51, 0)) left center / 14px 100% no-repeat scroll,
-      radial-gradient(farthest-side at 100% 50%, rgba(29, 27, 51, 0.16), rgba(29, 27, 51, 0)) right center / 14px 100% no-repeat scroll,
-      var(--papel);
-  }
-  .bc-svg--ancha { min-width: 500px; }
+/* ── Preguntas frecuentes ── */
+.bc-preguntas h3 { margin: 30px 0 8px; font-family: var(--letra-titular); font-size: 1.2rem; font-weight: 800; line-height: 1.25; color: var(--tinta); }
+.bc-preguntas h3:first-child { margin-top: 0; }
+
+@media (max-width: 820px) {
+  .bc-fichas { grid-template-columns: 1fr; }
 }
 
-/* El donut: tamaño fijo y centrado; la leyenda, debajo en HTML. */
-.bc-donut { display: block; width: 100%; max-width: 270px; height: auto; margin: 0 auto; }
-
-.bc-leyenda { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; max-width: 400px; margin: 18px auto 0; padding: 14px 0 0; border-top: 2px solid var(--gris); list-style: none; }
-
-.bc-leyenda-item { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 15px; font-weight: 700; color: var(--tinta); }
-
-.bc-leyenda-muestra { flex: none; width: 14px; height: 14px; border-radius: 5px; }
-
-.bc-leyenda-nombre { min-width: 0; overflow-wrap: anywhere; }
-
-.bc-leyenda-pct { margin-left: auto; font-weight: 800; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
-
-/* Barras del TVL por categoría (GuideDefiChart.tsx), en HTML. */
-.bc-defi { display: flex; flex-direction: column; gap: 12px; }
-
-.bc-defi-fila { display: grid; grid-template-columns: 112px minmax(0, 1fr) 64px; align-items: center; gap: 12px; }
-
-.bc-defi-nombre { font-size: 15px; font-weight: 700; color: var(--tinta-2); }
-
-.bc-defi-pista { display: block; height: 16px; border-radius: 999px; background: var(--gris); overflow: hidden; }
-
-.bc-defi-barra { display: block; height: 100%; border-radius: 999px; transform: scaleX(0); transform-origin: left center; transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) var(--retraso, 0ms); }
-
-.bc-defi.is-visible .bc-defi-barra { transform: scaleX(1); }
-
-.bc-defi-valor { font-size: 15px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
-
-/* En el móvil la etiqueta sube encima de su barra: la barra gana todo el ancho. */
-@media (max-width: 480px) {
-  .bc-defi { gap: 14px; }
-  .bc-defi-fila { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
-  .bc-defi-pista { grid-column: 1 / -1; grid-row: 2; }
-  .bc-defi-valor { grid-column: 2; grid-row: 1; }
-  .bc-leyenda { gap: 10px 14px; }
-}
-
+/* ── Mina un bloque (GuideMineBlock.tsx) ── */
 .bc-mine-cab { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 18px; margin-bottom: 22px; }
 
 .bc-mine-cab > div:first-child { flex: 1 1 320px; min-width: 0; }
@@ -180,6 +144,7 @@
   .bc-mine-nonce { font-size: 16px; padding: 11px 13px; }
 }
 
+/* ── El juego cuántico (GuideQuantumGame, componente común) ── */
 .bcq-sub { margin: 8px 0 0; font-size: 15px; font-weight: 600; line-height: 1.55; color: var(--tinta-2); }
 
 .bcq-pantalla { position: relative; display: flex; flex-direction: column; align-items: center; margin: 22px 0; padding: 30px 18px 26px; border-radius: 22px; background: var(--fondo); overflow: hidden; }
@@ -230,11 +195,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bc-defi-barra { transition: none; }.bc-mine-hash, .bc-mine-nonce { transition: none; }
+  .bc-mine-hash, .bc-mine-nonce { transition: none; }
   .bc-mine-hallado { animation: none; }
   .bc-girar { animation-duration: 3s; }
   .bcq-candado, .bcq-relleno { transition: none; }
   .bcq-temblando { animation: none; }
   .bcq-matriz { display: none; }
 }
-

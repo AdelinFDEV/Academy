@@ -26,8 +26,8 @@ function limpiar(texto: string, max: number): number {
 
 export default function GuideEthereumGas() {
   const [operacion, setOperacion] = useState<(typeof OPERACIONES)[number]["id"]>("eth");
-  const [gwei, setGwei] = useState("5");
-  const [precio, setPrecio] = useState("3000");
+  const [gwei, setGwei] = useState("1");
+  const [precio, setPrecio] = useState("1430");
 
   const gas = OPERACIONES.find((o) => o.id === operacion)?.gas ?? 21_000;
   const enEth = (gas * limpiar(gwei, 10_000)) / 1_000_000_000;
