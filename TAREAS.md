@@ -50,6 +50,8 @@ Rehechas o corregidas nueve guías publicadas con las búsquedas reales: fiscali
 - [ ] **Fiscalidad**: cuando salga la orden de la Renta 2026 (marzo de 2027), cambiar fechas y casillas 1800-1814. Si se aprueba la ley de la DAC8, su apartado.
 - [ ] **Comprobar en su fuente original**: avisos de la FCA y de Singapur sobre Hyperliquid, medidas de Portugal, Hong Kong, Kenia, Indonesia, Filipinas y Tailandia sobre Worldcoin, y si hay recurso al Supremo por la sentencia de la Audiencia Nacional. Hoy están con prensa.
 - [ ] **Vídeos de Worldcoin y de Render**: ver si lo que cuentan sigue siendo cierto (Worldcoin ya no regala monedas a gente nueva desde el 01-06-2026).
+- [ ] **Search Console, tanda del 29-12-2026: nueve páginas.** **Sin hacer: el 29-12-2026 Google respondió «Cuota superada» ya en la primera (`/glosario`, que sigue sin indexar), así que no se pidió ninguna y siguen pendientes las nueve.** **Tope: 9 peticiones al día**, nunca agotar el cupo (lo pidió el admin el 28-12-2026; Google corta en unas 10). En este orden: `/glosario` (sin indexar desde agosto), `/guias/solana`, `/guias/como-hacer-un-diario-de-trading`, y las fichas `/glosario/` `blockchain`, `nft`, `altcoin`, `stop-loss`, `kyc` y `apalancamiento`. Antes de pedir cada una, inspeccionarla: si es una ficha y ya está en Google, no se gasta y entra la siguiente. Tanda posterior: `cold-wallet` y el resto de fichas sin indexar. Necesita el Chrome del admin abierto con su sesión.
+- [ ] **Comprobar si han entrado** XRP, Render, Cardano y el curso de Psicología, pedidas el 28-12-2026 porque no estaban en Google (ese día se pidieron también fiscalidad, Worldcoin, Quant, Hyperliquid, blockchain y Ethereum).
 - [ ] **A las 4-6 semanas de subirlas**, Search Console: comparar impresiones y clics de las nueve con los de antes.
 
 
@@ -186,7 +188,7 @@ Desarrolladas en [`GUIAS-PENDIENTES.md`](./GUIAS-PENDIENTES.md), «Otras ideas»
 
 Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuentes: `informes/guia-<slug>-hoja-de-datos.md`. Con ellas entran cinco fichas del diccionario (`memecoin`, `entorno-de-ejecucion-de-confianza`, `boveda`, `curva-de-emision` y `funcion-aleatoria-verificable`) y el filtro «Meme coins» de `/guias`, que aparece solo cuando hay publicada una guía con la etiqueta `TAG_MEME`.
 
-- [ ] **Portada de las once** (`-cuaderno.webp`): los prompts están en `disenos/portadas-doce-guias.md` y el logo de cada una en `disenos/logos/`. Al colocarla, campo `portada` en `src/lib/guides.ts`.
+- [ ] **Portadas** (`-cuaderno.webp`) de Shiba Inu, Pepe, Morpho, Sky, Aster, Algorand, Internet Computer y Ethereum Classic (Venice, JUST y Pump.fun ya la tienen): los prompts están en `disenos/portadas-doce-guias.md` y el logo de cada una en `disenos/logos/`. Al colocarla, campo `portada` en `src/lib/guides.ts`.
 - [ ] **Fechas que caducan**, para revisar antes de publicar:
   - Morpho: la DAO va a debatir si activa la comisión del protocolo (apartados 6 y 10, quiz 3).
   - JUST: ronda de quema de enero de 2027 (apartado 6 y preguntas).
@@ -222,7 +224,7 @@ Ascendidas a `GUIDES` y con sus enlaces entrantes puestos (fichas y guías). Lle
 
 Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuentes: `informes/guia-<slug>-hoja-de-datos.md`. Con ellas entra la ficha `ipfs`.
 
-- [ ] **Portadas** (`-cuaderno.webp`): los prompts están en `disenos/portadas-puesto-101-en-adelante.md` y los logos en `disenos/logos/`. Al colocarla, campo `portada` en `src/lib/guides.ts`.
+- [ ] **Portadas** (`-cuaderno.webp`) de Dash, Filecoin, Stacks, Pyth Network y Aptos (LayerZero y VeChain ya la tienen): los prompts están en `disenos/portadas-puesto-101-en-adelante.md` y los logos en `disenos/logos/`. Al colocarla, campo `portada` en `src/lib/guides.ts`.
 - [ ] **Fechas que caducan**, para revisar antes de publicar:
   - VeChain: del 8 al 15-1-2027 se vota si la fundación deja de sostener VeBetterDAO (apartado 5 y riesgos). Publicarla antes o releer esa parte.
   - LayerZero: cada día 20 hay un desbloqueo menos (texto, riesgos, ejemplo y `MESES`, `PRECIO` y `CIRCULANTE` de `GuideLayerzeroDesbloqueos.tsx`); el 31-3-2027 cambian el staking y las votaciones.
@@ -244,7 +246,7 @@ Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuen
 
 Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuentes: `informes/guia-<slug>-hoja-de-datos.md`. Con ellas entran las fichas `agregador-de-dex` y `masternode`.
 
-- [ ] **Portadas** (`-cuaderno.webp`): los prompts están en `disenos/portadas-puesto-61-100.md` y los logos en `disenos/logos/`. Al colocarla, campo `portada` en `src/lib/guides.ts`.
+- [ ] **Portadas** (`-cuaderno.webp`) de Jupiter, PancakeSwap, Midnight, Mantle, XDC Network, Beldex y Pearl (Cosmos, Starknet e Injective ya la tienen): los prompts están en `disenos/portadas-puesto-61-100.md` y los logos en `disenos/logos/`. Al colocarla, campo `portada` en `src/lib/guides.ts`.
 - [ ] **Fechas que caducan**, para revisar antes de publicar:
   - Cosmos: el 12-1-2027 Circle pausa el USDC de Noble; la conexión IBC con Ethereum está parada desde el 10-12-2026; votaciones del rediseño de ATOM, de finales de enero a finales de febrero de 2027.
   - Starknet: liberaciones del 15 de enero, febrero y marzo de 2027 (apartados 5, 6 y 9, calculadora y quiz 3) y cualquier votación o red de pruebas de la capa 1 (respuesta de arriba, apartado 7 y quiz 4).
@@ -272,7 +274,7 @@ Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuen
 
 Escritas, auditadas y en `BORRADORES`, con su hoja de datos en `informes/` y cinco fichas nuevas (`parachain`, `cadena-lateral`, `accion-tokenizada`, `mainnet`, `presupuesto-de-seguridad`). Lo que falta:
 
-- [ ] **Sus portadas**: el admin tiene los prompts y los logos (`disenos/logos/`). Al llegar, a `public/guias/<slug>-cuaderno.webp` y a su campo `portada`.
+- [ ] **Las portadas de Polkadot, Arbitrum, Polygon y Pi Network** (Kaspa y Ondo ya la tienen): el admin tiene los prompts y los logos (`disenos/logos/`). Al llegar, a `public/guias/<slug>-cuaderno.webp` y a su campo `portada`.
 - [ ] **Al publicar cada guía, enlazarla desde las fichas nuevas**, donde ya se nombra en texto (los enlaces se quitaron el 27-12-2026 para no llevar a un 404): `polkadot` en parachain («Polkadot»), presupuesto-de-seguridad («Polkadot»); `polygon` en cadena-lateral («Polygon»); `ondo` en accion-tokenizada («Ondo»); `kaspa` en presupuesto-de-seguridad («Kaspa»); `pi-network` en mainnet («Pi Network»).
 - [ ] **Fechas que caducan**: Kaspa baja la recompensa el **4-1-2027** (apartados 4 y 6 y simulador); Ondo libera tokens el **18-1-2027** y tiene juicio a finales de enero (apartados 7 y 9, simulador y quiz); Polygon rebaja el staking el **1-2-2027**; Acala (Polkadot) cierra el 10-2-2027. Si se publican después, se rehace esa parte antes.
 - [ ] **Al publicar, enlaces entrantes** desde lo que ya nombra cada proyecto:
