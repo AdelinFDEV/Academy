@@ -370,6 +370,7 @@ export default async function UniswapPage() {
             <p>
               <strong>Uniswap no se actualiza: se publica una versión nueva y las anteriores siguen funcionando.</strong> Por eso
               en la web conviven fondos de v2, v3 y v4, y la propia web elige la ruta más barata entre ellos.
+              <Link href="/guias/pancakeswap">PancakeSwap</Link> hace lo mismo en BNB Chain.
             </p>
           </div>
           <div className="gbc-tabla-caja">

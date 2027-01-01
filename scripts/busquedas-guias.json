@@ -928,5 +928,231 @@
       "busca": "justlend liquidation",
       "en": "prestamo"
     }
+  ],
+  "pearl": [
+    {
+      "busca": "pearl crypto",
+      "en": "que-es"
+    },
+    {
+      "busca": "pearl criptomoneda",
+      "en": "que-es"
+    },
+    {
+      "busca": "pearl crypto price",
+      "en": "que-es"
+    },
+    {
+      "busca": "pearl cryptocurrency proof of useful work",
+      "en": "como-funciona"
+    },
+    {
+      "busca": "pearl crypto mining",
+      "en": "minar"
+    },
+    {
+      "busca": "pearl coin mining calculator",
+      "en": "minar"
+    },
+    {
+      "busca": "como minerar pearl(plr)",
+      "en": "minar"
+    },
+    {
+      "busca": "pearl crypto wallet",
+      "en": "vender"
+    },
+    {
+      "busca": "pearl crypto exchanges",
+      "en": "vender"
+    },
+    {
+      "busca": "pearl prl",
+      "en": "¿PRL y PEARL son la misma moneda?"
+    }
+  ],
+  "polygon": [
+    {
+      "busca": "que es polygon crypto",
+      "en": "que-es"
+    },
+    {
+      "busca": "que es polygon matic",
+      "en": "que-es"
+    },
+    {
+      "busca": "polygon crypto precio",
+      "en": "que-es"
+    },
+    {
+      "busca": "polygon matic precio",
+      "en": "que-es"
+    },
+    {
+      "busca": "polygon y matic es lo mismo",
+      "en": "¿MATIC y POL son lo mismo?"
+    },
+    {
+      "busca": "matic vs polygon",
+      "en": "¿MATIC y POL son lo mismo?"
+    },
+    {
+      "busca": "polygon pos y matic es lo mismo",
+      "en": "¿MATIC y POL son lo mismo?"
+    },
+    {
+      "busca": "como comprar matic polygon",
+      "en": "espana"
+    },
+    {
+      "busca": "polygon crypto opiniones",
+      "en": "riesgos"
+    }
+  ],
+  "polkadot": [
+    {
+      "busca": "que es polkadot",
+      "en": "que-es"
+    },
+    {
+      "busca": "polkadot de donde es",
+      "en": "que-es"
+    },
+    {
+      "busca": "polkadot cuanto vale",
+      "en": "que-es"
+    },
+    {
+      "busca": "polkadot que es y como funciona",
+      "en": "como-funciona"
+    },
+    {
+      "busca": "para que sirve polkadot",
+      "en": "uso"
+    },
+    {
+      "busca": "polkadot es una criptomoneda",
+      "en": "¿Para qué sirve DOT?"
+    },
+    {
+      "busca": "polkadot dot staking",
+      "en": "staking"
+    },
+    {
+      "busca": "polkadot vs avalanche",
+      "en": "coretime"
+    },
+    {
+      "busca": "como comprar polkadot",
+      "en": "espana"
+    },
+    {
+      "busca": "donde comprar polkadot",
+      "en": "espana"
+    },
+    {
+      "busca": "por que cayo polkadot",
+      "en": "riesgos"
+    },
+    {
+      "busca": "polkadot es buena inversion",
+      "en": "riesgos"
+    },
+    {
+      "busca": "polkadot opiniones",
+      "en": "riesgos"
+    }
+  ],
+  "pancakeswap": [
+    {
+      "busca": "que es pancakeswap",
+      "en": "que-es"
+    },
+    {
+      "busca": "pancakeswap que es y para que sirve",
+      "en": "que-es"
+    },
+    {
+      "busca": "como funciona pancakeswap",
+      "en": "como-funciona"
+    },
+    {
+      "busca": "pancakeswap v2 vs v3",
+      "en": "como-funciona"
+    },
+    {
+      "busca": "pancakeswap infinity vs v3",
+      "en": "como-funciona"
+    },
+    {
+      "busca": "cake crypto",
+      "en": "cake"
+    },
+    {
+      "busca": "cake crypto staking",
+      "en": "cake"
+    },
+    {
+      "busca": "pancakeswap prediction",
+      "en": "productos"
+    },
+    {
+      "busca": "pancakeswap es seguro",
+      "en": "¿Es seguro PancakeSwap?"
+    },
+    {
+      "busca": "pancakeswap vs uniswap",
+      "en": "¿Qué diferencia hay entre PancakeSwap y Uniswap?"
+    },
+    {
+      "busca": "pancakeswap vs binance",
+      "en": "¿PancakeSwap es de Binance?"
+    },
+    {
+      "busca": "pancakeswap opiniones",
+      "en": "riesgos"
+    }
+  ],
+  "jupiter": [
+    {
+      "busca": "jupiter solana",
+      "en": "que-es"
+    },
+    {
+      "busca": "jupiter exchange founder",
+      "en": "que-es"
+    },
+    {
+      "busca": "jupiter solana price",
+      "en": "que-es"
+    },
+    {
+      "busca": "jup crypto price",
+      "en": "que-es"
+    },
+    {
+      "busca": "jupiter solana dex",
+      "en": "¿Jupiter es un exchange?"
+    },
+    {
+      "busca": "jupiter exchange",
+      "en": "¿Jupiter es un exchange?"
+    },
+    {
+      "busca": "solana jupiter vs raydium",
+      "en": "agregador"
+    },
+    {
+      "busca": "jupiter solana liquidity pool",
+      "en": "perpetuos"
+    },
+    {
+      "busca": "jup crypto",
+      "en": "token"
+    },
+    {
+      "busca": "jupiter exchange airdrop",
+      "en": "¿Habrá otro Jupuary?"
+    }
   ]
 }

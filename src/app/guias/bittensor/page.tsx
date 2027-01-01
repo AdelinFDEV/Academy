@@ -564,7 +564,7 @@ export default async function BittensorPage() {
       >
         <div className="gbc-body tao-preguntas">
           <h3>¿Bittensor y TAO son lo mismo?</h3>
-          <p>Bittensor es la red; TAO, su moneda. Con ella se paga a quien aporta trabajo de inteligencia artificial y se hace staking.</p>
+          <p>Bittensor es la red; TAO, su moneda. Con ella se paga a quien aporta trabajo de inteligencia artificial y se hace staking. Otra red que paga por cálculos de IA, pero minando, es <Link href="/guias/pearl">Pearl</Link>.</p>
           <h3>¿Cuántos TAO hay?</h3>
           <p>Como máximo 21 millones. El 20 de diciembre de 2026 se habían emitido 11,85 millones, según la propia cadena, y salen unos 3.600 al día.</p>
           <h3>¿Cuándo es el próximo halving de Bittensor?</h3>

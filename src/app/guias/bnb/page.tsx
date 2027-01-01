@@ -471,7 +471,7 @@ export default async function BnbPage() {
           <ul>
             <li><strong>BNB no desaparece.</strong> La moneda vive en BNB Chain, que no es una empresa ni necesita licencia. Puedes tenerla en tu propia <Termino slug="wallet">cartera</Termino> y usarla como siempre.</li>
             <li><strong>Pierde su primera vida.</strong> Sin cuenta en Binance no hay descuentos ni repartos. <strong>Para un residente en España, BNB es solo el gas de una red.</strong></li>
-            <li><strong>Se sigue comprando con euros.</strong> El 19 de diciembre la tenían Kraken, Bitvavo, Bitstamp y Bit2Me, todas con licencia. O se cambia por otra moneda en un <Termino slug="dex">exchange descentralizado</Termino>.</li>
+            <li><strong>Se sigue comprando con euros.</strong> El 19 de diciembre la tenían Kraken, Bitvavo, Bitstamp y Bit2Me, todas con licencia. O se cambia por otra moneda en un <Termino slug="dex">exchange descentralizado</Termino>, como <Link href="/guias/pancakeswap">PancakeSwap</Link>.</li>
           </ul>
         </div>
 
