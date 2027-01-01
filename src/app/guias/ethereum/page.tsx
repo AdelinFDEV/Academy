@@ -320,7 +320,7 @@ export default async function EthereumPage() {
             </p>
             <p>
               Una <strong>capa 2</strong> es una red aparte que agrupa miles de operaciones, las procesa fuera y
-              apunta en Ethereum solo el resultado. <Link href="/guias/arbitrum">Arbitrum</Link>, Optimism, Base o zkSync son capas 2. En
+              apunta en Ethereum solo el resultado. <Link href="/guias/arbitrum">Arbitrum</Link>, Optimism, Base o <Link href="/guias/starknet">Starknet</Link> son capas 2. En
               Arbitrum o Base, una operación normal cuesta menos de un céntimo de dólar, y <strong>la seguridad de fondo la sigue poniendo Ethereum</strong>.
             </p>
             <p>

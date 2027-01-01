@@ -188,7 +188,8 @@ export default async function HederaPage() {
               elegido mete operaciones en un bloque y lo engancha al anterior: una sola fila. En Hedera, cada nodo
               va anotando lo que oye en registros pequeños, llamados eventos. Cada evento apunta a dos eventos
               anteriores, así que el resultado no es una fila, sino una red de flechas que siempre miran al pasado.
-              Eso se llama <Termino slug="grafo-aciclico-dirigido">grafo acíclico dirigido</Termino>.
+              Eso se llama <Termino slug="grafo-aciclico-dirigido">grafo acíclico dirigido</Termino>.{" "}
+              <Link href="/guias/kaspa">Kaspa</Link> usa la misma forma, pero con mineros y bloques.
             </p>
             <p>
               El <Termino slug="mecanismo-de-consenso">mecanismo de consenso</Termino> se entiende mejor con un
@@ -614,7 +615,7 @@ export default async function HederaPage() {
             <ul>
               <li><strong>Pocos deciden mucho.</strong> Treinta y una organizaciones validan, fijan tarifas y reparten la tesorería. Ya han multiplicado una tarifa por ocho. Tú no votas.</li>
               <li><strong>Oferta que todavía sale.</strong> El consejo prevé liberar unos 3.520 millones de HBAR antes de que acabe 2026, un 8 % más de lo que circula hoy.</li>
-              <li><strong>Las empresas pueden irse.</strong> Los mandatos son de seis años como mucho y algunos miembros ya no tienen nodo. Un nombre conocido en el consejo no es una promesa de uso.</li>
+              <li><strong>Las empresas pueden irse.</strong> Los mandatos son de seis años como mucho y algunos miembros ya no tienen nodo. Un nombre conocido en el consejo no es una promesa de uso. En <Link href="/guias/vechain">VeChain</Link> pasó con Walmart o BMW.</li>
               <li><strong>Uso real modesto.</strong> Unas 10 operaciones por segundo el 19 de diciembre de 2026, frente a una capacidad anunciada de más de 10.000.</li>
               <li><strong>El staking puede rendir menos.</strong> Cuantos más HBAR se vinculan a nodos, menor es la tasa. No hay mínimo garantizado.</li>
               <li><strong>Errores operativos.</strong> Olvidar el memo o enviar un token a una cuenta que no lo ha asociado cuesta tiempo y, a veces, dinero.</li>

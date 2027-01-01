@@ -170,7 +170,8 @@ export default async function BittensorPage() {
             <p>
               La red no hace una sola cosa. Se divide en <Termino slug="subred">subredes</Termino>, cada una con su
               número y su encargo. La 64, Chutes, sirve modelos de lenguaje a quien paga por usarlos: lo que se
-              llama <Termino slug="inferencia">inferencia</Termino>. Otras entrenan modelos entre muchos ordenadores,
+              llama <Termino slug="inferencia">inferencia</Termino>. Es el mismo servicio que vende{" "}
+              <Link href="/guias/venice">Venice</Link>, pero allí lo presta una sola empresa. Otras entrenan modelos entre muchos ordenadores,
               predicen precios o alquilan tarjetas gráficas. Ojo: aquí una subred no es una blockchain aparte, como en
               <Link href="/guias/avalanche">Avalanche</Link>. Todas viven en la misma cadena; lo que cambia es la tarea. El 20 de diciembre de 2026, la
               propia cadena contaba 142 redes registradas, la raíz incluida, con un límite de 160.

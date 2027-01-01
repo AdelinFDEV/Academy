@@ -223,7 +223,7 @@ export default async function CosmosPage() {
             <thead><tr><th>Red hecha con Cosmos</th><th>A qué se dedica</th><th>Se protege con</th></tr></thead>
             <tbody>
               <tr><td><strong>dYdX</strong></td><td>Mercado de futuros</td><td>DYDX</td></tr>
-              <tr><td><strong>Injective</strong></td><td>Finanzas y mercados</td><td>INJ</td></tr>
+              <tr><td><strong><Link href="/guias/injective">Injective</Link></strong></td><td>Finanzas y mercados</td><td>INJ</td></tr>
               <tr><td><strong>Celestia</strong></td><td>Guarda los datos de otras cadenas</td><td>TIA</td></tr>
               <tr><td><strong>Cronos POS</strong></td><td>La red de Crypto.com</td><td>CRO</td></tr>
               <tr><td><strong>Osmosis</strong></td><td>Cambio de monedas entre cadenas</td><td>OSMO</td></tr>

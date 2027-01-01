@@ -286,7 +286,8 @@ export default async function CantonPage() {
           <p>
             El uso principal de Canton Network es la <Termino slug="tokenizacion">tokenización</Termino> de
             activos financieros: convertir un bono, un fondo o un depósito en un registro digital que se mueve
-            en minutos y a cualquier hora. El caso con más volumen es el <Termino slug="repo">repo</Termino>.
+            en minutos y a cualquier hora. En las redes públicas, ese trabajo lo hacen emisores como{" "}
+            <Link href="/guias/ondo">Ondo</Link>. El caso con más volumen es el <Termino slug="repo">repo</Termino>.
           </p>
           <p>
             Un repo es un préstamo a muy corto plazo con garantía. Una gestora necesita 10 millones de euros

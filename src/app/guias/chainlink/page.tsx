@@ -315,7 +315,7 @@ export default async function ChainlinkPage() {
             <thead><tr><th>Servicio</th><th>Qué resuelve</th><th>Quién lo usa</th></tr></thead>
             <tbody>
               <tr><td><strong>Precios</strong></td><td>A cuánto cotiza un activo</td><td>Préstamos, <Termino slug="stablecoin">stablecoins</Termino>, derivados</td></tr>
-              <tr><td><strong>Mensajes entre redes (CCIP)</strong></td><td>Mover monedas y datos de una blockchain a otra: la <Termino slug="interoperabilidad">interoperabilidad</Termino></td><td>Bancos y emisores de activos; hace de <Termino slug="bridge">puente</Termino> entre redes</td></tr>
+              <tr><td><strong>Mensajes entre redes (CCIP)</strong></td><td>Mover monedas y datos de una blockchain a otra: la <Termino slug="interoperabilidad">interoperabilidad</Termino></td><td>Bancos y emisores de activos; hace de <Termino slug="bridge">puente</Termino> entre redes. Compite con <Link href="/guias/layerzero">LayerZero</Link></td></tr>
               <tr><td><strong>Prueba de reservas</strong></td><td>Comprobar que lo que respalda a una moneda existe de verdad: la <Termino slug="prueba-de-reservas">prueba de reservas</Termino></td><td>Stablecoins y bitcoin o fondos «envueltos»</td></tr>
               <tr><td><strong>Azar verificable</strong></td><td>Un número aleatorio que nadie puede amañar</td><td>Juegos, sorteos y repartos de <Termino slug="nft">NFT</Termino></td></tr>
               <tr><td><strong>Automatización</strong></td><td>Ejecutar un contrato a una hora o cuando pasa algo</td><td>Cualquier aplicación que no quiera depender de una persona</td></tr>

@@ -285,7 +285,7 @@ export default async function PythNetworkPage() {
           </p>
           <p>
             <strong>Su documentación lista hoy contratos en unas 30 redes y deja sin soporte a unas 70</strong>, entre ellas
-            Avalanche, Hedera, NEAR, TON y Starknet. La web de Pyth seguía hablando de 114 cadenas conectadas.
+            Avalanche, Hedera, NEAR, TON y <Link href="/guias/starknet">Starknet</Link>. La web de Pyth seguía hablando de 114 cadenas conectadas.
           </p>
         </div>
         <GuiaCaptura archivo="/capturas/pyth-network/redes-sin-soporte.webp">

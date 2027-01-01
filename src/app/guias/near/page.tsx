@@ -520,6 +520,7 @@ export default async function NearPage() {
             privado. Ejecutan modelos abiertos en{" "}
             <Termino slug="entorno-de-ejecucion-de-confianza">chips con una zona aislada</Termino>, capaces de cifrar los
             datos incluso mientras los procesan, para que ni quien opera la máquina vea lo que le preguntas.
+            Parte de esos chips los usa <Link href="/guias/venice">Venice</Link> en sus modos de pago.
           </p>
           <p>
             Una advertencia sobre todo esto.{" "}

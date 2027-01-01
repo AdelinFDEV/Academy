@@ -375,7 +375,7 @@ export default async function QueEsLaBlockchainPage() {
             <li>
               <h3>Fondos tokenizados</h3>
               <strong>2.400 M$</strong>
-              <p>Tiene BUIDL, el fondo de BlackRock cuyas participaciones se apuntan en una cadena. Eso es la <Termino slug="tokenizacion">tokenización</Termino>.</p>
+              <p>Tiene BUIDL, el fondo de BlackRock cuyas participaciones se apuntan en una cadena. Eso es la <Termino slug="tokenizacion">tokenización</Termino>. <Link href="/guias/ondo">Ondo</Link> hace lo mismo con deuda pública y acciones.</p>
             </li>
             <li>
               <h3>Préstamos y cambios</h3>
@@ -411,6 +411,7 @@ export default async function QueEsLaBlockchainPage() {
           <p>
             El proyecto más grande acabó mal. <strong>TradeLens, de Maersk e IBM, cerró</strong>. Maersk explicó que la plataforma
             funcionaba, pero que no logró la colaboración de todo el sector ni ser rentable.
+            La red pública más ligada a este uso es <Link href="/guias/vechain">VeChain</Link>: su guía cuenta qué queda de sus acuerdos con Walmart o BMW.
           </p>
         </div>
         <GuiaCaptura archivo="/capturas/que-es-la-blockchain/cierre-tradelens.webp">

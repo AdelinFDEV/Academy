@@ -184,7 +184,7 @@ export default async function CriptomonedasPoscuanticasPage() {
             explorador, y lo que no cuadra está dicho en su apartado.
           </p>
           <p>
-            Las nueve se quedan a medias por razones distintas. En Algorand, NEAR o Starknet la protección es opcional:
+            Las nueve se quedan a medias por razones distintas. En Algorand, NEAR o <Link href="/guias/starknet">Starknet</Link> la protección es opcional:
             cada usuario tiene que activarla en su cuenta. En Algorand, por ejemplo,{" "}
             solo unas 2.000 cuentas lo habían hecho en octubre,
             según la prensa especializada. En Sui, Tezos y QANplatform solo funciona en una red de pruebas.

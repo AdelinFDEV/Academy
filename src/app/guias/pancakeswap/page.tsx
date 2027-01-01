@@ -358,7 +358,7 @@ export default async function GuiaPancakeSwap() {
           <p>
             Sí, pero no el que cuentan las guías antiguas. El <Termino slug="staking">staking</Termino> a plazo que
             repartía comisiones cerró en 2025. Quedan los «Syrup Pools». El 27 de diciembre de 2026 había uno abierto. Pagaba
-            un 2,27 % anual en MAG7Xon, un token de Ondo ligado a grandes tecnológicas y criptomonedas.
+            un 2,27 % anual en MAG7Xon, un token de <Link href="/guias/ondo">Ondo</Link> ligado a grandes tecnológicas y criptomonedas.
           </p>
           <p>
             Admite un máximo de 500 CAKE por cartera, unos 715 €. A ese ritmo ganarías unos 16 € en un año, y el fondo se

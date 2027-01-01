@@ -130,7 +130,7 @@ export default async function SolanaPage() {
           <ul>
             <li><strong>Pagos con <Termino slug="stablecoin">stablecoins</Termino></strong>: mover dólares digitales cuesta menos de un céntimo.</li>
             <li><strong>Intercambio de monedas</strong> en un <Termino slug="dex">exchange descentralizado</Termino>, con órdenes que se ejecutan casi al instante.</li>
-            <li><strong>Memecoins</strong>: crear y lanzar una moneda cuesta casi nada, para bien y para mal.</li>
+            <li><strong>Memecoins</strong>: crear y lanzar una moneda cuesta casi nada, para bien y para mal. Así funciona <Link href="/guias/pump-fun">Pump.fun</Link>.</li>
             <li><strong><Termino slug="nft">NFT</Termino> y juegos</strong>, donde hay muchas operaciones pequeñas.</li>
           </ul>
         </div>

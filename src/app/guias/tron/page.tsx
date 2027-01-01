@@ -266,7 +266,8 @@ export default async function TronPage() {
           <p>
             La tercera es la que casi nadie cuenta.{" "}
             <strong>De los 21 envíos, solo 2 quemaron TRX.</strong> Los otros 19 usaron energía que alguien
-            había bloqueado: la suya o la que le cede un tercero, que la alquila. Por eso las plataformas grandes
+            había bloqueado: la suya o la que le cede un tercero, que la alquila. Uno de esos mercados es JustLend,
+            de <Link href="/guias/just">JUST</Link>. Por eso las plataformas grandes
             envían mucho más barato de lo que te costaría a ti con una cartera vacía.
           </p>
           <p>
