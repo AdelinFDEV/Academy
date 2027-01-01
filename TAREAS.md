@@ -255,7 +255,7 @@ Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuen
 
 Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuentes: `informes/guia-<slug>-hoja-de-datos.md`. Con ellas entran las fichas `agregador-de-dex` y `masternode`.
 
-- [ ] **Portadas** (`-cuaderno.webp`) de Jupiter, PancakeSwap, Midnight, Mantle, XDC Network, Beldex y Pearl (Cosmos, Starknet e Injective ya la tienen): los prompts están en `disenos/portadas-puesto-61-100.md` y los logos en `disenos/logos/`. Al colocarla, campo `portada` en `src/lib/guides.ts`.
+- [ ] **Portadas** (`-cuaderno.webp`) de Midnight, Mantle, XDC Network y Beldex (las demás ya la tienen): los prompts están en `disenos/portadas-puesto-61-100.md` y los logos en `disenos/logos/`. Al colocarla, campo `portada` en `src/lib/guides.ts`.
 - [ ] **Fechas que caducan**, para revisar antes de publicar:
   - Midnight: hacia el 4-3-2027 cierra midnight.gd.
   - PancakeSwap: el fondo de staking acaba el 11-2-2027; paso de BNB Chain al reparto 88/12 (apartado 2 y su tabla).
@@ -277,7 +277,7 @@ Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuen
 
 Escritas, auditadas y en `BORRADORES`, con su hoja de datos en `informes/` y cinco fichas nuevas (`parachain`, `cadena-lateral`, `accion-tokenizada`, `mainnet`, `presupuesto-de-seguridad`). Lo que falta:
 
-- [ ] **Las portadas de Polkadot, Arbitrum, Polygon y Pi Network** (Kaspa y Ondo ya la tienen): el admin tiene los prompts y los logos (`disenos/logos/`). Al llegar, a `public/guias/<slug>-cuaderno.webp` y a su campo `portada`.
+- [ ] **Las portadas de Arbitrum y Pi Network** (las demás ya la tienen): el admin tiene los prompts y los logos (`disenos/logos/`). Al llegar, a `public/guias/<slug>-cuaderno.webp` y a su campo `portada`.
 - [ ] **Al publicar cada guía, enlazarla desde las fichas nuevas**, donde ya se nombra en texto (los enlaces se quitaron el 27-12-2026 para no llevar a un 404): `polkadot` en parachain («Polkadot»), presupuesto-de-seguridad («Polkadot»); `polygon` en cadena-lateral («Polygon»); `pi-network` en mainnet («Pi Network»).
 - [ ] **Fechas que caducan**: Polygon rebaja el staking el **1-2-2027**; Acala (Polkadot) cierra el 10-2-2027. Si se publican después, se rehace esa parte antes.
 - [ ] **Al publicar, enlaces entrantes** desde lo que ya nombra cada proyecto:
