@@ -520,5 +520,413 @@
       "busca": "xrp bbva españa",
       "en": "¿BBVA vende XRP en España?"
     }
+  ],
+  "kaspa": [
+    {
+      "busca": "que es kaspa",
+      "en": "que-es"
+    },
+    {
+      "busca": "que es kaspa criptomoneda",
+      "en": "que-es"
+    },
+    {
+      "busca": "kaspa cuanto vale",
+      "en": "que-es"
+    },
+    {
+      "busca": "como minar kaspa",
+      "en": "mineria"
+    },
+    {
+      "busca": "como minar kaspa con cpu",
+      "en": "mineria"
+    },
+    {
+      "busca": "minar kaspa es rentable",
+      "en": "mineria"
+    },
+    {
+      "busca": "como comprar kaspa",
+      "en": "espana"
+    },
+    {
+      "busca": "donde comprar kaspa",
+      "en": "espana"
+    },
+    {
+      "busca": "comprar kaspa en binance",
+      "en": "espana"
+    },
+    {
+      "busca": "kaspa vs ethereum",
+      "en": "¿Tiene contratos inteligentes?"
+    },
+    {
+      "busca": "kaspa opiniones",
+      "en": "riesgos"
+    }
+  ],
+  "venice": [
+    {
+      "busca": "que es venice ai",
+      "en": "que-es"
+    },
+    {
+      "busca": "venice ai como funciona",
+      "en": "que-es"
+    },
+    {
+      "busca": "venice ai es gratis",
+      "en": "¿Venice AI es gratis?"
+    },
+    {
+      "busca": "venice ai gratis",
+      "en": "precios"
+    },
+    {
+      "busca": "venice ai es seguro",
+      "en": "¿Es seguro usar Venice AI?"
+    },
+    {
+      "busca": "venice ai es privado",
+      "en": "privacidad"
+    },
+    {
+      "busca": "venice ai es realmente privado",
+      "en": "prueba"
+    },
+    {
+      "busca": "venice ai sin censura",
+      "en": "¿Venice AI no tiene censura?"
+    },
+    {
+      "busca": "venice ai vs chatgpt",
+      "en": "precios"
+    },
+    {
+      "busca": "venice vvv token",
+      "en": "token"
+    },
+    {
+      "busca": "venice vvv staking",
+      "en": "staking"
+    },
+    {
+      "busca": "venice ai opiniones",
+      "en": "riesgos"
+    }
+  ],
+  "vechain": [
+    {
+      "busca": "que es vechain",
+      "en": "que-es"
+    },
+    {
+      "busca": "que es vechain criptomoneda",
+      "en": "que-es"
+    },
+    {
+      "busca": "vechain precio",
+      "en": "que-es"
+    },
+    {
+      "busca": "vechain vs vethor",
+      "en": "moneda"
+    },
+    {
+      "busca": "vechain vethor",
+      "en": "moneda"
+    },
+    {
+      "busca": "vechain es buena inversion",
+      "en": "riesgos"
+    },
+    {
+      "busca": "vechain futuro",
+      "en": "¿Puede VET volver a 0,23 euros?"
+    },
+    {
+      "busca": "donde comprar vechain",
+      "en": "espana"
+    },
+    {
+      "busca": "vechain opiniones",
+      "en": "riesgos"
+    }
+  ],
+  "cosmos": [
+    {
+      "busca": "que es cosmos atom",
+      "en": "que-es"
+    },
+    {
+      "busca": "atom crypto que es",
+      "en": "moneda"
+    },
+    {
+      "busca": "cosmos vs atom",
+      "en": "¿Cosmos y ATOM son lo mismo?"
+    },
+    {
+      "busca": "staking cosmos atom",
+      "en": "staking"
+    },
+    {
+      "busca": "atom crypto calculator",
+      "en": "staking"
+    },
+    {
+      "busca": "cosmos atom precio",
+      "en": "moneda"
+    },
+    {
+      "busca": "atom crypto precio",
+      "en": "moneda"
+    },
+    {
+      "busca": "cosmos atom price prediction",
+      "en": "¿ATOM puede volver a 38 €?"
+    },
+    {
+      "busca": "atom crypto prediccion",
+      "en": "¿ATOM puede volver a 38 €?"
+    }
+  ],
+  "pump-fun": [
+    {
+      "busca": "que es pump fun",
+      "en": "que-es"
+    },
+    {
+      "busca": "para que sirve pump.fun",
+      "en": "que-es"
+    },
+    {
+      "busca": "pump fun como funciona",
+      "en": "curva"
+    },
+    {
+      "busca": "pump fun vs pumpswap",
+      "en": "que-es"
+    },
+    {
+      "busca": "pump.fun token",
+      "en": "moneda"
+    },
+    {
+      "busca": "pump.fun es estafa",
+      "en": "¿Pump.fun es una estafa?"
+    },
+    {
+      "busca": "pump fun es seguro",
+      "en": "antes"
+    },
+    {
+      "busca": "pump.fun es fiable",
+      "en": "riesgos"
+    },
+    {
+      "busca": "pump fun opiniones",
+      "en": "riesgos"
+    }
+  ],
+  "starknet": [
+    {
+      "busca": "que es starknet",
+      "en": "que-es"
+    },
+    {
+      "busca": "que es starknet crypto",
+      "en": "que-es"
+    },
+    {
+      "busca": "starknet token que es",
+      "en": "token"
+    },
+    {
+      "busca": "que es strk",
+      "en": "token"
+    },
+    {
+      "busca": "starknet l1",
+      "en": "capa-1"
+    },
+    {
+      "busca": "starknet vs arbitrum",
+      "en": "como-funciona"
+    },
+    {
+      "busca": "starknet vs zcash",
+      "en": "como-funciona"
+    },
+    {
+      "busca": "starknet vs starkware",
+      "en": "¿Starknet y StarkWare son lo mismo?"
+    },
+    {
+      "busca": "starknet bridge",
+      "en": "espana"
+    },
+    {
+      "busca": "como comprar strk",
+      "en": "espana"
+    }
+  ],
+  "ondo": [
+    {
+      "busca": "que es ondo finance",
+      "en": "que-es"
+    },
+    {
+      "busca": "que hace ondo crypto",
+      "en": "que-es"
+    },
+    {
+      "busca": "ondo finance precio",
+      "en": "que-es"
+    },
+    {
+      "busca": "ondo crypto que es",
+      "en": "que-compras"
+    },
+    {
+      "busca": "ondo crypto para que sirve",
+      "en": "token"
+    },
+    {
+      "busca": "ondo finance token",
+      "en": "token"
+    },
+    {
+      "busca": "como invertir en ondo finance",
+      "en": "espana"
+    },
+    {
+      "busca": "donde comprar ondo crypto",
+      "en": "espana"
+    },
+    {
+      "busca": "ondo finance vs chainlink",
+      "en": "¿En qué se diferencia de Chainlink o de Canton?"
+    },
+    {
+      "busca": "ondo finance opiniones",
+      "en": "riesgos"
+    }
+  ],
+  "layerzero": [
+    {
+      "busca": "que es layerzero",
+      "en": "que-es"
+    },
+    {
+      "busca": "layerzero bridge",
+      "en": "que-es"
+    },
+    {
+      "busca": "layerzero token",
+      "en": "moneda"
+    },
+    {
+      "busca": "layerzero zro staking",
+      "en": "zero"
+    },
+    {
+      "busca": "layerzero airdrop",
+      "en": "¿Habrá otro reparto gratuito de ZRO?"
+    },
+    {
+      "busca": "layerzero vs chainlink",
+      "en": "¿Qué diferencia hay entre LayerZero y Chainlink?"
+    },
+    {
+      "busca": "layerzero vs ccip",
+      "en": "¿Qué diferencia hay entre LayerZero y Chainlink?"
+    },
+    {
+      "busca": "layerzero vs wormhole",
+      "en": "uso"
+    },
+    {
+      "busca": "layerzero vs axelar",
+      "en": "uso"
+    }
+  ],
+  "injective": [
+    {
+      "busca": "que es injective",
+      "en": "que-es"
+    },
+    {
+      "busca": "injective crypto",
+      "en": "que-es"
+    },
+    {
+      "busca": "injective protocol",
+      "en": "¿Injective e Injective Protocol son lo mismo?"
+    },
+    {
+      "busca": "inj injective protocol",
+      "en": "¿Injective e Injective Protocol son lo mismo?"
+    },
+    {
+      "busca": "injective inj crypto",
+      "en": "¿Para qué sirve INJ?"
+    },
+    {
+      "busca": "hyperliquid vs injective",
+      "en": "uso"
+    },
+    {
+      "busca": "injective price",
+      "en": "¿Puede volver a 48 €?"
+    },
+    {
+      "busca": "injective explorer",
+      "en": "moneda"
+    },
+    {
+      "busca": "injective coinmarketcap",
+      "en": "moneda"
+    }
+  ],
+  "just": [
+    {
+      "busca": "just jst crypto",
+      "en": "que-es"
+    },
+    {
+      "busca": "just jst coin",
+      "en": "que-es"
+    },
+    {
+      "busca": "jst crypto price",
+      "en": "que-es"
+    },
+    {
+      "busca": "jst crypto",
+      "en": "votos"
+    },
+    {
+      "busca": "jst crypto price prediction",
+      "en": "riesgos"
+    },
+    {
+      "busca": "justlend",
+      "en": "justlend"
+    },
+    {
+      "busca": "justlend dao",
+      "en": "justlend"
+    },
+    {
+      "busca": "justlend dao energy rental",
+      "en": "justlend"
+    },
+    {
+      "busca": "justlend liquidation",
+      "en": "prestamo"
+    }
   ]
 }

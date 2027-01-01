@@ -209,9 +209,8 @@ Escritas, auditadas, con capturas, quiz, pieza interactiva y logro. Datos y fuen
 
 ### 00zc. Diez guías publicadas el 01-01-2027: Kaspa, Venice, VeChain, Cosmos, Pump.fun, Starknet, Ondo, LayerZero, Injective y JUST
 
-Las publicó el admin desde `/admin/acciones`. Tienen su portada del cuaderno y sus enlaces entrantes puestos (fichas y guías); los salientes se comprobaron ese día. **Siguen en `BORRADORES`**: lo que queda:
+Las publicó el admin desde `/admin/acciones`. Ascendidas a `GUIDES`, con su portada del cuaderno, sus enlaces entrantes puestos (fichas y guías) y su lista de búsquedas reales en `scripts/busquedas-guias.json`; los enlaces salientes se comprobaron ese día. Lo que queda:
 
-- [ ] **Su lista de búsquedas reales y el ascenso a `GUIDES`.** Se escribieron el 27-12-2026, un día antes de la norma, y no tienen su lista en `scripts/busquedas-guias.json`: `npm run check` no deja ascenderlas sin ella. Por cada una: `npm run busquedas -- "tema"`, ocho búsquedas o más con el apartado o la pregunta que las contesta, y la pregunta frecuente que falte. Después se mueven a `GUIDES` con `publicadaEl: "2027-01-01"` y se cambia «en `BORRADORES`» por «publicadas» en `GUIAS-PENDIENTES.md`.
 - [ ] **Fechas que obligan a volver**, por orden:
   - Kaspa: baja la recompensa el **4-1-2027** (apartados 4 y 6 y simulador).
   - Venice: recortes de emisión del 5-1, 5-2 y 5-3-2027.
@@ -224,7 +223,8 @@ Las publicó el admin desde `/admin/acciones`. Tienen su portada del cuaderno y 
   - Injective: recompra cada 28 días (la siguiente, hacia el 20-1-2027); inflación y castigo cambian por votación; posible informe del robo de agosto o de la parada de noviembre (apartado 9).
   - JUST: ronda de quema de enero de 2027 (apartado 6 y preguntas, y el pósit «19 % QUEMADO» de la portada).
 - [ ] **Portada de LayerZero**: el logo de la moneda salió pequeño y aproximado; si se regenera, mismo nombre de archivo con otro sufijo.
-- [ ] **Search Console a las 4-6 semanas**: la consulta de cada una (`consulta` en `BORRADORES`).
+- [ ] **Búsquedas que ninguna contesta todavía**, por si se amplían: «kaspa vs solana» y «kaspa vs xrp»; «starknet vs zksync»; «cosmos atom vs polkadot»; «como retirar dinero de pump fun»; «hedera vs vechain»; «ondo finance vs xstocks».
+- [ ] **Search Console a las 4-6 semanas**: «qué es kaspa», «qué es venice ai», «qué es vechain», «qué es cosmos atom», «qué es pump fun», «qué es starknet», «qué es ondo», «qué es layerzero», «qué es injective» y «qué es just jst».
 
 ### 00za. Bitcoin, Lighter y Dogecoin: publicadas el 27-12-2026, lo que queda
 
